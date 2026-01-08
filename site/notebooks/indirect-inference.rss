@@ -1,0 +1,214 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Indirect Inference</title>
+    <link>http://bactra.org/notebooks/2019/08/15#indirect-inference</link>
+    <description>
+&lt;P&gt;A technique of parameter estimation for simulation models.  You go and build
+a stochastic generative model of your favorite process or assemblage, and,
+being a careful scientist, you do a conscientious job of trying to include what
+you guess are all the most important mechanisms.  The result is something you
+can step through to produce a simulation of the process of interest.  But your
+model contains some unknown parameters, let's say
+generically \( \theta \), and you would like to tune those to match the
+data &amp;mdash; or see if, despite your best efforts, there are aspects of the
+data which your model just can't match.
+
+&lt;P&gt;Very often, you will find that your model is too complicated for you to
+appeal to any of the usual estimation methods
+of &lt;a href=&quot;statistics.html&quot;&gt;statistics&lt;/a&gt;.  Because you've been aiming for
+scientific adequacy rather than statistical tractability, it will often happen
+that there is no way to even calculate the likelihood of a given data
+set \( x_1, x_2, \ldots x_t \equiv x_1^t \) under
+parameters \( \theta \) in closed form, which would rule out even
+numerical likelihood maximization, to say nothing of Bayesian methods, should
+you be into them.  (For concreteness, I am writing as though the data were just
+a &lt;a href=&quot;time-series.html&quot;&gt;time series&lt;/a&gt;, possibly vector-valued, but the
+ideas adapt in the obvious way to spatial processes or more complicated
+formats.)  Yet you &lt;em&gt;can&lt;/em&gt; simulate; it seems like there should be some
+way of saying whether the simulations look like the data.
+
+&lt;P&gt;This is where indirect inference comes in, with what I think is a really
+brilliant idea.  Introduce a &lt;em&gt;new&lt;/em&gt; model, called the &quot;auxiliary model&quot;,
+which is mis-specified and typically not even generative, but
+is &lt;em&gt;easily&lt;/em&gt; fit to the data, and to the data alone.  (By that last I
+mean that you don't have to impute values for latent variables, etc., etc.,
+even though you might know those variables exist and are causally important.)
+The auxiliary model has its own parameter vector \( \beta \), with an
+estimator \( \hat{\beta} \).  These parameters describe aspects of the
+distribution of observables, and the idea of indirect inference is that we can
+estimate the generative parameters \( \theta \) by trying to
+match &lt;em&gt;those&lt;/em&gt; aspects of observations, by trying to match
+the &lt;em&gt;auxiliary&lt;/em&gt; parameters.
+
+&lt;P&gt;On the one side, start with the data \( x_1^t \) and get auxiliary parameter
+estimates \( \hat{\beta}(x_1^t) \equiv \hat{\beta}_t \).  On the other side,
+for each \( \theta \) we can generate a simulated realization \(
+\tilde{X}_1^t(\theta) \) of the same size (and shape, if applicable) as the
+data, leading to auxiliary estimates \( \hat{\beta}(\tilde{X}_1^t(\theta))
+\equiv \tilde{\beta}_t(\theta) \).  The indirect inference estimate \(
+\hat{\theta} \) is the value of \( \theta \) where \( \tilde{\beta}_t(\theta)
+\) comes closest to \( \hat{\beta}_t \).  More generally, we can introduce a
+(symmetric, positive-definite) matrix \( \mathbf{W} \) and minimize the
+quadratic form
+
+\[
+\left(\hat{\beta}_t - \tilde{\beta}_t(\theta)\right) \cdot \mathbf{W}
+\left(\hat{\beta}_t - \tilde{\beta}_t(\theta)\right)
+\]
+
+with the entries in the matrix chosen to give more or less relative weight to
+the different auxiliary parameters.
+
+&lt;P&gt;The remarkable thing about this is that it works, in the sense of giving
+consistent parameter estimates, under not too strong conditions.  Suppose that
+the data really are generated under some parameter value \( \theta_0 \); we'd
+like to see \( \hat{\theta} \rightarrow \theta_0 \).  (Estimating the
+pseudo-truth in a mis-specified model works similarly but is more complicated
+than I feel like going into right now.)  Sufficient conditions for this are
+that
+&lt;ol&gt;
+&lt;li&gt; the auxiliary estimates converge
+
+\[
+\tilde{\beta}_t(\theta) \rightarrow \beta(\theta)
+\]
+
+uniformly in \( \theta \), and
+
+&lt;li&gt; the function \( \beta(\theta) \) is invertible.
+&lt;/ol&gt;
+
+(Really, both properties just need to hold in some suitable domain \( \Theta \)
+which includes \( \theta_0 \).)
+
+&lt;P&gt;Basically, these mean that the set of auxiliary parameters have to be rich
+enough to characterize or distinguish the different values of the generative
+parameters, and we need to be able to consistently estimate the former.  This
+means we need at least as many auxiliary parameters as generative ones, so
+auxiliary models tend to be ones where it's easy to keep loading on parameters.
+(Adding too many auxiliary parameters does lead to loss of efficiency,
+however.)  If \( \beta(\theta) \) is also differentiable
+in \( \theta \), and some additional regularity conditions hold, then we
+even get asymptotic Gaussian errors, with the matrix of partial derivatives
+\( \partial \beta_i/\partial \theta_j \) playing a role like the Fisher
+information matrix.  &amp;mdash; I can't resist adding that the usual conditions
+quoted for the consistency of indirect inference are stronger, and that these
+come from a chapter in the dissertation of my student Linqiao Zhao.
+
+&lt;P&gt;I think this is a really, really powerful idea, and one which should be much
+more widely adopted by people working with simulation models.  In particular,
+one of my Cunning Plans is to make it work for &lt;a href=&quot;agent-based-modeling.html&quot;&gt;agent-based modeling&lt;/a&gt;, and especially for models of
+&lt;a href=&quot;social-networks.html&quot;&gt;social network formation&lt;/a&gt;.
+
+&lt;P&gt;A topic of particular interest to me is how to use non-parametric
+estimators, of regression or density curves say, as the auxiliary models, since
+then there is never any problem of having too few auxiliary parameters (though
+they might still be insensitive to the generative parameters, if one is looking
+the wrong curves.  Nickl and P&amp;ouml;tscher, below, have some initial results in
+this direction.
+
+&lt;P&gt;(&quot;Approximate Bayesian computation&quot; is a very similar idea, but
+where &lt;strike&gt;the plain truth of the evidence is corrupted by
+prejudice&lt;/strike&gt; a prior distribution is used to stabilize estimates, at some
+cost in sensitivity.  I need to learn more about it.)
+
+&lt;ul&gt;Recommended, big-picture:
+	&lt;li&gt;Mark C. Beaumont, &quot;Approximation Bayesian Computation
+in Evolution and Ecology&quot;, &lt;a href=&quot;http://dx.doi.org/10.1146/annurev-ecolsys-102209-144621&quot;&gt;&lt;cite&gt;Annual Review of Ecology and Systematics&lt;/cite&gt;
+&lt;strong&gt;41&lt;/strong&gt; (2010): 379--406&lt;/a&gt; [&lt;a href=&quot;http://www.annualreviews.org/doi/pdf/10.1146/annurev-ecolsys-102209-144621&quot;&gt;PDF preprint&lt;/a&gt; kindly
+provided to me by Prof. Beaumont]
+	&lt;li&gt;Christian Gouri&amp;eacute;roux and Alain Monfort, &lt;cite&gt;Simulation-Based Econometric Methods&lt;/cite&gt; [Review: &lt;a href=&quot;http://bactra.org/reviews/simulation-based-econometric-methods/&quot;&gt;By Indirection Find Direction Out&lt;/a&gt;]
+	&lt;li&gt;Christian Gouri&amp;eacute;roux, Alain Monfort and E. Renault,
+&quot;Indirect Inference&quot;, &lt;cite&gt;Journal of Applied Econometrics&lt;/cite&gt; &lt;strong&gt;8&lt;/strong&gt; (1993): S85--S118 [&lt;a href=&quot;http://www.jstor.org/pss/2285076&quot;&gt;JSTOR&lt;/a&gt;]
+	&lt;li&gt;A. A. Smith, &quot;Indirect Inference&quot;, in &lt;cite&gt;The New Palgrave
+Dictionary of Economics&lt;/cite&gt; 2nd edition
+[&lt;a href=&quot;http://www.econ.yale.edu/smith/palgrave7.pdf&quot;&gt;PDF preprint&lt;/a&gt;]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, close-ups:
+	&lt;li&gt;Ernesto Carrella, Richard M. Bailey and Jens Koed Madsen,
+&lt;a href=&quot;http://arxiv.org/abs/1807.01579&quot;&gt;arxiv:1807.01579&lt;/a&gt;
+	&lt;li&gt;Bruce E. Kendall, Stephen P. Ellner, Edward Mccauley, Simon
+N. Wood, Cheryl J. Briggs, William W. Murdoch and Peter Turchin &quot;Population
+Cycles in the Pine Looper Moth: Dynamical Tests of Mechanistic
+Hypotheses&quot;, &lt;Cite&gt;Ecological Monographs&lt;/cite&gt;
+&lt;strong&gt;75&lt;/strong&gt; (2005): 259--276
+[&lt;a href=&quot;http://www.eeb.cornell.edu/Ellner/pubs/CPDBupalusEcolMonog05.pdf&quot;&gt;PDF
+reprint&lt;/a&gt;.  I learned about indirect inference by hearing Prof. Ellner talk
+about this paper at the 2007 Montreal workshop on statistics for dynamical
+systems.]
+	&lt;li&gt;Richard Nickl, Benedikt M. P&amp;ouml;tscher, &quot;Efficient
+Simulation-Based Minimum Distance Estimation and Indirect
+Inference&quot;, &lt;a href=&quot;http://arxiv.org/abs/0908.0433&quot;&gt;arxiv:0908.0433&lt;/a&gt;
+	&lt;li&gt;Simon N. Wood, &quot;Statistical inference for noisy nonlinear ecological dynamic systems&quot;, &lt;a href=&quot;http://dx.doi.org/10.1038/nature09319&quot;&gt;&lt;cite&gt;Nature&lt;/cite&gt; &lt;strong&gt;466&lt;/strong&gt; (1102--1104)&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Modesty forbids me to recommend:
+	&lt;li&gt;The lecture on indirect inference in my &lt;a href=&quot;http://www.stat.cmu.edu/~cshalizi/462/syllabus.html&quot;&gt;complexity
+and statistics course&lt;/a&gt; (currently number 19)
+	&lt;/ul&gt;
+
+&lt;ul&gt;Pride compels me to recommend:
+	&lt;li&gt;Linqiao Zhao, &lt;cite&gt;A Model of Limit-Order Book Dynamics and a
+Consistent Estimation Procedure&lt;/cite&gt;, Ph.D. thesis, Statistics Department,
+Carnegie Mellon University, 2010
+[&lt;a href=&quot;http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.173.2067&amp;rep=rep1&amp;type=pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Chris P. Barnes, Sarah Filippi, Michael P.H. Stumpf, Thomas Thorne, &quot;Considerate Approaches to Achieving Sufficiency for ABC model selection&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1007/s11222-012-9335-7&quot;&gt;&lt;cite&gt;Statistics and Computing&lt;/cite&gt; &lt;strong&gt;22&lt;/strong&gt; (2012): 1181--1197&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1106.6281&quot;&gt;arxiv:1106.6281&lt;/a&gt;
+	&lt;li&gt;Johanna Bertl, Gregory Ewing, Carolin Kosiol, Andreas Futschik, &quot;Approximate Maximum Likelihood Estimation&quot;, &lt;a href=&quot;http://arxiv.org/abs/1507.04553&quot;&gt;arxiv:1507.04553&lt;/a&gt;
+	&lt;li&gt;Michael G. B. Blum, &quot;Approximate Bayesian Computation: A Nonparametric Perspective&quot;, &lt;a href=&quot;http://dx.doi.org/10.1198/jasa.2010.tm09448&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;105&lt;/strong&gt;
+(2010): 1178--1187&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0904.0635&quot;&gt;arxiv:0904.0635&lt;/a&gt;
+	&lt;li&gt;M. G. B. Blum, M. A. Nunes, D. Prangle, and S. A. Sisson, &quot;A Comparative Review of Dimension Reduction Methods in Approximate Bayesian Computation&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/12-STS406&quot;&gt;&lt;cite&gt;Statistical Science&lt;/cite&gt; &lt;strong&gt;28&lt;/strong&gt; (2013): 189--208&lt;/a&gt;
+	&lt;li&gt;Carles Bret&amp;oacute;, Daihai He, Edward L. Ionides, Aaron A. King, &quot;Time series analysis via mechanistic models&quot;, &lt;cite&gt;Annals of Applied Statistics&lt;/cite&gt; &lt;strong&gt;3&lt;/strong&gt; (2009): 319--348, &lt;a href=&quot;http://arxiv.org/abs/0802.0021&quot;&gt;arxiv:0802.0021&lt;/a&gt;
+	&lt;li&gt;Marianne Bruins, James A. Duffy, Michael P. Keane, Anthony A. Smith Jr, &quot;Generalized Indirect Inference for Discrete Choice Models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1507.06115&quot;&gt;arxiv:1507.06115&lt;/a&gt;
+	&lt;li&gt;Giovanni Luca Ciampaglia, &quot;A framework for the calibration of social simulation models&quot;, &lt;cite&gt;Advances in Complex Systems&lt;/cite&gt; accepted, &lt;a href=&quot;http://arxiv.org/abs/1305.3842&quot;&gt;arxiv:1305.3842&lt;/a&gt; [At last, somebody's doing this!!!]
+	&lt;li&gt;D. R. Cox and Christiana Kartsonaki, &quot;The fitting of complex parametric models&quot;, &lt;a href=&quot;http://dx.doi.org/10.1093/biomet/ass030&quot;&gt;&lt;citE&gt;Biometrika&lt;/cite&gt; &lt;strong&gt;99&lt;/strong&gt; (2012): 741--747&lt;/a&gt;
+	&lt;li&gt;Veronika Czellar and Elvezio Ronchetti, &quot;Accurate and robust tests for indirect inference&quot;, &lt;a href=&quot;http://dx.doi.org/10.1093/biomet/asq040&quot;&gt;&lt;cite&gt;Biometrika&lt;/cite&gt; &lt;strong&gt;97&lt;/strong&gt; (2010): 621--630&lt;/a&gt;
+	&lt;li&gt;Pierre Del Moral, Arnaud Doucet and Ajay Jasra, &quot;An Adaptive
+Sequential Monte Carlo Method for Approximate Bayesian Computation&quot;
+[&lt;a href=&quot;http://www.math.u-bordeaux.fr/~delmoral/delmoral_doucet_jasra_smcabc.pdf&quot;&gt;PDF
+preprint&lt;/a&gt;]
+	&lt;li&gt;Christopher C. Drovandi, Anthony N. Pettitt, Malcolm J. Faddy,
+&quot;Approximate Bayesian computation using indirect inference&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9876.2010.00747.x&quot;&gt;&lt;cite&gt;Journal of the Royal Statistical
+Society&lt;/cite&gt; C &lt;strong&gt;60&lt;/strong&gt; (2011): 317--337&lt;/a&gt;
+	&lt;li&gt;Christopher C. Drovandi, Anthony N. Pettitt, and Anthony Lee,
+&quot;Bayesian Indirect Inference Using a Parametric Auxiliary Model&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/14-STS498&quot;&gt;&lt;cite&gt;Statistical Science&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2015): 72--95&lt;/a&gt;
+	&lt;li&gt;Paul Fearnhead, Dennis Prangle, &quot;Constructing summary statistics for approximate Bayesian computation: semi-automatic approximate Bayesian computation&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9868.2011.01010.x&quot;&gt;&lt;cite&gt;Journal of the Royal Statistical Society&lt;/cite&gt; B &lt;Strong&gt;74&lt;/strong&gt; (2012): 419--474&lt;/a&gt;
+	&lt;li&gt;Jean-Jacques Forneron, Serena Ng, &quot;The ABC of Simulation Estimation with Auxiliary Statistics&quot;, &lt;a href=&quot;http://arxiv.org/abs/1501.01265&quot;&gt;arxiv:1501.01265&lt;/a&gt;
+	&lt;li&gt;Florian Gach, Benedikt M. P&amp;ouml;tscher, &quot;Non-Parametric Maximum Likelihood Density Estimation and Simulation-Based Minimum Distance Estimators&quot;, &lt;a href=&quot;http://arxiv.org/abs/1012.3851&quot;&gt;arxiv:1012.3851&lt;/a&gt;
+	&lt;li&gt;Mark Girolami, Anne-Marie Lyne, Heiko Strathmann, Daniel Simpson, Yves Atchade, &quot;Playing Russian Roulette with Intractable Likelihoods&quot;, &lt;a href=&quot;http://arxiv.org/abs/1306.4032&quot;&gt;arxiv:1306.4032&lt;/a&gt;
+	&lt;li&gt;Aude Grelaud, Christian Robert, Jean-Michel Marin, Francois Rodolphe, Jean-Francois Taly, &quot;ABC likelihood-freee methods for model choice in Gibbs random fields&quot;, &lt;a href=&quot;http://arxiv.org/abs/0807.2767&quot;&gt;arxiv:0807.2767&lt;/a&gt;
+	&lt;li&gt;Ajay Jasra, Nikolas Kantas, Elena Ehrlich, &quot;Approximate Inference for Observation Driven Time Series Models with Intractable Likelihoods&quot;, &lt;a href=&quot;http://arxiv.org/abs/1303.7318&quot;&gt;arxiv:1303.7318&lt;/a&gt;
+	&lt;li&gt;J.-M. Marin, N. Pillai, C. P. Robert, J. Rousseau, &quot;Relevant statistics for Bayesian model choice&quot;, &lt;a href=&quot;http://arxiv.org/abs/1110.4700&quot;&gt;arxiv:1110.4700&lt;/a&gt;
+	&lt;li&gt;Jean-Michel Marin, Pierre Pudlo, Christian P. Robert, Robin Ryder, &quot;Approximate Bayesian Computational methods&quot;, &lt;a href=&quot;http://arxiv.org/abs/1101.0955&quot;&gt;arxiv:1101.0955&lt;/a&gt;
+	&lt;li&gt;Umberto Picchini, &quot;Inference for SDE models via Approximate Bayesian Computation&quot;, &lt;a href=&quot;http://arxiv.org/abs/1204.5459&quot;&gt;arxiv:1204.5459&lt;/a&gt;
+	&lt;li&gt;Dennis Prangle, Paul Fearnhead, Murray P. Cox, Patrick J. Biggs, Nigel P. French, &quot;Semi-automatic selection of summary statistics for ABC model choice&quot;, &lt;a href=&quot;http://arxiv.org/abs/1302.5624&quot;&gt;arxiv:1302.5624&lt;/a&gt;
+	&lt;li&gt;Oliver Ratmann, Anton Camacho, Adam Meijer, G&amp;eacute; Donker, &quot;Statistical modelling of summary values leads to accurate Approximate Bayesian Computations&quot;, &lt;a href=&quot;http://arxiv.org/abs/1305.4283&quot;&gt;arxiv:1305.4283&lt;/a&gt; [Sounds a bit like what Wood does in his &lt;citE&gt;Nature&lt;/cite&gt; paper]
+	&lt;li&gt;Oliver Ratmann, Pierre Pudlo, Sylvia Richardson, Christian Robert, &quot;Monte Carlo algorithms for model assessment via conflicting summaries&quot;, &lt;a href=&quot;http://arxiv.org/abs/1106.5919&quot;&gt;arxiv:1106.5919&lt;/a&gt;
+	&lt;li&gt;F. J. Rubio, Adam M. Johansen, &quot;A Simple Approach to Maximum Intractable Likelihood Estimation&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/13-EJS819&quot;&gt;&lt;cite&gt;Electronic Journal of Statistics&lt;/cite&gt; &lt;strong&gt;7&lt;/strong&gt; (2013): 1632--1654&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1301.0463&quot;&gt;arxiv:1301.0463&lt;/a&gt;
+	&lt;li&gt;Guosheng Yin, Yanyuan Ma, Faming Liang, and Ying Yuan, &quot;Stochastic Generalized Method of Moments&quot;, &lt;a href=&quot;http://dx.doi.org/10.1198/jcgs.2011.09210&quot;&gt;&lt;cite&gt;Journal of
+Computational and Graphical Statistics&lt;/cite&gt; forthcoming (2011)&lt;/a&gt; [Fast stochastic optimization for GMM --- applicable to II as well?]
+	&lt;/ul&gt;
+
+&lt;hr&gt;
+&lt;em&gt;Previous versions&lt;/em&gt;: 2010-09-19 21:17
+</description>
+  </item>
+  </channel>
+</rss>

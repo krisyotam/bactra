@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Mori-Zwanzig Formalisms</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Mori-Zwanzig Formalisms</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 12 Apr 2025 22:33</i>
+<br><i><a href="faq.html#5.4">First version</a>: 1 May 2021 </i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder, or perhaps a confession of incompetence
+
+<P>This is an idea from statistical mechanics, which I understand in broad
+outline as follows.  We have a system obeying some sort of high-dimensional,
+microscopic dynamics, with state (say) \( X \) that evolves deterministically.
+(I'm most interested in the classical case, but of course quantum time
+evolution is deterministic too [between observations]), say with evolution
+semi-group \( \rho_t \), so \( X(t) = \rho_t X(0) \).  We also have a favored
+macroscopic observable, say \( M(t) = m(X(t)) = m \circ \rho_t X(0) \).  This
+is in general <em>not</em> a deterministic system at the level of the
+macroscopic variable \( M \).  Mori-Zwanzig is a formalism getting an
+autonomous <em>stochastic</em> dynamical system for the \( M \) level, as a
+deterministic function of the history of \( M \) plus noise from the
+"unresolved" microscopic degrees of freedom.  The classic examples lead to
+first-order <a href="stoch-diff-eqs.html">stochastic differential equations</a>
+for \( M \), i.e., \( \frac{dM}{dt} = a M(t) + b \xi(t) \) where \( \xi(t) \)
+is white noise.  (Or, really, \( dM = a M(t) dt + b d\xi \) to appease the
+stochastic-calculus gods....)
+
+<P>I can follow derivations about Mori-Zwanzig when I read them, but
+something's missing in my understanding, because I can <em>only</em> follow the
+derivations.  My hope in writing this notebook, and collecting these things to
+read, is that if I immerse myself in it enough, it will eventually click for
+me.  At that point, presumably, I'll get how much of it really
+involves <em>physics</em>, and how much would work for any dynamical system, or
+even any <a href="stochastic-process.html">stochastic processes</a>.
+
+<ul>Specific questions:
+	<li>How does this relate to the old Volterra / <a href="wiener.html">Wiener</a> theory of nonlinear systems, where we extract successively higher-order kernels to represent memory effects?
+	<li>How does this relate to the De Roeck / Maes / Netocny results linking autonomous evolution of macroscopic variables to Boltzmann style
+H-theorems for those variables?  (See under <a href="noneq-sm.html">nonequilibrium statistical mechanics</a>.)
+	</ul>	
+
+<ul>See also:
+	<li><a href="emergent-properties.html">Emergent Properties</a>
+	<li><a href="fluctuation-response.html">Fluctuation-Response Relations</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="micro-macro.html">Macroscopic Consequences of Microscopic Interactions</a>
+	<li><a href="noneq-sm.html">Nonequilibrium Statistical Mechanics</a>
+	</ul>
+
+
+<ul>Recommended (with thanks to Nick Watkins for recommendations):
+	<li>Alexandre J. Chorin and Ole H. Hald, <a href="https://doi.org/10.1007/978-1-4614-6980-3"><cite>Stochastic Tools in Mathematics and Science</cite></a> [That link is to a later edition than the one I read in 2006...]
+	<li>Philip Pechukas, "Generalized Langevin Equation of Mori and Kubo", <a href="https://doi.org/10.1103/PhysRev.164.174"><cite>Physical Review</cite> <strong>164</strong> (1967): 174--175</a> [Showing that the form of the stochastic differential equation one gets from the M-Z formalism follows from assuming (i) stationarity and (ii) the mean-square differentiability of what I called \( M(t) \), without needing any appeals to physical or mechanical considerations.  In fact, the way Pechukas does the derivation makes me think this is yet another iteration of the <a href="optimal-linear-prediction.html">optimal linear prediction</a> machinery, though I should check that carefully.]
+	</ul>
+
+
+<ul>To read (with further thanks to Nick Watkins):
+	<li>Ricardo Buitrago Ruiz, Tanya Marwah, Albert Gu, Andrej Risteski, "On the Benefits of Memory for Modeling Time-Dependent PDEs", <a href="http://arxiv.org/abs/2409.02313">arxiv:2409.02313</a>
+	<li>Shin-Ho Chung and Michael Roper, "Generalized Langevin Equation: An Introductory Review for Biophysicists", <a href="https://doi.org/10.1142/S1793048019300019"><cite>Biophysical Reviews and Letters</cite> <strong>14</strong> (2019): 171--196</a>
+	<li>Gerhard Jung, Friederike Schmid, "Fluctuation-Dissipation Relations Far from Equilibrium: A Case Study", <a href="http://arxiv.org/abs/2106.00818">arxiv:2106.00818</a>
+	<li>Yen Ting Lin, Yifeng Tian, Daniel Livescu, Marian Anghel, "Data-driven learning for the Mori--Zwanzig formalism: a generalization of the Koopman learning framework", <a href="http://arxiv.org/abs/2101.05873">arxiv:2101.05873</a>
+	<li>E. A. J. F. Peters, "Projection-operator formalism and coarse-graining", <a href="http://arxiv.org/abs/0810.2894">arxiv:0810.2894</a>
+	<li>Michael te Vrugt, Sabine Hossenfelder, Raphael Wittkowski, "Mori-Zwanzig formalism for <a href="astrophysics.html">general relativity</a>: a new approach to the averaging problem", <a href="http://arxiv.org/abs/2107.11497">arxiv:2107.11497</a>
+	<li>Nicholas W. Watkins, Raphael Calel, Sandra C. Chapman, Aleksei Chechkin, Rainer Klages, and David A. Stainforth, "The challenge of non-Markovian energy balance models in climate", <a href="https://doi.org/10.1063/5.0187815"><cite>Chaos</cite> <strong>34</strong> (2024): 072105</a>
+	<li>Jeroen Wouters, Valerio Lucarini, "Multi-level Dynamical Systems: Connecting the Ruelle Response Theory and the Mori-Zwanzig Approach",
+<a href="https://doi.org/10.1007/s10955-013-0726-8"><cite>Journal of Statistical Physics</cite> <strong>151</strong> (2013): 850--860</a>, <a href="http://arxiv.org/abs/1208.3080">arxiv:1208.3080</a>
+	<li>Yuanran Zhu, Huan Lei, "Effective Mori-Zwanzig equation for the reduced-order modeling of stochastic systems", <a href="http://arxiv.org/abs/2102.01377">arxiv:2102.01377</a>
+	<li>Robert Zwanzig, <cite>Nonequilibrium Statistical Mechanics</cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/mori-zwanzig.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/mori-zwanzig.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Dynamic Stochastic General Equilibrium Models in Macroeconomics (DSGEs)</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Dynamic Stochastic General Equilibrium Models in Macroeconomics (DSGEs)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 15 March 2010</i>
+
+<hr>
+
+<P>
+
+
+<P>Pretend that the national economy consists of a single person, the
+"representative agent".  This agent owns all the goods, especially all the
+capital goods, and does all the work in the economy.  The agent is greedy for
+material consumption, and lazy.  To consume, which it likes, it must produce,
+which is a matter of indifference, except that to produce it must work, which
+it dislikes.  If it produces more now than it consumes, it can save the
+difference as capital goods, which make its future labor more productive.
+There are also shocks to "technology", i.e., to how effectively it can use
+capital to turn labor into consumption goods; rather bizarrely, these shocks
+are both negative and positive, which means that it regularly forgets
+productive technologies, and not because better replacements have come along.
+
+<P>In addition to being greedy and lazy, the agent is is determined to act now
+so as to maximize not present utility, but the discounted future stream of
+utility at all times (since it is also immortal).  Fortunately, it is
+incredibly foresighted, and knows the exact distribution of future shocks to
+technology.  (This distribution is not changed by anything the agent does; or,
+if you like, it always acts in such a way that its expectations are exactly
+fulfilled.)  Possessing unlimited cognitive resources, it is easy for the agent
+to solve the resulting <a href="sequential-decisions.html">dynamic programming
+problem</a> optimally.  This will not lead to a smooth pattern of production,
+investment and consumption; if, for instance, there is a big negative shock to
+technology, and shocks are persistent, it becomes rational to slack off now,
+and enjoy leisure; extra work will be more rewarded later when the agent will
+have remembered how to do stuff.  These fluctuations are, supposedly, the
+fluctuations of the macroeconomy, the business cycle.
+
+<P>I have sketched this sort of model in a deliberately hostile way, because I
+think such things are remarkably silly.  But many very eminent economists
+regard them very highly indeed.  Mostly I think this reflects badly on the
+discipline of macroeconomics, but it does raise some interesting technical
+problems, like:
+	<ul>
+	<li>How do people evaluate the fit of these models?
+	<li>Do those evaluation methods make any sense?
+	<li>How many of the parameters of these models are actually identifiable?
+	<li>How much data would it take to estimate one of these models to a given degree of precision?
+	<li>How much data would it take to detect that one of these models was wrong?
+	<li>How well would these models fit in-sample if they were wrong about the structure of the economy?
+	</ul>
+
+<P>(You might well ask "where is the equilibrium, let alone the general
+equilibrium, in a model with one agent and no trade?"  You might very well ask
+that.)
+
+<P>See also:
+	<a href="mean-field-games-and-control.html">Mean-Field Games and Mean-Field Control</a> [for a very under-baked speculation]
+
+<ul>Recommended, examples and textbooks:
+	<li>Bent Jesper Christensen and Nicholas M. Kiefer, <cite>Economic
+Modeling and Inference</cite> [Review: <a href="../reviews/christensen-kiefer/">An Optimal Path to a Dead End</a>.]
+	<li>David N. DeJong and Chetan Dave, <cite>Structural
+Macroeconometrics</cite> [<a href="../weblog/algae-2011-01.html#dave-and-dave">Review</a>]
+	<li>Finn E. Kydland and Edward C. Prescott, "Time to Build and
+Aggregate Fluctuations", <cite>Econometrica</cite> <strong>50</strong>
+(1982): 1345--1370 [<a href="http://www.jstor.org/stable/1913386">JSTOR</a>.  Pretty much the origins of the approach, and of "real business cycle theory".]
+	<li>Frank Smets and Rafael Wouters, "Shocks and Frictions in US
+Business Cycles: A Bayesian DSGE Approach", <cite>American Economic
+Review</cite> <strong>97</strong> (2007): 586--606 [Perhaps the best-regarded
+current DSGE of the US
+economy.  <a href="http://ideas.repec.org/p/ecb/ecbwps/20070722.html">Preprint
+version</a>]
+	</ul>
+
+<ul>Recommended, statistical aspects (in addition to the books by Christen and Kiefer, and by DeJong and Dave):
+	<li>Jean Boivin and Marc P. Giannoni, "DSGE Models in a Data-Rich Environment", <a href="https://www.nber.org/papers/w12772">NBER working paper 12772</a>
+	<li>Fabio Canova and Luca Sala, "Back to square one: identification issues in DSGE models" [<a href="http://www.econ.upf.edu/docs/papers/downloads/927.pdf">PDF preprint</a>]
+	<li>Marco Del Negro, Frank Schorfheie, Frank Smets and Rafael
+Wouters, "On the Fit of New Keynesian Models", <a href="http://dx.doi.org/10.1198/073500107000000016"><cite>Journal of Business and Economic Statistics</cite> <strong>25</strong> (2007): 123--162</a> [Including discussion and reply]
+	<li>Rochelle M. Edge and Refet S. Gurkaynak, "How Useful are Estimated
+DSGE Model Forecasts?", <a href="http://papers.ssrn.com/sol3/papers.cfm?abstract_id=1810075">ssrn/1810075</a> [Recommended for actually
+going through the exercise of comparing out-of-sample forecasts, and including
+simple baseline models.  But the methodological ideas here are suspect. It is
+true that there is not much to predict about an in-control system, and what is
+happening is largely random and so unpredictable, so that even the true model
+would show low forecasting ability. The question however is why we are supposed
+to think that the DSGE <em>does</em> give us good information about
+counterfactuals.  If you could show that it had much better predictive
+performance than baselines like constants or random walks
+during <em>out-of-control</em> periods, that would be something; but they
+don't.]
+	<li>Lars Peter Hansen and James J. Heckman, "The Empirical
+Foundations of Calibration", <cite>Journal of Economic Perspectives</cite>
+<strong>10</strong> (1996): 87--104</a> [Or, rather, the lack thereof.
+<a href="http://www.jstor.org/stable/2138285">JSTOR</a>]
+	<li>Katarina Juselius and Massimo Franchi, "Taking a DSGE Model to the
+Data
+Meaningfully", <a href="http://dx.doi.org/10.5018/economics-ejournal.ja.2007-4"><cite>Economics</cite> <strong>1</strong>
+(2007): 4</a> [There are places where Juselius and Franchi write as though a
+VAR, or co-integrated VAR, were automatically
+a <a href="sufficienct-statistics.html">sufficient statistic</a> for any time
+series.  This I think is mere minor carelessness; the general strategy here, of
+seeing what implications the generative model has for phenomenological models,
+and testing those implications, is quite sound (it's obviously close
+to <a href="indirect-inference.html">indirect inference</a>).  It is
+particularly interesting to try to translate <em>specific</em> pieces of the
+generative model to specific observable hypotheses.  --- The fact that the
+DSGE model is a miserable failure at matching the data is, of course, just a
+bonus.]
+	<li>Ivana Komunjer and Serena Ng, "Dynamic Identification of
+DSGE Models", <a href="https://doi.org/10.3982/ECTA8916"><cite>Econometrica</cite> <strong>79</strong> (2011): 1995--2032</a>  [Reprint, supplemental material, etc., available <a href="http://ivana.georgetown.domains/respaper.htm">via</a> Prof. Komunjer]
+	<li>Karl Naumann-Woleske, Max Sina Knicker, Michael Benzaquen, Jean-Philippe Bouchaud, "Exploration of the Parameter Space in Macroeconomic Agent-Based Models", <a href="http://arxiv.org/abs/2111.08654">arxiv:2111.08654</a>
+	<li>Mark Watson, "Measures of Fit for Calibrated Models", <cite>Journal
+of Political Economy</cite> <strong>101</strong> (1993): 1011--1041
+	</ul>
+
+<ul>Recommended, criticisms:
+	<li>Willem Buiter, <a href="http://blogs.ft.com/maverecon/2009/03/the-unfortunate-uselessness-of-most-state-of-the-art-academic-monetary-economics/">"The unfortunate uselessness of most `state of the art' academic monetary economics", <cite>Financial Times</cite> 3 March 2009</a> [The point about needing to <em>impose</em> the transversality condition is particularly interesting]
+	<li>Ricardo J. Caballero, "Macroeconomics after the Crisis: Time to Deal with the Pretense-of-Knowledge Syndrome", <a href="http://ssrn.com/abstract=1683617">SSRN/1683617</a>
+	<li>David Colander,  Peter Howitt, Alan Kirman, Axel Leijonhufvud and Perry Mehrling, "Beyond DSGE Models: Towards an Empirically-Based Macroeconomics"
+[<a href="http://www.aeaweb.org/annual_mtg_papers/2008/2008_545.pdf">PDF preprint</a>]
+	<li>Kevin D. Hoover, "Reductionism in Economics: Intentionality and Eschatological Justification in the Microfoundations of Macroeconomics" [<a href="http://public.econ.duke.edu/~kdh9/Source%20Materials/Research/Reductionism-Economics14May2015.pdf">PDF preprint via Prof. Hoover</a>]
+	<li>Matthew O. Jackson and Leeat Yariv, "The Non-Existence of
+Representative
+Agents", <a href="http://dx.doi.org/10.2139/ssrn.2684776">ssrn/2684776</a>
+(2017)
+[Showing that the conditions needed to aggregate utility functions into a utility function <em>of the same form</em> rule out all commonly used specifications]
+	<li>Alan Kirman, "Whom or What Does the Representative Individual
+Represent?", <cite>Journal of Economic Perspectives</cite> <strong>6</strong>
+(1992): 117--136
+[Answer: No one and nothing; accordingly it "deserves to be buried".  <a href="http://www.jstor.org/pss/2138411">JSTOR</a>]
+	<li><a href="http://artsci.wustl.edu/~morley/Main/Home.html">James Morley</a>, "The Emperor Has No Clothes", <cite>Macro Focus</cite> <strong>5:2</strong> (March 2010) [<a href="http://artsci.wustl.edu/~morley/emperor.pdf">PDF</a>]
+	<li>Paul Romer, "The Trouble with Macroeconomics", 2016 [<a href="https://paulromer.net/the-trouble-with-macro/WP-Trouble.pdf">Preprint via Prof. Romer</a>.  Not sure if this was ever formally published, though some people cite it as "forthcoming".]
+	<li>Robert Solow, "The State of
+Macroeconomics", <a href="http://dx.doi.org/10.1257/jep.22.1.243"><cite>Journal
+of Economic Perspectives</cite> <strong>22</strong> (2008): 243--249</a> ["the
+claim that `modern macro' somehow has the special virtue of following the
+principles of economic theory is tendentious and misleading... The other
+possible defense of modern macro is that, however special it may seem, it is
+justified empirically. This too strikes me as a delusion."]
+	<li>Lawrence H. Summers, "Some Skeptical Observations on
+Real Business Cycle Theory" [1986; <a href="http://www.minneapolisfed.org/research/QR/QR1043.pdf">PDF</a>]
+	</ul>
+
+<ul>Recommended, miscellaneous:
+	<li>James K. Galbraith, Olivier Giovanni and Ann J. Russo, "The
+Fed's <i>Real</i> Reaction Function: Monetary Policy, Inflation, Unemployment,
+Inequality &mdash; and Presidential Politics" [Not directly about DSGEs, but
+since so many of them incorporate some version of the Taylor rule, it amuses me
+to think about writing one using this
+instead.  <a href="http://utip.gov.utexas.edu/">University of Texas Inequality
+Project</a> <a href="http://utip.gov.utexas.edu/papers/utip_42.pdf">working
+paper 42</a>, 2007]
+	<li>Herbert  Gintis, "The Dynamics of General Equilibrium",
+<cite>The Economic Journal</cite> <strong>117</strong> (2007): 1280--1309
+[<a href="http://www.umass.edu/preferen/gintis/General%20Equilibrium.pdf">PDF reprint</a> courtesy of Prof. Gintis]
+	<li>Robert J. Gordon, "Is Modern Macro or 1978-era Macro More Relevant to the Understanding of the Current Economic Crisis?" [<a href="http://faculty-web.at.northwestern.edu/economics/gordon/GRU_Combined_090909.pdf">PDF preprint via Prof. Gordon</a>]
+	<li>Aapo Hyv&auml;rinen, Kun Zhang, Shohei Shimizu, Patrik O. Hoyer, "Estimation of a Structural Vector Autoregression Model Using Non-Gaussianity", <a href="http://jmlr.csail.mit.edu/papers/v11/hyvarinen10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> 
+(2010): 1709--1731</a>
+	<li>James Morley and Jeremy Piger, "The Asymmetric Business Cycle",
+<a href="http://dx.doi.org/10.1162/REST_a_00169"><cite>The Review of Economics and Statistics</cite> <strong>94</strong> (2012): 208--221</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Daniel J. McDonald and CRS, "Empirical Macroeconomics and DSGE Modeling in Statistical Perspective", <a href="http://arxiv.org/abs/2210.16224">arxiv:2210.16224</a>
+	</ul>
+
+<ul>To read:
+	<li>Roger Backhouse and Mauro Boianovsky, <cite><a href="http://cambridge.org/9781107023192">Transforming Modern Macroeconomics: Exploring Disequilibrium Microfoundations, 1956--2003</a></cite>
+	<li>David Colander (ed.), <cite><a href="http://cambridge.org/9780521684200">Post Walrasian Macroeconomics: Beyond the Dynamic Stochastic General Equilibrium Model</a></cite>
+	<li>Olivier Coibion and Yuriy Gorodnichenko, "Strategic Interaction among Heterogeneous Price-Setters in an Estimated DSGE Model", <a href="http://dx.doi.org/10.1162/REST_a_00102"><cite>The Review of Economics and Statistics</cite> <strong>93</strong> (2011): 920--940</a>
+	<li>Pedro Garcia Duarte and Kevin D. Hoover, "Observing Shocks", 
+<a href="http://ssrn.com/abstract=1840705">ssrn/1840705</a>
+	<li>Ray C. Fair, <cite><a href="https://doi-org.cmu.idm.oclc.org/10.4159/9780674036635">Estimating How the Macroeconomy Works</a></cite> [Fair is a thought-provoking but not-always-reliable author (<a href="https://doi.org/10.1002/jae.777">cf.</a>), so this book falls into the category my mother used to call "to be shot after a fair trial"...]
+	<li>Roger E. A. Farmer, <cite><a href="http://www.oup.com/us/catalog/general/subject/Economics/Labor/?view=usa&ci=9780195397901">Expectations, Employment and Prices</a></cite>
+	<li>George McCandless, <cite><a href="https://doi-org.cmu.idm.oclc.org/10.4159/9780674033788">The ABCs of RBCs: An Introduction to Dynamic Macroeconomic Models</a></cite>
+	<li>Zhongjun Qu, "A Composite Likelihood Framework for Analyzing Singular DSGE Models", <a href="https://doi.org/10.1162/rest_a_00718"><cite>The Review of Economics and Statistics<cite> <strong>100</strong> (2018): 916--932</a>
+	<li>Lance Taylor, <cite><a href="http://www.hup.harvard.edu/catalog.php?isbn=9780674050464">Maynard's Revenge: The Collapse of Free Market Macroeconomics</a></cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/dsges.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/dsges.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

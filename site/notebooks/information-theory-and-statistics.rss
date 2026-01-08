@@ -1,0 +1,398 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Information Theory and Large Deviations in the Foundations of Statistics</title>
+    <link>http://bactra.org/notebooks/2024/12/08#information-theory-and-statistics</link>
+    <description>
+&lt;P&gt;These are three subjects which matter to me, and I'm &lt;em&gt;especially&lt;/em&gt;
+interested in their interconnections.  Of course, lots of people are convinced
+that there are profound connections between information theory and statistics,
+but I tend to think that the most popular flavor of this, the maximum entropy
+principle, is &lt;a href=&quot;max-ent.html&quot;&gt;deeply misguided&lt;/a&gt;.  (&quot;CRS disdains his
+elders and betters, details at 11.&quot;)  I will, in the usual way, use this
+notebook to record useful references, things I want to read, etc., but I also
+can't resist sketching some of what, in my supremely arrogant opinion, is the
+the &lt;em&gt;right&lt;/em&gt; way to think about how these subjects are linked.
+Specifically: statistics relies on large deviations properties, which are
+naturally expressed information-theoretically.
+
+&lt;h4&gt;Estimating Distributions, Sanov's Theorem, and Relative Entropy; or, You Can Observe a Lot Just By Looking&lt;/h4&gt;
+
+
+&lt;P&gt;What &lt;a href=&quot;http://bactra.org/reviews/pitman-basic-theory/&quot;&gt;Pitman&lt;/a&gt;
+calls the &quot;fundamental theorem of statistics&quot; is the &lt;strong&gt;Glivenko-Cantelli
+Theorem&lt;/strong&gt;, the assertion that the empirical distribution function
+converges on the true distribution function.  Let's define some terms.  \( X_1,
+X_2, \ldots X_n, \ldots \) are a sequence of random variables, independent and
+distributed according to some common probability measure \( P \) on the space
+\( \mathcal{X} \).  The empirical measure \( \hat{P}_n \) of a set \( A \) is
+\[
+\hat{P}_n(A) \equiv \frac{1}{n}\sum_{i=1}^{n}{\mathbf{1}_{A}(X_i)}
+\]
+or, using the Dirac delta function,
+\[
+\hat{P}_n \equiv \frac{1}{n}\sum_{i=1}^{n}{\delta_{X_i}}
+\]
+For one-dimensional variables, consider sets \( A = (-\infty,a] \).  The
+Glivenko-Cantelli theorem asserts that, as \( n\rightarrow \infty \),
+\[
+\sup_{a}{\left| \hat{P}_n(A) - P(A) \right|} \rightarrow 0
+\]
+\( P \)-almost surely.  So as we get more and more data, the sample frequencies
+match the probability of all such one-sided intervals arbitrarily closely.
+From this, it follows that the sample frequency of any interval matches the
+probability arbitrarily closely, and so the expectation value of any reasonable
+test function matches arbitrarily closely.  In a phrase, \( \hat{P}_n \)
+converges in distribution on \( P \), almost surely.  This result extends
+straight-forwardly to any finite-dimensional space.
+
+&lt;P&gt;How quickly does it converge?  Here we need to appeal
+to &lt;a href=&quot;large-deviations.html&quot;&gt;large deviations&lt;/a&gt; theory, and
+specifically to a result called &lt;strong&gt;Sanov's theorem&lt;/strong&gt;.  Let's start
+with a &lt;strike&gt;lie told to children&lt;/strike&gt; rough sketch.  What is the
+probability that \( \hat{P}_n \) is close to any particular probability measure
+\( Q \)?  Sanov's theorem says that, what \( n \) is large,
+\[
+\Pr{\left( \hat{P}_n \approx Q \right)} \approx \exp{\left\{-nD(Q \| P)\right\}}
+\]
+where \( D(Q \| P) \) is the &lt;strong&gt;relative entropy&lt;/strong&gt;
+or &lt;strong&gt;Kullback-Leibler divergence&lt;/strong&gt;, and probability is taken under
+the actual distribution of the \( X_i \), i.e., under \( P \).  When the space
+\( X \) takes values in is discrete, this is just the average log-likelihood
+ratio,
+\[
+D(Q \| P) = \sum_{x}{Q(x) \log{\frac{Q(x)}{P(x)}}}
+\]
+with the understanding that \( 0\log{0} = 0 \).  (Use L'Hopital's rule if you
+don't believe that.) 
+
+&lt;P&gt;(Why is this the right rate function?  Having told a lie to children, my
+logical inhibitions are already relaxed, so I will be
+utterly &lt;strike&gt;fallacious&lt;/strike&gt; heuristic.  What is the probability that \(
+\hat{P} \approx Q \), for any given distribution \( Q \)?  We'll make the
+sample space discrete and finite, so every distribution is
+really some multinomial.  When \( X_1, \ldots X_n \) are of &quot;type \( Q \)&quot;,
+meaning that \( \hat{P}_n \approx Q \), the number of \( t \) with \( X_t = x \) must be \( \approx n Q(x) \) for each \( x \in \mathcal{X} \).
+By
+elementary combinatorics, the number of length-\( n \) samples of type \( Q \) 
+is \( \frac{n!}{\prod_{x \in \mathcal{X}}{(nQ(x))!}} \).  (Notice that the generating
+probability distribution \( P \) doesn't matter here.  Also notice that I'm
+blithely pretending \( nQ(x) \) is an integer; like I said, this is heuristic.)  The probability
+of the generating distribution \( P \) producing any one \( Q \) type sample
+is \( \prod_{x \in \mathcal{X}}{P(x)^{nQ(x)}} \), by the IID assumption.  So
+\[
+\begin{eqnarray}
+\Pr(\hat{P}_n \approx Q) &amp; = &amp; n! \prod_{x \in \mathcal{X}}{\frac{P(x)^{nQ(x)}}{(nQ(x))!}}\\
+\frac{1}{n}\log{\Pr(\hat{P}_n \approx Q)} &amp; = &amp; \frac{1}{n}\left(\log{(n!)} + \sum_{x\in\mathcal{X}}{n Q(x)\log{P(x)} - \log{(nQ(x))!}}\right)\\
+&amp; \approx &amp; \log{n} + \sum_{x \in \mathcal{X}}{Q(x)\log{P(x)} - Q(x)\log{(nQ(x))}}\\
+&amp; = &amp; \log{n} + \sum_{x \in \mathcal{X}}{Q(x)\log{(P(x))} - Q(x)\log{n} - Q(x)\log{Q(x)}}\\
+&amp; = &amp; \sum_{x \in \mathcal{X}}{Q(x)\log{\frac{P(x)}{Q(x)}}}\\
+&amp; = &amp; - D(Q\|P)
+\end{eqnarray}
+\]
+using Stirling's approximation, \( \log{n!} \approx n\log{n} \), and the fact that
+\( Q \) is a probability distribution, so \( \sum_{x \in \mathcal{X}}{Q(x)\log{n}} = \log{n} \).
+Remarkably enough, this &lt;strike&gt;tissue
+of fallacies&lt;/strike&gt; heuristic sketch can be made completely rigorous, even
+for continuous distributions [e.g., by a sequences of successively refined
+discretizations of the continuous space].)
+
+&lt;P&gt;Ordinarily, in information theory, if the data comes from \( P \) and we
+consider using the wrong distribution \( Q \), the penalty we pay for coding is
+\( D(P \| Q ) \), which is the other way around.  But we can understand why the
+measures should be flipped here.  If \( Q(x) = 0, P(x) &gt; 0 \) for some \( x \),
+nothing special happens, that particular \( x \) just drops out of the sum.
+But if \( Q(x) &gt; 0, P(x) = 0 \) for some \( x \), then \( D(Q\|P) = \infty \).
+Said in words, if \( Q \) merely gives zero probability to some values that \( P
+\) allows, it becomes exponentially unlikely that a large sample looks like \(
+Q \).  But if \( Q \) gives positive probability to a value that \( P \)
+forbids, there is absolutely no chance that any sample looks like \( Q \).
+
+&lt;P&gt;When \(0 &lt; D(Q \| P) &lt; \infty\), Sanov's theorem tells us that the
+probability of getting a sample that looks like \( Q \) when drawing data from
+\( P \) is exponentially small.  If \( D(Q \| P) = 0 \), then the probability
+if getting samples like \( Q \) is decaying sub-exponentially if at all, but
+one can show that \( D(Q \| P) = 0 \Leftrightarrow Q = P \), so that
+probability is actually tending towards 1.
+
+&lt;P&gt;I said that my statement of Sanov's theorem was rough.  A more precise
+statement is that, as \( n \rightarrow \infty \),
+
+\[
+-\frac{1}{n}\log{\Pr{\left(\hat{P}_n \in B\right)}} \rightarrow \inf_{Q \in
+B}{D(Q \| P)}
+\]
+
+where now \( B \) is some set of probability measures.  The relative entropy is
+the &lt;strong&gt;rate function&lt;/strong&gt;, giving the rate at which the probability of
+a large deviation from the expected behavior goes to zero.  One way to read the
+\( \inf \) is is to say that the probability of the sample being in some &quot;bad&quot;
+set \( B \) is dominated by the least-bad distribution in the set --- &quot;if an
+improbable event happens, it tends to happen in the least-improbable way&quot;.
+
+&lt;P&gt;If \( X \) is continuous, then we could use the probability density to
+define the divergence,
+
+\[
+D(Q\|P) = \int_{x}{q(x) \log{\frac{q(x)}{p(x)}} dx}
+\]
+
+&lt;P&gt;In yet more general cases, we fall back on measure theory, and use the Radon-Nikodym derivative,
+
+\[
+D(Q\|P) = \int{\log{\frac{dQ}{dP}(x)}dQ(x)}
+\]
+
+which reduces to the two earlier formulas in the special cases.  We can still
+read Sanov's theorem as above.
+
+&lt;P&gt;(Strictly speaking, I should really distinguish between the probability of
+\( \hat{P}_n \) of being in the closure of \( B \) and the probability of its
+being in the interior, and between \( \limsup \) and \( \liminf \) of the
+rates, but those details are not important for the present purposes.)
+
+&lt;P&gt;Recall that we wanted to know how quickly the empirical distribution \(
+\hat{P}_n \) converges to the true distribution \( P \).  Fix some neighborhood
+\( N_{\epsilon} \) of \( P \), with whatever way you like of gauging how far
+apart two distributions.  Then we have
+
+\[
+-\frac{1}{n}\log{\Pr{\left( \hat{P}_n \not\in N_{\epsilon} \right)}} \rightarrow \inf_{Q \not\in N_{\epsilon}}{D(Q \| P)}
+\]
+
+That infimum will be some increasing function of \( \epsilon \), say \(
+r(\epsilon) \).  [If we measure the distance between probability measures in
+total variation, it's \( O(\epsilon^2) \).]  So, roughly speaking, the
+probability of being more than \( \epsilon \) away from the truth is about \(
+\exp{\left\{ -nr(\epsilon) \right\}} \), neither more nor less.  (It's
+exponentially small, but &lt;em&gt;only&lt;/em&gt; exponentially small.)  More formally,
+Sanov's theorem gives matching upper &lt;em&gt;and lower&lt;/em&gt; bounds on the
+asymptotic large deviations probability.
+
+&lt;h4&gt;Hypothesis Testing, the Neyman-Pearson Lemma, and Relative Entropy&lt;/h4&gt;
+
+&lt;P&gt;Sanov's theorem thus tells us something about the efficacy of estimating a
+distribution by just sitting and counting.  It can also tell us about
+hypothesis testing.  We take the most basic possible hypothesis testing
+problem, of distinguishing between a null distribution \( P_0 \) and an
+alternative distribution \( P_1 \).  We know, from
+the &lt;a href=&quot;http://bactra.org/weblog/630.html&quot;&gt;Neyman-Pearson lemma&lt;/a&gt;, that
+the optimal test is a likelihood-ratio test: say &quot;1&quot; when
+\[
+\Lambda_n = \frac{1}{n}\sum_{i=1}^{n}{\log{\frac{p_1(x_i)}{p_0(x_i)}}}
+\]
+is above some threshold \( t_n \), and say &quot;0&quot; when it's below.  The value of
+this threshold is usually picked to enforce a desired false-alarm rate \(
+\alpha \), i.e., &lt;a href=&quot;http://bactra.org/weblog/630.html&quot;&gt;it is the shadow price of power at a certain sample size&lt;/a&gt;.
+
+&lt;P&gt;There are two error probabilities here: the probability of saying &quot;1&quot; under
+\( P_0 \), and the probability of saying &quot;0&quot; under \( P_1 \).  The first, the
+false-alarm rate, is controlled by fixing \( t \). 
+
+&lt;P&gt;Since the log likelihood ratio is a function of the sample, we can write it in terms of the empirical distribution:
+\[
+\Lambda_n = \mathbf{E}_{\hat{P}_n}\left[ \log{\frac{p_1(X)}{p_0(X)}} \right]
+\]
+
+&lt;P&gt;Saying that \( \Lambda_n &lt; t_n \) is thus equivalent to saying that \(
+\hat{P}_n \in B(t_n) \), for some set of distributions \( B(t_n) \).  Enforcing
+the constraint on the false alarm probability means that
+\[
+\Pr_{P_0}{\left( \hat{P}_n \in B(t_n) \right)} = 1-\alpha
+\]
+At the same time, again by Sanov's theorem, the probability, under \( P_0 \),
+that \( -\Lambda_n \not \in (D(P_0\|P_1) - \epsilon, D(P_0\|P_1) + \epsilon) \)
+is going to zero exponentially fast in \( n \).  So it must be the case that \(
+t_n \rightarrow -D(P_0\|P_1) \).
+
+&lt;P&gt;Now what about those miss (type II error) probabilities?  This is when the
+test should say &quot;1&quot; but says instead &quot;0&quot;.
+\[
+\beta_n = \Pr_{P_1}{\left( \hat{P}_n \in B(t_n) \right)}
+\]
+So, using Sanov again,
+\[
+-\frac{1}{n}\log{\beta_n} = \frac{1}{n}\log{\Pr_{P_1}{\left( \hat{P}_n \in B(t_n) \right)}} \rightarrow \inf_{Q \in B(t_n)}{D(Q \| P_1)}
+\]
+
+When is \( Q \in B(t_n) \)?  To keep things simple, assume we can multiply and divide by \( q(x) \) everywhere we need to.
+\[
+\begin{eqnarray*}
+t_n &amp; \geq &amp; \mathbf{E}_{Q}\left[ \log{\frac{p_1(x)}{p_0(x)}}\right]\\
+t_n &amp; \geq &amp; \mathbf{E}_{Q}\left[ \log{\frac{p_1(x)}{q(x)}\frac{q(x)}{p_0(x)}}\right]\\
+t_n &amp; \geq &amp; \mathbf{E}_{Q}\left[ -\log{\frac{p_1(x)}{q(x)}}+\log{\frac{q(x)}{p_0(x)}}\right]\\
+t_n &amp; \geq &amp; D(Q\|P_0) - D(Q\|P_1)\\
+D(Q\|P_1) &amp; \geq &amp; D(Q\|P_0) - t_n
+\end{eqnarray*}
+\]
+
+In other words, we're looking for distributions which are sufficiently closer,
+in divergence, to \( P_0 \) as opposed to \( P_1 \).  Since \( t_n \rightarrow
+-D(P_0\|P_1) \), as we saw above, in the long run we need \( D(Q\|P_1) \geq
+D(Q\|P_0) + D(P_0\|P_1) \).  To make this as small as possible, set \( Q = P_0
+\).  Thus
+\[
+-\frac{1}{n}\log{\beta_n} = D(P_0 \| P_1)
+\]
+
+&lt;P&gt;This argument can also be made to work if the size is allowed to go to zero
+--- if we constrain the size to be \( \alpha_n \rightarrow 0 \).  By parallel
+reasoning, if we wanted to require a fixed power (constrained to \( \beta \),
+or constrained to \( \beta_n \rightarrow 0 \) ) and let size go to zero, the
+best exponential rate we could attain for the false alarm rate is \( D(P_1 \|
+P_0) \).
+
+&lt;P&gt;To sum up, the large deviation rate function gives the error rate for
+optimal hypothesis tests.
+
+&lt;h4&gt;The Point Where I Gave Up Writing This Out&lt;/h4&gt;
+
+&lt;P&gt;There is a natural duality between hypothesis testing and parameter
+estimation.  If I have a consistent estimator \( \hat{\theta} \), I can use it
+to test whether \( \theta = \theta_0 \) by seeing whether \( \hat{\theta}
+\approx \theta_0 \).  In particular, estimators cannot converge too fast, or
+they would give us tests which would break the bounds we've just seen.  Lower
+bounds on hypothesis testing this breed lower bounds on estimation error.  This
+actually gives us the Cramer-Rao bound, as well as some refinements.  (Though
+there is
+a &lt;a href=&quot;https://infostructuralist.wordpress.com/2011/07/27/divergence-in-everything-cramr-rao-from-data-processing/&quot;&gt;slicker
+way&lt;/a&gt; of deriving Cramer-Rao from divergence.)
+
+&lt;h4&gt;The General Pattern&lt;/h4&gt;
+
+Statistical inference depends on some kind of empirical distribution --- the
+marginal distribution (as above), or over pairs (as in a Markov process), or
+&lt;a href=&quot;mixtures-of-processes.html&quot;&gt;path measures&lt;/a&gt;,
+or &lt;a href=&quot;graph-limits.html&quot;&gt;motifs in a graph&lt;/a&gt;.  When the probability
+gods are kind, that empirical distribution obeys a large deviations principle,
+which gives matching upper and lower bounds for fluctuations away from the
+data-generating distribution (at least on an exponential scale).  The rate in
+the LDP is (usually) a relative entropy / KL divergence.  This is why
+information-theoretic quantities control statistical inference.
+
+
+&lt;P&gt;Further topics I'd cover here, if I had the energy:
+&lt;ul&gt;
+&lt;li&gt; Cashing the promissory note above about parameter estimation, including Fisher information, and the general tricks for getting at minimax rates via Fano's inequality
+&lt;li&gt; Sufficiency and preservation of divergence
+&lt;li&gt; Extension of these results from IID data to stochastic processes
+&lt;li&gt; Going from source coding results to limits on inference
+&lt;li&gt; Bahadur efficiency
+&lt;li&gt; Empirical likelihood
+&lt;/ul&gt;
+
+&lt;P&gt;See also:
+	&lt;a href=&quot;entropy-estimation.html&quot;&gt;Estimating Entropies and Informations&lt;/a&gt;;
+	&lt;a href=&quot;information-theory.html&quot;&gt;Information Theory&lt;/a&gt;;
+	&lt;a href=&quot;large-deviations.html&quot;&gt;Large Deviations Theory&lt;/a&gt;;
+	&lt;a href=&quot;statistics.html&quot;&gt;Statistics&lt;/a&gt;;
+
+
+&lt;ul&gt;Recommended, big picture:
+	&lt;li&gt;R. R. Bahadur, &lt;cite&gt;Some Limit Theorems in Statistics&lt;/cite&gt;
+[1971.  The notation is now much more transparent, and the proofs of many
+basic theorems considerably simplified.  But if there's a better source for
+statistical applications than this little book, I've yet to find it.]
+	&lt;li&gt;Cover and Thomas, &lt;cite&gt;Elements of Information Theory&lt;/cite&gt; [Specifically, the chapters on  large deviations and on statistics]
+	&lt;li&gt;Solomon Kullback, &lt;cite&gt;Information Theory and Statistics&lt;/cite&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, close-ups:
+	&lt;li&gt;Andrew Barron and Nicolas Hengartner, &quot;Information theory and superefficiency&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1024691358&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;26&lt;/strong&gt; (1998):
+1800--1825&lt;/a&gt;
+	&lt;li&gt;M. S. Bartlett, &quot;The Statistical Significance of Odd Bits of
+Information&quot;, &lt;a href=&quot;http://dx.doi.org/10.2307/2334019&quot;&gt;&lt;cite&gt;Biometrika&lt;/cite&gt; &lt;strong&gt;39&lt;/strong&gt; (1952): 228--237&lt;/a&gt; [A
+goodness-of-fit test based on fluctuations of the
+entropy.  &lt;a href=&quot;http://www.jstor.org/stable/2334019&quot;&gt;JSTOR&lt;/a&gt;]
+	&lt;li&gt;I. Csisz&amp;aacute;r, &quot;Maxent, Mathematics, and Information Theory&quot;,
+pp. 35--50 in Kenneth M. Hanson and Richard N. Silver (eds.), &lt;cite&gt;Maximum
+Entropy and Bayesian Methods: Proceedings of the Fifteenth International
+Workshop on Maximum Entropy and Bayesian Methods&lt;/cite&gt;
+	&lt;li&gt;James C. Fu, &quot;Large Sample Point Estimation: A Large Deviation Theory Approach&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/aos/1176345869&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;10&lt;/strong&gt; (1982): 762--771&lt;/a&gt;
+	&lt;li&gt;Fuqing Gao and Xingqiu Zhao, &quot;Delta method in large deviations and moderate deviations for estimators&quot;, &lt;cite&gt;Annals of Statistics&lt;/citE&gt;
+&lt;strong&gt;39&lt;/strong&gt; (2011):
+1211-1240, &lt;a href=&quot;http://arxiv.org/abs/1105.3552&quot;&gt;arxiv:1105.3552&lt;/a&gt; [This
+is based on an extension of the &quot;contraction principle&quot; which is of independent
+interest]
+	&lt;li&gt;Hrayr Harutyunyan, Maxim Raginsky, Greg Ver Steeg, Aram Galstyan, &quot;Information-theoretic generalization bounds for black-box learning algorithms&quot;, forthcoming in NeurIPS 2021, &lt;a href=&quot;http://arxiv.org/abs/2110.01584&quot;&gt;arxiv:2110.01584&lt;/a&gt;
+	&lt;li&gt;Alexander Korostelev, &quot;A minimaxity criterion in nonparametric regression based on large-deviations probabilities&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/aos/1032526957&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;24&lt;/strong&gt; (1996): 1075--1083&lt;/a&gt;
+	&lt;li&gt;Solomon Kullback and R. A. Leibler, &quot;On Information and
+Sufficiency&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/aoms/1177729694&quot;&gt;&lt;cite&gt;Annals of Mathematical Statistics&lt;/cite&gt; &lt;strong&gt;22&lt;/strong&gt; (1951): 79--86&lt;/a&gt;
+	&lt;li&gt;Neri Merhav, &quot;Bounds on Achievable Convergence Rates of Parameter Estimators via Universal Coding&quot;, &lt;a href=&quot;http://dx.doi.org/&quot;&gt;&lt;cite&gt;IEEE Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;40&lt;/strong&gt; (1994): 1210--1215&lt;/a&gt;
+[&lt;a href=&quot;http://webee.technion.ac.il/people/merhav/papers/esterrfrmunivcod.pdf&quot;&gt;PDF reprint&lt;/a&gt; via Prof. Merhav.  Thanks to Max Raginsky for pointing out this interesting paper to me.]
+	&lt;li&gt;Maxim Raginsky, &quot;Divergence-based characterization of fundamental limitations of adaptive dynamical systems&quot;, &lt;a href=&quot;http://arxiv.org/abs/1010.2286&quot;&gt;arxiv:1010.2286&lt;/a&gt; [&lt;a href=&quot;https://infostructuralist.wordpress.com/2010/10/13/sincerely-your-biggest-fano/&quot;&gt;Exposition&lt;/a&gt;]
+	&lt;li&gt;Jonathan Scarlett and Volkan Cevher, &quot;An Introductory Guide to Fano's Inequality with Applications in Statistical Estimation&quot;, &lt;a href=&quot;http://arxiv.org/abs/1901.00555&quot;&gt;arxiv:1901.00555&lt;/a&gt;
+	&lt;li&gt;Suresh Venkatasubramanian, &quot;A brief note on Fano's inequality&quot;,
+&lt;a href=&quot;http://blog.geomblog.org/2014/08/a-brief-note-on-fanos-inequality.html&quot;&gt;The Geomblog, 6 August 2014&lt;/a&gt;
+	&lt;li&gt;Aolin Xu, Maxim Raginsky, &quot;Information-theoretic analysis of generalization capability of learning algorithms&quot;, &lt;a href=&quot;http://arxiv.org/abs/1705.07809&quot;&gt;arxiv:1705.07809&lt;/a&gt; [&lt;a href=&quot;http://maxim.ece.illinois.edu/pubs/Raginsky%20NASIT%202019.pdf&quot;&gt;Related slides&lt;/a&gt; from Maxim]
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Miguel A. Arcones, &quot;Bahadur Efficiency of the Likelihood Ratio
+Test&quot; [&lt;a href=&quot;http://www.math.binghamton.edu/arcones/prep/pv.pdf&quot;&gt;PDF preprint&lt;/a&gt; from 2005, presumably since published...]
+	&lt;li&gt;Bucklew, &lt;cite&gt;Large Deviation Techniques in Decision, Simulation,
+and Estimation&lt;/cite&gt;
+	&lt;li&gt;Imre Csiszar and Paul Shields, &lt;cite&gt;Information Theory and
+Statistics: A Tutorial&lt;/cite&gt;
+[&lt;a
+href=&quot;http://www.renyi.hu/%7Ecsiszar/Publications/Information_Theory_and_Statistics%3A_A_Tutorial.pdf&quot;&gt;Fulltext
+PDF&lt;/a&gt;.  The only reason I don't list this as &quot;recommended&quot; is that I'm
+sticking to my rule of not doing so unless I've read &lt;em&gt;all&lt;/em&gt; of it...]
+	&lt;li&gt;Te Sun Han, &quot;Hypothesis Testing with the General Source&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1109/18.887854&quot;&gt;&lt;cite&gt;IEEE Transactions on
+Information Theory&lt;/cite&gt; &lt;strong&gt;46&lt;/strong&gt; (2000): 2415--2427&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/math.PR/0004121&quot;&gt;math.PR/0004121&lt;/a&gt; [&quot;The
+asymptotically optimal hypothesis testing problem with the general sources as
+the null and alternative hypotheses is studied.... Our fundamental philosophy
+in doing so is first to convert all of the hypothesis testing problems
+completely to the pertinent computation problems in the large
+deviation-probability theory. ... [This] enables us to establish quite compact
+general formulas of the optimal exponents of the second kind of error and
+correct testing probabbilities for the general sources including all
+nonstationary and/or nonergodic sources with arbitrary abstract alphabet
+(countable or uncountable). Such general formulas are presented from the
+information-spectrum point of view.&quot;]
+	&lt;li&gt;Zhishui Hu, John Robinson, Qiying Wang, &quot;Cram&amp;eacute;r-type large deviations for samples from a finite population&quot;, &lt;cite&gt;Annals of Statistics&lt;/citE&gt; &lt;strong&gt;35&lt;/strong&gt; (2007): 673--696, &lt;a href=&quot;http://arxiv.org/abs/0708.1880&quot;&gt;arxiv:0708.1880&lt;/a&gt;
+	&lt;li&gt;Dayu Huang, Sean Meyn, &quot;Generalized Error Exponents For Small Sample Universal Hypothesis Testing&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1109/TIT.2013.2283266&quot;&gt;&lt;cite&gt;IEEE Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;59&lt;/strong&gt; (2013): 8157--8181&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1204.1563&quot;&gt;arxiv:1204.1563&lt;/a&gt;
+	&lt;li&gt;K. Iriyama, &quot;Error Exponents for Hypothesis Testing of the General
+Source&quot;, &lt;a href=&quot;http://dx.doi.org/10.1109/TIT.2004.842774&quot;&gt;&lt;cite&gt;IEEE
+Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;51&lt;/strong&gt; (2005):
+1517--1522&lt;/a&gt;
+	&lt;li&gt;D. F. Kerridge, &quot;Inaccuracy and Inference&quot;, &lt;cite&gt;Journal of
+the Royal Statistical Society B&lt;/cite&gt; &lt;strong&gt;23&lt;/strong&gt; (1961): 184--194
+	&lt;li&gt;Yuichi Kitamura, &quot;Empirical likelihood methods in econometrics: Theory and Practice&quot;, &lt;a href=&quot;http://cowles.econ.yale.edu/P/cd/d15b/d1569.pdf&quot;&gt;Cowles Foundation Discussion Paper No. 1569&lt;/a&gt; (2006)
+	&lt;li&gt;David J. C. MacKay, &lt;cite&gt;Information Theory, Inference and
+Learning Algorithms&lt;/cite&gt; [&lt;a
+href=&quot;http://www.inference.phy.cam.ac.uk/mackay/itprnn/book.html&quot;&gt;Online
+version&lt;/a&gt;]
+	&lt;li&gt;Liam Paninski, &quot;Asymptotic Theory of Information-Theoretic
+Experimental
+Design&quot;, &lt;a
+href=&quot;http://neco.mitpress.org/cgi/content/abstract/17/7/1480&quot;&gt;&lt;cite&gt;Neural
+Computation&lt;/cite&gt; &lt;strong&gt;17&lt;/strong&gt; (2005): 1480--1507&lt;/a&gt;
+	&lt;li&gt;Vincent Y. F. Tan, Animashree Anandkumar, Lang Tong and Alan
+S. Willsky, &quot;A Large-Deviation Analysis of the Maximum-Likelihood Learning of
+Markov Tree
+Structures&quot;, &lt;a href=&quot;http://dx.doi.org/10.1109/TIT.2011.2104513&quot;&gt;&lt;cite&gt;IEEE Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;57&lt;/strong&gt; (2011): 1714--1735&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0905.0940&quot;&gt;arxiv:0905.0940&lt;/a&gt;
+[Large deviations for Chow-Liu trees]
+	&lt;li&gt;Jos&amp;eacute; Trashorras, Olivier Wintenberger, &quot;Large deviations for bootstrapped empirical measures&quot;, &lt;a href=&quot;http://arxiv.org/abs/1110.4620&quot;&gt;arxiv:1110.4620&lt;/a&gt;
+	&lt;li&gt;Yuhong Yang and Andrew Barron,
+&quot;Information-theoretic determination of minimax rates of convergence&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/aos/1017939142&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;27&lt;/strong&gt; (1999): 1564--1599&lt;/a&gt;
+	&lt;/ul&gt;
+</description>
+  </item>
+  </channel>
+</rss>

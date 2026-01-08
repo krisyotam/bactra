@@ -1,0 +1,275 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Multiple Testing, Multiple Comparisons</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Multiple Testing, Multiple Comparisons</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:21</i>
+<br><i><a href="faq.html#5.4">First version</a>: 23 November 2024</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\]
+
+<h4>Bonferroni</h4>
+
+<P>As <a href="http://bactra.org/weblog/636.html">every school-child knows</a>,
+statistical hypothesis tests have error rates.  Say that the false positive
+rate of your test is $\alpha$; you have thought a lot about this and worked
+hard to ensure it is that low.  This is fine if you run <em>one</em> test.  But
+now suppose you run $m$ different tests.  And further suppose that all your
+null hypotheses are true.  (Maybe your are
+an <a href="http://bactra.org/weblog/698.html">evidence-based augur</a>.)
+What's the probability that <em>none</em> of the tests report a false positive?
+Well, by elementary probability, it's somewhere between $\alpha$ and $m\alpha$.
+(Both extremes imply a lot of probabilistic dependence between the test
+outcomes.)  If $m$ is very large, then $m\alpha$ is a very bad error rate!
+This does however suggest an easy fix: re-jigger your individual tests so that
+they each have a false positive rate of $\alpha/m$.  (If $m$ is large, this is
+a <em>very</em> small error rate.)  This is "Bonferroni correction".
+
+<P>There are lots of reasons you might find Bonferroni correction
+uncomfortable.  In the first place, as every school-child knows, reducing the
+false positive rate of a test comes at the expense of increasing the false
+negative rate --- doing Bonferroni correction implies you lose (some) "power"
+to detect true positives.  To some extent that's just the math's way of saying
+that you can't have every nice thing at once, but there are two further,
+more technical, issues with Bonferroni correction: it makes an extreme,
+implausible assumption about the probabilistic dependence between tests, and
+it guards against a really extreme notion of error.  Both of these make it "conservative", i.e., contribute to its demand for very small false positive rates and so low power.
+<ol>
+<li> <em>Extreme dependence across tests</em>: Recall that for any two events
+$A$ and $B$, $\Prob{A \cup B} = \Prob{A} + \Prob{B} - \Prob{A \cap B}$.  (This
+is just avoiding double-counting.)  So $\Prob{A \cup B} = \Prob{A} + \Prob{B}$
+if, and only if, $\Prob{A \cap B} = 0$: $A$ and $B$ are either actually
+mutually exclusive, or at least they have together only with probability 0.
+For simplicity, I will call this "being mutually exclusive", and take the
+except-on-a-set-of-probability-zero caveats as read.  Bonferroni works by
+adding up the probabilities of false positives across tests, so it assumes
+positive outcomes across tests are mutually exclusive.  This is a <em>very</em>
+strong, and often very implausible, sort of probabilistic dependence (<a href="#nindep" name="bindep">*</a>).
+<li> <em>An extreme notion of error</em>: Recall that Bonferroni is worrying
+about the probability of making <em>any</em> errors at all, when <em>all</em>
+the null hypotheses are true.  What if we can live with <em>some</em> false
+positives, so long as there aren't too many?
+</ol>
+
+<P>Let me try to bring the last point alive, by drawing a caricaturing a common
+modern application of multiple hypothesis testing, namely
+<a href="http://bactra.org/weblog/algae-2015-02.html#fmri-handbook">functional
+magnetic resonance imaging (fMRI)</a> in neuroscience.  We rig up some big
+magnets in <em>just</em> such a way that they let us measure the how much
+oxygen is being delivered by blood flow to someone's brain.  Each measurement
+takes a certain amount of time, and is localized to a particular point in
+space.  Our computer divides someone's brain up into voxels (="volume pixels",
+i.e., little blocky chunks), and we get measurements of the blood oxygen levels
+in each voxel, first as the person does one task (like counting backwards by
+sevens while not thinking of white elephants), and then in some other
+"condition" (like counting white elephants which appear in groups of eight).
+We take the contrast between conditions in each voxel, to see which parts of
+the brain are more active when, and test whether it's significantly different
+from zero.  Those with significant differences tell us (hopefully; supposedly)
+something about what parts of the brain are involved in the task.  This means
+we're doing (at least) as many hypothesis tests as there are voxels.  For the
+first such data set I worked with, that was about sixteen thousand tests.
+Having one or two extra voxels included as responsive is probably fine!  Yes,
+it'd be embarrassing to have false positives when there was
+really <em>nothing</em> going on (the deservedly-classic citation is Bennett et
+al., 2010), but if that's really a concern, you should be doing a better
+experiment and not wasting those very expensive magnets.
+
+<h4>Benjamini-Hochberg</h4>
+
+<P>What I was calling "the probability of any false positives whatsoever" is
+known in the literature, for historical reasons, as the "family-wise error
+rate" (FWER).  The classic paper by Benjamini and Hochberg (1995) introduced
+a <em>different</em> notion of error for multiple testing, the "false discovery
+rate" (FDR), "the expected proportion of errors among the rejected [null]
+hypotheses" (p. 292).  That is, it's the proportion of <em>all</em> positive
+results, all "discoveries", which are, in fact, false.  If we pick one of the
+things we <em>think</em> is a result, what's the probability that it's actually
+just noise?  (In terms of my fMRI caricature: what's the probability that a
+randomly-selected active voxel is noise?)
+
+<P>If, in fact, all of the null hypotheses are true, we haven't really gained
+anything: in that setting, FDR=FWER.  But otherwise, FDR $\leq$ FWER, so we can
+have very substantial gains in power, <em>at the cost</em> of allowing some
+false positives.  (In terms of my fMRI caricature: we have more ability to
+notice faint genuine activations of voxels.)
+
+<P>Benjamini and Hochberg also gave a beautifully simple procedure to control
+the FDR.  For each hypotheses test, calculate the $p$-value, and list those values in increasing order, so \( P_1 \leq P_2 \leq \ldots \leq P_n \).  Say that desired FDR is $\gamma$.  Then find the largest $c$ where
+\[
+P_{c} \leq \frac{c}{n}\gamma
+\]
+Graphically: we draw a plot of index number $i$ versus $p$-value \( P_i \), and then draw a line across it of slope $\gamma/n$.  When the line crosses the curve, that's our \( P_c \).
+
+<P>We now reject all and only the hypotheses where \( P_i \leq P_c \).  The
+theorem Benjamini and Hochberg proved (p. 293) is that this guarantees the FDR
+is $\leq \gamma$, provided that the $p$-values are independent under the null.
+(They can have arbitrary dependence under the alternatives.)
+
+<P>(TODO: sketch an argument that's not as complicated as the original B-H
+proof, because expanding their two pages of algebra to do all the steps will
+make undergrad eyes glaze over.)
+
+
+<P>Now at this point I should really describe the Devlin-Roeder "genomic
+control" idea, but that will have to wait for another time when my toddler is
+napping.
+
+<P>--- The further wrinkle I'm interested in, professionally, is situations
+where which hypotheses we test is contingent on the outcome of earlier tests...
+
+<P>--- Bonferroni correction is easy to transfer from multiple hypothesis
+testing to multiple confidence sets.  It's less clear to me that transferring
+FDR control to confidence sets really makes sense.
+
+
+
+<P><font size="-1"><a name="nindep">*</a>: Or is it?  Bonferroni says that to achieve an over-all false positive rate of $\alpha$ with $m$ tests, each test's individual false positive rate should be $\alpha/m$.  If the tests were themselves probabilistically independent, though, with false positive rate $p$, the probability that <em>none</em> of the individual tests give false positives is $(1-p)^m$, so we want to solve $1-\alpha = (1-p)^m$ for $p$, which yields $p=1-(1-\alpha)^{1/m} \approx \alpha/m$ when $\alpha$ is small or $m$ is large or both.  (Said differently, $(1-p)^m \approx 1-pm$ when $p$ is very small.) --- In words, if we've got a large number of rare events, being independent is <em>almost</em> the same as being mutually exclusive, because it's really unlikely more than one of them happens.  So if we want to get corrections which are much more optimistic than Bonferroni, mere independence across the tests isn't enough, they'll have to be <em>positively</em> associated. <a href="#bindep">^</a></font>
+
+<ul>See also:
+	<li><a href="confidence-sets.html">Confidence Sets</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Craig M. Bennett, Abigail A. Baird, Michael B. Miller and George L. Wolford, "Neural correlates of interspecies perspective taking in the post-mortem Atlantic Salmon: An argument for multiple comparisons correction", <cite>Journal of Serendipitous and Unexpected Results</cite> <strong>1</strong> (2010): 1--5 [<a href="http://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf">PDF</a>]
+	<li>Yoav Benjamini and Yosef Hochberg, "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing", <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"><cite>Journal of the Royal Statistical Society</cite> B <strong>57</strong> (1995): 289--300</a> [<a href="http://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_hochberg1995.pdf">PDF reprint via Prof. Benjamini</a>]
+	<li>Andrew Gelman, Jennifer Hill and Masanao Yajima, "Why we (usually)
+don't have to worry about multiple comparisons", <a href="https://doi.org/10.1080/19345747.2011.618213"><cite>Journal of Research on Educational Effectiveness</cite> <strong>5</strong> (2012): 189--211</a>, <a href="http://arxiv.org/abs/0907.2478">arxiv:0907.2478</a>
+	</ul>
+
+
+<ul>Recommended, close-ups (very miscellaneous and CMU-centric):
+	<li>Bernie Devlin and Kathryn Roeder, "Genomic Control for Association Studies", <a href="https://doi.org/10.1111/j.0006-341X.1999.00997.x"><cite>Biometrics</cite> <strong>55</strong> (1999): 997--1004</a>
+	<li>Bernie Devlin, Kathryn Roeder and Larry Wasserman, "Genomic Control, a New Approach to Genetic-Based Association Studies", <a href="https://doi.org/10.1006/tpbi.2001.1542"><cite>Theoretical Population Biology</cite> <strong>60</strong> (2001): 155--166</a> [<a href="http://www.stat.cmu.edu/tr/tr749/tr749.html">Preprint version</a>]
+	<li>Aurore Delaigle and Peter Hall, "Higher Criticism in the Context of
+Unknown Distribution, Non-Independence and Classification", <a href="https://doi.org/10.1142/9789814273633_0006">pp. 109--138 of
+Sastry, Rao, Delampady and Rajeev (eds.), <cite>Platinum Jubilee Proceedings of
+the Indian Statistical Institute</cite></a>
+	<li>David Donoho and Jiashun Jin, "Higher criticism for detecting sparse heterogeneous mixtures", <a href="https://doi.org/10.1214/009053604000000265"><cite>Annals of Statistics</cite> <strong>32</strong> (2004); 962--994</a>,
+<a href="http://arxiv.org/abs/math.ST/0410072">arxiv:math.ST/0410072</a>
+	<li>Christopher Genovese and Larry Wasserman, "A Stochastic Process Approach to False Discovery Control", <a href="https://doi.org/10.1214/009053604000000283"><cite>Annals of Statistics</cite> <strong>32</strong> (2004): 1035--1061</a>
+	</ul>
+
+<ul>To read:
+	<li>Felix Abramovich, Yoav Benjamini, David L. Donoho and Iain
+M. Johnstone, "Adapting to Unknown Sparsity by controlling the False Discovery
+Rate", <a href="http://arxiv.org/abs/math.ST/0505374">math.ST/0505374</a>
+	<li>Yoav Benjamini, Marina Bogomolov, "Adjusting for selection bias in testing multiple families of hypotheses", <a href="http://arxiv.org/abs/1106.3670">arxiv:1106.3670</a>
+	<li>Yoav Benjamini, Vered Madar and Phillip B. Stark, "Simultaneous confidence intervals uniformly more likely to determine signs", <a href="https://doi.org/10.1093/biomet/ass074"><cite>Biometrika</cite> <strong>100</strong> (2013): 283--300</a>
+	<li>Lucien Birg&eacute;, A New Lower Bound for Multiple Hypothesis Testing",
+<a href="https://doi.org/10.1109/TIT.2005.844101"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 1611--1615</a>
+	<li>Zhiyi Chi, "Effects of statistical dependence on multiple testing under a hidden Markov model", <a href="https://doi.org/10.1214/10-AOS822"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 439--473</a>
+	<li>Sandy Clarke, Peter Hall, "Robustness of multiple testing procedures against dependence", <a href="https://doi.org/10.1214/07-AOS557"><cite>Annals of Statistics</cite> <strong>37</strong> (2009): 332--358</a>, <a href="http://arxiv.org/abs/0903.0464">arxiv:0903.0464</a>
+	<li>Arthur Cohen and Harold B. Sackrowitz, "Decision theory results for
+one-sided multiple comparison procedures", <a
+href="https://doi.org/10%2E1214/009053604000000968"><cite>Annals of
+Statistics</cite> <strong>33</strong> (2005): 126--144</a>, <a
+href="http://arxiv.org/abs/math.ST/0504505">math.ST/0504505</a>
+	<li>Arthur Cohen, Harold B. Sackrowitz, Minya Xu, "A new multiple
+testing method in the dependent case", <a href="https://doi.org/10.1214/08-AOS616"><cite>Annals of Statistics</cite> <strong>37</strong> (2009) 1518--1544</a>, <a href="http://arxiv.org/abs/0906.3082">arxiv:0906.3082</a>
+	<li>Bradley Efron, "Size, power and false discovery rates",
+<cite>Annals of Statistics</cite> <strong>35</strong> (2007): 1351--1377,
+<a href="http://arxiv.org/abs/0710.2245">arxiv:0710.2245</a>
+	<li>Werner Ehm, J&uuml;rgen Kornmeier, and Sven P. Heinrich, "Multiple testing along a tree", <a href="https://doi.org/10.1214/09-EJS496"><cite>Electronic Journal of Statistics</cite>
+<strong>4</strong> (2010): 461--471</a> =? <a href="http://arxiv.org/abs/0902.2296">arxiv:0902.2296</a>
+	<li>Janos Galambos and Italo Simonelli, <cite><a href="https://link.springer.com/book/9780387947761">Bonferroni-type Inequalities with Applications</a></cite> [I need to finish one of these decades]
+	<li>E. L. Lehmann and Joseph P. Romano, "Generalizations of the
+Familywise Error Rate", <a href="https://doi.org/10.1214/009053605000000084"><cite>Annals of Statistics</cite> <strong>33</strong> (2005):
+1138--1154</a>, <a href="http://arxiv.org/abs/math.ST/0507420">math.ST/0507420</a>
+	<li>Nicolai Meinshausen and John Rice, "Estimating the proportion of false null hypotheses among a large number of independently tested hypotheses", <a href="https://doi.org/10.1214/009053605000000741"><cite>Annals of Statistics</cite> <strong>34</strong> (2006): 373--393</a>,  <a href="http://arxiv.org/abs/math.ST/0501289">math.ST/0501289</a>
+	<li>Andrey Novikov, "Sequential multiple hypothesis testing in presence of control variables", <cite>Kybernetika</cite> <strong>45</strong>
+(2009): 507--528, <a href="http://arxiv.org/abs/0812.2712">arxiv:0812.2712</a>
+	<li>Guenther Walther, "The Average Likelihood Ratio for Large-scale Multiple Testing and Detecting Sparse Mixtures", <a href="http://arxiv.org/abs/1111.0328">arxiv:1111.0328</a>
+	<li>Wei Biao Wu, "On false discovery control under dependence", <cite>Annals of Statistics</cite> <strong>36</strong> (2008): 364--380, <a href="http://arxiv.org/abs/0903.1971">arxiv:0903.1971</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/multiple-testing.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/multiple-testing.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

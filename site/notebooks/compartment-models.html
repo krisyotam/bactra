@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Compartment Models</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Compartment Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 11 May 2020 (or earlier?)</i>
+
+<hr>
+
+<P>
+
+
+<P>A "compartment model" is a model for the evolution of a population.  At any
+give time, each individual in the population is of one of a finite number of
+types.  That is, the population is divided up among "compartments", one
+compartment per type.  Individuals can "transition" from one compartment to
+another, i.e., change types.  (In some versions, individuals can also be born
+and die.)  The rates at which they make these transitions are allowed to be
+functions of the current distribution of the population across compartments;
+sometimes we allow for the history of the distribution to matter as well.
+There are deterministic and stochastic versions; I am particularly interested
+in stochastic versions which approach deterministic limits as the population
+size grows.
+
+<P>These get used a lot as models of contagious disease (where the compartments
+are status like "infectious", "exposed but not yet infectious", "recovered",
+etc.), and in demography (where the compartments are things like "Male 18--22"
+or "Female 90--94", perhaps further sub-divided by marital status, caste, etc.)
+They are also formally identical to models in chemical kinetics and physical
+chemistry, which was the inspiration for one of the pioneers here, A. J. Lotka.
+
+<ul>See also:
+	<li><a href="branching-processes.html">Branching Processes</a>
+	<li><a href="convergence-of-stochastic-processes.html">Convergence of Stochastic Processes</a>
+	<li><a href="demography.html">Demography</a>
+	<li><a href="epidemic-models.html">Epidemic Models</a>
+	<li><a href="markov.html">Markov Models</a>
+	<li><a href="mean-field-games-and-control.html">Mean-Field Games and Mean-Field Control</a>
+	</ul>
+
+<ul>Recommended (very misc.):
+	<li>Stephen P. Ellner and John Guckenheimer, <cite>Dynamic Models in Biology</cite>
+	<li>Thomas G. Kurtz, <cite><a href="http://bactra.org/weblog/algae-2009-05.html#population">Approximation of Population Processes</a></cite>
+	<li>James H. Matis and Thomas R. Kiffe</a>, <cite><a href="http://bactra.org/weblog/algae-2019-02.html#compartmental">Stochastic Population Models: A Compartmental Perspective</a></cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Michael Assaf and Baruch Meerson, "WKB theory of large deviations in stochastic populations", <a href="https://doi.org/10.1088/1751-8121/aa669a"><cite>Journal of Physics A: Mathematical and Theoretical</cite> <strong>50</strong> (2017): 263001</a>, <a href="http://arxiv.org/abs/1612.01470">arxiv:1612.01470</a>
+	</ul>
+
+<ul>Recommended, historical, primary sources:
+	<li>A. J. Lotka, <cite>Elements of Physical Biology</cite> = <cite>Elements of Mathematical Biology</cite>
+	</ul>
+
+<ul>Recommended, historical, secondary sources:
+	<li>Nicolas Baca&euml;r, <cite><a href="http://bactra.org/weblog/algae-2020-03.html#bacaer">A Short History of Mathematical Population Dynamics</a></cite>
+	<li>Sharon Kingsland, "Alfred J. Lotka and the origins of theoretical population ecology", <a href="https://doi.org/10.1073/pnas.1512317112"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>112</strong> (2015): 9493--9495</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>My lecture notes on compartment models for <a href="http://www.stat.cmu.edu/~cshalizi/dst">"Data Over Space and Time"</a> (lecture 21 in the <a href="http://www.stat.cmu.edu/~cshalizi/dst/20/">latest version, at the time I write</a>)
+	</ul>
+
+<ul>To read:
+	<li>John A. Jacquez
+		<ul>
+		<li>"The inverse problem for compartmental systems", <a href="https://doi.org/10.1016/0378-4754(82)90642-5"><cite>Mathematics and Computers in Simulation</cite> <strong>24</strong> (1982): 452--459</a>
+		<li><cite>Compartment Analysis in Biology and Medicine</cite>
+		</ul>
+	<li>John A. Jacquez and Carl P. Simon, "Qualitative Theory of Compartmental Systems", <a href="https://doi.org/10.1137/1035003"><cite>SIAM Review</cite>
+<strong>35</strong> (1993): 43--79</a> [<a href="https://www.jstor.org/stable/2132525">JSTOR</a>]
+	<li>J. H. Matis, T. E. Wehrly, "Stochastic Models of Compartmental Systems", <a href="https://doi.org/10.2307/2529945"><cite>Biometrics</cite> <strong>35</strong> (1979): 199--220</a>
+	<li>Ning Ning and Edward Ionides, "Systemic infinitesimal over-dispersion on graphical dynamic models", <a href="https://doi.org/10.1007/s11222-024-10443-3"><cite>Statistics and Computing</cite> <strong>34</strong> (2024): 147</a>
+	</ul>
+
+<ul>To write:
+	<li>"<a href="large-deviations.html">Large Deviations</a> for Markovian Compartment Models, and Related Population Processes" (I know what the result is, and I have a non-rigorous proof, but I need to turn it into a rigorous result, which means I need to relearn a lot of stuff I used to teach...)
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/compartment-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/compartment-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

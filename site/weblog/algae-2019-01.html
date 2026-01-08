@@ -1,0 +1,238 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, January 2019</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">January 31, 2019</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, January 2019</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> I have no taste.  I also have no qualifications
+to discuss the history of millenarianism, or really even statistical graphics.
+
+<dl>
+<dt><a href="https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/finkenstadt">B&auml;rbel Finkenst&auml;dt</a>, <a href="https://www.ebpi.uzh.ch/en/aboutus/departments/biostatistics/teambiostats/held.html">Leonhard Held</a> and <a href="https://www.ucl.ac.uk/statistics/people/valerieisham">Valerie Isham</a> (eds.), <cite><a href="http://www.powells.com/partner/35751/biblio/9781584885931" name="finkenstadt-held-isham">Statistical Methods for Spatio-Temporal Systems</a></cite>
+<dd>This is an edited volume arising from a conference, with all the virtues
+and vices that implies.  (Several chapters have references to
+the <em>papers</em> which first published the work expounded in other
+chapters.)  I will, accordingly, review the chapters in order.
+<dd>Chapter 1: "Spatio-Temporal Point Processes: Methods and Applications"
+(Diggle).  Mostly a precis of case studies from Diggle's (deservedly standard)
+books on the subject, which I will get around to finishing one of these years.
+<dd>Chapter 2: "Spatio-Temporal Modelling --- with a View to Biological Growth"
+(Vedel Jensen, J&oacute;nsd&oacute;ttir, Schmiegel, and Barndorff-Nielsen).
+This chapter divides into two parts.  One is about "ambit stochastics".  In a
+random field $Z(s,t)$, the "ambit" of the space-time point-instant $(s,t)$ is
+the set of point-instants $(q,u)$, $u < t$, where $Z(q,u)$ is (causally)
+relevant to $Z(r,t)$.  (This is what, in my own work, I've called
+the <a href="https://arxiv.org/abs/math/0305160">"past cone"</a> of $(s,t)$.)
+Having a regular geometry for the ambit imposes some tractable restrictions on
+random fields, which are explored here for models of growth-without-decay.  The
+second part of this chapter will only make sense to hardened habituees of Levy
+processes, and perhaps not even to all of them.
+<dd>Chapter 3: "Using Transforms to Analyze Space-Time Processes" (Fuentes,
+Guttorp, and Sampson): A very nice survey of Fourier transform, wavelet
+transform, and PCA approaches to decomposing spatio-temporal data.  There's a
+good account of some tests for non-stationarity, based on the idea that
+(essentially) we should get the nearly same transforms for different parts of
+the data if things really are stationary.  (I should think carefully about the
+assumptions and the implied asymptotic regime here, since the argument makes
+sense, but it <em>also</em> makes sense that sufficiently slow mean-reversion
+is indistinguishable from non-stationarity.)
+<dd>Chapter 4: "Geostatistical Space-Time Models, Stationarity, Seperability,
+and Full Symmetry" (Gneiting, Genton, and Guttorp): "Geostatistics" here refers to
+<a href="http://bactra.org/weblog/1120.html">"kriging"</a>, or using linear prediction on correlated data.  As
+<a href="http://bactra.org/weblog/cat_dst.html">every schoolchild knows</a>,
+this <a href="http://www.stat.cmu.edu/~cshalizi/dst/18/lectures/08/lecture-08.html">boils down to finding the covariance function</a>,
+$\mathrm{Cov}[Z(s_1, t_1), Z(s_2, t_2)]$.  This chapter considers three kinds
+of symmetry restrictions on the covariance functions: "separability", where
+$\mathrm{Cov}[Z(s_1, t_1), Z(s_2, t_2)] = C_S(s_1, s_2) C_T(t_1, t_2)$; the
+weaker notion of "full symmetry", where $\mathrm{Cov}[Z(s_1, t_1), Z(s_2, t_2)]
+= $\mathrm{Cov}[Z(s_1, t_2), Z(s_2, t_1)]$; and "stationarity", where
+$\mathrm{Cov}[Z(s_1, t_1), Z(s_2, t_2)] =
+$\mathrm{Cov}[Z(s_1+q, t_1+h), Z(s_2+q, t_2+h)]$.  As the authors explain,
+while separable covariance functions are often used because of their
+mathematical tractability, they <em>look</em> really weird; "full symmetry" can
+do a lot of the same work, at less cost in implausibility.
+<dd>Chapter 5: "Space-Time Modelling of Rainfall for Continuous Simulations"
+(Chandler, Isham, Belline, Yang and Northrop): A detailed exposition of two
+models for rainfall, at different spatio-temporal scales, and how they are both
+motivated by and connected to data.  I appreciate their frankness about things
+that didn't work, and the difficulties of connecting the different models.
+<dd>Chapter 6, "A Primer on Space-Time Modeling from a Bayesian Perspective"
+(Higdon): Here "space-time modeling" means "Gaussian Markov random fields".
+Does what it says on the label.
+<dd>All the chapters combine theory with examples --- chapter 2 is perhaps the
+most mathematically sophisticated one, and also the one where the examples do
+the least work.  The most useful, from my point of view, were Chapters 3 and 4,
+but that's because I was teaching a class where I did a lot of kriging ad PCA,
+and (with some regret) no point processes.  If you have a professional interest
+in spatio-temporal statistics, <em>and</em> a fair degree of prior
+acquaintance, I can recommend this as a useful collection of examples, case
+studies, and expositions of some detailed topics.
+<dd><em>Errata</em>, of a sort: There are supposed to be color plates
+between pages 142 and 143.  Unfortunately, in my copy these are printed in
+grey, not in color.
+<dd><em>Disclaimer</em>: The publisher sent me a copy of this book, but that
+was part of my fee for reviewing a (different) book proposal for them.
+
+
+<dt><a href="https://kieranhealy.org/">Kieran Healy</a>, <cite><a href="http://www.powells.com/partner/35751/biblio/9780691181622" name="healy">Data Visualization: A Practical Introduction</a></cite>
+<dd>Anyone who has looked at my professional writings will have noticed that my
+data visualizations are neither fancy nor even attractive, and they never go
+beyond basic R graphics.  This is because I have never learned any other system
+for statistical visualization.  And I've not done <em>that</em> because I'm
+lazy, and have little visual sense anyway.  This book is the best guide I've
+seen to (1) learning the widely-used, and generally handsome, ggplot library in
+R, (2) learning the "grammar of graphics" principles on which it is based, and
+(3) learning the underlying psychological principles which make some graphics
+better or worse visualizations than others.  (This is not to be confused with
+learning the maxims or even the tacit taste of a particular designer, even one
+of genius.)  The writing is great, the examples are interesting, well-chosen
+and complete, and the presumptions about how much R, or statistics, you know
+coming in are minimal.  I wish something like this had existed long ago, and
+I'm tempted, after reading it, to totally re-do the figures in
+my <a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">book</a>.  (Aside to
+my editor: I am not going to totally re-do the figures in my book.)  I strongly
+recommend it, and will be urging it on my graduate students for the foreseeable
+future.
+<dd>ObLinkage: The book is <a href="http://socviz.co/">online</a>, pretty much.
+<dd>ObDisclaimer: Kieran and I have been saying good things about each other's
+blogs since the High Bronze Age of the Internet.  But I paid good cash money for my copy, and have no stake in the success of this book.
+
+<dt><a href="http://www.annaleehuber.com/">Anna Lee Huber</a>, <cite><a href="http://www.powells.com/partner/35751/biblio/9780425253786" name="huber">Mortal Arts</a></cite>
+<dd><a href="http://bactra.org/weblog/algae-2018-11.html#huber">More</a> historical-mystery mind candy,
+this time flavored by the (dismal) history of early 19th century psychiatry.
+(Huber is pretty good, though not perfect, at avoiding anachronistic
+language, so nobody says "psychiatry" in the novel.) --- <a href="algae-2020-04.html#huber">Further in the series</a>.
+
+<dt><a href="http://bactra.org/notebooks/norman-cohn.html">Norman Cohn</a>, <cite><a href="http://www.powells.com/partner/35751/biblio/0195004566" name="cohn">The Pursuit of the Millennium: Revolutionary Millenarians and Mystical Anarchists of the Middle Ages</a></cite>
+<dd>I vividly remember finding a used copy of this in the UW-Madison student
+bookstore when I began graduate school, in the fall of 1993, and having my mind
+blown by reading it that fall*.  Coming back to it now, I find it still
+fascinating and convincing, and does an excellent job of tracing millenarian
+movements among the poor in Latinate Europe from the fall of Rome through the
+Reformation.  (There are a few bits where he gets a bit psychoanalytic, but the
+first edition <em>was</em> published in 1957.)  If I no longer find it
+mind-blowing, that's in large part because reading it sparked an enduring
+interest in
+<a href="http://bactra.org/notebooks/millenarian.html">millenarianism</a>,
+and so I've long since absorbed what then (you should forgive the expression)
+came as a revelation.
+<dd>The most controversial part of the book, I think, is the conclusion, where
+Cohn makes it very clear that he thinks there is a great deal of similarity, if
+not actual continuity, between his "revolutionary millenarians and mystical
+anarchists" and 20th century political extremism, both of the Fascist and the
+Communist variety.  He hesitates --- wisely, I think --- over whether this is
+just a similarity, or there is an actual thread of historical continuity; but I
+think his case for the similarity is sound.
+<dd><span class="blognotes">*: I was <em>supposed</em> to be having my mind
+blown
+by <a href="http://www.powells.com/partner/35751/biblio/9780201067101">Sakurai</a>.
+In retrospect, this incident sums up both why I was not a very good graduate
+student, and why I will never be a great scientist.</span></dd>
+
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_dst.html">Data over Space and Time</a>;
+<a href="cat_detection.html">Pleasures of Detection, Portraits of Crime</a>;
+<a href="cat_historical.html">Tales of Our Ancestors</a>;
+<a href="cat_psychoceramica.html">Psychoceramica</a>;
+<a href="cat_writing_for_antiquity.html">Writing for Antiquity</a>
+<a href="cat_social_science.html">Commit a Social Science</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at January 31, 2019 23:59 | <a href="http://bactra.org/weblog/algae-2019-01.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

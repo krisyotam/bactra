@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Stochastic Approximation Algorithms</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Stochastic Approximation Algorithms</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 05 Sep 2025 09:29</i>
+<br><i><a href="faq.html#5.4">First version</a>: 2 September 2007</i>
+
+<hr>
+
+<P>
+
+
+<P>Logically, "stochastic approximation" could refer to a great range of
+things, but in practice it has become something of a technical term for
+procedures that approximate the solution of an equation, observed through
+noise, or which try to minimize a function, again observed through noise.  The
+former --- root-finding --- is sometimes known as the Robbins-Monro problem,
+and the latter --- minimization --- as the Kiefer-Wolfowitz problem.
+(Tangentially, that Wolfowitz is the father of the Wolfowitz who helped drag us
+into the invasion of Iraq.)  This turns out to be a subject with deep
+connections to the theory of on-line learning algorithms and recursive
+estimation, which is really how I became interested in it, but I also like it
+nowadays because it provides some very cute, yet powerful, probability
+examples...
+
+<ul>See also:
+	<li><a href="low-regret-learning.html">Low-Regret Learning</a>
+	<li><a href="monte-carlo.html">Monte Carlo</a>
+	<li><a href="optimization.html">Optimization</a>
+	<li><a href="sequential-decisions.html">Sequential Decision-Making Under Uncertainty</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Michel Bena&iuml;m, "Dynamics of stochastic approximation
+algorithms", <cite>S&eacute;minaire de probabilit&eacute;s (Strasbourg)</cite>
+<strong>33</strong> (1999): 1--68
+[<a href="http://www.numdam.org/item?id=SPS_1999__33__1_0">Link to full text,
+bibliography, etc.</a>]
+	<li>Tze Leung Lai, "Stochastic Approximation",
+<a href="https://doi.org/10.1214/aos/1051027873"><cite>Annals of Statistics</cite>
+<strong>31</strong> (2003): 391--406</a>
+	<li>M. B. Nevel'son and R. Z. Hasminskii, <cite>Stochastic
+Approximation and Recursive Estimation</cite> [A truly excellent book; I don't
+suppose anyone has a copy they'd like to sell?]
+	<li>Robin Pemantle, "A Survey of Random Processes with Reinforcement",
+<a href="http://arxiv.org/abs/math.PR/0610076">math.PR/0610076</a>
+	</ul>
+
+<ul>Recommended, the origins:
+	<li>H. Robbins and S. Monro, "A Stochastic Approximation Method",
+<a href="https://doi.org/10.1214/aoms/1177729586"><cite>Annals of
+Mathematical Statistics</cite> <strong>22</strong> (1951): 400--407</a>
+	<li>J. Kiefer and J. Wolfowitz, "Stochastic Estimation of the Maximum of a Regression Function", <a href="https://doi.org/10.1214/aoms/1177729392"><cite>Annals of Mathematical Statistics</cite> <strong>23</strong> (1952): 462--466</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Arthur E. Albert and Leland A. Gardner, Jr., <a href="../weblog/algae-2015-08.html#saanr"><cite>Stochastic Approximation and Nonlinear Regression</cite></a>
+	<li>L&eacute;on Bottou and Olivier Bosquet, "The Tradeoffs of Large Scale Learning",  <a href="(https://doi.org/10.7551/mitpress/8996.003.001">pp. 351--368 of Suvrit Sra, Sebastian Nowozin and Stephen J. Wright (eds.), <cite>Optimization for Machine Learning</cite>  [<a href="ttp://leon.bottou.org/publications/pdf/mloptbook-2011.pdf">PDF reprint via Dr. Bottou</a>]
+	<li>Abdelkader Mokkadem, Mariane Pelletier, Yousri Slaoui
+		<ul>
+		<li>"The stochastic approximation method for the estimation of a multivariate probability density", <a href="http://arxiv.org/abs/0807.2960">arxiv:0807.2960</a>
+		<li>"Revisiting R&eacute;v&eacute;sz's stochastic approximation method for the estimation of a regression function", <a href="http://arxiv.org/abs/0812.3973">arxiv:0812.3973</a>
+		</ul>
+	</ul>
+
+<ul>To read:
+	<li>Francis Bach and Eric Moulines, "Non-strongly-convex smooth stochastic approximation with convergence rate O(1/n)", <a href="http://arxiv.org/abs/1306.2119">arxiv:1306.2119</a>
+	<li>Johanna Bertl, Gregory Ewing, Carolin Kosiol, Andreas Futschik, "Approximate Maximum Likelihood Estimation", <a href="http://arxiv.org/abs/1507.04553">arxiv:1507.04553</a>
+	<li>Vivek S. Borkar, <a href="https://doi.org/10.1007/978-93-86279-38-5"><cite>Stochastic Approxmation: A Dynamical Systems Viewpoint</cite></a>
+	<li>D. L. Burkholder, "On a Class of Stochastic Approximation
+Processes", <a href="https://doi.org/10.1214/aoms/1177728072"><cite>Annals of Mathematical Statistics</cite> <strong>27</strong> (1956): 1044--1059</a>
+	<li>Damek Davis, Dmitriy Drusvyatskiy, Liwei Jiang, "Asymptotic normality and optimality in nonsmooth stochastic approximation", <a href="http://arxiv.org/abs/2301.06632">arxiv:2301.06632</a>
+	<li>Sebastien Gadat and Laurent Younnes, "A Stochastic Algorithm for
+Feature Selection in Pattern Recognition", <a
+href="http://jmlr.csail.mit.edu/papers/volume8/gadat07a/gadat07a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 509--547</a>
+	<li>Guillaume Garrigos, Robert M. Gower, "Handbook of Convergence Theorems for (Stochastic) Gradient Methods", <a href="http://arxiv.org/abs/2301.11235">arxiv:2301.11235</a>
+	<li>Tamir Hazan, George Papandreou, and Daniel Tarlow (eds.),  <a href="https://doi.org/10.7551/mitpress/10761.001.0001"><cite>Perturbations, Optimization, and Statistics</cite></a>
+	<li>Sameer Kamal, "On the convergence, lock-in probability and sample complexity of stochastic approximation", <a href="http://arxiv.org/abs/1007.4684">arxiv:1007.4684</a>
+	<li>H. J. Kushner and G. G. Yin, <a href="https://doi.org/10.1007/b97441"><cite>Stochastic Approximation and Recursive Algorithms and Applications</cite></a>
+	<li>Sophie Laruelle and Gilles Pages, "Stochastic Approximation with Averaging Innovation", <a href="http://arxiv.org/abs/10067.3578">arxiv:10067.3578</a>
+	<li>Jonas Latz, "Analysis of Stochastic Gradient Descent in Continuous Time", <a href="https://doi.org/10.1007/s11222-021-10016-8"><cite>Statistics and Computing</cite> <strong>31</strong> (2021): 39</a>, <a href="http://arxiv.org/abs/2004.07177">arxiv:2004.07177</a>
+
+	<li>Abdelkader Mokkadem and Mariane Pelletier
+		<ul>
+		<li>"Convergence rate and
+averaging of nonlinear two-time-scale stochastic approximation
+algorithms", <a href="http://arxiv.org/abs/math.PR/0610329">math.PR/0610329</a>
+= <cite>Annals of Applied Probability</cite> <strong>16</strong> (2006):
+1671--1702
+		<li>"A companion for the Kiefer-Wolfowitz-Blum stochastic
+approximation algorithm", <a
+href="http://arxiv.org/abs/math.ST/0610487">math.ST/0610487</a>
+[Simultaneously estimating both the location and the magnitude of the
+maximum]
+		</ul>
+	<li>Deanna Needell, Nathan Srebro, Rachel Ward, "Stochastic Gradient Descent, Weighted Sampling, and the Randomized Kaczmarz algorithm", <a href="http://arxiv.org/abs/1310.5715">arxiv:1310.5715</a>
+	<li>Mariane Pelletier, "Weak Convergence Rates for Stochastic
+Approximation with Applications to Multiple Targets and Simulated Annealing",
+<a href="https://doi.org/10.1214/aoap/1027961032"><cite>Annals of Applied Probability</cite> <strong>8</strong> (1998): 10--44</a>
+	<li>David Saad (ed.), <a href="https://doi.org/10.1017/CBO9780511569920"><cite>Online Learning of Neural Networks</cite></a>
+	<li>Panos Toulis, Thibaut Horel and Edoardo M. Airoldi, "The proximal Robbins–Monro method", <a href="https://doi.org/10.1111/rssb.12405"><cite>Journal of the Royal Statistical Society B</cite> <strong>83</strong> (2021): 188--212</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/stochastic-approximation.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/stochastic-approximation.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

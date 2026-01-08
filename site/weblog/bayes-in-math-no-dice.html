@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Bayesianism in Math: No Dice</title>
+
+<!-- Access to MathJax through their server !-->
+  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true}
+});
+</script>
+<!-- Actually turn MathJax on !-->
+<script type="text/javascript"
+   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 07, 2021</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Bayesianism in Math: No Dice</h3>
+
+<P>
+
+
+<blockquote><em>Attention conservation notice</em>: Sniping at someone else's
+constructive attempt to get the philosophy of mathematics to pay more attention
+to how mathematicians actually discover stuff, because it uses an idea that
+pushes my buttons.  Assumes you know <a href="https://doi.org/10.1017/CBO9780511811555">measure-theoretic probability</a> without
+trying to explain it.  Written by someone with absolutely no qualifications in
+philosophy, and precious few in mathematics for that matter.  Largely drafted
+back in 2013, then laid aside.  Posted now in lieu of new content.</blockquote>
+
+
+
+<P><a href="http://tsm2.blogspot.com/2013/03/the-bayesian-mathematician.html">Wolfgang</a>
+points to
+an <a href="http://hilbertthm90.wordpress.com/2013/03/26/bayesianism-in-the-philosophy-of-math/">interesting
+post</a>
+[<a href="https://web.archive.org/web/20130330113425/http://hilbertthm90.wordpress.com/2013/03/26/bayesianism-in-the-philosophy-of-math/">archived</a>]
+at "A Mind for Madness" on using Bayesianism in the philosophy of mathematics,
+specifically to give a posterior probability for conjectures (e.g.,
+the <a href="http://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann
+conjecture</a>) given the "evidence" of known results.  Wolfgang uses this as a
+jumping-off point for looking at whether a Bayesian might slide around the
+halting problem and G&ouml;del's theorem, or more exactly whether a Bayesian
+with \( N \) internal states can usefully calculate any posterior probabilities
+of halting for another Turing machine with \( n < N \) states.  (I suspect that
+would fail for the same reasons my idea
+of <a href="http://bactra.org/weblog/000141.html">using learning theory to do
+so fails</a>; it's also related to work by
+Aryeh <a href="http://absolutely-regular.blogspot.com">"Absolutely
+Regular"</a> <a href="http://www.cs.bgu.ac.il/~karyeh/">Kontorovich</a>
+on <a href="http://arxiv.org/abs/0907.1997">finite-state estimation</a>, and
+even older ideas by the late
+great <a href="http://dx.doi.org/10.1214/aoms/1177697590">Thomas Cover</a>
+and <a href="http://dx.doi.org/10.1214/aoms/1177696958">Martin Hellman</a>.)
+
+<P>My own take is different.  Knowing how I feel about the idea of using
+Bayesianism to <a href="664.html">give probabilities to theories about the
+world</a>, you can imagine that I look on the idea of giving probabilities to
+<em>theorems</em> with complete disfavor.  And indeed I think it would run into
+insuperable trouble for purely internal, mathematical reasons.
+
+<P>Start with what <em>mathematical</em> probability is.  The basics of a
+probability space are a carrier space \( \Omega \), a \( \sigma \)-field \(
+\mathcal{F} \) on \( \Omega \), and a probability measure \( P \) on \(
+\mathcal{F} \).  The mythology is that God, or Nature, picks a point \( \omega
+\in \Omega \), and then what we can resolve or perceive about it is whether \(
+\omega \in F \), for each set \( F \in \mathcal{F} \).  The probability measure
+\( P \) tells us, for each observable event \( F \), what fraction of draws of
+\( \omega \) are in \( F \).  Let me emphasize that there is nothing about the
+Bayes/frequentist dispute involved here; this is just the structure of
+measure-theoretic probability, as agreed to by (almost) all parties ever since
+Kolmogorov laid it down in 1933 ("Andrei Nikolaevitch said it, I believe it,
+and that's that").
+
+<P>To assign probabilities to propositions like the Riemann conjecture, the
+points in the base space \( \omega \) would seem to have to be something like
+"mathematical worlds", say mathematical models of some axiomatic theory.
+That is, selecting an \( \omega \in \Omega \) should determine the truth or
+falsity of any given proposition like the fundamental theorem of algebra, the
+Riemann conjecture, Fermat's last theorem, etc.  There would then seem to be
+three cases:
+<ol start=0>
+<li> The worlds in \( \Omega \) conform to different axioms, and so the global
+truth or falsity of a proposition like the Riemann conjecture is ambiguous and
+undetermined.
+<li> All the worlds \( \Omega \) conform to the same axioms, and the
+conjecture, or its negation, is a theorem of those axioms.  That is, it is true
+( or false) in all models, no matter how the axioms are interpreted, and hence
+it has an unambiguous truth value.
+<li> The worlds all conform to the same axioms, but the proposition of interest
+is true in some interpretations of the axioms and false in others.  Hence the
+conjecture has no unambiguous truth value.
+</ol>
+Case 0 is boring: we know that different axioms will lead to different results.
+Let's concentrate on cases 1 and 2.  What do they say about the probability of
+a set like \( R = \left\{\omega: \text{Riemann conjecture is true in}\
+\omega \right\} \)?
+
+<dl>
+<dt>Case 1: The Conjecture Is a Theorem
+
+<dd>Case 1 is that the conjecture (or its negation) is a theorem of the axioms.
+Then the conjecture must be true (or false) in every \( \omega \), so \( P(R) =
+0 \) or \( P(R) = 1 \).  Either way, there is nothing for a Bayesian to learn.
+
+<dd>The only escape I can see from this has to do with the \( \sigma \)-field \(
+\mathcal{F} \).  Presumably, in mathematics, this would be something like
+"everything <em>easily</em> deducible from the axioms and known propositions",
+where we would need to make "easy deduction" precise, perhaps in terms of the
+length of proofs.  It then could happen that \( R \not\in \mathcal{F} \), i.e.,
+the set is not a measurable event.  In fact, <a
+href="http://bactra.org/notebooks/godels-theorem.html">we can deduce from
+G&ouml;del</a> that many such sets are not measurable if we take \( \mathcal{F}
+\) to be "is provable from the axioms", so even more must be non-measurable if
+we restrict ourselves to not seeing very far beyond the axioms.  We could then
+bracket the probability of the Riemann conjecture from below, by the
+probability of any measurable sub-set (sub-conjecture?), and from above, by the
+probability of any measurable super-set.  (The "inner" and "outer" measures of
+a set come, roughly speaking, from making those bounds as tight as possible.
+When they match, the set is measurable.)  But even then, every measurable set
+has either probability 0 or probability 1, so this doesn't seem very useful.
+
+<dd>(The
+poster, <a href="http://hilbertthm90.wordpress.com/author/hilbertthm90/">hilbertthm90</a>,
+suggests bracketing the probability of the conjecture by getting "the most
+optimistic person about a conjecture to overestimate the probability and the
+most skeptical person to underestimate the probability", but this assumes that
+we can have a probability, rather than just inner and outer measures.  This is
+also a separate question from the need to make up a number for the probability
+of known results if the conjecture is false.  This is the problem of the
+catch-all or unconceived-alternative term, and
+it's <a href="http://fitelson.org/hiti.pdf">crippling</a>.)
+
+<dd>Another way to get to the same place is to look carefully at what's meant by
+a \( \sigma \)-field.  It is a collection of subsets of \( \Omega \) which is
+closed under repeating the Boolean operations of set theory, namely
+intersection, union and negation, a countable infinity of times.  Anything
+which can be deduced from the axioms in a countable number of steps is
+included.  This is a core part of the structure of probability theory; if you
+want to get rid of it, you are not talking about what we've understood by
+"probability" for a century, but about something else.  It is true that some
+people would weaken this requirement from a \( \sigma \)-field to just a field
+which is closed under a <em>finite</em> number of Boolean operations, but that
+would still permit arbitrarily long chains of deduction from axioms.  (One then
+goes from "countably-additive probability"
+to <a href="http://normaldeviate.wordpress.com/2013/06/30/lost-causes-in-statistics-i-finite-additivity/">"finitely-additive
+probability"</a>.)  That doesn't change the fact that anything which is
+deducible from the axioms in a finite number of steps (i.e., has a finite
+proof) would have measure 1.
+
+<dd>Said yet a third way, a Bayesian agent immediately has access
+to <a href="http://plato.stanford.edu/entries/consequence-algebraic/">all
+logical consequences</a> of its observations and its prior, including in its
+prior any axioms it might hold.  Hence to the extent that mathematics is about
+finding proofs, the Bayesian agent has no need to <em>do</em> math, it
+just <em>knows</em> mathematical truths.  The Bayesian agent is thus a very,
+very bad formalization of a human mathematician indeed.
+
+<dt>Case 2: The Conjecture Is Not a Theorem
+
+<dd>In this case, the conjecture is true under some models of the axioms but
+false in others.  We thus can get intermediate probabilities for the
+conjecture, \( 0 < P(R) < 1 \).  Unfortunately, learning new theorems cannot
+change the probability that we assign to the conjecture.  This is because
+theorems, as seen above, have probability 1, and conditioning on an event of
+probability 1 is the same as not conditioning at all.
+
+</dl>
+
+<P>There are a lot of interesting thoughts in the post about how mathematicians
+think, especially how they use analogies to get a sense of which conjectures
+are worth exploring, or feel like they are near to provable theorems.  (There
+is also no mention of <a
+href="http://bactra.org/weblog/algae-2013-05.html#polya">Polya</a>: but <em>sic
+transit gloria mundi</em>.)  It would be very nice to have some formalization
+of this, especially if the formalism was both tractable and could improve
+practice.  But I completely fail to see how Bayesianism could do the job.
+
+<P>That post is based on Corfield's <cite>Towards a Philosophy of Real Mathematics</cite>, which I have not laid hands on, but which seems, judging from <a href="http://ndpr.nd.edu/news/23033-towards-a-philosophy-of-real-mathematics/">this review</a>, to show more awareness of the difficulties than the post does.
+
+<P><em>Addendum</em>, August 2021: I have
+since <a href="https://doi.org/10.1017/CBO9780511487576">tracked down an
+electronic copy</a> of Corfield's book.  While he has sensible things to say
+about the role of conjecture, analogy and "feel" in mathematical discovery,
+drawing on Polya, he also straightforwardly disclaims the "logical omniscience"
+of the standard Bayesian agent.  But he does not explain what formalism he
+thinks we should use to replace standard probability theory.  (The terms
+"countably additive" and "finitely additive" do not appear in the text of the
+book, and I'm pretty sure "\( \sigma \)-field" doesn't either, though that's
+harder to search for.  I might add that Corfield also does nothing to explicate
+the carrier space \( \Omega \).)  I don't think this is because Corfield isn't
+sure about what the right formalism would be; I think he just doesn't
+appreciate how much of the usual Bayesian machinery he's proposing to discard.
+
+<P><span class="blognotes">
+<a href="cat_mathematics.html">Mathematics</a>;
+<a href="cat_philosophy.html">Philosophy</a>;
+<a href="cat_bayes.html">Bayes, anti-Bayes</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 07, 2021 19:00 | <a href="http://bactra.org/weblog/bayes-in-math-no-dice.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

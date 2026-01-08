@@ -1,0 +1,285 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Exponential Random Graph Models (ERGMs)</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Exponential Random Graph Models (ERGMs)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 4 April 2012 (or earlier?)</i>
+
+<hr>
+
+<P>
+
+
+<P>See <a href="exponential-families.html">exponential families</a>
+and <a href="network-data-analysis.html">network data analysis</a>,
+naturally.
+
+<P>Around 2011, I set out to show that maximum likelihood estimation is
+<a href="consistency-pac.html">consistent</a> for ERGMs, because they seemed
+like the best kind of network model available.  Doing so radically changed my
+perspective on these models; for instance, I became convinced that maximum
+likelihood generally <em>isn't</em> consistent for them, because these models
+<a href="projectivity.html">aren't even <em>self</em>-consistent about what happens as we see more data</a>.
+But that story is a little long to tell here;
+see <a href="../weblog/837.html">here</A>, or just read the
+<a href="http://arxiv.org/abs/1111.3054">paper</a>.  (In retrospect, some of
+the same issues were pointed out by Snijders (2010), a paper I absolutely
+should have known about, but didn't.)
+
+<P>--- <a href="http://crookedtimber.org/2009/05/11/friends-dont-let-friends-publish-in-elsevier-journals/">Although
+many of the relevant papers appear in the journal <cite>Social Networks</cite>,
+published by Elsevier, a company known to also publish advertising disguised as
+peer-reviewed scientific journals (e.g., <cite>The Australasian Journal of Bone
+and Joint Medicine</cite>)</a>, I know of no <em>particular</em> reason to
+believe that their findings are actually meretricious propaganda on behalf of a
+paying client.  It would, however, be better if the community would shift to a
+journal whose publisher did not pollute the process of scientific communication
+whenever it was profitable to do so.
+
+
+<ul>Recommended, over-views:
+	<li>Peter J. Carrington, John Scott and Stanley Wasserman (eds.),
+<cite>Models and Methods in Social Network Analysis</cite> [Many, but not all,
+of the papers are based on using ERGMs.]
+	<li>Steven M. Goodreau, James A. Kitts and Martina Morris,
+"Birds of a Feather, Or Friend of a Friend?: Using Exponential Random Graph Models to Investigate Adolescent Social Networks", <a href="https://doi.org/10.1353/dem.0.0045"><citE>Demography</cite> <strong>46</strong> (2009): 103--125</a> [In addition to the
+substantive findings, this is a great introduction to the approach.]
+	<li>Mark S. Handcock, David R. Hunter, Carter T. Butts,
+Steven M. Goodreau, and Martina Morris (eds.), "Statistical Modeling
+of Social Networks with 'statnet'", <a href="http://www.jstatsoft.org/v24">special volume (24)</a> of the <a href="http://www.jstatsoft.org/"><cite>Journal
+of Statistical Software</cite></a> (2008) [Introduction to a whole issue on
+the ERGM approach.]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Shankar Bhamidi, Guy Bresler and Allan Sly, "Mixing time of exponential random graphs", <cite>Annals of Applied Probability</cite>
+<strong>21</strong> (2011): 2146--2170, <a href="http://arxiv.org/abs/0812.2265">arxiv:0812.2265</a> [Extended abstract in FOCS 2008 conference proceedings]
+	<li>Arun Chandrasekhar, Matthew O. Jackson, "Tractable and Consistent Random Graph Models", <a href="http://arxiv.org/abs/1210.7375">arxiv:1210.7375</a>
+	<li>Sourav Chatterjee and Persi Diaconis, "Estimating and Understanding
+Exponential Random Graph
+Models", <a href="http://arxiv.org/abs/1102.2650">arxiv:1102.2650</a> [Results
+on conditions under which the mean field approximation for ERGMs becomes exact,
+and they consequently grow indistinguishable from simple Erdos-Renyi models.]
+	<li>Katherine Faust and John Skvoretz, "Comparing Networks Across Space
+and Time, Size and
+Species", <a href="https://doi.org/10.1111/1467-9531.00118"><cite>Sociological
+Methodology</cite> <strong>32</strong> (2002): 267--299</a> [Though see
+my paper with Alessandro Rinaldo]
+	<li>Stephen E. Fienberg, Alessandro Rinaldo and Yi Zhou, "On the
+Geometry of Discrete Exponential Families with Applications to Exponential
+Random Graph
+Models", <a href="http://arxiv.org/abs/0901.0026">arxiv:0901.0026</a>
+	<li>Diego Garlaschelli and Maria I. Loffredo, "Maximum likelihood:
+extracting unbiased information from complex
+networks", <a href="http://arxiv.org/abs/cond-mat/0609015">cond-mat/0609015</a>
+[This is a much-needed corrective to the physics literature, but it makes it
+sound as though exponential families of random graphs were invented in 2004,
+and they're the first ones to apply maximum likelihood to network analysis.  No
+doubt these are inadvertent lapses.  Definitely worth reading as a first
+glimpse of how to do parameter estimation <em>correctly</em>.  Thanks to Dave
+Feldman for pointing it out to me.]
+	<li>Krista Gile and Mark S. Handcock, "Model-based Assessment of the
+Impact of Missing Data on Inference for Networks" [Working Paper 66, Center for
+Statistics and the Social Sciences, University of Washington
+(2006).  <a href="http://www.csss.washington.edu/Papers/wp66.pdf">PDF
+preprint</a>.]
+	<li>Mark S. Handcock, "Assessing degeneracy in statistical models
+of social networks", CSSS working paper 39 (2003)
+	<li>Mark S. Handcock and Krista J. Gile, "Modeling social networks from
+sampled
+data", <a href="http://projecteuclid.org/euclid.aoas/1273584445"><cite>Annals
+of Applied Statistics</cite>
+<strong>4</strong> (2010): 5--25</a>, <a href="http://arxiv.org/abs/1010.0891">arxiv:1010.0891</a>
+	<li><a href="http://www.cs.cmu.edu/~shanneke/">Steve Hanneke</a>
+and <a href="http://www.cs.cmu.edu/~epxing/">Eric Xing</a>, "Discrete Temporal
+Models for Social Networks", in Airoldi et al. (eds.) above [Extending
+exponential-family random graph models to dynamic networks.  Makes me extra
+proud to have taught
+Steve <a href="http://www.stat.cmu.edu/~cshalizi/754/">stochastic
+processes</a>.  <a href="http://nlg.cs.cmu.edu/icml_sna/paper14_final.pdf">PDF
+preprint</a>]
+	<li>Steve Hanneke, Wenjie Fu, and Eric P. Xing, "Discrete temporal models of social networks", <a href="http://projecteuclid.org/euclid.ejs/1276694116"><cite>Electronic Journal of Statistics</cite> <strong>4</strong> (2010): 585--605</a>
+	<li><a href="http://www.stat.psu.edu/~dhunter/">David R. Hunter</a>
+and Mark S. Handcock, "Inference in curved exponential family models for
+networks", <cite>Journal of Computational and Graphical Statistics</cite>
+<strong>15</strong> (2006): 565--583
+[<a href="http://sites.stat.psu.edu/~dhunter/papers/cef.jcgs.pdf">PDF reprint</a>]
+	<li>Andee Kaplan, Daniel Nordman, Stephen Vardeman, "On the instability and degeneracy of deep learning models", <a href="http://arxiv.org/abs/1612.01159">arxiv:1612.01159</a>
+	<li>Eric D. Kolaczyk and Pavel N. Krivitsky, "On the question of effective sample size in network modeling", <a href="http://arxiv.org/abs/1112.0840">arxiv:1112.0840</a>
+	<li>Pavel N. Krivitsky, "Exponential-Family Random Graph Models for
+Valued
+Networks", <a href="Http://dx.doi.org/10.1214/12-EJS696"><cite>Electronic
+Journal of Statistics</cite> <strong>6</strong> (2012):
+1100--1128</a>, <a href="http://arxiv.org/abs/1101.1359">arxiv:1101.1359</a>
+	<li>Pavel N. Krivitsky, Mark S. Handcock and Martina Morris, "Adjusting
+for Network Size and Composition Effects in Exponential-Family Random Graph
+Models", <a href="https://doi.org/10.1016/j.stamet.2011.01.005">Statistical
+Methodology</cite> <strong>8</strong> (2011):
+319--339</a>, <a href="http://arxiv.org/abs/1004.5328">arxiv:1004.5328</a>
+	<li>John Levi Martin, "Comment on 'Geodesic Cycle Length Distributions in Delusional and Other Social Networks' ", <a href="https://doi.org/10.21307/joss-2020-003"><cite>Journal of Social Structure</cite> <strong>21</strong> (2020): 77--93</a>
+	<li>Juyong Park and M. E. J. Newman
+		<ul>
+		<li>"The Statistical Mechanics of Networks", <cite>Physical
+Review E</cite> <strong>70</strong> (2004): 066117, <a href="http://arxiv.org/abs/cond-mat/0405566">arxiv:cond-mat/0405566</a> [I particularly like the way
+diagrammatic perturbation theory is introduced]
+		<li>"Solution of the 2-star model of a network",
+<citE>Physical Review E</cite> <strong>70</strong> (2004): 066146, <a href="http://arxiv.org/abs/cond-mat/0405457">arxiv:cond-mat/0405457</a>
+		<li>"Solution for the properties of a clustered network",
+<cite>Physical Review E</cite> <strong>72</strong> (2006):
+026136, <a href="http://arxiv.org/abs/cond-mat/0412579">arxiv:cond-mat/0412579</a>
+		</ul>
+	<li>Garry Robins, Tom Snijders, Peng Wang, Mark Handcock and Philippa
+Pattison, "Recent developments in exponential random graph (p*) models for
+social networks", <a href="https://doi.org/10.1016/j.socnet.2006.08.003"><cite>Social Networks</cite> <strong>29</strong> (2007): 192--215</a>
+[<a href="http://www.stats.ox.ac.uk/~snijders/RobinsSnijdersWangHandcockPattison.pdf">PDF
+reprint</a> via Prof. Snijders</a>]
+	<li>Michael Schweinberberg, "Instability, Sensitivity, and Degeneracy
+in Discrete Exponential
+Families", <a href="https://doi.org/10.1198/jasa.2011.tm10747"><cite>Journal
+of the American Statistical Association</cite> <strong>106</strong> (2011): 1361--1370</a>
+	<li>Tom A. B. Snijders, "Conditional Marginalization for Exponential Random Graph Models", <a href="https://doi.org/10.1080/0022250X.2010.485707"><cite>Journal of Mathematical Sociology</cite> <strong>34</strong> (2010): 239--252</a> [<a href="http://irs.ub.rug.nl/dbi/50291029d2">Reprint</a>]
+	<li>Lin Yuan, Sergey Kirshner, Robert Givan, "Estimating Densities with Non-Parametric Exponential Families", <a href="http://arxiv.org/abs/1206.5036">arxiv:1206.5036</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS and <a href="http://www.stat.cmu.edu/~arinaldo/">Alessandro
+Rinaldo</a>, "Consistency under Sampling of Exponential Random Graph
+Models", <a href="https://doi.org/10.1214/12-AOS1044"><cite>Annals of
+Statistics</cite> <strong>41</strong> (2013): 508--535</a>, <a href="http://arxiv.org/abs/1111.3054">arxiv:1111.3054</a>
+[<a href="http://bactra.org/weblog/837.html">More</a>]
+	</ul>
+
+<ul>To read, computing and software:
+	<li>A. Caimo, N. Friel, "Bergm: Bayesian Exponential Random Graphs in
+R", <a href="http://arxiv.org/abs/1201.2770">arxiv:1201.2770</a>
+	<li>Ruth M. Hummel, David R. Hunter and Mark S. Handcock, "Improving
+Simulation-Based Algorithms for Fitting ERGMs",
+<a href="https://doi.org/10.1080/10618600.2012.679224"><cite>Journal of
+Computational and Graphical Statistics</cite> <strong>21</strong> (2012):
+920--939</a>
+	<li>David R. Hunter, Pavel N. Krivitsky and Michael Schweinberger,
+"Computational Statistical Methods for Social Network Models",
+<a href="https://doi.org/10.1080/10618600.2012.732921"><cite>Journal of Computational and Graphical Statistics</citE> <strong>21</strong> (2012): 856--882</a>
+	<li>Michael Schweinberger, Pamela Luna, "<tt>hergm</tt>: Hierarchical Exponential-Family Random Graph Models", <a href="https://doi.org/10.18637/jss.v085.i01">Journal of Statistical Software</cite> <strong>85</strong> (2018): 1</a>
+	<li>Nicol&ograve; Vallarano, Matteo Bruno, Emiliano Marchese, Giuseppe Trapani, Fabio Saracco, Giulio Cimini, Mario Zanon, Tiziano Squartini, "Fast and scalable likelihood maximization for Exponential Random Graph Models with local constraints", <a href="https://doi.org/10.1038/s41598-021-93830-4"><cite>Scientific Reports</cite> <strong>11</strong> (2021): 15227</a>, <a href="http://arxiv.org/abs/2101.12625">arxiv:2101.12625</a>
+	</ul>
+
+<ul>To read, dynamical/longitudinal/etc. networks:
+	<li>Carter T. Butts, "Continuous Time Graph Processes with Known ERGM Equilibria: Contextual Review, Extensions, and Synthesis", <a href="https://doi.org/10.1080/0022250X.2023.2180001"><cite>Journal of Mathematical Sociology</cite> <strong>48</strong> (2024): 129--171</a>, <a href="http://arxiv.org/abs/2203.06948">arxiv:2203.06948</a>
+	<li>Pavel N. Krivitsky and Mark S. Handcock, "A Separable Model for Dynamic Networks", <a href="http://arxiv.org/abs/1011.1937">arxiv:1011.1937</a>
+	<li>Michael Schweinberger, "Statistical modelling of network panel data: Goodness of fit", <a href="https://doi.org/"><cite>British Journal of Mathematical and Statistical Psychology</cite> <strong>65</strong> (2012): 263--281</a>
+	</ul>
+
+<ul>To read, general:
+	<li>David Aristoff, Charles Radin, "Emergent structures in large networks", <a href="http://arxiv.org/abs/1110.1912">arxiv:1110.1912</a>
+	<li>James Atwood, Don Towsley, Krista Gile, David Jensen, "Learning to Generate Networks", <a href="http://arxiv.org/abs/1405.5868">arxiv:1405.5868</a>
+	<li>Ginestra Bianconi, "Information theory of spatial network ensembles", <a href="http://arxiv.org/abs/2206.05614">arxiv:2206.05614</a>
+	<li>Arun G. Chandrasekhar, Matthew O. Jackson, "A Network Formation Model Based on Subgraphs", <a href="http://arxiv.org/abs/1611.07658">arxiv:1611.07658</a>
+	<li>Giulio Cimini, Tiziano Squartini, Fabio Saracco, Diego Garlaschelli, Andrea Gabrielli, Guido Caldarelli, "The Statistical Physics of Real-World Networks", <a href="http://arxiv.org/abs/1810.05095">arxiv:1810.05095</a>
+	<li>Frank den Hollander, Maarten Markering, "Breaking of ensemble equivalence for dense random graphs under a single constraint", <a href="http://arxiv.org/abs/2107.04351">arxiv:2107.04351</a>
+	<li>Scott W. Duxbury, "The Problem of Scaling in Exponential Random Graph Models", <a href="https://doi.org/10.1177/00491241209861"><cite>Sociological Methods and Research</cite> <strong>52</strong> (2023) 764--802</a>
+	<li>Alexander Engstrom, Patrik Noren, "Polytopes from Subgraph Statistics", <a href="http://arxiv.org/abs/1011.3552">arxiv:1011.3552</a>
+	<li>Richard G. Everitt, "Bayesian Parameter Estimation for Latent Markov Random Fields and Social Networks", <a href="https://doi.org/10.1080/10618600.2012.687493"><cite>Journal of Computational and Graphical Statistic</cite>
+<strong>21</strong> (2012): 940--960</a>
+	<li>Andreas Flache and Tobias Stark, "Preference or opportunity? Why do we find more friendship segregation in more heterogeneous schools?", <a href="http://arxiv.org/abs/0901.2825">arxiv:0901.2825</a>
+	<li>Agata Fronczak, "Exponential random graph models", <a href="http://arxiv.org/abs/1210.7828">arxiv:1210.7828</a>
+	<li>Shweta Gaonkar, Angelo Mele, "A model of inter-organizational network formation", <a href="http://arxiv.org/abs/2105.00458">arxiv:2105.00458</a>
+	<li>Neha Gondal, "The local and global structure of knowledge production in an emergent research field: An exponential random graph analysis",
+<a href="https://doi.org/10.1016/j.socnet.2010.09.001"><cite>Social Networks</cite> forthcoming (2011)</a>
+	<li>Vishesh Karwa, Sonja Petrovi&cacute;, Denis Baji&cacute;, "DERGMs: Degeneracy-restricted exponential random graph models", <a href="http://arxiv.org/abs/1612.03054">arxiv:1612.03054</a>
+	<li>Dean Lusher, Johan Koskinen, and Garry Robins (eds.), <a href="https://doi.org/10.1017/CBO9780511894701"><cite>Exponential Random Graph Models for Social Networks: Theory, Methods, and Applications</cite></a>
+	<li>Sumit Mukherjee, "Consistent estimation in the two star Exponential Random Graph Model", <a href="http://arxiv.org/abs/1310.4526">arxiv:1310.4526</a>
+	<li>Saisuke Okabayashi and Charles J. Geyer, "Long range search for
+maximum likelihood in exponential
+families", <a href="https://doi.org/10.1214/11-EJS664"><cite>Electronic
+Journal of Statistics</cite> <strong>6</strong> (2012): 123--147</a>
+	<li>Philippa E. Pattison, Garry L. Robins, Tom A.B. Snijders, Peng Wang,
+"Conditional estimation of exponential random graph models from snowball sampling designs", <a href="https://doi.org/10.1016/j.jmp.2013.05.004"><citE>Journal of Mathematical Psychology</cite> forthcoming (2013)</a>
+	<li>Tiago P. Peixoto, "The entropy of stochastic blockmodel ensembles", <cite>Physical Review E</cite> <strong>85</strong> (2012): 056122, <a href="http://arxiv.org/abs/1112.6028">arxiv:1112.6028</a>
+	<li>Wen Pu, Jaesik Choi, Yunseong Hwang and Eyal Amir,
+"A Deterministic Partition Function Approximation for Exponential Random Graph Models" [<a href="http://pail.unist.ac.kr/papers/IJCAI15_PuWChoiKAmirEHwangY.pdf">PDF</a>]
+	<li>Charles Radin, Mei Yin, "Phase transitions in exponential random graphs", <a href="http://arxiv.org/abs/1108.0649">arxiv:1108.0649</a>
+	<li>Gesine Reinert, Wenkai Xu, "SteinGen: Generating Fidelitous and Diverse Graph Samples", <a href="http://arxiv.org/abs/2403.18578">arxiv:2403.18578</a>
+	<.i>Michael Schweinberger and Mark S. Handcock, "Local Dependence in Random Graph Models: Characterization, Properties and Statistical Inference", <a href="https://doi.org/10.1111/rssb.12081"><cite>Journal of the Royal Statistical Society</cite> B <strong>77</strong> (2015): 647--676</a>
+	<li>Sean L. Simpson, Satoru Hayasaka, Paul J. Laurienti, "Selecting an exponential random graph model for complex brain networks", <a href="http://arxiv.org/abs/1007.3230">arxiv:1007.3230</a>
+	<li>Jeffrey A. Smith, "Macrostructure from Microstructure: Generating Whole Systems from Ego Networks", <a href="https://doi.org/10.1177/0081175012455628"><cite>Sociological Methodology</cite> <strong>42</strong> (2012): 155--205</a>
+	<li>Jonathan R. Stewart, "Rates of convergence and normal approximations for estimators of local dependence random graph models", <a href="http://arxiv.org/abs/2404.11464">arxiv:2404.11464</a> [I like the phrase "statistical disclaimer", but I'm pretty sure it's just good old fashioned <a href="consistency-pac.html">consistency/probably-approximately-correct</a>.]
+	<li>Thomas Suesse, "Marginalized Exponential Random Graph Models",
+<a href="https://doi.org/10.1080/10618600.2012.694750">
+<cite>Journal of Computational and Graphical Statistics</cite>
+<strong>21</strong> (2012): 883--900</a>
+	<li>George G. Vega Yon, Andrew Slaughter and Kayla de la Haye, "Exponential random graph models for little networks", <a href="https://doi.org/10.1016/j.socnet.2020.07.005"><cite>Social Networks</cite> <strong>64</strong> (2021): 225--238</a> [<a href="https://pinboard.in/u:cshalizi/b:b66cf9e05dfc">Preliminary comments, pending a detailed reading</a>]
+	<li>Mei Yin, "Critical phenomena in exponential random graphs", <a href="http://arxiv.org/abs/1208.2992">arxiv:1208.2992</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/ergms.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/ergms.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

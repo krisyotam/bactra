@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Expressive Power vs. Learnability </title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Expressive Power vs. Learnability </h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:42</i>
+<br><i><a href="faq.html#5.4">First version</a>: 31 August 2024</i>
+
+<hr>
+
+<P>
+
+
+<blockquote>(Writing a thought down to get it out of my head and come back to later)</blockquote>
+
+<P>Not too long ago as I write (31 August 2024), I ran across a paper or blog
+post (or <em>something</em>) making the point, IIRC in passing, that it's one
+thing for a model class to be able to <m>express</em> a wide range of
+functions, and quite another for that model class (+ some training procedure)
+to be able to <em>learn</em> those functions.  Thus since the 1990s we've
+known, and often been very taken with, the fact that neural networks with 3+
+layers are universal function approximators, i.e., any reasonable function \(
+f: \mathbb{R}^{in} \mapsto \mathbb{R}^{out} \) can be approximated arbitrarily
+closely by <em>some</em> set of weights, if the hidden/middle layer is wide
+enough.  But this doesn't mean that if we're given a big collection of
+input/output pairs from \( f \) that a randomly initialized network will
+converge on it through gradient descent (a.k.a. "back-propagation").
+
+<P>In fact I want to pick up my camel-hair brush and draw some finer distinctions.
+
+<ol>
+<li>An exact realization of the function exists in the space.
+<li>The function can be approximated arbitrarily closely (in some suitable metric) within the space.  ("Universal approximation" results live here.)
+</ol>
+
+<P>Up to this point, these are just mathematical questions about function spaces.  Now introduce some probabilistic considerations:
+
+<ol start="3">
+<li>In a distribution where the function is exactly correct, the function is the (unique) minimizer of the expected loss (risk) over the function space.  (This is <a href="consistency-pac.html">"Fisher consistency"</a>, and requires a choice of loss function.)
+<li>There is no <em>minimum</em> of the risk within the function space, but any sequence of functions within the space whose risk approaches the infimum will approach the true function arbitrarily closely.  (This combines universal approximation with Fisher consistency; it requires both a metric over functions and loss function.)
+</ol>
+
+<P>Now move from probability to statistical theory:
+
+<ol start="5">
+<li>With finite data, the sequence of minimizers of the average loss (= empirical risk) converges in probability on the true function.  (This is <a href="consistency-pac.html">"consistency"</a>.) --- Optionally: <em>regularized</em> empirical risk minimization converges, etc., etc.
+</ol>
+
+<P>Up to this point, computational considerations have not really entered in to the picture.  (To repeat a joke from my classes, "argmin" is a theoretical statistician's way of saying "that's not my problem".)  But now:
+
+<ol start="6">
+<li>With finite data, <a href="computation.html"><em>some</em> algorithm</a> (usually a form of <a href="optimization.html">optimization</a>) will deliver a sequence of estimates which converge in probability on the true function.
+<li>With finite data, some <a href="computational-complexity.html"><em>tractable</em> algorithm</a> will deliver a sequence of estimates which converge in probability on the true function.
+<li>With finite data, <em>this</em> nigh-universally-used optimization (gradient descent, stochastic gradient descent, ....) algorithm will deliver a sequence of estimates which converge in probability on the true function.
+</ol>
+
+<P>These last items suggest, at least to me, some sort of dynamical system on the function space...
+
+<P>I have no profound points to make here or even references to list.  I may or may not come back to this.
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/expressive-power-vs-learnability.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/expressive-power-vs-learnability.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

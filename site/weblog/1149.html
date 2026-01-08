@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Major depression, <em>qu'est-ce que c'est?</em></title>
+
+<!-- Access to MathJax through their server !-->
+  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true}
+});
+</script>
+<!-- Actually turn MathJax on !-->
+<script type="text/javascript"
+   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 12, 2018</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Major depression, <em>qu'est-ce que c'est?</em></h3>
+
+<P>
+
+
+<blockquote><em>Attention conservation notice</em>: 1100+ words on a
+speculative scientific paper, proposing yet another reformation of
+psychopathology.  The post contains equations and amateur philosophy of
+science.  Reading it will not make you feel better.  &mdash; Largely written in
+2011 and then forgotten in my drafts folder, dusted off now because I chanced
+across one of the authors
+<a href="http://psych-networks.com/meaning-model-equivalence-network-models-latent-variables-theoretical-space/">making related points</a>.</blockquote>
+
+<P>As long-time readers may recall, I am a big fan
+of <a href="https://sites.google.com/site/borsboomdenny/dennyborsboom">Denny
+Borsboom's</a> work
+on <a href="http://bactra.org/weblog/algae-2008-01.html#borsboom">psychometrics,
+and measurement problems more generally</a>, so I am very pleased to be able to
+plug this paper:
+
+<dl>
+<dt>Denny Borsboom, Ang&eacute;lique O. J. Cramer, Verena D. Schmittmann, Sacha Epskamp and Lourens J. Waldorp, "The Small World of Psychopathology",
+<a href="http://dx.doi.org/10.1371/journal.pone.0027407"><cite>PLOS ONE</cite>
+<strong>6</strong> (2011): e27407</a>
+[<a href="https://sites.google.com/site/dsmgraphs/Home/files">Data, code,
+etc.</a>, not verified by me]
+<dd><em>Abstract:</em> Mental disorders are highly comorbid: people having one disorder are likely to have another as well.  We explain empirical comorbidity patterns based on a network model of psychiatric symptoms, derived from an analysis of symptom overlap in the Diagnostic and Statistical Manual of Mental Disorders-IV (DSM-IV).
+<dd>We show that a) half of the symptoms in the DSM-IV network are connected, b) the architecture of these connections conforms to a small world structure, featuring a high degree of clustering but a short average path length, and c) distances between disorders in this structure predict empirical comorbidity rates. Network simulations of Major Depressive Episode and Generalized Anxiety Disorder show that the model faithfully reproduces empirical population statistics for these disorders.
+<dd>In the network model, mental disorders are inherently complex. This explains the limited successes of genetic, neuroscientific, and etiological approaches to unravel their causes. We outline a psychosystems approach to investigate the structure and dynamics of mental disorders.
+</dl>
+
+<P>In the initial construction of the graph here, two symptoms are linked if
+they are mentioned in the DSM as criteria for the same disorder.  That is,
+Borsboom et al. think of the DSM as a bipartite graph of symptoms and
+disorders, and project down to just symptoms.  (There is some data-tidying
+involved in distinguishing symptoms and disorder.)
+
+<P>The small-world stuff leaves me cold &mdash; by this point it might be more
+interesting to run across a <em>large</em>-world network &mdash; but the model
+is intriguing.  Each node (i.e., symptom) is a binary variable.  The
+probability that node $i$ gets activated at time $t$, $p_{it}$, is a function
+of the number of activated neighbors, $A_{i(t-1)}$:
+
+\[
+p_{it} = a + (1-a) \frac{e^{b_i A_{i(t-1)}-c_i}}{(1-a)+e^{b_i A_{i(t-1)}-c_i}}
+\]
+
+In words, the more linked symptoms are present, the more likely it is for
+symptom $i$ to be present to, but symptoms can just appear out of nowhere.
+
+<P>Statistically, this is a logistic regression: $b_i$ is how much symptom $i$
+is activated by its neighbors in the graph, $c_i$ is a threshold specific to
+that symptom, and $a$ controls the over-all rate of spontaneous symptom
+appearance and disappearance.  Using a very interesting data set
+(the <a href="http://archpsyc.jamanetwork.com/article.aspx?articleid=208671">National
+Comorbidity Survey Replication of about 9200 US adults</a>), Borsboom <em>et
+al.</em> in fact fixed the $b_i$ and $c_i$ parameters by running logistic
+regressions.  The $a$ parameter, which was kept the same across symptoms, was
+tweaked to make the rate of spontaneous occurrence not too unreasonable.
+
+<P>What Borsboom <em>et al.</em> did with this model was to run it forward for
+365 steps (i.e., a year), and then look at whether, in the course of the
+previous year, it would have met the DSM criteria for major depression, and for
+generalized anxiety disorder, and then repeat across multiple people.  It did a
+pretty good job of matching the prevalence of both disorders, and got their
+co-morbidity a bit too high but not crazily so.
+
+<P>Now, as a realistic model, this is rubbish, for a host of reasons.  Lots of
+the edges have to be wrong; the edges should be directed rather than
+undirected; the edges should be weighted; the logistic form owes more to what
+psychologists are used to than any scientific plausibility.  (Why should
+psychopathology be a <a href="http://arxiv.org/abs/1205.3432">spin glass</a>?)
+The homogeneity of parameters across people could easily fail.  And
+yet <em>even so</em> it comes within spitting distance of reproducing the
+observed frequencies of different conditions, and their co-morbidities.
+
+<P>Notice that despite this, there are no underlying disease variables in this
+network, <em>just</em> symptoms.  So why do we believe that there <em>are</em>
+unitary disease entities?  I can see at least three routes to that:
+<ol>
+<li> Perhaps this symptom-network model simply fails to match the detailed
+statistics of the data, while latent-disease-entity models can.  This might be
+a bit boring, perhaps, but it would be persuasive if one could show that no
+model without the disease entities could work.  (I find that dubious, but my
+doubt is not evidence.)
+<li> Alternately, one might appeal to causal autonomy.  The temperature of a
+gas, in a strong sense, amounts to the average kinetic energy of its molecules,
+and one can
+accurately <a href="http://bactra.org/reviews/rothman-zaleski-on-lga/">simulate
+gases at a molecular level</a> without ever invoking the notion of temperature.
+But if I manipulate the gas to have a certain temperature, then, very quickly,
+the effects on pressure and volume, and even the velocity distribution of
+individual molecules, is always (pretty much) the same, no matter how I bring
+the temperature about.  This is what lets us give sensible causal,
+counter-factual accounts at the level of temperature, and thermodynamics more
+generally.
+(Cf. <a href="http://www.hss.cmu.edu/philosophy/glymour-pdfs/brainlikeplanet.pdf">Glymour</a>.)
+
+<br>Now, in the network model, we can imagine "giving someone" generalized
+anxiety disorder, by activating some set of nodes which meets the DSM criteria
+for that condition.  There are actually multiple, only partially-overlapping
+symptom sets which will do.  In the network model, these different
+instantiations of generalized anxiety disorder will have similar but not
+identical consequences (for other symptoms, duration of the condition, response
+to treatments, etc).  If, in reality, it makes no difference <em>how</em>
+someone comes to meet the criteria for generalized anxiety disorder, the
+implications for the future are always the same, that would be a powerful
+argument that the disorder is something real.
+
+<br>More medically: think how we
+distinguish <a href="http://www.ncbi.nlm.nih.gov/pubmedhealth/PMH0002194/">diabetes</a>
+into <a href="http://www.ncbi.nlm.nih.gov/pubmedhealth/PMH0001350/">type 1</a>
+(the body doesn't make enough insulin)
+and <a href="http://www.ncbi.nlm.nih.gov/pubmedhealth/PMH0001356/">type 2</a>
+(the body doesn't respond properly to insulin).  This is, I'd say, because they
+differ greatly in their causal implications, but once you find yourself in one
+of these classes, it makes little difference how you got there.
+
+<li> It could be that a description in terms of higher-level entities like
+depression allows for
+a <a href="http://ruccs.rutgers.edu/faculty/pylyshyn/FP2012/FP2012_readings/Dennett_RealPatterns.pdf">higher
+efficiency of prediction than just sticking with symptoms</a>.  This notion
+could even be made <a href="http://arxiv.org/abs/cond-mat/0303625">fairly
+precise</a>; it may also end up being the same as the second route.
+</ol>
+
+<P>Of course, it might be that to make any of these three defenses (or others
+which haven't occurred to me) work properly, we'd have to junk our current set
+of disorders and come up with others...
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_cognition.html">Minds, Brains, and Neurons</a>;
+<a href="http://bactra.org/weblog/cat_networks.html">Networks</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 12, 2018 14:30 | <a href="http://bactra.org/weblog/1149.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,953 @@
+%!PS-Adobe-2.0 EPSF-2.0
+%%Title: /disks/disk1/Users/chaos/people/CosmaShalizi/TDepth/Shallow/EpsilonAndBadEtaPartition.epsi
+%%Creator: IslandDraw for chaos
+%%CreationDate: Tue Jun  9 11:28:34 1998
+%%Pages: 1
+%%BoundingBox: 112 435 460 685
+%%DocumentNeededResources: (atend)
+%%DocumentSuppliedResources: (atend)
+%%EndComments
+save
+
+userdict /IslandDrawDict 300 dict dup begin put
+
+/bdef	{bind def} bind def
+/E	{exch} bdef
+/FF	{findfont} bdef
+/MF	{makefont} bdef
+/RO	{rotate} bdef
+/SC	{scale} bdef
+/SF	{setfont} bdef
+/SG	{setgray} bdef
+/TR	{translate} bdef
+/bp	{lj lw rgb} bdef
+/bpbw	{lj lw setgray} bdef
+/c	{curveto} bdef
+/cl	{closepath} bdef
+/fi	{eofill} bdef
+/g	{setgray} bdef
+/gr	{grestore} bdef
+/gs	{gsave} bdef
+/l	{lineto} bdef
+/lj	{setlinejoin} bdef
+/lw	{setlinewidth} bdef
+/m	{moveto} bdef
+/n	{newpath} bdef
+/nx	{/x E def} bdef
+/r	{rmoveto} bdef
+/rl	{rlineto} bdef
+/rgb	{setrgbcolor} bdef
+/s	{show} bdef
+/sd	{setdash} bdef
+/sp	{x 0 rmoveto} bdef
+/ss	{currentpoint pop E m} bdef
+/st	{stroke} bdef
+%% pattern stuff
+/BPSIDE	32 def	%% pixels per pattern side
+/PATFREQ 3.0 def	%% pattern pixels per mm
+/dp_mat [PATFREQ 0 0 PATFREQ 0 0] def
+/dp_pw	BPSIDE def	%% pattern pixel width
+/dp_ph	BPSIDE def	%% pattern pixel height
+/dp_w	dp_pw PATFREQ div def	%% pattern mm width
+/dp_h	dp_ph PATFREQ div def	%% pattern mm height
+/savemat matrix def
+/topmat matrix def
+/patmat matrix def
+
+%%	catch nocurrentpoint error for:		pathbbox
+/ncpoint errordict /nocurrentpoint get def
+errordict begin
+/nocurrentpoint	{
+	dup /pathbbox load eq
+	{pop 0 0 1 1}
+	{ncpoint}
+	ifelse
+} bdef
+end
+/ar	{ %% sa ea sx sy rot tx ty
+	matrix currentmatrix 8 1 roll TR RO SC
+	n 0 0 1 5 3 roll arc setmatrix
+} bdef
+/arn	{ %% sa ea sx sy rot tx ty
+ TR RO SC
+	matrix currentmatrix 8 1 roll
+	n 0 0 1 5 3 roll arcn setmatrix
+} bdef
+/el	{ %% sx sy rot tx ty
+	matrix currentmatrix 6 1 roll TR RO SC
+	n 0 0 1 0 360 arc setmatrix cl
+} bdef
+/image_raster	{ %% sw sh sd dw dh xs ys
+	TR SC /sd E def /sh E def /sw E def
+	/imagebuf sw sd mul 7 add 8 idiv string def
+	sw sh sd [sw 0 0 sh 0 0] { currentfile imagebuf readhexstring pop}
+	image
+} bdef
+/imagemask_raster	{
+	TR SC /sh E def /sw E def
+	/imagebuf sw 7 add 8 idiv string def
+	sw sh false [sw 0 0 sh 0 0]
+	{currentfile imagebuf readhexstring pop}
+	imagemask
+} bdef
+/dither_color_raster    { % bool sw sh sd dw dh xs ys
+	TR SC /sd E def /sh E def /sw E def
+	sd 8 eq and
+	{
+	  /imagebuf 3 string def
+	  /grayval 1 string def
+	  sw sh sd [sw 0 0 sh 0 0]
+	  {
+	    currentfile imagebuf readhexstring pop pop
+	    imagebuf 0 get 0.299 mul
+	    imagebuf 1 get 0.587 mul add
+	    imagebuf 2 get 0.114 mul add cvi grayval exch 0 exch put grayval
+	  }
+	  image
+	}
+	{
+	  /imagebuf sw 3 mul sd mul 7 add 8 idiv string def
+	  sh { currentfile imagebuf readhexstring pop pop } repeat
+	} ifelse
+} bdef
+/image_color_raster	{ % bool sw sh sd dw dh xs ys
+	/colorimage where not
+	{ dither_color_raster }
+	{
+	  pop
+	  TR SC /sd E def /sh E def /sw E def pop
+	  /imagebuf sw 3 mul sd mul 7 add 8 idiv string def
+	  sw sh sd [sw 0 0 sh 0 0] { currentfile imagebuf readhexstring pop}
+	  false 3 colorimage
+	} ifelse
+} bdef
+/patpath	{
+	/inv E def
+	topmat setmatrix
+	pathbbox	%% get lo - hi indecies
+	/hy E dp_h div floor cvi def
+	/hx E dp_w div floor cvi def
+	/ly E dp_h div floor cvi def
+	/lx E dp_w div floor cvi def
+	lx 1 hx	{
+	    dp_w mul
+	    ly 1 hy {
+		dp_h mul
+		E dup 3 1 roll E
+		patmat currentmatrix pop
+		TR
+		dp_pw dp_ph inv
+		dp_mat dp_proc imagemask
+		patmat setmatrix
+	    } for
+	    pop
+	} for
+} bdef
+% setpattern brush of patterns instead of gray
+/setpattern	{
+	/blue E def /green E def /red E def
+	/freq E def /bwidth E def /bpside E def
+	/bstring E def
+	/onbits 0 def /offbits 0 def
+	freq 0 {/y E def /x E def
+		/xindex x 1 add 2 div bpside mul cvi def
+		/yindex y 1 add 2 div bpside mul cvi def
+		bstring yindex bwidth mul xindex 8 idiv add get not
+		1 7 xindex 8 mod sub bitshift and 0 ne
+		{/onbits onbits 1 add def 1}
+		{/offbits offbits 1 add def 0}
+		ifelse
+	} setscreen {} settransfer
+	systemdict /setcmykcolor known
+	{ /fact 1 onbits offbits onbits add div sub def
+	1 red sub fact mul 1 green sub fact mul 1 blue sub fact mul 0
+		setcmykcolor
+	}
+	{ offbits offbits onbits add div setgray}
+	ifelse
+} bdef
+/dmatrix matrix def
+/dpi 72 0 dmatrix defaultmatrix dtransform
+	dup mul E dup mul add sqrt
+def
+
+/B	{gs bp st gr} bdef %% brush: gr lw lj
+/Bbw	{gs bpbw st gr} bdef %% brush: gr lw lj
+/F	{gs rgb eofill gr} bdef %% fill: gr
+/Fbw	{gs setgray eofill gr} bdef %% fill: gr
+/PB	{gs lj lw setpattern st gr} bdef
+/PF	{gs eoclip patpath gr} bdef
+/BB	{gs rgb lj lw strokepath clip patpath gr} bdef
+/xdef {exch def} bdef
+/clip_region {
+  /ht xdef
+  /wd xdef
+  /bm xdef
+  /lm xdef
+  newpath
+      lm bm moveto
+      0 ht rlineto
+      wd 0 rlineto
+      0 ht neg rlineto
+  closepath clip
+} bdef
+%! Island text prolog Version 3.1
+%%
+%%BeginProlog
+/reencode_small_dict 12 dict def
+/ReencodeSmall {
+reencode_small_dict begin
+/new_codes_and_names exch def
+/new_font_name exch def
+/base_font_name exch def
+/base_font_dict base_font_name findfont def
+/newfont base_font_dict maxlength dict def
+base_font_dict {
+exch dup /FID ne
+{ dup /Encoding eq
+{ exch dup length array copy newfont 3 1 roll put }
+{ exch newfont 3 1 roll put }
+ifelse
+}
+{ pop pop }
+ifelse
+} forall
+newfont /FontName new_font_name put
+new_codes_and_names aload pop
+new_codes_and_names length 2 idiv
+{ newfont /Encoding get 3 1 roll put }
+repeat
+new_font_name newfont definefont pop
+end     %reencode_small_dict
+} def
+/extended_Zapf [
+8#223 /a89
+8#224 /a90
+8#225 /a93
+8#226 /a94
+8#227 /a91
+8#230 /a92
+8#231 /a205
+8#232 /a85
+8#233 /a206
+8#234 /a86
+8#235 /a87
+8#236 /a88
+8#237 /a95
+8#240 /a96
+] def
+/extended_Standard [
+29 /thorn
+30 /yacute
+31 /divide
+128 /Acircumflex
+129 /Adieresis
+130 /Agrave
+131 /Aring
+132 /Atilde
+133 /Ccedilla
+134 /Eacute
+135 /Ecircumflex
+136 /Edieresis
+137 /Egrave
+138 /Iacute
+139 /Icircumflex
+140 /Idieresis
+141 /Igrave
+142 /Ntilde
+143 /Oacute
+144 /Ocircumflex
+145 /Odieresis
+146 /Ograve
+147 /Otilde
+148 /Scaron
+149 /Uacute
+150 /Ucircumflex
+151 /Udieresis
+152 /Ugrave
+153 /Ydieresis
+154 /Zcaron
+155 /aacute
+156 /acircumflex
+157 /adieresis
+158 /agrave
+159 /aring
+160 /atilde
+161 /exclamdown
+162 /cent
+163 /sterling
+164 /fraction
+165 /yen
+166 /florin
+167 /section
+168 /currency
+169 /quotesingle
+170 /quotedblleft
+171 /guillemotleft
+172 /guilsinglleft
+173 /guilsinglright
+174 /fi
+175 /fl
+176 /plusminus
+177 /endash
+178 /dagger
+179 /daggerdbl
+180 /periodcentered
+181 /twosuperior
+182 /paragraph
+183 /bullet
+184 /quotesinglbase
+185 /quotedblbase
+186 /quotedblright
+187 /guillemotright
+188 /ellipsis
+189 /perthousand
+190 /threesuperior
+191 /questiondown
+192 /mu
+193 /grave
+194 /acute
+195 /circumflex
+196 /tilde
+197 /macron
+198 /breve
+199 /dotaccent
+200 /dieresis
+201 /onesuperior
+202 /ring
+203 /cedilla
+204 /onequarter
+205 /hungarumlaut
+206 /ogonek
+207 /caron
+208 /emdash
+209 /ccedilla
+210 /copyright
+211 /eacute
+212 /ecircumflex
+213 /edieresis
+214 /egrave
+215 /iacute
+216 /icircumflex
+217 /idieresis
+218 /igrave
+219 /logicalnot
+220 /minus
+221 /ntilde
+222 /oacute
+223 /ocircumflex
+224 /odieresis
+225 /AE
+226 /onehalf
+227 /ordfeminine
+228 /ograve
+229 /otilde
+230 /registered
+231 /scaron
+232 /Lslash
+233 /Oslash
+234 /OE
+235 /ordmasculine
+236 /trademark
+237 /uacute
+238 /ucircumflex
+239 /udieresis
+240 /ugrave
+241 /ae
+242 /ydieresis
+243 /zcaron
+244 /Aacute
+245 /dotlessi
+246 /threequarters
+247 /Eth
+248 /lslash
+249 /oslash
+250 /oe
+251 /germandbls
+252 /multiply
+253 /Yacute
+254 /Thorn
+255 /eth
+] def
+/extended_Symbol [
+] def
+/extend_font {  % stack: fontname newfontname
+exch dup (ZapfDingbats) eq
+{ cvn exch cvn extended_Zapf ReencodeSmall }
+{ dup (Symbol) eq
+{ cvn exch cvn extended_Symbol ReencodeSmall }
+{ cvn exch cvn extended_Standard ReencodeSmall }
+ifelse
+}
+ifelse
+} bind def
+/extend_font_name { % stack: font_name_string
+dup length 1 add string /extended_font_name exch def
+extended_font_name 0 (_) putinterval
+extended_font_name 1 3 -1 roll putinterval
+extended_font_name
+} bind def
+/gf {
+/f exch def f cvn where
+{ f exch begin cvn load exec setfont end }
+{ f 0 f length 8 sub getinterval dup
+/localfont exch extend_font_name def
+localfont extend_font
+localfont findfont
+/xsz f f length 4 sub 4 getinterval cvi def
+/ysz f f length 8 sub 4 getinterval cvi def
+[ xsz 0 0 ysz neg 0 0 ] makefont dup f cvn exch def
+setfont
+}
+ifelse
+} bind def
+/ul { % space drop thickness
+gs currentpoint currentlinewidth 
+currentpoint n m 6 -3 roll 
+lw 0 exch r
+0 rl st lw m
+gr 
+} bind def
+/nxtab { currentpoint pop 1000.0 mul cvi tab mod
+	tab exch sub 1000.0 div 0 rmoveto } bind def
+/nx { /x exch def } bind def
+0. nx
+%%EndProlog
+gsave
+2.83465 -2.83465 scale 0 -279.4 translate
+topmat currentmatrix pop
+n 47.982 102.38 m 51.65 102.38 l
+55.035 102.38 l
+60.678 102.38 l
+67.449 102.38 l
+72.527 102.38 l
+78.169 102.09 l
+83.247 101.53 l
+88.89 100.68 l
+94.532 99.837 l
+97.917 98.991 l
+98.764 98.427 l
+99.892 97.863 l
+101.02 95.041 l
+102.15 91.656 l
+102.99 89.399 l
+102.99 87.142 l
+103.28 85.449 l
+102.99 83.757 l
+102.99 80.936 l
+102.43 79.243 l
+101.59 77.55 l
+101.02 76.422 l
+100.46 75.575 l
+99.61 74.729 l
+99.046 73.601 l
+96.789 72.472 l
+95.66 71.344 l
+94.532 70.215 l
+93.686 69.933 l
+92.839 69.087 l
+91.147 67.394 l
+90.3 66.265 l
+89.736 65.419 l
+89.454 64.573 l
+88.89 63.444 l
+88.89 62.316 l
+88.89 61.187 l
+89.172 60.341 l
+gsave
+    [2 1 2 1] 0 setdash
+0 0 0 0.352 1 B
+grestore
+n 141.8 119.74 m 141.8 119.74 141.22 119.02 141.08 118.74 c
+140.94 118.46 140.94 118.22 140.8 117.89 c
+140.66 117.56 140.47 117.09 140.24 116.76 c
+140 116.44 139.62 116.2 139.39 115.92 c
+139.15 115.64 139.06 115.54 138.82 115.07 c
+138.59 114.6 138.12 113.61 137.98 113.1 c
+137.84 112.58 138.02 112.35 137.98 111.97 c
+137.93 111.59 137.84 111.5 137.7 110.84 c
+137.56 110.18 137.27 108.96 137.13 108.02 c
+136.99 107.08 137.04 105.76 136.85 105.2 c
+136.66 104.63 136.38 104.68 136 104.63 c
+135.63 104.59 134.97 104.77 134.59 104.92 c
+134.22 105.06 134.03 105.29 133.75 105.48 c
+133.46 105.67 133.51 105.81 132.9 106.04 c
+132.29 106.28 131.21 106.56 130.08 106.89 c
+128.95 107.22 127.07 107.78 126.13 108.02 c
+125.19 108.25 124.95 108.21 124.44 108.3 c
+123.92 108.4 123.45 108.54 123.03 108.58 c
+122.6 108.63 122.84 108.54 121.9 108.58 c
+120.96 108.63 118.42 108.82 117.38 108.86 c
+116.35 108.91 116.11 109.01 115.69 108.86 c
+115.27 108.72 115.36 108.63 114.84 108.02 c
+114.33 107.41 113.62 106.61 112.59 105.2 c
+111.55 103.79 109.95 101.15 108.64 99.555 c
+107.32 97.956 105.72 96.734 104.69 95.606 c
+103.65 94.478 102.95 93.396 102.43 92.785 c
+101.91 92.174 101.98 92.104 101.98 92.104 c
+102.22 91.407 l
+102.22 91.407 103.84 91.562 105.53 91.374 c
+107.23 91.186 109.86 90.48 112.31 90.245 c
+114.75 90.01 118.14 90.151 120.2 89.963 c
+122.27 89.775 123.21 89.446 124.72 89.117 c
+126.22 88.788 127.54 88.459 129.23 87.989 c
+130.92 87.519 133.37 86.86 134.88 86.296 c
+136.38 85.732 137.23 85.261 138.26 84.603 c
+139.29 83.945 140.23 83.192 141.08 82.346 c
+141.93 81.5 142.77 80.277 143.34 79.525 c
+143.9 78.773 143.53 78.302 144.47 77.832 c
+145.41 77.362 147.95 76.986 148.98 76.704 c
+150.02 76.422 150.01 76.187 150.67 76.14 c
+151.33 76.093 152.27 76.892 152.93 76.422 c
+153.59 75.952 154.39 74.07 154.62 73.318 c
+154.86 72.566 154.8 72.613 154.89 72.378 c
+154.98 72.143 155.05 72.096 155.19 71.908 c
+155.33 71.72 155.58 71.155 155.58 70.779 c
+155.58 70.403 155.34 70.012 154.91 69.024 c
+154.49 68.037 153.17 66.031 152.65 64.855 c
+152.13 63.68 152.65 63.35 152.08 62.598 c
+151.52 61.846 149.73 60.905 149.26 60.341 c
+148.79 59.777 149.22 59.823 149.26 59.212 c
+149.31 58.601 149.5 57.378 149.55 56.673 c
+149.59 55.968 149.5 55.498 149.55 54.981 c
+149.59 54.464 149.73 53.946 149.83 53.57 c
+149.92 53.194 149.97 53.053 150.11 52.724 c
+150.25 52.395 150.39 52.018 150.67 51.595 c
+150.96 51.172 151.47 50.561 151.8 50.185 c
+152.13 49.809 152.37 49.573 152.65 49.338 c
+152.93 49.103 153.21 49.009 153.5 48.774 c
+153.78 48.539 154.06 48.257 154.34 47.928 c
+154.62 47.599 154.9 47.128 155.19 46.799 c
+155.47 46.47 156.03 45.953 156.03 45.953 c
+gsave
+    [2 1 2 1] 0 setdash
+0 0 0 0.352 1 B
+grestore
+n savemat currentmatrix pop [1 0 0 1 70.107 98.342] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(1) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 63.815 95.482] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(R) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 133.143 100.778] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(3) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 126.451 97.747] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(R) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 90.735 116.011] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(2) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 84.055 112.949] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(R) s
+savemat setmatrix
+n 104.6 49.759 m 104.6 49.759 83.631 65.107 79.211 64.543 c
+74.791 63.979 70.748 55.139 67.08 54.105 c
+63.413 53.07 59.792 56.973 57.206 58.336 c
+54.62 59.7 53.444 60.687 51.564 62.286 c
+49.683 63.885 47.332 65.86 45.921 67.928 c
+44.511 69.997 43.1 74.699 43.1 74.699 c
+43.1 74.699 41.36 79.213 40.843 81.47 c
+40.326 83.727 40.044 86.078 39.997 88.241 c
+39.95 90.404 39.715 92.285 40.561 94.447 c
+41.407 96.61 43.382 99.338 45.075 101.22 c
+46.768 103.1 48.366 104.04 50.717 105.73 c
+53.068 107.42 56.36 109.59 59.181 111.37 c
+62.002 113.16 64.823 115.04 67.644 116.45 c
+70.466 117.86 73.099 118.8 76.108 119.84 c
+79.117 120.87 81.844 121.81 85.7 122.66 c
+89.556 123.51 94.728 124.45 99.242 124.92 c
+103.76 125.39 108.55 125.48 112.78 125.48 c
+117.02 125.48 121.25 125.39 124.63 124.92 c
+128.02 124.45 129.99 123.6 133.1 122.66 c
+136.2 121.72 140.43 120.31 143.25 119.27 c
+146.07 118.24 147.95 117.58 150.02 116.45 c
+152.09 115.32 154.25 113.63 155.67 112.5 c
+157.08 111.37 157.83 110.9 158.49 109.68 c
+159.14 108.46 159.24 106.48 159.61 105.17 c
+159.99 103.85 160.46 103.01 160.74 101.78 c
+161.03 100.56 161.17 99.62 161.31 97.833 c
+161.45 96.046 161.5 92.849 161.59 91.062 c
+161.68 89.275 161.82 88.617 161.87 87.112 c
+161.92 85.608 161.87 83.633 161.87 82.034 c
+161.87 80.436 161.87 79.213 161.87 77.52 c
+161.87 75.828 161.82 73.477 161.87 71.878 c
+161.92 70.279 162.11 69.057 162.15 67.928 c
+162.2 66.8 162.15 66.048 162.15 65.107 c
+162.15 64.167 162.15 63.414 162.15 62.286 c
+162.15 61.158 162.15 59.371 162.15 58.336 c
+162.15 57.302 162.2 56.738 162.15 56.079 c
+162.11 55.421 161.97 54.857 161.87 54.387 c
+161.78 53.917 161.78 53.634 161.59 53.258 c
+161.4 52.882 161.17 52.788 160.74 52.13 c
+160.32 51.471 159.61 50.155 159.05 49.309 c
+158.49 48.462 158.02 47.804 157.36 47.052 c
+156.7 46.299 155.95 45.547 155.1 44.795 c
+154.25 44.042 152.94 43.102 152.28 42.538 c
+151.62 41.974 151.72 41.785 151.15 41.409 c
+150.59 41.033 149.65 40.61 148.89 40.281 c
+148.14 39.952 147.95 39.67 146.64 39.434 c
+145.32 39.199 143.16 39.105 141 38.87 c
+138.83 38.635 135.35 38.165 133.66 38.024 c
+131.97 37.883 131.78 38.024 130.84 38.024 c
+129.9 38.024 128.86 37.977 128.02 38.024 c
+127.17 38.071 126.32 38.212 125.76 38.306 c
+125.2 38.4 125.2 38.447 124.63 38.588 c
+124.07 38.729 123.22 38.87 122.38 39.152 c
+121.53 39.434 120.21 39.905 119.55 40.281 c
+118.9 40.657 118.8 41.08 118.43 41.409 c
+118.05 41.738 117.67 41.926 117.3 42.256 c
+116.92 42.585 116.73 43.008 116.17 43.384 c
+115.6 43.76 114.76 44.042 113.91 44.513 c
+113.07 44.983 111.94 45.735 111.09 46.205 c
+110.24 46.675 109.59 46.958 108.83 47.334 c
+108.08 47.71 109.54 46.487 106.58 48.462 c
+103.61 50.437 91.06 58.955 91.06 58.955 c
+103.81 50.326 l
+gsave
+0 0 0 0.706 1 B
+grestore
+n 66.516 53.822 m 66.516 53.822 67.018 54.747 67.206 55.17 c
+67.394 55.594 67.503 55.797 67.644 56.362 c
+67.785 56.926 68.256 57.96 68.491 58.618 c
+68.726 59.277 68.867 59.841 69.055 60.311 c
+69.243 60.781 69.478 61.111 69.619 61.44 c
+69.76 61.769 69.76 61.957 69.901 62.286 c
+70.042 62.615 70.277 62.944 70.466 63.414 c
+70.654 63.885 70.748 64.449 71.03 65.107 c
+71.312 65.765 71.782 66.612 72.158 67.364 c
+72.534 68.116 72.958 69.057 73.287 69.621 c
+73.616 70.185 73.757 70.091 74.133 70.75 c
+74.509 71.408 75.168 72.724 75.544 73.571 c
+75.92 74.417 76.202 75.31 76.39 75.828 c
+76.578 76.345 76.531 76.392 76.672 76.674 c
+76.813 76.956 77.048 77.003 77.236 77.52 c
+77.424 78.038 77.519 78.555 77.801 79.777 c
+78.083 81 78.553 83.445 78.929 84.855 c
+79.305 86.266 79.87 87.112 80.058 88.241 c
+80.246 89.369 80.058 90.874 80.058 91.626 c
+80.058 92.379 80.105 92.379 80.058 92.755 c
+80.011 93.131 79.964 93.319 79.775 93.883 c
+79.587 94.447 79.164 95.388 78.929 96.14 c
+78.694 96.892 78.553 97.833 78.365 98.397 c
+78.177 98.961 77.989 99.149 77.801 99.526 c
+77.613 99.902 77.424 100.28 77.236 100.65 c
+77.048 101.03 76.813 101.45 76.672 101.78 c
+76.531 102.11 76.578 102.3 76.39 102.63 c
+76.202 102.96 75.826 103.38 75.544 103.76 c
+75.262 104.13 74.979 104.56 74.697 104.89 c
+74.415 105.21 74.133 105.5 73.851 105.73 c
+73.569 105.97 73.287 106.06 73.005 106.3 c
+72.723 106.53 72.44 106.81 72.158 107.14 c
+71.876 107.47 71.547 107.94 71.312 108.27 c
+71.077 108.6 70.983 108.84 70.748 109.12 c
+70.513 109.4 70.136 109.68 69.901 109.96 c
+69.666 110.25 69.572 110.48 69.337 110.81 c
+69.102 111.14 68.679 111.61 68.491 111.94 c
+68.303 112.27 68.35 112.5 68.209 112.79 c
+68.068 113.07 67.785 113.3 67.644 113.63 c
+67.503 113.96 67.456 114.43 67.362 114.76 c
+67.268 115.09 66.91 115.95 66.91 115.95 c
+gsave
+0 0 0 0.352 1 B
+grestore
+n 79.558 86.83 m 79.558 86.83 82.22 86.642 85.136 86.548 c
+88.051 86.454 94.446 86.313 97.549 86.266 c
+100.65 86.219 101.5 86.407 103.76 86.266 c
+106.01 86.125 108.65 85.749 111.09 85.42 c
+113.54 85.091 116.83 84.62 118.43 84.291 c
+120.02 83.962 119.46 83.774 120.68 83.445 c
+121.91 83.116 124.07 82.975 125.76 82.316 c
+127.45 81.658 129.71 80.342 130.84 79.495 c
+131.97 78.649 132.11 77.802 132.53 77.238 c
+132.95 76.674 132.95 76.768 133.38 76.11 c
+133.8 75.452 134.74 74.135 135.07 73.289 c
+135.4 72.442 135.31 71.784 135.35 71.032 c
+135.4 70.279 135.35 69.997 135.35 68.775 c
+135.35 67.552 135.35 64.825 135.35 63.697 c
+135.35 62.568 135.35 62.474 135.35 62.004 c
+135.35 61.534 135.4 61.628 135.35 60.875 c
+135.31 60.123 135.16 58.43 135.07 57.49 c
+134.98 56.55 134.84 56.173 134.79 55.233 c
+134.74 54.293 134.74 52.788 134.79 51.848 c
+134.84 50.907 134.98 50.249 135.07 49.591 c
+135.16 48.932 135.26 48.509 135.35 47.898 c
+135.45 47.287 135.59 46.44 135.63 45.923 c
+135.68 45.406 135.59 45.171 135.63 44.795 c
+135.68 44.419 135.82 44.089 135.92 43.666 c
+136.01 43.243 136.11 42.632 136.2 42.256 c
+136.29 41.879 136.29 41.738 136.48 41.409 c
+136.67 41.08 137.09 40.61 137.33 40.281 c
+137.56 39.952 137.7 39.717 137.89 39.434 c
+138.08 39.152 138.46 38.588 138.46 38.588 c
+gsave
+0 0 0 0.352 1 B
+grestore
+n 101.9 68.419 m 101.9 68.419 101.21 68.435 99.989 68.745 c
+99.081 68.976 98.895 69.003 98.143 69.238 c
+97.391 69.473 96.091 70.044 95.574 70.467 c
+95.057 70.891 94.869 71.596 94.728 72.16 c
+94.587 72.724 94.587 73.289 94.728 73.853 c
+94.869 74.417 95.245 75.075 95.574 75.546 c
+95.903 76.016 96.232 76.392 96.703 76.674 c
+97.173 76.956 97.549 76.956 98.395 77.238 c
+99.242 77.52 100.46 78.085 101.78 78.367 c
+103.1 78.649 104.51 78.743 106.29 78.931 c
+108.08 79.119 111 79.401 112.5 79.495 c
+114.01 79.589 114.19 79.495 115.32 79.495 c
+116.45 79.495 117.67 79.495 119.27 79.495 c
+120.87 79.495 123.5 79.542 124.91 79.495 c
+126.32 79.448 127.17 79.636 127.74 79.213 c
+128.3 78.79 128.21 77.52 128.3 76.956 c
+128.39 76.392 128.39 76.204 128.3 75.828 c
+128.21 75.452 128.11 75.357 127.74 74.699 c
+127.36 74.041 126.61 72.63 126.04 71.878 c
+125.48 71.126 124.82 70.561 124.35 70.185 c
+123.88 69.809 123.79 69.903 123.22 69.621 c
+122.66 69.339 121.62 68.822 120.96 68.493 c
+120.31 68.163 119.7 67.834 119.27 67.646 c
+118.85 67.458 118.71 67.458 118.43 67.364 c
+118.14 67.27 118 67.176 117.58 67.082 c
+117.16 66.988 116.45 66.894 115.89 66.8 c
+115.32 66.706 114.85 66.565 114.19 66.518 c
+113.54 66.471 112.78 66.518 111.94 66.518 c
+111.09 66.518 109.77 66.471 109.12 66.518 c
+108.46 66.565 108.41 66.706 107.99 66.8 c
+107.56 66.894 106.95 66.988 106.58 67.082 c
+106.2 67.176 106.11 67.223 105.73 67.364 c
+105.35 67.505 104.7 67.787 104.32 67.928 c
+103.94 68.069 103.8 68.116 103.47 68.21 c
+103.14 68.305 102.78 68.341 102.29 68.379 c
+101.76 68.419 101.81 68.363 101.23 68.461 c
+100.48 68.588 100.45 68.615 99.946 68.745 c
+99.307 68.911 98.392 69.142 98.392 69.142 c
+gsave
+0 0 0 0.352 1 B
+grestore
+n 106.46 125.31 m 106.46 125.31 106.91 125.25 107.42 124.92 c
+107.94 124.59 109.12 123.65 109.68 123.22 c
+110.24 122.8 110.53 122.66 110.81 122.38 c
+111.09 122.1 111.18 121.86 111.37 121.53 c
+111.56 121.2 111.8 120.87 111.94 120.4 c
+112.08 119.93 112.17 119.27 112.22 118.71 c
+112.27 118.15 112.17 117.58 112.22 117.02 c
+112.27 116.45 112.31 115.79 112.5 115.32 c
+112.69 114.85 113.16 114.52 113.35 114.2 c
+113.54 113.87 113.44 113.54 113.63 113.35 c
+113.82 113.16 113.96 113.11 114.48 113.07 c
+114.99 113.02 116.17 113.02 116.73 113.07 c
+117.3 113.11 117.49 113.26 117.86 113.35 c
+118.24 113.44 118.66 113.54 118.99 113.63 c
+119.32 113.73 119.55 113.82 119.84 113.91 c
+120.12 114.01 120.35 114.15 120.68 114.2 c
+121.01 114.24 121.34 114.2 121.81 114.2 c
+122.28 114.2 122.94 114.2 123.5 114.2 c
+124.07 114.2 124.63 114.2 125.2 114.2 c
+125.76 114.2 126.23 114.34 126.89 114.2 c
+127.55 114.05 128.39 113.58 129.15 113.35 c
+129.9 113.11 130.84 113.02 131.4 112.79 c
+131.97 112.55 132.16 112.27 132.53 111.94 c
+132.91 111.61 133.28 111.19 133.66 110.81 c
+134.04 110.43 134.51 110.01 134.79 109.68 c
+135.07 109.35 135.07 109.07 135.35 108.84 c
+135.63 108.6 136.11 108.55 136.48 108.27 c
+136.86 107.99 137.33 107.61 137.61 107.14 c
+137.89 106.67 137.94 105.87 138.17 105.45 c
+138.41 105.03 138.83 104.89 139.02 104.6 c
+139.21 104.32 139.21 104.04 139.3 103.76 c
+139.4 103.48 139.49 103.19 139.58 102.91 c
+139.68 102.63 139.82 102.49 139.87 102.06 c
+139.91 101.64 139.91 100.84 139.87 100.37 c
+139.82 99.902 139.68 99.62 139.58 99.243 c
+139.49 98.867 139.4 98.444 139.3 98.115 c
+139.21 97.786 139.11 97.692 139.02 97.269 c
+138.93 96.845 138.88 96.14 138.74 95.576 c
+138.6 95.012 138.31 94.306 138.17 93.883 c
+138.03 93.46 138.03 93.319 137.89 93.037 c
+137.75 92.755 137.47 92.52 137.33 92.191 c
+137.19 91.861 137.14 91.391 137.05 91.062 c
+136.95 90.733 136.86 90.545 136.76 90.216 c
+136.67 89.887 136.53 89.463 136.48 89.087 c
+136.43 88.711 136.53 88.429 136.48 87.959 c
+136.43 87.489 136.25 86.736 136.2 86.266 c
+136.15 85.796 136.2 85.608 136.2 85.138 c
+136.2 84.667 136.2 83.915 136.2 83.445 c
+136.2 82.975 136.15 82.693 136.2 82.316 c
+136.25 81.94 136.39 81.564 136.48 81.188 c
+136.58 80.812 136.72 80.483 136.76 80.059 c
+136.81 79.636 136.76 79.072 136.76 78.649 c
+136.76 78.226 136.81 77.897 136.76 77.52 c
+136.72 77.144 136.62 76.768 136.48 76.392 c
+136.34 76.016 136.11 75.593 135.92 75.263 c
+135.73 74.934 134.82 73.8 134.82 73.8 c
+gsave
+0 0 0 0.352 1 B
+grestore
+n 139.2 97.637 m 139.2 97.637 139.96 97.363 141.28 96.987 c
+142.59 96.61 145.79 95.67 147.48 95.294 c
+149.18 94.918 150.63 94.918 151.43 94.73 c
+152.23 94.542 152 94.353 152.28 94.165 c
+152.56 93.977 152.8 93.789 153.13 93.601 c
+153.46 93.413 153.93 93.225 154.25 93.037 c
+154.58 92.849 154.77 92.661 155.1 92.473 c
+155.43 92.285 155.9 92.002 156.23 91.908 c
+156.56 91.814 156.75 92.002 157.08 91.908 c
+157.4 91.814 157.88 91.485 158.2 91.344 c
+158.53 91.203 158.77 91.156 159.05 91.062 c
+159.33 90.968 159.61 90.874 159.9 90.78 c
+160.18 90.686 160.46 90.639 160.74 90.498 c
+161.03 90.357 161.59 89.934 161.59 89.934 c
+gsave
+0 0 0 0.352 1 B
+grestore
+n savemat currentmatrix pop [1 0 0 1 54.777 83.3] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(1) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 51.446 79.494] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 119.027 62.367] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(4) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 115.696 58.561] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 112.71 78.718] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(3) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 109.379 74.912] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 148.012 75.002] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(5) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 144.681 71.196] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 105.244 108.784] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(2) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 101.913 104.978] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 147.641 111.79] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica03600360) gf
+0.00 0.00 0.00 rgb 
+(6) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 144.31 107.984] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (ZapfChancery-MediumItalic04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 79.898 57.3] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Times-Bold04800480) gf
+0.00 0.00 0.00 rgb 
+(S) s
+savemat setmatrix
+n savemat currentmatrix pop [1 0 0 1 77.773 51.049] concat
+25.4 1440 div 1.000000 mul dup scale 0 0 m
+/tab 283.00 1000.0 mul cvi def
+
+0 0 m 0 ss (Helvetica04800480) gf
+0.00 0.00 0.00 rgb 
+() s(Symbol04800480) gf
+0 0 m 0 ss 
+(\254) s
+savemat setmatrix
+userdict /#copies 1 put
+grestore
+
+%%Trailer
+end
+restore
+

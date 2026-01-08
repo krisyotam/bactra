@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Yet Another Information Matrix</title>
+    <link>http://bactra.org/notebooks/2017/02/27#yet-another-information-matrix</link>
+    <description>
+&lt;P&gt;Suppose I have a &lt;a href=&quot;stochastic-processes.html&quot;&gt;stochastic process&lt;/a&gt;,
+\( \{X_t\} \) whose measure is (let's be imaginative) \( \mu \).  Suppose
+further that I consider various models of this process, with measures \(
+p_{\theta} \), where \( \theta \in \Theta \), some nice index set.  I am
+interested in the
+&lt;a href=&quot;information-theory.html&quot;&gt;relative entropy rate&lt;/a&gt;, which is defined
+as
+
+\[
+d(\theta,\mu) \equiv \lim_{n\rightarrow\infty}{\mathbf{E}_{\mu}\left[\log{\frac{p_{\theta}(X_n|X^{n-1}_1)}{\mu(X_n|X^{n-1}_1)}}\right]}
+\]
+
+I can assume this exists; what I'm interested in, for my purposes, the
+relative entropy rate's matrix of second partial derivatives, with respect to
+\( \theta \):
+
+\[
+\frac{\partial^2}{\partial \theta_i \partial \theta_j} d(\theta,\mu) = \frac{\partial^2}{\partial \theta_i \partial \theta_j}\lim_{n\rightarrow\infty}{\mathbf{E}_{\mu}\left[\log{p_{\theta}(X_n|X^{n-1}_{1})}\right]}
+\]
+
+&lt;P&gt;If the expectation was taken with respect to \( p_{\theta} \), and not \(
+\mu \), then this would just be the Fisher information matrix, or rather the
+asymptotic increment to the Fisher information matrix with each new
+observation, which I've heard called the &quot;Fisher information rate&quot;.  (Well, I'd
+also have to be willing to move the differentiation within the limit and the
+expectation; I could assume that things are regular enough for that to work.)
+But, as you can see, it is not the Fisher information rate, because I'm
+evaluating the likelihood with respect to one one measure, but taking
+expectations with respect to another.  So, what's this called?  I can't have
+invented it!  --- Halbert
+White's &lt;cite&gt;&lt;a href=&quot;../reviews/white-on-specification/&quot;&gt;Estimation,
+Inference and Specification Analysis&lt;/a&gt;&lt;/cite&gt;, while it fills me with
+interesting ideas on mis-specified models, is not illuminating on this matter.
+
+&lt;hr&gt;
+&lt;em&gt;Previous versions&lt;/em&gt;: 2004-02-12 14:18
+</description>
+  </item>
+  </channel>
+</rss>

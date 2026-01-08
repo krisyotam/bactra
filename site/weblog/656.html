@@ -1,0 +1,422 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Return of "Homophily, Contagion, Confounding: Pick Any Three", or, The Adventures of Irene and Joey Along the Back-Door Paths</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 28, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/655.html">&laquo; Outsourced Heavy Flagella Blogging</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/657.html">The Republic Hath Need of Thee &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Return of "Homophily, Contagion, Confounding: Pick Any Three", or, The Adventures of Irene and Joey Along the Back-Door Paths</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 2700 words on a new paper
+ on causal inference in social networks, and why it is hard.  Instills an
+ attitude of nihilistic skepticism and despair over a technical enterprise you
+ never knew existed, much less cared about, which a few feeble attempts at
+ jokes and a half-hearted constructive suggestion at the end fail to relieve.
+ If any of this matters to you, you can always check back later and see if it
+ survived peer review.</blockquote>
+
+<P>Well, we decided for a more sedate title for the actual paper, as opposed to the <a href="633.html">talk</a>:
+<dl>
+<dt>CRS and <a href="http://www.acthomas.ca/comment/">Andrew C. Thomas</a>,
+"Homophily and Contagion Are Generically Confounded in Observational Social
+Network Studies", <a href="http://arxiv.org/abs/1004.4704">arxiv:1004.4704</a>,
+<cite><a href="http://smr.sagepub.com/">Sociological Methods and
+Research</a></cite> <strong>40</strong> (2011): 211--239 [citation updated]</dT>
+<dd><em>Abstract:</em> We consider processes on social networks that can
+potentially involve three phenomena: homophily, or the formation of social ties
+due to matching individual traits; social contagion, also known as social
+influence; and the causal effect of an individual's covariates on their
+behavior or other measurable responses.  We show that, generically, all of these
+are confounded with each other.  Distinguishing them from one another requires
+strong assumptions on the parametrization of the social process or on the
+adequacy of the covariates used (or both). In particular we demonstrate, with
+simple examples, that asymmetries in regression coefficients cannot identify
+causal effects, and that very simple models of imitation (a form of social
+contagion) can produce substantial correlations between an individual's
+enduring traits and their choices, even when there is no intrinsic affinity
+between them.  We also suggest some possible constructive responses to these
+results.</dd>
+<dd><a href="http://www.stat.cmu.edu/~cshalizi/homophily-confounding/">R code for our simulations</a></dd>
+</dl>
+
+<P>The basic problem here is as follows.  (I am afraid this will spoil some of
+the jokes in the paper.)  Consider the venerable parental question: "If your
+friend Joey jumped off a bridge, would you jump too?"  The fact of the matter
+is that the answer is "yes"; but why does Joey's jumping off a bridge mean that
+Joey's friend Irene is more likely to jump off one too?
+<ol>
+<li> <em>Influence or social contagion</em>: Because they are friends, Joey's
+example inspires Irene to jump.  Or, more subtly: seeing Joey jump
+re-calibrate's Irene's tolerance for risky behavior, which makes jumping seem
+like a better idea.
+<li> <em>Biological contagion</em>: Joey is infected with a parasite which
+suppresses the fear of heights and/or falling, and, because they are friends,
+Joey passes it on to Irene.
+<li> <em>Manifest homophily</em>: Joey and Irene are friends <em>because</em>
+they both like to jump off bridges (hopefully with bungee cords attached).
+<li> <em>Latent homophily</em>: Joey and Irene are friends because they are
+both hopeless adrenaline junkies, and met through a roller-coaster club; their
+common addiction leads both of them to take up bridge-jumping.
+<li> <em>External causation</em>: <a href="http://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)">Sometimes</a>, jumping off a bridge is the only sane thing to do:
+<center><a href="http://en.wikipedia.org/wiki/File:TacomaNarrowsBridgeCollapse_in_color.jpg"><img width=200 src="http://upload.wikimedia.org/wikipedia/en/5/5c/TacomaNarrowsBridgeCollapse_in_color.jpg"></a></center>
+</ol>
+
+<P>For Irene's parents, there is a big difference between (1) and (2) and the
+other explanations.  The former suggest that it would be a good idea to keep
+Irene away from Joey, or at least to keep Joey from jumping off the bridge;
+with the others, however, that's irrelevant.  In the case of (3) and (4), in
+fact, knowing that Irene is friends with Joey is just a clue as to what Irene
+is really like; the damage was already done, and they can hang out together as
+much as they want.  The difference between these accounts is one of causal
+mechanisms.  (Of course there can be mixed cases.)
+
+<P>What the statistician or social scientist sees is that bridge-jumping is
+correlated across the social network.  In this it resembles many, many, many
+behaviors and conditions, such as prescribing new antibiotics (one of the
+classic examples), adopting other new products, adopting political ideologies,
+<a href="http://research.yahoo.com/pub/2210">attaching tags to pictures on
+flickr</a>, <a href="http://icanhascheezburger.com/">attaching mis-spelled
+jokes to pictures of cats</a>, smoking, drinking, using other
+drugs, <a href="http://en.wikipedia.org/wiki/Copycat_suicide">suicide</a>, <a href="http://www.powells.com/partner/27627/biblio/0226741001">literary
+tastes</a>, coming down with infectious
+diseases, <a href="http://content.nejm.org/cgi/content/abstract/357/4/370">becoming
+obese</a>, and <a href="http://dx.doi.org/10.1136/bmj.a2533">having bad acne or
+being tall for your age</a>.  For almost all of these conditions or behaviors,
+our data is purely observational, meaning we cannot, for one reason or another,
+just push Joey off the bridge and see how Irene reacts. Can we nonetheless tell
+whether bridge-jumping spreads by (some form) of contagion, or rather is due to
+homophily, or, if it is both, say how much each mechanism contributes?
+
+<P>A lot of people have thought so, and have tried to come at it in the usual
+way, by
+doing <a href="http://bactra.org/notebooks/regression.html">regression</a>.
+Most readers can probably guess what I think about that, so I will just say:
+don't you wish.  More sophisticated ideas,
+like <a href="http://arxiv.org/abs/math.ST/0609201">propensity score
+matching</a>, have <a href="http://dx.doi.org/10.1073/pnas.0908800106">also
+been tried</a>, but people have pretty much assumed that it <em>was</em>
+possible to do this sort of decomposition.  What Andrew and I showed is that in
+fact it isn't, unless you are willing to make <em>very</em> strong, and
+generally untestable, assumptions.
+
+<P>This becomes clear as soon as you draw the
+relevant <a href="http://bactra.org/notebooks/graphical-models.html">graphical
+model</a>, which goes like so:
+
+<center><a href="http://bactra.org/sloth/latent-homophily.pdf"><img width=300 src="http://bactra.org/sloth/latent-homophily.jpg"></a></center>
+
+Here <i>i</i> stands for Irene and <i>j</i> for
+Joey.  <i>Y</i>(<i>i</i>,<i>t</i>) is 1 if Irene jumps off the bridge on
+day <i>t</i> and 0 otherwise; likewise <i>Y</i>(<i>j</i>,<i>t</i>-1) is whether
+Joey jumped off the bridge yesterday.  We want to know whether the latter
+variable influences the former.  <i>A</i>(<i>i</i>,<i>j</i>) is how we
+represent the social network --- it's 1 if Irene regards Joey as a friend, 0
+otherwise.  Lurking in the background are the various traits which might affect
+whether or not Irene and Joey are friends, and whether or not they like to jump
+off bridges, collectively <i>X</i>.  Suppose that, all else equal, being more
+similar makes it more likely that people become friends.
+
+<P>Now it's easy to see where the trouble lies.  If we learn that Joey jumped
+off a bridge yesterday, that tells us something about what kind of person Joey
+is, <i>X</i>(<i>j</i>).  If Joey and Irene are friends, <em>that</em> tells us
+something about what kind of person Irene is, <i>X</i>(<i>i</i>), and so about
+whether Irene will jump off a bridge today.  And this is so <em>whether or
+not</em> there is any direct influence of Joey's behavior on Irene's, whether
+or not there is contagion.  The chain of inferences &mdash; from Joey's
+behavior to Joey's latent traits, and then over the social link to Irene's
+traits and thus to Irene's behavior &mdash; constitutes what
+<a href="http://bactra.org/weblog/621.html">Judea Pearl</a> strikingly called a
+"back-door path" connecting the variables at either end.  When such paths
+exist, as here,
+<i>Y</i>(<i>i</i>,<i>t</i>) will be at least somewhat
+predictable from
+<i>Y</i>(<i>j</i>,<i>t</i>-1), and sufficiently clever regressions will detect
+this, but they <em>cannot</em> distinguish how much of the predictability is
+due to the back door path and how much to direct influence.  If this sounds
+hand-wavy to you, and you suspect that with some fancy adjustments you can duck
+and weave through it, read the paper.
+
+<P>To switch examples to something a little more serious than jumping off
+bridges, let's take it as a given that (as 
+<a href="http://christakis.med.harvard.edu/">Christakis</a>
+and <a href="http://jhfowler.ucsd.edu/">Fowler</a> <a href="http://content.nejm.org/cgi/content/abstract/357/4/370">famously
+reported</a>), if Joey became obese last year, the odds of Irene becoming obese
+this year go up substantially.  They interpreted this as a form of social
+contagion, and one can imagine various influences through which it might work
+(changing Irene's perception of what normal weight is, changing Irene's
+perception of what normal food consumption is, changes in happiness leading to
+changes in comfort food and/or comfort alcohol consumption, etc.).  Now suppose
+that there is some factor <i>X</i> which affects both whether Joey and Irene
+become friends, and whether and when they become obese.  For example:
+<ul>
+<li> becoming friends because they both do extreme sports (like jumping off
+bridges...) vs. becoming friends because they both really like watching the
+game on weekends and going through a few six-packs vs. becoming friends because
+they are both confrontational-spoken-word performance artists;
+<li> friendships tend to be within ethnic groups, which differ in their
+culturally-transmitted foodways, attitudes towards voluntary exercise, and
+occupational opportunities;
+<li> (for those more fond of genetic explanations than I am): friendships tend
+to be within ethnic groups, so friends tend to be more genetically similar than
+random pairs of individuals, and genetic variants that predispose to obesity
+(in the environment of Framingham, Mass.) are more common in some groups than
+in others.
+</ul>
+So long as we cannot measure <i>X</i>, the back-door path linking Joey and
+Irene remains open, and our inferences about contagion are confounded.  It
+would be enough to measure the aspect of <i>X</i> which influences link
+formation, or the aspect which influences obesity; but without that, there will
+always be many ways of combining homophily and contagion to produce any given
+pattern of association between Joey's obesity status last year and Irene's this
+year.  And it's not matter of not being able to decide among some causal
+alternatives due to limited data; the different causal alternatives all produce
+the same observable outcomes.
+(<a href="http://bactra.org/reviews/manski-on-identification/">More on this
+notion of "identification".</a>)
+
+<P>Christakis and Fowler made an interesting suggestion in their obesity paper,
+however, which was actually one of the most challenging things for us to deal
+with.  They noticed that friendships are sometimes not reciprocated, that Irene
+thinks of Joey as a friend, but Joey doesn't think of Irene that way &mdash;
+or, more cautiously, Irene <em>reports</em> Joey as a friend, but Joey doesn't
+name Irene.  For these asymmetric pairs in their data, Christakis and Fowler
+note, it's easier to predict the person who named a friend from the behavior of
+the nominee than vice versa.  This is certainly <em>compatible</em> with
+contagion, in the form of being influenced by those you regard as your friends,
+but is there any other way to explain it?
+
+<P>As it happens, yes.  One need only suppose that being a certain kind of
+person &mdash; having certain values of the latent trait <i>X</i> &mdash; make
+you more likely to be (or be named as) a friend.  Suppose that there is just a
+one-dimensional trait, like your location on the left-right political axis, or
+perhaps some scale of tastes.  (Perhaps Irene and Joey are neo-conservative
+intellectuals, and the trait in question is just how violent they like their
+<a href="http://www.nypress.com/article-8822-black-metal-nation-what-do-norwegian-dirtheads-and-richard-perle-have-in-common.html">Norwegian
+black metal music</a>.)  Having similar values of the trait makes you more
+likely to be friends (that's homophily), but there is always an extra tendency
+to be friends with those who are closer to the median of the distribution, or
+at least to <em>say</em> those are who your friends are.  (Wherever
+neo-conservatives really are on the black metal spectrum, they tend to say, on
+<a href="http://bactra.org/weblog/000165.html">Straussian grounds</a>, that
+their friends are those who prefer only the median amount of church-burning
+with their music.)  If Irene thinks of Joey as a friend, but Joey does not,
+this is a sign that Irene has a more extreme value of the trait than Joey does,
+which changes how much their behavior predicts each other.  Putting together a
+very basic model of this sort shows that it robustly generates the kind of
+asymmetry Christakis and Fowler found, <em>even when</em> there is really no
+contagion.
+
+<P>To be short about it, unless you actually know, and appropriately control
+for, the things which really lead people to form connections, you really have
+no way of distinguishing between contagion and homophily.
+
+<P>All of this can be turned around, however.  Suppose that you want to know
+whether, or how strongly, some trait of people influences their choices.
+Following a long tradition
+with <a href="http://www.marxists.org/archive/marx/works/1845/german-ideology/ch01a.htm#a2">many
+illustrious exponents</a>, for instance, people are very convinced that social
+class influences political choices, and there is indeed a predictive
+relationship here, though many people are
+<a href="http://redbluerichpoor.com/">totally wrong</a> about what that
+relationship is.  The natural supposition is that this predictive relationship
+reflects causation.  But suppose that there <em>is</em> contagion, that you can
+catch ideology or even just choices from your friends.  Social class is
+definitely a homophilous trait; this means that an opinion or attitude or
+choice can become entrenched among one social class, and not
+another, <em>simply</em> through diffusion, even if there is no intrinsic
+connection between them.  And there's nothing special about class here; it
+could be any trait or combination of traits which leads to homophily.
+
+<P>Here, for example, is a simple simulation done using
+Andrew's <a href="http://cran.r-project.org/web/packages/ElectroGraph/index.html">ElectroGraph</a>
+package.  
+<center>
+<a href="http://bactra.org/sloth/diffusion-initial-act.pdf"><img height=400 src="http://bactra.org/sloth/diffusion-initial-act.jpg"></a>
+</center>
+To explain: Each individual has a social type or trait, which takes one of two
+values and stays fixed &mdash; think of this as social class, if you like.
+People are more likely to form links with those of the same type, so when we
+plot the graph in a way which brings linked nodes closer to each other, we get
+a nice separation into two sub-communities, with all the upper-class
+individuals in the one on top and all the lower-class individuals in the one
+below.  Also, each individual makes a "choice" which can change over time,
+which again is binary, here "red" or "blue".  Initially, choices are completely
+independent of traits, so there's just as much red among the high-class
+individuals as among the low.
+
+<P>Now let the choices evolve according to the simplest possible rule: at each
+point in time, a random individual picks one of their neighbors, again at
+random, and copies their opinion.  After a few hundred such updates, the lower
+class has turned red, and the upper class has turned blue:
+<center>
+<a href="http://bactra.org/sloth/diffusion-midway-act.pdf"><img height=400 src="http://bactra.org/sloth/diffusion-midway-act.jpg"></a>
+</center>
+And this isn't just a fluke; the pattern of color separation repeats quite
+reliably, though which color goes with which class is random.  If you wanted to
+be more quantitative about it, you could, say, run a logistic regression, and
+discovery that in the homophilous network, statistically-significant prediction
+of choice from trait is possible, but not in an otherwise-matched network
+without homophily; you can see those results in the paper.  A bit more
+abstractly, when I
+learned <a href="http://bactra.org/notebooks/cellular-automata.html">cellular
+automata</a> from <a href="http://psoup.math.wisc.edu/cook.html">David
+Griffeath</a>, one of the topics was something called the "voter model", which
+is just the rule I gave above for copying choices.  On a regular
+two-dimensional grid, the voter model
+<a href="http://psoup.math.wisc.edu/archive/recipe72.html">self-organizes from
+random noise</a>
+into <a href="http://psoup.math.wisc.edu/archive/recipe7.html">blobs of
+homogeneous color</a>
+with <a href="http://projecteuclid.org/euclid.aop/1176992521">smooth
+boundaries</a>; this is just the corresponding behavior on a graph.  As I have said
+<a href="http://bactra.org/notebooks/neutral-cultural-networks.html">several</a> <a href="http://bactra.org/weblog/404.html">times</a> <a href="http://arxiv.org/abs/0710.4911">before</a>,
+I think this phenomenon &mdash; correlating traits and choices by homophily
+plus contagion &mdash; seriously complicates a lot of what people want to do in
+the social sciences and even the humanities, but since I <em>have</em> gone on
+about that already, I won't re-rant today.
+
+<P>In their own way, each of the two models in our paper is sheer elegance in
+its simplicity, and I have been known
+to <a href="http://bactra.org/weblog/517.html">question the relevance of such
+models for actual social science</a>.  I don't think I'm guilty of violating my
+own strictures, however, because I'm not saying that the processes of, say,
+spreading political opinions really follows a voter model.  (The reality
+is <a href="http://www.powells.com/partner/27627/biblio/9780521542234">much
+more complicated</a>.)  The models make vivid what was already proved, and show
+that the conditions needed to produce the phenomena are not actually very
+extreme.
+
+<P>My motto as a writer might as well be "the urge to destroy is also a
+creative urge", but in this paper we do hold out <em>some</em> hope, which is
+that even if the causal effects of contagion and/or homophily cannot be
+identified, they might be bounded, following the approach pioneered by
+<a href="http://bactra.org/reviews/manski-on-identification/">Manski</a> for
+other unidentifiable quantities.  Even if observable associations would never
+let us say exactly how strong contagion is, for instance, they might let us say
+that it has to lie inside some range, and if that range excludes zero, we know
+that contagion must be at work.  (Or, if the association is <em>stronger</em>
+than contagion can produce, something else must be at work.)  I suspect (with
+no proof) that one way to get useful bounds would be to use the pattern of ties
+in the network to divide it into sub-networks or, as we say in the
+trade, <a href="http://bactra.org/notebooks/community-discovery.html">communities</a>,
+and use the estimated communities as proxies for the homophilous trait.  That
+is, if people tend to become friends because they are similar to each other,
+then the social network will tend to become a set of clumps of similar people,
+as in the figures above.  So rather than just looking at the tie between Joey
+and Irene, we look at who else they are friends with, and who their friends are
+friends with, and so on, until we figure out how the network is divided into
+communities and that (say) Irene and Joey are in the same community, and
+therefore likely have the similar values of <i>X</i>, whatever it is.
+Adjusting for community might then <em>approach</em> actually adjusting
+for <i>X</i>, though it couldn't be quite the same.  Right now, though, this
+idea is just a conjecture we're pursuing.
+
+<P><em>Manual trackback</em>: <a href="http://www.themonkeycage.org/2010/04/contagion_and_homophily.html">The Monkey Cage</a>;
+<a href="http://www.talyarkoni.org/blog/2010/04/30/shalizi-on-the-confounding-of-contagion-and-homophily-in-social-network-studies/">Citation Needed</a>;
+<a href="http://healthyalgorithms.wordpress.com/2010/05/11/network-theory-in-health-metrics/">Healthy Algorithms</a>;
+<a href="http://branemrys.blogspot.com/2010/05/links-and-notes.html">Siris</a>;
+<a href="http://sarcozona.org/2010/05/02/what-ive-noticed-53/">Gravity's Rainbow</a>;
+<a href="http://orgtheory.wordpress.com/2010/07/13/causation-in-networks/#comment-88313">Orgtheory</a>;
+<a href="http://petewarden.typepad.com/searchbrowser/2010/12/correlation-causation-and-thors-raincoat.html">PeteSearch</a>;
+<a href="http://afinetheorem.wordpress.com/2011/07/11/homophily-and-contagion-are-generically-confounded-in-observational-social-network-studies-c-shalizi-a-thomas-2011/">A Fine Theorem</a>
+
+<P><strong>Update</strong>, 11 July 2011: <a href="773.html">further developments</a>!
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_networks.html">Networks</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>;
+<a href="http://bactra.org/weblog/cat_social_science.html">Commit a Social Science</a>;
+<a href="http://bactra.org/weblog/cat_selfcentered.html">Self-Centered</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 28, 2010 18:00 | <a href="http://bactra.org/weblog/656.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

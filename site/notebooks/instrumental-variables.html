@@ -1,0 +1,310 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Instrumental Variables</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Instrumental Variables</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 13 Dec 2024 15:35</i>
+<br><i><a href="faq.html#5.4">First version</a>: 28 May 2021</i>
+
+<hr>
+
+<P>
+
+
+\[
+ \newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Cov}[1]{\mathrm{Cov}\left[ #1 \right]}
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\]
+
+<P>(I'll just talk <a href="graphical-causal-models.html">graphical
+causal models</a> here, because they make more sense to me than alternatives.)
+
+<P>This is a technique of <a href="causal-inference.html">causal inference</a>.
+The basic logic is as follows.  We want to estimate (or test, etc.) the effect
+of one observable variable \( X \) on another, \( Y \).  That is, we want to
+find \( \Expect{Y|do(X)} \).  Unfortunately, we are pretty sure that this
+effect is confounded; there is some third variable \( U \) which is a causal
+ancestor of both \( X \) and \( Y \).  The "instrument" is a fourth, observable
+variable, say \( W \), which is (i) an ancestor of \( X \) and (ii) has no
+(unblocked) paths to \( Y \) <em>except</em> through \( X \).  The
+no-unblocked-paths bit makes it easy for us to estimate both \(
+\Expect{Y|do(W)} \) and \( \Expect{X|do(W)} \).  The trick is then to "back
+out" or "factor out" \( \Expect{Y|do(X)} \) from these two
+observationally-identified functions.
+
+<P>If everything's linear, this is pretty straightforward in principle.
+First, write out the "structural" equations showing how each variable depends
+on its parents:
+\[
+\begin{eqnarray}
+X & \leftarrow & \alpha_1 W + \alpha_2 U + \eta\\
+Y & \leftarrow & \gamma_1 X + \gamma_2 U + \epsilon
+\end{eqnarray}
+\]
+Substituting the first into the second, we get that
+\[
+Y = \alpha_1 \gamma_1 W + (\alpha_2 \gamma_1 + \gamma_2) U + \gamma_1 \eta + \epsilon
+\]
+so the true coefficient of \( Y \) on \( W \) will be \( \alpha_1 \gamma_1 \).
+But the true coefficient of \( X \) on \( W \) will be \( \alpha_1 \).  So just
+taking the ratio is one way to back out the coefficient we <em>want</em>, which
+is \( \gamma_1 \).  Notice by the way that
+\[
+\Cov{X, Y} = \gamma_1 \Var{X} + \alpha_2 \gamma_2 \Var{U}
+\]
+so just regressing \( Y \) on \( X \) will yield a coefficient which we might
+call
+\[
+ \beta = \gamma_1 + \alpha_2 \gamma_2 \frac{\Var{U}}{\Var{X}} ~,
+\]
+which
+can be arbitrarily different from \( \gamma_1 \).  (<a href="optimal-linear-prediction.html">Remember</a> that the optimal
+linear coefficient for predicting <em>any</em> \( Z \) from <em>any</em> \( W
+\) is \( \frac{\Cov{Z,W}}{\Var{W}} \), whether or not the true regression
+function is linear, the direction [if any] of causal relation, etc.)
+
+<P>Alternately, we can do "two-stage least squares".  This is where we regress \(
+Y \) not on \( X \), but on what we'd <em>predict</em> \( X \) to be based on
+\( W \), namely \( \alpha_1 W \).  This, again, will plainly yield the
+coefficient \( \gamma_1 \).
+
+<P>The last two paragraphs assume everything is linear, but the basic logic
+doesn't.  That logic is: we know \( W \) only affects \( Y \) by first
+affecting \( X \); we can identify how \( W \) affects \( X \) and how \( W \)
+affects \( Y \); this has to tell us how the impulse is transmitted through \(
+X \).  What I am particularly interested in are nonparametric methods for
+instrumental-variable inference, which do <em>not</em> assume linearity.
+
+<P>There is a classic derivation here, which ends up expressing what we want
+as the solution to an integral equation.  (I believe this formulation is due to
+Darolles et al. but I am writing from memory so I might be off.)  Let's
+abbreviate \( \Expect{Y|do(X=x)} \) as \( f(x) \).  The trick is to show that
+a certain integral transformation of \( f \) can be expressed in terms of
+observably-identified quantities.
+
+<P>Say that $p(x,w)$ is the joint pdf of \( X \) and \( W \).  (Similarly for
+the related conditional and marginal pdfs, hopefully kept clear by their
+arguments.)  This is an observationally identified quantity.  We can thus
+define
+
+\[ t(x,z) \equiv \int{p_{XW}(x, w) p_{XW}(z, w) dw} = \int{p(x|w) p(z|w)
+p^2(w) dw}
+\]
+
+as a sort of kernel (in the machine-learning sense), expressing something like
+"how similar are the events \( X=x \) and \( Z=z \), as potential consequences
+of \( W \)?"  We can in fact make this into the kernel of an integral operator
+on functions of \( x \),
+
+\[
+(T\psi)(x) = \int{t(z,x) \psi(z) dz}
+\]
+
+Now the claim is that
+
+\[
+\Expect{\Expect{Y|W} p_{XW}(x, W)} = (Tg)(x)
+\]
+
+This helps us <em>if</em> the operator \( T \) has an inverse, \( T^{-1} \), because
+then
+
+\[
+f(x) = \Expect{\Expect{Y|W} (T^{-1} p_{XW})(x, W)}
+\]
+
+(To see this, apply \( T \) to both sides of the last equation above, and
+remember that \( T \) is by construction a linear operator.)
+
+<P>To verify the claim, start by noticing that we can write
+\[
+Y = f(X) + U + \epsilon
+\]
+where without loss of generality \( \Expect{U} = 0 \), but \( \Expect{U|X} \neq 0 \).   On the other hand, \( \Expect{U|W} = 0 \), because (in the graphical model we're assuming) \( U \) and \( W \) are both exogeneous, hence independent.
+So
+
+\[
+\begin{eqnarray}
+\Expect{Y|W=w} & = & \Expect{g(X) + U+\epsilon|W=w}\\
+& = & \Expect{f(X)|W=w}\\
+& = & \int{p(x|w) f(x) dx}\\
+& = & \frac{\int{p(x, w) f(x) dx}}{p(w)}
+\end{eqnarray} 
+\]
+
+Thus
+
+\[
+\begin{eqnarray}
+\Expect{\Expect{Y|W} p(x,W)} & = & \int{p(w) \Expect{Y|W=w} p(x,w) dw}\\
+& = & \int{p(w) p(x,w) \frac{\int{p(z,w) f(z) dz}}{p(w)} dw}\\
+& = & \int{\int{f(z) p(z,w) p(x,w) dw dx}}\\
+& = & \int{dz g(z) \int{p(z,w) p(x,w) dw}}\\
+& = & \int{dz g(z) t(x,z)}
+\end{eqnarray}
+\]
+
+as desired.
+
+<P>This is one of the places where I <em>follow</em> the math and can use it, but
+there is something missing from my <em>grasp</em> of it, because it would never
+occur to me on my own to go through <em>this</em> set of manipulations.  In
+fact I have to look at my notes to remember it right now.  (In fact,
+when I wrote the section of <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">ADAfaEPoV</a></cite> about instrumental variables and integral
+equations, I worked from memory / trying to derive everything from first
+principles, and came up with a much simpler approach --- which was quite wrong.)
+So one thing I would like to do is find some story which makes all this natural.  If nothing else,
+it would help me to teach it!
+
+
+
+<ul>Recommended, close ups about nonparametrics:
+	<li>S. Darolles, Y. Fan, J. P. Florens and E. Renault, "Nonparametric Instrumental Regression", <a href="https://doi.org/10.3982/ECTA6539"><cite>Econometrica</cite> <strong>79</strong> (2011): 1541--1565</a> [<a href="http://hdl.handle.net/1866/373">Preprint version, 2002</a>.  While I haven't done a line by
+line comparison between the preprint and the published version, remarkably
+little seems to have changed over those 9 years.  There is a story there and I'd be curious to learn it.]
+	<li>Peter Hall, Joel L. Horowitz, "Nonparametric methods for inference in the presence of instrumental variables", <a href="https://doi.org/10.1214/009053605000000714"><cite>Annals of Statistics</cite> <strong>33</strong> (2005): 2904--2929</a>, <a href="http://arxiv.org/abs/math/0603130">arxiv:math/0603130</a>
+	<li>Whitney K. Newey and James L. Powell, "Instrumental Variable Estimation of Nonparametric Models", <a href="https://doi.org/10.1111/1468-0262.00459"><cite>Econometrica</cite> <strong>71</strong> (2003): 1565--1578</a>
+	<li>Rahul Singh, Maneesh Sahani, Arthur Gretton, "Kernel Instrumental Variable Regression", NeurIPS 2019, <a href="http://arxiv.org/abs/1906.00232">arxiv:1906.00232</a>
+	<li>Liangjun Su and Aman Ullah, "Local polynomial estimation of nonparametric simultaneous equations models", <a href="https://doi.org/10.1016/j.jeconom.2008.01.002"><cite>Journal of Econometrics</cite> <strong>144</strong> (2008): 193--218</a>
+	</ul>
+
+<ul>Recommended, close ups about methodology:
+	<li>Stephen G. Hall, P. A. V. B. Swamy and George S. Tavlas, "On the
+Interpretation of Instrumental Variables in the Presence of Specification
+Errors", working paper 14/19, Department of Economics, University of
+Leicester[<a href="http://www.le.ac.uk/economics/research/RePEc/lec/leecon/dp14-19.pdf?uol_r=d307e306">PDF
+preprint</a>. I actually find myself in the odd position of thinking that while
+this is technically correct, it's a bit unfair to instrumental variables.  Some
+of the issues here seem like they could be sensibly resolved using Pearl's
+graphical definition of IVs, perhaps in combination with nonparametric
+regressions.]
+	<li>Jonathan Mellon, "Rain, Rain, Go Away: 176 Potential Exclusion-Restriction Violations for Studies Using Weather as an Instrumental Variable", <a href="https://doi.org/10.2139/ssrn.3715610">ssrn/3715610</a> [This well-written paper makes the interesting point that using the same instrument \( W \) to study the effect of <em>many</em> different causes \( X \) weakens the credibility of all the studies, because each such \( X ^{\prime} \) provides <em>another</em> pathway by which \( W \) could be an ancestor of \( Y \), <em>without</em> going through the \( X \) of interest.]
+	<li>Judea Pearl, "On a Class of Bias-Amplifying Covariates that Endanger Effect Estimates", UAI2010, <a href="http://arxiv.org/abs/1203.3503">arxiv:1203.3503</a>
+	<li>Tom Pepinsky, <a href="http://blogs.cornell.edu/indolaysia/2011/12/21/omfg-exogenous-variation-or-can-you-find-good-nails-when-you-find-an-indonesian-politics-hammer/">"OMFG Exogenous Variation! Or, Can You Find Good Nails When You Find an Indonesian Politics Hammer?"</a> [Admittedly,
+less formal in presentation than many of the rest of these links]
+	<li>Alwyn Young, "Consistency without Inference: Instrumental Variables
+in Practical Application" [2017 preprint, LSE.  To summarize very roughly, this
+is an argument that in <em>published</em> IV regressions, the problems due to a
+handful of data points having very high leverage/influence, and non-IID noise,
+are much more important than the bias reduction from using IV rather than
+OLS.  <a href="https://personal.lse.ac.uk/YoungA/CWOI.pdf">PDF via
+Dr. Young</a>.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite> [The discussion of instrumental variables is spread out over the chapters on identification and estimation of causal effects.  Right now (May 2021) there are some unfortunate errors there about the nonlinear case, which I need to fix.]
+	</ul>
+
+<ul>To read:
+	<li>Isaiah Andrews, James H. Stock, and Liyang Sun, "Weak Instruments in Instrumental Variables Regression: Theory and Practice",
+<a href="https://doi.org/10.1146/annurev-economics-080218-025643"><cite>Annual Review of Economics</cite> <strong>11</strong> (2019): 727--753</a>
+	<li>Andrii Babii, "Honest Confidence Sets in Nonparametric IV Regression and Other Ill-Posed Models", <a href="https://doi.org/10.1017/S0266466619000380"></cite>Econometric Theory</cite> <strong>36</strong> 2020: 658--706</a>, <a href="http://arxiv.org/abs/1611.03015">arxiv:1611.03015</a>
+	<li>Alexandre Belloni, Victor Chernozhukov, Christian Hansen, "Inference for High-Dimensional Sparse Econometric Models", <a href="http://arxiv.org/abs/1201.0220">arxiv:1201.0220</a>
+	<li>Christine Blandhol, John Bonney, Magne Mogstad & Alexander Torgovitsky, "When is TSLS Actually LATE?", <a href="https://doi.org/10.3386/w29709">NBER Working Paper 29709 (2022)</a>
+	<li>Christoph Breunig, Jan Johannes, "Adaptive estimation of functionals in nonparametric instrumental regression", <a href="http://arxiv.org/abs/1109.0961">arxiv:1109.0961</a>
+	<li>Xiaohong Chen, Markus Reiss, "On rate optimality for ill-posed
+inverse problems in
+econometrics", <a href="http://arxiv.org/abs/0709.2003">arxiv:0709.2003</a>
+	<li>Ben Deaner, "Nonparametric Instrumental Variables Estimation Under Misspecification", <a href="http://arxiv.org/abs/1901.01241">arxiv:1901.01241</a>
+	<li>Oliver Dukes, David B. Richardson, Zachary Shahn, James M. Robins, Eric J. Tchetgen Tchetgen, "Using negative controls to identify causal effects with invalid instrumental variables", <a href="http://arxiv.org/abs/2204.04119">arxiv:2204.04119</a>
+	<li>Fabian Dunker, Jean-Pierre Florens, Thorsten Hohage, Jan Johannes, Enno Mammen, "Iterative Estimation of Solutions to Noisy Nonlinear Operator Equations in Nonparametric Instrumental Regression", 
+<a href="https://doi.org/10.1016/j.jeconom.2013.06.001"><cite>Journal of Econometrics</cite> <strong>178</strong> (2014): 444--455</a>, <a href="http://arxiv.org/abs/1307.6701">arxiv:1307.6701</a>
+	<li>Alex Dytso, Martina Cardone, "A General Derivative Identity for the Conditional Expectation with Focus on the Exponential Family", <a href="http://arxiv.org/abs/2105.05106">arxiv:2105.05106</a> [Actually, I'm not sure this
+applies to IV, but from the abstract it might]
+	<li>Markus Fr&ouml;lich, "A Note on Parametric and Nonparametric Regression in the Presence of Endogenous Control Variables",
+<a href="https://doi.org/10.2139/ssrn.905092">University of St. Gallen Economics Discussion Paper No. 2006-11</a>
+	<li>David Gold, Johannes Lederer, Jing Tao, "Inference for high-dimensional instrumental variables regression", <a href="http://arxiv.org/abs/1708.05499">arxiv:1708.05499</a>
+	<li>Florian Gunsilius
+		<ul>
+		<li>"A path-sampling method to partially identify causal effects in instrumental variable models", <a href="http://arxiv.org/abs/1910.09502">arxiv:1910.09502</a>
+		<li>"Non-testability of instrument validity under continuous endogenous variables", <a href="http://arxiv.org/abs/1806.09517">arxiv:1806.09517</a>
+		</ul>
+	<li>Joel L. Horowitz, "Applied Nonparametric Instrumental Variables Estimation", <a href="https://doi.org/10.3982/ECTA8662"><cite>Econometrica</cite> <strong>79</strong> (2011): 347--394</a>
+	<li>Guido W. Imbens, "Instrumental Variables: An Econometrician's Perspective", <a href="https://doi.org/10.1214/14-STS480"><cite>Statistical Science</cite> <strong>29</strong> (2014): 323--358</a>, <a href="http://arxiv.org/abs/1410.0163">arxiv:1410.0163</a>
+	<li>Shoya Ishimaru, "Empirical Decomposition of the IV-OLS Gap with Heterogeneous and Nonlinear Effects", <a href="http://arxiv.org/abs/2101.04346">arxiv:2101.04346</a>
+	<li>Edward H. Kennedy, Jacqueline A. Mauro, Michael J. Daniels, Natalie Burns, Dylan S. Small, "Handling Missing Data in Instrumental Variable Methods for Causal Inference", <a href="https://doi.org/10.1146/annurev-statistics-031017-100353"><cite>Annual Review of Statistics and Its Application</cite> <strong>6</strong> (2019): 125--148</a>
+	<li>Chunxiao Li, Cynthia Rudin, and Tyler H. McCormick, "Rethinking Nonlinear Instrumental Variable Models through Prediction Validity", <a href="https://jmlr.org/papers/v23/21-0082.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 96</a>
+	<li>Magne Mogstad and Alexander Torgovitsky, "Identification and Extrapolation of Causal Effects with Instrumental Variables",
+<a href="https://doi.org/10.1146/annurev-economics-101617-041813"><cite>Annual Review of Economics</cite> <strong>10</strong> (2018): 577--613</a>
+	<li>Whitney K. Newey, "Nonparametric Instrumental Variables Estimation",
+<a href="https://doi.org/10.1257/aer.103.3.550"><cite>American Economic Review</cite> <strong>103</strong> (2013): 550--556</a>
+	<li>Whitney K. Newey, James L. Powell, Francis Vella, "Nonparametric Estimation of Triangular Simultaneous Equations Models", <a href="https://www.jstor.org/stable/2999545"><cite>Econometrica</cite> <strong>67</strong> (1999): 565--603</a>
+	<li>Aviv Nevo, Adam M. Rosen, "Identification with Imperfect Instruments", <a href="http://dx.doi.org/10.1162/REST_a_00171"><cite>The Review of Economics and Statistics</cite> <strong>94</strong> (2012): 659--671</a>
+	<li>James L. Powell, "Identification and Asymptotic Approximations: Three Examples of Progress in Econometric Theory", <a href="https://doi.org/10.1257/jep.31.2.107"><cite>Journal of Economic Perspectives</cite> <strong>31</strong> (2017): 107--124</a>
+	<li>Allison J. Sovey and Donald P. Green, "Instrumental Variables Estimation
+in Political Science: A Readers' Guide", <a href="http://dx.doi.org/10.1111/j.1540-5907.2010.00477.x"><cite>American Journal of Political Science</cite> <strong>55</strong> (2011): 188--200</a> [<a href="http://vote.research.yale.edu/Sovey%20&%20Green%20--%20Instrumental%20Variables%20in%20PS.pdf">PDF preprint</a>]
+	<li>Vasilis Syrgkanis, Victor Lei, Miruna Oprescu, Maggie Hei, Keith Battocchi, Greg Lewis, "Machine Learning Estimation of Heterogeneous Treatment Effects with Instruments", <a href="http://arxiv.org/abs/1905.10176">arxiv:1905.10176</a>
+	<li>Wing Hung Wong, "A calculus for causal inference with instrumental variables", <a href="http://arxiv.org/abs/2104.10633">arxiv:2104.10633</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/instrumental-variables.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/instrumental-variables.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

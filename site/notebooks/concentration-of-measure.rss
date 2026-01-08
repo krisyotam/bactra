@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Concentration of Measure</title>
+    <link>http://bactra.org/notebooks/2024/12/08#concentration-of-measure</link>
+    <description>
+&lt;P&gt;Roughly speaking, one says that a probability measure is &quot;concentrated&quot; if
+any set of positive probability can be expanded very slightly to
+contain &lt;em&gt;most&lt;/em&gt; of the probability.  A classic example (which I learned
+in &lt;a href=&quot;stat-mech.html&quot;&gt;statistical mechanics&lt;/a&gt;) is the uniform
+distribution on the interior of unit spheres in high dimensions.  A little bit
+of calculus shows that, as the number of dimensions grows, the ratio of the
+surface area to the volume does too, so a shell of thin, constant thickness on
+the interior of the sphere ends up containing almost all of its volume, and
+overlaps heavily with any set of positive probability.  Equivalently, all
+well-behaved functional of a concentrated measure are very close to their
+expectation values with very high probability.  (This is equivalent because one
+can specify a probability measure either through giving the probabilities of
+sets in the sigma-field, or by giving the expectation values of a sufficiently
+rich set of test functions, e.g., all bounded and continuous functions.  [At
+least, bounded and continuous functions are enough for the weak topology on
+measures, but if you understand that qualification then you know what I'm
+saying anyway.])
+
+&lt;P&gt;In applications to probability, one is typically concerned with
+&quot;concentration bounds&quot;, which are statements of the order of &quot;for samples of
+size \( n \), the probability that any function \( f \) in a well-behaved class
+\( \mathcal{F} \) differs from its expectation value by \( \epsilon \) or more
+is at most \( C e^{-nr(\epsilon)} \)&quot;, with explicit values of the prefactor \(
+C \) and the rate function \( r \); these might depend on the true distribution
+and on the function class \( \mathcal{F} \), but not on the specific function
+\( f \).
+
+&lt;P&gt;These finite-sample upper bounds are to be distinguished from asymptotic
+results giving matching upper and lower bounds
+(&lt;a href=&quot;large-deviations.html&quot;&gt;large deviations theory&lt;/a&gt; proper).  They are
+also distinct from &lt;a href=&quot;deviation-inequalities.html&quot;&gt;deviation
+inequalities&lt;/a&gt; which may depend on the specific function \( f \), though
+obviously finding such deviation inequalities is often a first step to proving
+concentration-of-measure results.
+
+
+&lt;P&gt;(Most of what I know about this subject I've learned from my sometime
+co-author, and once-upon-a-time
+student, &lt;a href=&quot;http://www.cs.bgu.ac.il/~karyeh/&quot;&gt;Aryeh Kontorovich&lt;/a&gt;, but
+don't blame him for my mis-apprehensions.)
+
+&lt;ul&gt;See also:
+	&lt;li&gt;&lt;a href=&quot;empirical-process-theory.html&quot;&gt;Empirical Process Theory&lt;/a&gt;
+	&lt;li&lt;&lt;a href=&quot;learning-theory.html&quot;&gt;Learning Theory&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;model-selection.html&quot;&gt;Model Selection&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;stat-mech.html&quot;&gt;Statistical Mechanics&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, big picture:
+	&lt;li&gt;St&amp;eacute;phane Boucheron, G&amp;aacute;bor Lugosi, and Pascal Massart, &lt;cite&gt;Concentration Inequalities: A Nonasymptotic Theory of Independence&lt;/cite&gt; [&lt;a href=&quot;../weblog/algae-2013-12.html#concentration&quot;&gt;Mini-review&lt;/a&gt;]
+	&lt;li&gt;Andreas Maurer, &quot;Thermodynamics and Concentration&quot;,
+&lt;a href=&quot;https://doi.org/10.3150/10-BEJ341&quot;&gt;&lt;citE&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;18&lt;/strong&gt; (2012): 434--454&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1205.1595&quot;&gt;arxiv:1205.1595&lt;/a&gt;[Deriving concentration bounds
+from &lt;a href=&quot;stat-mech.html&quot;&gt;statistical-mechanical arguments&lt;/a&gt;; very nice.]
+	&lt;li&gt;Maxim Raginsky, Igal Sason, &lt;cite&gt;Foundations and Trends in Communications and Information
+Theory&lt;/cite&gt; &lt;strong&gt;10&lt;/strong&gt; (2013):
+1--246, &quot;Concentration of Measure Inequalities in Information Theory, Communications and Coding&quot;, &lt;a href=&quot;http://arxiv.org/abs/1212.4663&quot;&gt;arxiv:1212.4663&lt;/a&gt;  [&lt;a href=&quot;../weblog/alage-2013-12.html#concentration&quot;&gt;Mini-review&lt;/a&gt;]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, close-ups:
+	&lt;li&gt;Sergey Bobkov, Mokshay Madiman, &quot;Concentration of the information in data with log-concave distributions&quot;, &lt;a href=&quot;https://doi.org/10.1214/10-AOP592&quot;&gt;&lt;cite&gt;Annals of Probability&lt;/cite&gt; &lt;strong&gt;39&lt;/strong&gt; (2011): 1528--1543&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1012.5457&quot;&gt;arxiv:1012.5457&lt;/a&gt;
+	&lt;li&gt;St&amp;eacute;phane Boucheron, G&amp;aacute;bor Lugosi, and Pascal Massart, &quot;Concentration inequalities using the entropy method&quot;, &lt;a href=&quot;https://doi.org/10.1214/aop/1055425791&quot;&gt;&lt;cite&gt;Annals
+of Probability&lt;/cite&gt; &lt;strong&gt;31&lt;/strong&gt; (2003): 1583--1614&lt;/a&gt;
+	&lt;li&gt;Sourav Chatterjee and Partha S. Dey, &quot;Applications of Stein's method for concentration inequalities&quot;, &lt;cite&gt;Annals of Probability&lt;/cite&gt;
+&lt;Strong&gt;38&lt;/strong&gt; (2010): 2443--2485, &lt;a href=&quot;http://arxiv.org/abs/0906.1034&quot;&gt;arxiv:0906.1034&lt;/a&gt;
+	&lt;li&gt;J.-R. Chazottes, P. Collet, C. Kuelske, and F. Redig,
+&quot;Concentration inequalities for random fields via coupling&quot;,
+&lt;a href=&quot;https://doi.org/10.1007/s00440-006-0026-1&quot;&gt;&lt;cite&gt;Probability Theory and Related Fields&lt;/cite&gt; &lt;strong&gt;137&lt;/strong&gt; (2007):
+201--225&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/math.PR/0503483&quot;&gt;math.PR/0503483&lt;/a&gt;
+	&lt;li&gt;Leonid (Aryeh) Kontorovich
+[&lt;a href=&quot;../weblog/464.html&quot;&gt;Comments&lt;/a&gt;]
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Obtaining Measure Concentration from Markov Contraction&quot;, &lt;a href=&quot;http://arxiv.org/abs/0711.0987&quot;&gt;arxiv:0711.0987&lt;/a&gt; [I really don't know why Leo bothered to take my &lt;a href=&quot;http://www.stat.cmu.edu/~cshalizi/754/&quot;&gt;class&lt;/a&gt;]
+		&lt;li&gt;&quot;Measure Concentration of Hidden Markov
+Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/math.PR/0608064&quot;&gt;math.PR/0608064&lt;/a&gt;
+		&lt;li&gt;&quot;Measure concentration of Markov Tree Processes&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/math.PR/0608511&quot;&gt;math.PR/0608511&lt;/a&gt;
+		&lt;li&gt;&quot;Concentration in unbounded metric spaces and algorithmic stability&quot;, &lt;a href=&quot;https://proceedings.mlr.press/v32/kontorovicha14.html&quot;&gt;pp. 2 --36 in ICML 2014&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1309.1007&quot;&gt;arxiv:1309.1007&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Aryeh Kontorovich and Anthony Brockwell, &quot;A Strong Law of Large Numbers for Strongly Mixing Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/0807.4665&quot;&gt;arxiv:0807.4665&lt;/a&gt;
+	&lt;li&gt;Aryeh Kontorovich and Maxim Raginsky, &quot;Concentration of measure
+without independence: a unified approach via the martingale method&quot;, &lt;a href=&quot;http://arxiv.org/abs/1602.00721&quot;&gt;arxiv:1602.00721&lt;/a&gt;
+	&lt;li&gt;Leonid Kontorovich and Kavita Ramanan, &quot;Concentration Inequalities for Dependent Random Variables via the Martingale Method&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aop/1229696598&quot;&gt;&lt;cite&gt;Annals of Probability&lt;/cite&gt; &lt;strong&gt;36&lt;/strong&gt; (2008): 2126--2158&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs//math/0609835&quot;&gt;arxiv:math/0609835&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;http://web.me.com/pascal.massart/Site/Home.html&quot;&gt;Pascal Massart&lt;/a&gt;, &lt;cite&gt;Concentration Inequalities and Model
+Selection&lt;/cite&gt; [Using empirical process theory to get finite-sample, i.e.,
+non-asymptotic, risk bounds for various forms
+of &lt;a href=&quot;model-selection.html&quot;&gt;model selection&lt;/a&gt;.  Available for free as
+a &lt;a href=&quot;http://eprints.pascal-network.org/archive/00002827/&quot;&gt;large PDF
+preprint&lt;/a&gt;.]
+	&lt;li&gt;V. Maume-Deschamps, &quot;Concentration Inequalities and Estimation of Conditional Probabilities&quot; [&lt;a href=&quot;ftp://www.math.utexas.edu/pub/mp_arc/mp_arc/html/c/05/05-65.pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;Huiming Zhang, Song Xi Chen, &quot;Concentration Inequalities for Statistical Inference&quot;, &lt;a href=&quot;http://arxiv.org/abs/2011.02258&quot;&gt;arxiv:2011.02258&lt;/a&gt;
+[A review of useful results]
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Sylvain Arlot, Gilles Blanchard, and Etienne Roquain, &quot;Some nonasymptotic results on resampling in high dimension, I: Confidence regions&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1262271609&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2010): 51--82&lt;/a&gt;
+	&lt;li&gt;Alexander Barovnik, &lt;a href=&quot;http://www.math.lsa.umich.edu/~barvinok/total710.pdf&quot;&gt;lecture notes on Measure Concentration&lt;/a&gt;
+	&lt;li&gt;Denis Belomestny, Vladimir Spokoiny, &quot;Concentration inequalities for smooth random fields&quot;, &lt;a href=&quot;http://arxiv.org/abs/1307.1565&quot;&gt;arxiv:1307.1565&lt;/a&gt;
+	&lt;li&gt;S. G. Bobkov and F. G&amp;ouml;tze, &quot;Concentration of empirical distribution functions with applications to non-i.i.d. models&quot;,
+&lt;a href=&quot;http://projecteuclid.org/euclid.bj/1290092911&quot;&gt;&lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;16&lt;/strong&gt; (2010): 1385--1414&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1011.6165&quot;&gt;arxiv:1011.6165&lt;/a&gt;
+	&lt;li&gt;St&amp;eacute;phane Boucheron and Maud Thomas
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Concentration inequalities for order statistics&quot;, &lt;a href=&quot;http://arxiv.org/abs/1207.7209&quot;&gt;arxiv:1207.7209&lt;/a&gt;
+		&lt;li&gt;&quot;Tail index estimation, concentration and adaptivity&quot;, &lt;a href=&quot;http://arxiv.org/abs/1503.05077&quot;&gt;arxiv:1503.05077&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Pietro Caputo, Georg Menz, Prasad Tetali, &quot;Approximate tensorization of entropy at high temperature&quot;, &lt;a href=&quot;http://arxiv.org/abs/1405.0608&quot;&gt;arxiv:1405.0608&lt;/a&gt;
+	&lt;li&gt;Louis H. Y. Chen, Xiao Fang, &quot;Multivariate Normal Approximation by Stein's Method: The Concentration Inequality Approach&quot;, &lt;a href=&quot;http://arxiv.org/abs/1111.4073&quot;&gt;arxiv:1111.4073&lt;/a&gt;
+	&lt;li&gt;Pierre Del Moral, Peng Hu and Liming Wu, &quot;On the Concentration Properties of Interacting Particle Processes&quot;, &lt;a href=&quot;https://doi.org/10.1561/2200000026&quot;&gt;&lt;cite&gt;Foundations and Trends in Machine Learning&lt;/cite&gt; &lt;strong&gt;3&lt;/strong&gt; (2012): 225--389&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1107.1948&quot;&gt;arxiv:1107.1948&lt;/a&gt;
+	&lt;li&gt;Evarist Gin&amp;eacute;, Vladimir Koltchinskii, Wenbo Li, Joel Zinn, &quot;High Dimensional Probability&quot;, &lt;a href=&quot;http://arxiv.org/abs/math/0612726&quot;&gt;arxiv:math/0612726&lt;/a&gt;
+	&lt;li&gt;S&amp;eacute;bastien Gou&amp;euml;zel and  Ian Melbourne, &quot;Moment bounds and concentration inequalities for slowly mixing dynamical systems&quot;, &lt;a href=&quot;http://arxiv.org/abs/1404.0645&quot;&gt;arxiv:1404.0645&lt;/a&gt;
+	&lt;li&gt;Nathael Gozlan, Christian L&amp;eacute;onard, &quot;Transport Inequalities. A Survey&quot;, &lt;a href=&quot;http://arxiv.org/abs/1003.3852&quot;&gt;arxiv:1003.3852&lt;/a&gt;
+	&lt;li&gt;Arnaud Guillin, Ald&amp;eacute;ric Joulin, &quot;Measure concentration through non-Lipschitz observables and functional inequalities&quot;, &lt;a href=&quot;http://arxiv.org/abs/1202.2341&quot;&gt;arxiv:1202.2341&lt;/a&gt;
+	&lt;li&gt;Russell Impagliazzo, Valentine Kabanets, &quot;Constructive Proofs of Concentration Bounds&quot;, &lt;a href=&quot;http://eccc.hpi-web.de/report/2010/072/&quot;&gt;&lt;cite&gt;Electronic Colloquium on Computational
+Complexity&lt;/cite&gt; TR10-072&lt;/a&gt; [From my superficial and biased inspection, the
+most impenetrably non-probabilistic proof of a probabilistic result I have ever seen.  But potentially interesting.]
+	&lt;li&gt;Can M. Le, Elizabeta Levina and Roman Vershynin, &quot;Concentration and regularization of random graphs&quot;, &lt;a href=&quot;http://arxiv.org/abs/1506.00669&quot;&gt;arxiv:1506.00669&lt;/a&gt;
+	&lt;li&gt;Jing Lei, &quot;Convergence and concentration of empirical measures under Wasserstein distance in unbounded functional spaces&quot;, 
+&lt;a href=&quot;https://doi.org/10.3150/19-BEJ1151&quot;&gt;&lt;cite&gt;Bernoulli&lt;/cite&gt;
+&lt;strong&gt;26&lt;/strong&gt; (2020): 767--798&lt;/a&gt;
+	&lt;li&gt;Ledoux, &lt;cite&gt;The Concentration of Measure Phenomenon&lt;/cite&gt;
+	&lt;li&gt;Johannes C. Lederer, Sara A. van de Geer, &quot;New Concentration Inequalities for Suprema of Empirical Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/1111.3486&quot;&gt;arxiv:1111.3486&lt;/a&gt;
+	&lt;li&gt;Jay Mardia, Jiantao Jiao, Ervin T&amp;aacute;nczos, Robert D. Nowak, Tsachy Weissman, &quot;Concentration Inequalities for the Empirical Distribution&quot;, &lt;a href=&quot;http://arxiv.org/abs/1809.06522&quot;&gt;arxiv:1809.06522&lt;/a&gt;
+	&lt;li&gt;Cesar Maldonado, &quot;Fluctuation Bounds for Chaos Plus Noise in Dynamical Systems&quot;, &lt;a href=&quot;https://doi.org/10.1007/s10955-012-0553-3&quot;&gt;&lt;cite&gt;Journal of Statistical Physics&lt;/cite&gt; &lt;strong&gt;148&lt;/strong&gt; (2012): 548--564&lt;/a&gt;
+	&lt;li&gt;Nikolai Matni, Stephen Tu, &quot;A Tutorial on Concentration Bounds for System Identification&quot;, &lt;a href=&quot;http://arxiv.org/abs/1906.11395&quot;&gt;arxiv:1906.11395&lt;/a&gt;
+	&lt;li&gt;Katalin Marton
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Bounding $\bar{d}$-distance by informational
+divergence: a method to prove measure
+concentration&quot;, &lt;a href=&quot;https://doi.org/10.1214/aop/1039639365&quot;&gt;&lt;cite&gt;Annals
+of Probability&lt;/cite&gt; &lt;strong&gt;24&lt;/strong&gt; (1996): 857--866&lt;/a&gt; [Thanks to Leo
+Kontorovich for the pointer]
+		&lt;li&gt;&quot;Logarithmic Sobolev inequalities in discrete product spaces: a proof by a transportation cost distance&quot;, &lt;a href=&quot;http://arxiv.org/abs/1507.02803&quot;&gt;arxiv:1507.02803&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Nikolai Matni, Stephen Tu, &quot;A Tutorial on Concentration Bounds for System Identification&quot;, &lt;a href=&quot;http://arxiv.org/abs/1906.11395&quot;&gt;arxiv:1906.11395&lt;/a&gt;
+	&lt;li&gt;Elizabeth Meckes, &quot;Quantitative asymptotics of graphical projection pursuit&quot;, &lt;a href=&quot;http://arxiv.org/abs/0811.2769&quot;&gt;arxiv:0811.2769&lt;/a&gt;
+	&lt;li&gt;Daniel Paulin, &quot;Concentration inequalities for Markov chains by Marton couplings&quot;, &lt;a href=&quot;http://arxiv.org/abs/1212.2015&quot;&gt;arxiv:1212.2015&lt;/a&gt;
+	&lt;li&gt;Iosif Pinelis, &quot;Optimal re-centering bounds, with applications to Rosenthal-type concentration of measure inequalities&quot;, &lt;a href=&quot;http://arxiv.org/abs/1111.2622&quot;&gt;arxiv:1111.2622&lt;/a&gt;
+	&lt;li&gt;Nathan Ross, &quot;Fundamentals of Stein's method&quot;, &lt;a href=&quot;http://arxiv.org/abs/1109.1880&quot;&gt;arxiv:1109.1880&lt;/a&gt;
+	&lt;li&gt;Timothy John Sullivan, Houman Owhadi, &quot;Equivalence of concentration inequalities for linear and non-linear functions&quot;, &lt;a href=&quot;http://arxiv.org/abs/1009.4913&quot;&gt;arxiv:1009.4913&lt;/a&gt;
+	&lt;li&gt;Talagrand, &lt;cite&gt;The Generic Chaining&lt;/cite&gt;
+	&lt;li&gt;Joel A. Tropp, &quot;An Introduction to Matrix Concentration Inequalities&quot;, &lt;a href=&quot;http://arxiv.org/abs/1501.01571&quot;&gt;arxiv:1501.01571&lt;/a&gt;
+	&lt;li&gt;Ramon van Handel, &lt;a href=&quot;https://www.princeton.edu/~rvan/ORF570.pdf&quot;&gt;Probability in High Dimension&lt;/a&gt; [PDF lecture notes]
+	&lt;li&gt;Sara van de Geer
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Statistical Theory for High-Dimensional Models&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/1409.8557&quot;&gt;arxiv:1409.8557&lt;/a&gt;  [I presume that
+most of this is now also in &lt;a href=&quot;http://bactra.org/reviews/stats-for-high-d-data/&quot;&gt;her book on high-dimensional statistics&lt;/a&gt;]
+		&lt;li&gt;&quot;On the uniform convergence of empirical norms and inner products, with application to causal inference&quot;, &lt;a href=&quot;http://arxiv.org/abs/1310.5523&quot;&gt;arxiv:1310.5523&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Roman Vershynin, &lt;cite&gt;&lt;a href=&quot;http://cambridge.org/9781108415194&quot;&gt;High-Dimensional Probability: An Introduction with Applications in Data Science &lt;/a&gt;&lt;/cite&gt;
+	&lt;/ul&gt;
+</description>
+  </item>
+  </channel>
+</rss>

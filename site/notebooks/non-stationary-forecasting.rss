@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Forecasting Non-Stationary Processes, and Estimating Their Parameters</title>
+    <link>http://bactra.org/notebooks/2025/04/21#non-stationary-forecasting</link>
+    <description>
+&lt;P&gt;Some non-stationary processes are in fact easy to forecast: periodic ones,
+for example, are strictly speaking not stationary.  An ergodic Markov chain
+started far from its invariant distribution is also non-stationary, but easy to
+predict (it will approach the stationary distribution).  Both of these cases
+are conditionally stationary, which I think is all that's really needed.
+
+&lt;P&gt;What's more interesting is the problem of so to speak &lt;em&gt;really&lt;/em&gt;
+non-stationary processes.  It's hard to imagine that there is any way to truly
+predict an &lt;em&gt;arbitrary&lt;/em&gt; non-stationary process.  (Basically: as soon as
+you think you have established a trend-line, the Adversary can always reverse
+the trend, without creating any problems of consistency with earlier data.)  If
+you can constrain the class of allowable non-stationary processes, however,
+then something might be possible.  Alternately, one might lower expectations,
+not to actually predicting well, but to predicting with low regret.
+
+&lt;P&gt;I actually have an Idea about using model averaging here, but need to find
+the time to work on it.
+
+&lt;ul&gt;See also:
+	&lt;li&gt;&lt;a href=&quot;ensemble-ml.html&quot;&gt;Ensemble Methods in Machine Learning&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;optimal-linear-prediction.html&quot;&gt;Optimal Linear Prediction and Estimation&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;low-regret-learning.html&quot;&gt;Low-Regret Learning&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;optimal-linear-prediction.html&quot;&gt;Optimal Linear Prediction and Estimation&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;time-series.html&quot;&gt;Time Series&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;universal-prediction.html&quot;&gt;Universal Prediction&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, bigger picture:
+	&lt;li&gt;Oren Anava, Elad Hazan, Shie Mannor, Ohad Shamir, &quot;Online Learning for Time Series Prediction&quot;, &lt;a href=&quot;http://arxiv.org/abs/1302.6927&quot;&gt;arxiv:1302.6927&lt;/a&gt;
+	&lt;li&gt;S. Caires and J. A. Ferreira, &quot;On the Non-parametric Prediction of
+Conditionally Stationary Sequences&quot;, &lt;a
+href=&quot;https://doi.org/10.1007/s11203-004-0383-2&quot;&gt;&lt;cite&gt;Statistical Inference
+for Stochastic Processes&lt;/cite&gt; &lt;strong&gt;8&lt;/strong&gt; (2005): 151--184&lt;/a&gt;
+	&lt;li&gt;R. Dahlhaus, &quot;Fitting Time Series Models to Nonstationary
+Processes&quot;,
+&lt;a href=&quot;http://projecteuclid.org/euclid.aos/1034276620&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;25&lt;/strong&gt; (1997): 1--37&lt;/a&gt;
+	&lt;li&gt;Mark Herbster and Manfred K. Warmuth, &quot;Tracking the Best
+Expert&quot;, &lt;a href=&quot;https://doi.org/10.1023/A:1007424614876&quot;&gt;&lt;cite&gt;Machine Learning&lt;/cite&gt; &lt;strong&gt;32&lt;/strong&gt; (1998): 151--178&lt;/a&gt;
+[&lt;a href=&quot;http://www.cse.ucsc.edu/~mark/papers/track-long.ps&quot;&gt;PS version&lt;/a&gt;
+via &lt;a href=&quot;http://www.cs.ucl.ac.uk/staff/m.herbster/&quot;&gt;Dr. Herbster&lt;/a&gt;]
+	&lt;li&gt;Claire Monteleoni and  Tommi S. Jaakkola,
+&quot;Online Learning of Non-stationary Sequences&quot;, &lt;a href=&quot;http://books.nips.cc/papers/files/nips16/NIPS2003_LT04.pdf&quot;&gt;pp. 1093--1100 in
+NIPS 2003 (vol. 16)&lt;/a&gt; [Figuring out at what rate to switch between experts]
+	&lt;li&gt;Joaquin Quinonero-Candela, Masashi Sugiyama, Anton Schwaighofer and
+Neil D. Lawrence (eds.), &lt;cite&gt;Dataset Shift in Machine Learning&lt;/cite&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, close-ups:
+	&lt;li&gt;David T. Frazier and Bonsoo Koo, &quot;&lt;a href=&quot;indirect-inference.html&quot;&gt;Indirect inference&lt;/a&gt; for locally stationary models&quot;, &lt;a href=&quot;https://doi.org/10.1016/j.jeconom.2020.08.004&quot;&gt;&lt;cite&gt;Journal of Econometrics&lt;/cite&gt; &lt;strong&gt;223&lt;/strong&gt; (2021): 1--27&lt;/a&gt; [&lt;a href=&quot;https://pinboard.in/u:cshalizi/b:bf19ea677f6a&quot;&gt;Comments/queries&lt;/a&gt;]
+	&lt;li&gt;Elad Hazan and Satyen Kale, &quot;Extracting certainty from uncertainty: regret bounded by variation in costs&quot;, &lt;a href=&quot;https://doi.org/10.1007/s10994-010-5175-x&quot;&gt;&lt;cite&gt;Machine Learning&lt;/cite&gt; &lt;strong&gt;80&lt;/strong&gt; (2010): 165--188&lt;/a&gt;
+	&lt;LI&gt;Jeremy Zico Kolter and Marcus A. Maloof
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Dynamic Weighted Majority: An
+Ensemble Method for Drifting
+Concepts&quot;, &lt;a href=&quot;http://jmlr.csail.mit.edu/papers/v8/kolter07a.html&quot;&gt;&lt;cite&gt;Journal
+of Machine Learning Research&lt;/cite&gt; &lt;strong&gt;8&lt;/strong&gt; (2007): 2755--2790&lt;/a&gt;
+		&lt;li&gt;&quot;Using Additive Expert
+Ensembles to Cope with Concept Drift&quot;, ICML 2005
+[&lt;a href=&quot;http://ai.stanford.edu/~kolter/lib/exe/fetch.php?media=pubs:kolter-icml05.pdf&quot;&gt;PDF
+reprint&lt;/a&gt; via Kolter]
+		&lt;/ul&gt;
+	&lt;li&gt;Wouter M. Koolen and Tim van Erven, &quot;Switching between
+Hidden Markov Models using Fixed Share&quot;, &lt;a href=&quot;http://arxiv.org/abs/1008.4532&quot;&gt;arxiv:1008.4532&lt;/a&gt;
+	&lt;li&gt;Claire Monteleoni, Gavin Schmidt, Shailesh Saroha and Eva Asplund, &quot;Tracking Climate Models&quot;, &lt;a href=&quot;https://doi.org/10.1002/sam.10126&quot;&gt;&lt;cite&gt;Statistical Analysis and Data Mining&lt;/cite&gt; &lt;strong&gt;4&lt;/strong&gt; (2011): 372--392&lt;/a&gt; [While I list it as a &quot;close-up&quot; in this context, it's probably more important,
+in terms of its potential impact, than everything else on this page... &lt;a href=&quot;https://www.colorado.edu/faculty/claire-monteleoni/sites/default/files/attached-files/trackingclimatemodels.pdf&quot;&gt;PDF reprint&lt;/a&gt; via Prof. Monteleoni.]
+	&lt;li&gt;Maxim Raginsky, Roummel F. Marcia, Jorge Silva and Rebecca M.
+Willett, &quot;Sequential Probability Assignment via Online Convex Programming
+Using Exponential Families&quot; [ISIT 2009; &lt;a href=&quot;http://people.ee.duke.edu/~willett/papers/raginsky_marcia_silva_willett_ISIT09.pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;Maxim Raginsky, Rebecca M. Willett, C. Horn, Jorge Silva and Roummel F. Marcia, &quot;Sequential anomaly detection in the presence of noise and limited feedback&quot;, &lt;cite&gt;IEEE Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;58&lt;/strong&gt; (2012): 5544--5562, &lt;a href=&quot;http://arxiv.org/abs/0911.2904&quot;&gt;arxiv:0911.2904&lt;/a&gt;
+	&lt;li&gt;Kyupil Yeon, Moon Sup Song, Yongdai Kim, Hosik Choi, Cheolwoo
+Park, &quot;Model averaging via penalized regression for tracking concept
+drift&quot;, &lt;a href=&quot;https://doi.org/10.1198/jcgs.2010.08104&quot;&gt;Journal of Computational and Graphical
+Statistics&lt;/cite&gt; &lt;strong&gt;19&lt;/strong&gt; (2010): 457--473&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Pride compels me to recommend my students' work:
+	&lt;li&gt;&lt;a href=&quot;https://azjacobs.com/&quot;&gt;Abigail Z. Jacobs&lt;/a&gt;, &lt;cite&gt;&lt;a href=&quot;https://mmss.wcas.northwestern.edu/thesis/articles/get/735/Jacobs2011.pdf&quot;&gt;Adapting to non-stationarity with growing predictor ensembles&lt;/a&gt;&lt;/cite&gt; [Senior thesis, Northwestern University, 2011]
+	&lt;li&gt;Michael
+Spece, &lt;cite&gt;&lt;a href=&quot;https://ssrn.com/abstract=2958435&quot;&gt;Competitive Analysis
+for Machine Learning and Data Science&lt;/a&gt;&lt;/cite&gt; [Ph.D. thesis, CMU, 2019.  In
+this connection, see specifically ch. 3.]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Modesty forbids me to recommend [the above-mentioned &quot;Idea&quot;]:
+	&lt;li&gt;CRS, Abigail Z. Jacobs, Kristina Lisa Klinkner and Aaron Clauset, &quot;Adapting to Non-stationarity with Growing Expert Ensembles&quot;, &lt;a href=&quot;http://arxiv.org/abs/1103.0949&quot;&gt;arxiv:1103.0949&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read (with thanks to Michael Wieck-Sosa for references on locally-stationary processes):
+	&lt;li&gt;Istv&amp;aacute;n Berkes, Lajos Horv&amp;aacute;th and Shiqing Ling, &quot;Estimation in nonstationary random coefficient autoregressive models&quot;,
+&lt;a href=&quot;https://doi.org/10.1111/j.1467-9892.2009.00615.x&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2009): 395--416&lt;/a&gt; [&quot;the unit root problem does not exist in the RCA model&quot;!]
+	&lt;li&gt;O. Besbes, Y. Gur, A. Zeevi, &quot;Non-stationary Stochastic Optimization&quot;, &lt;a href=&quot;http://arxiv.org/abs/1307.5449&quot;&gt;arxiv:1307.5449&lt;/a&gt;
+	&lt;li&gt;Satish T. S. Bukkapatnam and Changqing Cheng, &quot;Forecasting the evolution of nonlinear and nonstationary systems using recurrence-based local Gaussian process models&quot;, &lt;a href=&quot;https://doi.org/10.1103/PhysRevE.82.056206&quot;&gt;&lt;cite&gt;Physical Review E&lt;/cite&gt;
+&lt;strong&gt;82&lt;/strong&gt; (2010): 056206&lt;/a&gt;
+	&lt;li&gt;Alexey Chernov, Vladimir Vovk, &quot;Prediction with Advice of Unknown Number of Experts&quot;, &lt;a href=&quot;http://arxiv.org/abs/1006.0475&quot;&gt;arxiv:1006.0475&lt;/a&gt;
+	&lt;li&gt;Michael P. Clements and David F. Hendry, &lt;cite&gt;Forecasting Non-Stationary Economic Time
+Series&lt;/cite&gt;
+	&lt;li&gt;Rainer Dahlhaus and Wolfgang Polonik, &quot;Empirical spectral processes for locally stationary time series&quot;, &lt;cite&gt;Bernoulli&lt;/citE&gt; &lt;Strong&gt;15&lt;/strong&gt;
+(2009): 1--39, &lt;a href=&quot;http://arxiv.org/abs/902.1448&quot;&gt;arxiv:902.1448&lt;/a&gt;
+	&lt;li&gt;Rainer Dahlhaus, Stefan Richter, Wei Biao Wu, &quot;Towards a general theory for nonlinear locally stationary processes&quot;, &lt;a href=&quot;https://doi.org/10.3150/17-BEJ1011&quot;&gt;&lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;25&lt;/strong&gt; (2019): 1013--1044&lt;/a&gt;
+	&lt;li&gt;Jiti Gao, Bin Peng, Wei Biao Wu, and Yayi Yan, &quot;Time-varying multivariate causal processes&quot;, &lt;a href=&quot;https://doi.org/10.1016/j.jeconom.2024.105671&quot;&gt;&lt;cite&gt;Journal of Econometrics&lt;/cite&gt; &lt;strong&gt;240&lt;/strong&gt; (2024): 105671
+	&lt;li&gt;Eyal Gofer, Nicol&amp;ograve; Cesa-Bianchi, Claudio Gentile, Yishay Mansour, &quot;Regret Minimization for Branching Experts&quot;, &lt;a href=&quot;http://jmlr.org/proceedings/papers/v30/Gofer13.html&quot;&gt;COLT 2013 / &lt;cite&gt;Journal of Machine Learning Research&lt;/cite&gt; Workshops and Conference Porceedings &lt;strong&gt;30&lt;/strong&gt; (2013): 618--638&lt;/a&gt;
+	&lt;li&gt;P. J. Harrison and C. F. Stevens, &quot;A Bayesian Approach to Short-term Forecasting&quot;, &lt;a href=&quot;https://doi.org/10.2307/3008187&quot;&gt;Operational Research Quarterly&lt;/cite&gt; &lt;strong&gt;22&lt;/strong&gt; (1971): 341-–362&lt;/a&gt;
+	&lt;li&gt;Ching-Kang Ing, Jin-Lung Lin, Shu-Hui Yu, &quot;Toward optimal multistep
+forecasts in non-stationary
+autoregressions&quot;, &lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;15&lt;/strong&gt; (2009): 402--437, &lt;a href=&quot;http://arxiv.org/abs/0906.2266&quot;&gt;arxiv:0906.2266&lt;/a&gt; [&quot;Optimal&quot;
+assuming that you know you are facing a linear AR model.]
+	&lt;li&gt;Yan Karklin and Michael S. Lewicki, &quot;A Hierarchical Bayesian Model
+for Learning Nonlinear Statistical Regularities in Nonstationary Natural
+Signals&quot;, &lt;a
+href=&quot;http://neco.mitpress.org/cgi/content/abstract/17/2/397&quot;&gt;&lt;cite&gt;Neural
+Computation&lt;/cite&gt; &lt;strong&gt;17&lt;/strong&gt; (2005): 397--423&lt;/a&gt;
+	&lt;li&gt;Dennis Kristensen, Young Jun Lee, &quot;Local Polynomial Estimation of Time-Varying Parameters in Nonlinear Models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1904.05209&quot;&gt;arxiv:1904.05209&lt;/a&gt;
+	&lt;li&gt;Zudi Lu, Dag Johan Steinskog, Dag Tjostheim and Qiwei Yao,
+&quot;Adaptively Varying-Coefficient Spatiotemporal Models&quot;, &lt;a href=&quot;https://doi.org/10.1111/j.1467-9868.2009.00710.x&quot;&gt;&lt;citE&gt;Journal of the Royal Statistical Society&lt;/cite&gt; B &lt;strong&gt;71&lt;/strong&gt; (2009): 859--880&lt;/a&gt; [&lt;a href=&quot;http://stats.lse.ac.uk/q.yao/qyao.links/paper/spatioVLM.pdf&quot;&gt;PDF preprint&lt;/a&gt;]
+	&lt;li&gt;Alexander O'Neill, Marcus Hutter, Wen Shao, Peter Sunehag, &quot;Adaptive Context Tree Weighting&quot;, &lt;a href=&quot;http://arxiv.org/abs/1201.2056&quot;&gt;arxiv:1201.2056&lt;/a&gt;
+	&lt;li&gt;Joshua W. Robinson, Alexander J. Hartemink, &quot;Learning Non-Stationary Dynamic Bayesian Networks&quot;, &lt;a href=&quot;http://jmlr.csail.mit.edu/papers/v11/robinson10a.html&quot;&gt;Journal of Machine Learning Research&lt;/cite&gt; &lt;strong&gt;11&lt;/strong&gt; (2010): 3647--3680&lt;/a&gt;
+	&lt;li&gt;Masashi Sugiyama and Motoaki Kawanabe, &lt;cite&gt;&lt;a href=&quot;http://mitpress.mit.edu/9780262017091&quot;&gt;Machine Learning in Non-Stationary Environments: Introduction to Covariate Shift Adaptation&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;Nina Vaits, Edward Moroshko, Koby Crammer, &quot;Second-Order Non-Stationary Online Learning for Regression&quot;, &lt;a href=&quot;http://arxiv.org/abs/1303.0140&quot;&gt;arxiv:1303.0140&lt;/a&gt;
+	&lt;li&gt;P. F. Verdes, P. M. Granitto and H. A. Ceccatto, &quot;Overembedding
+Method for Modeling Nonstationary Systems&quot;, &lt;a
+href=&quot;https://doi.org/10.1103/PhysRevLett.96.118701&quot;&gt;&lt;cite&gt;Physical Review
+Letters&lt;/cite&gt; &lt;strong&gt;96&lt;/strong&gt; (2006): 118701&lt;/a&gt;
+	&lt;li&gt;Michael Vogt and Holger Dette, &quot;Detecting gradual changes in locally stationary processes&quot;, &lt;a href=&quot;https://doi.org/http://projecteuclid.org/euclid.aos/1425398506&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;43&lt;/strong&gt; (2015): 713--740&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1310.4678&quot;&gt;arxiv:1310.4678&lt;/a&gt; and/or &lt;a href=&quot;http://arxiv.org/abs/1403.3808&quot;&gt;arxiv:1403.3808&lt;/a&gt;
+	&lt;li&gt;Qiying Wang and Peter C. B. Phillips, &quot;A specification test for nonlinear nonstationary models&quot;, &lt;a href=&quot;https://doi.org/10.1214/12-AOS975&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;40&lt;/strong&gt; (2012): 727--758&lt;/a&gt;
+	&lt;li&gt;Ou Zhao, Michael Woodroofe, &quot;Estimating a monotone trend&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/0812.3188&quot;&gt;arxiv:0812.3188&lt;/a&gt;
+	&lt;li&gt;Shuheng Zhou, John Lafferty, Larry Wasserman, &quot;Time Varying Undirected Graphs&quot;, &lt;a href=&quot;http://arxiv.org/abs/0802.2758&quot;&gt;arxiv:0802.2758&lt;/a&gt;
+	&lt;/ul&gt;
+
+
+&lt;ul&gt;To write:
+	&lt;li&gt;CRS + co-conspirators to be named later, &quot;This Time Is Different&quot;
+	&lt;/ul&gt;
+</description>
+  </item>
+  </channel>
+</rss>

@@ -1,0 +1,351 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, April 2009</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 30, 2009</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, April 2009</h3>
+
+<P>
+
+
+<dl>
+<dt>J&eacute;r&ocirc;me Dedecker, Paul Doukhan, Gabriel Lang, Jos&eacute;
+Rafael Le&oacute;n R., Sana Louhichi and Cl&eacute;mentine
+Prieur, <cite><a
+href="http://www.powells.com/partner/27627/biblio/9780387699516" name="weak">Weak
+Dependence: With Examples and Applications</a></cite>
+<dd>As <a href="http://www.stat.cmu.edu/~cshalizi/almost-none/">every
+school-child knows</a>, a sequence of probability measures \( D_n \) converges
+"weakly" or "in distribution" on a limit \( D \) if \( D_n f \equiv \int{f(x) d
+D_n(x) }\) converges on \( Df \) for every bounded and continuous test function
+\( f \).  In particular, if \( D_n \) is the joint distribution of two random
+variables from a time series separated by a time-lag \( n \), with marginal
+distributions \( P \) and \( Q \) for the past and the future, then the series
+is asymptotically independent if \( D_n \) converges in distribution on the
+product measure \( P \otimes Q \).
+<dd>(This is "weak" convergence because the \( D_n \) can look
+<em>very</em> different from the limiting \( D \).  A classic example: \( D_n
+\) puts probability 1/<em>n</em> on the points \( \frac{1}{n}, \frac{2}{n},
+\ldots \frac{n}{n} =1 \).  This converges weakly to the uniform distribution on
+the unit interval [0,1], despite apparent obstacles like the latter giving
+probability 1 to the irrational numbers, while all the \( D_n \) give them
+probability 0.)
+<dd>A large literature has grown up since the 1950s which concerns itself with
+properties of asymptotically-independent stochastic processes, usually
+measuring the approach to independence by means of various "mixing
+coefficients", along the lines introduced
+by <a href="http://www.pnas.org/cgi/reprint/42/1/43">Rosenblatt</a>.  As the
+name implies, if these coefficients go to zero asymptotically, then the process
+is strongly mixing.  Having these mixing coefficients go to zero is very nice,
+since it implies that many of the nice properties of IID sequences (central
+limit theorems, <a href="algae-2009-01.html#vidyasagar">PAC-learning
+results</a>, etc.), carry over to the dependent-but-mixing sequences.
+Unfortunately, strong mixing is a very strong property, which is hard to prove
+and in many cases is known to fail --- even when there is asymptotic
+independence!
+<dd>This book, which summarizes and extends a series of recent papers by the
+authors (in various combinations) is about proving limit theorems --- laws
+of large numbers, central limit
+theorems, <a href="algae-2008-07.html#pollard">empirical-process
+convergence</a>, etc. --- for asymptotically-independent but non-mixing
+processes, which the authors call "weakly dependent".  Their theorems in
+chs. 6--10 can, in large part, be seen as instances of
+the <a href="../reviews/tao-structure-and-randomness/">trick</a> that I learned
+as "blocking", and which they attribute
+to <a
+href="http://en.wikipedia.org/wiki/Sergei_Natanovich_Bernstein">S. N. Bernstein</a>.
+To calculate the time average of some function of a (stationary) process, for
+instance, divide the series up into a series of long blocks, plus padding or
+filler in between them.  The global average is, trivially, equal to the average
+of the within-block averages, plus a remainder term for contributions from the
+filler.  By stationarity, the blocks all have the same distribution, and by
+weak dependence the blocks are <em>nearly</em> independent --- more nearly with
+longer fillers.  So one can show that the global average will have the same
+behavior as it would in the IID case, if one can control (1) the corrections
+due to the remaining dependence among the blocks, and (2) the remainder due to
+the fillers between the blocks.  Controlling (2) is fairly straightforward; the
+new stuff here comes from controlling (1), the residual dependence.
+<dd>Following lines laid down in mixing theory, the authors tackle (1) by
+constructing deviation inequalities, bounds on the probability that sample
+values differ from expectations by more than a certain amount.  Typically,
+these inequalities (chs. 4 and 5) have a more-or-less combinatorial flavor,
+though they also use coupling, and a lot of manipulation
+of <a href="http://en.wikipedia.org/wiki/Cumulant">cumulants</a> (without
+making the connection to <a href="../notebooks/large-deviations.html">large
+deviations theory</a> via cumulant generating functions).  --- As usual
+with such inequalities, it's rarely clear whether the various factors of 33 (or
+whatever) are for real, or just the best one can do with the current method of
+proof; but they suffice for many purposes, and I suppose it's better to have
+the constants be explicit than to bury them inside \( O() \) or \( o() \).
+<dd>In mixing theory, the analogous bounds are stated in terms of the mixing
+coefficients.  Here the new bounds are stated in terms of a range of new
+dependence measures (ch. 2), all denoted by utterly un-mnenomic Greek letters
+(again following the mixing-theory convention). Some of them play directly off
+the definition of convergence in distribution in terms of expectations of test
+functions: how big can the difference between \( D_n f \) and \( \left(P
+\otimes Q\right) f\) get, when \( f \) is restricted to some suitably
+well-behaved, normalized class of test functions?  The other set of measures
+are "projective".  The conditional expectation of a function \( f \), given \(
+X_1, X_2, \) etc., is the projection of \( f \) on to the space of functions
+calculable from \( X_1, X_2\), etc.; the unconditional expectation of \( f \) is
+the projection of \( f \) on to the space of constant functions, which are
+calculable from nothing.  (By "calculable from" I mean "measurable in the
+minimal sigma-algebra of".)  If \( f \) is independent of \( X \), then its
+conditional expectation is still its projection on to the constants.  The other
+class of dependence coefficients, therefore, looks at how far conditional
+expectations depart from constancy --- either maximizing over some family
+of test-functions, or by making future values of the time series itself the
+function in question.
+<dd>Applications to non-parametric regression, spectral-density estimation, and
+various econometric problems occupy chs. 11--13, and ch. 3 shows that many
+standard and some non-standard time series models are weakly dependent, with
+estimates of the dependence coefficients.
+<dd>--- The book shows definite signs of its patch-up job origins.  The
+prose is disjointed and slightly repetitive.  The notation, too, is not always
+consistent; sometimes the generic dependence measure is <em>c</em>, sometimes
+it's \mu, and it can switch back and forth from one line to the next.  A bigger
+annoyance is terminology.  What the authors (and, it must be said, many
+probabilists) call "mixing" is more properly <em>strong</em> mixing, i.e.,
+convergence of joint distributions to product measure in the strong, not the
+weak, topology.  (If the Adversary can pick any <em>pair</em> of events, and
+you can show that <em>that</em> pair become independent as the separation
+between them grows, you have proved ordinary mixing.  If the Adversary gets to
+pick a <em>different</em> pair of events with each separation, and you can
+still show asymptotic independence, that's strong mixing.)  In dynamical
+systems and ergodic theory, "mixing" unmodified refers to the weaker notion of
+mixing.  (See for instance the detailed treatment
+in <a href="http://www.powells.com/partner/27627/biblio/9780387940496">Lasota
+and Mackey</a>.)  Thus for someone of my background, the Bernoulli shift is one
+of the canonical mixing processes, but they give it as their first example of a
+non-mixing process!  (Their proof, incidentally, is wrong, but easily fixed.)
+In fact, I'd say that the failure to connect what they have done to the work in
+dynamics on decay of correlations
+(<a href="http://arxiv.org/abs/math.DS/0408185">e.g.</a>) is a real lost
+opportunity for both fields --- optimistically, a direction for future
+research.
+<dd>In the end, however, these are all minor complaints.  The authors have
+brought together a great deal of original and important work, as a result of
+which the classical probabilistic limit theorems can now be rigorously applied
+to a much wider range of stochastic models.  It's cool stuff and I would be
+very happy to teach it.  I strongly recommend the book to statisticians
+interested in inference for stochastic processes, learning theorists interested
+in dependent data, probabilists interested in new applications, and theoretical
+econometricians.  <a href="http://bactra.org/weblog/algae-2009-04.html#weak">&sect;</a>
+<!-- 29 April !-->
+
+<dt>Warren Ellis and Paul Duffield, , <a href="http://www.powells.com/partner/27627/biblio/1592910718" name="freakangels"><cite>Freakangels</cite>, vol. 2</a>
+<!-- 28 April !-->
+
+<dt>Jack Campbell, <cite><href="http://www.powells.com/partner/27627/biblio/0441017088" name="fleet">Relentless</a></cite>
+<dd>Mind candy, in the process of moving from the <cite><a href="http://www.perseus.tufts.edu/cgi-bin/ptext?lookup=Xen.+Anab.">Anabasis</a></cite> to
+<cite><a href="http://www.perseus.tufts.edu/cgi-bin/ptext?lookup=Caes.+Civ.">De
+Bello Civili</a></cite>.  (Which does not mean it's a historical pastiche.)  <a href="http://bactra.org/weblog/algae-2009-04.html#fleet">&sect;</a>
+<dd>Earlier morsels: <a href="algae-2008-02.html#lost-fleet">1--3</a>, <a href="algae-2008-07.html">4</a>.
+<!-- 26 April !-->
+
+<dt>David Freidel, Linda Schele and Joy Parker, <cite><a href="http://www.powells.com/partner/27627/biblio/0688140696" name="maya-cosmos">Maya Cosmos: Three
+Thousand Years on the Shaman's Path</a></citE>
+<dd>A detailed and intelligent, if very conjectural, exploration of ancient
+Maya cosmology, based on deciphering surviving inscriptions, artifacts, and
+extrapolation from the modern Maya.  (The presentation of the conjectures is
+remarkably <em>confident</em>.)  Marred by irritating and silly stabs at
+cultural relativism (mostly at the beginning and the end).  <a href="http://bactra.org/weblog/algae-2009-04.html#maya-cosmos">&sect;</a>
+<!-- 19 April 2009 !-->
+
+<dt>Peter D. Harrison, <cite><a
+href="http://www.powells.com/partner/27627/biblio/0500281297" name="tikal">The Lords of
+Tikal: Rulers of an Ancient Maya City</a></cite>
+<dd>History of the greatest Maya city from the viewpoint of its rulers (the
+only view we really have any access to), from the beginning to the end.  Clear
+on the difference between what we actually know and what the Mayanists are
+merely guessing at.  Very good on architecture.  <a href="http://bactra.org/weblog/algae-2009-04.html#tikal">&sect;</a>
+<!-- 17 April !-->
+
+<dt>Bruce Kitchens and Selim Tuncel, <cite><a href="http://www.powells.com/partner/27627/biblio/082182340X" name="finitary">Finitary Measures for Subshifts of
+Finite Type and Sofic Systems</a></cite>
+<dd>As you know, Bob, a shift dynamical system has a state-space consisting of
+infinite sequences (one or two sided), say \( x \) drawn from a
+finite <bf>alphabet</bf>.  The time-evolution operator \( T \),
+or <bf>shift</bf>, simply moves the sequence one step to the right, i.e., \(
+{Tx}_n = x_{n+1} \).  This moves all the complexity and distinctions between
+different systems into the set of initial conditions, and space of allowed
+sequences, rather than in the time-evolution rule.  The full shift has all
+possible sequences among its initial conditions (and so the space never
+shrinks); sub-shifts restrict the set of initial conditions.  Suppose that the
+allowed values of \( x_n \) depend on \( x_{n-1}, x_{n-2}, \ldots x_{n-k} \),
+but not on earlier entries in \( x \), and that this \( k \) is the same for
+all \( n \) and all sequences.  Then we have a <bf>subshift of finite
+type</bf>, the type or order of the subshift being \( k \).  These are the
+symbolic-dynamical equivalents of Markov chains of order \( k \).  As with
+Markov chains, any higher-order subshift of finite type can be converted to a
+first-order subshift.  (Define a new alphabet where each symbol is a block of
+length \( k \) from the original alphabet.)  A <bf>sofic</bf> system can be
+defined in one of two equivalent ways.  One introduces the notion of
+a <bf>follower set</bf>, the set of all one-sided infinite sequences which can
+succeed a given history; a subshift is sofic if it has only finitely many
+follower sets.  Alternately, introduce the notion of <bf>factor maps</bf>
+--- continuous functions from one sequence space to another which commute
+with the shift.  A sofic system is the image of a subshift of finite type under
+a factor map.  A <bf>strictly sofic</bf> system is one which is sofic, but not
+a subshift of finite type.
+<dd>Said another way, for any sofic system there is a set of states, possibly
+hidden, where the current state determines what symbols can be seen next, and
+the current state plus the next symbol determines the next state.  Sofic
+systems are (the languages generated by) deterministic finite automata.
+<dd>All of this is at the purely topological, possible-or-not level.  One can
+of course also add probability measures on sequences.  A Markov measure is one
+under which the distribution of \( X_n \) depends on \( X_{n-1} \), but not,
+given that, on previous symbols.  (Similarly for higher-order chains.)  In this
+monograph, Kitchens and Tuncel ask, what measures are to Markov measures as
+sofic systems are to subshifts of finite type?  They call these
+measures <bf>finitary</bf>, and characterize them in several ways, including
+(1) measures where the number of <bf>follower distributions</bf> is finite, (2)
+factor-map images of Markov measures, (3) ones where the conditional
+distribution of the future is always independent of the remote past given
+a <em>finite</em> segment of the immediate past, though one of possibly
+variable, context-dependent length.  (The last is what motivates the name
+"finitary".)  They develop the theory of finitary measures in considerable
+detail, and in parallel to the usual theory of Markov measures, as that is
+found in ergodic theory and the thermodynamic formalism.  Statistical aspects
+(the reconstruction of finitary measures from sample data) are not addressed
+--- fortunately for me.  Prior acquaintance
+with <a href="../notebooks/symbolic-dynamics.html">symbolic dynamics</a> and
+the thermodynamic formalism is absolutely essential, and a lot of familiarity
+with manipulating semi-groups would help.  <a href="http://bactra.org/weblog/algae-2009-04.html#finitary">&sect;</a>
+<dd>(Your best bet for obtaining this
+is <a href="http://www.ams.org/bookstore-getitem?item=MEMO-58-338">directly
+from the publisher</a>.  However, the community would be better served by
+putting it on the arxiv.)
+<!-- 10 April !-->
+
+<dt><a href="http://mistymassey.com/">Misty Massey</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/0765357682" name="massey">Mad Kestrel</a></cite>
+<dd>Mind candy fantasy.  More piracy and less romance than blurb implies.  <a href="http://bactra.org/weblog/algae-2009-04.html#massey">&sect;</a>
+<!-- 7 April !-->
+
+<dt><a href="http://english.unc.edu/faculty/mcgowanj.html">John
+McGowan</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/0801487668" name="mcgowan">Democracy's
+Children: Intellectuals and the Rise of Cultural Politics</a></cite>
+<dd>Nowhere near as cohesive as the subtitle suggests.  Rather it's a set of
+essays on the conditions, activities and aspirations of academic in the
+humanities (especially literature as such) in the US from the mid-1980s through
+the mid-1990s, along with some thoughts about how they <em>ought</em> to try
+relating to the larger society they're part of.  (I am quite sympathetic to the
+latter.)  I wish McGowan <em>would</em> write a book about "intellectuals and
+the rise of cultural politics"; I think it would be very interesting.
+<dd>(His mid-1990s remarks on the Web are more amusing in retrospect than they
+would have been at the time, since he's gone from sniffing at it to
+<a href="http://www.michaelberube.com/index.php/member/13/">guest-blogging</a>
+for <a href="http://www.michaelberube.com/">B&eacute;rub&eacute;</a>.  To be
+fair, the idea that English departments would need specialists in hypertext
+does seem rather dated --- because we have <em>all</em> become specialists
+in hypertext.)  <a href="http://bactra.org/weblog/algae-2009-04.html#mcgowan">&sect;</a>
+<dd>Update, September 2023: <a href="https://doi.org/10.7591/9781501720963">Open Access from the publisher and the National Endowment for the Humanities</a>.
+<!-- 6 April 2009 !-->
+
+<dt>C. J. Sansom, <cite><a href="http://www.powells.com/partner/27627/biblio/0670020516" name="sansom">Revelation</a></cite>
+<!-- 4 April !-->
+
+<dt>Michelle Sagara, <cite><a href="http://www.powells.com/partner/27627/biblio/0373802692" name="sagara">Cast in Fury</a></cite>
+<dd><a href="algae-2008-01.html#sagara">Previously</a>.  <a href="algae-2010-12.html#sagara">Sequels.</a>
+</dl>
+
+
+<P><span class="blognotes"><a href="cat_algae.html">Books to Read While the
+Algae Grow in Your Fur</a>;
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>;
+<a href="cat_writing_for_antiquity.html">Writing for Antiquity</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_mathematics.html">Mathematics</a>;
+<a href="cat_the_progressive_forces.html">The Progressive Forces</a>;
+<a href="cat_the_commonwealth_of_letters.html">The Commonwealth of Letters</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 30, 2009 23:59 | <a href="http://bactra.org/weblog/algae-2009-04.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

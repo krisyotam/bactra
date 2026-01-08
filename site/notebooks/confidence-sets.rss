@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Confidence Sets, Confidence Intervals</title>
+    <link>http://bactra.org/notebooks/2024/12/08#confidence-sets</link>
+    <description>
+&lt;P&gt;This is, to my mind, one of the more beautiful and useful ideas
+in &lt;a href=&quot;statistics.html&quot;&gt;statistics&lt;/a&gt;, but also one of the more tricky.
+(I might admire the idea more &lt;em&gt;because&lt;/em&gt; of the trickiness.)
+
+&lt;P&gt;We have some parameter of a stochastic model we want to learn about,
+proverbially \( \theta \), which lives in the parameter space \( \Theta \).  We
+observe random data, say \( X \).  The distribution of \( X \) changes with \(
+\theta \), so the probability law is \( P_{\theta} \).  Our game is one of
+&quot;statistical inference&quot;, i.e., we look at \( X \) and make a guess about \(
+\theta \) on that basis.  One type of guess would be an exact value for \(
+\theta \), a &lt;em&gt;point estimate&lt;/em&gt;.  But we'd basically never expect any
+point estimate to be exactly right, and we'd like to be able to say something
+about the uncertainty.  A &lt;strong&gt;level \( \alpha \) confidence set&lt;/strong&gt; is
+a &lt;em&gt;random&lt;/em&gt; set of parameter values \( C_{\alpha} \subseteq \Theta \)
+which contains the true parameter value, &lt;em&gt;whatever it might happen to
+be&lt;/em&gt;, with probability \( \alpha \) (at least):
+
+\[
+\min_{\theta \in \Theta}{P_{\theta}(\theta \in C_{\alpha})} \geq \alpha
+\]
+
+We say that \( C_{\alpha} \) has &lt;strong&gt;coverage level&lt;/strong&gt; \( \alpha \).
+
+&lt;P&gt;Quibbles:
+&lt;ul&gt;
+&lt;li&gt; It's (pragmatically) implied that the coverage probability is \( =\alpha \) for at least some \( \theta \); if the probability is \( &gt; \alpha \) for all \( \theta \), we say the confidence set is &quot;conservative&quot;.
+&lt;li&gt; If you know enough to quibble about &quot;min&quot; vs. &quot;inf&quot;, you also know what I
+meant.
+&lt;li&gt; \( C_{\alpha} \) is really \( C_{\alpha}(X) \), a (measurable) function of the data, but I am trying to keep the notation under control.
+&lt;li&gt; In many situations there will be other (&quot;nuisance&quot;) parameters we &lt;em&gt;don't&lt;/em&gt; care about, canonically \( \psi \), and then we have to consider the worst case over both \( \theta \) and \( \psi \) simultaneously, even if really only want to draw inference about \( \theta \).
+&lt;/ul&gt;
+
+
+
+&lt;h4&gt;Either the confidence set contains the truth, or we were really unlucky&lt;/h4&gt;
+
+&lt;P&gt;Now, confidence sets are notoriously hard for learners to wrap their minds
+around, but I have a way of explaining them which &lt;em&gt;seems&lt;/em&gt; to work when I
+teach, and so I might as well share.
+
+&lt;P&gt;When I construct a confidence set from our data, I am offering you, the
+reader, a dilemma: &lt;em&gt;Either&lt;/em&gt;
+&lt;ol&gt;
+&lt;li&gt; the true parameter value is in the confidence set \( C_{\alpha} \), &lt;em&gt;or&lt;/em&gt;
+&lt;li&gt; we were very unlucky, and we got data that was very improbable (\( P \leq
+1-\alpha \) and unrepresentative under &lt;em&gt;all&lt;/em&gt; values of the parameter.
+&lt;/ol&gt;
+
+The second fork of the dilemma obtains because the event \( \theta \not\in
+C_{\alpha} \) clearly has probability at most \( 1-\alpha \), &lt;em&gt;regardless&lt;/em&gt; of \( \theta \).
+
+&lt;P&gt;(More strictly there is really a &lt;em&gt;tri&lt;/em&gt;-lemma here:
+&lt;ol&gt;
+&lt;li&gt; the true parameter value is in the confidence set  \( C_{\alpha} \),  &lt;em&gt;or&lt;/em&gt;
+&lt;li&gt; we were very unlucky, and we got data that was very improbable (\( P \leq
+1-\alpha \) and unrepresentative under &lt;em&gt;all&lt;/em&gt; values of the parameter, &lt;em&gt;or&lt;/em&gt;
+&lt;li&gt; the model we're using to calculate probabilities is wrong.
+&lt;/ol&gt;
+But even interpreting parameters in mis-specified models is hard, and I don't
+want to pursue the third fork [tine?] of the trilemma here.)
+
+&lt;h4&gt;The confidence set is every parameter value we can't reject&lt;/h4&gt;
+
+&lt;P&gt;At this point a very reasonable question is to ask how on Earth we're
+supposed to find such a set.  Here is one very general procedure.  Suppose that
+we can statistically test whether \( \theta = \theta_0 \).  That is, we have
+some function \( T(X;\theta_0) \) which returns 0 if \( X \) looks like it
+could have come from \( \theta=\theta_0 \), and returns 1 otherwise.  More
+concretely, \( P_{\theta_0}{(T(X;\theta_0) = 1)} \leq 1-\alpha \), so the &quot;false
+positive&quot; rate or &quot;false rejection&quot; rate is at most \( 1-\alpha \).  (That is,
+the &quot;size&quot; of the test is at most \( 1-\alpha \), over all parameter values.)
+Now building \( C_{\alpha} \) is very easy:
+\[
+C_{\alpha}(X) = \left\{ \theta \in \Theta ~ : ~ T(X;\theta) = 0 \right\}
+\]
+(Here I am being explicit that \( C_{\alpha} \) is a function of the data \( X \), which I otherwise suppress in the notation.)
+
+&lt;P&gt;In words: the confidence set consists of all the parameter values we
+compatible with the data, i.e., all the parameter values we can't reject (at
+any acceptably low error rate \( 1-\alpha \) ).
+
+&lt;P&gt;This construction is called &quot;inverting the hypothesis test&quot;.  Clearly, any
+hypothesis test gives us a confidence set, by inversion.  Equally clearly, any
+confidence set can be used to give a hypothesis test: to test whether \( \theta
+= \theta_0 \), see whether \( \theta_0 \in C_{\alpha} \); the false-rejection
+rate of this test is, by construction, \( \leq 1-\alpha \).
+
+&lt;P&gt;It is a little less clear that &lt;em&gt;every&lt;/em&gt; confidence set can be
+constructed by inverting &lt;em&gt;some&lt;/em&gt; test, but it's nonetheless true, and
+a textbook result (see, e.g., Casella and Berger, or Schervish).  This is called the &quot;duality between hypothesis tests and confidence sets&quot;.
+
+&lt;h4&gt;Consistency and Evidence&lt;/h4&gt;
+
+&lt;P&gt;Now at this point you might feel we're done, because we've got a range of
+parameter values which we know is right with high probability.  Of course you
+might worry about what probability means about any &lt;em&gt;particular&lt;/em&gt; case,
+but there's no &lt;em&gt;special&lt;/em&gt; difficulty about that here, as opposed to (say)
+predicting the risk of rain tomorrow.  But there is an additional
+wrinkle here, which has to do with &lt;a href=&quot;consistency-pac.html&quot;&gt;consistency&lt;/a&gt;, or &lt;em&gt;convergence&lt;/em&gt; to the truth.
+
+&lt;P&gt;Suppose we get larger and larger data sets, \( X_n \) with \( n \rightarrow
+\infty \).  For each one, we construct a confidence set \( C_{\alpha}(X_n) \).
+What we would &lt;em&gt;like&lt;/em&gt; to have happen is for these sets to get smaller and
+smaller, and to converge on the true value, \( C_{\alpha} \rightarrow \theta
+\).  That is, if the true \( \theta \neq \theta_0 \), we'd like \(
+P_{\theta}(\theta_0 \in C_{\alpha}(X_n)) \rightarrow 1 \) as \( n \rightarrow
+\infty \).  If we think about things in terms of the hypothesis test, we'd like
+the probability of &lt;em&gt;correctly&lt;/em&gt; rejecting the &lt;em&gt;wrong&lt;/em&gt; parameter
+values to go to 1 as we get more and more data (at constant false-rejection
+probability).  So: inverting a consistent hypothesis test gives us a consistent
+confidence set (one which converges on the truth), and vice versa.
+
+&lt;P&gt;If we have a consistent confidence set, then, I claim, we've
+got &lt;em&gt;evidence&lt;/em&gt; that the true parameter value is in the set.
+
+&lt;P&gt;(When a parameter is only partially identified, then inverting consistent
+tests will give confidence regions converging to the set of observationally-equivalent parameter values, rather than to a single point.)
+
+
+&lt;h4&gt;Confidence Intervals&lt;/h4&gt;
+
+I have written about confidence &quot;sets&quot; because the basic logic is very abstract
+and doesn't rely on any geometric properties of the parameter space.  But in
+many situations the parameters we're interested in are real number, and the
+test functions \( T(X;\theta) \) are piece-wise constant in \( \theta \).  This
+is the sort of situation where the confidence set we'll get by inverting a test
+is an interval.  In a few Euclidean dimensions, we might get a ball or box,
+or anyway some sort of compact, connected region.  But in many of the situations
+I'm interested in, the parameter of interest is something like a function
+or a network, and &quot;interval&quot; just isn't going to cut it.
+
+&lt;h4&gt;&lt;a name=&quot;confidence-sets-for-model-selection&quot;&gt;Confidence Sets for Model Selection&lt;/a&gt;&lt;/h4&gt;
+
+
+There are many problems which are basically forms
+of &lt;a href=&quot;model-selection.html&quot;&gt;model selection&lt;/a&gt; where it would be very
+nice to quantify uncertainty in the form of confidence sets.  Examples include:
+the number of clusters in a &lt;a href=&quot;mixture-models.html&quot;&gt;mixture model&lt;/a&gt;;
+the number of factors in a &lt;a href=&quot;factor-models.html&quot;&gt;factor model&lt;/a&gt;;
+which &lt;a href=&quot;variable-selection.html&quot;&gt;variables&lt;/a&gt; to include in a
+regression; the order of a &lt;a href=&quot;inference-markov.html&quot;&gt;Markov chain&lt;/a&gt;;
+the &lt;a href=&quot;inference-markov.html&quot;&gt;context tree of a variable-length Markov
+chain&lt;/a&gt;; the &lt;a href=&quot;graphical-causal-models.html&quot;&gt;directed acyclic graph in
+a graphical causal model&lt;/a&gt;.  Unfortunately it seems to me that we will
+usually only be able to give &lt;em&gt;one-sided&lt;/em&gt; confidence sets, saying, in
+effect, &quot;the process must have at least this much structure, but it could have
+infinitely more&quot;.
+
+&lt;P&gt;To see the issue, take mixture models.  Suppose the data really did come
+from a \( k \)-cluster mixture model, \( f(x) = \sum_{i=1}^{k}{\alpha_i
+f(x;\theta_i)} \).  I can approximate this arbitrarily closely using an \( (m)
+\)-cluster mixture, for any \( m &gt; k \).  The trick is to just to reduce the \(
+\alpha_1, \ldots \alpha_k \) very slightly, and make \( \alpha_{k+1}, \ldots
+\alpha_m \) very close to zero --- so close that it'd be unlikely to have
+actually drawn data from any of those clusters in the first \( n \) samples.
+Thus any \( k \) cluster distribution is actually arbitrarily close to
+infinitely many distributions with arbitrarily more clusters.  This is true
+for any sensible and relevant sense of distance between distributions --- &lt;a href=&quot;information-theory.html&quot;&gt;Kullback-Leibler divergence&lt;/a&gt;, anything from
+&lt;a href=&quot;info-geo.html&quot;&gt;information geometry&lt;/a&gt;, total variation, etc.
+
+&lt;P&gt;Similarly, for factor models, I just make the loadings on the extra factors
+extremely small (but not zero).  For Markov models, I make the conditional
+dependence on the remote past extremely small (but not zero).  For variable
+selection in regression, I make the slope on the extra regressors extremely
+small (but not zero).  For graphical causal models, I make the extra causal
+links extremely weak (but not zero).  Because, in all these cases, the
+distribution of observables changes smoothly as these parameters are varied,
+but the model structure changes abruptly when various of these parameters hit
+zero, I don't think we ever get to &lt;em&gt;rule out&lt;/em&gt; very complicated
+structures.  (More exactly: there's no way to rule them out with any
+statistical power; we could always use &lt;a href=&quot;gygax-tests.html&quot;&gt;Gygax
+tests&lt;/a&gt;.)  We can rule out structures which are too simple to account for the
+data, and we can say that we have no &lt;em&gt;need&lt;/em&gt; for the complicated ones,
+yet, but that's a one-sided confidence set.  This moves us
+towards &lt;a href=&quot;occams-razor.html&quot;&gt;Occam's razor&lt;/a&gt; (particularly Kevin
+Kelly's version of it --- follow the link).
+
+&lt;P&gt;Formally: divide the over-all parameter vector \( \theta \) into the
+discrete, model-structure part \( \kappa \) and the remaining bits \( \eta \).
+Say that the true parameter \( \theta^* = (\kappa^*, \eta^* ) \).  What I've
+argued above is that for &lt;em&gt;any&lt;/em&gt; \( \kappa, \eta \), we can find \(
+\kappa^{\prime}, \eta^{\prime} \), with \( \kappa^{\prime} &gt; \kappa \), such that, at
+any sample size \( n \), the distance between the distribution generated by \(
+(\kappa^{\prime}, \eta^{\prime}) \) and that generated by \( (\kappa^*, \eta^*) \)
+is arbitrarily small.  Hence no test can have any power to reject \(
+(\kappa^{\prime}, \eta^{\prime}) \), hence no confidence set (with any power) can
+exclude it.  Thus we cannot exclude \( \kappa=\kappa^{\prime} \), because it's
+compatible with the data for &lt;em&gt;some&lt;/em&gt; value of \( \eta \).  It's vital
+here that when we increase \( \kappa \) to \( \kappa^{\prime} \), we can make
+compensating changes to \( \eta \) to stay in close in distribution to \(
+(\kappa^*, \eta^*) \).  If that's ruled out for some reason, we're back in
+business.
+
+
+&lt;P&gt;Now, for variable selection, there is an apparent way out, which is the use
+of the lasso or similar.  But the trick there is the &lt;em&gt;assumption&lt;/em&gt; that
+the true regression coefficient vector is sparse.  If we're sure that at most
+\( s \) of the \( p \) regressors have non-zero coefficients, \( s \ll p \),
+and we have in fact detected, say, \( \approx s \) non-zero coefficients, we
+can indeed be pretty sure that there aren't many more of them lurking around.
+(Or, at least, we can transfer some confidence from our sparsity assumption to
+our conclusion about which variables matter.)  Exactly what would take the
+place of sparsity for other model-selection problems is something I should
+think through.
+
+&lt;P&gt;One final note on this sub-topic: Suppose that the true distribution really
+is a \( k \)-cluster mixture.  Then we should be able to reject distributions
+where there are (say) 100 extra clusters &lt;em&gt;of large weight&lt;/em&gt;, and we will
+become more and more able to reject them as we get more data.  So those very
+complicated models with lots of extra structure will tend to become ones where
+the extra structure does less and less work. (Again, this gets us back towards
+Kelly-style Occam's razors.)  If we try to form confidence sets for
+not &lt;em&gt;just&lt;/em&gt; the model structure (here, number of clusters), but the whole
+model, &lt;em&gt;those&lt;/em&gt; sets will work properly.
+
+
+&lt;ul&gt;See also:
+	&lt;li&gt;&lt;a href=&quot;bootstrap.html&quot;&gt;Bootstrapping, and Other Resampling Methods&lt;/a&gt; (for one particularly useful way of building confidence sets)
+	&lt;li&gt;&lt;a href=&quot;conformal-prediction.html&quot;&gt;Conformal Prediction&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;gygax-tests.html&quot;&gt;Gygax Tests&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;nonparametric-confidence-sets.html&quot;&gt;Nonparametric Confidence Sets for Functions&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;partial-identification.html&quot;&gt;Partial Identification&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;post-model-selection-inference.html&quot;&gt;Post-Model-Selection Inference&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, big picture but textbook treatments:
+	&lt;li&gt;George Casella and R. L. Berger, &lt;cite&gt;Statistical Inference&lt;/cite&gt;
+	&lt;li&gt;Mark J. Schervish, &lt;cite&gt;Theory of Statistics&lt;/cite&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, close-ups:
+	&lt;li&gt;Don Fraser, &quot;Is Bayes posterior just quick and dirty confidence&quot;,
+&lt;cite&gt;Statistical Science&lt;/cite&gt; &lt;strong&gt;26&lt;/strong&gt; (2011): 299--316,
+&lt;a href=&quot;http://arxiv.org/abs/1112.5582&quot;&gt;arxiv:1112.5582&lt;/a&gt; [See also the
+discussions by others, and Fraser's reply.  My answer to the question posed in
+Fraser's title is &quot;yes&quot;, or rather &quot;YES!&quot;]
+	&lt;li&gt;Tore Schweder and Nils Lid Hjort, &lt;cite&gt;&lt;a href=&quot;http://cambridge.org/9780521861601&quot;&gt;Confidence, Likelihood, Probability:
+Statistical Inference with Confidence Distributions&lt;/a&gt;&lt;/cite&gt; [I need to think very hard about the meaning and utility of their &quot;confidence distributions&quot;]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, big picture, historical:
+	&lt;li&gt;Trygve Haavelmo, &quot;The Probability Approach in Econometrics&quot;, &lt;a href=&quot;https://doi.org/10.2307/1906935&quot;&gt;&lt;cite&gt;Econometrica&lt;/cite&gt; &lt;strong&gt;12&lt;/strong&gt; supplement (1944): iii--115&lt;/a&gt;
+	&lt;li&gt;Jerzy Neyman, &quot;Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability&quot;, &lt;a href=&quot;https://doi.org/10.1098/rsta.1937.0005&quot;&gt;&lt;cite&gt;Philosophical Transactions of the Royal Society of London&lt;/cite&gt; A &lt;strong&gt;236&lt;/strong&gt; (1937): 333--380&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended with some reservations:
+	&lt;li&gt;Min-ge Xie, Peng Wang, &quot;Repro Samples Method for Finite- and Large-Sample Inferences&quot;, &lt;a href=&quot;http://arxiv.org/abs/2206.06421&quot;&gt;arxiv:2206.06421&lt;/a&gt; [Comments in their &lt;a href=&quot;notes-on-repro-samples.html&quot;&gt;own notebook&lt;/a&gt;.]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Cannot altogether recommend:
+	&lt;li&gt;Rink Hoekstra, Richard D. Morey, Jeffrey N. Rouder and Eric-Jan Wagenmakers, &quot;Robust misinterpretation of confidence intervals&quot;, &lt;a href=&quot;https://doi.org/10.3758/s13423-013-0572-3&quot;&gt;&lt;cite&gt;Psychonomic Bulletin and Review&lt;/cite&gt; &lt;trong&gt;21&lt;/strong&gt; (2014): 1157--1164&lt;/a&gt; [&lt;a href=&quot;https://pinboard.in/u:cshalizi/b:1a4dda6ad6cb&quot;&gt;Comment, explaining my reasoning for this categorization&lt;/a&gt;]
+	&lt;/ul&gt;
+
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Heng Lian, &quot;Empirical Likelihood Confidence Intervals for Nonparametric Functional Data Analysis&quot;, &lt;a href=&quot;http://arxiv.org/abs/0904.0843&quot;&gt;arxiv:0904.0843&lt;/a&gt;
+	&lt;li&gt;Jana Jankova, Sara van de Geer, &quot;Confidence intervals for high-dimensional inverse covariance estimation&quot;, &lt;a href=&quot;http://arxiv.org/abs/1403.6752&quot;&gt;arxiv:1403.6752&lt;/a&gt;
+	&lt;li&gt;Stephen M. S. Lee, &quot;Hybrid confidence regions based on data depth&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9868.2011.01006.x&quot;&gt;&lt;cite&gt;Journal of the Royal Statistical Society&lt;/cite&gt; B &lt;strong&gt;74&lt;/strong&gt; (2012): 91--109&lt;/a&gt;
+	&lt;li&gt;Kesar Singh, Minge Xie, William E. Strawderman, &quot;Confidence
+distribution (CD) -- distribution estimator of a
+parameter&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.lnms/1196794948&quot;&gt;pp. 132--150
+in Regina Liu, William Strawderman and Cun-Hui Zhang (eds.), &lt;cite&gt;Complex
+Datasets and Inverse Problems: Tomography, Networks and Beyond&lt;/cite&gt;&lt;/a&gt;
+	&lt;li&gt;Amy Willis, &quot;Confidence sets for phylogenetic trees&quot;,
+&lt;a href=&quot;https://doi.org/10.1080/01621459.2017.1395342&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;114&lt;/strong&gt; (2019): 235--244&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1607.08288&quot;&gt;arxiv:1607.08288&lt;/a&gt;
+	&lt;li&gt;Amy Willis and Rayna Bell, &quot;Uncertainty in Phylogenetic Tree Estimates&quot;, &lt;a href=&quot;https://doi.org/10.1080/10618600.2017.1391697&quot;&gt;&lt;cite&gt;Journal of Computational and Graphical Statistics&lt;/cite&gt; &lt;strong&gt;27&lt;/strong&gt; (2018): 542--552&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1611.03456&quot;&gt;arxiv:1611.03456&lt;/a&gt;
+	&lt;/ul&gt;	
+</description>
+  </item>
+  </channel>
+</rss>

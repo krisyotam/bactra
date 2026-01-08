@@ -1,0 +1,254 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>The Minimum Description Length Principle (MDL)</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>The Minimum Description Length Principle (MDL)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>MDL is an <a href="information-theory.html">information-theoretic</a>
+approach to <a href="learning-inference-induction.html">machine learning</a>,
+or statistical <a href="model-selection.html">model selection</a>, which
+basically says you should pick the model which gives you the most compact
+description of the data, including the description of the model itself.  More
+precisely, given a probabilistic model, Shannon's coding theorems tell you the
+minimal number of bits needed to encode your data, i.e., the maximum extent to
+which it can be compressed.  Really, however, to complete the description, you
+need to specify the model as well, from among some set of alternatives, and
+this will also require a certain number of bits.  Hence you really want to
+minimize the combined length of the description of the model, plus the
+description of the data under that model.  This works out to being a kind of
+penalized maximum likelihood &mdash; the data-given-model bit is the negative
+log likelihood, and the model-description term is the penalty.
+
+<P>It's a very appealing idea, and a lot of work has (rightly) been done under
+this heading, though I have to say I'm not altogether convinced, both because
+of the issues involved in chosing a coding scheme for models, and because it's
+not clear that, in <em>practice</em>, it actually does that much better than
+other penalization schemes &mdash; sometimes, even, than straightforward
+likelihood maximization.
+
+<P>I should also say that what I've described above is the old-fashioned
+"two-part" MDL, and there are now "one-part" schemes, where (so to speak) the
+model coding scheme is supposed to be fixed by the data as well, in unambiguous
+and nearly-optimal ways.  These are remarkably ingenious constructions,
+intimately linked to <a href="low-regret-learning.html">low-regret
+learning</a>, as well as minimax statistics more generally, but I will not
+attempt to describe them here; see rather Gr&uuml;nwald.
+
+<P>See also:
+	<a href="algorithmic-information-theory.html">Algorithmic Information Theory</a>;
+	<a href="occams-razor.html">Occam's Razor</a>;
+	<a href="universal-prediction.html">Universal Prediction Algorithms</a>
+
+<ul>Recommended, the big story:
+	<li>Jorma Rissanen, <cite>Stochastic Complexity in Statistical
+Inquiry</cite> [<a
+href="../reviews/stochastic-complexity-in-statistical-inquiry/">Review:
+Less Is More, or <em>Ecce data!</em></a>]
+	<li>Peter Gr&uuml;nwald
+		<ul>
+		<li>"A Tutorial Introduction to the Minimum Description
+Length Principle", <a
+href="http://arxiv.org/abs/math.ST/0406077">math.ST/0406077</a>
+		<li><cite>The Minimum Description Length
+Principle</cite> [<a href="http://mitpress.mit.edu/978-0-262-07281-6">Blurb,
+sample chapter</a>]
+		</ul>
+	<li><a href="http://www.mdl-research.org/">MDL on the Web</a>
+[Centralized website for MDL research]
+	</ul>
+
+<ul>Recommended, details and applications:
+	<li><a href="http://www.cs.washington.edu/homes/pedrod/">Pedro
+Domingos</a>, "The Role of Occam's Razor in Knowledge Discovery," <cite>Data
+Mining and Knowledge Discovery,</cite> <strong>3</strong> (1999) [<a
+href="http://www.cs.washington.edu/homes/pedrod/dmkd99.ps.gz">Online</a>]
+	<li>Peter Gr&uuml;nwald and John Langford, "Suboptimal behaviour of Bayes
+and MDL in classification under misspecification", <a
+href="http://arxiv.org/abs/math.ST/0406221">math.ST/0406221</a>
+= <a href="http://dx.doi.org/10.1007/s10994-007-0716-7"><cite>Machine
+Learning</cite> <strong>66</strong> (2007): 119--149</a>
+	<li>Peter T. Hraber, Bette T. Korber, Steven Wolinsky, Henry Erlich and
+Elizabeth Trachtenberg, "HLA and HIV Infection Progression: Application of the
+Minimum Description Length Principle to Statistical Genetics", <a
+href="http://www.santafe.edu/research/publications/wpabstract/200304023">SFI
+Working Paper 03-04-23</a>
+	<li>Shane Legg, "Is There an Elegant Universal Theory of
+Prediction?", <a href="http://arxiv.org/abs/cs.AI/0606070">cs.AI/0606070</a> [A
+nice set of diagonalization arguments against the hope of a universal
+prediction scheme which has the nice features of Solomonoff-style induction,
+but is actually computable.]
+	<li>Beong Soo So, "Maximized log-likelihood updating and model
+selection", <cite>Statistics and Probability Letters</cite> <strong>64</strong>
+(2003): 293--303 [Shows how to relate some of Rissanen's ideas on predictive
+MDL to more conventionally-statistical notions, e.g., connecting Rissanen's
+"stochastic complexity" to something that looks like, but isn't quite, a Fisher
+information.]
+	<li>Paul M. B. Vitanyi and Ming Li, "Minimum Description Length
+Induction, Bayesianism, and Kolmogorov Complexity", <cite>IEEE Transactions on
+Information Theory</cite> <strong>46</strong> (2000): 446--464 = <a
+href="http://arxiv.org/abs/cs.LG/9901014">cs.LG/9901014</a>
+	</ul>
+
+<ul>Not recommended:
+	<li>Dana Ballard, <cite>An Introduction to Natural Computation</cite>
+[Review: <a href="../reviews/ballard-natural/">Not Natural Enough</a>]
+	</ul>
+
+<ul>To read (with thanks to <a href="http://www.csse.monash.edu.au/~dld/">David
+Dowe</a> for suggestions):
+	<li>Pieter Adriaans and Paul Vitanyi, "The Power and Perils of MDL",
+<a href="http://arxiv.org/abs/cs.LG/0612095">cs.LG/0612095</a>
+	<li>Joshua W. Comley and David L. Dowe, "Minimum Message Length and Generalized Bayesian Nets with Asymmetric Languages", in Gr&uuml;nwald et al.
+	<li><cite>The Computer Journal</cite>, <strong>42:4</strong> (1999)
+[Special issue on Kolmogorov complexity and inference]
+	<li>Steven de Rooij and Peter Gr&uuml;nwald, "An Empirical Study of MDL
+Model Selection with Infinite Parametric Complexity", <a
+href="http://arxiv.org/abs/cs.LG/0501028">cs.LG/0501028</a>
+	<li>Dowe, Korb and Oliver (eds.), <cite>Information, Statistics and
+Induction in Science</cite>
+	<li>M. Drmota and W. Szpankowski, "Precise minimax redundancy and
+regret", <a
+href="http://dx.doi.org/10.1109/TIT.2004.836702"><cite>IEEE Transactions on Information Theory</cite> <strong>50</strong> (2004): 2686--2707</a>
+	<li><a href="http://gosset.wharton.upenn.edu/~foster/">Dean
+P. Foster</a> and <a href="http://www-stat.wharton.upenn.edu/~stine/">Robert
+A. Stine</a>, "Local Asymptotic Coding and the Minimum Description Length", <a
+href="http://dx.doi.org/10.1109/18.761287"><cite>IEEE Transactions on
+Information Theory</cite> <strong>45</strong> (1999): 1289--1293</a> [<a
+href="http://gosset.wharton.upenn.edu/~foster/research/lac.pdf">PDF
+preprint</a>]
+	<li>Ciprian Doru Giurcuaneanu and Jorma Rissanen, "Estimation of AR and
+ARMA models by stochastic
+complexity", <a href="http://arxiv.org/abs/math.ST/0702765">math.ST/0702765</a>
+	<li>Peter D. Gr&uuml;nwald, In Jae Myung and Mark A. Pitt (eds.),
+<cite><a href="http://mitpress.mit.edu/0-262-07262-9">Advances in Minimum Description Length: Theory and Applications</a></cite>
+	<li>Marcus Hutter
+		<ul>
+		<li>"General Loss Bounds for Universal Sequence Prediction,"
+<a href="http://arxiv.org/abs/cs.AI/0101019">cs.AI/0101019</a>
+		<li>"On Generalized Computable Universal Priors and their
+Convergence", <a href="http://arxiv.org/abs/cs.LG/0503026">cs.LG/0503026</a>
+		<li>"Optimal Sequential Decisions based on Algorithmic
+Probability," <a href="http://arxiv.org/abs/cs/0306091">cs/0306091</a>
+		<li>"Towards a Universal Theory of Artificial
+Intelligence based on Algorithmic Probability and Sequential Decision Theory,"
+<a href="http://arxiv.org/abs/cs.AI/0012011">cs.AI/0012011</a>
+		</ul>
+	<li>F. Liang and A. Barron, "Exact Minimax Strategies for Predictive
+Density Estimation, Data Compression, and Model Selection", <a
+href="http://dx.doi.org/0.1109/TIT.2004.836922"><cite>IEEE Transactions on Information Theory</cite>
+<strong>50</strong> (2004): 2708--2726</a>
+	<li>Daniel J. Navarro, "A Note on the Applied Use of MDL Approximations",
+<a href="http://neco.mitpress.org/cgi/content/abstract/16/9/1763"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1763--1768</a>
+	<li>S. L. Needham and D. L. Dowe, "Message Length as an Effective
+Ockham's Razor in Decision Tree Induction", pp. 253--260 in <cite>AI+STATS
+2001</cite> [Available from Prof. Dowe in <a href="http://www.csse.monash.edu.au/~dld/David.Dowe.publications.html#NeedhamDowe2001">several formats</a>]
+	<li>Jan Poland and Marcus Hutter, "Asymptotics of Discrete MDL for
+Online
+Prediction",
+<a href="http://dx.doi.org/10.1109/TIT.2005.856956"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005):
+3780--3795</a>, <a href="http://arxiv.org/abs/cs.IT/0506022">arxiv:cs.IT/0506022</a>
+	<li>Guoqi Qian and Hans R. K&uuml;nsch, "Some Notes on Rissanen's
+Stochastic Complexity", Tech. Report 79, Seminar fur Statistik, ETH-Zurich
+(1996) [Online but I've mislaid the URL at the moment]
+	<li>Jorma Rissanen, <cite>Lectures on Statistical Modeling
+Theory</cite> [<a href="http://www.mdl-research.org/pub/lectures.pdf">PDF</a>]
+	<li>Teemu Roos, Petri Myllym&auml;ki and Jorma Rissanen, "MDL Denoising
+Revisited", <a href="http://arxiv.org/abs/cs.IT/0609138">cs.IT/0609138</a>
+	<li>Michael Small, "Optimal time delay embedding for nonlinear time
+series modeling", <a
+href="http://arxiv.org/abs/nlin.CD/0312011">nlin.CD/0312011</a>
+	<li>Michael Small and C. K. Tse, "Optimal embedding parameters: A
+modeling paradigm", <a
+href="http://arxiv.org/abs/physics/0308114">physics/0308114</a>
+	<li>Nikolai Vereshchagin and Paul Vitanyi, "Kolmogorov's Structure
+Functions with an Application to the Foundations of Model Selection,"
+<a href="http://arxiv.org/abs/cs.CC/0204037">cs.CC/0204037</a>
+	<li>C. S. Wallace, <cite><a
+href="http://www.springeronline.com/sgw/cda/frontpage/0,11855,5-0-22-35893962-0,00.html">Statistical and Inductive Inference by Minimum
+Message Length</a></cite>
+	<li>C. S. Wallace and David L. Dowe, "Minimum Message Length and Kolmogorov Complexity", <cite>The Computer Journal</cite> <strong>42</strong> (1999): 270--283
+	<li>Bin Yu, <a href="">Mininum Description Length Principle</a>
+[A page collecting references to Prof. Yu's work on MDL, largely viewing it
+as a rather conventional form of <a href="model-selection.html">model
+selection</a>]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/mdl.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/mdl.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

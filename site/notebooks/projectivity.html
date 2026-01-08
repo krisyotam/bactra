@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Projectivity in Statistical Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Projectivity in Statistical Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:14</i>
+<br><i><a href="faq.html#5.4">First version</a>: 1 April 2019</i>
+
+<hr>
+
+<P>
+
+
+<P>Suppose we consider a sequence of statistical observations, where we keep
+gathering more and more data.  (Perhaps we're running more and more
+replications of an experiment, or doing larger and larger surveys, or
+sequentially extending a time-series.)  We'll get a sequence of sample spaces,
+where each one contains all the previous spaces, plus some new variables for
+the additional information.  If we're at the \( n^{\mathrm{th}} \) sample space, we
+can recover an earlier one, \( m < n \), by just dropping the extra data.
+Mathematically, this amounts to "projecting" on to the first \( m \) coordinates.
+Let's write \( \pi_{n\mapsto m} \) for the function which does this projection.
+The inverse of this, \( \pi_{n\mapsto m}^{-1} \), will be a set-valued function,
+i.e., \( \pi_{n\mapsto m}^{-1}(a) \) will consist of all size-\( n \) data values which
+would be mapped down to \( a \) when we just look at their first \( m \) coordinates.
+
+<P>Suppose also that we have a sequence of probability distributions, one for
+each sample space, say \(  P_n  \) for the \( n^{\mathrm{th}} \) space.  Then we say the
+distributions are <strong>projective</strong>, or <strong>form a projective
+family</strong>, when, for any set \( A \),
+
+\[
+P_m(X_m \in A) = P_n(X_n \in \pi_{n\mapsto m}^{-1}(A))
+\]
+
+We also write this as \(  P_m = \pi_{n \mapsto m} P_n \).
+
+<P>(If you wonder about sample spaces which aren't in a sequence, or different
+projections --- what if you wanted to ignore the <em>first</em> observation?
+--- you can work out how to extend the notation.)
+
+<P>You might think that this is too trivial a property to need a name, let
+alone to have to worry about.  The point of giving this a name comes from the
+Kolmogorov extension theorem: If the \(  P_n  \) are a projective family for all
+finite \( n \), then there exists a well-defined probability measure
+on <em>infinite</em> sequences, of which all the finite-dimensional
+distributions are projections.
+
+<P>That's probability theory.  The statistical issue comes when we specify
+models through their distributions over different sample spaces.  Often, in
+surveys or in regression, we just give a marginal distribution for samples of
+size 1, and say "and we assume the data are IID", which means the joint
+distribution over larger samples are products of the 1D distribution, and
+projectivity is automatic.  In time series, we often specify the model
+in <em>conditional</em> form, e.g., "Here's \( P(X_t|X_{t-1}) \)" for a Markov
+model, and then again, projectivity is automatic.  But it turns out there are
+many situations in <a href="network-data-analysis.html">network data
+analysis</a> and <a href="relational-learning.html">relational learning</a>
+where we specify models in a way which gives us a \(  P_n  \) directly for each \( n \),
+and then it seems to me to be important to know if those specifications are
+projective, because otherwise, what on Earth do those distributions even mean?
+
+<P>Alessandro Rinaldo and I were able to give necessary and sufficient
+conditions for projectivity in <a href="exponential-families.html">exponential
+families</a>.  The conditions have to do with
+the <a href="sufficient-statistics.html">sufficient statistics</a> of the
+family, and have to do with how the values of those statistics can be altered
+by the additional data you get at the larger sample space.  (The exact
+conditions are too algebraic-combinatorial for me to summarize pithily.)
+Applying those conditions to <a href="ergms.html">exponential-family random
+graph models</a> shows that many popular specifications are not, in fact,
+projective, so that the distribution they give you on social networks of (say)
+2499 people is not what you'd get by summing over networks of 2500 people.
+(There was important prior art here by Tom Snijders, which we didn't cite
+because we weren't aware of it, and we should have been.)
+
+<P>Some queries I have, to which I am not devoting a lot of time at the moment,
+but want to keep track of:
+<ol>
+<li> Can the result be extended beyond exponential families to <em>all</em>
+distributions with sufficient statistics?  (I've tried showing this, using the
+Neyman factorization criterion / characterization for sufficiency, and gotten
+some headway but not been able to make it work.)
+<li> Can we characterize projective families of models even if
+they <em>don't</em> have sufficient statistics?  (This'd be great but I'd be
+very surprised.)
+<li> When projectivity fails, so that \(  P_m(\cdot;\theta) \neq P_n(\cdot;\theta)  \), there
+is presumably some least-false effective parameter value at the smaller size,
+i.e., a \( \pi_{n \mapsto m}(\theta) \) (you should excuse the expression) so that
+\( P_m(\cdot; \pi_{n \mapsto m}(\theta))  \) comes closest to \( \pi_{n \mapsto
+m}(P_n(\cdot; \theta)) \), perhaps in Kullback-Leibler divergence.  Can we
+characterize those least-false parameter values?
+<li> When a family isn't projective, might we rescue something useful by seeing
+if it is, in some sense, <em>asymptotically</em> projective?  Of course, we'd
+have to fix exactly what that meant.  (Perhaps: the distance between \(  P_m  \)
+and \( \pi_{n \mapsto m} P_{n} \) is upper-bounded for all \( n > m \), and the upper
+bound is decreasing in \( m \) towards 0?)
+</ol>
+
+<ul>Recommended:
+	<li>Tom A. B. Snijders, "Conditional Marginalization for Exponential Random Graph Models", <a href="http://dx.doi.org/10.1080/0022250X.2010.485707"><cite>Journal of Mathematical Sociology</cite> <strong>34</strong> (2010): 239--252</a> [<a href="http://irs.ub.rug.nl/dbi/50291029d2">Reprint</a>]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS and <a href="http://www.stat.cmu.edu/~arinaldo/">Alessandro
+Rinaldo</a>, "Consistency under Sampling of Exponential Random Graph
+Models", <a href="http://dx.doi.org/10.1214/12-AOS1044"><cite>Annals of
+Statistics</cite> <strong>41</strong> (2013): 508--535</a>, <a href="http://arxiv.org/abs/1111.3054">arxiv:1111.3054</a>
+[<a href="../weblog/837.html">More</a>]
+	</ul>
+
+<ul>To read:
+	<li>Manfred Jaeger, Oliver Schulte, "Inference, Learning, and Population Size: Projectivity for SRL Models", <a href="http://arxiv.org/abs/1807.00564">arxiv:1807.00564</a>
+	<li>Ondřej Kuželka, Yuyi Wang, Jesse Davis and Steven Schockaert, "Relational Marginal Problems: Theory and Estimation", in <a href="https://ojs.aaai.org/index.php/AAAI/article/view/12113"><cite>Proceedings of the 32nd AAAI conference on Artificial Intelligence</cite> [AAAI 2018]</a> [Thanks to reader S.M. for bringing this to my attention in connection to the third of my problems above]
+	<li>Felix Weitk&auml;mper, "Projective families of distributions revisited", <a href="https://doi.org/10.1016/j.ijar.2023.109031"><cite>International Journal of Approximate Reasoning</cite> <strong>162</strong> (2023): 109031</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/projectivity.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/projectivity.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

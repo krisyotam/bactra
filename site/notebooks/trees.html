@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>(Decision, Classification, Regression, Prediction) Trees in Statistics and Machine Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>(Decision, Classification, Regression, Prediction) Trees in Statistics and Machine Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:01</i>
+<br><i><a href="faq.html#5.4">First version</a>: 10 October 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder, because I don't feel like re-writing
+a chapter from my textbook.
+
+<P>--- One of the things that interests me about trees as statistical models
+is that they're extremely useful, highly interpretable, can approximate
+just about anything to arbitrary precision, etc., etc., but I literally cannot
+think of a situation where saying "a tree is a well-specified model for this
+system" has any plausibility at all.  (It's been long enough since I read
+Breiman's "Two Cultures" essay that I can't remember if he was explicit about
+that, but I can't imagine it <em>didn't</em> shape his thoughts.)
+
+<ul>See also:
+	<li><a href="data-mining.html">Data Mining</a>
+	<li><a href="ensemble-ml.html">Ensemble Methods in Machine Learning</a>
+	<li><a href="learning-inference-induction.html">Machine Learning, Statistical Inference, and Induction</a>
+	<li><a href="regression.html">Regression</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Trever Hastie, Robert Tibshirani and Jerome Friedman, <cite>The
+Elements of Statistical Learning: Data Mining, Inference, and Prediction</cite>
+[<a href="http://www-stat.stanford.edu/~tibs/ElemStatLearn/">Website</a>, with full text free in PDF]
+	<li>Brian D. Ripley, <cite><a href="https://doi.org/10.1017/CBO9780511812651">Pattern Recognition and Neural Networks</a></cite>, ch. 7
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Nathaniel D. Phillips, Hansj&ouml;rg Neth, Jan K. Woike and Wolfgang Gaissmaier, "FFTrees: A toolbox to create, visualize, and evaluate fast-and-frugal decision trees", <a href="http://journal.sjdm.org/17/17217/jdm17217.html"><cite>Judgment and Decision Making</cite> <strong>12</strong> (2017): 344--368</a>
+	<li>Yong Wang, Ilze Ziedins, Mark Holmes, Neil Challands, "Tree models for difference and change detection in a complex environment", 
+<a href="https://doi.org/10.1214/12-AOAS548"><cite>Annals of Applied Statistics</cite> <strong>6</strong> (2012): 1162--1184</a>, <a href="http://arxiv.org/abs/1202.1561">arxiv:1202.1561</a>
+[In an ordinary classification tree, we are interested in the distribution of
+the class labels \( Y \) given the predictors \( X \), i.e., \( \Pr(Y|X) \),
+and make splits on \( X \) so that (in essence) the conditional entropy \(
+H[Y|X] \) becomes small. This is of course equivalent to making splits so that
+the divergence of \( Pr(Y|X) \) from \( Pr(Y) \) is maximized. What they are
+interested in is not classification but <em>describing</em> how the different
+classes are distinct, so the relevant distribution is \( Pr(X|Y) \), and they
+want a big divergence between \( Pr(X) \) and \( Pr(X|Y) \).]
+	</ul>
+
+
+<ul>Modesty forbids me to recommend:
+	<li>The chapter on trees in <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite>
+	</ul>
+
+<ul>To read, big picture:
+	<li>Leo Breiman, Jerome Friedman, R. Olshen and C. Stone, <cite>Classification and Regression Trees</cite> [1984.  I need to finish one of these years.]
+	<li>Konstantinos V. Katsikopoulos, &Ouml;zg&uuml;r &Scedil;im&scedil;ek, Marcus Buckmann and Gerd Gigerenzer, <cite><a href="https://doi.org/10.7551/mitpress/11790.001.0001">Classification in the Wild: The Science and Art of Transparent Decision Making</a></cite> [<a href="https://pinboard.in/u:cshalizi/b:be88add55585">Preliminary comments</a>]
+	<li>Charles C. Ragin, <cite><a href="https://doi.org/10.1525/9780520957350">The Comparative Method: Moving Beyond Qualitative and Quantitative Strategies</a></cite> [1987.  From what I can work out by reading <em>about</em> this book, it expounds a somewhat eccentric algorithm for constructing classification trees, sublimely detached from the rest of the literature...]
+	</ul>
+
+<ul>To read, close ups:
+	<li>Maria Florina Balcan and Dravyansh Sharma, "Learning Accurate and Interpretable Decision Trees", <a href="https://proceedings.mlr.press/v244/balcan24a.html">UAI 2024, pp. 288--307</a>
+	<li>Moulinath Banerjee and Ian W. McKeague, "Confidence sets for split points in decision trees", <a href="https://doi.org/10.1214/009053606000001415"><cite>Annals of Statistics</cite> <strong>35</strong> (2007): 543--574</a>,
+<a href="http://arxiv.org/abs/0708.1820">arxiv:0708.1820</a>
+	<li>Jayanta Basak, "Online Adaptive Decision Trees",
+<a href="http://neco.mitpress.org/cgi/content/abstract/16/9/1959"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1959--1981</a>
+	<li>Hendrik Blockeel and Jan Struyf, "Efficient algorithms for
+decision tree cross-validation,"
+<a href="http://arxiv.org/abs/cs.LG/0110036">cs.LG/0110036</a>
+	<li>Alex Goldstein, Andreas Buja, "Penalized Split Criteria for Interpretable Trees", <a href="http://arxiv.org/abs/1310.5677">arxiv:1310.5677</a>
+	<li>Hemant Ishwaran, "Variable importance in binary regression trees and forests", 
+<a href="https://doi.org/10.1214/07-EJS039"><cite>Electronic Journal of Statistics</cite> <strong>1</strong> (2007): 519--537</a>, <a href="http://arxiv.org/abs/0711.2434">arxiv:0711.2434</a>
+	<li>Jason M. Klusowski, "Analyzing CART", <a href="http://arxiv.org/abs/1906.10086">arxiv:1906.10086</a>
+	<li>Jason M. Klusowski, Peter M. Tian, "Large Scale Prediction with Decision Trees", <a href="http://arxiv.org/abs/2104.13881">arxiv:2104.13881</a>
+	<li>Sebastian Nowozin, "Improved Information Gain Estimates for Decision Tree Induction", <a href="http://arxiv.org/abs/1206.4620">arxiv:1206.4620</a>
+	<li>Daria Sorokina, Rich Caruana and Mirek Riedewald, "Additive
+Groves of Regression Trees", ECML 2007 [<a href="http://www.cs.cornell.edu/~daria/papers/Groves.pdf">PDF</a>]
+	<li>Daria Sorokina, Rich Caruana, Mirek Riedewald and Daniel Fink,
+"Detecting Statistical Interactions with Additive Groves of Trees", ICML 2008
+[<a href="http://www.cs.cornell.edu/~daria/papers/Interactions.pdf">PDF</A>]
+	<li>Eiji Takimoto and Akira Maruoka, "Top-down decision tree learning
+as information based boosting," <a
+href="http://dx.doi.org/10.1016/S0304-3975(02)00181-0"><cite>Theoretical
+Computer Science</cite> <strong>292</strong> (2002): 447-464</a>
+	<li>N. Denizcan Vanli, Suleyman S. Kozat, "A Comprehensive Approach to Universal Piecewise Nonlinear Regression Based on Trees", <a href="http://arxiv.org/abs/1311.6392">arxiv:1311.6392</a>
+	<li>Arman Zharmagambetov, Suryabhan Singh Hada, Miguel &Aacute;. Carreira-Perpi&ntilde;&aacute;n, Magzhan Gabidolla, "An Experimental Comparison of Old and New Decision Tree Algorithms", <a href="http://arxiv.org/abs/1911.03054">arxiv:1911.03054</a>
+	<li>Ruoqing Zhu, Donglin Zeng, and Michael R. Kosorok, "Reinforcement Learning Trees",  <A href="http://biostats.bepress.com/uncbiostat/art33">University of North Carolina at Chapel Hill Department of Biostatistics Technical Report No. 33 (2012)</a> [That is, using reinforcement learning to grow better trees, rather than using trees in <a href="sequential-decisions.html">sequential decision-making</a>.]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/trees.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/trees.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

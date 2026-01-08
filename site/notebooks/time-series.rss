@@ -1,0 +1,1062 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Time Series, or Statistics for Stochastic Processes and Dynamical Systems</title>
+    <link>http://bactra.org/notebooks/2024/10/07#time-series</link>
+    <description>
+&lt;P&gt;Rates of convergence of
+estimators; &lt;a href=&quot;dependent-learning.html&quot;&gt;distribution-free learning
+theory&lt;/a&gt;.  &lt;a href=&quot;large-deviations.html&quot;&gt;Large deviation&lt;/a&gt;
+techniques. Prediction schemes.  Are there universal schemes which do not
+demand exponentially growing volumes of data?
+
+&lt;P&gt;If you have an &lt;a href=&quot;ergodic-theory.html&quot;&gt;ergodic&lt;/a&gt; process, then the
+sample-path mean for any nice statistic you care to measure will, almost
+surely, converge to the distributional mean.  This is even true of trajectory
+probabilities (i.e., if you want to know the probability of a certain
+finite-length trajectory, simply count how often it happens).  So &quot;sit and
+count&quot; is a reliable and consistent statistical procedure.  If the process
+mixes sufficiently quickly, the rate of convergence might even be respectable.
+But this doesn't say anything about the efficiency of such procedures, which is
+surely a consideration.  And what do you do for non-ergodic processes?  (Take
+multiple runs and hope they're telling you about different ergodic components?)
+&lt;a href=&quot;non-stationary-forecasting.html&quot;&gt;Non-stationary&lt;/a&gt;, even?
+
+&lt;P&gt;I need to learn more about frequency-domain approaches; despite being raised
+as a physicist, I find the time domain much more natural.  After all, the
+frequency domain is effectively just one choice of a function basis, and there
+are infinitely many others, which might in some sense be more appropriate to
+the process at hand.  But that's at least in part a rationalization against
+having to learn more math.
+
+&lt;P&gt;&lt;em&gt;LSE econometrics&lt;/em&gt; and its &quot;general-to-specific&quot; modeling procedure
+is very interesting, and I think possibly even related to stuff I've done, but
+I need to understand it much better than I do.
+
+&lt;P&gt;(This notebook really needs subdivision.)
+
+&lt;ul&gt;See also:
+	&lt;li&gt;&lt;a href=&quot;bootstrap.html&quot;&gt;Bootstrapping&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;change-points.html&quot;&gt;Change-Point Problems&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;classifiers-clusters-time-series.html&quot;&gt;Classifiers and Clustering for Time Series&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;control.html&quot;&gt;Control Theory&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;chaos.html&quot;&gt;Dynamical Systems&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;equations-of-motion-from-a-time-series.html&quot;&gt;Equations of Motion from a Time Series&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;ergodic-theory.html&quot;&gt;Ergodic Theory&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;factor-models-for-time-and-space-time.html&quot;&gt;Factor Models for High-Dimensional Time Series and Spatio-Temporal Data&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;filtering.html&quot;&gt;Filtering, State Estimation and Signal Processing&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;grammatical-inference.html&quot;&gt;Grammatical Inference&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;sde-inference.html&quot;&gt;Inference for Stochastic Differential Equations&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;information-theory.html&quot;&gt;Information Theory&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;koopman-operator-modeling.html&quot;&gt;Koopman Operators for Modeling Dynamical Systems and Time Series&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;learning-inference-induction.html&quot;&gt;Machine Learning, Statistical Inference and Induction&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;markov.html&quot;&gt;Markov Models and Hidden Markov Models&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;multiple-time-series.html&quot;&gt;Multiple or Vector Time Series&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;neural-coding.html&quot;&gt;Neural Coding&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;optimal-linear-prediction.html&quot;&gt;Optimal Linear Prediction and Estimation&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;point-processes.html&quot;&gt;Point Processes&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;power-laws.html&quot;&gt;Power Law Distributions, 1/f Noise and
+Long-Memory Processes&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;prediction-process.html&quot;&gt;Prediction Processes Markovian (and Conceivably Causal) Representations of Stochastic Processes&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;recurrence-times.html&quot;&gt;Recurrence Times of Stochastic Processes  (also Hitting, Waiting, and First-Passage Times)&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;sequential-decisions.html&quot;&gt;Sequential Decisions Under
+Uncertainty&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;simulation-based-inference.html&quot;&gt;Simulation-Based Inference&lt;/a&gt;, especially &lt;a href=&quot;indirect-inference.html&quot;&gt;Indirect Inference&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;state-space-reconstruction.html&quot;&gt;State-Space
+Reconstruction&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;dependent-learning.html&quot;&gt;Statistical Learning Theory with Dependent Data&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;statistics.html&quot;&gt;Statistics&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;stochastic-processes.html&quot;&gt;Stochastic Processes&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;symbolic-dynamics.html&quot;&gt;Symbolic Dynamics&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;universal-prediction.html&quot;&gt;Universal Prediction Algorithms&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, big picture:
+	&lt;li&gt;M. S. Bartlett
+		&lt;ul&gt;
+		&lt;li&gt;&lt;cite&gt;An Introduction to Stochastic Processes,
+with Special Reference to Methods and Applications&lt;/cite&gt; [&lt;a href=&quot;../weblog/algae-2006-05.html#bartlett&quot;&gt;Mini-review&lt;/a&gt;]
+		&lt;li&gt;&quot;Inference and Stochastic Processes&quot;, &lt;cite&gt;Journal
+of the Royal Statistical Society A&lt;/cite&gt; &lt;strong&gt;130&lt;/strong&gt; (1967): 457--478
+[&lt;a href=&quot;http://www.jstor.org/stable/2982519&quot;&gt;JSTOR&lt;/a&gt;]
+		&lt;li&gt;&quot;Chance or Chaos?&quot;, &lt;cite&gt;Journal of the Royal
+Statistical Society&lt;/cite&gt; A &lt;strong&gt;153&lt;/strong&gt; (1990): 321--347 [&lt;a href=&quot;http://www.jstor.org/pss/2982976&quot;&gt;JSTOR&lt;/a&gt;]
+		&lt;/ul&gt;
+	&lt;li&gt;Ishwar V. Basawa and B. L. S. Prakasa Rao, &lt;cite&gt;Statistical
+Inference for Stochastic Processes&lt;/cite&gt; [Assumes familiarity with normal
+theoretical statistics, i.e., you have to have already been taught to care
+about confidence intervals, hypothesis tests, estimation efficiency, etc.  But
+good, given that background.]
+	&lt;li&gt;David R. Brillinger, &quot;The 2005 Neyman Lecture: Dynamic Indeterminism in Science&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/07-STS246&quot;&gt;&lt;cite&gt;Statistical Science&lt;/citE&gt;
+&lt;strong&gt;23&lt;/strong&gt; (2008): 48--64&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0808.0620&quot;&gt;arxiv:0808.0620&lt;/a&gt; [With discussions and response]
+	&lt;li&gt;Randal Douc and Eric Moulines and David S. Stoffer, &lt;cite&gt;&lt;a href=&quot;../weblog/algae-2015-04.html#nltsa&quot;&gt;Nonlinear Time Series: Theory, Methods, and Applications with R Examples&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;Jianqing Fan and Qiwei Yao, &lt;citE&gt;&lt;a href=&quot;../reviews/fan-yao&quot;&gt;Nonlinear Time Series:
+Nonparametric and Parametric Methods&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;Peter Guttorp, &lt;cite&gt;Stochastic Modeling of Scientific Data&lt;/cite&gt;
+[An introduction to statistical inference for many different kinds of dependent
+data, not just time series; designed to be read by quantitatively-trained scientists, as well as statisticians and probabilists]
+	&lt;li&gt;Holger Kantz and Thomas Schreiber, &lt;cite&gt;Nonlinear Time Series
+Analysis&lt;/cite&gt; [An excellent presentation of the nonlinear dynamical systems
+approach, which comes out of physics]
+	&lt;li&gt;Judy Klein, &lt;cite&gt;&lt;a href=&quot;http://bactra.org/weblog/algae-2019-05.html#klein&quot;&gt;Statistical Visions in Time: A History of
+Time-Series Analysis, 1662--1938&lt;/cite&gt;&lt;/a&gt;
+	&lt;li&gt;Kevin McGoff, Sayan Mukherjee, and Natesh Pillai, &quot;Statistical inference for dynamical systems: A review&quot;, &lt;a href=&quot;https://doi.org/10.1214/15-SS111&quot;&gt;&lt;cite&gt;Statistics Surveys&lt;/cite&gt; &lt;strong&gt;9&lt;/strong&gt; (2015): 209--252&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1204.6265&quot;&gt;arxiv:1204.6265&lt;/a&gt;
+	&lt;li&gt;Robert Shumway and David Stoffer, &lt;cite&gt;Time Series Analysis and
+Its Applications: With R Applications&lt;/cite&gt; [A standard applied statistics
+text, but better than many at creating pathways into theory, and realizing that
+ARIMA is not the alpha and omega of the subject!]
+	&lt;li&gt;Jorma Rissanen, &lt;cite&gt;Stochastic Complexity in Statistical
+Inquiry&lt;/cite&gt;
+[Review: &lt;a href=&quot;../reviews/stochastic-complexity-in-statistical-inquiry/&quot;&gt;Review:
+Less Is More, or, &lt;em&gt;Ecce data!&lt;/em&gt;&lt;/a&gt;]
+	&lt;li&gt;David Ruelle, &lt;cite&gt;Chaotic Evolution and Strange Attractors: The
+Statistical Analysis of Deterministic Nonlinear Systems&lt;/cite&gt; [From notes
+prepared by Stefano Isola]
+	&lt;/ul&gt;
+
+
+&lt;ul&gt;Recommended, closeups:
+	&lt;li&gt;Markus Abel, K. H. Andersen and Guglielmo Lacorata, &quot;Hierarchical
+Markovian modeling of multi-time systems,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/nlin.CD/0201027&quot;&gt;nlin.CD/0201027&lt;/a&gt;
+	&lt;li&gt;Miika Ahdesm&amp;auml;ki, Harri L&amp;auml;hdesm&amp;auml;ki, Ron Pearson,
+Heikki Huttunen, and Olli Yli-Harja, &quot;Robust detection of periodic time series
+measured from biological systems&quot;, &lt;a
+href=&quot;http://www.pubmedcentral.gov/articlerender.fcgi?artid=1168888&quot;&gt;&lt;cite&gt;BMC
+Bioinformatics&lt;/cite&gt; &lt;strong&gt;6&lt;/strong&gt; (2005): 117&lt;/a&gt; [Open access, yay!]
+	&lt;li&gt;Pierre Alquier and Olivier Wintenberger, &quot;Model selection and
+randomization for weakly dependent time series
+forecasting&quot;, &lt;a href=&quot;http://dx.doi.org/&quot;&gt;&lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;18&lt;/strong&gt;
+(2012): 883--913&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/0902.2924&quot;&gt;arxiv:0902.2924&lt;/a&gt;
+	&lt;li&gt;Francesco Audrino and Peter B&amp;uuml;hlmann, &quot;Splines for Financial
+Volatility&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9868.2009.00696.x&quot;&gt;&lt;cite&gt;Journal of the Royal
+Statistical Society B&lt;/cite&gt; &lt;strong&gt;71&lt;/strong&gt; (2009): 655--670&lt;/a&gt;
+	&lt;li&gt;Jushan Bai, &quot;Testing parametric conditional distributions of
+dynamic
+models&quot;, &lt;a href=&quot;http://dx.doi.org/10.1162/003465303322369704&quot;&gt;&lt;cite&gt;The
+Review of Economics and Statistics&lt;/cite&gt; &lt;strong&gt;85&lt;/strong&gt; (2003):
+531--549&lt;/a&gt;
+	&lt;li&gt;Matthew J. Beal, Zoubin Ghahramani and Carl Edward Rasmussen, &quot;The
+Infinite Hidden Markov Model&quot;, in &lt;cite&gt;NIPS 14&lt;/cite&gt; [&lt;a
+href=&quot;http://www.gatsby.ucl.ac.uk/~edward/pub/iHMM.abs.html&quot;&gt;Link&lt;/a&gt;]
+	&lt;li&gt;Patrick Billingsley, &lt;cite&gt;Statistical Inference for Markov
+Processes&lt;/cite&gt; [Discrete-time and cadlag processes only]
+	&lt;li&gt;Denis Bosq, &lt;cite&gt;Nonparametric Statistics for Stochastic
+Processes&lt;/cite&gt;
+	&lt;li&gt;Denis Bosq and Delphine Blanke, &lt;cite&gt;Inference and Prediction in
+Large Dimensions&lt;/cite&gt; [&lt;a href=&quot;../weblog/algae-2008-09.html#bosq-blanke&quot;&gt;Mini-review&lt;/a&gt;]
+	&lt;li&gt;&lt;a href=&quot;http://stat-www.berkeley.edu/users/brill/&quot;&gt;David Brillinger&lt;/a&gt;
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Remarks concerning graphical models for time series and
+point processes,&quot; &lt;cite&gt;Revista de Econometria&lt;/cite&gt; &lt;strong&gt;16&lt;/strong&gt;
+(1996): 1--23
+		&lt;li&gt;&quot;Second-order moments and mutual information in the
+analysis of time series and point processes,&quot; &lt;citE&gt;Proceedings of the
+Conference Statistics 2001 Canada&lt;/cite&gt; [&lt;a
+href=&quot;http://stat-www.berkeley.edu/users/brill/Papers/mont11.pdf&quot;&gt;online&lt;/a&gt;]
+		&lt;li&gt;&quot;Does anyone know when the correlation coefficient is
+useful?: A study of the times of extreme river flows,&quot;
+&lt;cite&gt;Technometrics&lt;/cite&gt; &lt;strong&gt;43&lt;/strong&gt; (2001): 266--273 [&lt;a href=&quot;http://www.jstor.org/pss/1271213&quot;&gt;JSTOR&lt;/a&gt;]
+		&lt;/ul&gt;
+	&lt;li&gt;David R. Brillinger, Brent S. Stewart, Charles L. Littnan, &quot;Three
+months journeying of a Hawaiian monk
+seal&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/193940307000000473&quot;&gt;pp. 246--264 of
+Deborah Nolan and Terry Speed (eds.), &lt;cite&gt;Probability and Statistics: Essays
+in Honor of David A. Freedman&lt;/citE&gt; (2008)&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/0805.3019&quot;&gt;arxiv:0805.3019&lt;/a&gt; [A pretty
+application]
+	&lt;li&gt;Prabir Burman, Edmond Chow and Deborah Nolan, &quot;A Cross-Validatory
+Method for Dependent Data&quot;, &lt;citE&gt;Biometrika&lt;/cite&gt; &lt;strong&gt;81&lt;/strong&gt;
+(1994): 351--358 [&lt;a href=&quot;http://www.jstor.org/stable/2336965&quot;&gt;JSTOR&lt;/a&gt;]
+	&lt;li&gt;S. Caires and J. A. Ferreira, &quot;On the Non-parametric Prediction of
+Conditionally Stationary Sequences&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1007/s11203-004-0383-2&quot;&gt;&lt;cite&gt;Statistical Inference
+for Stochastic Processes&lt;/cite&gt; &lt;strong&gt;8&lt;/strong&gt; (2005): 151--184&lt;/a&gt;
+	&lt;li&gt;George Cybenko and Valentino Crespi, &quot;Learning Hidden Markov Models Using
+Nonnegative Matrix Factorization&quot;, &lt;a href=&quot;http://dx.doi.org/10.1109/TIT.2011.2132490&quot;&gt;&lt;cite&gt;IEEE
+Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;57&lt;/strong&gt; (2011): 3963--3970&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0809.4086&quot;&gt;arxiv:0809.4086&lt;/a&gt;
+[Though it contains an error, at least in the preprint version, about the
+capacities of our CSSR algorithm --- we can get model structures right with
+much less data than they think, though we presented examples using more data
+than was strictly needed.]
+	&lt;li&gt;Allan Dafoe, &quot;First Do No Harm: The Risks of Modeling Temporal Dependence&quot; [&lt;a href=&quot;http://polmeth.wustl.edu/media/Paper/DafoeFDNH_1.pdf&quot;&gt;PDF preprint&lt;/a&gt;]
+	&lt;li&gt;R. Dahlhaus, &quot;Fitting Time Series Models to Nonstationary
+Processes&quot;,
+&lt;a href=&quot;http://projecteuclid.org/euclid.aos/1034276620&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;25&lt;/strong&gt; (1997): 1--37&lt;/a&gt;
+	&lt;li&gt;J&amp;eacute;r&amp;ocirc;me Dedecker, Paul Doukhan, Gabriel Lang,
+Jos&amp;eacute; Rafael Le&amp;oacute;n R., Sana Louhichi and Cl&amp;eacute;mentine Prieur, &lt;cite&gt;Weak Dependence: With Examples and Applications&lt;/cite&gt; [&lt;a href=&quot;../weblog/algae-2009-04.html#dedecker&quot;&gt;Mini-review&lt;/a&gt;]
+	&lt;li&gt;David Degras, &quot;Nonparametric inference of a trend using functional data&quot;, &lt;a href=&quot;http://arxiv.org/abs/0812.2749&quot;&gt;arxiv:0812.2749&lt;/a&gt;
+	&lt;li&gt;Piet de Jong and Jeremy Penzer, &quot;ARMA models in state space
+form&quot;, &lt;a href=&quot;http://dx.doi.org/10.1016/j.spl.2004.08.006&quot;&gt;&lt;cite&gt;Statistics
+and Probability Letters&lt;/cite&gt; &lt;strong&gt;70&lt;/strong&gt; (2004): 119--125&lt;/a&gt;
+[&lt;a
+href=&quot;http://www.lse.ac.uk/collections/statistics/documents/researchreport40.pdf&quot;&gt;preprint&lt;/a&gt;]
+	&lt;li&gt;Piet De Jong, &quot;A Cross-Validation Filter for Time Series
+Models&quot;, &lt;citE&gt;Biometrika&lt;/citE&gt; &lt;strong&gt;75&lt;/strong&gt; (1988): 594--600
+[&lt;a href=&quot;http://www.jstor.org/pss/2336613&quot;&gt;JSTOR&lt;/a&gt;]
+	&lt;li&gt;Victor H. de la Pena, Rustam Ibragimov, and Shaturgun Sharakhmetov,
+&quot;Characterizations of joint distributions, copulas, information, dependence and
+decoupling, with applications to time
+series&quot;, &lt;a href=&quot;http://arxiv.org/abs/math.ST/0611166&quot;&gt;math.ST/0611166&lt;/a&gt;
+	&lt;li&gt;Franklin M. Fisher, &quot;A Correspondence Principle for Simultaneous Equation Models&quot;,  &lt;a href=&quot;http://www.jstor.org/stable/1909242&quot;&gt;&lt;cite&gt;Econometrica&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (1970): 73--92&lt;/a&gt; [When are simultaneous systems of equations legitimate limits of models of time-evolution?]
+	&lt;li&gt;Andrew M. Fraser, &lt;cite&gt;Hidden Markov Models and Dynamical
+Systems&lt;/cite&gt; [Review: &lt;a href=&quot;../reviews/fraser-on-HMMs/&quot;&gt;Statistics of
+Moving Shadows&lt;/a&gt;]
+	&lt;li&gt;Neil Gershenfeld, B. Schoner and E. Metois, &quot;Cluster-Weighted
+Modelling for Time-Series Analysis,&quot; &lt;cite&gt;Nature&lt;/cite&gt; &lt;strong&gt;397&lt;/strong&gt;
+(1999): 329--332 [Also described in Gershenfeld's incredible &lt;cite&gt;Nature of
+Mathematical Modeling&lt;/cite&gt;]
+	&lt;li&gt;Gershenfeld and Weigend (eds.), &lt;cite&gt;Time Series Prediction:
+Forecasting the Future and Understanding the Past&lt;/cite&gt;
+	&lt;li&gt;Silvia Goncalves and Halbert White, &quot;Maximum likelihood and the
+bootstrap for nonlinear dynamic models&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1016/S0304-4076(03)00204-5&quot;&gt;&lt;cite&gt;Journal of
+Econometrics&lt;/cite&gt; &lt;strong&gt;119&lt;/strong&gt; (2004): 199--219&lt;/a&gt;
+	&lt;li&gt;Christian Gouri&amp;eacute;roux and Alain Monfort,
+&lt;cite&gt;Simulation-Based Econometric Methods&lt;/cite&gt;
+[&lt;a href=&quot;../reviews/simulation-based-econometric-methods/&quot;&gt;Review: By
+Indirection Find Direction Out&lt;/a&gt;]
+	&lt;li&gt;Giles Hooker, Stephen P. Ellner, &quot;Goodness of fit in nonlinear dynamics: Misspecified rates or misspecified states?&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/15-AOAS828&quot;&gt;&lt;cite&gt;Annals of Applied Statistics&lt;/cite&gt; &lt;strong&gt;9&lt;/strong&gt; (2015): 754--776&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1312.0294&quot;&gt;arxiv:1312.0294&lt;/a&gt;
+	&lt;li&gt;Kevin D. Hoover and Stephen J. Perez, &quot;Data-Mining Reconsidered:
+Encompassing and the General-to-Specific Approach to Specification Search,&quot;
+&lt;a href=&quot;http://dx.doi.org/10.1111/1368-423X.00025&quot;&gt;&lt;cite&gt;Econometrics Journal&lt;/citE&gt; &lt;strong&gt;2&lt;/strong&gt; (1999): 167--191&lt;/a&gt;
+	&lt;li&gt;Marc Joannides and Francois Le Gland, &quot;Small Noise Asymptotics of
+the Bayesian Estimator in Nonidentifiable Models&quot;, &lt;cite&gt;Statistical Inference
+for Stochastic Processes&lt;/cite&gt; &lt;strong&gt;5&lt;/strong&gt; (2002): 95--130
+	&lt;li&gt;M. L. Kleptsyna, A. Le Breton and M.-C. Roubaud, &quot;Parameter
+Estimation and Optimal Filtering for Fractional Type Stochastic
+Systems&quot;, &lt;cite&gt;Statistical Inference for Stochastic Processes&lt;/cite&gt;
+&lt;strong&gt;3&lt;/strong&gt; (2000): 173--182
+	&lt;li&gt;Rudolf Kulhavy, &lt;cite&gt;Recursive Nonlinear Estimation: A Geometric
+Approach&lt;/cite&gt; [Includes, explicitly, estimation in time-series systems]
+	&lt;li&gt;Guglielmo Lacorata, Ruben A. Pasmanter and Angelo Vulpiani,
+&quot;Markov-chain approach to a process with long-time memory,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/nlin.CD/0110010&quot;&gt;nlin.CD/0110010&lt;/a&gt; [A special case
+of a more general result encompassed in &lt;a
+href=&quot;http://arxiv.org/abs/cond-mat/0303625&quot;&gt;my paper with Cris Moore&lt;/a&gt;]
+	&lt;li&gt;S. N. Lahiri, &lt;cite&gt;Resampling Methods for Dependent Data&lt;/cite&gt;
+[&lt;a href=&quot;../weblog/algae-2010-05.html#lahiri&quot;&gt;Mini-review&lt;/a&gt;]
+	&lt;li&gt;Yun Shin Lee and Stefan Scholtes, &quot;Empirical prediction intervals revisited&quot;, &lt;a href=&quot;http://dx.doi.org/&quot;&gt;&lt;cite&gt;International Journal of Forecasting&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2014): 217--234&lt;/a&gt;
+	&lt;li&gt;R. Dean Malmgren, Jake M. Hofman, Luis A. N. Amaral, Duncan J. Watts, &quot;Characterizing Individual Communication Patterns&quot;, &lt;a href=&quot;http://arxiv.org/abs/0905.0106&quot;&gt;arxiv:0905.0106&lt;/a&gt;
+	&lt;li&gt;Ron Meir, &quot;Nonparametric Time Series Prediction Through Adaptive
+Model Selection,&quot; &lt;cite&gt;Machine Learning&lt;/cite&gt; &lt;strong&gt;39&lt;/strong&gt; (2000):
+5--34
+[&lt;a href=&quot;http://www.ee.technion.ac.il/~rmeir/Publications/MeirTimeSeries00.pdf&quot;&gt;PDF&lt;/a&gt;.
+Extending the &quot;structural risk minimization&quot; framework due to Vapnik to time
+series.  Unfortunately Meir's approach demands knowledge of the mixing rate of
+the process, which we don't really know how to estimate, but this is a very
+encouraging first step.  &lt;em&gt;Addendum&lt;/em&gt;,
+2013: &lt;a href=&quot;http://arxiv.org/abs/1103.0941&quot;&gt;we know how to estimate it
+now&lt;/a&gt;.]
+	&lt;li&gt;Guszt&amp;aacute;v Morvai, Sidney J. Yakowitz and Paul Algoet, &quot;Weakly
+Convergent Nonparametric Forecasting of Stationary Time Series,&quot; &lt;cite&gt;IEEE
+Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;43&lt;/strong&gt; (1997): 483--498
+	&lt;li&gt;Martin Nilsson, &quot;Generalized Singular Spectrum Time Series
+Analysis,&quot; &lt;a href=&quot;http://arxiv.org/abs/physics/0205094&quot;&gt;physics/0205094&lt;/a&gt;
+	&lt;li&gt;Andrey Novikov, &quot;Optimal sequential multiple
+hypothesis tests&quot;,&lt;a href=&quot;http://arxiv.org/abs/0811.1297&quot;&gt;arxiv:0811.1297&lt;/a&gt;
+	&lt;li&gt;Maxim Raginsky, Roummel F. Marcia, Jorge Silva and Rebecca M.
+Willett, &quot;Sequential Probability Assignment via Online Convex Programming
+Using Exponential Families&quot; [ISIT 2009; &lt;a href=&quot;http://people.ee.duke.edu/~willett/papers/raginsky_marcia_silva_willett_ISIT09.pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;Maxim Raginsky, Rebecca M. Willett, C. Horn, Jorge Silva and Roummel F. Marcia, &quot;Sequential anomaly detection in the presence of noise and limited feedback&quot;, &lt;cite&gt;IEEE Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;58&lt;/strong&gt; (2012): 5544--5562, &lt;a href=&quot;http://arxiv.org/abs/0911.2904&quot;&gt;arxiv:0911.2904&lt;/a&gt;
+	&lt;li&gt;James Ramsay, Giles Hooker, David Campbell and Jiguo Cao,
+&quot;Parameter Estimation for Differential Equations: A Generalized Smoothing
+Approach&quot;, &lt;cite&gt;Journal of the Royal Statistical Society&lt;/cite&gt; forthcoming
+(2007) [&lt;a href=&quot;http://www.bscb.cornell.edu/~hooker/ODE_Estimation.pdf&quot;&gt;PDF
+preprint&lt;/a&gt;]
+	&lt;li&gt;Cavan Reilly and Angelique Zeringue, &quot;Improved predictions of lynx
+trappings using a biological model&quot;, pp. 297--308 in Andrew Gelman and Xiao-Li
+Meng (eds.), &lt;cite&gt;Applied Bayesian Modeling and Causal Inference from
+Incomplete-Data Perspectives&lt;/cite&gt; (New York: Wiley, 2004)
+[&lt;a href=&quot;http://andrewgelman.com/wp-content/uploads/2011/12/ReillyLynx.pdf&quot;&gt;PDF&lt;/a&gt;.
+&quot;Improved&quot; compared to using standard time-series models with no biological
+content.  &lt;em&gt;Comment, 26 October 2021&lt;/em&gt;: Having just re-read this paper and
+tried to implement it in connection with another project, I am unable to get
+the behavior they display with the parameters they report for the posterior
+mode.  Whether this is due to an implementation failure on my part, a misprint,
+or something else, I couldn't begin to say, but I leave this note here as a
+marker in case it helps anyone else.]
+	&lt;li&gt;P. A. Robinson, &quot;Interpretation of scaling properties of
+electroencephalographic fluctuations via spectral analysis and underlying
+physiology,&quot; &lt;a href=&quot;http://dx.doi.org/10.1103/PhysRevE.67.032902&quot;&gt;&lt;cite&gt;Physical
+Review E&lt;/cite&gt; &lt;strong&gt;67&lt;/strong&gt; (2003): 032902&lt;/a&gt; [A polite but
+devastating demonstration that &quot;detrended fluctuation analysis&quot;, per Gene
+Stanley and co., is an obfuscated way of looking at the power spectrum.]
+	&lt;li&gt;George G. Roussas
+		&lt;ul&gt;
+		&lt;li&gt;&lt;cite&gt;Contiguity of Probability Measures: Some Applications
+in Statistics&lt;/cite&gt; [Asymptotic theory of approximation, estimation and
+testing, for discrete-time Markov processes on fairly general
+state-spaces.  &lt;a href=&quot;../weblog/algae-2010-10.html#roussas&quot;&gt;Mini-review&lt;/a&gt;]
+		&lt;li&gt;&quot;Asymptotic distribution of the log-likelihood
+function for stochastic processes,&quot; &lt;cite&gt;Zeitschrift f&amp;uuml;r
+Wahrscheinlickkeitstheorie und verwandte Gebiete&lt;/cite&gt; &lt;strong&gt;47&lt;/strong&gt;
+(1979): 31--46 [Elegant solution of a basic problem for a pretty broad class of
+processes; extends work in his book.]
+		&lt;/ul&gt;
+	&lt;li&gt;Daniil Ryabko, &quot;A criterion for hypothesis testing for
+stationary processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/0905.4937&quot;&gt;arxiv:0905.4937&lt;/a&gt;
+	&lt;li&gt;Daniil Ryabko and Boris Ryabko, &quot;Testing Statistical Hypotheses
+About Ergodic
+Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/0804.0510&quot;&gt;arxiv:0804.0510&lt;/a&gt;
+[Appears to be the same as their &quot;Nonparametric Statistical Inference for
+Ergodic
+Processes&quot;, &lt;a href=&quot;http://dx.doi.org/10.1109/TIT.2009.2039169&quot;&gt;&lt;cite&gt;IEEE
+Transactions on Information Theory&lt;/cite&gt; &lt;strong&gt;56&lt;/strong&gt; (2010):
+1430--1435&lt;/a&gt;
+	&lt;li&gt;Nobusumi Sagara, &quot;Nonparametric maximum-likelihood estimation of
+probability measures: existence and consistency&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1016/j.jspi.2004.03.017&quot;&gt;&lt;cite&gt;Journal of
+Statistical Planning and Inference&lt;/cite&gt; &lt;strong&gt;133&lt;/strong&gt; (2005):
+249--271&lt;/a&gt; [&quot;This paper formulates the nonparametric maximum-likelihood
+estimation of probability measures and generalizes the consistency result on
+the maximum-likelihood estimator (MLE). We drop the independent assumption on
+the underlying stochastic process and replace it with the assumption that the
+stochastic process is stationary and ergodic. The present proof employs
+Birkhoff's ergodic theorem and the martingale convergence theorem. The main
+result is applied to the parametric and nonparametric maximum-likelihood
+estimation of density functions.&quot;]
+	&lt;li&gt;Yi Shen and Tony S. Wirjanto, &quot;Stationarity Tests for Time Series -- What Are We Really Testing?&quot;, &lt;a href=&quot;http://arxiv.org/abs/1505.01163&quot;&gt;arxiv:1505.01163&lt;/a&gt;
+	&lt;li&gt;Christopher C. Strelioff and Alfred W. H&amp;uuml;bler, &quot;Medium-Term
+Prediction of Chaos&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1103/PhysRevLett.96.044101&quot;&gt;&lt;cite&gt;Physical Review
+Letters&lt;/cite&gt; &lt;strong&gt;96&lt;/strong&gt; (2006): 044101&lt;/a&gt;
+	&lt;li&gt;X. Z. Tang, E. R. Tracy, A. D. Boozer, A. deBrauw, and R. Brown, &quot;Symbol sequence statistics in noisy chaotic signal reconstruction&quot;, &lt;a href=&quot;https://doi.org/10.1103/PhysRevE.51.3871&quot;&gt;&lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;51&lt;/strong&gt; (1995): 3871&lt;/a&gt;
+	&lt;li&gt;Masanobu Taniguchi and Yoshihide Kakizawa, &lt;cite&gt;Asymptotic Theory
+of Statistical Inference for Time Series&lt;/cite&gt; [Finally, a proper statistical
+treatment which doesn't confine itself to expletive-deleted ARMA processes.
+Neat &lt;a href=&quot;info-geo.html&quot;&gt;information geometry&lt;/a&gt; too.]
+	&lt;li&gt;Bo Thiesson, David Maxwell Chickering, David Heckerman, Christopher Meek, &quot;ARMA Time-Series Modeling with Graphical Models&quot;, pp. 552--560 in UAI 2004, &lt;a href=&quot;http://arxiv.org/abs/1207.4162&quot;&gt;arxiv:1207.4162&lt;/a&gt;
+	&lt;li&gt;Halbert White, &lt;cite&gt;Estimation, Inference and Specification
+Analysis&lt;/cite&gt; [&lt;a href=&quot;../reviews/white-on-specification/&quot;&gt;Review&lt;/a&gt;]
+	&lt;li&gt;Andrew Gordon Wilson and Zoubin Ghahramani, &quot;Copula Processes&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/1006.1350&quot;&gt;arxiv:1006.1350&lt;/a&gt; [Theoretically
+interesting, though on the real data example it does at most marginally better
+than the off-the-shelf GARCH model, at considerably higher computational cost]
+	&lt;li&gt;Simon N. Wood, &quot;Statistical inference for noisy nonlinear ecological dynamic systems&quot;, &lt;a href=&quot;http://dx.doi.org/10.1038/nature09319&quot;&gt;&lt;cite&gt;Nature&lt;/cite&gt; &lt;strong&gt;466&lt;/strong&gt; (2010): 1102--1104&lt;/a&gt;
+	&lt;li&gt;Wei Biao Wu
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Nonlinear system theory: Another look at
+dependence&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1073/pnas.0506715102&quot;&gt;&lt;cite&gt;Proceedings of the
+National Academy of Sciences&lt;/cite&gt; &lt;strong&gt;102&lt;/strong&gt; (2005):
+14150--14154&lt;/a&gt; [New measures of mixing, or decay of dependence, related to
+coupling arguments, and in principle easily checked from the model's
+specification.]
+		&lt;li&gt;&quot;Recursive estimation of time-average variance constants&quot;,
+&lt;cite&gt;Annals of Applied Probability&lt;/cite&gt; &lt;strong&gt;19&lt;/strong&gt; (2009):
+1529--1552, &lt;a href=&quot;http://arxiv.org/abs/0908.4540&quot;&gt;arxiv:0908.4540&lt;/a&gt; [This
+is an ingenious way of getting at the asymptotic variance of the mean, but it
+doesn't, from my reading, seem to have any &lt;em&gt;statistical&lt;/em&gt; advantages over
+the bootstrap methods given by (e.g.) Lahiri (sec. 3.2.1).  The computational
+advantage in &lt;em&gt;memory&lt;/em&gt; would however be massive.]
+		&lt;/ul&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, historical interest:
+	&lt;li&gt;Isidore Fleischer and Anthony Kooharian, &quot;On the Statistical Treatment of Stochastic Processes&quot;, &lt;a href=&quot;https://doi.org/10.1214/aoms/1177706629&quot;&gt;&lt;cite&gt;Annals of Mathematical Statistics&lt;/cite&gt; &lt;strong&gt;29&lt;/strong&gt; (1958): 544--549&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;wiener.html&quot;&gt;Norbert Wiener&lt;/a&gt;, &lt;cite&gt;Extrapolation,
+Interpolation and Smoothing of Stationary Time Series&lt;/cite&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Modesty forbids me to recommend:
+	&lt;li&gt;Robert Lunde and CRS, &quot;Bootstrapping Generalization Error Bounds for Time Series&quot;, &lt;a href=&quot;http://arxiv.org/abs/1711.02834&quot;&gt;arxiv:1711.02834&lt;/a&gt;
+	&lt;li&gt;Daniel J. McDonald and CRS
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Empirical Macroeconomics and DSGE Modeling in Statistical Perspective&quot;, &lt;a href=&quot;http://arxiv.org/abs/2210.16224&quot;&gt;arxiv:2210.16224&lt;/a&gt;
+		&lt;li&gt;&quot;Rademacher complexity of stationary sequences&quot;, &lt;a href=&quot;http://arxiv.org/abs/1106.0730&quot;&gt;arxiv:1106.0730&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Daniel J. McDonald, CRS and Mark Schervish
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Estimating $\beta$-mixing coefficients&quot;,  AISTATS 2011, &lt;a href=&quot;http://arxiv.org/abs/1103.0941&quot;&gt;arxiv:1103.0941&lt;/a&gt;
+		&lt;li&gt;&quot;Generalization error bounds for stationary autoregressive models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1103.0942&quot;&gt;arxiv:1103.0942&lt;/a&gt;
+		&lt;li&gt;
+		&lt;li&gt;&quot;Estimating Beta-Mixing Coefficients via Histograms&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/15-EJS1094&quot;&gt;&lt;cite&gt;Electronic Journal of
+Statistics&lt;/cite&gt; &lt;strong&gt;9&lt;/strong&gt; (2015):
+2855--2883&lt;/a&gt;,  &lt;a href=&quot;http://arxiv.org/abs/1109.5998&quot;&gt;arxiv:1109.5998&lt;/a&gt; 
+		&lt;li&gt;&quot;Nonparametric Risk Bounds for Time-Series Forecasting&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/1212.0463&quot;&gt;arxiv:1212.0463&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;CRS, &lt;cite&gt;&lt;a href=&quot;../thesis/&quot;&gt;Causal Architecture, Complexity and
+Self-Organization in Time Series and Cellular Automata&lt;/a&gt;&lt;/cite&gt; [Ph.D.
+thesis, UW-Madison, 2001]
+	&lt;li&gt;CRS, Abigail Z. Jacobs, Kristina Lisa Klinkner and Aaron Clauset, &quot;Adapting to Non-stationarity with Growing Expert Ensembles&quot;, &lt;a href=&quot;http://arxiv.org/abs/1103.0949&quot;&gt;arxiv:1103.0949&lt;/a&gt;
+	&lt;li&gt;CRS and &lt;a href=&quot;http://www.stat.cmu.edu/~klinkner/&quot;&gt;Kristina Lisa
+Klinkner&lt;/a&gt;, &quot;Blind Construction of Optimal Nonlinear Predictors for Discrete
+Sequences&quot;, pp. 504--511 of &lt;cite&gt;Uncertainty in Artificial Intelligence:
+Proceedings of the Twentieth Conference&lt;/cite&gt; (UAI 2004),
+&lt;a href=&quot;http://arxiv.org/abs/cs.LG/0406011&quot;&gt;cs.LG/0406011&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Luis A. Aguirre, Ubiratan S. Freitas, Christophe Letellier and Jean
+Maquet, &quot;Structure-selection techniques applied to continuous-time nonlinear
+models&quot;, &lt;cite&gt;Physica D&lt;/cite&gt; &lt;strong&gt;158&lt;/strong&gt; (2001): 1--18
+	&lt;li&gt;Eduardo G. Altmann and Holger Kantz, &quot;Recurrence time analysis,
+long-term correlations, and extreme events&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/physics/0503056&quot;&gt;physics/0503056&lt;/a&gt;
+	&lt;li&gt;Oren Anava, Elad Hazan, Shie Mannor, Ohad Shamir, &quot;Online Learning for Time Series Prediction&quot;, &lt;a href=&quot;http://arxiv.org/abs/1302.6927&quot;&gt;arxiv:1302.6927&lt;/a&gt;
+	&lt;li&gt;Brian D. O. Anderson  Manfred Deistler  Jean‐Marie Dufour, On the Sensitivity of Granger Causality to Errors‐In‐Variables, Linear Transformations and Subsampling&quot;, &lt;a href=&quot;https://doi.org/10.1111/jtsa.12430&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;40&lt;/strong&gt; (2019): 102--123&lt;/a&gt;
+	&lt;li&gt;Heather M. Anderson, &quot;Choosing Lag Lengths in Nonlinear Dynamic
+Models,&quot; Monash Econometric Working Paper [&lt;a
+href=&quot;http://d.repec.org/n?u=RePEc:msh:ebswps:2002-21&quot;&gt;online&lt;/a&gt;]
+	&lt;li&gt;Claudia Angelini, Daniela Cavab, Gabriel Katul, and Brani
+Vidakovic, &quot;Resampling hierarchical processes in the wavelet domain: A case
+study using atmospheric turbulence&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1016/j.physd.2005.05.015&quot;&gt;&lt;cite&gt;Physica
+D&lt;/cite&gt; &lt;strong&gt;207&lt;/strong&gt; (2005): 24--40&lt;/a&gt;
+	&lt;li&gt;Ouerdia Arkoun, Serguei Pergamenchtchikov, &quot;Sequential robust efficient estimation for nonparametric autoregressive models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1304.4848&quot;&gt;arxiv:1304.4848&lt;/a&gt;
+	&lt;li&gt;J. A. D. Aston, &quot;Modeling macroeconomic time series via heavy
+tailed distributions&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0702844&quot;&gt;math.ST/0702844&lt;/a&gt;
+	&lt;li&gt;Francesco Audrino, Lorenzo Camponovo, &quot;Oracle Properties and Finite Sample Inference of the Adaptive Lasso for Time Series Regression Models&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/1312.1473&quot;&gt;arxiv:1312.1473&lt;/a&gt;
+	&lt;li&gt;Alexander Aue, Siegfried H&amp;ouml;rmann, Lajos Horv&amp;aacute;th
+and Matthew Reimherr, &quot;Break detection in the covariance structure of multivariate time series models&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1256303536&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt;
+(2009): 4046--4087&lt;/a&gt;
+	&lt;li&gt;Ishwar V. Basawa and D. J. Scott, &lt;cite&gt;Asymptotic Optimal
+Inference for Non-ergodic Models&lt;/cite&gt;
+	&lt;li&gt;Nathaniel Beck and Jonathan N. Katz
+		&lt;ul&gt;
+		&lt;li&gt;&quot;What to Do (and Not to Do) with Time-Series Cross-Section Data&quot;, &lt;cite&gt;American Political Science Review&lt;/cite&gt; &lt;strong&gt;89&lt;/strong&gt;
+(1995): 634--647 [&lt;a href=&quot;http://www.jstor.org/pss/2082979&quot;&gt;JSTOR&lt;/a&gt;]
+		&lt;li&gt;Commentary by the
+authors, &lt;a href=&quot;http://dx.doi.org/10.1017/S0003055406292566&quot;&gt;&lt;cite&gt;American Political Science
+Review&lt;/cite&gt; &lt;strong&gt;100&lt;/strong&gt; (2006): 676--677&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Tadeusz Bednarski, &quot;Fr&amp;eacute;chet differentiability in statistical inference for time series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1007/s10260-010-0143-y&quot;&gt;&lt;cite&gt;Statistical Methods and Applications&lt;/cite&gt; &lt;strong&gt;19&lt;/strong&gt; (2010): 517--528&lt;/a&gt;
+	&lt;li&gt;Jose Bento, Morteza Ibrahimi and Andrea Montanari
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Learning Networks of Stochastic Differential
+Equations&quot;, &lt;a href=&quot;http://books.nips.cc/papers/files/nips23/NIPS2010_0715.pdf&quot;&gt;NIPS
+23 (2010)&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1011.0415&quot;&gt;arxiv:1011.0415&lt;/a&gt;
+		&lt;li&gt;&quot;Information Theoretic Limits on Learning Stochastic Differential Equations&quot;, &lt;a href=&quot;http://arxiv.org/abs/1103.1689&quot;&gt;arxiv:1103.1689&lt;/a&gt;
+		&lt;ul&gt;
+	&lt;li&gt;Patrice Bertail, Paul Doukhan and Philippe Soulier
+(eds.), &lt;cite&gt;&lt;a href=&quot;http://www.springer.com/0-387-31741-4&quot;&gt;Dependence in Probability and Statistics&lt;/a&gt;&lt;/cite&gt; [&quot;recent
+developments in the field of probability and statistics for dependent
+data... from Markov chain theory and weak dependence with an emphasis on some
+recent developments on dynamical systems, to strong dependence in times series
+and random fields. ... statistical estimation problems and specific
+applications&quot;]
+	&lt;li&gt;D. Blanke, D. Bosq and D. Guegan, &quot;Modelization and Nonparametric
+Estimation for Dynamical Systems with Noise&quot;, &lt;cite&gt;Statistical Inference for
+Stochastic Processes&lt;/cite&gt; &lt;strong&gt;6&lt;/strong&gt; (2003): 267--290
+	&lt;li&gt;Adriaan Blommaert, Niel Hens, Philippe Beutels, &quot;Data Mining for Longitudinal Data under Multicollinearity and Time Dependence using Penalized Generalized Estimating Equations&quot;, &lt;a href=&quot;http://arxiv.org/abs/1206.1425&quot;&gt;arxiv:1206.1425&lt;/a&gt;
+	&lt;li&gt;Luke Bornn, Marian Anghel, Ingo Steinwart, &quot;Forecasting with Historical Data or Process Knowledge under Misspecification: A Comparison&quot;, &lt;a href=&quot;http://arxiv.org/abs/1205.3845&quot;&gt;arxiv:1205.3845&lt;/a&gt;
+	&lt;li&gt;David R. Brillinger, &quot;The Nicholson blowfly experiments: some history and EDA&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9892.2012.00787.x&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;33&lt;/strong&gt; (2012): 718--723&lt;/a&gt;
+	&lt;li&gt;Noelle Bru, Laurence Despres and Christian Paroissin, &quot;A comparison
+of statistical models for short categorical or ordinal time series with
+applications in
+ecology&quot;, &lt;a href=&quot;http://arxiv.org/abs/math.ST/0702706&quot;&gt;math.ST/0702706&lt;/a&gt;
+	&lt;li&gt;Prabir Burman and Robert H. Shumway, &quot;Estimation of trend in
+state-space models: Asymptotic mean square error and rate of convergence&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1214/08-AOS675&quot;&gt;&lt;cite&gt;Annals of
+Statistics&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (2009): 3715--3742&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/0911.3469&quot;&gt;arxiv:0911.3469&lt;/a&gt;
+	&lt;li&gt;Alexandre X. Carvalho and Martin A. Tanner, &quot;Mixtures-of-Experts of
+Autoregressive Time Series: Asymptotic Normality and Model
+Specification&quot;, &lt;cite&gt;IEEE Transactions on Neural
+Networks&lt;/cite&gt; &lt;strong&gt;16&lt;/strong&gt; (2005): 39--56
+	&lt;li&gt;Carlos M. Carvalho, Michael S. Johannes, Hedibert F. Lopes, and Nicholas G. Polson, &quot;Particle Learning and Smoothing&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.ss/1280841735&quot;&gt;&lt;cite&gt;Statistical Science&lt;/cite&gt; &lt;strong&gt;25&lt;/strong&gt; (2010): 88--106&lt;/a&gt;
+	&lt;li&gt;Kung-Sik Chan and Howell H. Tong, &lt;cite&gt;Chaos: A Statistical
+Perspective&lt;/cite&gt;
+	&lt;li&gt;Ngai Hang Chan and Ching-Kang Ing, &quot;Uniform moment bounds of Fisher’s information with applications to time series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/10-AOS861&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;39&lt;/strong&gt; (2011): 1526--1550&lt;/a&gt;
+	&lt;li&gt;J.-R. Chazottes, P. Collet and B. Schmitt, &quot;Statistical
+Consequences of Devroye Inequality for Processes.  Applications to a Class of Non-Uniformly Hyperbolic Dynamical Systems&quot;, &lt;a href=&quot;http://arxiv.org/abs/math.DS/0412167&quot;&gt;math.DS/0412167&lt;/a&gt;
+	&lt;li&gt;J.-R. Chazottes, E. Floriani and R. Lima, &quot;Relative Entropy and
+Identification of Gibbs Measures in Dynamical Systems,&quot; &lt;cite&gt;Journal of
+Statistical Physics&lt;/cite&gt; &lt;Strong&gt;90&lt;/strong&gt; (1998): 697--725
+	&lt;li&gt;Yining Chen, &quot;Semiparametric Time Series Models with Log-concave Innovations: Maximum Likelihood Estimation and its Consistency&quot;, &lt;a href=&quot;http://arxiv.org/abs/1111.6291&quot;&gt;arxiv:1111.6291&lt;/a&gt;
+	&lt;li&gt;Zhuo Chen and Yuhong Yan, &quot;Time Series Models for Forecasting:
+Testing or Combining?&quot;, &lt;cite&gt;Studies in Nonlinear Dynamics and
+Econometrics&lt;/cite&gt; &lt;strong&gt;11:1&lt;/strong&gt; (2007): 3
+	&lt;li&gt;Christophe Chesneau, Jalal Fadili, Bertrand Maillot, &quot;Adaptive estimation of an additive regression function from weakly dependent data&quot;, &lt;a href=&quot;http://arxiv.org/abs/1111.3994&quot;&gt;arxiv:1111.3994&lt;/a&gt;
+	&lt;li&gt;P. Cizek, W. Hardle, V. Spokoiny, &quot;Adaptive pointwise estimation in time-inhomogeneous conditional heteroscedasticity models&quot;, &lt;a href=&quot;http://arxiv.org/abs/0903.4620&quot;&gt;arxiv:0903.4620&lt;/a&gt; [I'm more interested in the idea of adaptively estimating non-stationary time series here than the finance application...]
+	&lt;li&gt;Michael P. Clements and David F. Hendry (eds.), &lt;cite&gt;Companion
+to Economic Forecasting&lt;/cite&gt;
+	&lt;li&gt;Todd P. Coleman and Sridevi S. Sarma, &quot;A Computationally Efficient Method for Nonparametric Modeling of Neural Spiking Activity with Point Processes&quot;, &lt;a href=&quot;http://dx.doi.org/10.1162/NECO_a_00001-Coleman&quot;&gt;&lt;cite&gt;Neural Computation&lt;/cite&gt; &lt;strong&gt;22&lt;/strong&gt; (2010): 2002--2030&lt;/a&gt;
+	&lt;li&gt;P. Collet, S. Martinez and B. Schmitt, &quot;Asymptotic distribution of
+tests for expanding maps of the interval&quot;, &lt;cite&gt;Ergodic Theory and Dynamical
+Systems&lt;/cite&gt; &lt;strong&gt;24&lt;/strong&gt; (2004): 707--722 [Kolmogorov-Smironov-type
+results for the empirical distribution under the invariant measure of a
+dynamical system]
+	&lt;li&gt;Daniel Commenges and Anne Gegout-Petit, &quot;Likelihood inference for
+incompletely observed stochastic processes: ignorability conditions&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0507151&quot;&gt;math.ST/0507151&lt;/a&gt; [&quot;We define a
+general coarsening model for stochastic processes. We decribe incomplete data
+by means of sigma-fields and we give conditions of ignorability for likelihood
+inference.&quot;]
+	&lt;li&gt;Colleen D. Cutler and Daniel T. Kaplan (eds.), &lt;cite&gt;Nonlinear
+Dynamics and Time Series: Building a Bridge between the Natural and Statistical
+Sciences&lt;/cite&gt;
+	&lt;li&gt;Sophie Dabo-Niang, Ali Laksaci, &quot;Conditional mode regression: Application to functional time series prediction&quot;, &lt;a href=&quot;http://arxiv.org/abs/0812.4882&quot;&gt;arxiv:0812.4882&lt;/a&gt;
+	&lt;li&gt;Sophie Dabo-Niang, Christian Francq and Jean-Michel Zako&amp;iuml;an,
+&quot;Combining Nonparametric and Optimal Linear Time Series Predictions&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1198/jasa.2010.tm09549&quot;&gt;&lt;cite&gt;Journal of the American Statistical
+Association&lt;/cite&gt; &lt;strong&gt;104&lt;/strong&gt; (2010): 1554--1565&lt;/a&gt;
+	&lt;li&gt;Serguei Dachian, Yury A. Kutoyants, &quot;On the Goodness-of-Fit Tests for Some Continuous Time
+Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/0903.4642&quot;&gt;arxiv:0903.4642&lt;/a&gt; [&quot;We
+present a review of several results concerning the construction of the
+Cramer-von Mises and Kolmogorov-Smirnov type goodness-of-fit tests for
+continuous time processes. As the models we take a stochastic differential
+equation with small noise, ergodic diffusion process, Poisson process and
+self-exciting point processes&quot;]
+	&lt;li&gt;Rainer Dahlhaus and Wolfgang Polonik, &quot;Empirical spectral processes for locally stationary time series&quot;, &lt;cite&gt;Bernoulli&lt;/citE&gt; &lt;Strong&gt;15&lt;/strong&gt;
+(2009): 1--39, &lt;a href=&quot;http://arxiv.org/abs/902.1448&quot;&gt;arxiv:902.1448&lt;/a&gt;
+	&lt;li&gt;Youri Davydov, &quot;Remarks on Estimation Problem for Stationary
+Processes in Continuous Time&quot;, &lt;cite&gt;Statistical Inference for Stochastic
+Processes&lt;/cite&gt; &lt;strong&gt;4&lt;/strong&gt; (2001): 1--15
+	&lt;li&gt;Miguel A. Delgado, Javier Hidalgo and Carlos Velasco, &quot;Distribution
+free goodness-of-fit tests for linear processes&quot;,
+&lt;a href=&quot;http://dx.doi.org/10%2E1214/009053605000000606&quot;&gt;&lt;cite&gt;Annals of
+Statistics&lt;cite&gt; &lt;strong&gt;33&lt;/strong&gt; (2005): 2568--2609&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/math.ST/0603043&quot;&gt;math.ST/0603043&lt;/a&gt; [i.e.,
+goodness-of-fit for the autocorrelation function]
+	&lt;li&gt;Alysha M. De Livera, Rob J. Hyndman and Ralph D. Snyder, &quot;Forecasting Time Series With Complex Seasonal Patterns Using Exponential Smoothing&quot;, &lt;a href=&quot;http://dx.doi.org/10.1198/jasa.2011.tm09771&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;106&lt;/strong&gt; (2011): 1513--1527&lt;/a&gt;
+	&lt;li&gt;Holger Dette, Philip Preuss, and Mathias Vetter, &quot;A Measure of Stationarity in Locally Stationary Processes With Applications to Testing&quot;, &lt;a href=&quot;http://dx.doi.org/10.1198/jasa.2011.tm10811&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt;
+&lt;Strong&gt;106&lt;/strong&gt; (2011): 1113--1124&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;http://www.cs.orst.edu/~tgd&quot;&gt;Thomas G. Dietterich&lt;/a&gt;,
+&quot;Machine Learning for Sequential Data&quot;
+[&lt;a
+href=&quot;http://web.engr.oregonstate.edu/~tgd/publications/mlsd-ssspr.pdf&quot;&gt;PDF&lt;/a&gt;.
+Thanks to Gustavo Lacerda for a pointer.]
+	&lt;li&gt;Dmitry Dolgopyat, Vadim Kaloshin, Leonid Koralov, &quot;Sample path
+properties of the stochastic flows,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/math.PR/0111011&quot;&gt;math.PR/0111011&lt;/a&gt;
+	&lt;li&gt;Randal Douc, Eric Moulines and Tobias Ryden, &quot;Asymptotic properties
+of the maximum likelihood estimator in autoregressive models with Markov
+regime&quot;, &lt;a href=&quot;http://dx.doi.org/10%2E1214/009053604000000021&quot;&gt;&lt;cite&gt;Annals
+of Statistics&lt;/cite&gt; &lt;strong&gt;32&lt;/strong&gt; (2004): 2254--2304&lt;/a&gt;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0503681&quot;&gt;math.ST/0503681&lt;/a&gt;
+	&lt;li&gt;Holger Drees, &quot;Some aspects of extreme value theory under serial dependence&quot;, &lt;a href=&quot;http://arxiv.org/abs/0710.5879&quot;&gt;arxiv:0710.5879&lt;/a&gt;
+	&lt;li&gt;Pierre Duchesne, &quot;On Testing for Serial Correlation with a
+Wavelet-Based Spectral Density Estimator in Multivariate Time Series&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1017/S0266466606060312&quot;&gt;&lt;cite&gt;Econometric
+Theory&lt;/cite&gt; &lt;strong&gt;22&lt;/strong&gt; (2006): 633--676&lt;/a&gt;
+	&lt;li&gt;K. Dzhaparidze, &lt;citE&gt;Parameter Estimation and Hypothesis Testing
+in Spectral Analysis of Stationary Time Series&lt;/cite&gt;
+	&lt;li&gt;Lisandro Javier Fermin, Ricardo Rios, Luis Angel Rodriguez,
+&quot;A Robbins–Monro Algorithm for Non-Parametric Estimation of NAR Process with Markov Switching: Consistency&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/jtsa.12237&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2017): 809--837&lt;/a&gt; [a &lt;a href=&quot;stochastic-approximation.html&quot;&gt;stochastic approximation&lt;/a&gt; method]
+	&lt;li&gt;Enrique Figueroa-Lopez and Christian Houdre, &quot;Nonparametric
+estimation for Levy processes with a view towards mathematical finance&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0412351&quot;&gt;math.ST/0412351&lt;/a&gt;
+	&lt;li&gt;Christian Francq and Jean-Michel Zakoian, &quot;Bartlett's formula for
+a general class of nonlinear processes&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9892.2009.00623.x&quot;&gt;&lt;citE&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2009): 449--465&lt;/a&gt;
+	&lt;li&gt;Marc K. Francke, Siem Jan Koopman, Aart F. De Vos, &quot;Likelihood functions for state space models with diffuse initial conditions&quot;,
+&lt;a href=&quot;http://dx.doi.org/&quot;&gt;10.1111/j.1467-9892.2010.00673.x&lt;/a&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;31&lt;/strong&gt; (2010): 407--414&lt;/a&gt;
+	&lt;li&gt;Jurgen Franke, Jens-Peter Kreiss and Enno Mammen,
+&quot;Bootstrap of Kernel Smoothing in Nonlinear Time Series&quot;,
+&lt;a href=&quot;http://projecteuclid.org/euclid.bj/1078951087&quot;&gt;&lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;8&lt;/strong&gt; (2002): 1--37&lt;/a&gt;
+	&lt;li&gt;T. D. Frank, &quot;Delay Fokker-Planck equations, perturbation theory,
+and data analysis for nonlinear stochastic systems with time delays&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1103/PhysRevE.71.031106&quot;&gt;&lt;cite&gt;Physical Review
+E&lt;/cite&gt; &lt;strong&gt;71&lt;/strong&gt; (2005): 031106&lt;/a&gt;
+	&lt;li&gt;Philip Hans Franses and Dick Van Dijk, &lt;cite&gt;Non-Linear Time Series
+Models in Empirical Finance&lt;/cite&gt;
+	&lt;li&gt;Cheng-Der Fuh, &quot;Efficient likelihood estimation in state space models&quot;, &lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;34&lt;/strong&gt; (2006): 2026--2068, &lt;a href=&quot;http://arxiv.org/abs/0611376&quot;&gt;arxiv:0611376&lt;/a&gt;
+	&lt;li&gt;Ben D. Fulcher, Max A. Little, Nick S. Jones, &quot;Highly comparative time-series analysis: The empirical structure of time series and their methods&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1098/rsif.2013.0048&quot;&gt;Journal of the Royal Society
+Interface&lt;/cite&gt; &lt;strong&gt;10&lt;/strong&gt; (2013):
+20130048&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1304.1209&quot;&gt;arxiv:1304.1209&lt;/a&gt;
+	&lt;li&gt;Pierre Gaillard, Paul Baudin , &quot;A consistent deterministic regression tree for non-parametric prediction of time series&quot;, &lt;a href=&quot;http://arxiv.org/abs/1405.1533&quot;&gt;arxiv:1405.1533&lt;/a&gt;
+	&lt;li&gt;Irene Gannaz and Olivier Wintenberger, &quot;Adaptative density
+estimation with dependent observations&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0510311&quot;&gt;math.ST/0510311&lt;/a&gt;
+	&lt;li&gt;Jiti Gao, Maxwell King, Zudi Lu and Dag Tjostheim, &quot;Specification
+testing in nonlinear and nonstationary time series autoregression&quot;,
+&lt;a href=&quot;http://projecteuclid.org/euclid.aos/1256303531&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (2009): 3893--3928&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0911.3736&quot;&gt;arxiv:0911.3736&lt;/a&gt;
+	&lt;li&gt;Basillis Gidas and Alejandro Murua, &quot;Optimal transformations for
+prediction in continuous-time stochastic processes: finite past and future&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1007/s00440-004-0371-x&quot;&gt;&lt;cite&gt;Probability Theory and
+Related Fields&lt;/cite&gt; &lt;strong&gt;131&lt;/strong&gt; (2005): 479--492&lt;/a&gt;
+	&lt;li&gt;Mihai C. Giurcanu, &quot;Oracle M-Estimation for Time Series Models&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/jtsa.12221&quot;&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2017): 479--504&lt;/a&gt;
+	&lt;li&gt;German Gomez-Herrero, Wei Wu, Kalle Rutanen, Miguel C. Soriano, Gordon Pipa, Raul Vicente, &quot;Assessing coupling dynamics from an ensemble of time series&quot;, &lt;a href=&quot;http://arxiv.org/abs/1008.0539&quot;&gt;arxiv:1008.0539&lt;/a&gt;
+	&lt;li&gt;Georg A. Gottwald and Ian Melbourne, &quot;Testing for chaos in
+deterministic systems with
+noise&quot;, &lt;a href=&quot;http://dx.doi.org/10.1016/j.physd.2005.09.011&quot;&gt;&lt;cite&gt;Physica
+D&lt;/cite&gt; &lt;strong&gt;212&lt;/strong&gt; (2005): 100--110&lt;/a&gt;
+	&lt;li&gt;Janez Gradisek, Silke Siegert, Rudolf Friedrich and Igor Grabec,
+&quot;Analysis of time series from stochastic processes,&quot; &lt;citE&gt;Physical Review
+E&lt;/cite&gt; &lt;strong&gt;62&lt;/strong&gt; (2000): 3146--3155
+	&lt;li&gt;Grassberger and Nadal (eds.), &lt;cite&gt;From Statistical Physics to
+Statistical Inference and Back&lt;/cite&gt;
+	&lt;li&gt;Robert L. Grossman and Richard G. Larson, &quot;State Space
+Realization Theorems for Data Mining&quot;, &lt;a href=&quot;http://arxiv.org/abs/0901.2735&quot;&gt;arxiv:0901.2735&lt;/a&gt;
+	&lt;li&gt;Diego Guarin, Alvaro Orozco, Edilson Delgado, &quot;A new surrogate data method for nonstationary time series&quot;, &lt;a href=&quot;http://arxiv.org/abs/1008.1804&quot;&gt;arxiv:1008.1804&lt;/a&gt;
+	&lt;li&gt;David Gubbins, &lt;cite&gt;Time Series and Inverse Theory for
+Geophysicists&lt;/cite&gt;
+	&lt;li&gt;Laszlo Gyorfi et al., &lt;cite&gt;Nonparametric Curve Estimation from
+Time Series&lt;/cite&gt;
+	&lt;li&gt;Peter Hall, Soumendra Nath Lahiri and Jorg Polzehl,
+&quot;On Bandwidth Choice in Nonparametric Regression with Both Short- and
+Long-Range Dependent Errors&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1034713640&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt;
+&lt;strong&gt;23&lt;/strong&gt; (1995): 1921--1936&lt;/a&gt;
+	&lt;li&gt;Bruce E. Hansen and Kenneth D. West, &quot;Generalized Method of Moments and Macroeconomics&quot;, &lt;cite&gt;Journal of Business and Economic Statistics&lt;/cite&gt; (2002) [&lt;a href=&quot;http://www.ssc.wisc.edu/~bhansen/papers/jbes_02.html&quot;&gt;Reprint&lt;/a&gt;]
+	&lt;li&gt;Wolfgang Hardle, Helmut Lutkepohl, Rong Chen, &quot;A Review of Nonparametric Time Series Analysis&quot;, &lt;cite&gt;International Statistical Review&lt;/cite&gt;
+&lt;strong&gt;65&lt;/strong&gt; (1997): 49--72 [&lt;a href=&quot; http://www.jstor.org/stable/1403432&quot;&gt;JSTOR&lt;/A&gt;]
+	&lt;li&gt;Moritz Hardt, Tengyu Ma, Benjamin Recht, &quot;Gradient Descent Learns Linear Dynamical Systems&quot;, &lt;a href=&quot;https://www.jmlr.org/papers/v19/16-465.html&quot;&gt;&lt;cite&gt;Journal of Machine Learning Research&lt;/cite&gt; &lt;strong&gt;19&lt;/strong&gt; (2018): 29&lt;/a&gt;
+	&lt;li&gt;Jeffrey D. Hart, &quot;Automated Kernel Smoothing of Dependent
+Data by using Time Series Cross-Validation&quot;, &lt;citE&gt;Journal of the
+Royal Statistical Society&lt;/cite&gt; B &lt;strong&gt;56&lt;/strong&gt; (1994): 529--542
+[&lt;a href=&quot;http://www.jstor.org/pss/2346125&quot;&gt;JSTOR&lt;/a&gt;]
+	&lt;li&gt;Florian Hartig, Carsten F. Dormann, &quot;Does 'model-free' forecasting really outperform the 'true' model? A reply to Perretti et al&quot;, &lt;a href=&quot;http://arxiv.org/abs/1305.3544&quot;&gt;arxiv:1305.3544&lt;/a&gt;
+	&lt;li&gt;Andrew Harvey et al (eds.), &lt;cite&gt;State Space and Unobserved
+Component Models: Theory and Applications&lt;/cite&gt;
+	&lt;li&gt;David Hendry, &lt;cite&gt;Econometrics: Alchemy or Science?&lt;/cite&gt;
+[&lt;a href=&quot;http://www.ssc.wisc.edu/~bhansen/papers/ej_96.html&quot;&gt;Review by
+Bruce Hansen&lt;/a&gt;]
+	&lt;li&gt;David F. Hendry and Bent Nielsen, &lt;cite&gt;&lt;a href=&quot;http://press.princeton.edu/titles/8352.html&quot;&gt;Econometric Modeling: A
+Likelihood Approach&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;Nadine Hilgert, Vivien Rossi, Jean-Pierre Vila, Verene Wagner,
+&quot;Identification, Estimation, and Control of Uncertain Dynamic Systems: A
+Nonparametric
+Approach&quot;, &lt;a href=&quot;http://dx.doi.org/10.1080/03610920701270923&quot;&gt;&lt;cite&gt;Communications
+in Statistics: Theory and Methods&lt;/cite&gt; &lt;strong&gt;36&lt;/strong&gt; (2007):
+2509--2525&lt;/a&gt;
+	&lt;li&gt;Junichi Hirukawa and Masanobu Taniguchi, &quot;LAN theorem for
+non-Gaussian locally stationary processes and its applications&quot;, &lt;a
+href=&quot;http://dx.doi.org/http://dx.doi.org/10.1016/j.jspi.2004.08.017&quot;&gt;&lt;cite&gt;Journal
+of Statistical Planning and Inference&lt;/cite&gt; &lt;strong&gt;136&lt;/strong&gt; (2006):
+640--688&lt;/a&gt;
+	&lt;li&gt;Scott H. Holan, Robert Lund, and Ginger Davis, &quot;The ARMA alphabet soup: A tour of ARMA model variants&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.ssu/1291731822&quot;&gt;&lt;cite&gt;Statistics Surveys&lt;/cite&gt; &lt;strong&gt;4&lt;/strong&gt; (2010): 232--274&lt;/a&gt;
+	&lt;li&gt;Siegfried H&amp;ouml;rmann, &quot;Augmented GARCH sequences: Dependence structure and asymptotics&quot;, &lt;a href=&quot;http://arxiv.org/abs/0805.2214&quot;&gt;arxiv:0805.2214&lt;/a&gt;
+	&lt;li&gt;Jinh Hu, Wen-wen Tung, Jianbo Gao and Yinhe Cao, &quot;Reliability of
+the 0-1 test for
+chaos&quot;, &lt;a href=&quot;http://dx.doi.org/10.1103/PhysRevE.72.056207&quot;&gt;&lt;cite&gt;Physical
+Review E&lt;/cite&gt; &lt;strong&gt;72&lt;/strong&gt; (2005): 056207&lt;/a&gt; [On Gottwald
+and Melbourne]
+	&lt;li&gt;Jianhua Z. Huang and Lijian Yang, &quot;Identification of Non-Linear Additive Autoregressive Models&quot;, &lt;cite&gt;Journal of
+the Royal Statistical Society&lt;/cite&gt; B &lt;strong&gt;66&lt;/strong&gt; (2004): 463--477 [&lt;a href=&quot;http://www.jstor.org/stable/3647537&quot;&gt;JSTOR&lt;/A&gt;.  Proves
+consistency under the assumption that the data-generating process
+is strictly stationary and strongly mixing.]
+	&lt;li&gt;Ching-Kang Ing, &quot;Accumulated prediction errors, information criteria and optimal forecasting for autoregressive time series&quot;, &lt;citE&gt;Annals of
+Statistics&lt;/cite&gt; &lt;strong&gt;35&lt;/strong&gt; (2007): 1238--1277, &lt;a href=&quot;http://arxiv.org/abs/0708.2373&quot;&gt;arxiv:0708.2373&lt;/a&gt;
+	&lt;li&gt;Atsushi Inoue and Lutz Kilian, &quot;In-sample or out-of-sample tests of
+predictability: which one should we use?&quot;, European Central Bank Working Paper
+[&lt;a href=&quot;http://d.repec.org/n?u=RePEc:att:eurcbw:2002195&amp;r=ets&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;Akihiko Inoue and Yukio Kasahara, &quot;Explicit representation of
+finite predictor coefficients and its applications&quot;,
+&lt;a href=&quot;http://dx.doi.org/10%2E1214/009053606000000209&quot;&gt;&lt;cite&gt;Annals of
+Statistics&lt;/cite&gt; &lt;strong&gt;34&lt;/strong&gt; (2006): 973--993&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/math.ST/0405051&quot;&gt;math.ST/0405051&lt;/a&gt;
+	&lt;li&gt;D. A. Ioannides and D. P. Papanastassiou, &quot;Estimating the
+distribution function of a stationary process involving measurement
+errors&quot;, &lt;cite&gt;Statistical Inference for Stochastic
+Processes&lt;/cite&gt; &lt;strong&gt;4&lt;/strong&gt; (2001): 181--198
+	&lt;li&gt;E. L. Ionides, C. Breto and A. A. King, &quot;Inference for nonlinear
+dynamical
+systems&quot;, &lt;a href=&quot;http://dx.doi.org/0.1073/pnas.0603181103&quot;&gt;&lt;cite&gt;Proceedings
+of the National Academy of Sciences&lt;/cite&gt; (USA) &lt;strong&gt;103&lt;/strong&gt; (2006):
+18438--18443&lt;/a&gt;
+	&lt;li&gt;S. Ishii and M.-A. Sato, &quot;Reconstruction of chaotic dynamics by
+on-line EM algorithm,&quot; &lt;cite&gt;Neural Networks&lt;/cite&gt; &lt;strong&gt;14&lt;/strong&gt;
+(2001): 1239--1256
+	&lt;li&gt;Christine Jacob, &quot;Conditional least squares estimation in nonstationary nonlinear stochastic regression models&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1262271624&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2010): 566--597&lt;/a&gt;
+	&lt;li&gt;Jean Jacod and Michael Sorensen, &quot;A review of asymptotic theory of estimating functions&quot;, &lt;a href=&quot;https://doi.org/10.1007/s11203-018-9178-8&quot;&gt;&lt;cite&gt;Statistical Inference for Stochastic Processes&lt;/cite&gt; &lt;strong&gt;21&lt;/strong&gt; (2018): 415--434&lt;/a&gt;
+	&lt;li&gt;&amp;Ograve;scar Jord&amp;agrave;, &quot;Simultaneous Confidence Regions for
+Impulse Responses&quot;, &lt;a href=&quot;http://dx.doi.org/10.1162/rest.91.3.629&quot;&gt;&lt;cite&gt;The Review of Economics
+and Statistics&lt;/cite&gt; &lt;strong&gt;91&lt;/strong&gt; (2009): 629--647&lt;/a&gt;
+	&lt;li&gt;C. T. Jose, B. Ismail, S. Jayasekhar, &quot;Trend, Growth Rate, and Change Point Analysis: A Data Driven Approach&quot;, &lt;a href=&quot;http://dx.doi.org/10.1080/03610910701812477&quot;&gt;&lt;cite&gt;Communications in Statistics: Simulation and Computation&lt;/citE&gt; &lt;strong&gt;37&lt;/strong&gt; (2008): 498--506&lt;/a&gt;
+	&lt;li&gt;Joseph Tadjuidje Kamgaing, Hernando Ombao and Richard A. Davis,
+&quot;Autoregressive processes with data-driven regime switching&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9892.2009.00622.x A&quot;&gt;&lt;citE&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt;
+(2009): 505--533&lt;/a&gt;
+	&lt;li&gt;Matthew B. Kennel, &quot;Testing time symmetry in time series
+using data compression dictionaries&quot;, &lt;cite&gt;Physical Review E&lt;/cite&gt;
+&lt;strong&gt;69&lt;/strong&gt; (2004): 056208
+	&lt;li&gt;Igor L. Kheifets, &quot;Specification tests for nonlinear dynamic models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1410.3533&quot;&gt;arxiv:1410.3533&lt;/a&gt;
+	&lt;li&gt;Tae Yoon Kim and Sangyeol Lee, &quot;Kernel density estimator for strong
+mixing processes&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1016/j.jspi.2004.01.009&quot;&gt;&lt;cite&gt;Journal of
+Statistical Planning and Inference&lt;/cite&gt; &lt;strong&gt;133&lt;/strong&gt; (2005):
+273--284&lt;/a&gt;
+	&lt;li&gt;Young Min Kim, Soumendra N. Lahiri and Daniel J. Nordman,
+&quot;A Progressive Block Empirical Likelihood Method for Time Series&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1080/01621459.2013.847374&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;108&lt;/strong&gt; (2013): 1506--1516&lt;/a&gt;
+	&lt;li&gt;Jon Kleinberg, &quot;Bursty and Hierarchical Structure in Streams&quot;
+[&lt;a href=&quot;http://www.cs.cornell.edu/home/kleinber/bhs.pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;D. Kleinhans, R. Friedrich, &quot;Maximum Likelihood Estimation of Drift
+and Diffusion
+Functions&quot;, &lt;a href=&quot;http://arxiv.org/abs/physics/0611102&quot;&gt;physics/0611102&lt;/a&gt;
+	&lt;li&gt;Juanjuan Kong, Lijie Gu, Lijian Yang, &quot;Prediction Interval for Autoregressive Time Series via Oracally Efficient Estimation of Multi‐Step‐Ahead Innovation Distribution Function&quot;, &lt;a href=&quot;https://doi.org/10.1111/jtsa.12293&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;39&lt;/strong&gt; (2018): 690--708&lt;/a&gt;
+	&lt;li&gt;Hira L. Koul and Winfried Stute, &quot;Nonparametric model checks for time series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/aos/1018031108&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt;
+&lt;strong&gt;27&lt;/strong&gt; (1999): 204--236&lt;/a&gt;
+	&lt;li&gt;Jens-Peter Kreiss, Efstathios Paparoditis, Dimitris N. Politis, &quot;On the range of validity of the autoregressive sieve bootstrap&quot;, &lt;cite&gt;Annals
+of Statistics&lt;/cite&gt; &lt;strong&gt;39&lt;/strong&gt; (2011): 2103--2130, &lt;a href=&quot;http://arxiv.org/abs/12016211&quot;&gt;arxiv:12016211&lt;/a&gt;
+	&lt;li&gt;Clemens Kreutz, Andreas Raue, Jens Timmer, &quot;Likelihood based observability analysis and confidence intervals for predictions of dynamic models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1107.0013&quot;&gt;arxiv:1107.0013&lt;/a&gt;
+	&lt;li&gt;D. Kugiumtzis, &quot;Statically Transformed Autoregressive Process and
+Surrogate Data Test for Nonlinearity,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/nlin.CD/0110025&quot;&gt;nlin.CD/0110025&lt;/a&gt;
+	&lt;li&gt;Uwe K&amp;uuml;chler and Michael S&amp;oslash;rensen, &lt;cite&gt;Exponential
+Families of Stochastic Processes&lt;/cite&gt;
+	&lt;li&gt;Hans R. K&amp;uuml;nsch, &quot;State Space and Hidden Markov Models&quot;,
+pp. 109--173 in Ole E. Barndorff-Nielsen, David R. Cox and Claudia
+Kl&amp;uuml;ppelberg (eds.), &lt;cite&gt;Complex Stochastic Systems&lt;/cite&gt;
+	&lt;li&gt;Y. A. Kutoyants
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Goodness-of-Fit Tests for Perturbed Dynamical Systems&quot;, &lt;a href=&quot;http://arxiv.org/abs/0903.4612&quot;&gt;arxiv:0903.4612&lt;/a&gt;
+		&lt;li&gt;&quot;On Properties of Estimators in non Regular Situations for Poisson Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/0903.4613&quot;&gt;arxiv:0903.4613&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;B. Lacaze, &quot;Errorless uniform sampling of complex stationary
+processes,&quot; &lt;a
+href=&quot;http://dx.doi.org/10.1016/S0165-1684(02)00488-7&quot;&gt;&lt;cite&gt;Signal
+Processing&lt;/cite&gt; &lt;strong&gt;83&lt;/strong&gt; (2003): 913--917&lt;/a&gt;
+	&lt;li&gt;Guy Lebanon, Yang Zhao, and Yanjun Zhao, &quot;Modeling temporal text streams using the local multinomial model&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.ejs/1276694115&quot;&gt;&lt;cite&gt;Electronic Journal of Statistics&lt;/cite&gt; &lt;strong&gt;4&lt;/strong&gt; (2010): 566--584&lt;/a&gt;
+	&lt;li&gt;J. Lember and A. Koloydenko, &quot;Adjusted Viterbi training&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0406237&quot;&gt;math.ST/0406237&lt;/a&gt;
+	&lt;li&gt;Daniel Lemire, &quot;A Better Alternative to Piecewise Linear Time
+Series Segmentation&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/cs.DB/0605103&quot;&gt;cs.DB/0605103&lt;/a&gt;
+	&lt;li&gt;Matthieu Lerasle, &quot;Adaptive density estimation for stationary
+processes&quot;, &lt;cite&gt;Mathematical Methods of Statistics&lt;/cite&gt; &lt;strong&gt;18&lt;/strong&gt;
+(2009): 59--83, &lt;a href=&quot;http://arxiv.org/abs/0909.0999&quot;&gt;arxiv:0909.0999&lt;/a&gt;
+	&lt;li&gt;J. K. Lindsey, &lt;cite&gt;Statistical Analysis of Stochastic Processes
+in Time&lt;/cite&gt; [&lt;a href=&quot;http://alpha.luc.ac.be/~jlindsey/ms/stoch.ps.gz&quot;&gt;old
+draft in Postscript&lt;/a&gt;; &lt;a
+href=&quot;http://alpha.luc.ac.be/~jlindsey/articles/stoch.tgz&quot;&gt;data and R code&lt;/a&gt;]
+	&lt;li&gt;Yu. N. Lin'kov, &lt;cite&gt;&lt;a
+href=&quot;http://www.ams.org/bookstore?fn=20&amp;arg1=probability&amp;item=MMONO-196&quot;&gt;Asymptotic Statistical Methods for Stochastic
+Processes&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;Weidong Liu and Wei Biao Wu, &quot;Simultaneous nonparametric inference
+of time series&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1278861252&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2010): 2388--2421&lt;/a&gt;
+	&lt;li&gt;E. Locherbach, &quot;Likelihood Ratio Processes for Markovian Particle
+Systems with Killing and Jumps&quot;, &lt;cite&gt;Statistical Inference for Stochastic
+Processes&lt;/cite&gt; &lt;strong&gt;5&lt;/strong&gt; (2002): 153--177
+	&lt;li&gt;Wei-Yin Loh and Wei Zheng, &quot;Regression trees for longitudinal and multiresponse data&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/12-AOAS596&quot;&gt;&lt;cite&gt;Annals of Applied Statistics&lt;/cite&gt; &lt;strong&gt;7&lt;/strong&gt; (2013): 495--522&lt;/a&gt;
+	&lt;li&gt;Wei Lu, Namrata Vaswani, &quot;The Wiener-Khinchin Theorem for Non-wide
+Sense stationary Random Processes&quot; [&quot;under certain assumptions, the power
+spectral density (PSD) of any random process is equal to the Fourier transform
+of the time-averaged autocorrelation function&quot;]
+	&lt;li&gt;Xiaodong Luo, Tomomichi Nakamura and Michael Small, &quot;Surrogate data
+method applied to nonlinear time
+series&quot;, &lt;a href=&quot;http://arxiv.org/abs/nlin.CD/0603004&quot;&gt;nlin.CD/0603004&lt;/a&gt;
+	&lt;li&gt;Xiaodong Luo, Jie Zhang, Junfeng Sun, Michael Small, Irene Moroz,
+&quot;Asymptotically pivotal statistic for surrogate testing with extended
+hypothesis&quot;, &lt;a href=&quot;http://arxiv.org/abs/nlin.CD/0701008&quot;&gt;nlin.CD/0701008&lt;/a&gt;
+	&lt;li&gt;Xiaodong Luo, Jie Zhang and Michael Small, &quot;Exact nonparametric
+inference for detection of nonlinear determinism&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/nlin.CD/0507049&quot;&gt;nlin.CD/0507049&lt;/a&gt; [More exactly,
+this is an exact test for linear stochasticity --- rejecting the null indicates
+either nonlinearity or determinism, or both.]
+	&lt;li&gt;Elizabeth Ann Maharaj, Pierpaolo D'Urso, and Jorge Caiado, &lt;cite&gt;Time Series Clustering and Classification&lt;/cite&gt; [&lt;a href=&quot;https://doi.org/10.1080/01621459.2020.1801281&quot;&gt;Review in JASA&lt;/a&gt;]
+	&lt;li&gt;Cesar Maldonado, &quot;Fluctuation Bounds for Chaos Plus Noise in Dynamical Systems&quot;, &lt;a href=&quot;http://dx.doi.org/10.1007/s10955-012-0553-3&quot;&gt;&lt;cite&gt;Journal of Statistical Physics&lt;/cite&gt; &lt;strong&gt;148&lt;/strong&gt; (2012): 548--564&lt;/a&gt;
+	&lt;li&gt;Enno Mammen and Swagata Nandi, &quot;Change of the nature of a test when
+surrogate data are applied&quot;, &lt;a
+href=&quot;http://link.aps.org/abstract/PRE/v70/e016121&quot;&gt;&lt;citE&gt;Physical Review
+E&lt;/cite&gt; &lt;strong&gt;70&lt;/strong&gt; (2004): 016121&lt;/a&gt;
+	&lt;li&gt;Heikki Mannila and &lt;a
+href=&quot;http://www.technion.ac.il/~rusakov/&quot;&gt;Dmitry Rusakov&lt;/a&gt;, &quot;Decomposition
+of Event Sequences into Independent Components&quot; [&lt;a
+href=&quot;http://www.cs.technion.ac.il/~rusakov/archive/texts/ind_series.ps&quot;&gt;short&lt;/a&gt;
+and &lt;a
+href=&quot;http://www.cs.technion.ac.il/~rusakov/archive/texts/ind_series-long.ps&quot;&gt;long&lt;/a&gt;
+versions in PS]
+	&lt;li&gt;T. K. March, S. C. Chapman and R. O. Dendy, &quot;Recurrence plot
+statistics and the effect of embedding&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/physics/0502042&quot;&gt;physics/0502042&lt;/a&gt;
+	&lt;li&gt;In&amp;eacute;s P. Mari&amp;ntilde;o, Joaqu&amp;iacute;n M&amp;iacute;guez, and Riccardo Meucci, &quot;Monte Carlo method for adaptively estimating the unknown parameters and the dynamic state of chaotic systems&quot;, &lt;a href=&quot;http://dx.doi.org/10.1103/PhysRevE.79.056218&quot;&gt;&lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;79&lt;/strong&gt; (2009): 056218&lt;/a&gt;
+	&lt;li&gt;Pierre-Francois Marteau, &quot;Time Warp Edit Distances with Stiffness
+Adjustment for Time Series
+Matching&quot;, &lt;a href=&quot;http://arxiv.org/abs/cs.IR/0703033&quot;&gt;cs.IR/0703033&lt;/a&gt;
+	&lt;li&gt;Nikolai Matni, Stephen Tu, &quot;A Tutorial on Concentration Bounds for System Identification&quot;, &lt;a href=&quot;http://arxiv.org/abs/1906.11395&quot;&gt;arxiv:1906.11395&lt;/a&gt;
+	&lt;li&gt;Ikuo Matsuba, Hiroshi Takahashi and shinya Wakasa, &quot;Stochastically Equivalent Dynamical System Approach to Nonlinear Deterministic Prediction&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1142/S0218127406016392&quot;&gt;&lt;cite&gt;International
+Journal of Bifurcation and Chaos&lt;/cite&gt;
+&lt;strong&gt;16&lt;/strong&gt; (2006): 2721--2728&lt;/a&gt; [I can't tell, from the abstract,
+if they're proposing to use stochastic systems to predict deterministic ones
+or vice versa; it'd be interesting either way!]
+	&lt;li&gt;Muneya Matsui, &quot;A characterization of ARMA and Fractional ARIMA
+models with infinitely divisible
+innovations&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0703731&quot;&gt;math.ST/0703731&lt;/a&gt;
+	&lt;li&gt;Brendan P. M. McCabe, Gael M. Martin, David Harris, &quot;Efficient probabilistic forecasts for counts&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9868.2010.00762.x&quot;&gt;&lt;cite&gt;Journal
+of the Royal Statistical Society&lt;/cite&gt; B &lt;strong&gt;73&lt;/strong&gt; (2011): 253--272&lt;/a&gt;
+	&lt;li&gt;Emma J. McCoy, Sofia C. Olhede, David A. Stephens, &quot;Non-Regular Likelihood Inference for Seasonally Persistent Processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/0709.0139&quot;&gt;arxiv:0709.0139&lt;/a&gt;
+	&lt;li&gt;Patrick E. McSharry and Leonard A. Smith, &quot;Consistent nonlinear
+dynamics: identifying model inadequacy&quot;, &lt;cite&gt;Physica
+D&lt;/cite&gt; &lt;strong&gt;192&lt;/strong&gt; (2004): 1--22, &lt;a
+href=&quot;http://arxiv.org/abs/nlin.CD/0401024&quot;&gt;nlin.CD/0401024&lt;/a&gt;
+	&lt;li&gt;Jan Mielniczuk, Zhou Zhou and Wei Biao Wu, &quot;On nonparametric prediction of linear processes&quot;, &lt;a href=&quot;Http://dx.doi.org/10.1111/j.1467-9892.2009.00632.x&quot;&gt;&lt;cite&gt;Journal of
+Time Series Analysis&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2009): 652--673&lt;/a&gt;
+	&lt;li&gt;Eric Moulines, Pierre Priouret and Francois Roueff, &quot;On recursive
+estimation for time varying autoregressive
+processes&quot;, &lt;a href=&quot;http://dx.doi.org/10%2E1214/009053605000000624&quot;&gt;&lt;cite&gt;Annals of
+Statistics&lt;/cite&gt; &lt;strong&gt;33&lt;/strong&gt; (2005): 2610--2654&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/math.ST/0603047&quot;&gt;math.ST/0603047&lt;/a&gt;
+	&lt;li&gt;Jose M. F. Moura and Sanjoy K. Mitter, &quot;Identification and
+Filtering: Optimal Recursive Maximum Likelihood Approach&quot; [1986 technical
+report from
+MIT; &lt;a href=&quot;http://web.mit.edu/MITTER/www/publications/44_identification_filtering.pdf&quot;&gt;PDF
+preprint&lt;/a&gt; --- presumably long since published]
+	&lt;li&gt;Hans-Georg Muller and Ulrich Stadtmuller, &quot;Generalized functional
+linear models&quot;,
+&lt;a href=&quot;http://dx.doi.org/10%2E1214/009053604000001156&quot;&gt;&lt;cite&gt;Annals of
+Statistics&lt;/cite&gt; &lt;strong&gt;33&lt;/strong&gt; (2005): 774--805&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/math.ST/0505638&quot;&gt;math.ST/0505638&lt;/a&gt;
+	&lt;li&gt;Ursula U. M&amp;uuml;ller, Anton Schick and Wolfgang Wefelmeyer,
+&quot;Estimating the innovation distribution in nonparametric autoregression&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1007/s00440-008-0141-2&quot;&gt;&lt;cite&gt;Probability Theory and Related Fields&lt;/cite&gt;
+&lt;strong&gt;144&lt;/strong&gt; (2009): 53--77&lt;/a&gt; [&quot;We prove a Bahadur representation for
+a residual-based estimator of the innovation distribution function in a
+nonparametric autoregressive model. The residuals are based on a local linear
+smoother for the autoregression function.&quot;]
+	&lt;li&gt;Tomomichi Nakamura, Xiaodong Luo, and Michael Small, &quot;Testing for
+nonlinearity in time series without the Fourier transform&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1103/PhysRevE.72.055201&quot;&gt;&lt;cite&gt;Physical Review
+E&lt;/cite&gt; &lt;strong&gt;72&lt;/strong&gt; (2005): 055201&lt;/a&gt;
+	&lt;li&gt;Tomomichi Nakamura and Michael Small, &quot;Small-shuffle surrogate
+data: Testing for dynamics in fluctuating data with
+trends&quot;, &lt;a href=&quot;http://dx.doi.org/10.1103/PhysRevE.72.056216&quot;&gt;&lt;cite&gt;Physical
+Review E&lt;/cite&gt; &lt;strong&gt;72&lt;/strong&gt; (2005): 056216&lt;/a&gt;
+	&lt;li&gt;Yuval Nardi, Alessandro Rinaldo, &quot;Autoregressive Process Modeling via the Lasso Procedure&quot;, &lt;a href=&quot;http://arxiv.org/abs/0805.1179&quot;&gt;arxiv:0805.1179&lt;/a&gt;
+	&lt;li&gt;Yoichi Nishiyama, &quot;Goodness-of-fit test for a nonlinear time
+series&quot;, &lt;a href=&quot;http://dx.doi.org/&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2009): 674--681&lt;/a&gt;
+	&lt;li&gt;Daniel J. Nordman and Soumendra N. Lahiri, &quot;Convergence rates of empirical block length selectors for block bootstrap&quot;, &lt;a href=&quot;http://dx.doi.org/http://projecteuclid.org/euclid.bj/1393594011&quot;&gt;&lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;20&lt;/strong&gt; (2014): 958-978&lt;/a&gt;
+	&lt;li&gt;Jun Ohkubo, &quot;Nonparametric model reconstruction for stochastic
+differential equations from discretely observed time-series data&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1103/PhysRevE.84.066702&quot;&gt;&lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;84&lt;/strong&gt; (2011): 066702&lt;/a&gt;
+	&lt;li&gt;Jimmy Olsson, Olivier Cappe, Randal Douc and Eric Moulines,
+&quot;Sequential Monte Carlo smoothing with application to parameter estimation in
+non-linear state space
+models&quot;, &lt;a href=&quot;http://arxiv.org/abs/math.ST/0609514&quot;&gt;math.ST/0609514&lt;/a&gt;
+	&lt;li&gt;Sorinel Adrian Oprisan, &quot;An application of the least-squares method
+to system parameters extraction from experimental data&quot;, &lt;cite&gt;Chaos&lt;/cite&gt;
+&lt;strong&gt;12&lt;/strong&gt; (2002): 27--32
+	&lt;li&gt;Brahim Ouhbi and Nikolaos Limnios, &quot;Nonparametric estimation for
+semi-Markov processes based on its hazard rate functions&quot;, &lt;cite&gt;Statistical
+Inference for Stochastic Processes&lt;/cite&gt; &lt;strong&gt;2&lt;/strong&gt; (1999): 151--173
+	&lt;li&gt;P. Palaniyandi and M. Lakshmanan, &quot;Estimation of System Parameters
+and Predicting the Flow Function from Time Series of Continuous Dynamical
+Systems&quot;, &lt;a href=&quot;http://arxiv.org/abs/nlin.CD/0406027&quot;&gt;nlin.CD/0406027&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;http://www.cs.cas.cz/~mp&quot;&gt;Milan Palus&lt;/a&gt;, &quot;Coarse-grained
+entropy rate for characterization of complex time series&quot;, &lt;cite&gt;Physica
+D&lt;/cite&gt; &lt;strong&gt;93&lt;/strong&gt; (1996): 64--77 [Thanks to Prof. Palus for a
+reprint]
+	&lt;li&gt;Angeliki Papana and Dimitris Kugiumtzis, &quot;Evaluation of Mutual Information Estimators for Time Series&quot;, &lt;a href=&quot;http://arxiv.org/abs/0904.4753&quot;&gt;arxiv:0904.4753&lt;/a&gt;
+	&lt;li&gt;Efstathios Paparoditis, &quot;Validating Stationarity Assumptions in
+Time Series Analysis by Rolling Local
+Periodograms&quot;, &lt;a href=&quot;http://dx.doi.org/10.1198/jasa.2010.tm08243&quot;&gt;&lt;citE&gt;Journal
+of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;105&lt;/strong&gt; (2010):
+839--851&lt;/a&gt;
+	&lt;li&gt;Emanuel Parzen, &lt;a href=&quot;http://www.stat.tamu.edu/~eparzen/InferenceRKHS.pdf&quot;&gt;&quot;Statistical inference on time series by RKHS methods&quot;&lt;/a&gt; (1970!)
+	&lt;li&gt;Charles T. Perretti, Stephan B. Munch, and George Sugihara,
+&quot;Model-free forecasting outperforms the correct mechanistic model for simulated
+and experimental data&quot;, &lt;a href=&quot;http://dx.doi.org/10.1073/pnas.1216076110
+&quot;&gt;&lt;cite&gt;Proceedings of the National Academy of
+Sciences&lt;/cite&gt; &lt;strong&gt;110&lt;/strong&gt; (2013): 5253--5257&lt;/a&gt; [See also response by Hartig and Dormann]
+	&lt;li&gt;Raffaella Piccarreta, &quot;Graphical and Smoothing Techniques for Sequence Analysis&quot;, &lt;a href=&quot;http://dx.doi.org/10.1177/0049124112452394&quot;&gt;&lt;cite&gt;Sociological Methods and Research&lt;/cite&gt; &lt;strong&gt;41&lt;/strong&gt; (2012): 362--380&lt;/a&gt;
+	&lt;li&gt;Zacharias Psaradakis
+		&lt;ul&gt;
+		&lt;li&gt;&quot;A sieve bootstrap test for stationarity,&quot;
+&lt;a href=&quot;http://dx.doi.org/10.1016/S0167-7152(03)00012-9&quot;&gt;&lt;cite&gt;Statistics and
+Probability Letters&lt;/cite&gt; &lt;strong&gt;62&lt;/strong&gt; (2003): 263--274&lt;/a&gt;
+		&lt;li&gt;&quot;Blockwise bootstrap testing for stationarity&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1016/j.spl.2005.09.001&quot;&gt;&lt;cite&gt;Statistics and
+Probability Letters&lt;/cite&gt; &lt;strong&gt;76&lt;/strong&gt; (2006): 562--570&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Zacharias Psaradakis, Martin Sola, Fabio Spagnolo and Nicola Spagnolo, &quot;Selecting nonlinear time series models using information criteria&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9892.2009.00614.x&quot;&gt;&lt;cite&gt;Journal of
+Time Series Analysis&lt;/cite&gt;
+&lt;strong&gt;30&lt;/strong&gt; (2009): 369--394&lt;/a&gt;
+	&lt;li&gt;N. U. Prabhu and Ishawar V. Basawa (eds.), &lt;cite&gt;Statistical
+Inference in Stochastic Processes&lt;/cite&gt; (1991)
+	&lt;Li&gt;B. L. S. Prakasa Rao, &lt;cite&gt;Semimartingales and Their Statistical
+	&lt;li&gt;&lt;a href=&quot;http://people.csail.mit.edu/rahimi/&quot;&gt;Ali
+Rahimi&lt;/a&gt;, &lt;cite&gt;Learning to Transform Time Series with a Few Examples&lt;/cite&gt;
+[Ph.D. thesis, MIT dept. of electrical engineering and computer science,
+2005.  &lt;a
+href=&quot;http://people.csail.mit.edu/rahimi/papers/rahimi-thesis.pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;Ali Rahimi, Ben Recht and Trevor Darrell, &quot;Learning to Transform
+Time Series with a Few Examples&quot;, tech report
+[&lt;a href=&quot;http://people.csail.mit.edu/rahimi/papers/rahimi-recht-semisup.pdf&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;M. B. Rajarshi, &lt;cite&gt;&lt;a href=&quot;http://www.springer.com/book/978-81-322-0762-7&quot;&gt;Statistical Inference for Discrete Time Stochastic Processes&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;M. M. Rao, &lt;citE&gt;Stochastic Processes: Inference Theory&lt;/cite&gt;
+	&lt;li&gt;Suhasini Subba Rao, &quot;Orthogonal Samples for Estimators in
+Time Series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/jtsa.12269&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;forthcoming&lt;/strong&gt; (2018)&lt;/a&gt;
+	&lt;li&gt;Ramiro Rico-Martinez, K. Krischer, G. Flaetgen, J.S. Anderson and
+I. G. Kevrekidis, &quot;Adaptive Detection of Instabilities: An Experimental
+Feasibility Study,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/nlin.CD/0202057&quot;&gt;nlin.CD/0202057&lt;/a&gt;
+	&lt;li&gt;Christoph Rieke, Ralph G. Andrzejak, Florian Mormann and Klaus
+Lehnertz, &quot;Improved statistical test for nonstationarity using recurrence time
+statistics&quot;, &lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;69&lt;/strong&gt; (2004): 046111
+[&lt;a href=&quot; http://link.aps.org/abstract/PRE/v69/e046111&quot;&gt;link&lt;/a&gt;]
+	&lt;li&gt;Ricardo R&amp;iacute;os, Luis-Angel Rodr&amp;iacute;guez,
+&quot;Penalized estimate of the number of states in Gaussian linear AR with Markov regime&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.ejs/1227287694&quot;&gt;&lt;cite&gt;Electronic Journal of Statistics&lt;/cite&gt; &lt;strong&gt;2&lt;/strong&gt; (2008): 1111--1128&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0807.2726&quot;&gt;arxiv:0807.2726&lt;/a&gt;
+	&lt;li&gt;John C. Robertson, Ellis W. Tallman and Charles H. Whiteman,
+&quot;Forecasting using relative entropy,&quot; Federal Reserve Bank of Atlanta Working
+Paper 2002-20
+[&lt;a href=&quot;http://d.repec.org/n?u=RePEc:fip:fedawp:2002-22&amp;r=ets&quot;&gt;PDF&lt;/a&gt;]
+	&lt;li&gt;J. W. C. Robinson, J. Rung, A. R. Bulsara and M. E. Inchiosa,
+&quot;General measures for signal-noise separation in nonlinear dynamical
+systems,&quot; &lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;63&lt;/strong&gt; 2000: 011107
+	&lt;li&gt;Brois Ryabko, &quot;Applications of Universal Source Coding to Statistical Analysis of Time Series&quot;, &lt;a href=&quot;http://arxiv.org/abs/0809.1226&quot;&gt;arxiv:0809.1226&lt;/a&gt;
+	&lt;li&gt;Boris Ryabko and Jaakko Astola
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Universal Codes as a Basis for Time Series
+Testing&quot;, &lt;a href=&quot;http://arxiv.org/abs/cs.IT/0602084&quot;&gt;cs.IT/0602084&lt;/a&gt;
+		&lt;li&gt;&quot;Universal Codes as a Basis for Nonparametric Testing of
+Serial Independence for Time Series&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/cs.IT/0506094&quot;&gt;cs.IT/0506094&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Daniil Ryabko
+		&lt;ul&gt;
+		&lt;li&gt;&quot;An impossibility result for process discrimination&quot;, &lt;a href=&quot;http://arxiv.org/abs/0809.1053&quot;&gt;arxiv:0809.1053&lt;/a&gt;
+		&lt;li&gt;&quot;Characterizing predictable classes of processes&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/0905.4341&quot;&gt;arxiv:0905.4341&lt;/a&gt;
+		&lt;li&gt;&quot;Discrimination between B-Processes is Impossible&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1007/s10959-009-0263-1&quot;&gt;&lt;cite&gt;Journal of
+Theoretical Probability&lt;/cite&gt;
+&lt;strong&gt;23&lt;/strong&gt; (2010): 565--575&lt;/a&gt;
+		&lt;li&gt;&quot;Clustering processes&quot;, &lt;a href=&quot;http://arxiv.org/abs/1005.0826&quot;&gt;arxiv:1005.0826&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Manuel S. Santos, &quot;Consistency properties of a simulation-based estimator for dynamic processes&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aoap/1262962321&quot;&gt;&lt;cite&gt;Annals of Applied Probability&lt;/cite&gt;
+&lt;strong&gt;20&lt;/strong&gt; (2010): 196--213&lt;/a&gt;
+	&lt;li&gt;Joao R. Sato, Sergi Costafreda, Pedro A. Morettin, Michael John Brammer, &quot;Measuring Time Series Predictability Using Support Vector Regression&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1080/03610910801942422&quot;&gt;&lt;cite&gt;Communications in Statistics: Simulation
+and Computation&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (2008): 1183--1197&lt;/a&gt;
+	&lt;li&gt;Nicola Scafeta, Patti Hamilton and Paolo Grigolini, &quot;The
+Thermodynamics of Social Processes: The Teen Birth Phenomenon,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/cond-mat/0009020&quot;&gt;cond-mat/0009020&lt;/a&gt; [Not because
+I believe them about sociology, but because they claim to have new and powerful
+nonparametric methods for detecting and quantifying memory in time series]
+	&lt;li&gt;Francois G. Schmitt and Yongxiang Huang, &lt;cite&gt;&lt;a href=&quot;http://cambridge.org/9781107067615&quot;&gt;Stochastic Analysis of Scaling Time Series:
+From Turbulence Theory to Applications&lt;/a&gt;&lt;/cite&gt;
+	&lt;li&gt;Thomas Schreiber and Andreas Schmitz, &quot;Surrogate time series,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/chao-dyn/9909037&quot;&gt;chao-dyn/9909037&lt;/a&gt;
+	&lt;li&gt;Reiner Schulz and James A. Reggia, &quot;Temporally Asymmetric Learning Supports Sequence Processing in Multi-Winner Self-Organizing Maps&quot;,
+&lt;a href=&quot;http://neco.mitpress.org/cgi/content/abstract/16/3/535&quot;&gt;&lt;cite&gt;Neural
+Computation&lt;/cite&gt; &lt;strong&gt;16&lt;/strong&gt; (2004): 535--561&lt;/a&gt;
+	&lt;li&gt;Xiaofeng Shao, &quot;A self-normalized approach to confidence interval construction in time series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9868.2009.00737.x&quot;&gt;&lt;cite&gt;Journal of the
+Royal Statistical Society&lt;/cite&gt; B &lt;strong&gt;72&lt;/strong&gt; (2010): 343--366&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1005.2137&quot;&gt;arxiv:1005.2137&lt;/a&gt;
+[Arxiv version includes an important correction to Assumption 2 and related
+theorems]
+	&lt;li&gt;Xiaofeng Shao, Wei Biao Wu, &quot;Asymptotic spectral theory for
+nonlinear time series&quot;, &lt;a href=&quot;http://arxiv.org/abs/math.ST/0611029&quot;&gt;math.ST/0611029&lt;/a&gt;
+	&lt;li&gt;M. Siefert, J. Peinke and R. Friedrich, &quot;On a quantitative method
+to analyse dynamical and measurement noise,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/physics/0108034&quot;&gt;physics/0108034&lt;/a&gt;
+	&lt;li&gt;A. Sitz, U. Schwarz, J. Kurths, H. U. Voss, &quot;Estimation of
+parameters and unobserved components for nonlinear systems from noisy time
+series,&quot; &lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;66&lt;/strong&gt; (2002): 016210
+	&lt;li&gt;Michael Small and Kevin Judd, &quot;Detecting periodicity in
+experimental data using linear modeling techniques&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/physics/9810021&quot;&gt;physics/9810021&lt;/a&gt;
+	&lt;li&gt;Vadim N. Smelyanskiy and Dmitry G. Luchinsky, &quot;Inference of
+stochastic nonlinear oscillators with applications to physiological problems&quot;,
+&lt;a href=&quot;http://arxiv.org/abs/physics/0403121&quot;&gt;physics/0403121&lt;/a&gt; [They
+present this as a Bayesian inference issue, but the core of their work appears,
+from skimming, to be an efficient method for computing the likelihood, so it'd
+apply equally well to maximum likelihood inference, for instance.]
+	&lt;li&gt;V. N. Smelyanskiy, D. A. Timucin, A. Bandrivskyy and D. G.
+Luchinsky, &quot;Model reconstruction of nonlinear dynamical systems driven by
+noise&quot;, &lt;a href=&quot;http://arxiv.org/abs/physics/0310062&quot;&gt;physics/0310062&lt;/a&gt;
+	&lt;li&gt;Dmitry A. Smirnov, Vladislav S. Vlaskin and Vladimir I.
+Ponomarenko, &quot;Estimation of parameters in one-dimensional maps from noisy
+chaotic time series&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1016/j.physleta.2004.12.092&quot;&gt;&lt;cite&gt;Physics Letters
+A&lt;/cite&gt; &lt;strong&gt;336&lt;/strong&gt; (2005): 448--458&lt;/a&gt;
+	&lt;li&gt;Eduardo D. Sontag, &quot;For differential equations with r parameters,
+2r+1 experiments are enough for identification,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/math.DS/0111135&quot;&gt;math.DS/0111135&lt;/a&gt;
+	&lt;li&gt;D. Sornette and V. F. Pisarenko, &quot;Properties of a simple bilinear
+stochastic model: estimation and predictability&quot;, &lt;a
+href=&quot;http://arxiv.org/abs/physics/0703217&quot;&gt;physics/0703217&lt;/a&gt;
+	&lt;li&gt;Ingo Steinwart, Marian Anghel, &quot;Consistency of support vector machines for forecasting the evolution of an unknown ergodic dynamical system from observations with unknown noise&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/07-AOS562&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (2009): 841--875&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0707.0322&quot;&gt;arxiv:0707.0322&lt;/a&gt;
+	&lt;li&gt;Jean-Pierre Stockis, Jurgen Franke and Joseph Tadjuidje Kamgaing,
+&quot;On geometric ergodicity of CHARME
+models&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9892.2010.00651.x&quot;&gt;Journal
+of Time Series Analysis&lt;/&gt;cite&gt; &lt;strong&gt;31&lt;/strong&gt; (2010): 141--152&lt;/a&gt;
+	&lt;li&gt;Tomoya Suzuki, Tohru Ikeguchi, and Masuo Suzuki, &quot;Effects of data
+windows on the methods of surrogate data&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1103/PhysRevE.71.056708&quot;&gt;&lt;cite&gt;Physical Review
+E&lt;/cite&gt; &lt;strong&gt;71&lt;/strong&gt; (2005): 056708&lt;/a&gt;
+	&lt;li&gt;Alexander G. Tartakovsky, &quot;Asymptotic Optimality of Certain
+Multihypothesis Sequential Tests: Non-i.i.d. Case&quot;, &lt;cite&gt;Statistical Inference
+for Stochastic Processes&lt;/cite&gt; &lt;strong&gt;1&lt;/strong&gt; (1998): 265--295
+	&lt;li&gt;Marco Thiel, M. Carmen Romano and Jurgen Kurths, &quot;How much
+information is contained in a recurrence plot?&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1016/j.physleta.2004.07.050&quot;&gt;&lt;cite&gt;Physics Letters
+A&lt;/cite&gt; &lt;strong&gt;330&lt;/strong&gt; (2004): 343--349&lt;/a&gt;
+	&lt;li&gt;Madeleine B. Thompson, &quot;A Comparison of Methods for Computing Autocorrelation Time&quot;, &lt;a href=&quot;http://arxiv.org/abs/1011.0175&quot;&gt;arxiv:1011.0175&lt;/a&gt;
+	&lt;li&gt;Tina Toni, David Welch, Natalja Strelkowa, Andreas Ipsen, Michael P.H. Stumpf, &quot;Approximate Bayesian computation scheme for parameter inference and model selection in dynamical systems&quot;, &lt;a href=&quot;http://arxiv.org/abs/0901.1925&quot;&gt;arxiv:0901.1925&lt;/a&gt;
+	&lt;li&gt;Masayuki Uchida and Nakahiro Yoshida, &quot;Information Criteria in
+Model Selection for Mixing Processes&quot;, &lt;cite&gt;Statistical Inference for
+Stochastic Processes&lt;/cite&gt; &lt;strong&gt;4&lt;/strong&gt; (2001): 73--98
+	&lt;li&gt;Yoshimasa Uematsu, &quot;Penalized Likelihood Estimation in High-Dimensional Time Series Models and its Application&quot;, &lt;a href=&quot;http://arxiv.org/abs/1504.06706&quot;&gt;arxiv:1504.06706&lt;/a&gt;
+	&lt;li&gt;Paolo Vidoni, &quot;A simple procedure for computing improved
+prediction intervals for autoregressive models&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/j.1467-9892.2009.00626.x&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2009): 577--590&lt;/a&gt;
+	&lt;li&gt;Juan M. Vilar-Fernandez and Ricardo Cao, &quot;Nonparametric Forecasting
+in Time Series --- A Comparative Study&quot;, &lt;a
+href=&quot;http://dx.doi.org/10.1080/03610910601158377&quot;&gt;&lt;cite&gt;Communications in
+Statistics: Simulation and Computation&lt;/cite&gt; &lt;strong&gt;36&lt;/strong&gt; (2007):
+311--334&lt;/a&gt;
+	&lt;li&gt;R. Vilela Mendes, R. Lima and T. Araujo, &quot;A Process-Reconstruction
+Analysis of Market Fluctuations,&quot; &lt;a
+href=&quot;http://arxiv.org/abs/cond-mat/0102301&quot;&gt;cond-mat/0102301&lt;/a&gt; [I don't care
+about the market, but they claim to have a new method for identifying
+distributions over entire sequences]
+	&lt;li&gt;Divakar Viswanath, Xuan Liang, Kirill Serkh, &quot;Metric Entropy and the Optimal Prediction of Chaotic Signals&quot;, &lt;a href=&quot;http://arxiv.org/abs/1102.3202&quot;&gt;arxiv:1102.3202&lt;/a&gt;
+	&lt;li&gt;Li Wang, Lijian Yang, &quot;Spline-backfitted kernel smoothing of
+nonlinear additive autoregression
+model&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/009053607000000488&quot;&gt;&lt;cite&gt;Annals of
+Statistics&lt;/cite&gt; &lt;strong&gt;35&lt;/strong&gt; (2007):
+2474--2503&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/math/0612677&quot;&gt;arxiv:math/0612677&lt;/a&gt;
+	&lt;li&gt;Qiying Wang and Peter C. B. Phillips, &quot;A specification test for nonlinear nonstationary models&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/12-AOS975&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;40&lt;strong&gt; (2012): 727--758&lt;/a&gt;
+	&lt;li&gt;Zijun Wang, &quot;Finite Sample Performances of the Model Selection Approach in Nonparametric Model Specification for Time Series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1080/03610920802531314&quot;&gt;&lt;cite&gt;Communications in Statistics: Theory and Methods&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt;
+(2009): 2302--2330&lt;/a&gt;
+	&lt;li&gt;Halbert White, &lt;cite&gt;Asymptotic Theory for Econometricians&lt;/cite&gt;
+	&lt;li&gt;Michael Wolf and Dan Wunderli, &quot;Bootstrap Joint Prediction Regions&quot;, &lt;a href=&quot;http://dx.doi.org/10.1111/jtsa.12099&quot;&gt;&lt;cite&gt;Journal of Time Series Analysis&lt;/cite&gt; &lt;strong&gt;forthcoming&lt;/strong&gt; (2014)&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;http://www.stat.uchicago.edu/~wbwu/&quot;&gt;Wei Biao Wu&lt;/a&gt;
+		&lt;ul&gt;
+		&lt;li&gt;and
+Jan Mielniczuk, &quot;Kernel Density Estimation for Linear Processes&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1035844982&quot;&gt;&lt;cite&gt;Annals
+of Statistics&lt;/cite&gt; &lt;strong&gt;30&lt;/strong&gt; (2002): 1441--1459&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Herwig Wendt, Patrice Abry and Stephane Jaffard, &quot;Bootstrap for
+Empirical Multifractal Analysis&quot;, &lt;citE&gt;IEEE Signal Processing Magazine&lt;/cite&gt;
+July 2007, pp. 38--48 [+ technical papers by these authors]
+	&lt;li&gt;Yingcun Xia, Howell Tong, &quot;Feature Matching in Time Series Modeling&quot;, &lt;a href=&quot;http://arxiv.org/abs/1104.3073&quot;&gt;arxiv:1104.3073&lt;/a&gt;
+	&lt;li&gt;Han Xiao and Wei Biao Wu, &quot;Covariance matrix estimation for stationary time series&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/11-AOS967&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;40&lt;/strong&gt; (2012): 466--493&lt;/a&gt;
+	&lt;li&gt;Chen Xu, Yao Xie, &quot;Conformal prediction for dynamic time-series&quot;, &lt;a href=&quot;http://arxiv.org/abs/2010.09107&quot;&gt;arxiv:2010.09107&lt;/a&gt;
+	&lt;li&gt;Hongqi Xue, Hongyu Miao, and Hulin Wu, &quot;Sieve estimation of constant and time-varying coefficients in nonlinear ordinary differential equation models by considering both numerical error and measurement error&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1278861251&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2010): 2351--2387&lt;/a&gt;
+	&lt;li&gt;A. Zeileis and G. Grothendieck, &quot;zoo: S3 Infrastructure for Regular
+and Irregular Time Series&quot;, &lt;a
+href=&quot;http://www.jstatsoft.org/v14/i06/&quot;&gt;&lt;cite&gt;Journal of Statistical
+Software&lt;/cite&gt; &lt;strong&gt;14&lt;/strong&gt; (2005): 1--27&lt;/a&gt;, &lt;a
+href=&quot;http://arxiv.org/abs/math.ST/0505527&quot;&gt;math.ST/0505527&lt;/a&gt;
+	&lt;li&gt;Ting Zhang, Hwai-Chung Ho, Martin Wendler, Wei Biao Wu, &quot;Block Sampling under Strong Dependence&quot;, &lt;a href=&quot;http://arxiv.org/abs/1312.5807&quot;&gt;arxiv:1312.5807&lt;/a&gt;
+	&lt;li&gt;Yuexu Zhao, Zhengyan Lin, &quot;Limit theorems for kernel density estimators under dependent samples&quot;, &lt;a href=&quot;http://arxiv.org/abs/1305.5882&quot;&gt;arxiv:1305.5882&lt;/a&gt;
+	&lt;li&gt;Zhibiao Zhao and Wei Biao Wu, &quot;Confidence bands in nonparametric time series regression&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/07-AOS533&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;36&lt;/strong&gt; (2008): 1854--1878&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/0808.1010&quot;&gt;arxiv:0808.1010&lt;/a&gt;
+	&lt;li&gt;Zhou Zhou, &quot;Nonparametric inference of quantile curves for nonstationary time series&quot;, &lt;a href=&quot;http://projecteuclid.org/euclid.aos/1278861246&quot;&gt;&lt;citE&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;38&lt;/strong&gt; (2010): 2187--2217&lt;/a&gt;
+	&lt;li&gt;Nicolas L. Ziebarth, Karen C. Abbott and Anthony R. Ives,
+&quot;Weak population regulation in ecological time series&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1111/j.1461-0248.2009.01393.x&quot;&gt;&lt;cite&gt;Ecology Letters&lt;/cite&gt; &lt;strong&gt;13&lt;/strong&gt; (2010): 21--31&lt;/a&gt;
+	&lt;li&gt;M. Zukovic, D. T. Hristopulos, &quot;Spartan Random Processes in Time
+Series Modeling&quot;, &lt;a href=&quot;http://arxiv.org/abs/0709.3418&quot;&gt;0709.3418&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;To write/finish:
+	&lt;li&gt;CRS, &quot;Learning Rates and Recurrence Times&quot; [a.k.a. &quot;Wait and see&quot;]
+	&lt;li&gt;CRS, &quot;Algorithms for Inferring the Statistical Structure of Symbol
+Sequences: History and Review&quot;
+	&lt;li&gt;Co-conspirators to be named later + CRS, &quot;SPASM&quot; [If I don't end up just encouraging from the sidelines...]
+	&lt;/ul&gt;
+</description>
+  </item>
+  </channel>
+</rss>

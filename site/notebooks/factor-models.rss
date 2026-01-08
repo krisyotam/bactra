@@ -1,0 +1,315 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Factor Models in Statistics</title>
+    <link>http://bactra.org/notebooks/2025/07/07#factor-models</link>
+    <description>
+\[
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\]
+
+&lt;P&gt;Factor models are a specific kind of latent-variable model in multivariate
+&lt;a href=&quot;statistics.html&quot;&gt;statistics&lt;/a&gt;, where the latent variables and the
+observable variables are both continuous, and the relationship between the two
+is linear.  The basic form is that the latent variable \( F \) is a \( q \)-dimensional
+vector, the observables form a \( p \)-dimensional vector \( X\), and the relationship
+is
+
+\[
+X = F\mathbf{w} + \epsilon
+\]
+
+for a \( q\times p \) matrix of &quot;loadings&quot; \( \mathbf{w}\), and a \( p \)-dimensional
+noise vector \( \epsilon\), which is assumed to be independent of, or at least
+uncorrelated with, the factor vector \( F\), and with no correlations between the
+different coordinates of \( \epsilon \).  The covariance matrix of \( \epsilon \) is
+thus a diagonal matrix \( \mathbf{\psi}\), and the covariance of \( X \) is
+
+\[
+\Var{X} = \mathbf{w}^T \Var{F} \mathbf{w} + \mathbf{\psi}
+\]
+
+&lt;P&gt;Now, if \( \Var{F} \) is anything other than the identity matrix \( \mathbf{I}_q\),
+we can always use principal components analysis / singular value decomposition
+to define a new \( q \)-dimensional vector \( G \) where \( \Var{G} = \mathbf{I}_q \) and
+\( F = G\mathbf{r}\), for a \( q\times q \) matrix \( \mathbf{r} \).  Then, since the
+relationship of \( F \) and \( X \) is linear, we also have
+
+\[
+X=G \mathbf{r} \mathbf{w} +\epsilon \equiv G \mathbf{w}^{\prime} + \epsilon
+\]
+
+&lt;P&gt;From a purely statistical point of view, therefore, we can always take the
+factor variables to have unit variance and no correlations.  The covariance
+matrix of \( X \) is thus
+\[
+\Var{X} = \mathbf{w}^T \mathbf{w} + \mathbf{\psi}
+\]
+
+Since \( \mathbf{w} \) has only \( q \) rows, this means that \( \mathbf{w}^T \mathbf{w} \)
+has rank \( q\), the covariance matrix is of the form often called &quot;low rank plus
+noise&quot;.
+
+&lt;h4&gt;Change of Coordinates and the &quot;Rotation Problem&quot;&lt;/h4&gt;
+
+&lt;P&gt;Geometrically, as \( F \) ranges through \( \mathbb{R}^q\), the &quot;structured&quot; part
+of \( X\), \( F\mathbf{w}\), traces out a \( q \)-dimensional linear subspace in
+\( \mathbb{R}^p \).  Taking each row of \( \mathbf{w} \) as a vector, that subspace is
+the span of those vectors, and I'll abuse notation to write it
+\( \mathrm{span}(\mathbf{w}) \).  The distribution of \( F\mathbf{w} \) is the
+distribution of values on \( \mathrm{span}(\mathbf{w}) \); \( \epsilon \) is the
+distribution of perturbations off of \( \mathrm{span}(\mathbf{w}) \).  The use of a
+particular \( F \) is the choice of a particular coordinate system on
+\( \mathrm{span}(\mathbf{w})\), but statistically any coordinate system is equally
+good, because it won't change the distribution of \( F\mathbf{w} \).  In fact, for
+any linear transformation of coordinates, where \( F = G \mathbf{r}\), we also
+have \( F\mathbf{w} = G \mathbf{r}\mathbf{w}\), so if we re-define the loading
+matrix to \( \mathbf{r}\mathbf{w}\), we have another factor model which predicts
+exactly the same distribution of observables, and \(  \mathrm{span}(\mathbf{w})
+= \mathrm{span}(\mathbf{r}\mathbf{w}) \).  (Nonlinear changes of coordinates,
+e.g., from Cartesian to polar, would break the linear relationship between
+the &lt;em&gt;coordinates&lt;/em&gt; of \( F \) and those of \( X\), even though the linear
+relationship between &lt;em&gt;vectors&lt;/em&gt; would remain.)  The
+&lt;a href=&quot;partial-identification.html&quot;&gt;maximal identifiable parameters&lt;/a&gt; of
+the factor model are thus the distribution of \( F\mathbf{w} \) and
+\( \mathbf{\psi}\), &lt;em&gt;not&lt;/em&gt; \( \mathbf{w} \) or the distribution of \( F \).  (The
+subspace \( \mathrm{span}(\mathbf{w}) \) is identified because it's implied by a
+knowledge of the distribution of \( F\mathbf{w} \).)  Of course, we might have
+reason based on some other source of knowledge to prefer one coordinate system
+over another, but this cannot come from the distribution of \( X\), the observable
+variables.  (See my discussion of Rohe and Zeng 2023 below.)  Factor models can thus be seen as an example
+of &lt;a href=&quot;manifold-learning.html&quot;&gt;manifold learning&lt;/a&gt;, with the special
+assumption that the manifold is a linear subspace.
+
+&lt;P&gt;(&quot;Confirmatory&quot; factor analysis does not really change that last conclusion.
+It essentially tests goodness of fit of a unrestricted estimate of \( \mathbf{w} \)
+against the fit of a restricted model where one or more entries of \( \mathbf{w} \)
+are fixed a priori, usually to 0.  But any loading matrix with those
+restrictions is observationally equivalent to a matrix \( \mathbf{u} =
+\mathbf{r}\mathbf{w} \) where \( \mathbf{r} \) is any linear coordinate change, and a
+continuous infinity of those \( \mathbf{u} \) will &lt;em&gt;not&lt;/em&gt; have the desired
+0s.  Each zero in some coordinate system really imposes a one-equation
+algebraic constraint on \( \mathbf{w}^T \mathbf{w}\), and we're really testing
+those restrictions.)
+
+&lt;h4&gt;All-Positive Covariances and &quot;General Factors&quot;&lt;/h4&gt;
+
+&lt;P&gt;I remarked above that in a factor model, the covariance matrix of the
+observables \( \Var{X} \) always takes the form \( \mathbf{w}^T \mathbf{w} +
+\mathbf{\psi} \).  Suppose that all of the entries in \( \Var{X} \) are non-negative,
+i.e., all of the observable variables are positively correlated with each other
+(or at worst un-correlated).  Now, it's evident that the off-diagonal entries
+of \( \Var{X} \) and \( \mathbf{w}^T\mathbf{w} \) are equal, because \( \mathbf{\psi} \) is
+a diagonal matrix.  But the diagonal entries in \( \mathbf{w}^T\mathbf{w} \) are
+the variances of \( F\mathbf{w} \) along the observable coordinates, so they must
+be non-negative as well.  Hence if \( \Var{X} \) has only non-negative entries, so
+does \( \mathbf{w}^T\mathbf{w} \).  At this point,
+the &lt;a href=&quot;https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem&quot;&gt;Frobenius-Perron
+theorem of linear algebra&lt;/a&gt; tells us that (i) all of the eigenvalues of
+\( \mathbf{w}^T\mathbf{w} \) are non-negative, and (ii) the eigenvector
+corresponding to the largest eigenvalue has all positive entries.  We write
+\( \mathbf{w}^T \mathbf{w} = \mathbf{v}^T \mathbf{\lambda} \mathbf{v}\), with
+\( \mathbf{\lambda} \) the diagonal, non-negative matrix of eigenvalues and
+\( \mathbf{v} \) the corresponding matrix of eigenvectors.  (In general,
+Frobenius-Perron allows for different left and right eigenvectors, but
+\( \mathbf{w}^T\mathbf{w} \) is manifestly symmetric.)  We can thus &lt;em&gt;choose&lt;/em&gt;
+to set \( \mathbf{w} = \mathbf{\lambda}^{1/2} \mathbf{v} \).  In context, this
+means we can choose a coordinate system for \( F \) where each latent coordinate
+(i) &quot;explains&quot; some (positive) share of the variance of the observables, and
+(ii) the latent coordinate which &quot;explains&quot; the largest share of variance is
+positively correlated with all observables.  If you want to call this latent
+coordinate a &quot;general factor&quot;, feel free, but notice this has to exist,
+mathematically, as soon as you have both all-positive correlations &lt;em&gt;and&lt;/em&gt;
+decide to use a factor model.
+
+&lt;P&gt;I should explain how factor analysis is related to but different from
+the principal components, but having just been writing about this in
+my lecture notes, I'll just refer to that (link below).
+
+&lt;P&gt;&lt;em&gt;Questions:&lt;/em&gt; In large dimensions, how different do random covariance
+matrices look from low-rank-plus-noise matrices?  For every \( q \)-factor model
+with given means and covariance matrices, there is a mixture model with \( q+1 \)
+discrete clusters and the same means and covariances; is the distinction
+between them identifiable if we go to higher moments?
+
+&lt;P&gt;Notoriously, factor analysis comes out of psychology, and the attempt to
+infer general mental attributes from test scores.  But I have said more than
+enough about that &lt;a href=&quot;iq.html&quot;&gt;elsewhere&lt;/a&gt;.
+
+&lt;P&gt;Constructively: I am very interested in the possibilities of factor models
+for data reduction
+in &lt;a href=&quot;factor-models-for-time-and-space-time.html&quot;&gt;high-dimensional
+time-series data, especially spatio-temporal data&lt;/a&gt;.
+
+
+&lt;ul&gt;See also:
+	&lt;li&gt;&lt;a href=&quot;graphical-models.html&quot;&gt;Graphical Models&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;manifold-learning.html&quot;&gt;Manifold Learning&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;mixture-models.html&quot;&gt;Mixture Models&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;optimal-linear-prediction.html&quot;&gt;Optimal Linear Prediction and Estimation&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;partial-identification.html&quot;&gt;Partial Identification&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;thomson-sampling-model.html&quot;&gt;The Thomson Ability-Sampling Model&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;random-matrix-theory.html&quot;&gt;Random Matrix Theory&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;recommenders.html&quot;&gt;Recommendation Systems and Collaborative Filtering&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;symmetries-of-neural-networks.html&quot;&gt;Symmetries of Neural Networks&lt;/a&gt;
+	&lt;/ul&gt;
+
+
+&lt;ul&gt;Recommended, big picture:
+	&lt;li&gt;David J. Bartholomew, &lt;cite&gt;Latent Variable Models and Factor Analysis&lt;/cite&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, close-ups:
+	&lt;li&gt;J. Scott Armstrong, &quot;Derivation of theory by means of factor analysis or Tom Swift and his electric factor analysis machine&quot;, &lt;cite&gt;The American Statistician&lt;/cite&gt; &lt;strong&gt;21:5&lt;/strong&gt; (1967): 17--21 [&lt;a href=&quot;http://repository.upenn.edu/marketing_papers/13/&quot;&gt;Reprint&lt;/a&gt;]
+	&lt;li&gt;Philipp Fleig and Ilya Nemenman, &quot;Statistical properties of large data sets with linear latent features&quot;, 
+&lt;a href=&quot;https://doi.org/10.1103/PhysRevE.106.014102&quot;&gt;&lt;cite&gt;Physical Review E&lt;/cite&gt; &lt;strong&gt;106&lt;/strong&gt; (2022): 014102&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/2111.04641&quot;&gt;arxiv:2111.04641&lt;/a&gt; [The results in Appendix A can all be derived &lt;em&gt;without&lt;/em&gt; assuming Gaussianity; I might post those proofs.]
+	&lt;li&gt;Yi-hao Kao and Benjamin Van Roy, &quot;Learning a Factor Model via Regularized PCA&quot;, &lt;a href=&quot;https://doi.org/10.1007/s10994-013-5345-8&quot;&gt;&lt;cite&gt;Machine Learning&lt;/cite&gt; &lt;strong&gt;91&lt;/strong&gt; (2013): 279--303&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1111.6201&quot;&gt;arxiv:1111.6201&lt;/a&gt;
+	&lt;li&gt;Wim Krijnen, &quot;Positive Loadings and Factor Correlations from Positive Covariances&quot;, &lt;a href=&quot;https://doi.org/10.1007/BF02289861&quot;&gt;&lt;cite&gt;Psychometrika&lt;/cite&gt; &lt;strong&gt;69&lt;/strong&gt; (2004): 655--660&lt;/a&gt;
+	&lt;li&gt;John C. Loehlin, &lt;cite&gt;Latent Variable Models: An Introduction to Factor, Path, and
+Structural Analysis&lt;/cite&gt;
+	&lt;li&gt;Paul E. Meehl, &quot;Four Queries About Factor Reality&quot;, &lt;a href=&quot;https://meehl.umn.edu/sites/meehl.umn.edu/files/files/149fourqueriesfactorreality.pdf&quot;&gt;&lt;cite&gt;History and Philosophy of Psychology Bulletin&lt;/cite&gt; &lt;strong&gt;5&lt;/strong&gt; (1993): 4--5&lt;/a&gt;
+	&lt;li&gt;Robert A. Peterson, &quot;A Meta-Analysis of Variance Accounted for and Factor Loadings in Exploratory Factor Analysis&quot;, &lt;a href=&quot;https://doi.org/10.1023/A:1008191211004&quot;&gt;&lt;cite&gt;Marketing Letters&lt;/cite&gt;
+&lt;strong&gt;11&lt;/strong&gt; (2000): 261--275&lt;/a&gt;
+	&lt;li&gt;Kristopher J. Preacher and Robert C. MacCallum, &quot;Repairing Tom Swift's Electric Factor Analysis Machine&quot;, &lt;cite&gt;Understanding Statistics&lt;/cite&gt;
+&lt;strong&gt;2&lt;/strong&gt; (2003): 13--43&lt;/a&gt; [The objection about nonlinearity seems
+deeply unfair to me: if one is actually using factor analysis
+to &lt;em&gt;discover&lt;/em&gt; things, when would one be willing to assert the linearity?
+Similarly, how is one to know which rotation of the factors is better? By
+definition, the different rotations are all empirically equivalent, so in a
+genuinely new domain we don't know which ones group related quantities
+together.  &lt;a href=&quot;http://hdl.handle.net/1808/1492&quot;&gt;Reprint&lt;/a&gt;]
+	&lt;li&gt;Karl Rohe, Muzhe Zeng, &quot;Vintage Factor Analysis with Varimax
+Performs Statistical
+Inference&quot;,
+&lt;a href=&quot;https://doi.org/10.1093/jrsssb/qkad029&quot;&gt;&lt;cite&gt;Journal of the Royal
+Statistical Society&lt;/cite&gt; B &lt;strong&gt;85&lt;/strong&gt; (2023): 1037--1060&lt;/a&gt;,
+ &lt;a href=&quot;http://arxiv.org/abs/2004.05387&quot;&gt;arxiv:2004.05387&lt;/a&gt; [Let
+me preface my remarks by saying that (1) this is a technically adept and
+well-written paper which makes nice contributions to a number of applied areas;
+(2) rhetorically, I figure in the paper as the stodgy voice of received error,
+to be overthrown by new knowledge; and (3) Karl was nonetheless very gracious
+when we corresponded about the paper.  All of which said: the rotation problem
+leads to lack of identifiability of the factors (equivalently, of the loadings)
+because we're free to use any coordinate system we like for the factor space.
+We don't even have to use Cartesian coordinates, we could use (e.g.) spherical
+and then the observables would be nonlinear functions of the coordinates in the
+latent space.  The assumption Drs. Rohe and Zeng are making here is (roughly)
+&quot;there are preferred axes in the latent space, where most samples depart from
+the origin on just one (or a few) coordinates&quot;.  &lt;em&gt;If&lt;/em&gt; that is true then
+that is indeed reasonable, all else being equal, to prefer using those axes as
+the basis for factors coordinates.  (Why they should be orthogonal to each other I
+couldn't begin to say.)  Someone who arbitrarily rotated to a different basis
+would still not be &lt;em&gt;wrong&lt;/em&gt;, they'd just find describing the distribution
+in the latent space more complicated than Rohe and Zeng would.]
+	&lt;li&gt;Mohamed Saidane, Xavier Bry and Christian Lavergne,
+&quot;Generalized Linear Factor Models: A New Local EM Estimation Algorithm&quot;,
+&lt;a href=&quot;https://doi.org/10.1080/03610926.2013.790450&quot;&gt;&lt;cite&gt;Communications in Statistics: Theory and
+Methods&lt;/cite&gt; &lt;strong&gt;42&lt;/strong&gt; (2013): 2944--2958&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;Recommended, historical:
+	&lt;li&gt;Charles Spearman, &quot;``General Intelligence,'' Objectively Determined
+and Measured&quot;, &lt;cite&gt;American Journal of Psychology&lt;/cite&gt; &lt;strong&gt;15&lt;/strong&gt;
+(1904): 201--293 [&lt;a href=&quot;http://psychclassics.yorku.ca/Spearman/&quot;&gt;Online&lt;/a&gt;]
+	&lt;li&gt;Peter H. Sch&amp;ouml;nemann and Ming-Mei Wang, &quot;Some new results on factor indeterminacy&quot;, &lt;a href=&quot;https://doi.org/10.1007/BF02291413&quot;&gt;&lt;cite&gt;Psychometrika&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (1972): 61--91&lt;/a&gt;
+	&lt;li&gt;James H. Steiger
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Factor indeterminacy in the 1930's and the 1970's some interesting parallels&quot;, &lt;a href=&quot;https://doi.org/10.1007/BF02293967&quot;&gt;&lt;cite&gt;Psychometrka&lt;/cite&gt; &lt;strong&gt;44&lt;/strong&gt; (1979): 157--167&lt;/a&gt;
+		&lt;li&gt;&quot;The relationship between external variables and common factors&quot;, &lt;a href=&quot;https://doi.org/10.1007/BF02293788&quot;&gt;&lt;cite&gt;Psychometrika&lt;/cite&gt; &lt;strong&gt;44&lt;/strong&gt; (1979): 93--97&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Godfrey H. Thomson
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Some Points of Mathematical Technique in the Factorial Analysis of Ability&quot;, &lt;a href=&quot;https://doi.org/10.1037/h0062007&quot;&gt;&lt;cite&gt;Journal of Educational Psychology&lt;/cite&gt; &lt;strong&gt;27&lt;/strong&gt; (1936): 37--54&lt;/a&gt;
+		&lt;li&gt;&lt;a href=&quot;http://www.archive.org/details/factorialanalysi032965mbp&quot;&gt;&lt;cite&gt;The Factorial Analysis of
+Human Ability&lt;/cite&gt;&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;L. L. Thurstone, &quot;The Vectors of Mind&quot;, &lt;cite&gt;Psychological Review&lt;/cite&gt; &lt;strong&gt;41&lt;/strong&gt; (1934): 1--32 [&lt;a href=&quot;http://psychclassics.yorku.ca/Thurstone/&quot;&gt;Online&lt;/a&gt;]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Modesty forbids me to recommend:
+	&lt;li&gt;The chapters on principal components and factor analysis
+in &lt;a href=&quot;http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV&quot;&gt;&lt;cite&gt;Advanced Data
+Analysis from an Elementary Point of View&lt;/cite&gt;&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Umberto Amato, Anestis Antoniadis, Alexander Samarov, Alexander
+Tsybakov, &quot;Noisy Independent Factor Analysis Model for Density Estimation and
+Classification&quot;, &lt;a href=&quot;http://arxiv.org/abs/0906.2885&quot;&gt;arxiv:0906.2885&lt;/a&gt;
+	&lt;li&gt;Ery Arias-Castro, S&amp;eacute;bastien Bubeck, and G&amp;aacute;bor Lugosi,
+&quot;Detection of
+correlations&quot;, &lt;a href=&quot;https://doi.org/10.1214/11-AOS964&quot;&gt;Annals of
+Statistics&lt;/cite&gt;
+&lt;strong&gt;40&lt;/strong&gt; (2012): 412--435&lt;/a&gt;
+	&lt;li&gt;Jushan Bai and Kunpeng Li, &quot;Statistical analysis of factor models
+of high dimension&quot;, &lt;a href=&quot;https://doi.org/10.1214/11-AOS966&quot;&gt;&lt;cite&gt;Annals
+of Statistics&lt;/cite&gt;
+&lt;strong&gt;40&lt;/strong&gt; (2012): 436--465&lt;/a&gt;
+	&lt;li&gt;Tony Cai, Zongming Ma, Yihong Wu, &quot;Optimal Estimation and Rank Detection for Sparse Spiked Covariance Matrices&quot;, &lt;a href=&quot;http://arxiv.org/abs/1305.3235&quot;&gt;arxiv:1305.3235&lt;/a&gt;
+	&lt;li&gt;Venkat Chandrasekaran, Pablo A. Parrilo, and Alan S. Willsky,
+&quot;Latent variable graphical model selection via convex optimization&quot;,
+&lt;a href=&quot;https://doi.org/10.1214/11-AOS949&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt;
+&lt;strong&gt;40&lt;/strong&gt; (2012): 1935--1967&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1008.1290&quot;&gt;arxiv:1008.1290&lt;/a&gt;
+	&lt;li&gt;Yunxiao Chen, Xiaoou Li &amp; Siliang Zhang, &quot;Structured Latent Factor Analysis for Large-scale Data: Identifiability, Estimability, and Their Implications&quot;, &lt;a href=&quot;https://doi.org/10.1080/01621459.2019.1635485&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; forthcoming (2019)&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1712.08966&quot;&gt;arxiv:1712.08966&lt;/a&gt;
+	&lt;li&gt;John P. Cunningham, Zoubin Ghahramani, &quot;Unifying linear dimensionality reduction&quot;, &lt;a href=&quot;http://arxiv.org/abs/1406.0873&quot;&gt;arxiv:1406.0873&lt;/a&gt;
+	&lt;li&gt;Jianqing Fan, Jianhua Guo and Shurong Zheng, &quot;Estimating Number of Factors by Adjusted Eigenvalues Thresholding&quot;, &lt;a href=&quot;https://doi.org/10.1080/01621459.2020.1825448&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;117&lt;/strong&gt; (2022): 852--861&lt;/a&gt;
+	&lt;li&gt;Jianqing Fan, Yuan Liao, &quot;Learning Latent Factors from Diversified Projections and its Applications to Over-Estimated and Weak Factors&quot;,
+&lt;a href=&quot;https://doi.org/10.1080/01621459.2020.1831927&quot;&gt;&lt;cite&gt;Journal of the American Statistical Association&lt;/cite&gt; &lt;strong&gt;117&lt;/strong&gt; (2022): 909--924&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1908.01252&quot;&gt;arxiv:1908.01252&lt;/a&gt;
+	&lt;li&gt;Jianqing Fan, Yuan Liao, and Martina Mincheva,
+&quot;High-dimensional covariance matrix estimation in approximate factor models&quot;,
+&lt;a href=&quot;https://doi.org/10.1214/11-AOS944&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt;
+&lt;strong&gt;39&lt;/strong&gt; (2011): 3320--3356&lt;/a&gt;
+	&lt;li&gt;Philipp Fleig, Ilya Nemenman, &quot;Generative probabilistic matrix model of data with different low-dimensional linear latent structures&quot;, &lt;a href=&quot;http://arxiv.org/abs/2212.02987&quot;&gt;arxiv:2212.02987&lt;/a&gt;
+	&lt;li&gt;R&amp;eacute;ami Gribonval, Rodolphe Jenatton, Francis Bach, Martin Kleinsteuber, Matthias Seibert, &quot;Sample Complexity of Dictionary Learning and other Matrix Factorizations&quot;, &lt;a href=&quot;http://arxiv.org/abs/1312.3790&quot;&gt;arxiv:1312.3790&lt;/a&gt;
+	&lt;li&gt;Giles Hooker, Steven Roberts, &quot;Maximal Autocorrelation Functions in Functional Data Analysis&quot;, &lt;a href=&quot;http://arxiv.org/abs/1407.4578&quot;&gt;arxiv:1407.4578&lt;/a&gt;
+	&lt;li&gt;V. I. Koltchinskii, &quot;Empirical geometry of multivariate data: a deconvolution approach&quot;, &lt;a href=&quot;https://doi.org/10.1214/aos/1016218232&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;28&lt;/strong&gt; (2000): 591--629&lt;/a&gt;
+	&lt;li&gt;Dennis Leung, Mathias Drton, Hisayuki Hara, &quot;Identifiability of directed Gaussian graphical models with one latent source&quot; &lt;a href=&quot;http://arxiv.org/abs/1505.01583&quot;&gt;arxiv:1505.01583&lt;/a&gt;
+	&lt;li&gt;Vinicius Diniz Mayrink and Joseph Edward Lucas, &quot;Sparse latent factor models with interactions: Analysis of gene expression data&quot;, &lt;a href=&quot;https://doi.org/10.1214/12-AOAS607&quot;&gt;&lt;cite&gt;Annals of Applied Statistics&lt;/cite&gt;
+&lt;strong&gt;7&lt;/strong&gt; (2013): 799--822&lt;/a&gt;
+	&lt;li&gt;Roderick P. McDonald, &quot;A simple comprehensive model for the analysis of covariance structures: Some remarks on applications&quot;,
+&lt;a href=&quot;https://doi.org/10.1111/j.2044-8317.1980.tb00606.x&quot;&gt;&lt;cite&gt;British
+Journal of Mathematical and Statistical Psychology&lt;/cite&gt; &lt;strong&gt;33&lt;/strong&gt;
+(1980): 161-–183&lt;/a&gt;
+	&lt;li&gt;Art B. Owen and Jingshu Wang, &quot;Bi-Cross-Validation for Factor Analysis&quot;, &lt;a href=&quot;https://doi.org/10.1214/15-STS539&quot;&gt;&lt;cite&gt;Statistical Science&lt;/cite&gt; &lt;strong&gt;31&lt;/strong&gt; (2016): 119--139&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1503.03515&quot;&gt;arxiv:1503.03515&lt;/a&gt;
+&lt;	&lt;li&gt;Patrick O. Perry, Art B. Owen, &quot;A Rotation Test to Verify Latent Structure&quot;, &lt;a href=&quot;http://jmlr.csail.mit.edu/papers/v11/perry10a.html&quot;&gt;&lt;cite&gt;Journal of Machine Learning Research&lt;/cite&gt;
+&lt;strong&gt;11&lt;/strong&gt; (2010): 603--624&lt;/a&gt;
+	&lt;li&gt;Armeen Taeb, Venkat Chandrasekaran, &quot;Interpreting Latent Variables in Factor Models via Convex Optimization&quot;, &lt;a href=&quot;http://arxiv.org/abs/1601.00389&quot;&gt;arxiv:1601.00389&lt;/a&gt;
+	&lt;li&gt;Yichuan Tang, Ruslan Salakhutdinov, Geoffrey Hinton, &quot;Deep Mixtures of Factor Analysers&quot;, &lt;a href=&quot;http://arxiv.org/abs/1206.4635&quot;&gt;arxiv:1206.4635&lt;/a&gt;
+	&lt;li&gt;Tyler J. VanderWeele, Stijn Vansteelandt, &quot;A statistical test to reject the structural interpretation of a latent factor model&quot;, &lt;a href=&quot;http://arxiv.org/abs/2006.15899&quot;&gt;arxiv:2006.15899&lt;/a&gt;
+	&lt;li&gt;Ilker Yalcin and Yasuo Amemiya, &quot;Nonlinear Factor Analysis as a Statistical Method&quot;, &lt;a href=&quot;https://doi.org/10.1214/ss/1009213729&quot;&gt;&lt;cite&gt;Statistical Science&lt;/cite&gt; &lt;strong&gt;16&lt;/strong&gt; (2001): 275--294&lt;/a&gt;
+	&lt;li&gt;Xianli Zeng, Yingcun Xia, Linjun Zhang, &quot;Double Cross Validation for the Number of Factors in Approximate Factor Models&quot;, &lt;a href=&quot;http://arxiv.org/abs/1907.01670&quot;&gt;arxiv:1907.01670&lt;/a&gt;
+	&lt;li&gt;Kai Zhang, &quot;Rank-Extreme Association of Gaussian Vectors and Low-Rank Detection&quot;, &lt;a href=&quot;http://arxiv.org/abs/1306.0623&quot;&gt;arxiv:1306.0623&lt;/a&gt;
+	&lt;/ul&gt;
+
+&lt;ul&gt;To write:
+	&lt;li&gt;CRS, &quot;General Factors in Correlational Psychology: Artifacts and Myths&quot; [Basically, writing out the Perron-Frobenius argument in more detail...]
+	&lt;li&gt;CRS, &quot;Semi-Parametric Generalized-Linear Factor Models&quot; [Or, a brilliant scheme for replacing the linear dependence on the factors with a generalized additive model, if I can just get it to work...]
+	&lt;/ul&gt;
+
+
+
+
+&lt;h4&gt;Update history&lt;/h4&gt;
+
+(Incomplete)
+
+&lt;ul&gt;
+&lt;li&gt; Major revision 9 November 2017
+&lt;li&gt; Fixed minor algebraic typos and a broken link, added new paragraph about positively-loaded &quot;general factors&quot; on 6 August 2019
+&lt;li&gt; Added discussion of Rohe and Meng (2023) after correspondence with Prof. Rohe on 7 January 2024
+&lt;/ul&gt;
+</description>
+  </item>
+  </channel>
+</rss>

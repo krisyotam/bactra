@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Consistency (in statistics) or "Probably Approximately Correct"</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Consistency (in statistics) or "Probably Approximately Correct"</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 2 June 2018</i>
+
+<hr>
+
+<P>
+
+
+<P>In statistical jargon, an estimator of some quantity is "consistent" when it
+converges (in probability) on the true value as it gets more and more data.
+This is a mis-leading name for an important idea.
+
+<P>Suppose we have some quantity, canonically $\theta$, which we are trying to
+estimate from data $n$ data points, $ X_1, \ldots X_n \equiv X_{1:n} $ .  Our
+data are random, so any estimate based on the data, $\hat{\theta}_n$ will
+also be random.  We say that $\hat{\theta}_n$ is "consistent" when it converges
+in probability on $\theta$, whatever that true value might happen to be.  As
+you know, Babur, "converges in probability", means that you can set any margin
+of approximation $\epsilon > 0$, and any probability of error $\delta > 0$, and
+I can find an $N(\epsilon, \delta) < \infty$ which guarantees that, for $n \geq
+N(\epsilon, \delta)$, we have an $\epsilon$-good approximation with probability
+at least $1-\delta$:
+
+\[
+\mathbb{P}\left(|\theta - \hat{\theta}_n| \geq \epsilon\right) \leq \delta
+\]
+
+(If you are the sort of person who immediately asks "What about data which
+doesn't arrive in the form of a sequence, but an increasingly filled-in spatial
+grid?" or "What if I have only one measurement, but it's increasingly
+precise?", you can amuse yourself by adjusting the definition accordingly.)
+
+Turned around, convergence in probability means that you can pick any
+$\epsilon > 0$ and any $n$, and I can not only find a $\delta(\epsilon, n) < 1$
+such that
+
+\[
+\mathbb{P}\left(|\theta-\hat{\theta}_n| \geq \epsilon\right) \leq \delta(\epsilon, n)
+\]
+
+but also that, for every <em>fixed</em> $\epsilon$,
+
+\[
+\delta(\epsilon, n) \rightarrow 0
+\]
+
+<P>For doing <a href="learning-inference-induction.html">inference</a>, this is
+a pretty important notion, albeit a limited one.  A more ambitious
+goal would require that the estimator eventually give us the truth;
+consistency doesn't require that.  Or, we might ask that the estimator
+always come arbitrarily close to the truth, with enough data; consistency
+doesn't even require that.  (*)  All it requires is that we can have
+arbitrarily high (probabilistic) confidence of eventually getting
+arbitrarily close.  But <em>this</em> is often attainable.
+
+<P>When computer scientists re-invented this notion in the 1980s, they gave it
+the much more transparent name of "probably approximately correct" (PAC).
+Though, being computer scientists, they often add the restriction that the
+number of samples required, $N$, should grow only polynomially in $1/\epsilon$
+and $1/\delta$, and sometimes the further restriction that $\hat{\theta}_n$ be
+computable from $ X_{1:n} $ in <a href="computational-complexity.html">polynomial time</a>.
+
+<P>I am not <em>sure</em> of how the name "consistency" came about, but my
+impression, backed by
+<a href="http://jeff560.tripod.com/c.html">"Earliest Known Uses of Some of the
+Words of Mathematics", s.v. "Consistency"</a>, is as follows.  Fisher (at least
+at one point) thought of estimators and other statistical procedures as
+involving calculating the sample or "empirical" counter-parts of population
+quantities, like means, medians, or correlation coefficients.  For him, a
+procedure would be "consistent" if it gave the right answer when the population
+values were plugged in.  This, I think we can agree, is a sensible use of the
+word "consistent".  Fisher-consistency in turn <em>suggests</em> that the
+procedure will converge on the true value as the sample gets larger and larger,
+since we know (from the Glivenko-Cantelli theorem) that the empirical
+distribution converges on the true, population distribution.  But
+Fisher-consistency isn't enough for convergence to the truth; there would need
+to be some form of continuity as well.  It is also not necessary, since many
+procedures don't take the form of calculating empirical counter-parts of
+population quantities.  So "consistency" came to mean convergence to the truth,
+which is what really matters for inference.
+
+<P>*: To be more moderate, we might ask to come arbitrarily close to the
+truth <em>with probability 1</em>, i.e., let the estimator mess up on some
+bizarre, probability-0 exceptions.  This "almost sure" convergence is often
+called "strong consistency".  Interestingly,
+<a href="large-deviations.html">large deviations</a> theory often lets us show
+that the error probabilities $\delta(\epsilon, n)$ I mentioned above are
+exponentially small in $n$, therefore their sum $\sum_{n}{\delta(\epsilon, n)}
+< \infty$.  Then
+the <a href="https://en.wikipedia.org/wiki/Borel%E2%80%93Cantelli_lemma">Borel-Cantelli
+lemma</a> tells us that $\hat{\theta}_n$ is more than $\epsilon$ away from
+$\theta$ only finitely often, and so that $\hat{\theta}_n \rightarrow \theta$
+with probability 1.  (Indeed, the same argument works for
+slower-than-exponential decay of error probabilities, e.g., $\delta =
+O(n^{-2})$, so long as the deviation probabilities are summable.)
+
+<ul>See also:
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="expressive-power-vs-learnability.html">Expressive Power vs. Learnability</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/consistency-pac.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/consistency-pac.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

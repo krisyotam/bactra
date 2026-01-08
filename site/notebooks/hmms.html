@@ -1,0 +1,220 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Hidden Markov Models, a.k.a. State-Space Models</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Hidden Markov Models, a.k.a. State-Space Models</h2>
+
+<i>22 Aug 2019 16:26</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<P>See also:
+	<a href="chains-with-complete-connections.html">Chains with Complete Connections</a>;
+	<a href="ergodic-markov.html">Ergodic Theory of Markov and Related
+Processes</a>;
+	<a href="filtering.html">Filtering and State Estimation</a>;
+	<a href="inference-markov.html">Inference for Markov and Hidden
+Markov Models</a>;
+	<a href="markov.html">Markov Models</a>;
+	<a href="prediction-processes.html">Prediction Processes; Markovian (and Conceivably Causal) Representations of Stochastic Processes</a>;
+
+<ul>Recommended, bigger picture:
+	<li>Andrew M. Fraser, <cite>Hidden Markov Models and Dynamical
+Systems</cite> [Review: <a href="../reviews/fraser-on-HMMs/">Statistics of
+Moving Shadows</a>]
+	<li>Hans R. K&uuml;nsch, "State Space and Hidden Markov Models",
+pp. 109--173 in Ole E. Barndorff-Nielsen, David R. Cox and Claudia
+Kl&uuml;ppelberg (eds.), <cite>Complex Stochastic Systems</cite>
+	<li>Lawrence R. Rabiner, "A Tutorial on Hidden Markov Models and
+Selected Applications in Speech
+Recognition", <a href="http://dx.doi.org/10.1109/5.18626"><cite>Proceedings of
+the IEEE</cite> <strong>77</strong> (1989): 257--286</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>M. J. Beal, Z. Ghahramani and C. E. Rasmussen, "The Infinite Hidden
+Markov Model", in <cite>NIPS 14</cite> [<a
+href="http://www.gatsby.ucl.ac.uk/~edward/pub/iHMM.abs.html">link</a>]
+	<li>Robert J. Elliott, Lakhdar Aggoun and John B. Moore, <cite>Hidden
+Markov Models: Estimation and Control</cite>
+	<li>Zoubin Ghahramani and Michael I. Jordan, "Factorial Hidden Markov
+Models," <citE>Machine Learning</cite> <strong>29</strong> (1997): 245--273
+	<li>D. Hernando, V. Crespi and G. Cybenko, "Efficient Computation of
+the Hidden Markov Model Entropy for a Given Observation Sequence", <a
+href="http://dx.doi.org/10.1109/TIT.2005.850223"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 2681--2685</a> [By
+"hidden Markov model entropy" they mean the Shannon entropy of the set of
+hidden-state trajectories compatible with the observation sequence.  This has
+certain connections to the <a
+href="http://arxiv.org/abs/cond-mat/9808147">Lloyd-Pagels "thermodynamic depth"
+complexity measure</a>...]
+	<li>Seyoung Kim and Padhraic Smyth, "Segmental Hidden Markov Models
+with Random Effects for Waveform Modeling", <a
+href="http://jmlr.csail.mit.edu/papers/v7/kim06a.html"><cite>Journal of Machine
+Learning Research</cite> <strong>7</strong> (2006): 945--969</a>
+	<li>Jie Li, Jiaxin Wang, Yannan Zhao and Zehong Yang, "Self-adaptive
+design of hidden Markov models,", <cite>Pattern Recognition
+Letters</cite> <strong>25</strong> (2004): 197--210 [A penalized
+maximum-likelihood approach to selecting the right number of states and,
+potentially, architecture for HMMs.  The penalization scheme is based on
+various entropies associated with the HMM; it's hard to give these as
+straight-forward an information-theoretic interpretation as one would like ---
+it definitely does not seem to be a description length.]
+	</ul>
+
+<ul>To read:
+	<li>David Andrieux, "Bounding the coarse graining error in hidden Markov dynamics", <a href="http://arxiv.org/abs/1104.1025">arxiv:1104.1025</a>
+	<li>Olivier Aycard, Jean-Francois Mari and Richard Washington,
+"Learning to automatically detect features for mobile robots using second-order
+Hidden Markov Models", <a
+href="http://arxiv.org/abs/cs.AI/0501068">cs.AI/0501068</a>
+	<li>M. Cassandro, A. Galves and E. L&ouml;cherbach, "Partially Observed Markov Random Fields Are Variable Neighborhood Random Fields", <a href="http://dx.doi.org/10.1007/s10955-012-0488-8"><cite>Journal of Statistical Physics</cite>
+<strong>147</strong> (2012): 795--807</a>, <a href="http://arxiv.org/abs/1111.1177">arxiv:1111.1177</a>
+	<li>P. Dupont, F. Denis and Y. Esposito, "Links between probabilistic
+automata and hidden Markov models: probability distributions, learning models
+and induction algorithms", <a
+href="http://dx.doi.org/10.1016/j.patcog.2004.03.020"><cite>Pattern
+Recognition</citE> <strong>38</strong> (2005): 1349--1371</a>
+	<li>Guangyue Han and Brian Marcus, "Analyticity of Entropy Rate in
+Families of Hidden Markov Chains", <a
+href="http://arxiv.org/abs/math.PR/0507235">math.PR/0507235</a>
+	<li>Andrew Kempe, "Look-Back and Look-Ahead in the Conversion of Hidden
+Markov Models into Finite State Transducers", <a
+href="http://arxiv.org/abs/cmp-lg/9802001">cmp-lg/9802001</a>
+	<li>Yujian Li, "Hidden Markov models with states depending on
+observations", <a
+href="http://dx.doi.org/10.1016/j.patrec.2004.09.050"><citE>Pattern Recognition
+Letters</cite> <strong>26</strong> (2005): 977--984</a> [From the abstract,
+this sounds like a rediscovery of stochastic finite automata.]
+	<li>Brian Marcus, Karl Petersen and Tsachy Weissman (eds.), <cite>Entropy of Hidden Markov Processes and Connections to Dynamical Systems</cite>
+[<a href="http://cambridge.org/9780521111133">blurb</a>]
+	<li>Mohammad Rezaeian, "Hidden Markov Process: A New Representation,
+Entropy Rate and Estimation
+Entropy", <a href="http://arxiv.org/abs/cs.IT/0606114">cs.IT/0606114</a>
+	<li><a
+href="http://www.ri.cmu.edu/people/siddiqi_sajid.html">Sajid Siddiqi</a> and
+<a href="http://www.ri.cmu.edu/people/moore_andrew.html">Andrew Moore</a>,
+"Fast Inference and Learning in Large-State-Space HMMs", <cite>ICML 2005</cite>
+[<a
+href="http://www.ri.cmu.edu/pubs/pub_5098.html#abstract">Abstract</a>, <a
+href="http://www.ri.cmu.edu/pub_files/pub4/siddiqi_sajid_2005_1/siddiqi_sajid_2005_1.pdf">PDF</a>]
+	<li>Sajid Siddiqi, Byron Boots, Geoffrey Gordon, "Reduced-Rank
+Hidden Markov Models", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v9/siddiqi10a.html"><cite>Journal of Machine Learning Research</cite> Proceedings <strong>9</strong> (2010): 741--748</a>
+	<li>Padhraic Smyth, "Belief networks, hidden Markov models, and Markov random fields: a unifying view", <citE>Pattern Recognition Letters</cite>
+<strong>18</strong> (1997): 1261--1268
+[<a href="http://www.datalab.uci.edu/papers/prl.pdf">PDF preprint</a>]
+	<li>Padhraic Smyth, David Heckerman and Michael I. Jordan,
+"Probabilistic Independence Networks for Hidden Markov Probability
+Models", <cite>Neural Computation</cite> <strong>9</strong> (1997): 227--269
+[<a href="http://www.datalab.uci.edu/papers/hmmpin.pdf">PDF preprint</a>.
+Reprinted in Jordan and Sejnowski (eds.), <cite>Graphical Models</cite>,
+pp. 1--44]
+	<li>Vladislav B. Tadic and Arnaud Doucet, "Exponential forgetting and
+geometric ergodicity for optimal filtering in general state-space models", <a
+href="http://dx.doi.org/10.1016/j.spa.2005.03.005"><cite>Stochastic Processes
+and their Applications</cite> <strong>115</strong> (2005): 1408--1436</a>
+	<li>Ryan Turner, Marc Deisenroth, Carl Rasmussen, "State-Space
+Inference and Learning with Gaussian Processes", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v9/turner10a.html"><cite>Journal
+of Machine Learning Research</cite> Proceedings <strong>9</strong> (2010):
+868--875</a>
+	<li>Ramon van Handel, "Observability and nonlinear filtering",
+<cite>Probability Theory and Related Fields</cite> <strong>145</strong>
+(2009): 35--74, <a href="http://arxiv.org/abs/0708.3412">arxiv:0708.3412</a>
+	<li>M. Vidyasagar, <cite><a href="https://www.jstor.org/stable/j.ctt6wq0db">Hidden Markov Processes: Theory and Applications to Biology</a></cite>
+	<li>Ingmar Visser and Maarten Speekenbrink, "depmixS4: An R Package for Hidden Markov Models", <a href="http://www.jstatsoft.org/v36/i07/"><cite>Journal of Statistical Software</cite> <strong>36</strong> (2010): 7</a>
+	<li>L. Xie, V. A. Ugrinovskii and I. R. Petersen, "Probabilistic
+Distances Between Finite-State Finite-Alphabet Hidden Markov Models",
+<a href="http://dx.doi.org/10.1109/TAC.2005.844896">IEEE Transactions on
+Automatic Control</cite> <strong>50</strong> (2005): 505--511</a>
+	<li>G. G. Yin and V. Kirshnamurthy, "LMS Algorithms for Tracking Slow
+Markov Chains With Applications to Hidden Markov Estimation and Adaptive
+Multiuser Detection", <a
+href="http://dx.doi.org/10.1109/TIT.2005.850075"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 2475--2490</a>
+	<li>Xiaoxi Zhang, Timothy D. Johnson, Roderick J. A. Little, Yue Cao,
+"Quantitative magnetic resonance image analysis via the EM algorithm with stochastic variation", <cite>Annals of Applied Statistics</cite> <strong>2</strong>
+(2008): 736--755 = <a href="http://arxiv.org/abs/0807.4672">arxiv:0807.4672</a>
+	<li>Or Zuk, Eytan Domany, Ido Kanter, Michael Aizenman
+		<ul>
+		<li>"Taylor series
+expansions for the entropy rate of Hidden Markov
+Processes", <a href="http://arxiv.org/abs/cs.IT/0510005">cs.IT/0510005</a>
+		<li>"From finite-system entropy to entropy rate for a Hidden
+Markov Process", <a href="http://arxiv.org/abs/cs.IT/0510016">cs.IT/0510016</a>
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/hmms.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/hmms.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

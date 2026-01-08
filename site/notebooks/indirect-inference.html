@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Indirect Inference</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Indirect Inference</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:36</i>
+<br><i><a href="faq.html#5.4">First version</a>: 19 September 2010</i>
+
+<hr>
+
+<P>
+
+
+<P>A technique of parameter estimation for simulation models.  You go and build
+a stochastic generative model of your favorite process or assemblage, and,
+being a careful scientist, you do a conscientious job of trying to include what
+you guess are all the most important mechanisms.  The result is something you
+can step through to produce a simulation of the process of interest.  But your
+model contains some unknown parameters, let's say
+generically \( \theta \), and you would like to tune those to match the
+data --- or see if, despite your best efforts, there are aspects of the
+data which your model just can't match.
+
+<P>Very often, you will find that your model is too complicated for you to
+appeal to any of the usual estimation methods
+of <a href="statistics.html">statistics</a>.  Because you've been aiming for
+scientific adequacy rather than statistical tractability, it will often happen
+that there is no way to even calculate the likelihood of a given data
+set \( x_1, x_2, \ldots x_t \equiv x_1^t \) under
+parameters \( \theta \) in closed form, which would rule out even
+numerical likelihood maximization, to say nothing of Bayesian methods, should
+you be into them.  (For concreteness, I am writing as though the data were just
+a <a href="time-series.html">time series</a>, possibly vector-valued, but the
+ideas adapt in the obvious way to spatial processes or more complicated
+formats.)  Yet you <em>can</em> simulate; it seems like there should be some
+way of saying whether the simulations look like the data.
+
+<P>This is where indirect inference comes in, with what I think is a really
+brilliant idea.  Introduce a <em>new</em> model, called the "auxiliary model",
+which is mis-specified and typically not even generative, but
+is <em>easily</em> fit to the data, and to the data alone.  (By that last I
+mean that you don't have to impute values for latent variables, etc., etc.,
+even though you might know those variables exist and are causally important.)
+The auxiliary model has its own parameter vector \( \beta \), with an
+estimator \( \hat{\beta} \).  These parameters describe aspects of the
+distribution of observables, and the idea of indirect inference is that we can
+estimate the generative parameters \( \theta \) by trying to
+match <em>those</em> aspects of observations, by trying to match
+the <em>auxiliary</em> parameters.
+
+<P>On the one side, start with the data \( x_1^t \) and get auxiliary parameter
+estimates \( \hat{\beta}(x_1^t) \equiv \hat{\beta}_t \).  On the other side,
+for each \( \theta \) we can generate a simulated realization \(
+\tilde{X}_1^t(\theta) \) of the same size (and shape, if applicable) as the
+data, leading to auxiliary estimates \( \hat{\beta}(\tilde{X}_1^t(\theta))
+\equiv \tilde{\beta}_t(\theta) \).  The indirect inference estimate \(
+\hat{\theta} \) is the value of \( \theta \) where \( \tilde{\beta}_t(\theta)
+\) comes closest to \( \hat{\beta}_t \).  More generally, we can introduce a
+(symmetric, positive-definite) matrix \( \mathbf{W} \) and minimize the
+quadratic form
+
+\[
+\left(\hat{\beta}_t - \tilde{\beta}_t(\theta)\right) \cdot \mathbf{W}
+\left(\hat{\beta}_t - \tilde{\beta}_t(\theta)\right)
+\]
+
+with the entries in the matrix chosen to give more or less relative weight to
+the different auxiliary parameters.
+
+<P>The remarkable thing about this is that it works, in the sense of giving
+consistent parameter estimates, under not too strong conditions.  Suppose that
+the data really are generated under some parameter value \( \theta_0 \); we'd
+like to see \( \hat{\theta} \rightarrow \theta_0 \).  (Estimating the
+pseudo-truth in a mis-specified model works similarly but is more complicated
+than I feel like going into right now.)  Sufficient conditions for this are
+that
+<ol>
+<li> the auxiliary estimates converge to a non-random "binding function"
+
+\[
+\tilde{\beta}_t(\theta) \rightarrow b(\theta)
+\]
+
+uniformly in \( \theta \), and
+
+<li> the binding function \( b(\theta) \) is invertible.
+</ol>
+
+(Really, both properties just need to hold in some suitable domain \( \Theta \)
+which includes \( \theta_0 \).)
+
+<P>Basically, these mean that the set of auxiliary parameters have to be rich
+enough to characterize or distinguish the different values of the generative
+parameters, and we need to be able to consistently estimate the former.  This
+means we need at least as many auxiliary parameters as generative ones, so
+auxiliary models tend to be ones where it's easy to keep loading on parameters.
+(Adding too many auxiliary parameters does lead to loss of efficiency,
+however.)  If \( b(\theta) \) is also differentiable
+in \( \theta \), and some additional regularity conditions hold, then we
+even get asymptotic Gaussian errors, with the matrix of partial derivatives
+\( \partial \beta_i/\partial \theta_j \) playing a role like the Fisher
+information matrix.  --- I can't resist adding that the usual conditions
+quoted for the consistency of indirect inference are stronger, and that these
+come from a chapter in the dissertation of my student Linqiao Zhao.
+
+<P>I think this is a really, really powerful idea, and one which should be much
+more widely adopted by people working with simulation models.  In particular,
+one of my Cunning Plans is to make it work for <a href="agent-based-modeling.html">agent-based modeling</a>, and especially for models of
+<a href="social-networks.html">social network formation</a>.
+
+<P>A topic of particular interest to me is how to use non-parametric
+estimators, of regression or density curves say, as the auxiliary models, since
+then there is never any problem of having too few auxiliary parameters (though
+they might still be insensitive to the generative parameters, if one is looking
+the wrong curves).  Nickl and P&ouml;tscher, below, have some initial results in
+this direction.
+
+<P>("Approximate Bayesian computation" is a very similar idea, but
+where <strike>the plain truth of the evidence is corrupted by
+prejudice</strike> a prior distribution is used to stabilize estimates, at some
+cost in sensitivity.)
+
+<P>--- Other techniques of simulation-based inference now <a href="simulation-based-inference.html">get their own notebook</a>.
+
+
+<P>(I wrote the first version of this sometime before 19 September 2010...)
+
+<ul>Recommended, big-picture:
+	<li>Christian Gouri&eacute;roux and Alain Monfort, <cite>Simulation-Based Econometric Methods</cite> [Review: <a href="http://bactra.org/reviews/simulation-based-econometric-methods/">By Indirection Find Direction Out</a>]
+	<li>Christian Gouri&eacute;roux, Alain Monfort and E. Renault,
+"Indirect Inference", <cite>Journal of Applied Econometrics</cite> <strong>8</strong> (1993): S85--S118 [<a href="http://www.jstor.org/pss/2285076">JSTOR</a>]
+	<li>A. A. Smith, "Indirect Inference", in <cite>The New Palgrave
+Dictionary of Economics</cite> 2nd edition
+[<a href="http://www.econ.yale.edu/smith/palgrave7.pdf">PDF preprint</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Ernesto Carrella, Richard M. Bailey and Jens Koed Madsen, "Indirect
+inference through
+prediction", <a href="https://doi.org/10.18564/jasss.4150"><cite>Journal of
+Artificial Societies and Social Simulation</cite> <strong>23:1</strong> (2020):
+7</a>, <a href="http://arxiv.org/abs/1807.01579">arxiv:1807.01579</a> [The idea
+here is to start with a big candidate pool of auxiliary statistics, sample
+$\theta$ values randomly, calculate the statistics on simulations from each
+$\theta$, and then use a penalized linear regression to learn to predict
+$\theta$ as a function of the $\hat{\beta}$.  (The point of the penalization is
+to stabilize the learned function, and ideally to do some variable selection.)
+I can well believe that this is computationally nicer than optimization, but
+it's (implicitly) learning a linear approximation to the inverse binding
+function, i.e., to $b^{-1}(\beta)$.  Unless $b^{-1}$ really is linear, though,
+the <a href="optimal-linear-prediction.html">best linear approximation learned by regression will change with the
+distribution of $\theta$</a>.  Maybe this could be iterated, to get a succession
+of linear approximations over successively smaller domains, hopefully
+shrinking towards the ideal estimate.]
+	<li>Giovanni Luca Ciampaglia, "A framework for the calibration of social simulation models", <cite>Advances in Complex Systems</cite> accepted, <a href="http://arxiv.org/abs/1305.3842">arxiv:1305.3842</a> [At last, somebody's doing this!!!]
+	<li>Jean-Jacques Forneron, Serena Ng, "The ABC of Simulation Estimation with Auxiliary Statistics", <a href="http://arxiv.org/abs/1501.01265">arxiv:1501.01265</a>
+	<li>David T. Frazier and Bonsoo Koo, "Indirect inference for locally stationary models", <a href="https://doi.org/10.1016/j.jeconom.2020.08.004"><cite>Journal of Econometrics</cite> <strong>223</strong> (2021): 1--27</a> [<a href="https://pinboard.in/u:cshalizi/b:bf19ea677f6a">Comments/queries</a>]
+	<li>Florian Gach, Benedikt M. P&ouml;tscher, "Non-Parametric Maximum Likelihood Density Estimation and Simulation-Based Minimum Distance Estimators", <a href="http://arxiv.org/abs/1012.3851">arxiv:1012.3851</a> [See the comments on
+the earlier paper by Nickl and P&ouml;tscher below.]
+	<li>Bruce E. Kendall, Stephen P. Ellner, Edward Mccauley, Simon
+N. Wood, Cheryl J. Briggs, William W. Murdoch and Peter Turchin "Population
+Cycles in the Pine Looper Moth: Dynamical Tests of Mechanistic
+Hypotheses", <Cite>Ecological Monographs</cite>
+<strong>75</strong> (2005): 259--276
+[<a href="http://www.eeb.cornell.edu/Ellner/pubs/CPDBupalusEcolMonog05.pdf">PDF
+reprint</a>.  I learned about indirect inference by hearing Prof. Ellner talk
+about this paper at the 2007 Montreal workshop on statistics for dynamical
+systems.]
+	<li>Richard Nickl, Benedikt M. P&ouml;tscher, "Efficient
+Simulation-Based Minimum Distance Estimation and Indirect
+Inference", <a href="http://arxiv.org/abs/0908.0433">arxiv:0908.0433</a>
+[Proving that by using a particular nonparametric density estimator, based on
+the method of sieves, as the auxiliary estimator, the indirect-inference
+estimator becomes as efficient, asymptotically, as maximum likelihood.
+This is impressive, but they have to assume the process being simulated
+gives IID data, and generalizing would not be easy (at least not for me).
+	<li>Simon N. Wood, "Statistical inference for noisy nonlinear ecological dynamic systems", <a href="https://doi.org/10.1038/nature09319"><cite>Nature</cite> <strong>466</strong> (1102--1104)</a>
+	</ul>
+
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "A Note on Simulation-Based Inference by Matching Random Features", <a href="http://arxiv.org/abs/2111.09220">arxiv:2111.09220</a>
+	<li>My lecture notes on indirect inference (<a href="https://www.stat.cmu.edu/~cshalizi/dst/20/lectures/17/lecture-17.html">most recent version</a>)
+	</ul>
+
+<ul>Pride compels me to recommend:
+	<li>Linqiao Zhao, <cite>A Model of Limit-Order Book Dynamics and a
+Consistent Estimation Procedure</cite>, Ph.D. thesis, Statistics Department,
+Carnegie Mellon University, 2010
+[<a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.173.2067&rep=rep1&type=pdf">PDF</a>]
+	</ul>
+
+<ul>To read:
+	<li>Marianne Bruins, James A. Duffy, Michael P. Keane, Anthony A. Smith Jr, "Generalized Indirect Inference for Discrete Choice Models", <a href="http://arxiv.org/abs/1507.06115">arxiv:1507.06115</a>
+	<li>Ernesto Carrella, "No Free Lunch when Estimating Simulation Parameters", <a href="https://doi.org/10.18564/jasss.4572"><cite>Journal of Artificial Societies and Social Simulation</cite> <strong>24:2</strong> (2021): 7</a>
+	<li>D. R. Cox and Christiana Kartsonaki, "The fitting of complex parametric models", <a href="https://doi.org/10.1093/biomet/ass030"><cite>Biometrika</cite> <strong>99</strong> (2012): 741--747</a>
+	<li>Veronika Czellar and Elvezio Ronchetti, "Accurate and robust tests for indirect inference", <a href="https://doi.org/10.1093/biomet/asq040"><cite>Biometrika</cite> <strong>97</strong> (2010): 621--630</a>
+	<li>Christopher C. Drovandi, Anthony N. Pettitt, Malcolm J. Faddy,
+"Approximate Bayesian computation using indirect inference",
+<a href="https://doi.org/10.1111/j.1467-9876.2010.00747.x"><cite>Journal of the Royal Statistical
+Society</cite> C <strong>60</strong> (2011): 317--337</a>
+	<li>Christopher C. Drovandi, Anthony N. Pettitt, and Anthony Lee,
+"Bayesian Indirect Inference Using a Parametric Auxiliary Model",
+<a href="https://doi.org/10.1214/14-STS498"><cite>Statistical Science</cite> <strong>30</strong> (2015): 72--95</a>
+	<li>Mark Girolami, Anne-Marie Lyne, Heiko Strathmann, Daniel Simpson, Yves Atchade, "Playing Russian Roulette with Intractable Likelihoods", <a href="http://arxiv.org/abs/1306.4032">arxiv:1306.4032</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/indirect-inference.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/indirect-inference.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

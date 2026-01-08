@@ -1,0 +1,410 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Statistical Inference for Markov and Hidden Markov Models</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Statistical Inference for Markov and Hidden Markov Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 28 September 2007</i>
+
+<hr>
+
+<P>
+
+
+<P>I am concerned here with inferring the parameters and/or the structure of
+the model, not with the estimation of the hidden state in a hidden Markov model
+with known parameters; that problem falls
+under <a href="filtering.html">filtering</a>.
+
+<P>Parameter inference (what machine learning types would call "learning")
+given a known, fixed structure.  Determining the structure ("discovery").
+Order estimation as a particular case of discovery, and
+of <a href="model-selection.html">model selection</a>.  (Discovery may need
+its own notebook soon.)
+
+<P>Markov models naturally form <a href="exponential-families.html">exponential
+families</a>; what classes of partially-observable Markov processes also do?
+
+<ul>See also:
+	<li><a href="sde-inference.html">Inference for Stochastic Differential Equations</a> (strictly speaking a sub-topic, but one with enough special features to get separate treatment)
+	<li><a href="markov.html">Markov models</A>
+	<li><a href="mixture-models.html">Mixture Models</a> [An HMM with a finite number of hidden states is like a mixture model with serial dependence between observations...]
+	<li><a href="prediction-process.html">Prediction Processes; Markovian (and Conceivably Causal) Representations of Stochastic Processes</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="time-series.html">Time Series</a>
+	<li><a href="universal-prediction.html">Universal Prediction Algorithms</a>
+	</ul>
+
+
+<ul>Recommended (big picture):
+	<li>Patrick Billingsley, <cite>Statistical Inference for Markov Chains</cite> [Foundational.]
+	<li>Olivier Capp&eacute; Eric Moulines and Tobias Ryden,
+<cite>Inference in Hidden Markov Models</cite> [This is a superb book, treating
+all the main statistical problems connected with HMMs with both clarity and
+rigor.  There is a chapter/appendix which reminds the reader who has forgotten
+about Markov chains on general state spaces, but remembers measure-theoretic
+probability <em>very well</em>, about their properties.  (The idea that the
+reader of a book on HMMs may not know what the Viterbi algorithm is, but will
+<em>of course</em> recall the Hahn-Jordan decomposition, strikes me as very
+much a product of the French school of probability theory --- from which I
+have learned much!  But it's not so far gone as to make the whole thing an
+exercise in the "general theory of processes".)]
+	<li>Andrew Fraser, <cite>Hidden Markov Models and Dynamical
+Systems</cite> [Review: <a href="../reviews/fraser-on-HMMs">The Statistics of Moving Shadows</a>]
+	<li>Peter Guttorp, <cite>Stochastic Modelling of Scientific Data</cite>
+	<li>Kevin McGoff, Sayan Mukherjee, and Natesh Pillai, "Statistical inference for dynamical systems: A review", <a href="https://doi.org/10.1214/15-SS111"><cite>Statistics Surveys</cite> <strong>9</strong> (2015): 209--252</a>, <a href="http://arxiv.org/abs/1204.6265">arxiv:1204.6265</a>
+	</ul>
+
+<ul>Recommended (close-ups):
+	<li>Animashree Anandkumar, Daniel Hsu, Sham M. Kakade, "A Method of Moments for Mixture Models and Hidden Markov Models", <a href="http://arxiv.org/abs/1203.0683">arxiv:1203.0683</a>
+	<li>Peter J. Bickel and Ya'acov Ritov, "Inference in hidden Markov models I: Local asymptotic normality in the stationary case", <a href="https://doi.org/10.3150/bj/1178291719"><cite>Bernoulli</cite> <strong>2</strong> (1996): 199--228</a> [Not sure if Part II ever appeared...]
+	<li>David Blackwell and Lambert Koopmans, "On the Identifiability
+Problem for Functions of Finite Markov Chains", <cite>The Annals of
+Mathematical Statistics</cite> <strong>28</strong> (1957): 1011--1015 [An old,
+but very clear, paper on the problems presented by what we now call hidden
+Markov models]
+	<li>Peter B&uuml;hlmann and Abraham J. Wyner, "Variable Length Markov
+Chains", <cite>The Annals of Statistics</cite> <strong>27</strong> (1999):
+480--513 [Preprint available as <a
+href="http://www.stat.berkeley.edu/tech-reports/479.abstract">Berkeley
+statistics department technical report 479</a>]
+	<li>Olivier Capp&eacute; "Online EM Algorithm for Hidden Markov
+Models", <a href="https://doi.org/10.1198/jcgs.2011.09109"><cite>Journal of Computational and Graphical Statistics</cite> <strong>20</strong> (2011): 728--749</a>, <a href="http://arxiv.org/abs/0908.2359">arxiv:0908.2359</a>
+	<li>George Cybenko and Valentino Crespi, "Learning Hidden Markov Models Using
+Nonnegative Matrix Factorization", <a href="https://doi.org/10.1109/TIT.2011.2132490"><cite>IEEE
+Transactions on Information Theory</cite> <strong>57</strong> (2011): 3963--3970</a>, <a href="http://arxiv.org/abs/0809.4086">arxiv:0809.4086</a>
+[Though it contains an error, at least in the preprint version, about the
+capacities of our CSSR algorithm --- we can get model structures right with
+much less data than they think, though we presented examples using more data
+than was strictly needed.]
+	<li>Randal Douc, Eric Moulines, Jimmy Olsson, and Ramon van Handel, "Consistency of the maximum likelihood estimator for general hidden Markov models",
+<a href="http://projecteuclid.org/euclid.aos/1297779854"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 474--513</a>
+	<li>P. Dupont, F. Denis and Y. Esposito, "Links between probabilistic
+automata and hidden Markov models: probability distributions, learning models
+and induction algorithms", <a
+href="https://doi.org/10.1016/j.patcog.2004.03.020"><cite>Pattern
+Recognition</cite> <strong>38</strong> (2005): 1349--1371</a>
+	<li>Julian Feldman and Joe F. Hanna",
+"The Structure of Responses to a Sequence of Binary Events", <a href="https://doi.org/10.1016/0022-2496(66)90020-4"><cite>Journal of Mathematical Psychology</cite> <strong>3</strong> (1966): 371--387</a>
+	<li>J. D. Foulkes, "A Class of Machines which Determine the Statistical Structure of a Sequence of Characters", pp. 66-73 of vol. 4 of the <cite>Western Electronics [Wescon] Convention Record</cite>, 1959 (Institute of Radio Engineers) [<a href="https://www.stat.cmu.edu/~cshalizi/462/readings/Foulkes-1959.pdf">PDF</a>]
+	<li>Emily B. Fox, Erik B. Sudderth, Michael I. Jordan, Alan S. Willsky, "A sticky HDP-HMM with application to speaker diarization", <cite>Annals
+of Applied Statistics</cite> <strong>5</strong> (2011): 1020--1056,
+<a href="http://arxiv.org/abs/0905.2592">arxiv:0905.2592</a>
+	<li>Sandro Gallo and Florencia Leonardi, "Nonparametric statistical inference for the context tree of a stationary ergodic process",
+<a href="https://doi.org/10.1214/15-EJS1065"><cite>Electronic Journal of Statistics</cite> <strong>9</strong> (2015): 2076--2098</a>, <a href="http://arxiv.org/abs/1411.7650">arxiv:1411.7650</a>
+	<li>Subhashis Ghosal and Yongqiang Tang, "Bayesian Consistency for Markov Processes", <a href="http://sankhya.isical.ac.in/search/68_2/2006010.html"><cite>Sankhya</cite> <strong>68</strong> (2006): 227--239</a>
+	<li>Subhashis Ghosal and Aad van der Vaart, "Convergence Rates of Posterior Distributions for Non-IID
+Observations", <cite>Annals of Statistics</cite> <strong>35</strong>
+(2007): 192--223, <a href="http://arxiv.org/abs/0708.0491">arxiv:0708.0491</a>
+	<li>Christopher C. Heyde, <a href="http://bactra.org/weblog/algae-2020-08.html#heyde"><cite>Quasi-Likelihood and Its Applications: A General Approach to Optimal Parameter Estimation</cite></a>
+	<li>J. D. Kalbfleisch and J. F. Lawless, "Least-Squares Estimation of Transition Probabilities from Aggregate Data", <cite>The Canadian Journal of Statistics / La Revue Canadienne de Statistique</cite> <strong>12</strong> (1984): 169--182</a> [<a href="http://www.jstor.org/stable/3314745">JSTOR</a>]
+	<li>Mladen Kolar, Le Song, Amr Ahmed, Eric P. Xing, "Estimating time-varying networks", <cite>Annals of Applied Statistics</cite> <strong>4</strong>
+(2010): 94--123, <a href="http://arxiv.org/abs/0812.5087">arxiv:0812.5087</a>
+	<li>Kevin McGoff, Andrew B. Nobel, "Empirical risk minimization and complexity of dynamical models",
+<a href="https://doi.org/10.1214/19-AOS1876"><cite>Annals of Statistics</cite> <strong>48</strong> (2020): 2031--2054</a>, 
+ <a href="http://arxiv.org/abs/1611.06173">arxiv:1611.06173</a>
+	<li>Gusztav Morvai and Benjamin Weiss
+		<ul>
+		<li>"Estimating the Lengths of Memory
+Words", <a href="https://doi.org/10.1109/TIT.2008.926316"><cite>IEEE
+Transactions on Information Theory</cite> <strong>54</strong> (2008):
+3804--3807</a>
+		<li>"On estimating the memory for finitarily Markovian processes", <cite>Ann. I. H. Poincar&eacute;-PR</cite> <strong>43</strong> (2007): 15--30 <a href="http://arxiv.org/abs/0712.0105">arxiv:0712.0105</a>
+		<li>"Order estimation of Markov chains", <a
+href="https://doi.org/10.1109/TIT.2005.844093"><cite>IEEE Transactions
+on Information Theory</cite> <strong>51</strong> (2005): 1496--1497</a>, <a href="http://arxiv.org/abs/0711.0472">arxiv:0711.0472</a>
+		</ul>
+	<li>Ioannis Papageorgiou, Ioannis Kontoyiannis, "Context-tree weighting for real-valued time series: Bayesian inference with hierarchical mixture models", <a href="http://arxiv.org/abs/2106.03023">arxiv:2106.03023</a>
+	<li>F. Papangelou, "Large Deviations and the Bayesian Estimation of Higher-Order Markov Transition Functions ", <cite>Journal of Applied Probability</cite> <strong>33</strong> (1996): 18--27 [<a href="http://www.jstor.org/stable/3215260">JSTOR</a>]
+	<li>Yuval Peres and Paul Shields, "Two new Markov order estimators",
+<a href="http://arxiv.org/abs/math.ST/0506080">math.ST/0506080</a>
+	<li>David Pfau, Nicholas Bartlett and Frank Wood, "Probabilistic
+Deterministic Infinite Automata", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_1179.pdf">PDF</a>.  Really,
+mixtures over <em>finite</em> automata with arbitrarily many states.]
+	<li>George G. Roussas, <cite>Contiguity of Probability Measures: Some
+Applications in Statistics</cite> [Asymptotic theory of approximation,
+estimation and testing, for discrete-time Markov processes on fairly general
+state-spaces.  <a href="../weblog/algae-2010-10.html#roussas">Mini-review</a>]
+	<li>Christopher C. Strelioff, James P. Crutchfield, Alfred W. Hubler,
+"Inferring Markov Chains: Bayesian Estimation, Model Comparison, Entropy Rate,
+and Out-of-class
+Modeling", <a href="http://arxiv.org/abs/math.ST/0703715">math.ST/0703715</a>
+	<li>Daniel R. Upper, <cite>Theory and Algorithms for Hidden Markov
+Models and Generalized Hidden Markov Models</cite> [Ph.D. thesis, math dept.,
+Berkeley, 1997; <a href="http://www.santafe.edu/~cmg/compmech/pubs/TAHMMGHMM.htm">online</A>]
+
+	</ul>
+
+<ul>Not <em>quite</em> recommended:
+	<li>E. Racca, F. Laio, D. Poggi and L. Ridolfi, "Test to determine the
+Markov order of a time
+series", <a href="https://doi.org/10.1103/PhysRevE.75.011126"><cite>Physical
+Review E</cite> <strong>75</strong> (2007): 011126</a> [The test is to linearly
+regress <em>x(t+1)</em> on <em>x(t)</em>, <em>x(t-1)</em>, etc., out to some
+finite order, and see how far back you have to go before the regression
+coefficients are insignificantly different from zero.  This is not crazy as a
+first cut idea, but it's not generally valid, and in fact fails for the
+logistic map.]
+	</ul>
+
+<ul><em>Definitely</em> not recommended:
+	<li>S. S. Melnyk, O. V. Usatenko, V. A. Yampol'skii and V. A. Golick,
+"Competition between Two Kinds of Correlations in Literary Texts", <a
+href="http://arxiv.org/abs/physics/0402042">physics/0402042</a> [This has
+surely got to be one of the ugliest ways of parameterizing a Markov chain I
+have seen; it's a miracle they don't get probabilities greater than 1, if
+indeed they don't.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "Dynamics of Bayesian Updating with Dependent Data and
+Misspecified Models", <a href="http://arxiv.org/abs/0901.1342">arxiv:0901.1342</a>
+	<li>CRS and Kristina Lisa Klinkner, "Blind Construction of Optimal
+Nonlinear Recursive Predictors for Discrete
+Sequences", <a href="http://arxiv.org/abs/cs.LG/0406011">cs.LG/0406011</a>
+[CSSR]
+	<li>The relevant parts of my course on <a href="https://www.stat.cmu.edu/~cshalizi/dst/">"Data over Space and Time"</a>, which were lectures 19 (for Markov models) and 23 (for hidden-Markov models) in the <a href="https://www.stat.cmu.edu/~cshalizi/dst/20/">2020 iteration</a>.
+	</ul>
+
+
+<ul>To read:
+	<li>Roberto C. Alamino, Nestor Caticha, "Online Learning in Discrete Hidden Markov Models", <a href="http://arxiv.org/abs/0708.2377">arxiv:0708.2377</a>
+	<li>Armen Allahverdyan, Aram Galstyan, "On Maximum a Posteriori Estimation of Hidden Markov Processes", UAI 2009, <a href="http://arxiv.org/abs/0906.1980">arxiv:0906.1980</a>
+	<li>Enrique E. Alvarez, "Estimation in Stationary Markov Renewal
+Processes, with Application to Earthquake Forecasting in Turkey", <a
+href="https://doi.org/10.1007/s11009-005-6658-2"><cite>Methodology and
+Computing in Applied Probability</cite> <strong>7</strong> (2005): 119--130</a>
+	<li>Animashree Anandkumar, Kamalika Chaudhuri, Daniel Hsu, Sham M. Kakade, Le Song, Tong Zhang, "Spectral Methods for Learning Multivariate Latent Tree Structure", <a href="http://arxiv.org/abs/1107.1283">arxiv:1107.1283</a>
+	<li>Sofia Andersson and Tobias Ryd&eacute;n, "Subspace estimation and
+prediction methods for hidden Markov
+models", <a href="htp://projecteuclid.org/euclid.aos/1256303539"><cite>Annals
+of Statistics</cite> <strong>37</strong> (2009): 4131--4152</a>
+	<li>Ana Arribas-Gil, Elisabeth Gassiat and Catherine Matias, "Parameter
+estimation in pair hidden Markov
+models", <a href="http://arxiv.org/abs/math.ST/0509280">math.ST/0509280</a>
+	<li>Yves F. Atchade, "Estimation of Network structures from partially observed Markov random fields", <a href="http://arxiv.org/abs/1108.2835">arxiv:1108.2835</a>
+	<li>A. R. Baigorri, C. R. Goncalves, P. A. A. Resende, "Markov Chain Order Estimation and Relative Entropy", <a href="http://arxiv.org/abs/0910.0264">arxiv:0910.0264</a>
+	<li>Alexandre Belloni, Roberto I. Oliveira, "Approximate group context tree: applications to dynamic programming and dynamic choice models", <a href="http://arxiv.org/abs/1107.0312">arxiv:1107.0312</a>
+	<li>Patrice Bertail and St&eacute;phan Cl&eacute;men&ccedil;on,
+"Edgeworth expansions of suitably normalized sample mean statistics for atomic
+Markov chains", <a
+href="https://doi.org/10.1007/s00440-004-0360-0"><cite>Probability Theory and
+Related Fields</cite> <strong>130</strong> (2004): 388--414</a> [I need
+to learn more about Edgeworth expansions anyway]
+	<li>Byron Boots, "Spectral Approaches to Learning Predictive Representations" [<a href="http://www.cs.cmu.edu/~beb/files/Boots_Proposal.pdf">Thesis proposal, CMU, 2011</a>]
+	<li>Byron Boots, Sajid M. Siddiqi, Geoffrey J. Gordon, "Closing the Learning-Planning Loop with Predictive State Representations", <a href="http://arxiv.org/abs/0912.2385">arxiv:0912.2385</a>
+	<li>Jose Borges and Mark Levene, "Evaluating Variable Length Markov
+Chain Models for Analysis of User Web Navigation Sessions", <a
+href="http://arxiv.org/abs/cs.AI/0606115">cs.AI/0606115</a>
+	<li>J. Borwanker, G. Kallianpur and B. L. S. Prakasa Rao, "The
+Bernstein-von Mises Theorem for Markov Processes", <cite>The Annals of
+Mathematical Statistics</cite> <strong>42</strong> (1971): 1241--1253
+[<a href="http://www.jstor.org/stable/2240025">JSTOR</a>]
+	<li>Carles Bret&oacute;, Daihai He, Edward L. Ionides, Aaron A. King, "Time series analysis via mechanistic models", <cite>Annals of Applied Statistics</cite> <strong>3</strong> (2009): 319--348, <a href="http://arxiv.org/abs/0802.0021">arxiv:0802.0021</a>
+	<li>Prafulla Chandra, Andrew Thangaraj, Nived Rajaraman, "How good is Good-Turing for Markov samples?", <a href="http://arxiv.org/abs/2102.01938">arxiv:2102.01938</a>
+	<li>Zhiyi Chi, "Effects of statistical dependence on multiple testing under a hidden Markov model", <a href="http://projecteuclid.org/euclid.aos/1297779853"><cite>Annals of Statistics</cite>
+<strong>39</strong> (2011): 439--473</a>
+	<li>Pavel Chigansky, "Maximum Likelihood Estimator for Hidden Markov Models in continuous time", 
+<cite>Statistical Inference for Stochastic Processes</cite>
+<strong>12</strong> (2009):
+139--163, <a href="http://arxiv.org/abs/0707.0271">arxiv:0707.0271</a>
+	<li>Antonio Anastasio Bruto da Costa, Pallab Dasgupta, "Learning Temporal Causal Sequence Relationships from Real-Time Time-Series", <a href="http://arxiv.org/abs/1905.12262">arxiv:1905.12262</a>
+	<li>Christos Dimitrakakis, "Contex models on sequences of
+covers", <a href="http://arxiv.org/abs/1005.2263">arxiv:1005.2263</a>
+	<li>C. C. Y. Dorea and L. C. Zhao, "Nonparametric Density Estimation
+in Hidden Markov Models", <cite>Statistical Inference for Stochastic
+Processes</cite> <strong>5</strong> (2002): 55--64
+	<li>Michael DelRose, Christian Wagner, Philip Frederick, "Evidence Feed Forward Hidden Markov Model: A New Type of Hidden Markov Model", <a href="http://arxiv.org/abs/1102.0899">arxiv:1102.0899</a> [Looks like a "to be shot after
+a fair trial" paper from the abstract, but then, it deserves a fair trial]
+	<li>Randal Douc, "Non singularity of the asymptotic Fisher information
+matrix in hidden Markov
+models", <a href="http://arxiv.org/abs/math.ST/0511631">math.ST/0511631</a>
+	<li>Randal Douc and Eric Moulines, "Asymptotic properties of the maximum likelihood estimation in misspecified Hidden Markov models", <a href="http://arxiv.org/abs/1110.0356">arxiv:1110.0356</a>
+	<li>Thierry Dumont, "Context Tree Estimation in Variable Length Hidden Markov Models", <a href="http://arxiv.org/abs/1109.0392">arxiv:1109.0392</a>
+	<li>Farzad Eskandari and Mohammad R. Meshkani, "Empirical Bayes
+analysis of log-linear models for a generalized finite stationary Markov
+chain", <cite>Metrika</cite> <strong>59</strong> (2004): 173--191 [<a
+href="https://doi.org/doi:10.1007/s001840300278">abstract</a>]
+	<li>Florence Forbes and Nathalie Peyrard, "Hidden Markov Random Field
+Model Selection Criteria Based on Mean Field-Like Approximations", <a
+href="https://doi.org/10.1109/TPAMI.2003.1227985"><cite>IEEE Transactions on
+Pattern Analysis and Machine Intelligence</cite> <strong>25</strong> (2003):
+1089--1101</a> [<a
+href="http://www.inrialpes.fr/is2/people/forbes/ForbesPeyrard.ps">PostScript
+preprint</a>]
+	<li>Scott D. Foster and Mark V. Bravington, "Graphical Diagnostics for Markov Models for Categorical Data", <a href="https://doi.org/10.1198/jcgs.2010.08135"><cite>Journal of Computational
+and Graphical Statistics</cite> forthcoming (2011)</a>
+	<li>Halina Frydman and Peter Lakner, "Maximum likelihood estimation of
+hidden Markov
+processes", <a href="https://doi.org/10.1214/aoap/1069786500"><cite>Annals of
+Applied Probability</cite> <strong>13</strong> (2003): 1296--1312</a>
+	<li>Cheng-Der Fuh, "Asymptotic operating characteristics of an optimal
+change point detection in hidden Markov models", <a
+href="https://doi.org/10%2E1214/009053604000000580"><cite>Annals of
+Statistics</cite> <strong>32</strong> (2004): 2305--2339</a> = <a
+href="http://arxiv.org/abs/math.ST/0503682">math.ST/0503682</a>
+	<li>Cheng-Der Fuh and Inchi Hu, "Estimation in hidden Markov models via efficient importance sampling", <cite>Bernoulli</cite>
+<strong>13</strong> (2007): 492--513, <a href="http://arxiv.org/abs/0708.4152">arxiv:0708.4152</a>
+	<li>Antonio Galves, Charlotte Galves, Nancy L. Garcia, Florencia Leonardi, "Context tree selection and linguistic rhythm retrieval from written texts", <a href="http://arxiv.org/abs/0902.3619">arxiv:0902.3619</a>
+	<li>Antonio Galves, Aur&eacute;lien Garivier, Elisabeth Gassiat, "Joint estimation of intersecting context tree models",
+<a href="http://arxiv.org/abs/1102.0673">arxiv:1102.0673</a>
+	<li>Antonio Galves, Florencia Leonardi, "Exponential inequalities for empirical unbounded context trees", <a href="http://arxiv.org/abs/0710.5900">arxiv:0710.5900</a>
+	<li>Nancy L. Garcia, Lucas Moreira, "Stochastically Perturbed Chains of Variable Memory", <a href="http://arxiv.org/abs/1305.5747">arxiv:1305.5747</a>
+	<li>Steven T. Garren and Richard L. Smith, "Estimating the second largest eigenvalue of a Markov transition matrix", <a href="http://projecteuclid.org/euclid.bj/1081788027"><cite>Bernoulli</cite> <strong>6</strong> (2000): 215--242</a>
+	<li>Hugo Harari-Kermadec, "Regenerative block empirical likelihood for Markov chains", <a href="http://arxiv.org/abs/1102.3107">arxiv:1102.3107</a>
+	<li>Daniel Hsu, Sham M. Kakade, Tong Zhang, "A Spectral Algorithm for Learning Hidden Markov Models", <a href="http://arxiv.org/abs/0811.4413">arxiv:0811.4413</a>
+	<li>Masashi Inoue and Naonori Ueda, "Exploitation of Unlabeled
+Sequences in Hidden Markov Models", <cite>IEEE Transactions on Pattern Analysis
+and Machine Intelligence</cite> <strong>25</strong> (2003): 1570--1581
+	<li>H. Ito, S.-I. Amari and K. Kobayashi, "Identifiability of Hidden
+Markov Information Sources and Their Minimum Degrees of Freedom", <cite>IEEE
+Transactions on Information Theory</cite> <strong>38</strong> (1992): 324--333
+	<li>Dezhe Z. Jin, Alexay A. Kozhevnikov, "A compact statistical model of the song syntax in Bengalese finch", <a href="http://arxiv.org/abs/1011.2998">arxiv:1011.2998</a>
+	<li>Hans R. K&uuml;nsch, "State Space and Hidden Markov Models",
+pp. 109--173 in Ole E. Barndorff-Nielsen, David R. Cox and Claudia
+Kl&uuml;ppelberg (eds.), <cite>Complex Stochastic Systems</cite>
+	<li>J. Lember, A. Koloydenko, "Adjusted Viterbi training for hidden Markov models", <a href="http://arxiv.org/abs/0709.2317">arxiv:0709.2317</a>
+	<li>Florencia Leonardi, "Some upper bounds for the rate of convergence of penalized likelihood context tree estimators", <a href="http://arxiv.org/abs/0701810">arxiv:0701810</a>
+	<li>E. Locherbach, "Likelihood Ratio Processes for Markovian Particle
+Systems with Killing and Jumps", <cite>Statistical Inference for Stochastic
+Processes</cite> <strong>5</strong> (2002): 153--177
+	<li>Claudio Macci, "Large Deviations for Empirical Estimators of the Stationary Distribution of a Semi-Markov Process with Finite State Space",
+<a href="https://doi.org/10.1080/03610920802065081">Communications in
+Statistics: Theory and Methods</cite> <strong>37</strong> (2008):
+3077--3089</a>
+	<li>A. Martin, Gadiel Seroussi, and Marcelo J. Weinberger, "Type Classes of Context Trees",
+<a href="https://doi.org/10.1109/TIT.2012.2195770"><cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 4077--4093</a>
+	<li>Kevin McGoff, Sayan Mukherjee, Andrew Nobel, "Gibbs posterior convergence and the thermodynamic formalism", <a href="http://arxiv.org/abs/1901.08641">arxiv:1901.08641</a>
+	<li>Kevin McGoff, Sayan Mukherjee, Andrew Nobel, Natesh Pillai, "Consistency of maximum likelihood estimation for some dynamical systems", <a href="https://doi.org/10.1214/14-AOS1259"><cite>Annals of Statistics</cite> <strong>43</strong> (2015): 1--29</a>, <a href="http://arxiv.org/abs/1306.5603">arxiv:1306.5603</a>
+	<li>Kevin McGoff, Andrew B. Nobel, "Variational analysis of inference from dynamical systems", <a href="http://arxiv.org/abs/1601.05033">arxiv:1601.05033</a>
+	<li>Philipp Metzner, Frank Noe and Christof Schutte, "Estimating
+the sampling error: Distribution of transition matrices and functions of transition matrices for given trajectory data", <cite>Physical Review E</cite>
+<strong>80</strong> (2009): 021106 [I presume they have a good reason for not
+just using the delta method, and/or bootstrapping, but I'll have to read it to
+see what that is]
+	<li>Elchanan Mossel, S&eacute;bastien Roch, "Learning nonsingular phylogenies and hidden Markov models", <cite>Annals of Applied Probability</cite>
+<strong>16</strong> (2006): 583--614, <a href="http://arxiv.org/abs/cs.LG/0502076">arxiv:cs.LG/0502076</a>
+	<li>Ursula U. M&uuml;ller, Anton Schick, Wolfgang Wefelmeyer, "Blockwise Empirical Likelihood and Efficiency for Markov Chains", <a href="https://doi.org/10.1111/jtsa.12825"><cite>Journal of Time Series Analysis</cite> forthcoming (2025+)</a>
+	<li>Michael H. Neumann, Efstathios Paparoditis, "Goodness-of-fit tests for Markovian time series models: Central limit theory and bootstrap approximations", <cite>Bernoulli</cite> <strong>14</strong> (2008): 14--46,
+<a href="http://arxiv.org/abs/0803.0835">arxiv:0803.0835</a>
+	<li>Alexander O'Neill, Marcus Hutter, Wen Shao, Peter Sunehag, "Adaptive Context Tree Weighting", <a href="http://arxiv.org/abs/1201.2056">arxiv:1201.2056</a>
+	<li>Roberto Imbuzeiro Oliveira, "Stochastic processes with random contexts: a characterization, and adaptive estimators for the transition probabilities", <a href="http://arxiv.org/abs/1309.2819">arxiv:1309.2819</a>
+	<li>Enza Orlandi, Eva Loecherbach, "On the neighborhood radius estimation in Variable-neighborhood Markov Random Fields", <a href="http://arxiv.org/abs/1002.4850">arxiv:1002.4850</a>
+	<li>Adam Paszkiewicz, "When transition count for a Markov chains is a
+complete sufficient statistic", <a
+href="https://doi.org/10.1016/j.spl.2005.09.010"><cite>Statistics and
+Probability Letters</cite> <strong>76</strong> (2006): 757--763</a> [When the
+initial and final states are fixed, for example]
+	<li>Spiridon Penev, Hanxiang Peng, Atnon Schick and Wolfgang
+Wefelmeyer, "Efficient estimators for functionals of Markov chains with
+parametric marginals", <cite>Statistics and Probability Letters</cite>
+<strong>66</strong> (2004): 335--345
+	<li>Ricardo R&iacute;os, Luis-Angel Rodr&iacute;guez,
+"Penalized estimate of the number of states in Gaussian linear AR with Markov regime", <a href="http://projecteuclid.org/euclid.ejs/1227287694"><cite>Electronic Journal of Statistics</cite> <strong>2</strong> (2008): 1111--1128</a>, <a href="http://arxiv.org/abs/0807.2726">arxiv:0807.2726</a>
+	<li>Amr Sadek and Nikolaos Limnios, "Nonparametric estimation of
+reliability and survival function for continuous-time finite Markov
+processes", <a
+href="https://doi.org/10.1016/j.jspi.2004.03.010"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>133</strong> (2005):
+1--21</a>
+	<li>Manuel S. Santos, "Consistency properties of a simulation-based estimator for dynamic processes", <a href="http://projecteuclid.org/euclid.aoap/1262962321"><cite>Annals of Applied Probability</cite>
+<strong>20</strong> (2010): 196--213</a>
+	<li>Anton Schick and Wolfgang Wefelmeyer, "Estimating Joint
+Distributions of Markov Chains", <cite>Statistical Inference for Stochastic
+Processes</cite> <strong>5</strong> (2002): 1--22
+	<li>Peter Sunehag, Marcus Hutter, "Consistency of Feature Markov Processes", <a href="http://arxiv.org/abs/1007.2075">arxiv:1007.2075</a>
+	<li>V. B. Tadic, "Analyticity, Convergence, and Convergence Rate of Recursive Maximum-Likelihood Estimation in Hidden Markov Models",
+<a href="https://doi.org/10.1109/TIT.2010.2081110"><cite>IEEE Transactions on Information Theory</cite>
+<strong>56</strong> (2010): 6406--6432</a>, <a href="http://arxiv.org/abs/0904.4264">arxiv:0904.4264</a>
+	<li>Zsolt Talata and Tyrone E. Duncan, "BIC Context Tree Estimation for Stationary Ergodic Processes", <a href="https://doi.org/10.1109/TIT.2011.2136930"><cite>IEEE Transactions on Information Theory</cite> <strong<57</strong> (2011): 3877--3886</a>
+	<li>Iuliana Teodorescu, "Maximum Likelihood Estimation for Markov Chains", <a href="http://arxiv.org/abs/0905.4131">arxiv:0905.4131</a>
+	<li>M. J. van der Heyden et al., "Testing the Order of Discrete Markov
+Chains Using Surrogate Data", <cite>Physica D</cite> <strong>117</strong>
+(1998): 299--313
+	<li>Ramon van Hanel, "On the minimal penalty for Markov order estimation", <a href="https://doi.org/10.1007/s00440-010-0290-y"><cite>Probability Theory and Related Fields</cite> <strong>150</strong> (2011): 709--738</a>, <a href="http://arxiv.org/abs/0908.3666">arxiv:0908.3666</a>
+	<li>Joel Veness, Kee Siong Ng, Marcus Hutter, Michael Bowling, "Context Tree Switching", <a href="http://arxiv.org/abs/1111.3182">arxiv:1111.3182</a>
+	<li>Elodie Vernet, "Posterior consistency for nonparametric Hidden Markov Models with finite state space", <a href="http://arxiv.org/abs/1311.3092">arxiv:1311.3092</a>
+	<li>Martin J. Wainwright, "Inconsistent parameter estimation in Markov
+random fields: Benefits in the computation-limited
+setting", <a href="http://arxiv.org/abs/cs.LG/0602092">cs.LG/0602092</a>
+	<li>Christian H. Weiss, "Rule generation for categorical time
+series with Markov assumptions", <a href="https://doi.org/10.1007/s11222-009-9141-z"><cite>Statistics
+and Computing</cite> <strong>21</strong> (2011): 1--16</a> [VLMMs]
+	<li>James Zhao, "Hidden Markov Models with Multiple Observation Processes", <a href="http://arxiv.org/abs/1010.1042">arxiv:1010.1042</a>
+	<li>L. C. Zhao, C. C. Y. Dorea and C. R. Gon&ccedil;alves, "On
+Determination of the Order of a Markov Chain", <a
+href="https://doi.org/10.1023/A:1012245821183"><cite>Statistical Inference
+for Stochastic Processes</cite> <strong>4</strong> (2001): 273--282</a>
+	<li>Ming-Jie Zhao and Herbert Jaeger, "Making the Error-Controlling Algorithm of Observable Operator Models Constructive", <a href="https://doi.org/10.1162/neco.2009.10-08-878"><cite>Neural Computation</cite> <strong>21</strong> (2009): 3460--3486</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/inference-markov.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/inference-markov.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

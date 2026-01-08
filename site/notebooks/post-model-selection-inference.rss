@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<!-- name="generator" content="blosxom/2.0" -->
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+
+<rss version="0.91">
+  <channel>
+    <title>Notebooks   </title>
+    <link>http://bactra.org/notebooks</link>
+    <description>Cosma's Notebooks</description>
+    <language>en</language>
+
+  <item>
+    <title>Post-Model-Selection Inference</title>
+    <link>http://bactra.org/notebooks/2020/11/07#post-model-selection-inference</link>
+    <description>
+&lt;P&gt;Yet Another Inadequate Placeholder
+
+&lt;P&gt;&lt;a href=&quot;model-selection.html&quot;&gt;Model selection&lt;/a&gt;, in statistics, means
+using your data to pick the correct statistical model, or at least a good one.
+Often we're interested in doing statistical inference with the selected model
+--- we might want to know confidence sets for parameters (or functions), we
+might want to attach measures of uncertainty to its predictions, etc.  The
+difficulty is that we usually calculate the properties of our inferential
+procedures on the assumption of a &lt;em&gt;fixed&lt;/em&gt; model, &lt;a href=&quot;http://bactra.org/weblog/694.html&quot;&gt;as though the
+right model were communicated to us by the angels&lt;/a&gt;.  When instead it's
+something we've selected using the data, there are going to be problems.
+
+&lt;P&gt;The easiest way to see this may be to reflect that our data are random
+(that's why we're doing statistics), so which model we get from our model
+selection is also random (at least a little), and this will create
+correlations between the selected model and the outputs of statistical
+tests.  If we're doing regression and we've used model selection to
+&lt;a href=&quot;variable-selection.html&quot;&gt;pick which variables are included as
+regressors&lt;/a&gt;, &lt;em&gt;of course&lt;/em&gt; the selected variables are going to look
+significant on the data we used to pick them!  (Thus the classic Freedman,
+1983, which never fails to make a mind-blowing assignment for undergrads.)  The
+whole rest of this subject is essentially refining this basic observation.
+
+&lt;P&gt;One direction of refinement is to try to develop new inferential procedures,
+more or less approximate, which can compensate for the fact that our model was
+picked in a data-dependent way.  This is most of what gets called
+&quot;post-selection inference&quot; or &quot;post-model-selection inference&quot; or &quot;selective
+inference&quot;.  There is a lot of intricate theory here, often relying on clever
+mathematical understanding of specific selection procedures and how they
+interact with specific assumptions about the data-generating process.
+
+&lt;P&gt;The other direction is to attack the problem at its root: using the
+same data for selection and inference creates correlations between them, so
+&lt;em&gt;use different data for selection and inference&lt;/em&gt;.  This gets called
+&quot;data splitting&quot; or &quot;sample splitting&quot;.  It's easy to do for IID data ---
+divide your data set, at random, into two parts, do your selection on one part,
+and then do the inference on the other, with no cross-contamination.  (This is
+close to, but not quite, &lt;a href=&quot;cross-validation.html&quot;&gt;cross-validation&lt;/a&gt;.)
+Because they're independent, the selected model is independent of the contents
+of the inference set, hence the usual procedures work with their usual
+properties.  Problem solved.
+
+&lt;P&gt;Sample splitting is a simple, radical, almost a-theoretical way to solve the
+problem of post-selection inference, and as such it appeals to my temperament.
+(This is why two of my students wrote their dissertations, in part, on how to
+extend it to dependent data, where, alas, theory and subtlety re-enter.)  With
+all sincere respect to those working heroically on what I called the other
+direction, honestly don't know why the sample-splitting approach &lt;em&gt;isn't&lt;/em&gt;
+the default we all use.
+
+&lt;ul&gt;Recommended (including by reference recommendations listed under &lt;a href=&quot;model-selection.html&quot;&gt;model selection&lt;/a&gt;):
+	&lt;li&gt;Richard Berk, Lawrence Brown, Andreas Buja, Kai Zhang, and Linda Zhao, &quot;Valid post-selection inference&quot;, &lt;a href=&quot;http://dx.doi.org/10.1214/12-AOS1077&quot;&gt;&lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;41&lt;/strong&gt; (2013): 802--837&lt;/a&gt;
+	&lt;li&gt;Julian J. Faraway
+		&lt;ul&gt;
+		&lt;li&gt;&quot;On the Cost of Data Analysis&quot;, &lt;a href=&quot;http://dx.doi.org/10.1080/10618600.1992.10474582&quot;&gt;&lt;cite&gt;Journal of Computational and Graphical Statistics&lt;/cite&gt; &lt;strong&gt;1&lt;/strong&gt; (1992): 213--229&lt;/a&gt; [&lt;a href=&quot;http://people.bath.ac.uk/jjf23/papers/cda.pdf&quot;&gt;PDF preprint&lt;/a&gt;]
+		&lt;li&gt;&quot;Does Data Splitting Improve Prediction?&quot;,
+&lt;a href=&quot;http://dx.doi.org/10.1007/s11222-014-9522-9&quot;&gt;&lt;cite&gt;Statistics and Computing&lt;/cite&gt; &lt;strong&gt;26&lt;/strong&gt; (2016): 49--60&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1301.2983&quot;&gt;arxiv:1301.2983&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;William Fithian, Dennis Sun, Jonathan Taylor, &quot;Optimal Inference After Model Selection&quot;, &lt;a href=&quot;http://arxiv.org/abs/1410.2597&quot;&gt;arxiv:1410.2597&lt;/a&gt;
+	&lt;li&gt;David A. Freedman, &quot;A Note on Screening Regression Equations&quot;,
+&lt;a href=&quot;https://doi.org/10.1080/00031305.1983.1048279&quot;&gt;&lt;cite&gt;The American Statistician&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (1983): 152--155&lt;/a&gt;
+	&lt;li&gt;Jason D. Lee, Dennis L. Sun, Yuekai Sun, Jonathan E. Taylor, &quot;Exact post-selection inference, with application to the lasso&quot;, &lt;a href=&quot;http://arxiv.org/abs/1311.6238&quot;&gt;arxiv:1311.6238&lt;/a&gt;
+	&lt;li&gt;&lt;a href=&quot;http://www.stat.yale.edu/~hl284/&quot;&gt;Hannes Leeb&lt;/a&gt;
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Conditional Predictive Inference Post Model
+Selection&quot;, &lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;37&lt;/strong&gt; (2009):
+2838--2876, &lt;a href=&quot;http://arxiv.org/abs/0908.3615&quot;&gt;arxiv:0908.3615&lt;/a&gt;
+		&lt;li&gt;&quot;Evaluation and selection of models for out-of-sample prediction when the sample size is small relative to the complexity of the data-generating process&quot;, &lt;cite&gt;Bernoulli&lt;/cite&gt; &lt;strong&gt;14&lt;/strong&gt; (2008): 661--690,
+&lt;a href=&quot;http://arxiv.org/abs/0802.3364&quot;&gt;arxiv:0802.3364&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Hannes Leeb and Benedikt M. P&amp;ouml;tscher
+		&lt;ul&gt;
+		&lt;li&gt;&quot;Can One Estimate The
+Unconditional Distribution of Post-Model-Selection Estimators?&quot;, &lt;cite&gt;Annals of Statistics&lt;/cite&gt; &lt;strong&gt;34&lt;/strong&gt; (2006): 2554--2591,
+&lt;a href=&quot;http://arxiv.org/abs/0704.1584&quot;&gt;arxiv:0704.1584&lt;/a&gt;
+answer is &quot;No&quot;.]
+		&lt;li&gt;&quot;Model Selection and Inference: Facts and Fiction&quot;,
+&lt;a href=&quot;http://dx.doi.org/10+10170 S0266466605050036&quot;&gt;&lt;cite&gt;Econometric
+Theory&lt;/cite&gt; &lt;strong&gt;21&lt;/strong&gt; (2005): 21--59&lt;/a&gt;
+[&lt;a href=&quot;http://www.stat.yale.edu/~hl284/ETAnniv.pdf&quot;&gt;PDF reprint&lt;/a&gt;]
+		&lt;/ul&gt;
+	&lt;li&gt;Alessandro Rinaldo, Larry Wasserman, Max G'Sell, Jing Lei, &quot;Bootstrapping and Sample Splitting For High-Dimensional, Assumption-Free Inference&quot;, &lt;a href=&quot;http://arxiv.org/abs/1611.05401&quot;&gt;arxiv:1611.05401&lt;/a&gt; [Disclaimer: All
+colleagues and friends]
+	&lt;/ul&gt;
+
+&lt;ul&gt;Pride compels me to recommend:
+	&lt;li&gt;Robert Lunde, &lt;cite&gt;Bootstrapping and Sample Splitting Under Weak Dependence&lt;/cite&gt; [Ph.D. thesis, CMU Statistics, 2018]
+	&lt;li&gt;Lawrence Wang, &lt;cite&gt;Network Comparisons using Sample Splitting&lt;/cite&gt; [Ph.D. thesis, CMU Statistics, 2016]
+	&lt;/ul&gt;
+
+&lt;ul&gt;To read:
+	&lt;li&gt;Alexandre Belloni, Victor Chernozhukov, Ivan Fern&amp;aacute;ndez-Val, Christian Hansen, &quot;Program Evaluation and Causal Inference with High-Dimensional Data&quot;,
+&lt;cite&gt;Econometrica&lt;/cite&gt; &lt;strong&gt;85&lt;/strong&gt; (2017): 233--298&lt;/a&gt;,
+&lt;a href=&quot;http://arxiv.org/abs/1311.2645&quot;&gt;arxiv:1311.2645&lt;/a&gt;
+	&lt;li&gt;Yoav Benjamini, Marina Bogomolov, &quot;Adjusting for selection bias in testing multiple families of hypotheses&quot;, &lt;a href=&quot;http://arxiv.org/abs/1106.3670&quot;&gt;arxiv:1106.3670&lt;/a&gt;
+	&lt;li&gt;Gavin C. Cawley, Nicola L. C. Talbot, &quot;On Over-fitting in Model
+Selection and Subsequent Selection Bias in Performance
+Evaluation&quot;, &lt;a href=&quot;http://jmlr.csail.mit.edu/papers/v11/cawley10a.html&quot;&gt;&lt;cite&gt;Journal
+of Machine Learning Research&lt;/cite&gt; &lt;strong&gt;11&lt;/strong&gt; (2010): 2079--2107&lt;/a&gt;
+	&lt;li&gt;Victor Chernozhukov, Christian Hansen, Martin Spindler, &quot;Valid Post-Selection and Post-Regularization Inference: An Elementary, General Approach&quot;,
+&lt;a href=&quot;https://doi.org/10.1146/annurev-economics-012315-015826&quot;&gt;&lt;cite&gt;Annual Review of Economics&lt;/cite&gt; &lt;strong&gt;7&lt;/strong&gt; (2015): 649--688&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1501.03430&quot;&gt;arxiv:1501.03430&lt;/a&gt;
+	&lt;li&gt;Cynthia Dwork, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer Reingold, Aaron Roth, &quot;Preserving Statistical Validity in Adaptive Data Analysis&quot;, &lt;a href=&quot;http://arxiv.org/abs/1411.2664&quot;&gt;arxiv:1411.2664&lt;/a&gt;
+	&lt;li&gt;Karl Ewald, Ulrike Schneider, &quot;Uniformly Valid Confidence Sets Based on the Lasso&quot;, &lt;a href=&quot;https://doi.org/10.1214/18-EJS1425&quot;&gt;&lt;cite&gt;Electronic Journal of Statistics&lt;/cite&gt; &lt;strong&gt;12&lt;/strong&gt; (2018): 1358--1387&lt;/a&gt;, &lt;a href=&quot;http://arxiv.org/abs/1507.05315&quot;&gt;arxiv:1507.05315&lt;/a&gt;
+	&lt;li&gt;Paul Kabaila and Khageswor Giri, &quot;Upper bounds on the minimum coverage probability of confidence intervals in regression after variable selection&quot;, &lt;a href=&quot;http://arxiv.org/abs/0711.0993&quot;&gt;arxiv:0711.0993&lt;/a&gt;
+	&lt;li&gt;Benedikt M. P&amp;ouml;tscher [I've heard Prof. P&amp;ouml;tscher talk about this work multiple times now at conferences, but I still need to really master it]
+		&lt;ul&gt;
+		&lt;li&gt;&quot;The distribution of model averaging
+estimators and an impossibility result regarding its estimation&quot;, &lt;a href=&quot;http://arxiv.org/abs/math/0702781&quot;&gt;arxiv:math/0702781&lt;/a&gt;
+		&lt;li&gt;&quot;Confidence sets based on sparse estimators
+are necessarily large&quot;, &lt;a href=&quot;http://arxiv.org/abs/0711.1036&quot;&gt;arxiv:0711.1036&lt;/a&gt;
+		&lt;/ul&gt;
+	&lt;li&gt;Yoshikazu Terada, Hidetoshi Shimodaira, &quot;Selective inference after variable selection via multiscale bootstrap&quot;, &lt;a href=&quot;http://arxiv.org/abs/1905.10573&quot;&gt;arxiv:1905.10573&lt;/a&gt; [I presume they have an answer to &quot;why not just use sample splitting?&quot;]
+	&lt;li&gt;Xiaoying Tian, Jonathan Taylor, &quot;Asymptotics of selective inference&quot;, &lt;a href=&quot;http://arxiv.org/abs/1501.03588&quot;&gt;arxiv:1501.03588&lt;/a&gt;
+	&lt;/ul&gt;
+</description>
+  </item>
+  </channel>
+</rss>

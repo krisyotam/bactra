@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="http://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Variable or Feature Selection for Regression and Classification</title>
+
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+
+</head>
+
+<body>
+
+<P>
+
+<P></P><cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Variable or Feature Selection for Regression and Classification</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 14 August 2019</i>
+
+<hr>
+
+<P>
+
+
+<P>"Variable selection" tends to be the statisticians' name; people from data
+mining talk about "feature selection".  The idea is the same: given some big
+pool of variables (or features) which could be used as inputs to predict some
+target feature (or variable), which ones actually go in to the predictor?  Say
+"all" can lead to computational issues, and also statistical ones.  (If you
+throw in lots of variables which don't matter, at finite sample sizes you'll
+have degraded inferences about how, and how much, all the variables matter.
+Even if you don't care about inferring parameters [or response functions,
+etc.], the <em>predictions</em> will suffer, because you'll be over-fitting.)
+Of course, sometimes every available feature really <em>does</em> matter.
+(This is, annoyingly, especially likely to be the case when the features are
+pre-selected on the basis of strong subject-matter knowledge.)
+
+<P>All of this is a special case of <a href="model-selection.html">model
+selection</a>, so I incorporate all the comments, and the recommended readings,
+in that notebook by reference.
+
+<P>--- An important model selection problem which is <em>also</em> sometimes
+called "variable selection" is deciding which nodes in
+a <a href="graphical-model.html">graphical model</a> are immediately connected.
+(This is very important, for instance,
+in <a href="graphical-causal-models.html">causal model discovery</a>.)  The
+obvious way to go about doing this is to run variable selection (in this sense)
+for each node variable.  This <em>may</em> work, but may also <em>not</em> be
+what we want, since the goal is direct (and sometimes directed!) connections.
+I defer those references to the notebooks just linked to.
+
+
+<ul>See also:
+	<li><a href="post-model-selection-inference.html">Post-Model-Selection Inference</a>
+	<li><a href="regression.html">Regression</a>
+	</ul>
+
+<ul>Recommended (again, see also the <a href="model-selection.html">model selection</a> notebook):
+	<li>Genevera I. Allen, "KNIFE: Kernel Iterative Feature Extraction", <a href="http://arxiv.org/abs/0906.4391">arxiv:0906.4391</a>
+	<li>Leo Breiman and Philip Spector, "Submodel Selection and Evaluation
+in Regression: The X-Random Case", <cite>International
+Statistical Review</cite> <strong>60</strong> (1992): 291--319
+[<a href=" http://www.jstor.org/stable/1403680">JSTOR</a>]
+	<li>Gavin Brown, Adam Pocock, Ming-Jie Zhao, Mikel Luj&aacute;n, "Conditional Likelihood Maximisation: A Unifying Framework for Information Theoretic Feature Selection", <a href="http://jmlr.csail.mit.edu/papers/v13/brown12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 27--66</a>
+	<li>Peter B&uuml;hlmann, M. Kalisch and M. H. Maathuis, "Variable selection in high-dimensional linear models: partially faithful distributions and the PC-simple algorithm", <a href="https://doi.org/10.1093/biomet/asq008"><cite>Biometrika</cite> <strong>97</strong> (2010): 261--278</a>
+	<li>Peter B&uuml;hlmann and Sara van de Geer, <cite>Statistics for
+High-Dimensional Data: Methods, Theory and Applications</cite></a>
+[State-of-the art (2011) compendium of what's known about using the Lasso, and
+related methods, for model
+selection.  <a href="../weblog/algae-2011-12.html#buhlmann-van-de-geer">Mini-review</a>]
+	<li>Pascal Lavergne and Quang H. Vuong, "Nonparametric Selection of
+Regressors: The Nonnested Case", <cite>Econometrica</cite> <strong>64</strong>
+(1996): 207--219 [Picking which variables belong in a regression, by looking at
+the error of non-parametric kernel
+regressions.  <a href="http://www.jstor.org/stable/2171929">JSTOR</a>]
+	<li>Nicolai Meinshausen and Peter B&uuml;hlmann, "Stability Selection",
+<a href="http://arxiv.org/abs/0809.2932">arxiv:0809.2932</a>
+	<li>Wesley Tansey, Victor Veitch, Haoran Zhang, Raul Rabadan, David
+M. Blei, "The Holdout Randomization Test: Principled and Easy Black Box Feature
+Selection", <a href="http://arxiv.org/abs/1811.00645">arxiv:1811.00645</a>
+[This is a brilliant little paper.  I have some reservations about the way they
+use importance sampling to improve power --- I am not at all sure that getting
+the upper and lower bounds on the importance weights they need is really that
+much more feasible than just improving your estimate of the conditional density
+--- but that's a refinement.]
+	</ul>
+
+<ul>To read:
+	<li>Francis Bach
+		<ul>
+		<li>"Model-Consistent Sparse Estimation through the
+Bootstrap", <a href="http://arxiv.org/abs/0901.3202">arxiv:0901.3202</a> ["if
+we run the Lasso for several bootstrapped replications of a given sample, then
+intersecting the supports of the Lasso bootstrap estimates leads to consistent
+model selection" --- compare with the "stability selection" of Meinshausen and Buhlmann]
+		<li>"High-Dimensional Non-Linear Variable Selection through Hierarchical Kernel Learning", <a href="http://arxiv.org/abs/0909.0844">arxiv:0909.0844</a>
+		</ul>
+	<li>Rina Foygel Barber, Emmanuel J. Cand&egrave;s, Richard J. Samworth, "Robust inference with knockoffs", <a href="http://arxiv.org/abs/1801.03896">arxiv:1801.03896</a>
+	<li>Mario Beraha, Alberto Maria Metelli, Matteo Papini, Andrea Tirinzoni, Marcello Restelli, "Feature Selection via Mutual Information: New Theoretical Insights", <a href="http://arxiv.org/abs/1907.07384">arxiv:1907.07384</a>
+	<li>Justin Bleich, Adam Kapelner, Edward I. George, Shane T. Jensen, "Variable selection for BART: An application to gene regulation", 
+<a href="https://doi.org/10.1214/14-AOAS755"><cite>Annals of Applied Statistics</cite> <strong>8</strong> (2014): 1750--1781</a>, <a href="http://arxiv.org/abs/1310.4887">arxiv:1310.4887</a>
+	<li>Kasper Brink-Jensen, Claus Thorn Ekstrom, "Inference for feature selection using the Lasso with high-dimensional data", <a href="http://arxiv.org/abs/1403.4296">arxiv:1403.4296</a>
+	<li>Tom Burr, Herb Fry, Brian McVey, Eric Sander, Joseph Cavanaugh and Andrew Neath, "Performance of Variable Selection Methods in Regression Using Variations of the Bayesian Information Criterion",
+<a href="https://doi.org/10.1080/03610910701812428"><cite>Communications in Statistics - Simulation and Computation</cite> <strong>37</strong> (2008): 507--520</a>
+	<li>Xin Chen, Changliang Zou, and R. Dennis Cook, "Coordinate-independent sparse sufficient dimension reduction and variable selection",
+<a href="http://projecteuclid.org/euclid.aos/1291126970"><cite>Annals of Statistics</cite> <strong>38</strong> (2010): 3696--3723</a>
+	<li>La&euml;titia Comminges and Arnak S. Dalalyan, "Tight conditions for consistency of variable selection in the context of high dimensionality",
+<a href="https://doi.org/10.1214/12-AOS1046"><cite>Annals of
+Statistics</cite> <strong>40</strong> (2012): 2667--2696</a>
+	<li>Laurie Davies, Lutz D&uuml;mbgen, "A Model-free Approach to Linear Least Squares Regression with Exact Probabilities and Applications to Covariate Selection", <a href="http://arxiv.org/abs/1906.01990">arxiv:1906.01990</a>
+	<li>Jianqing Fan and Runze Li, "Variable Selection via Nonconcave
+Penalized Likelihood and its Oracle Properties", <cite>Journal of
+the American Statistical Association</cite> <strong>96</strong> (2001): 1348--1360 [<a href="http://www.orfe.princeton.edu/~jqfan/papers/01/penlike.pdf">PDF reprint</a> via Prof. Fan]
+	<li>Jianqing Fan, Richard Samworth, Yichao Wu, "Ultrahigh dimensional
+variable selection: beyond the linear
+model", <a href="http://arxiv.org/abs/0812.3201">arxiv:0812.3201</a>
+	<li>Mladen Kolar, Han Liu, "Optimal Feature Selection in High-Dimensional Discriminant Analysis", <a href="http://arxiv.org/abs/1306.6557">arxiv:1306.6557</a> [Heard the talk...]
+	<li>Nicole Kraemer, "On the Peaking Phenomenon of the Lasso in Model Selection", <a href="http://arxiv.org/abs/0904.4416">arxiv:0904.4416</a>
+	<li>Pascal Lavergne, Samuel Maistre, Valentin Patilea, "A Significance Test for Covariates in Nonparametric Regression", <a href="http://arxiv.org/abs/1403.7063">arxiv:1403.7063</a>
+	<li>Hugh Miller and Peter Hall, "Local polynomial regression and variable selection", <a href="http://arxiv.org/abs/1006.3342">arxiv:1006.3342</a>
+	<li>Martin Wahl, "Variable selection in high-dimensional additive models based on norms of projections", <a href="http://arxiv.org/abs/1406.0052">arxiv:1406.0052</a>
+	<li>Adriano Zanin Zambom, Michael G. Akritas, "Significance Testing and Group Variable Selection", <a href="http://arxiv.org/abs/1205.6843">arxiv:1205.6843</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/variable-selection.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/variable-selection.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a>&nbsp;
+
+</center>
+
+</div>
+
+</body></html>

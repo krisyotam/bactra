@@ -1,0 +1,295 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>William Dembski and the Discovery Institute, Renewing Science and Culture by Re-Inventing the Wheel</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 10, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/233.html">&laquo; On the History of Inner Asia, as Reflected in Its Intestinal Flora</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/235.html">Return of the Sloth &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">William Dembski and the Discovery Institute, Renewing Science and Culture by Re-Inventing the Wheel</h3>
+
+<P>
+
+
+<P>Pete Dunkelberg wrote to tell me that William Dembski, senior fellow at the
+Discovery Institute, the Mathematical Great White Hope of the "Intelligent
+Design" school of creationism, had a new pre-print out on information theory.
+So, for my sins, I downloaded it.</P>
+
+<dl>
+<dt>William A. Dembski, "Information as a Measue of Variation" [<a
+href="http://www.designinference.com/documents/2004.07.Variational_Information.pdf">PDF
+link</a>]</dt>
+<dd><em>Abstract</em>: Within information theory, information typically
+measures the reduction of uncertainty that results from the knowledge that an
+event has occurred. But what if the item of knowledge learned is not the
+occurrence of an event but, rather, the change in probability distribution
+associated with an ensemble of events? This paper takes the usual account of
+information, which focuses on events, and generalizes it to probability
+distributions/measures. In so doing, it encourages the assignment of
+"generalized bits" to arbitrary state transitions of physical systems. In
+particular, it provides a theoretical framework for characterizing the
+informational continuity of evolving systems and for rigorously assessing the
+degree to which such systems exhibit, or fail to exhibit, continuous
+change.</dd>
+</dl>
+
+<P>Having now read this production in both the original (7 July 2004) and
+lightly revised (23 July 2004) version, my considered judgment is the same as
+my first reaction: Sweet suffering Jesus.</P>
+
+<P>First, two points for style, and then the substance.</P>
+
+<ol>
+<li> Ordinary information theory has a perfectly good way of measuring the
+amount by which we learn from a changing in the distribution over an ensemble,
+called the Kullback-Leibler divergence, or the relative entropy, or simply the
+information gain.  Dembski ought to know this, because what he talks about as
+the "reduction in uncertainty that results from the knowledge that an event has
+occurred" is the information gain in going from the unconditional distribution,
+to the distribution conditional on the event.  Since he's read <a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0471062596">Cover
+and Thomas's standard textbook on information theory</a>, and this is made
+perfectly clear in chapter 2, this should not be an issue.</li>
+<li> Similarly, physicists and dynamical systems theorists have long had
+absolutely no problem with looking at the informational properties of quite
+arbitrary dynamics.  Dembski is supposedly a mathematician, so I can understand
+if he finds books like <cite><a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0201515067">Complexity,
+Entropy and the Physics of Information</a></cite>, or journals like <citE><a
+href="http://www.kluweronline.com/issn/1230-1612/contents">Open Systems and
+Information Dynamics</a></cite>, insufficiently rigorous.  (He'd be wrong, but
+that's another story.)  But he might have thought to look around the math
+library and turn up Patrick Billingsley's wonderful 1965 book on <cite>Ergodic
+Theory and Information</cite>, or some back issues of
+<cite><a
+href="http://journals.cambridge.org/journal_ErgodicTheoryandDynamicalSystems">Ergodic
+Theory and Dynamical Systems</cite> and <cite><a
+href="http://www.kluweronline.com/issn/0022-4715/contents">Journal of
+Statistical Physics</a></cite>.  (Incidentally, Dembski's "generalized bits"
+are just bits.)</li>
+<li> The mathematical core of the paper, such as it is, is the definition of an
+information measure, which Dembski calls the "variational information", and
+whose defining formula is as follows (I've slightly modified his notation,
+replacing Greek letters with Roman):
+
+\[
+I(Q|P) = \log_2{\int_{\Omega}{{\left(\frac{dQ}{dP}\right)}^2 dP}}
+\]
+
+where $P$ is the old or reference measure, and $Q$ the new
+measure we get after some change, assumed to be absolutely continuous with
+respect to $P$, so that the Radon-Nikodym
+derivative $dQ/dP$ is well-defined.  If $P$ is the
+ordinary uniform or Lesbegue measure, then $dQ/dP$ is just the
+probability density of $Q$, usually written
+as $q(x)$ .
+
+<P>Now, this is a perfectly respectable generalization of the regular Shannon
+information, and in fact one with many interesting properties; it will prove
+very useful in connection with coding theory, hypothesis testing, and the study
+of dynamical systems.  I can say this with complete confidence because this
+functional is in fact one of the R&eacute;nyi informations, introduced
+by <a href="http://www-gap.dcs.st-and.ac.uk/~history/Mathematicians/Renyi.html">Alfred
+R&eacute;nyi</a> in a famous 1960 paper, "On Measures of Entropy and
+Information", in <a href="http://projecteuclid.org/
+euclid.bsmsp/1200512181"><cite>Proceedings of the Fourth Berkeley Symposium on
+Mathematical Statistics and Probability</cite>, vol. I, pp. 547--561</a>.  (Was
+Dembski even
+<em>born</em> in 1960?)  In Dembski's notation, the R&eacute;nyi information of
+order $a$, for non-negative real $a$ is
+
+
+\[
+I_q(\mu_1|\mu_2) = \log_2{\int_{\Omega}{{\left(\frac{d\mu_1}{d\mu_2}\right)}^q d\mu_2}}
+\]
+
+which approaches the Shannon information in the limit as $a$ goes to 1.
+Dembski's "variational information" is clearly just the special case $a$
+= 2.  Dembski correctly derives some of the more basic properties of this
+quantity, which R&eacute;nyi established for arbitrary $a$ in his
+original paper.  There does not seem to be any new mathematics in this section
+whatsoever.  (Compare this part of his paper with, e.g., Imre Varga and
+J&aacute;nos Pipek, "R&eacute;nyi entropies characterizing the shape and the
+extension of the phase space representation of quantum wave functions in
+disordered systems", <cite>Physical Review E</cite> <strong>68</strong> (2003):
+026202 [<a href="http://dx.doi.org/10.1103/PhysRevE.68.026202">link</a>].)</P>
+
+<P>One of the best reasons to study these information measures goes roughly as
+follows.  In 1953, the great Soviet probabilist <a
+href="http://www-gap.dcs.st-and.ac.uk/~history/Mathematicians/Khinchin.html">A. I. Khinchin</a>
+published a list of four reasonable-looking axioms for a measure of
+information, and proved that the Shannon information was the unique functional
+satisfying the axioms (up to an over-all multiplicative constant).  (I) The
+information is a functional of the probability distribution (and not of other
+properties of the ensemble).  (II) The information is maximal for the
+distribution where all events are equally probable.  (III) The information is
+unchanged by enlarging the probability space with events of zero probability.
+The trickiest one is (IV) If the probability space is divided into two
+sub-spaces, A and B, the total information is equal to the information content
+of the marginal distribution of one sub-space, plus the mean information of the
+conditional distribution of the other sub-space: I(A,B) = I(A) + E[I(B|A)].
+(The paper is re-printed in his book on
+<cite><a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0486604349">Mathematical
+Foundations of Information Theory.</a></cite>) If we relax axiom (IV) to
+require only that I(A,B) = I(A) + I(B) when A and B are statistically
+independent, then we get a continuous family of solutions, namely the
+R&eacute;nyi informations.  This, along with their many applications, has lead
+to a great deal of attention being paid to the R&eacute;nyi in the
+information-theory literature.  A quite crude search of the abstracts
+of <cite>IEEE Transactions on Information Theory</cite> reveals an average of
+at least five papers a year over the last ten years.  It's even introduced,
+though briefly, in Cover and Thomas's textbook (p. 499).  Of particular note is
+the well-established use of R&eacute;nyi information in establishing results on
+the error rates of hypothesis tests, a problem on which Dembski, notoriously,
+claims to be an expert.  (The <em>locus classicus</em> here is Imre
+Csisz&aacute;r, "Generalized cutoff rates and R&eacute;nyi's information
+measures", <cite>IEEE Transactions on Information
+Theory</cite> <strong>41</strong> (1995): 26--34.)  In nonlinear dynamics and
+statistical physics, the R&eacute;nyi informations play crucial roles in the
+so-called "thermodynamic formalism", one of the essential tools of the rigorous
+study of complex systems.  See, in particular, the excellent and standard book
+by Remo Badii and Antonio Politi, <cite>Complexity: Hierarchical Structures and
+Scaling in Physics</cite> (reviewed <a
+href="http://bactra.org/reviews/badii-and-politi/">here</a>).  Naturally
+enough, Dembski <em>also</em> claims to be an expert on the measurement of
+complexity.</P>
+
+<li> The so-called "continuity spectrum" seems to be nothing more than a
+confused (and admittedly conjectural) grope towards the idea of distance and
+divergence measures on manifolds of probability distributions, a topic
+well-explored in <a
+href="http://bactra.org/notebooks/info-geo.html">information geometry</a>,
+which have perfectly respectable quantum versions (see chapter 7 of Amari and
+Nagaoka's <cite><a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0-8218-0531-2">Methods
+of Information Geometry</a></cite>, or <a
+href="http://arxiv.org/abs/math-ph/0002050">this paper</a> by <a
+href="http://www.mth.kcl.ac.uk/~streater/">R. F. Streater</a>), without any of
+the weirdness that Dembski conjectures.  (Dembski's discussion of quantum
+dynamics in any case is very confused; I can best rationalize it by supposing
+he thinks of quantum time evolution as something like a combination of
+classical diffusion and cadlag processes, with the cadlag jump-points
+representing moments of wave-function collapse.  This would bad be <a
+href="http://www.mth.kcl.ac.uk/~streater/lostcauses.html#II">pretty bad
+physics</a>, but in any case the notion of "collapse of the wave function" is
+very dubious.  More modern treatments of quantum mechanics seem to manage to
+eliminate it in favor of continuous processes of decoherence, as described in,
+e.g., D. Giulini et al., <cite><a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=3540003908">Decoherence
+and the Appearance of a Classical World in Quantum Theory</a></cite>, or at a
+popular level, David Lindley's <cite><a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0465067859">Where
+Does the Weirdness Go?</a></cite>.)</li>
+
+</ol>
+
+<P>Dembski's paper seriously mis-represents the nature and use of information
+theory in a wide range of fields.  What he puts forward as a new construction
+is in fact a particular case of a far more general idea, which was published
+forty-four years ago.  That construction is extremely well-known and widely
+used in a number of fields in which Dembski purports to be an expert, namely
+information theory, hypothesis testing and the measurement of complexity.  The
+manuscript contains exactly no new mathematics.  Such is the work of a man <a
+href="http://www.pandasthumb.org/pt-archives/000151.html">described on one of
+his book jackets as "the Isaac Newton of information theory"</a>.  His <a
+href="http://www.designinference.com/">home page</a> says this is the first in
+a seven-part series on the "mathematical foundations of intelligent design"; I
+can't wait.  Or rather, I <em>can.</em></P>
+
+<P><em>Update</em>, 29 March 2015: Replaced ugly images of mathematical equations with <a href="https://www.mathjax.org">MathJax</a>, added link to R&eacute;nyi's paper which is now online.
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas
+of Chance</a>;
+<a href="http://bactra.org/weblog/cat_creationism.html">Creationism</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 10, 2004 16:45 | <a href="http://bactra.org/weblog/234.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>
