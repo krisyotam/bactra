@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Chains with Complete Connections</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Chains with Complete Connections</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 28 Jan 2026 12:48</i>
+<br><i><a href="faq.html#5.4">First version</a>: 1 August 2016</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\indep}{\mathrel{\perp\llap{\perp}}}
+\]
+
+<P>"Chain with complete connections" is an ungainly name for an important
+class of <a href="stochastic-processes.html">stochastic process</a>, closely
+related to <a href="markov.html">Markov</a> and hidden-Markov models (HMMs).
+
+<P>In an ordinary (discrete-time) Markov process, we have a sequence of random
+variables \( S_0, S_1, \ldots S_t, \ldots \), where the future is conditionally
+independent of the past, given the present:
+
+\[
+S_{t+1}^{\infty} \indep S^{t-1}_{-\infty} | S_t
+\]
+
+Now let's add an additional sequence of random variables, say \( X_t \), where each
+\( X_{t+1} \) is a random function of \( S_t \) alone, i.e.,
+
+\[
+X_{t+1} \indep \{ X^{t}_{-\infty}, S^{t-1}_{-\infty} \} | S_t
+\]
+
+So far, this is the usual set up for HMMs.  What makes chains with complete
+connections special is that there is a <em>deterministic</em> function, say
+\( q \), where
+
+\[
+S_{t+1} = q(S_t, X_{t+1})
+\]
+
+That is, the next state is determined by the current state and the observation
+which that state produces.  Notice that this means the sequence of pairs \((S_t,
+X_t) \) is also a Markov process.  The \( X_t \) process, however, is <em>not</em>
+necessarily Markovian, and in fact generally isn't.
+
+<P>The difference between CCCs and HMMs can is perhaps clearer with a <a href="graphical-models.html">graphical model</a>:
+
+<center>
+HMM <img src="chains-with-complete-connections-hmm-graph.png">
+<br>CCC <img src="chains-with-complete-connections-ccc-graph.png">
+</center>
+
+<P>On the other hand, here's an example to show that a CCC isn't necessarily a
+Markov chain at any order.  Take two states, call them 1 and 2.  State 1 flips
+a coin and produces either A or B.  If it produces A, it goes back to A; if it
+produces B, it goes to state 2.  State 2 always produces a B, and goes back to
+state 1.  (That is, \( S_t \) can be either 1 or 2, and \( X_t \) can be either A or
+B.)  This, too, can be illustrated by a picture, but it's a state-transition
+diagram, not a variable-dependence graphical model:
+
+<center>
+<img src="chains-with-complete-connections-even-process.png">
+</center>
+
+<P>(The first two diagrams used the visual conventions
+for <a href="graphical-models.html">graphical models</a>, where nodes are
+variables and arrows indicate direct dependence; this one uses the visual
+conventions for <a href="computation.html">automata theory</a>
+/ <a href="markov.html">Markov models</a>, where nodes are states and arrows
+are transitions, labeled with the observations made on each transition.  I
+realize it's bad pedagogy to switch visual conventions from one figure to the
+next...)
+
+<P>This process will produce blocks of Bs of <em>even</em> length, separated by
+blocks of As of arbitrary length.  But then the conditional distribution of the
+next observation changes depending on whether it was proceeded by an even or an
+odd number of Bs, which can't be determined from any <em>fixed</em>, finite
+history, hence the observable process isn't Markov at any finite order.  (The
+length of history we need for context is however almost-surely finite.)  This
+example is, I was told, originally invented by Benjamin Weiss in the 1970s, and
+called the "even process", though I haven't verified those references.
+
+<P>I find this class of processes interesting for a couple of reasons.  One is
+that it is very natural for lots of processes, like urn processes, or many
+models of learning in animals.  (Think of the state as being the probability of
+making different actions, which in turn lead to different rewards, and so to
+changing the probabilities of those actions.)  The other is that just about
+any stochastic process <em>can</em> be represented in this form,
+where the hidden states are actually the optimal predictions for the
+original process.  But that subject is involved enough to deserve its
+<a href="prediction-process.html">own notebook</a>.
+
+<P>--- "Sofic processes" are a special case.  (Or, rather, what the
+<a href="symbolic-dynamics.html">symbolic dynamics</a> literature calls
+right-resolving presentations of sofic processes are.)
+
+<P>--- Cox's 1981 distinction between "parameter-driven" and
+"observation-driven" models of time series corresponds, in intent at least, to
+that between ordinary HMMs and chains with complete connections, respectively.
+
+<ul>See also:
+	<li><a href="markov.html">Markov Models</a>
+	<li><a href="bad-combinatorial-large-deviations-arguments.html">Some Bad (Heuristic) Combinatorial Large Deviations Arguments</a> [including ones for CCCs]
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	<li><a href="symbolic-dynamics.html">Symbolic Dynamics</a> 
+	<li><a href="computation.html">Automata Theory</a>
+	<li><a href="prediction-process.html">Prediction Processes</a>
+	</ul>
+
+
+<ul>Recommended:
+	<li>D. R. Cox, "Statistical Analysis of Time Series: Some Recent Developments", <cite>Scandinavian Journal of Statistics</cite> <strong>8</strong>
+(1981): 93--115 [<a href="http://www.jstor.org/stable/4615819">JSTOR</a>]
+	<li>Roberto Fern&aacute;ndez and Gr&eacute;gory Maillard, "Chains with Complete Connections: General Theory, Uniqueness, Loss of Memory and Mixing Properties", <a href="https://doi.org/10.1007/s10955-004-8821-5"><cite>Journal of Statistical Physics</cite> <strong>118</strong> (2005): 555--588</a>,
+<a href="http://arxiv.org/abs/math/0305026">arxiv:math/0305026</a>
+	<li>Marius Iosifescu and Serban Grigorescu, <cite>Dependence with Complete Connections and Its Applications</cite> [Review: <a href="../reviews/complete-connections/">Memories Fading to Infinity</a>]
+	<li>Bruce Kitchens and S. Tuncel, <cite>Finitary Measures for Subshifts of Finite Type and Sofic Systems</cite>
+	</ul>
+
+<ul>To read, if only I had enough French:
+	<li>Octav Onicescu and Gheorghe Mihoc, "Sur les cha&icirc;nes de variables statistiques", <cite>Comptes Rendus de l'Acad&eacute;mie des Sciences de Paris</cite> <strong>200</strong> (1935): 511--512 [Cited as the paper which introduced chains with complete connections.]
+	</ul>
+
+<ul>To read:
+	<li>F. Blasques, S. J. Koopman and A. Lucas, "Information-theoretic optimality of observation-driven time series models for continuous responses",
+<a href="https://doi.org/10.1093/biomet/asu076"><cite>Biometrika</cite> <strong>102</strong> (2015): 325--343</a>
+	<li>Richard A. Davis, Heng Liu, "Theory and Inference for a Class of Observation-driven Models with Application to Time Series of Counts", <a href="http://arxiv.org/abs/1204.3915">arxiv:1204.3915</a>
+	<li>Randal Douc, Paul Doukhan, Eric Moulines, "Ergodicity of observation-driven time series models and consistency of the maximum likelihood estimator", <a href="http://arxiv.org/abs/1210.4739">arxiv:1210.4739</a>
+	<li>Randal Douc, Francois Roueff, Tepmony Sim, "Handy sufficient conditions for the convergence of the maximum likelihood estimator in observation-driven models", <a href="http://arxiv.org/abs/1506.01831">arxiv:1506.01831</a>
+	<li>Roberto Fernandez, Gregory Maillard, "Chains with complete connections and one-dimensional Gibbs measures", <a href="http://arxiv.org/abs/math/0305025">arxiv:math/0305025</a>
+	<li>Sandro Gallo and Nancy L. Garcia
+		<ul>
+		<li>"Perfect simulation for stochastic chains of infinite memory: relaxing the continuity assumption", <a href="http://arxiv.org/abs/1005.5459">arxiv:1005.5459</a>
+		<li>"A general context-tree-based approach to perfect simulation for chains of infinite order", <a href="http://arxiv.org/abs/1103.2058">arxiv:1103.2058</a>
+		</ul>
+	<li>A. Galves, E. L&ouml;cherbach and E. Orlandi, "Perfect Simulation of Infinite Range Gibbs Measures and Coupling with Their Finite Range Approximations", <a href="https://doi.org/10.1007/s10955-009-9881-3"><cite>Journal of Statistical Physics</cite> <strong>138</strong> (2010): 476--495</a>
+	<li>P. Ney and Esa Nummelin, "Regeneration for infinite memory chains",
+<cite>Probability Theory and Related Fields</cite> <strong>96</strong> (1994):
+503--520
+	<li>Mohammed Rezaeian, "Hidden Markov Process: A New Representation, Entropy Rate and Estimation Entropy", <a href="http://arxiv.org/abs/cs.IT/0606114">arxiv:cs.IT/0606114</a>
+	</ul>
+
+
+<ul>To write:
+	<li>CRS, "<a href="large-deviations.html">Large Deviation Properties</a> in Exponential Families of Stochastic Automata" [Really, isn't so much "To write" as "To double check and finally kick out something that's been sitting in my agenda folder since around 2006"]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/chains-with-complete-connections.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/chains-with-complete-connections.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

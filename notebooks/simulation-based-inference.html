@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Simulation-Based Inference</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Simulation-Based Inference</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 10 Feb 2026 21:39</i>
+<br><i><a href="faq.html#5.4">First version</a>: 19 September 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>i.e., how to do <a href="statistics.html">statistical inference</a> when
+calculating the probability of a data set under a model is intractable, but
+<a href="simulations.html">simulating the model</a> is straightforward.  I got tired of shoe-horning all my
+references on this into the <a href="indirect-inference.html">notebook on one
+particular way of doing this that I used to work on</a>, so have a stub.  I
+rather like the literature review in my 2021 "matching random features"
+preprint, if you really want to know what I think about the field, at least as
+of then...
+
+<ul>Recommended, big picture:
+	<li>Mark C. Beaumont, "Approximation Bayesian Computation
+in Evolution and Ecology", <a href="https://doi.org/10.1146/annurev-ecolsys-102209-144621"><cite>Annual Review of Ecology and Systematics</cite>
+<strong>41</strong> (2010): 379--406</a> [Thanks to Prof, Beaumont for kindly sharing a preprint]
+	<li>Kyle Cranmer, Johann Brehmer, and Gilles Louppe, "The frontier of
+simulation-based
+inference", <a href="https://doi.org/10.1073/pnas.1912789117"><cite>Proceedings
+of the National Academy of Sciences (USA)</cite> <strong>117</strong> (2020):
+30055--30062</a>, <a href="http://arxiv.org/abs/1911.01429">arxiv:1911.01429</a>
+[I find it a bit remarkable that this paper completely ignored indirect
+inference, simulated moments, etc., but it's good on what it does cover]
+	<li>Christian Gouri&eacute;roux and Alain Monfort, <cite><a href="http://bactra.org/reviews/simulation-based-econometric-methods/">Simulation-Based Econometric Methods</a></cite>
+	</ul>
+
+<ul>Recommended, close-ups, frequentist methods:
+	<li>Niccol&ograve; Dalmasso, Rafael Izbicki, Ann B. Lee,
+"Confidence Sets and Hypothesis Testing in a Likelihood-Free Inference Setting",
+<a href="http://arxiv.org/abs/2002.10399">arxiv:2002.10399</a>
+	<li>Luca Masserano, Tommaso Dorigo, Rafael Izbicki, Mikael Kuusela, Ann B. Lee, "Simulator-Based Inference with Waldo: Confidence Regions by Leveraging Prediction Algorithms and Posterior Estimators for Inverse Problems", <a href="http://arxiv.org/abs/2205.15680">arxiv:2205.15680</a>
+	<li>X. Z. Tang, E. R. Tracy, A. D. Boozer, A. deBrauw, and R. Brown, "Symbol sequence statistics in noisy chaotic signal reconstruction", <a href="https://doi.org/10.1103/PhysRevE.51.3871"><cite>Physical Review E</cite> <strong>51</strong> (1995): 3871</a>
+	<li>F. V. Tkachov [<a href="https://pinboard.in/u:cshalizi/b:418dde8076ff">Comments</a>]
+		<ul>
+		<li>"Approaching the Parameter Estimation Quality of Maximum Likelihood via Generalized Moments", <a href="http://arxiv.org/abs/physics/0001019">arxiv:physics/0001019</a>
+		<li>"Quasi-optimal observables: Attaining the quality
+of maximal likelihood in parameter estimation when only a MC event generator is
+available," <a href="http://arxiv.org/abs/physics/0108030">arxiv:physics/0108030</a>
+		</ul>
+	<li>Simon N. Wood, "Statistical inference for noisy nonlinear ecological dynamic systems", <a href="https://doi.org/10.1038/nature09319"><cite>Nature</cite> <strong>466</strong> (1102--1104)</a>
+	</ul>
+
+<ul>Recommended, close-ups, approximate Bayesian computation:
+	<li>Chris P. Barnes, Sarah Filippi, Michael P.H. Stumpf, Thomas Thorne, "Considerate Approaches to Achieving Sufficiency for ABC model selection",
+<a href="https://doi.org/10.1007/s11222-012-9335-7"><cite>Statistics and Computing</cite> <strong>22</strong> (2012): 1181--1197</a>, <a href="http://arxiv.org/abs/1106.6281">arxiv:1106.6281</a> [Given a large candidate of summary statistics, this uses an information-theoretic characterization of sufficiency to
+efficiently search for a subset of statistics which is approximately sufficient.]
+	<li>M. G. B. Blum, M. A. Nunes, D. Prangle, and S. A. Sisson, "A Comparative Review of Dimension Reduction Methods in Approximate Bayesian Computation",
+<a href="https://doi.org/10.1214/12-STS406"><cite>Statistical Science</cite> <strong>28</strong> (2013): 189--208</a> [A lot of this carries over to II]
+	<li>Paul Fearnhead, Dennis Prangle, "Constructing summary statistics for approximate Bayesian computation: semi-automatic approximate Bayesian computation", <a href="https://doi.org/10.1111/j.1467-9868.2011.01010.x"><cite>Journal of the Royal Statistical Society</cite> B <Strong>74</strong> (2012): 419--474</a> [If we knew the posterior means of the parameters as functions of the data,
+those functions would make excellent summary statistics.  Of course the whole
+point of ABC is to find the posterior distribution, so this seems like
+a vicious circle.  They offer a clever way to break the circle by beginning
+with bad summary statistics and then trying to learn the posterior
+expectation functions on the basis of the initial approximation to the
+posterior distribution.  Not circular, but not exactly easy.]
+	<li>Jean-Jacques Forneron, Serena Ng, "The ABC of Simulation Estimation with Auxiliary Statistics", <a href="http://arxiv.org/abs/1501.01265">arxiv:1501.01265</a>
+	<li>David T. Frazier, Gael M. Martin, Christian P. Robert and Judith Rousseau, "Asymptotic Properties of Approximate Bayesian Computation", <a href="https://doi.org/10.1093/biomet/asy027"><cite>Biometrika</cite> <strong>105</strong> (2018): 593--607</a>, <a href="http://arxiv.org/abs/1607.06903">arxiv:1607.06903</a>
+	<li>J.-M. Marin, N. Pillai, C. P. Robert, J. Rousseau, "Relevant statistics for Bayesian model choice", <a href="http://arxiv.org/abs/1110.4700">arxiv:1110.4700</a>
+	<li>Dennis Prangle, Paul Fearnhead, Murray P. Cox, Patrick J. Biggs, Nigel P. French, "Semi-automatic selection of summary statistics for ABC model choice", <a href="http://arxiv.org/abs/1302.5624">arxiv:1302.5624</a>
+	<li>Michael Vespe, "The potential of likelihood-free inference of cosmological parameters with weak lensing data", <a href="https://doi.org/10.1017/S1743921314011016"><cite>Proceedings of the International Astronomical Union</cite> <strong>10:S306</strong> (2015): 90--93</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "A Note on Simulation-Based Inference by Matching Random Features", <a href="http://arxiv.org/abs/2111.09220">arxiv:2111.09220</a>
+	</ul>
+
+<ul>To read:
+	<li>Rainier Barrett, Mehrad Ansari, Gourab Ghoshal, Andrew D. White, "Simulation-Based Inference with Approximately Correct Parameters via Maximum Entropy", <a href="http://arxiv.org/abs/2104.09668">arxiv:2104.09668</a>
+	<li>Johanna Bertl, Gregory Ewing, Carolin Kosiol, Andreas Futschik, "Approximate Maximum Likelihood Estimation", <a href="http://arxiv.org/abs/1507.04553">arxiv:1507.04553</a>
+	<li>Michael G. B. Blum, "Approximate Bayesian Computation: A Nonparametric Perspective", <a href="https://doi.org/10.1198/jasa.2010.tm09448"><cite>Journal of the American Statistical Association</cite> <strong>105</strong>
+(2010): 1178--1187</a>, <a href="http://arxiv.org/abs/0904.0635">arxiv:0904.0635</a>
+	<li>Carles Bret&oacute;, Daihai He, Edward L. Ionides, Aaron A. King, "Time series analysis via mechanistic models", <cite>Annals of Applied Statistics</cite> <strong>3</strong> (2009): 319--348, <a href="http://arxiv.org/abs/0802.0021">arxiv:0802.0021</a>
+	<li>Francois-Xavier Briol, Alessandro Barp, Andrew B. Duncan, Mark Girolami, "Statistical Inference for Generative Models with Maximum Mean Discrepancy", <a href="http://arxiv.org/abs/1906.05944">arxiv:1906.05944</a>
+	<li>Jukka Corander, Ulpu Remes and Timo Koski, "Likelihood-free Model Choice for Simulator-based Models with the Jensen--Shannon Divergence", <a href="http://arxiv.org/abs/2206.04110">arxiv:2206.04110</a>
+	<li>Maximilian Dax, Jonas Wildberger, Simon Buchholz, Stephen R. Green, Jakob H. Macke, Bernhard Sch&ouml;lkopf, "Flow Matching for Scalable Simulation-Based Inference", <a href="http://arxiv.org/abs/2305.17161">arxiv:2305.17161</a>
+	<li>Pierre Del Moral, Arnaud Doucet and Ajay Jasra, "An Adaptive
+Sequential Monte Carlo Method for Approximate Bayesian Computation"
+[<a href="http://www.math.u-bordeaux.fr/~delmoral/delmoral_doucet_jasra_smcabc.pdf">PDF
+preprint</a>]
+	<li>Christopher Drovandi, David T Frazier, "A Comparison of Likelihood-Free Methods With and Without Summary Statistics", <a href="http://arxiv.org/abs/2103.02407">arxiv:2103.02407</a>
+	<li>Christopher C. Drovandi, Anthony N. Pettitt, Malcolm J. Faddy,
+"Approximate Bayesian computation using indirect inference",
+<a href="https://doi.org/10.1111/j.1467-9876.2010.00747.x"><cite>Journal of the Royal Statistical
+Society</cite> C <strong>60</strong> (2011): 317--337</a>
+	<li>David T. Frazier, Christopher Drovandi, David J. Nott, "Bayesian Synthetic Likelihood", <a href="http://arxiv.org/abs/2305.05120">arxiv:2305.05120</a>
+	<li>Thomas Gaskin, Grigorios A. Pavliotis, Mark Girolami, "Neural parameter calibration for large-scale multi-agent models", <a href="http://arxiv.org/abs/2209.13565">arxiv:2209.13565</a>
+	<li>Patrik R&oacute;bert Gerber, Yury Polyanskiy, "Likelihood-free hypothesis testing", <a href="http://arxiv.org/abs/2211.01126">arxiv:2211.01126</a>
+	<li>Mark Girolami, Anne-Marie Lyne, Heiko Strathmann, Daniel Simpson, Yves Atchade, "Playing Russian Roulette with Intractable Likelihoods", <a href="http://arxiv.org/abs/1306.4032">arxiv:1306.4032</a>
+	<li>Aude Grelaud, Christian Robert, Jean-Michel Marin, Francois Rodolphe, Jean-Francois Taly, "ABC likelihood-freee methods for model choice in Gibbs random fields", <a href="http://arxiv.org/abs/0807.2767">arxiv:0807.2767</a>
+	<li>Lukas Heinrich, Siddharth Mishra-Sharma, Chris Pollard, Philipp Windischhofer, "Hierarchical Neural Simulation-Based Inference Over Event Ensembles", <a href="http://arxiv.org/abs/2306.12584">arxiv:2306.12584</a>
+	<li>Joeri Hermans, Arnaud Delaunoy, François Rozet, Antoine Wehenkel, Volodimir Begy, Gilles Louppe, "A Trust Crisis In Simulation-Based Inference? Your Posterior Approximations Can Be Unfaithful", <a href="http://arxiv.org/abs/2110.06581">arxiv:2110.06581</a> [<a href="https://openreview.net/forum?id=LHAbHkt6Aq">TMLR</a>]
+	<li>Ying Hung, Li-Hsiang Lin  and C. F. Jeff Wu, "Optimal Simulator Selection",
+<a href="https://doi.org/10.1080/01621459.2021.1987920"><cite>Journal of the American Statistical Association</cite> <strong>118</strong> (2023): 1264--1271</a>
+	<li>Ajay Jasra, Nikolas Kantas, Elena Ehrlich, "Approximate Inference for Observation Driven Time Series Models with Intractable Likelihoods", <a href="http://arxiv.org/abs/1303.7318">arxiv:1303.7318</a>
+	<li>Robert Mariano, Til Schuermann and Melyvn J. Weeks
+(eds.), <cite>Simulation-Baed Inference in Econometrics: Methods and
+Applications</cite>
+	<li>Jean-Michel Marin, Pierre Pudlo, Christian P. Robert, Robin Ryder, "Approximate Bayesian Computational methods", <a href="http://arxiv.org/abs/1101.0955">arxiv:1101.0955</a>
+	<li>Lorenzo Pacchiardi, Ritabrata Dutta, "Score Matched Neural Exponential Families for Likelihood-Free Inference", <a href="http://arxiv.org/abs/2012.10903">arxiv:2012.10903</a>
+	<li>Umberto Picchini, "Inference for SDE models via Approximate Bayesian Computation", <a href="http://arxiv.org/abs/1204.5459">arxiv:1204.5459</a>
+	<li>Gyanendra Pokharel, Rob Deardon, "Emulation-based inference for spatial infectious disease transmission models incorporating event time uncertainty", <a href="https://doi.org/10.1111/sjos.12523"><cite>Scandanavian Journal of Statistics</cite> <strong><49</strong> (2022): 4565--479</a>
+	<li>Oliver Ratmann, Anton Camacho, Adam Meijer, G&eacute; Donker, "Statistical modelling of summary values leads to accurate Approximate Bayesian Computations", <a href="http://arxiv.org/abs/1305.4283">arxiv:1305.4283</a> [Sounds a bit like what Wood does in his <citE>Nature</cite> paper]
+	<li>Oliver Ratmann, Pierre Pudlo, Sylvia Richardson, Christian Robert, "Monte Carlo algorithms for model assessment via conflicting summaries", <a href="http://arxiv.org/abs/1106.5919">arxiv:1106.5919</a>
+	<li>Jean-Francois Richard, Robert C. Marshall, and Chaohai Shen, <a href="https://doi.org/10.7551/mitpress/15636.001.0001"><cite>Encompassing: Practical Applications Through Simulation</cite></a>
+	<li>F. J. Rubio, Adam M. Johansen, "A Simple Approach to Maximum Intractable Likelihood Estimation", <a href="https://doi.org/10.1214/13-EJS819"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013): 1632--1654</a>, <a href="http://arxiv.org/abs/1301.0463">arxiv:1301.0463</a>
+	<li>Mikaela Sundberg, "The dynamics of coordinated comparisons: How simulationists in astrophysics, oceanography and meteorology create standards for results", <a href="https://doi.org/10.1177/0306312710385743"><cite>Social Studies of Science</cite> <strong>41</strong>
+(2011): 107--125</a>
+	<li>Suzanne Thornton, Wentao Li, Minge Xie, "Approximate confidence distribution computing", <a href="http://arxiv.org/abs/2206.01707">arxiv:2206.01707</a>
+	<li>Rui Tuo, Shiyuan He, Arash Pourhabib, Yu Ding and Jianhua Z. Huang, "A Reproducing Kernel Hilbert Space Approach to Functional Calibration of Computer Models", 
+<a href="https://doi.org/10.1080/01621459.2021.1956938"><cite>Journal of the American Statistical Association</cite> <strong>118</strong> (2023): 883--897</a>
+	<li>Cheng Wang, Carter T. Butts, John Hipp, and Cynthia M. Lakon,
+"Model Adequacy Checking/Goodness-of-fit Testing for Behavior in Joint Dynamic Network/Behavior Models, with an Extension to Two-mode Networks", <a href="https://doi.org/10.1177/0049124120914933"><cite>Sociological Methods and Research</cite<> <strong>51</strong> (2022): 1886--1919</a>
+	<li>Yan Wang, Xiaowei Yue, Rui Tuo, Jeffrey H. Hunt, Jianjun Shi, "Effective model calibration via sensible variable identification and adjustment with application to composite fuselage simulation", <a href="https://doi.org/10.1214/20-AOAS1353"><cite>Annals of Applied Statistics</cite> <strong>14</strong> (2020): 1759--1776</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/simulation-based-inference.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/simulation-based-inference.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

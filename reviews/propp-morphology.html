@@ -1,0 +1,224 @@
+<title>Review of V. I. Propp, Morphology of the Folktale</title>
+
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+
+<cite><a href="./">The Bactra Review: Occasional and eclectic book reviews by
+Cosma Shalizi</a></cite> &nbsp; <strong>169</strong>
+
+<h1>Morphology of the Folktale</h1>
+<h2><em>by</em> <a href="https://en.wikipedia.org/wiki/Vladimir_Propp">Vladimir I. Propp</a>
+
+
+<h4>Once Upon a Time, in the Land of Regular Grammars</h4>
+
+<P>
+
+<P>I'd known <em>about</em> this book for quite some time, and browsed in it
+long ago, but never actually read it until this year.  It's a really incredible
+piece of work.
+
+<P>Propp set out to identify the basic elements of the <em>plots</em> of
+Russian fairy tales, working at a level of abstraction where "it does not
+matter whether a dragon kidnaps a princess or whether a devil makes off with
+either a priest's or a peasant's daughter".  He came up with 31 such
+"functions".  Just listing them (chapter 3) has a certain folkloric quality:
+<ol>
+<li> One of the members of a family absents himself from home ($\beta$)
+<li> An interdiction is addressed to the hero ($\gamma$)
+<li> The interdiction is violated ($\delta$)
+<li> The villain makes an attempt at reconnaissance ($\epsilon$)
+<li> The villain receives information about his victim ($\zeta$)
+<li> The villain attempts to deceive his victim in order to take possession of him  or of his belongings ($\eta$)
+<li> The victim submits to deception and thereby unwittingly helps his enemy ($\theta$)
+<li> The villain causes harm or injury to a member of a family ($A$) <em>or</em> One member of a family either lacks something or desires to have something ($a$)
+<li> Misfortune or lack is made known; the hero is approached with a request or command; he is allowed to go or he is dispatched ($B$)
+<li> The seeker agrees to or decides upon counteraction ($C$)
+<li> The hero leaves home ($\uparrow$)
+<li> The hero is tested, interrogated, attacked, etc., which prepares the way for receiving either a magical agent or helper ($D$)
+<li> The hero reacts to the actions of the future donor ($E$)
+<li> The hero acquires the use of a magical agent ($F$)
+<li> The hero is transferred, delivered, or led to the whereabouts of an object of search ($G$)
+<li> The hero and the villain join in direct combat ($H$)
+<li> The hero is branded or marked ($J$)
+<li> The villain is defeated ($I$)
+<li> The initial misfortune or lack is liquidated ($K$)
+<li> The hero returns ($\downarrow$)
+<li> The hero is pursued ($Pr$)
+<li> Rescue of the hero from pursuit ($Rs$)
+</ol>
+
+<P>At this point, Propp observes, the tale can more or less begin over again,
+with the transition from the first "move" to the second being initiated by a
+new act of villainy, typically "Ivan's brothers steal his prize, and throw him
+into a chasm" ($* A$).  This leads to $C$-$G$ again.
+
+<ol start=23>
+<li> The hero, unrecognized, arrives home or in another country ($o$)
+<li> A false hero presents unfounded claims ($L$)
+<li> A difficult task is proposed to the hero ($M$)
+<li> The task is resolved ($N$)
+<li> The hero is recognized ($Q$)
+<li> The false hero or villain is exposed ($Ex$)
+<li> The hero is given a new appearance ($T$)
+<li> The villain is punished ($U$)
+<li> The hero is married and ascends the throne ($W$)
+</ol>
+
+<P>Each abstract function has, naturally, a great many more concrete sub-types
+(e.g., seven distinct variants of pursuit, ranging from $Pr^1$, "the pursuer
+flies after the hero", to $Pr^7$, "He tries to gnaw through the tree in which
+the hero is taking refuge").
+
+<P>Based on extensive study of the corpus of Russian fairytales, Propp claims
+that the initial functions, designated by Greek letters, are less essential
+than the ones designated by Roman letters.  In fact, in what I take to be the
+central finding of the book (ch. IX, sec. D, pp. 104--105), he claims that all
+the tales in the corpus belong to four, and only four, categories:
+<ol>
+<li> Tales with a struggle and victory, but no difficult tasks, following
+the scheme $ABC\uparrow DEFGHJIK\downarrow Pr Rs o LQ Ex TUW$.
+<li> Tales with difficult tasks, but no combat, following the scheme $ABC\uparrow DEFG o LMJNK\downarrow Pr Rs Q Ex TUW$.
+<li> Tales which include struggle-victory and difficult tasks, under the scheme
+$ABC\uparrow FH-IK\downarrow LM-NQ Ex U W$.  (That is, the struggle always comes before the difficult tasks.)
+<li> Tales which include neither struggle nor difficult tasks, under the scheme $ABC\uparrow DEFGK\downarrow Pr Rs Q Ex T U W$.
+</ol>
+
+<P>As he remarks after making these claims,
+<blockquote>
+To the variable scheme
+\[
+ABC\uparrow DEFG \frac{HJIK\downarrow Pr-Rs o L}{LMJNK\downarrow Pr-Rs} Q Ex TUW
+\]
+are subject all the tales of our material: moves with $H-I$ develop according to the upper branch; moves with $M-N$ develop according to the lower branch; moves with both pairs first follow the upper part and then, without coming to an end, develop following the lower offshoot; moves without either $H-I$ or $M-N$ develop by bypassing the distinctive elements of each. [p. 105]
+</blockquote>
+
+<P>What I find so astonishing here is that <em>this is a formal grammar</em>,
+though propounded many years before that notion emerged
+in <a href="http://dx.doi.org/10.1109/TIT.1956.1056813">linguistics, logic and
+computer science</a>.  Specifically, it is a formal grammar which generates
+fairytale plots.  Propp realized this, and used the schema to create new fairy
+tales <a href="#ngenerates" name="bgenerates">[1]</a> (unfortunately, not
+recorded).  A basic principle of formal language theory is that a schema which
+generates all and only the valid strings of a language can also be used to
+recognize whether a string belongs to that language; Propp implicitly grasped
+this, and argued on this basis that some non-fairy-tales in his corpus were
+more properly classed with the fairy tales.
+
+<P>It's especially noteworthy to me that Propp's schema is a regular grammar,
+i.e., at the lowest level of
+the <a href="http://dx.doi.org/10.1109/TIT.1956.1056813">Chomsky hierarchy</a>.
+These correspond to the regular expressions familiar to programmers, to
+finite-state machines, and to (functions of) Markov chains.  The production
+rules would be something like
+\[
+\begin{eqnarray*}
+Story & \rightarrow & ActI Act2 Act3\\
+Act1 & \rightarrow & ABC\uparrow DEFG\\
+Act2 &\rightarrow & (Struggle | 0) (Task | 0)\\
+Act3 & \rightarrow &  Q Ex TUW\\
+Struggle & \rightarrow & HJIK\downarrow Pr-Rs o L\\
+Task & \rightarrow & LMJNK\downarrow Pr-Rs\\
+\end{eqnarray*}
+\]
+using $|$ as usual to represent alternatives, and $0$ to represent a null story
+element.  There would, then, have to be further production rules where abstract
+villainy, pursuit, marking of the hero, etc., are differentiated into their
+more concrete types.
+
+<P>In a pure regular grammar, which choice gets made at each application of a
+production rule is totally independent of the choices made at every other
+application of a rule.  (This is because regular languages are a sub-type of
+"context free" languages, and is what gives both kinds of language their
+madlibs flavor.)  Propp is at some pains to argue (pp. 109--113) that this is
+very, very nearly true of fairytales.  The exceptions are few enough that they
+could, I think, be handled within the finite-state, regular-grammar framework,
+by expanding the set of non-terminal symbols a little.
+
+<P>To sum up, Propp did <a href="algae-2011-03.html#de-la-higuera">grammatical
+induction</a> on fairytales <em>by hand, in 1928</em>, and came up with a
+regular language.
+
+<P>Naturally, I have questions.
+<ul>
+<li> How reliably can people identify his plot functions in the text of tales?
+<li> <em>Do</em> all tales in his corpus in fact fit his grammar?
+<li> How much interpretive violence is necessary to make an <em>arbitrary</em>
+story seem to fit his schema?  If it's easy to warp anything so it seems to fit, this becomes much less interesting.
+<li> Do <em>other</em> story corpora show the same set of functions?  If so, do
+they follow the same story grammar?  (My sense is that the overwhelming
+majority of fiction I read either conforms exactly, or is very close.)
+</ul>
+
+<P>I am sure that folklorists must have tackled questions like this, and
+I would very much appreciate pointers to the literature.
+
+<P><font size="-1"><a name="ngenerates">[1]</a> Propp, pp. 111--112, on how his conclusions
+"may also be verified experimentally":
+<blockquote>It is possible to artificially create new plots of an unlimited
+number.  All of these plots will reflect the basic scheme, while they may not
+resemble one another.  In order to create a tale artificially, one may take any
+$A$, then one of the possible $B$'s then a $C\uparrow$, followed by absolutely
+any $D$, than an $E$, then one of the possible $F$'s, then any $G$, and so on.
+In doing this, any element may be dropped (except possibly for $A$ or $a$), or
+repeated three times, or repeated in various forms.  If one then distributes
+functions according to the dramatis personae of the tale's supply or by
+following one's own taste, these schemes come alive and become tales.  Of
+course, one must also keep motivations, connections, and other auxiliary
+elements in mind.</blockquote>
+
+Unfortunately, Propp provides no samples of tales generated in this manner.  If
+they have survived, it would be very interesting to read them.  (Dundes,
+in his introduction to the 2nd English edition, mentions "programm[ing] a computer" to do this, but I haven't tracked
+down that reference (Alan Dundes, "On Computers and Folklore", <cite>Western
+Folklore</cite> <strong>24</strong> (1965): 185--189).
+
+<P>He immediately goes on:
+<blockquote><span class="blognotes">The application of these conclusions to folk creation naturally
+requires great caution.  The psychology of the storyteller and the psychology
+of his creative work as a part of the over-all psychology of creation must be
+studied independently.  But it is possible to assume that the basic, vivid
+moments of our essentially very simple scheme also play the psychological role
+of a kind of root.</blockquote>
+
+Again, this cries out for follow-up study, which may well have been done.
+<a href="#bgenerates">^</a>.</font>
+
+<hr>
+
+<P>184 pp., bibliography, index
+
+<P>As <cite>Morfologija skazki</cite>, Leningrad, 1928; translated by Svatava Pirkova-Jakobson, Indiana University Press, 1958; second edition, revised by Louis A. Wagner and with an introduction by Alan Dundes, Austin: University of Texas Press, 1968, ISBN
+<a href="http://www.powells.com/partner/35751/biblio/9780292783768">9780292783768</a>
+
+
+<hr>
+<P><a href="subjects/anthropology.html">Anthropology</a>
+
+
+<hr>
+22 August 2018
+

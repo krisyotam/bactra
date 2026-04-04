@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Conformal Prediction</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Conformal Prediction</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 23 Apr 2025 10:42</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 July 2022</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder.  I have tried to explain the basic idea
+in my review of the (fundamental, but clunky) book by Vovk, Gammerman and
+Shafer (link below).  I strongly recommend Samii's tutorial, and the group
+paper by Lei et al. 2016 (i.e., my friends and colleagues in the CMU statistics
+department).  Adding this notebook in part to force myself to understand this
+better by the next time I <a href="http://www.stat.cmu.edu/~cshalizi/dm/">teach
+data mining</a>, so I can cover it then. (It has after all been more than a
+decade since I read Vovk et al.)
+
+<ul>See also:
+	<li><a href="nn-attention-and-transformers.html">"Attention", "Transformers", in Neural Network "Large Language Models"</a> [Maybe one could use conformal prediction, not so much to eliminate hallucination/confabulation, but to get the text generator to at least give the user some indication of the confidence level which should accompany the text?]
+	<li><a href="confidence-sets.html">Confidence Sets</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Jing Lei, Max G'Sell, Alessandro Rinaldo, Ryan J. Tibshirani, Larry Wasserman, "Distribution-Free Predictive Inference For Regression", <a href="http://arxiv.org/abs/1604.04173">arxiv:1604.04173</a>
+	<li>Cyrus Samii, <a href="https://cdsamii.github.io/cds-demos/conformal/conformal-tutorial.html">Conformal Inference Tutorial</a>
+	<li>Vladimir Vovk, Alex Gammerman and Glenn Shafer, <a href="http://bactra.org/weblog/algae-2011-08.html#conformal-prediction"><cite>Algorithmic Learning in a Random World</cite></a> [A brilliant and important, but badly-written, book; see the link for my review]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Jing Lei, Alessandro Rinaldo, Larry Wasserman, "A Conformal Prediction Approach to Explore Functional Data", <a href="http://arxiv.org/abs/1302.6452">arxiv:1302.6452</a>
+	<li>Jing Lei, James Robins, and Larry Wasserman, "Efficient Nonparametric Conformal Prediction Regions", <a href="http://arxiv.org/abs/1111.1418">arxiv:1111.1418</a>
+	<li>Jing Lei and Larry Wasserman, "Distribution Free Prediction Bands", <a href="http://arxiv.org/abs/1203.5422">arxiv:1203.5422</a>
+	</ul>
+
+
+<ul>To read (with thanks to <a href="https://shubhendu-trivedi.org/">Shubhendu Trivedi</a>'s <a href="https://twitter.com/_onionesque">posts</a> for some links):
+	<li>Anastasios N. Angelopoulos, Rina Foygel Barber, Stephen Bates, "Theoretical Foundations of Conformal Prediction", <a href="http://arxiv.org/abs/2411.11824">arxiv:2411.11824</a>
+	<li>Anastasios N. Angelopoulos, Stephen Bates, "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+ <a href="http://arxiv.org/abs/2107.07511">arxiv:2107.07511</a> =? "Conformal Prediction: A Gentle Introduction", <a href="https://doi.org/10.1561/2200000101"><cite>Foundations and Trends in Machine Learning</cite> <strong>16</strong> (2023): 494--591</a>
+	<li>Rina Foygel Barber, Ryan J. Tibshirani, "Unifying Different Theories of Conformal Prediction", <a href="http://arxiv.org/abs/2504.02292">arxiv:2504.02292</a>
+	<li>Stephen Bates, Emmanuel Cand&egrave;s, Lihua Lei, Yaniv Romano, Matteo Sesia, "Testing for Outliers with Conformal p-values", <a href="http://arxiv.org/abs/2104.08279">arxiv:2104.08279</a>
+	<li>Richard A. Berk, Arun Kumar Kuchibhotla, "Improving Fairness in Criminal Justice Algorithmic Risk Assessments Using Conformal Prediction Sets", <a href="http://arxiv.org/abs/2008.11664">arxiv:2008.11664</a> [Heard the talk]
+	<li>Leonardo Cella, Ryan Martin, "Validity, consonant plausibility measures, and conformal prediction", <a href="http://arxiv.org/abs/2001.09225">arxiv:2001.09225</a>
+	<li>Victor Chernozhukov, Kaspar W&uuml;thrich, Yinchu Zhu, "An Exact and Robust Conformal Inference Method for Counterfactual and Synthetic Controls", <a href="http://arxiv.org/abs/1712.09089">arxiv:1712.09089</a> [i.e., <a href="causal-inference.html">causal inference</a>]
+	<li>Leonardo Cella, Ryan Martin, "Valid inferential models for prediction in supervised learning problems",
+<a href="https://doi.org/10.1016/j.ijar.2022.08.001"><cite>International Journal of Approximate Reasoning</cite> <strong>150</strong> (2022): 1--18</a>, <a href="http://arxiv.org/abs/2112.10234">arxiv:2112.10234</a>
+	<li>Tiffany Ding, Anastasios N. Angelopoulos, Stephen Bates, Michael I. Jordan, Ryan J. Tibshirani, "Class-Conditional Conformal Prediction With Many Classes", <a href="http://arxiv.org/abs/2306.09335">arxiv:2306.09335</a>
+	<li>Lutz Duembgen, Bernd-Wolfgang Igl, Axel Munk, "P-values for classification", <a href="http://arxiv.org/abs/0801.2934">arxiv:0801.2934</a> [From the abstract, this sounds a lot like conformal prediction!]
+	<li>Jianqing Fan, Jiawei Ge, Debarghya Mukherjee, "UTOPIA: Universally Trainable Optimal Prediction Intervals Aggregation", <a href="http://arxiv.org/abs/2306.16549">arxiv:2306.16549</a>
+	<li>Adam Fisch, Tal Schuster, Tommi Jaakkola, Regina Barzilay, "Conformal Prediction Sets with Limited False Positives", <a href="http://arxiv.org/abs/2202.07650">arxiv:2202.07650</a>
+	<li>Isaac Gibbs, John J. Cherian, Emmanuel J. Cand&egrave;s, "Conformal Prediction With Conditional Guarantees", <a href="http://arxiv.org/abs/2305.12616">arxiv:2305.12616</a>
+	<li>Chirag Gupta, Arun K. Kuchibhotla, Aaditya K. Ramdas, "Nested conformal prediction and quantile out-of-bag ensemble methods", <a href="http://arxiv.org/abs/1910.10562">arxiv:1910.10562</a>
+	<li>Peter Hoff, "Bayes-optimal prediction with frequentist coverage control", <a href="http://arxiv.org/abs/2105.14045">arxiv:2105.14045</a>
+	<li>Jessica Hullman, Yifan Wu, Dawei Xie, Ziyang Guo, Andrew Gelman, "Conformal Prediction and Human Decision Making", <a href="http://arxiv.org/abs/2503.11709">arxiv:2503.11709</a>
+	<li>Lihua Lei, Emmanuel J. Cand&egrave;s, "Conformal Inference of Counterfactuals and Individual Treatment Effects", <a href="http://arxiv.org/abs/2006.06138">arxiv:2006.06138</a> [Heard the talk...]
+	<li>Jordan Lekeufack, Anastasios N. Angelopoulos, Andrea Bajcsy, Michael I. Jordan, Jitendra Malik, "Conformal Decision Theory: Safe Autonomous Decisions from Imperfect Predictions", <a href="http://arxiv.org/abs/2310.05921">arxiv:2310.05921</a>
+	<li>Tengyuan Liang, "Universal Prediction Band via Semi-Definite Programming", <a href="https://doi.org/10.1111/rssb.12542"><cite>Journal of the Royal Statistical Society</cite> B <strong>84</strong> (2022): 1558--1580</a> [An alternative]
+	<li>Zhen Lin, Shubhendu Trivedi, Jimeng Sun
+		<ul>
+		<li>"Locally Valid and Discriminative Prediction Intervals for Deep Learning Models", <a href="http://arxiv.org/abs/2106.00225">arxiv:2106.00225</a>
+		<li>"Conformal Prediction Intervals with Temporal Dependence", <a href="http://arxiv.org/abs/2205.12940">arxiv:2205.12940</a>
+		</ul>
+	<li>Robert Lunde, "On the Validity of Conformal Prediction for Network Data Under Non-Uniform Sampling", <a href="http://arxiv.org/abs/2306.07252">arxiv:2306.07252</a>
+	<li>Robert Lunde, Elizaveta Levina, Ji Zhu, "Conformal Prediction for Network-Assisted Regression", <a href="http://arxiv.org/abs/2302.10095">arxiv:2302.10095</a>
+	<li>Buddhika Nettasinghe, Samrat Chatterjee, Ramakrishna Tipireddy, Mahantesh Halappanavar, "Extending Conformal Prediction to Hidden Markov Models with Exact Validity via de Finetti's Theorem for Markov Chains", <a href="http://arxiv.org/abs/2210.02271">arxiv:2210.02271</a>
+	<li>Georgy Noarov, Ramya Ramalingam, Aaron Roth, Stephan Xie, "High-Dimensional Prediction for Sequential Decision Making", <a href="http://arxiv.org/abs/2310.17651">arxiv:2310.17651</a> [Framed as an alternative to conformal prediction, rather than an instance of it...]
+	<li>Aleksandr Podkopaev, Darren Xu, Kuang-Chih Lee, "Adaptive Conformal Inference by Betting", <a href="http://arxiv.org/abs/2412.19318">arxiv:2412.19318</a>
+	<li>Victor Quach, Adam Fisch, Tal Schuster, Adam Yala, Jae Ho Sohn, Tommi S. Jaakkola, Regina Barzilay, "Conformal Language Modeling", <a href="http://arxiv.org/abs/2306.10193">arxiv:2306.10193</a>
+	<li>Jo&atilde;o Vitor Romano, <cite>Conformal Prediction Methods in Finance</cite> [<a href="https://impa.br/wp-content/uploads/2022/11/Projeto_Final_Joao-Vitor-Romano.pdf">MS thesis, Instituto de Matem&aacute;tica Pura a Aplicada, 2022</a>]
+	<li>Yusuf Sale, Michele Caprio, Eyke H&uuml;llermeier, "Is the Volume of a Credal Set a Good Measure for Epistemic Uncertainty?", <a href="http://arxiv.org/abs/2306.09586">arxiv:2306.09586</a>
+	<li>Glenn Shafer and Vladimir Vovk, "A tutorial on conformal
+prediction",
+<a href="http://arxiv.org/abs/0706.3188">arxiv:0706.3188</a>
+	<li>Ryan J. Tibshirani, Rina Foygel Barber, Emmanuel J. Candes, Aaditya Ramdas, "Conformal Prediction Under Covariate Shift", <a href="http://arxiv.org/abs/1904.06019">arxiv:1904.06019</a>
+	<li>Chen Xu, Yao Xie, "Conformal prediction for dynamic time-series", <a href="http://arxiv.org/abs/2010.09107">arxiv:2010.09107</a>
+	<li>Fr&eacute;d&eacute;ric Zheng, Alexandre Proutiere, "Conformal Predictions under Markovian Data", <a href="http://arxiv.org/abs/2407.15277">arxiv:2407.15277</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/conformal-prediction.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/conformal-prediction.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

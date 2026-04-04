@@ -1,0 +1,731 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Community Discovery Methods for Complex Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Community Discovery Methods for Complex Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P><em>Given</em>: a network, especially a large one, directed or not, weighted
+or not.  <em>Desired</em>: a sensible decomposition of the graph into
+sub-graphs, where in some reasonable sense the nodes in each sub-graph have
+more to do with each other than with outsiders, i.e., form communities.
+This is also called "module detection".
+
+<P>This seems like a really useful idea to apply to problems I'm interested in,
+in <a href="neuro-synch.html">neural synchronization</a>; also a place where
+there could stand to be more interchange
+between <a href="statistics.html">statisticians</a>
+and <a href="complex-networks.html">complex-network-wallahs</a>.  [That was
+written many years ago; I think that now (2013) the interchange is pretty
+well-established.]
+
+<P>Some of the methods in this area remind me of stuff
+<a href="christopher-alexander.html">Christopher Alexander</a> did in his 1964
+book <cite>Notes on the Synthesis of Form</cite>, but it's been a long time
+since I read that, so my memory may be faulty.
+
+<P>&mdash; Stochastic block models are a particular class of probabilistic
+network models which have turned out to be extremely useful for community
+discovery; they <a href="stochastic-block-models.html">get their own notebook</a>.
+
+<P>See also:
+	<a href="ecology.html">Ecology</a>;
+	<a href="neuroscience.html">Neuroscience</a>;
+	<a href="signal-transduction.html">Signal Transduction, Gene Regulation
+and Control of Metabolism</a>;
+	<a href="social-networks.html">Social Networks</a>;
+	<a href="sociology-of-science.html">Sociology of Science</a>;
+	<a href="stat-mech.html">Statistical Mechanics</a>;
+	<a href="stochastic-block-models.html">Stochastic Block Models</a>;
+	<a href="synchronization.html">Synchronization</a>
+
+
+<ul>Recommended, big picture:
+	<li>Peter J. Bickel and Aiyou Chen, "A nonparametric view of network
+models and Newman-Girvan and other modularities", <a href="http://dx.doi.org/10.1073/pnas.0907096106"><cite>Proceedings of
+the National Academy of Sciences</cite> (USA) <strong>106</strong> (2009):
+21068--21073</a> [See under <a href="graph-limits.html">Graph Limits and Infinite Exchangeable Arrays</a>]
+	<li>Michelle Girvan and M. E. J. Newman, "Community structure in
+social and biological networks,"
+<cite>Proceedings of the National Academy of Sciences</cite>
+(USA) <strong>99</strong> (2002): 7821--7826,
+<a href="http://arxiv.org/abs/cond-mat/0112110">cond-mat/0112110</a>
+	<li>Jake M. Hofman, Chris H. Wiggins, "A Bayesian Approach to Network
+Modularity", <a href="http://arxiv.org/abs/0709.3512">arxiv:0709.3512</a>
+[For "Bayesian", read "smoothed maximum likelihood".  But nonetheless: cool.]
+	<li>M. E. J. Newman
+		<ul>
+		<li>"Modularity and community structure in
+networks", <a href="http://arxiv.org/abs/physics/0602124">physics/0602124</a>
+= <cite>Proceedings of the National Academy of Sciences</cite>
+(USA) <strong>103</strong> (2006): 87577--8582
+		<li>"Finding community structure in networks using the
+eigenvectors of
+matrices", <a href="http://dx.doi.org/10.1103/PhysRevE.74.036104"><cite>Physical
+Review E</cite> <strong>74</strong> (2006):
+036104</a>, <a href="http://arxiv.org/abs/physics/0605087">physics/0605087</a>
+		</ul>
+	<li>M. E. J. Newman and Michelle Girvan
+		<ul>
+		<li>"Mixing patterns and community
+structure in networks", <a
+href="http://arxiv.org/abs/cond-mat/0210146">cond-mat/0210146</a>
+		<li>"Finding and evaluating community structure in
+networks", <cite>Physical Review E</cite> <strong>69</strong> (2003): 026113
+= <a href="http://arxiv.org/abs/cond-mat/0308217">cond-mat/0308217</a>
+		</ul>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Yong-Yeol Ahn, James P. Bagrow and Sune Lehmann, "Link communities reveal multiscale complexity in networks", <a href="http://dx.doi.org/10.1038/nature09182"><cite>Nature</cite> <strong>455</strong> (2010): 761--764</a>, <a href="http://arxiv.org/abs/0903.3178">arxiv:0903.3178</a> [Lehmann's <a href="http://www.iq.harvard.edu/blog/netgov/2010/06/pervasive_overlap.html">blog-post</a> on this]
+	<li>Arash A. Amini, Aiyou Chen, Peter J. Bickel, Elizaveta Levina, "Pseudo-likelihood methods for community detection in large sparse networks",
+<a href="http://dx.doi.org/10.1214/13-AOS1138"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2097--2122</a>, <a href="http://arxiv.org/abs/1207.2340">arxiv:1207.2340</a>
+	<li>Peter J. Bickel, Purnamrita Sarkar, "Hypothesis Testing for Automated Community Detection in Networks", <a href="http://arxiv.org/abs/1311.2694">arxiv:1311.2694</a>
+	<li>Kehui Chen, Jing Lei, "Network Cross-Validation for Determining the Number of Communities in Network Data", <a href="http://arxiv.org/abs/1411.1715">arxiv:1411.1715</a>
+	<li>David S. Choi, Patrick J. Wolfe, "Co-clustering separately exchangeable network data", <a href="http://arxiv.org/abs/1212.4093">arxiv:1212.4093</a>
+	<li>Aaron Clauset, "Finding local community structure in
+networks", <a href="http://dx.doi.org/10.1103/PhysRevE.72.026132"><cite>Physical
+Review E</cite> <strong>72</strong> (2005):
+026132</a>, <a href="http://arxiv.org/abs/physics/0503036">physics/0503036</a>
+	<li>Aaron Clauset, M. E. J. Newman and Cristopher Moore, "Finding
+Community Structure in Very Large Networks", <a
+href="http://arxiv.org/abs/cond-mat/0408187">cond-mat/0408187</a>
+= <cite>Physical Review E</cite> <strong>70</strong> (2004): 066111
+	<LI>J.-J. Daudin, F. Picard and S. Robin, "A Mixture Model for Random
+Graphs", <a href="http://dx.doi.org/10.1007/s11222-007-9046-7"><cite>Statistics
+and Computing</cite> <strong>18</strong> (2008): 173--183</a>
+	<li>Aurelien Decelle, Florent Krzakala, Cristopher Moore and Lenka
+Zdeborova
+		<ul>
+		<li>"Phase transition in the detection of modules in sparse networks",
+<cite>Physical Review Letters</cite> <strong>107</strong> (2011): 065701,
+<a href="http://arxiv.org/abs/1102.1182">arxiv:1102.1182</a>
+		<li>"Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications", <cite>Physical Review E</cite> <strong>84</strong> (2011): 066106, <a href="http://arxiv.org/abs/1109.3041">arxiv:1109.3041</a>
+		</ul>
+	<li>Daniel J. Fenn, Mason A. Porter, Mark McDonald, Stacy Williams, Neil F. Johnson, Nick S. Jones, "Dynamic communities in multichannel data: An application to the foreign exchange market during the 2007--2008 credit crisis",
+<a href="https://doi.org/10.1063/1.3184538"><cite>Chaos</cite> <strong>19</strong> (2009): 033119</a>,  <a href="http://arxiv.org/abs/0811.3988">arxiv:0811.3988</a>
+	<li>Daniel J. Fenn, Mason A. Porter, Peter J. Mucha, Mark McDonald, Stacy Williams, Neil F. Johnson, Nick S. Jones, "Dynamical Clustering of Exchange Rates", <a href="https://doi.org/10.1080/14697688.2012.668288"><cite>Quantitative Finance</cite> <strong>12</strong> (2012): 1493--1520</a>, <a href="http://arxiv.org/abs/0905.4912">arxiv:0905.4912</a>
+	<li>Prem K. Gopalan and David M. Blei, "Efficient discovery of overlapping communities in massive networks", <a href="http://dx.doi.org/10.1073/pnas.1221839110"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): 14534--14539</a>
+	<li>Roger Guimera, Marta Sales-Pardo and Luis A. N. Amaral, "Modularity
+from Fluctuations in Random Graphs", <a
+href="http://arxiv.org/abs/cond-mat/0403660">cond-mat/0403660</a>
+= <cite>Physical Review E</cite> <strong>70</strong> (2004): 025101
+	<li>Mark S. Handcock, Adrian E. Raftery and Jeremy Tantrum, "Model-Based Clustering for Social Networks" <cite>Journal of the Royal Statistical Society A</cite> <strong>170</strong> (2007): 301--354
+[<a href="http://www.csss.washington.edu/Papers/wp46.pdf">PDF preprint</a>]
+	<li>J. A. Henderson and P. A. Robinson, "Geometric Effects on Complex Network Structure in the Cortex", <a href="http://dx.doi.org/10.1103/PhysRevLett.107.018102"><cite>Physical
+Review Letters</cite> <strong>107</strong> (2011): 018102</a>
+	<li>Matthew O. Jackson and Evan C. Storms, "Behavioral Communities and the Atomic Structure of Networks", <a href="http://arxiv.org/abs/1710.04656" name="jackson-storms">arxiv:1710.04656</a> [This is an interesting but fundamentally different notion of "community" than most of the literature: the "atoms" here are groups of agents who always act the same way in certain coordination games played with neighbors in the network.  This is much more of a behavioral/strategic notion, as befits economists, than the ones based on structure and mere connectivity which come out of sociology and physics.  It'd be interesting to know when the two kinds of communities match up, and when they differ.]
+	<li>Jiashun Jin, "Fast network community detection by SCORE", <a href="http://arxiv.org/abs/1211.5803">arxiv:1211.5803</a>
+	<li>Brian Karrer, M. E. J. Newman, "Stochastic blockmodels and community structure in networks", <a href="http://dx.doi.org/10.1103/PhysRevE.83.016107"><cite>Physical Review</cite>
+<strong>83</strong> (2011): 016107</a>, <a href="http://arxiv.org/abs/1008.3926">arxiv:1008.3926</a>
+	<li>Florent Krzakala, Cristopher Moore, Elchanan Mossel, Joe Neeman, Allan Sly, Lenka Zdeborov&aacute;, Pan Zhang, "Spectral redemption: clustering sparse networks", <a href="http://arxiv.org/abs/1306.5550">arxiv:1306.5550</a>
+	<li>Andrea Lancichinetti, Santo Fortunato, Janos Kertesz, "Detecting
+the overlapping and hierarchical community structure of complex networks",
+<a href="http://arxiv.org/abs/0802.1218">arxiv:0802.1218</a> [An interesting
+approach, but not quite as novel as they claim --- cf. Reichardt and
+Bornholdt --- and I'd really like to see more evidence of superior accuracy
+and/or robustness]
+	<li>E. A. Leicht, M. E. J. Newman, "Community structure in directed
+networks", <a href="http://arxiv.org/abs/0709.4500">arxiv:0709.4500</a>
+	<li>Jure Leskovec, Kevin J. Lang, Anirban Dasgupta and Michael
+W. Mahoney, "Community Structure in Large Networks: Natural Cluster Sizes and
+the Absence of Large Well-Defined
+Clusters", <a href="http://arxiv.org/abs/0810.1355">arxiv:0810.1355</a>
+	<li>Vince Lyzinski, Daniel Sussman, Minh Tang, Avanti Athreya, Carey Priebe, "Perfect Clustering for Stochastic Blockmodel Graphs via Adjacency Spectral Embedding", <a href="http://arxiv.org/abs/1310.0532">arxiv:1310.0532</a>
+	<li>Shawn Mankad and George Michailidis, "Structural and Functional Discovery in Dynamic Networks with Non-negative Matrix Factorization",
+<a href="http://dx.doi.org/10.1103/PhysRevE.88.042812"><cite>Physical Review E</cite> <strong>88</strong>
+(2013): 042812</a>,
+<a href="http://arxiv.org/abs/1305.7169">arxiv:1305.7169</a>
+	<li>Mahendra Mariadassou, St&eacute;phane Robin, and Corinne Vacher, "Uncovering latent structure in valued graphs: A variational approach", <a href="http://projecteuclid.org/euclid.aoas/1280842137">Annals of Applied Statistics</cite> <strong>4</strong> (2010): 715-774</a>
+	<li>Elchanan Mossel, Joe Neeman, Allan Sly, "Stochastic Block Models and Reconstruction", <a href="http://arxiv.org/abs/1202.1499">arxiv:1202.1499</a>
+	<li>Peter J. Mucha, Thomas Richardson, Kevin Macon, Mason A. Porter,
+Jukka-Pekka Onnela, "Community Structure in Time-Dependent, Multiscale, and
+Multiplex
+Networks", <a href="http://dx.doi.org/10.1126/science.1184819"><cite>Science</cite> <strong>328</strong>
+(2010):
+876--878</a>, <a href="http://arxiv.org/abs/0911.1824">arxiv:0911.1824</a>
+	<li>M. E. J. Newman, "Spectral methods for network community detection and graph partitioning",
+<a href="http://dx.doi.org/10.1103/PhysRevE.88.042822"><cite>Physical Review E</cite> <strong>88</strong>
+(2013): 042822</a>, <a href="http://arxiv.org/abs/1307.7729">arxiv:1307.7729</a>
+	<li>M. E. J. Newman and Tiago P. Peixoto, "Generalized communities in networks", <a href="http://dx.doi.org/10.1103/PhysRevLett.115.088701"><cite>Physical Review Letters</cite> <strong>115</strong> (2015): 088701</a>, <a href="http://arxiv.org/abs/1505.07478">arxiv:1505.07478</a>
+	<li>Andreas Noack, "Modularity clustering is force-directed
+layout", <a href="http://dx.doi.org/10.1103/PhysRevE.79.026102"><cite>Physical Review E</cite> <strong>79</strong> (2009): 026102</a>, <a href="http://arxiv.org/abs/0807.4052">arxiv:0807.4052</a>
+	<li>J&ouml;rg Reichardt and Stefan Bornholdt
+		<ul>
+		<li>"Detecting Fuzzy
+Community Structures in Complex Networks with a Potts Model", <a
+href="http://dx.doi.org/10.1103/PhysRevLett.93.218701"><cite>Physical Review
+Letters</cite> <strong>93</strong> (2004): 218701 = <a
+href="http://arxiv.org/abs/cond-mat/0402349">cond-mat/0402349</a>
+		<li>"Statistical Mechanics of Community
+Detection", <a
+href="http://arxiv.org/abs/cond-mat/0603718">cond-mat/0603718</a>, <cite>Physical Review E</cite> <strong>74</strong> (2006): 016110
+		<li>"Clustering of sparse data via network communities &mdash;
+a prototype study of a large online market", <a
+href="http://dx.doi.org/10.1088/1742-5468/2007/06/P06016"><cite>Journal of
+Statistical Mechanics: Theory and Experiment</cite> (2007): P06016</a>
+		</ul>
+	<li>J&ouml;rg Reichardt and Douglas R. White, "Role models for complex
+networks", <a href="http://arxiv.org/abs/0708.0958">arxiv:0708.0958</a>
+[<a href="http://bactra.org/weblog/512.html">Discussion</a>]
+	<li>Karl Rohe, Tai Qin, "The blessing of transitivity in sparse and stochastic networks", <a href="http://arxiv.org/abs/1307.2302">arxiv:1307.2302</a>
+	<li>Martin Rosvall and Carl T. Bergstrom
+		<ul>
+		<li>"An information-theoretic framework for resolving community structure in complex networks",
+<a href="http://dx.doi.org/ 10.1073/pnas.0611034104"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>104</strong> (2007):
+7327--7331</a>, <a href="http://arxiv.org/abs/physics/0612035">physics/0612035</a>
+[Or, <a href="mdl.html">MDL</a> to the rescue!]
+		<li>"Maps of random walks on complex networks reveal community structure", <a href="http://dx.doi.org/10.1073/pnas.0706851105"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>105</strong> (2008):
+1118--1123</a>, <a href="http://arxiv.org/abs/0707.0609">arxiv:0707.0609</a>
+		</ul>
+	<li>M. Sales-Pardo, R. Guimera, A. Moreira, L. Amaral, "Extracting the
+hierarchical organization of complex
+systems", <a href="http://arxiv.org/abs/0705.1679">arxiv:0705.1679</a>
+	<li>Purnamrita Sarkar, Peter J. Bickel, "Role of Normalization in Spectral Clustering for Stochastic Blockmodels", <a href="http://arxiv.org/abs/1310.1495">arxiv:1310.1495</a>
+	<li>Grant Schoenebeck, "Potential Networks, Contagious Communities, and Understanding Social Network Structure", WWW 2013, <a href="http://arxiv.org/abs/1304.1845">arxiv:1304.1845</a>
+	<li>Laura M. Smith, Kristina Lerman, Cristina Garcia-Cardona, Allon G. Percus, Rumi Ghosh, "Spectral Clustering with Epidemic Diffusion",
+<a href="http://dx.doi.org/10.1103/PhysRevE.88.042813"><cite>Physical Review E</cite> <strong>88</strong>
+(2013): 042813</a>, <a href="http://arxiv.org/abs/1303.2663">arxiv:1303.2663</a>
+	<li>Greg Ver Steeg, Cristopher Moore, Aram Galstyan, Armen E. Allahverdyan, "Phase Transitions in Community Detection: A Solvable Toy Model", <a href="http://arxiv.org/abs/1312.0631">arxiv:1312.0631</a>
+	<li>James D. Wilson, Simi Wang, Peter J. Mucha, Shankar Bhamidi, Andrew B. Nobel, "A Testing Based Extraction Algorithm for Identifying Significant Communities in Networks", <a href="http://arxiv.org/abs/1308.0777">arxiv:1308.0777</a>
+	<li>Pan Zhang and Cristopher Moore, "Scalable detection of statistically significant communities and hierarchies: message-passing for modularity", <a href="http://arxiv.org/abs/1403.5787">arxiv:1403.5787</a>
+	<li>Weituo Zhang and Chjan C. Lim, "The Concentration and Stability of the Community Detecting Functions on Random Networks", <a href="http://arxiv.org/abs/1203.5974">arxiv:1203.5974</a>
+	<li>Yunpeng Zhao, Elizaveta Levina, and Ji Zhu
+		<ul>
+		<li>"On Consistency of Community Detection in Networks", <a href="http://arxiv.org/abs/1110.3854">arxiv:1110.3854</a>
+		<li>"Community extraction
+for social networks", <a href="http://arxiv.org/abs/1005.3265">arxiv:1005.3265</a>
+		</ul>
+	<li>Yaojia Zhu, Xiaoran Yan, Cristopher Moore, "Oriented and Degree-generated Block Models: Generating and Inferring Communities with Inhomogeneous Degree Distributions", <a href="http://arxiv.org/abs/1205.7009">arxiv:1205.7009</a>
+	<li>Etay Ziv, Manuel Middendorf and Chris Wiggins,
+"Information-Theoretic Approach to Network Modularity",
+<a href="https://doi.org/10.1103/PhysRevE.71.046117"><cite>Physical Review E</cite> <strong>71</strong> (2005): 046117</a>, <a
+href="http://arxiv.org/abs/q-bio.QM/0411033">q-bio.QM/0411033</a> = 
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Edward McFowland III and CRS, 
+"Estimating Causal Peer Influence in Homophilous Social Networks by Inferring Latent Locations", <a href="https://doi.org/10.1080/01621459.2021.1953506"><cite>Journal of the American Statistical Association</cite> <strong>forthcoming</strong> (2021)</a>, <a href="http://arxiv.org/abs/1607.06565">arxiv:1607.06565</a>
+	<li>CRS, <a href="http://physics.usfca.edu/marcelo/">Marcelo
+F. Camperi</a> and <a href="http://www.stat.cmu.edu/~klinkner/">Kristina Lisa
+Klinkner</a>, "Discovering Functional Communities in Dynamical
+Networks", <a href="https://doi.org/10.1007/978-3-540-73133-7_11">pp. 140--157
+in Edo Airoldi, David M. Blei, Stephen E. Fienberg, Anna Goldenberg, Eric P. Xing and Alice X. Zheng (eds.), <cite>Statistical Network Analysis: Models, Issues and New Directions</cite></a>, <a href="http://arxiv.org/abs/q-bio.NC/0609008">q-bio.NC/0609008</a>
+	<li>Xiaoran Yan, CRS, Jacob E. Jensen, Florent Krzakala, Cristopher Moore, Lenka Zdeborova, Pan Zhang and Yaojia Zhu, forthcoming in <cite>Journal of Statistical Mechanics</cite>, "Model Selection for Degree-corrected Block Models", <a href="http://arxiv.org/abs/1207.3994">arxiv:1207.3994</a>
+	</ul>
+
+<ul>To read:
+	<li>Aaron B. Adcock, Blair D. Sullivan, Michael W. Mahoney, "Tree decompositions and social graphs", <a href="http://arxiv.org/abs/1411.1546">arxiv:1411.1546</a>
+	<li>Nir Ailon, Yudong Chen, Xu Huan, "Breaking the Small Cluster Barrier of Graph Clustering", <a href="http://arxiv.org/abs/1302.4549">arxiv:1302.4549</a>
+	<li>Nelson Augusto Alves, "Unveiling community structures in weighted
+networks", <a href="http://arxiv.org/abs/physics/0703087">physics/0703087</a>
+	<li>Diego R. Amancio, Osvaldo N. Oliveira Jr., Luciano da F. Costa, "Efficient community detection via sampling processes in complex networks", <a href="http://arxiv.org/abs/1308.6295">arxiv:1308.6295</a>
+	<li>Arash A. Amini, Elizaveta Levina, "On semidefinite relaxations for the block model", <a href="http://arxiv.org/abs/1406.5647">arxiv:1406.5647</a>
+	<li>Anima Anandkumar, Rong Ge, Daniel Hsu, Sham M. Kakade, "A Tensor Spectral Approach to Learning Mixed Membership Community Models", <a href="http://arxiv.org/abs/1302.2684">arxiv:1302.2684</a>
+	<li>Leonardo Angelini, Stefano Boccaletti, Daniele Marinazzo, Mario
+Pellicoro, and Sebastiano Stramaglia, "Fast identification of network modules
+by optimization of ratio association", <a
+href="http://arxiv.org/abs/cond-mat/0610182">cond-mat/0610182</a>
+	<li>L. Angelini, D. Marinazzo, M. Pellicoro and S. Stramaglia, "Natural
+clustering: the modularity
+approach", <a href="http://arxiv.org/abs/cond-mat/0607643">cond-mat/0607643</a>
+	<li>Alex Arenas, Javier Borge-Holthoefer, Sergio Gomez, Gorka Zamora-Lopez, "Optimal map of the modular structure of complex networks", <cite>New Journal of Physics</cite> <strong>12</strong> (2010): 053009, <a href="http://arxiv.org/abs/0911.2651">arxiv:0911.2651</a>
+	<li>A. Arenas, J. Duch, A. Fernandez, S. Gomez,
+"Size reduction of complex networks preserving modularity",
+<a href="http://arxiv.org/abs/physics/0702015">physics/0702015</a>
+[Do you really need all those links?  Wouldn't your life be simpler if
+you could just ignore some of them?]
+	<li>Alex Arenas, Alberto Fernandez, Sergio Gomez, "Multiple resolution
+of the modular structure of complex
+networks", <a href="http://arxiv.org/abs/physics/0703218">physics/0703218</a>
+	<li>Alex Arenas, Alberto Fernandez, Santo Fortunato, Sergio Gomez,
+"Motif-based communities in complex
+networks", <a href="http://arxiv.org/abs/0710.0059">arxiv:0710.0059</a>
+	<li>Sanjeev Arora, Rong Ge, Sushant Sachdeva, Grant Schoenebeck,
+"Finding Overlapping Communities in Social Networks: Toward a Rigorous
+Approach", <a href="http://arxiv.org/abs/1112.1831">arxiv:1112.1831</a> [By
+"rigorous", they mean "rigorous analysis of the algorithm", not, e.g., a
+statistically or scientifically rigorous approach.]
+	<li>Franco Bagnoli, Andrea Guazzini, Emanuele Massaro, "Community-detection cellular automata with local and long-range connectivity", <a href="http://arxiv.org/abs/1206.2262">arxiv:1206.2262</a>
+	<li>James P. Bagrow, "Communities and bottlenecks: Trees and treelike
+networks have high
+modularity", <a href="http://dx.doi.org/10.1103/PhysRevE.85.066118"><cite>Physical
+Review E</cite> <strong>85</strong> (2012): 066118</a>
+	<li>Jim Bagrow and Erik Bollt, "A Local Method for Detecting
+Communities", <cite>Physical Review E</cite> <strong>72</strong> (2005): 046108, <a
+href="http://arxiv.org/abs/cond-mat/0412482">cond-mat/0412482</a>
+	<li>James Bagrow, Erik Bollt, Luciano da F. Costa, "Network Structure
+Revealed by Short
+Cycles", <a href="http://arxiv.org/abs/cond-mat/0612502">cond-mat/0612502</a>
+	<li>Brian Ball, Brian Karrer, M. E. J. Newman, "An efficient and principled method for detecting communities in networks", <a href="http://arxiv.org/abs/1104.3590">arxiv:1104.3590</a>
+	<li>Michael J. Barber, "Detecting hierarchical and overlapping network communities using locally optimal modularity changes", <a href="http://arxiv.org/abs/1305.6228">arxiv:1305.6228</a>
+	<li>Michael J. Barber, John W. Clark, "Detecting network communities by propagating labels under constraints", <cite>Physical Review E</cite>
+<strong>80</strong> (2009): 026129, <a href="http://arxiv.org/abs/0903.3138">arxiv:0903.3138</a>
+	<li>Danielle S. Bassett, Mason A. Porter, Nicholas F. Wymbs, Scott T. Grafton, Jean M. Carlson, Peter J. Mucha, "Robust Detection of Dynamic Community Structure in Networks", <a href="http://arxiv.org/abs/1206.4358">arxiv:1206.4358</a>
+	<li>Mariano Beguerisse-D&iacute;az, Borislav Vangelov, Mauricio Barahona, "Finding role communities in directed networks using Role-Based Similarity, Markov Stability and the Relaxed Minimum Spanning Tree", <a href="http://arxiv.org/abs/1309.1795">arxiv:1309.1795</a>
+	<li>Michele Berlingerio, Fabio Pinelli, Francesco Calabrese, "ABACUS: Apriori-BAsed Community discovery in mUltidimensional networkS", <a href="http://arxiv.org/abs/1303.2025">arxiv:1303.2025</a>
+	<li>Jonathan W. Berry, Bruce Hendrickson, Randall A. LaViolette,
+Cynthia A. Phillips, "Tolerating the Community Detection Resolution Limit with
+Edge Weighting", <a href="http://arxiv.org/abs/0903.1072">arxiv:0903.1072</a>
+[I have to say that their abstract sounds like a recipe for over-fitting, but I
+haven't read the paper so that could be totally unfair.]
+	<li>Andrea Bettinelli, Pierre Hansen, Leo Liberti, "Algorithm for parametric community detection in networks", <a href="http://dx.doi.org/10.1103/PhysRevE.86.016107"><cite>Physical Review E</cite> <strong>86</strong> (2012): 016107</a>
+	<li>Sharmodeep Bhattacharyya, Peter J. Bickel, "Community Detection in Networks using Graph Distance", <a href="http://arxiv.org/abs/1401.3915">arxiv:1401.3915</a>
+	<li>S. Boccaletti, M. Ivanchenko, V. Latora, A. Pluchino and
+A. Rapisarda, "Dynamical clustering methods to find community
+structures", <a href="http://arxiv.org/abs/physics/0607179">physics/0607179</a>
+	<li>Marianna Bolla, "Penalized versions of the Newman-Girvan modularity and their relation to normalized cuts and k-means clustering", <a href="http://dx.doi.org/10.1103/PhysRevE.84.016108"><cite>Physical Review E</cite> <strong>84</strong> (2011): 016108</a>
+	<li>Michael James Bommarito II, Daniel Martin Katz, Jon Zelner, "On the
+Stability of Community Detection Algorithms on Longitudinal Citation
+Data", <a href="http://arxiv.org/abs/0908.0449">arxiv:0908.0449</a>
+	<li>U. Brandes, D. Delling, M. Gaertler, R. Goerke, M. Hoefer,
+Z. Nikoloski, and D. Wagner, "Maximizing Modularity is
+hard", <a href="http://arxiv.org/abs/physics/0608255">physics/0608255</a>
+[i.e., maximizing the Girvan-Newman modularity is NP hard.  I haven't read
+beyond the abstract yet, so I don't know if they address the question of what
+makes it hard in the hard cases, and whether those are properties we should
+expect to see in real-world networks.  Conceivably, actual social networks are,
+on average, easy to modularize...]
+	<li>Andrea Capocci, Vito D. P. Servedio, Guido Caldarelli, Francesca
+Colaiori, "Detecting communities in large networks", <a
+href="http://arxiv.org/abs/cond-mat/0402499">cond-mat/0402499</a>
+	<li>Horacio Castellini and Lilia Romanelli, "Social network from
+communities of electronic
+mail", <a href="http://arxiv.org/abs/nlin.CD/0509021">nlin.CD/0509021</a>
+	<li>Federica Cerina, Vincenzo De Leo, Marc Barthelemy, Alessandro Chessa, "Spatial correlations in attribute communities", <a href="http://arxiv.org/abs/1112.3308">arxiv:1112.3308</a>
+	<li>Sanjeev Chauhan, Michelle Girvan and Edward Ott, "Spectral properties of networks with community structure",
+<a href="http://dx.doi.org/10.1103/PhysRevE.80.056114"><cite>Physical Review E</cite> <strong>80</strong>
+(2009): 056114</a>
+	<li>Yudong Chen, Vikas Kawadia, Rahul Urgaonkar, "Detecting Overlapping Temporal Community Structure in Time-Evolving Networks", <a href="http://arxiv.org/abs/1303.7226">arxiv:1303.7226</a>
+	<li>Yudong Chen, Sujay Sanghavi, Huan Xu, "Clustering Sparse Graphs",
+<a href="http://arxiv.org/abs/1210.3335">arxiv:1210.3335</a>
+	<li>Hocine Cherifi, Gergely Palla, Boleslaw K. Szymanski, Xiaoyan Lu, "On community structure in complex networks: challenges and opportunities", <a href="http://arxiv.org/abs/1908.04901">arxiv:1908.04901</a>
+	<li>Gennaro Cordasco, Luisa Gargano, "Community Detection via Semi-Synchronous Label Propagation Algorithms", <a href="http://arxiv.org/abs/1103.4550">arxiv:1103.4550</a>
+	<li>Michele Coscia, Fosca Giannotti, Dino Pedreschi, "A Classification for Community Discovery Methods in Complex Networks", <a href="http://arxiv.org/abs/1206.3552">arxiv:1206.3552</a>
+	<li>Michele Coscia, Giulio Rossetti, Fosca Giannotti, Dino Pedreschi, "DEMON: a Local-First Discovery Method for Overlapping Communities", <a href="http://arxiv.org/abs/1206.0629">arxiv:1206.0629</a>
+	<li>Leon Danon, Albert D&iacute;az-Guilera, and Alex Arenas, "The
+effect of size heterogeneity on community identification in complex
+networks", <a
+href="http://dx.doi.org/10.1088/1742-5468/2006/11/P11010"><cite>Journal of
+Statistical Mechanics: Theory and Experiment</cite> (2006): P11010</a>
+= <a href="http://arxiv.org/abs/physics/0601144">physics/0601144</a>
+	<li>Leon Danon, Albert D&iacute;az-Guilera, Jordi Duch and Alex Arenas,
+"Comparing community structure
+identification", <a
+href="http://dx.doi.org/10.1088/1742-5468/2005/09/P09008"><cite>Journal of
+Statistical Mechanics: Theory and Experiment</cite> (2005): P09008</a>
+= <a href="http://arxiv.org/abs/cond-mat/0505245">cond-mat/0505245</a>
+	<li>Bhaskar DasGupta, Devendra Desai, "On the Complexity of Newman's Community Finding Approach for Biological and Social Networks", <a href="http://arxiv.org/abs/1102.0969">arxiv:1102.0969</a>
+	<li>Pasquale De Meo, Emilio Ferrara, Giacomo Fiumara, Alessandro Provetti, "Enhancing community detection using a network weighting strategy", <a href="http://arxiv.org/abs/1303.1741">arxiv:1303.1741</a>
+	<li>J-.C. Delvenne, S. N. Yaliraki and M. Barahona, "Stability of
+Graph Communities across Time Scales", <a href="http://dx.doi.org/10.1073/pnas.0903215102"><cite>Proceedings of the National Academy of Sciences</cite>
+(USA) <strong>107</strong> (2010): 12755--12760</a>
+	<li>Yash Deshpande, Emmanuel Abbe, Andrea Montanari, "Asymptotic Mutual Information for the Two-Groups Stochastic Block Model", <a href="http://arxiv.org/abs/1507.08685">arxiv:1507.08685</a>
+	<li>Charanpal Dhanjal, Romaric Gaudel, St&eacute;phan Cl&eacute;men&ccdeil;on, "Efficient Eigen-updating for Spectral Graph Clustering", <a href="http://arxiv.org/abs/1301.1318">arxiv:1301.1318</a>
+	<li>Jordi Duch and Alex Arenas, "Community detection in complex
+networks using extremal
+optimization", <a
+href="http://dx.doi.org/10.1103/PhysRevE.72.027104"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 027104</a>
+	<li>Oliver D&uuml;rr, Arnd Brandenburg, "Using Community Structure for Complex Network Layout", <a href="http://arxiv.org/abs/1207.6282">arxiv:1207.6282</a>
+	<li>Lilia Efimova and Stephanie Hendrick, "In search for a virtual settlement: An exploration of weblog community boundaries" [<a href="https://doc.novay.nl/dsweb/Get/Document-46041/weblog-community-boundaries.pdf">PDF reprint</a>]
+	<li>Xuhui Fan, Longbing Cao, Richard Yi Da Xu, "Dynamic Infinite Mixed-Membership Stochastic Blockmodel", <a href="http://arxiv.org/abs/1306.2999">arxiv:1306.2999</a>
+	<li>Illes J. Farkas, Daniel Abel, Gergely Palla, Tamas Vicsek,
+"Weighted network
+modules", <a href="http://arxiv.org/abs/cond-mat/0703706">cond-mat/0703706</a>
+	<li>S. Feldt, J. Waddell, V. L. Hetrick, J. D. Berke, and M. Zochowski,
+"Functional clustering algorithm for the analysis of dynamic network
+data", <a href="http://dx.doi.org/10.1103/PhysRevE.79.056104"><cite>Physical
+Review E</cite>
+<strong>79</strong> (2009): 056104</a>
+	<li>Sam Field, Kenneth A. Frank, Kathryn Schiller, Catherine
+Riegle-Crumb and Chandra Muller, "Identifying positions from affiliation
+networks: Preserving the duality of people and
+events", <a href="http://dx.doi.org/10.1016/j.socnet.2005.04.005"><cite>Social
+Networks</cite>
+<strong>28</strong> (2006): 97--123</a>
+	<li>Donniell E. Fishkind, Daniel L. Sussman, Minh Tang, Joshua T. Vogelstein, Carey E. Priebe, "Consistent adjacency-spectral partitioning for the stochastic block model when the model parameters are unknown", <a href="http://arxiv.org/abs/1205.0309">arxiv:1205.0309</a>
+	<li>G. W. Flake, S. R. Lawrence, C. L. Giles and F. M. Coetzee,
+"Self-organization and identification of Web communities", <cite>IEEE
+Computer</cite> <strong>36</strong> (2002): 66--71
+	<li>Lucio Floretta, Jonas Liechti, Alessandro Flammini, Paolo De Los Rios, "Stochastic fluctuations and the detectability limit of network communities", <a href="http://arxiv.org/abs/1306.2230">arxiv:1306.2230</a>
+	<li>Santo Fortunato, "Community detection in
+graphs", <a href="http://arxiv.org/abs/0906.0612">arxiv:0906.0612</a>
+	<li>Santo Fortunato and Marc Bath&eacute;lemy, "Resolution limit in
+community
+detection", <a href="http://dx.doi.org/10.1073/pnas.0605965104">cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>104</strong> (2007):
+36--41</a>, <a href="http://arxiv.org/abs/physics/0607100">physics/0607100</a>
+	<li>Santo Fortunato and Claudio Castellano, "Community Structure in Graphs", <a href="http://arxiv.org/abs/0712.2716">arxiv:0712.2716</a> [Review
+paper; thanks to <a href="http://vielmetti.typepad.com/vacuum">Ed Vielmetti</a> for the pointer]
+	<li>Santo Fortunato, Vito Latora and Massimo Marchiori, "A Method to
+Find Community Structures Based on Information Centrality", <a
+href="http://arxiv.org/abs/cond-mat/0402522">cond-mat/0402522</a>
+	<li>Santo Fortunato and Mark E. J. Newman, "20 years of network community detection", <a href="https://doi.org/10.1038/s41567-022-01716-7"><cite>Nature Physics</cite> forthcoming (2022)</a>
+	<li>Kenneth A. Frank, "Identifying Cohesive Subgroups",
+<cite>Social Networks</cite> <strong>17</strong> (1995): 27--56
+	<li>Antonino Freno, Mikaela Keller, Gemma C. Garriga, Marc Tommasi, "Spectral Estimation of Conditional Random Graph Models for Large-Scale Network Data", UAI 2012, <a href="http://arxiv.org/abs/1210.4860">arxiv:1210.4860</a>
+	<li>Adrien Friggeri, Guillaume Chelius, Eric Fleury,
+"Triangles to Capture Social Cohesion", <a href="http://arxiv.org/abs/1107.3231">arxiv:1107.3231</a>
+	<li>David Gfeller, Jean-C&eacute;dric Chappelier, and Paolo De Los Rios,
+"Finding instabilities in the community structure of complex networks",
+<a href="http://dx.doi.org/10.1103/PhysRevE.72.056135"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 056135</a>
+	<li>Rumi Ghosh, Kristina Lerman, "Structure of Heterogeneous Networks",
+<a href="http://arxiv.org/abs/0906.2212">arxiv:0906.2212</a>
+	<li>V. Gol'dshtein and G. A. Koganov, "An indicator for community
+structure", <a href="http://arxiv.org/abs/physics/0607159">physics/0607159</a>
+	<li>Sergio Gomez, Pablo Jensen, Alex Arenas, "Analysis of community
+structure in networks of correlated
+data", <a href="http://dx.doi.org/10.1103/PhysRevE.80.016114"><cite>Physical
+Review E</cite> <strong>80</strong> (2009):
+016114</a>, <a href="http://arxiv.org/abs/0812.2030">arxiv:0812.2030</a>
+	<li>Benjamin H. Good, Yves-Alexandre de Montjoye, Aaron Clauset, "The performance of modularity maximization in practical contexts", <a href="http://arxiv.org/abs/0910.0165">arxiv:0910.0165</a>
+	<li>Clara Granell, Sergio Gomez, Alex Arenas, "Mesoscopic analysis of networks: applications to exploratory analysis and data clustering", <a href="http://arxiv.org/abs/1101.1811">arxiv:1101.1811</a>
+	<li>Olivier Gu&eacute;don, Roman Vershynin, "Community detection in sparse networks via Grothendieck's inequality", <a href="http://arxiv.org/abs/1411.4686">arxiv:1411.4686</a>
+	<li>M. B. Hastings, "Community detection as an inference problem",
+<a href="http://dx.doi.org/10.1103/PhysRevE.74.035102"><cite>Physical Review
+E</cite> <strong>74</strong> (2006): 035102</a>
+= <a href="http://arxiv.org/abs/cond-mat/0604429">cond-mat/0604429</a>
+	<li>Frank Havemann, Jochen Gl&auml;ser, Michael Heinz, Alexander Struck, "Evaluating Overlapping Communities with the Conductance of their Boundary Nodes", <a href="http://arxiv.org/abs/1206.3992">arxiv:1206.3992</a>
+	<li>Frank Havemann, Michael Heinz, Alexander Struck, Jochen Gl&auml;ser,
+"Identification of Overlapping Communities by Locally Calculating Community-Changing Resolution Levels", <cite>Journal of Statistical Mechanics: Theory and Experiment</cite> (2011): P01023, <a href="http://arxiv.org/abs/1008.1004">arxiv:1008.1004</a>
+	<li>Qirong Ho, Le Song, Eric Xing, "Evolving Cluster Mixed-Membership Blockmodel for Time-Evolving Networks", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/ho11b.html">AISTATS 2011</a>
+	<li>Qirong Ho, Ankur Parikh, Le Song, Eric Xing, "Multiscale Community Blockmodel for Network Exploration", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/ho11a.html">AISTATS 2011</a>
+	<li>Erik Holmstr&ouml;m, Nicolas Bock and Joan Br&auml;nnlund, "Density
+Analysis of Network Community Divisions", <a
+href="http://arxiv.org/abs/cond-mat/0608612">cond-mat/0608612</a>
+	<li>Yanqing Hu, Yuchao Nie, Hua Yang, Jie Cheng, Ying Fan, and Zengru Di,  "Measuring the significance of community structure in complex networks",
+<a href="http://dx.doi.org/10.1103/PhysRevE.82.066106"><cite>Physical Review E</cite> <strong>82</strong>
+(2010): 066106</a>
+	<li>I. Ispolatov, I. Mazo, A. Yuryev, "Finding mesoscopic communities in sparse networks", <cite>Journal of Statistical Mechanics</cite> (2006): P09014, <a href="http://arxiv.org/abs/q-bio.MN/0512038">q-bio.MN/0512038</a>
+	<li>Adel Javanmard, Andrea Montanari, and Federico Ricci-Tersenghi,
+"Phase transitions in semidefinite relaxations", <a href="http://dx.doi.org/10.1073/pnas.1523097113"><cite>Proceedings of the National Academy of Sciences</cite> <strong>113</strong> (2016): E2218--E2223</a>
+	<li>Maximilian Jerdee, Alec Kirkley, M. E. J. Newman, "Normalized mutual information is a biased measure for classification and community detection", <a href="http://arxiv.org/abs/2307.01282">arxiv:2307.01282</a>
+	<li>Lucas G. S. Jeub, Prakash Balachandran, Mason A. Porter, Peter J. Mucha, Michael W. Mahoney, "Think Locally, Act Locally: The Detection of Small, Medium-Sized, and Large Communities in Large Networks", <a href="http://arxiv.org/abs/1403.3795">arxiv:1403.3795</a>
+	<li>Antony Joseph, Bin Yu, "Impact of regularization on Spectral Clustering", <a href="http://arxiv.org/abs/1312.1733">arxiv:1312.1733</a>
+	<li>Brian Karrer, Elizaveta Levina, M. E. J. Newman, "Robustness of
+community structure in
+networks", <a href="http://arxiv.org/abs/0709.2108">arxiv:0709.2108</a>
+	<li>Athanasios Kehagias, "Bad Communities with High Modularity", <a href="http://arxiv.org/abs/1209.2678">arxiv:1209.2678</a>
+	<li>Alireza Khadivi, Ali Ajdari Rad, and Martin Hasler, "Network
+community-detection enhancement by proper
+weighting", <a href="http://dx.doi.org/10.1103/PhysRevE.83.046104"><cite>Physical
+Review E</cite> <strong>83</strong> (2011): 046104</a>
+	<li>Dae Il Kim, Michael Hughes, Erik Sudderth, "The Nonparametric Metadata Dependent Relational Model", ICML 2012, <a href="http://arxiv.org/abs/1206.6414">arxiv:1206.6414</a>
+	<li>Jongkwang Kim and Thomas Wilhelm,
+"Spanning tree separation reveals community structure in networks",
+<a href="http://dx.doi.org/10.1103/PhysRevE.87.032816"><cite>Physical Review E</cite> <strong>87</strong> (2013): 032816</a>
+	<li>Sungmin Kim, Tao Shi, "Scalable Spectral Algorithms for Community Detection in Directed Networks", <a href="http://arxiv.org/abs/1211.6807">arxiv:1211.6807</a>
+	<li>Tomoki Kobayashi, Koji Eguchi, "Sequential Monte Carlo Inference of Mixed Membership Stochastic Blockmodels for Dynamic Social Networks", <a href="http://arxiv.org/abs/1312.2154">arxiv:1312.2154</a>
+	<li>Jussi M. Kumpula, Jari Saramaki, Kimmo Kaski, and Janos Kertesz,
+"Resolution limit in complex network community detection with Potts model
+approach",<a href="http://arxiv.org/abs/cond-mat/0610370">cond-mat/0610370</a>
+	<li>Vincent Labatut, "Generalized Measures for the Evaluation of Community Detection Methods", <a href="http://arxiv.org/abs/1303.5441">arxiv:1303.5441</a>
+	<li>Darong Lai, Christine Nardini and Hongtao Lu, "Partitioning
+networks into communities by message passing", <a href="http://dx.doi.org/10.1103/PhysRevE.83.016115"><citE>Physical Review E</cite> <strong>83</strong> (2011): 016115</a>
+	<li>Renaud Lambiotte, "Multi-scale Modularity in Complex Networks",
+<a href="http://arxiv.org/abs/1004.4268">arxiv:1004.4268</a>
+	<li>Andrea Lancichinetti, Santo Fortunato
+		<ul>
+		<li>"Benchmarks for testing community detection algorithms on directed and weighted graphs with overlapping communities", <a href="http://arxiv.org/abs/0904.3940">arxiv:0904.3940</a>
+		<li>"Community detection algorithms: A comparative
+analysis", <a href="http://dx.doi.org/10.1103/PhysRevE.80.056117"><cite>Physical
+Review E</citE> <strong>80</strong> (2009): 056117</a>
+		<li>"Limits of modularity maximization in community detection", <cite>Physical Review E</cite> <strong>84</strong> (2011): 066122, <a href="http://arxiv.org/abs/1107.1155">arxiv:1107.1155</a>
+		<li>"Consensus clustering in complex networks", <a href="http://arxiv.org/abs/1203.6093">arxiv:1203.6093</a>
+		</ul>
+	<li>Andrea Lancichinetti, Filippo Radicchi, Jose' Javier Ramasco, Santo Fortunato, "Finding statistically significant communities in networks", <a href="http://arxiv.org/abs/1012.2363">arxiv:1012.2363</a>
+	<li>Daniel B. Larremore, Aaron Clauset, Abigail Z. Jacobs, "Efficiently inferring community structure in bipartite networks", <a href="http://arxiv.org/abs/1403.2933">arxiv:1403.2933</a>
+	<li>P. Latouche, E. Birmel&eacute;, C. Ambroise, "Model Selection in Overlapping Stochastic Block Models", <a href="http://arxiv.org/abs/1405.2722">arxiv:1405.2722</a>
+	<li>Can M. Le, Elizaveta Levina, "Estimating the number of communities in networks by spectral methods", <a href="http://arxiv.org/abs/1507.00827">arxiv:1507.00827</a>
+	<li>Can M. Le, Elizaveta Levina, Roman Vershynin, "Optimization via Low-rank Approximation, with Applications to Community Detection in Networks", <a href="http://arxiv.org/abs/1406.0067">arxiv:1406.0067</a>
+	<li>Conrad Lee, P&aacute;draig Cunningham, "Benchmarking community detection methods on social media data", <a href="http://arxiv.org/abs/1302.0739">arxiv:1302.0739</a>
+	<li>Sune Lehmann, Martin Schwartz, Lars Kai Hansen, "Bi-clique
+Communities", <a href="http://arxiv.org/abs/0710.4867">arxiv:0710.4867</a>
+	<li>Jing Lei, "A Goodness-of-fit Test for Stochastic Block Models", <a href="http://arxiv.org/abs/1412.4857">arxiv:1412.4857</a>
+	<li>Jing Lei, Alessandro Rinaldo, "Consistency of Spectral Clustering in Sparse Stochastic Block Models",
+<a href="http://dx.doi.org/10.1214/14-AOS1274"><cite>Annals of Statistics</cite>
+<strong>43</strong> (2015): 215--237</a>,
+<a href="http://arxiv.org/abs/1312.2050">arxiv:1312.2050</a>
+	<li>Jing Lei, Lingxue Zhu, "A Generic Sample Splitting Approach for Refined Community Recovery in Stochastic Block Models", <a href="http://arxiv.org/abs/1411.1469">arxiv:1411.1469</a>
+	<li>Erwan Le Martelot, Chris Hankin
+		<ul>
+		<li>"Fast Multi-Scale Detection of Relevant Communities", <a href="http://arxiv.org/abs/1204.1002">arxiv:1204.1002</a>
+		<li>"Fast Multi-Scale Community Detection based on Local Criteria within a Multi-Threaded Algorithm", <a href="http://arxiv.org/abs/1301.0955">arxiv:1301.0955</a>
+		</ul>
+	<li>Michele Leone, Sumedha, Martin Weigt, "Clustering by
+soft-constraint affinity propagation: Applications to gene-expression
+data", <a href="http://arxiv.org/abs/0705.2646">arxiv:0705.2646</a>
+	<li>Hoai An Le Thi, Manh Cuong Nguyen and Tao Pham Dinh, "A DC Programming Approach for Finding Communities in Networks",
+<a href="http://dx.doi.org/10.1162/NECO_a_00673"><cite>Neural Computation</cite>
+<strong>26</strong> (2014): 2827--2854</a>
+	<li>Ian X.Y. Leung, Pan Hui, Pietro Lio', Jon Crowcroft, "Towards Real
+Time Community Detection in Large
+Networks", <a href="http://arxiv.org/abs/0808.2633">arxiv:0808.2633</a>
+	<li>D. Liu, N. Blenn, P. Van Mieghem, "Modeling Social Networks with Overlapping Communities Using Hypergraphs and Their Line Graphs", <a href="http://arxiv.org/abs/1012.2774">arxiv:1012.2774</a>
+	<li>Michael W. Mahoney, Lorenzo Orecchia, Nisheeth K. Vishnoi, "A Local Spectral Method for Graphs: With Applications to Improving Graph Partitions and Exploring Data Graphs Locally", <a href="http://www.jmlr.org/papers/v13/mahoney12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 2339--2365</a>, <a href="http://arxiv.org/abs/0912.0681">arxiv:0912.0681</a>
+	<li>Claire P. Massen, Jonathan P. K. Doye, "Thermodynamics of Community
+Structure", <a
+href="http://arxiv.org/abs/cond-mat/0610077">cond-mat/0610077</a>
+	<li>Aaron F. McDaid, Derek Greene, Neil Hurley, "Normalized Mutual Information to evaluate overlapping community finding algorithms", <a href="http://arxiv.org/abs/1110.2515">arxiv:1110.2515</a>
+	<li>Aaron F. McDaid, Thomas Brendan Murphy, Nial Friel, Neil J Hurley, "Clustering in networks with the collapsed Stochastic Block Model", <a href="http://arxiv.org/abs/1203.3083">arxiv:1203.3083</a>
+	<li>A. D. Medus and C. O. Dorso, "Alternative approach to community
+detection in networks", <a href="http://dx.doi.org/10.1103/PhysRevE.79.066111"><cite>Physical Review E</cite> <strong>79</strong> (2009): 066111</a>
+	<li>Atieh Mirshahvalad, Johan Lindholm, Mattias Derlen, Martin Rosvall, "Significant communities in large sparse networks", <a href="http://arxiv.org/abs/1110.0305">arxiv:1110.0305</a>
+	<li>Anirban Mitra, Konasale Prasad, Joshua Cape, "On inference for modularity statistics in structured networks", <a href="http://arxiv.org/abs/2402.15489">arxiv:2402.15489</a>
+	<li>Bivas Mitra, Lionel Tabourier, Camille Roth, "Intrinsically Dynamic Network Communities", <a href="http://arxiv.org/abs/1111.2018">arxiv:1111.2018</a>
+	<li>Stefanie Muff, Francesco Rao, and Amedeo Caflisch, "Local
+modularity measure for network clusterizations", <a
+href="http://dx.doi.org/10.1103/PhysRevE.72.056107"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 056107</a>
+	<li>M. E. J. Newman, "Community Detection and Graph Partitioning", <a href="http://arxiv.org/abs/1305.4974">arxiv:1305.4974</a>
+	<li>Takashi Nishikawa, Adilson E. Motter, "Discovering Network Structure Beyond Communities", <a href="http://arxiv.org/abs/1111.6115">arxiv:1111.6115</a>
+	<li>G&uuml;nce Orman, Vincent Labatut, Hocine Cherifi [These papers look very similar...]
+		<ul>
+		<li>"Comparative Evaluation of Community Detection Algorithms: A Topological Approach", <a href="http://arxiv.org/abs/1206.4987">arxiv:1206.4987</a>
+		<li>"Qualitative Comparison of Community Detection Algorithms",
+<a href="http://arxiv.org/abs/1207.3603">arxiv:1207.3603</a>
+		<li>"An Empirical Study of the Relation Between Community Structure and Transitivity", <a href="http://arxiv.org/abs/1207.3234">arxiv:1207.3234</a>
+		</ul>
+	<li>Gergely Palla, Imre Derenyi, Illes Farkas and Tamas Vicsek,
+"Uncovering the overlapping community structure of complex networks in nature
+and society", <a
+href="http://dx.doi.org/10.1038/nature03607"><cite>Nature</cite> <strong>435</strong>
+(2005): 814--818</a> = <a
+href="http://arxiv.org/abs/physics/0506133">physics/0506133</a>
+	<li>Gergely Palla, Illes J. Farkas, Peter Pollner, Imre Derenyi, Tamas
+Vicsek, "Directed network
+modules", <a href="http://arxiv.org/abs/physics/0703248">physics/0703248</a>
+	<li>Konstantina Palla, David Knowles, Zoubin Ghahramani, "An Infinite Latent Attribute Model for Network Data", <a href="http://arxiv.org/abs/1206.6416">arxiv:1206.6416</a>
+	<li>Tiago P. Peixoto
+		<ul>
+		<li>"Parsimonious Module Inference in Large Networks",
+<a href="http://dx.doi.org/10.1103/PhysRevLett.110.148701"><cite>Physical
+Review Letters</cite> <strong>110</strong> (2013): 148701</a>, <a href="http://arxiv.org/abs/1212.4794">arxiv:1212.4794</a>
+		<li>"Efficient Monte Carlo and greedy heuristic for the inference of stochastic block models", <a href="http://arxiv.org/abs/1310.4378">arxiv:1310.4378</a>
+		<li>"Hierarchical block structures and high-resolution model selection in large networks", <a href="http://arxiv.org/abs/1310.4377">arxiv:1310.4377</a>
+		</ul>
+	<li>Lijun Peng, Luis Carvalho, "Bayesian Degree-Corrected Stochastic Block Models for Community Detection", <a href="http://arxiv.org/abs/1309.4796">arxiv:1309.4796</a>
+	<li>Carlo Piccardi, "Finding and testing network communities by lumped Markov chains", <a href="http://arxiv.org/abs/1106.0596">arxiv:1106.0596</a>
+	<li>Stefan Pinkert, Joerg Schultz, Joerg Reichardt, "Protein-Interaction-Networks: More than mere modules", <a href="http://arxiv.org/abs/0812.2184">arxiv:0812.2184</a>
+	<li>Nicolas Pissard and Houssem Assadi, "Detecting overlapping
+communities in linear time with P&amp;A
+algorithm", <a href="http://arxiv.org/abs/physics/0509254">physics/0509254</a>
+	<li>Pascal Pons, "Post-Processing Hierarchical Community Structures:
+Quality Improvements and Multi-scale
+View", <a href="http://arxiv.org/abs/cs.DS/0608050">cs.DS/0608050</a>
+	<li>Mason A. Porter, Jukka-Pekka Onnela, Peter J. Mucha, "Communities
+in Networks", <a href="http://arxiv.org/abs/0902.3788">arxiv:0902.3788</a>
+	<li>Arnau Prat-P&eacute;rez, David Dominguez-Sal, Josep M. Brunat, Josep-Lluis Larriba-Pey, "Shaping Communities out of Triangles", <a href="http://arxiv.org/abs/1207.6269">arxiv:1207.6269</a>
+	<li>Ioannis Psorakis, Stephen Roberts, Ben Sheldon, "Efficient Bayesian Community Detection using Non-negative Matrix Factorisation", <a href="http://arxiv.org/abs/1009.2646">arxiv:1009.2646</a>
+	<li>Josep M. Pujol, Javier B&eacute;jar, and Jordi Delgado, "Clustering
+algorithm for determining community structure in large networks", <a
+href="http://dx.doi.org/10.1103/PhysRevE.74.016107"><cite>Physical Review
+E</citE> <strong>74</strong> (2006): 016107</a>
+	<li>Francisco A. Rodrigues, Gonzalo Travieso, Luciano da F. Costa,
+"Fast Community Identification by Hierarchical
+Growth", <a href="http://arxiv.org/abs/physics/0602144">physics/0602144</a>
+	<li>Tai Qin, Karl Rohe, "Regularized Spectral Clustering under the Degree-Corrected Stochastic Blockmodel", <a href="http://arxiv.org/abs/1309.4111">arxiv:1309.4111</a>
+	<li>Huaijun Qiu and Edwin R. Hancock, "Graph matching and clustering
+using spectral
+partitions", <a
+hrf="http://dx.doi.org/10.1016/j.patcog.2005.06.014"><cite>Pattern
+Recognition</cite> <strong>39</strong> (2006): 22--34</a> [In this context, for
+the ideas on hierarchical decomposition, which sounds like it might work
+for community discovery, if in fact it's not equivalent to some existing
+community-discovery algorithm.]
+	<li>Filippo Radicchi, Andrea Lancichinetti and Jos&eacute; J. Ramasco,
+"Combinatorial approach to modularity", <citE>Physical Review E</cite> <strong>82</strong> (2010): 026102, <a href="http://arxiv.org/abs/1004.5283">arxiv:1004.5283</a>
+	<li>Usha Nandini Raghavan, Reka Albert, Soundar Kumara, "Near linear
+time algorithm to detect community structures in large-scale
+networks", <a href="http://arxiv.org/abs/0709.2938">arxiv:0709.2938</a> ["every
+node is initialized with a unique label and at every step each node adopts the
+label that most of its neighbors currently have"]
+	<li>Anil Raj, Chris H. Wiggins, "An information-theoretic derivation of min-cut based clustering", <a href="http://arxiv.org/abs/0811.4208">arxiv:0811.4208</a> [I'm not sure if "explained over drinks" counts as "heard the talk"]
+	<li>J&ouml;rg Reichardt and Stefan Bornholdt, "When are networks truly
+modular?", <a href="http://arxiv.org/abs/cond-mat/0606220">cond-mat/0606220</a>
+	<li>J&ouml;rg Reichardt and Michele Leone, "(Un)detectable cluster
+structure in sparse
+networks", <a href="http://arxiv.org/abs/0711.1452">arxiv:0711.1452</a>
+	<li>Fergal Reid, Aaron McDaid, Neil Hurley, "Partitioning Breaks Communities", <a href="http://arxiv.org/abs/1105.5344">arxiv:1105.5344</a>
+	<li>Thomas Richardson, Peter J. Mucha, Mason A. Porter, "Spectral tripartitioning of networks", <cite>Physical Review E</cite> <strong>80</strong>
+(2009): 036111, <a href="http://arxiv.org/abs/0812.2852">arxiv:0812.2852</a>
+	<li>Daniel M. Romero, Chenhao Tan, Johan Ugander, "Social-Topical Affiliations: The Interplay between Structure and Popularity", <a href="http://arxiv.org/abs/1112.1115">arxiv:1112.1115</a>
+	<li>Peter Ronhovde and Zohar Nussinov, "Local resolution-limit-free
+Potts model for community
+detection", <a href="http://dx.doi.org/10.1103/PhysRevE.81.046114"><cite>Physical
+Review E</cite> <strong>81</strong> (2010): 046114</a>, <a href="http://arxiv.org/abs/0812.1072">arxiv:0812.1072</a>
+	<li>Ryan Rossi, Brian Gallagher, Jennifer Neville, Keith Henderson, "Role-Dynamics: Fast Mining of Large Dynamic Networks", <a href="http://arxiv.org/abs/1203.2200">arxiv:1203.2200</a>
+	<li>Somwrita Sarkar and Andy Dong, "Community detection in graphs using
+singular value
+decomposition", <a href="http://dx.doi.org/10.1103/PhysRevE.83.046114"><cite>Physical
+Review E</cite> <strong>83</strong> (2011): 046114</a>
+	<li>Erin N. Sawardecker, Marta Sales-Pardo, Lu&iacute;s A. Nunes Amaral, "Detection of node group membership in networks with group overlap", <a href="http://arxiv.org/abs/0812.1243">arxiv:0812.1243</a>
+	<li>Michael T. Schaub, Renaud Lambiotte, Mauricio Barahona, "Coding of Markov dynamics for multiscale community detection in complex networks", <a href="http://arxiv.org/abs/1109.6642">arxiv:1109.6642</a>
+	<li>Dominik J. Schindler, Matthew Fuller, "Community as a Vague Operator: Epistemological Questions for a Critical Heuristics of Community Detection Algorithms", <a href="http://arxiv.org/abs/2210.02753">arxiv:2210.02753</a>
+	<li>Christophe Sch&uuml;lke, Federico Ricci-Tersenghi, "Multiple phases in modularity-based community detection", <a href="http://arxiv.org/abs/1506.04506">arxiv:1506.04506</a>
+	<li>Devavrat Shah, Tauhid Zaman, "Community Detection in Networks: The Leader-Follower Algorithm", <a href="http://arxiv.org/abs/1011.0774">arxiv:1011.0774</a>
+	<li>Hua-Wei Shen, Xue-Qi Cheng, and Jia-Feng Guo, "Exploring the
+Structural Regularities in
+Networks", <a href="http://dx.doi.org/10.1103/PhysRevE.84.056111"><cite>Physical
+Review E</cite> <strong>84</strong> (2011): 056111</a>
+	<li>Janne Sinkkonen, Janne Aukia, Samuel Kaski, "Component models for large networks", <a href="http://arxiv.org/abs/0803.1628">arxiv:0803.1628</a>
+	<li>Ryan W. Solava, Ryan P. Michaels, Tijana Milenkovic, "Identifying edge clusters in networks via edge graphlet degree vectors (edge-GDVs) and edge-GDV-similarities", <a href="http://arxiv.org/abs/1204.2255">arxiv:1204.2255</a>
+	<li>Matthew Steen, Satoru Hayasaka, Karen Joyce, Paul Laurienti,
+"Assessing the consistency of community structure in complex networks", <cite>Physical
+Review E</cite> <strong>84</strong> (2011): 016111, <a href="http://arxiv.org/abs/1106.0041">arxiv:1106.0041</a>
+	<li>S. Stramaglia, Guo-Rong Wu, M. Pellicoro, D. Marinazzo, "Expanding the Transfer Entropy to Identify Information Subgraphs in Complex Systems", <a href="http://arxiv.org/abs/1203.3037">arxiv:1203.3037</a>
+	<li>Chayant Tantipathananandh, <a
+href="http://www.cs.uic.edu/~tanyabw/">Tanya Berger-Wolf</a> and David Kempe,
+"A Framework For Community Identification in Dynamic Social Networks" [<a
+href="http://www.cs.uic.edu/~tanyabw/research/pubs/TantipathananandhEtal_NetworkCommunities07.pdf">PDF</a>]
+	<li>Gergely Tibely, Marton Karsai, Lauri Kovanen, Kimmo Kaski, Janos Kertesz, Jari Saramaki, "Communities and beyond: mesoscopic analysis of a large social network with complementary methods", <a href="http://dx.doi.org/10.1103/PhysRevE.83.056125"><cite>Physical Review E</cite> <strong>83</strong> (2011): 056125</a>, <a href="http://arxiv.org/abs/1006.0418">arxiv:1006.0418</a>
+	<li>V. A. Traag, G. Krings, P. Van Dooren, "Significant Scales in Community Structure", <a href="http://arxiv.org/abs/1306.3398">arxiv:1306.3398</a>
+	<li>V. A. Traag, P. Van Dooren, Y. Nesterov, "Narrow scope for resolution-free community detection", <a href="http://arxiv.org/abs/1104.3083">arxiv:1104.3083</a>
+	<li>Joshua R. Tyler, Dennis M. Wilkinson and Bernardo A. Huberman,
+"Email as Spectroscopy: Automated Discovery of Community Structure within
+Organizations," <a
+href="http://arxiv.org/abs/cond-mat/0303264">cond-mat/0303264</a>
+	<li>Yves van Gennip, Blake Hunter, Raymond Ahn, Peter Elliott, Kyle Luh, Megan Halvorson, Shannon Reid, Matt Valasik, James Wo, George E. Tita, Andrea L. Bertozzi, P. Jeffrey Brantingham, "Community detection using spectral clustering on sparse geosocial data", <a href="http://arxiv.org/abs/1206.4969">arxiv:1206.4969</a>
+	<li>Twan van Laarhoven, Elena Marchiori, "Axioms for Graph Clustering Quality Functions", <a href="http://jmlr.org/papers/v15/vanlaarhoven14a.html"><cite>Journal of Machine Learning Research</cite> <strong>15</strong> (2014): 193--215</a> [Not sure what this sort of axiom system is really supposed to achieve...]
+	<li>I. Vragovic and E. Louis, "Network community structure and loop
+coefficient method", <a
+href="http://dx.doi.org/10.1103/PhysRevE.74.016105"><cite>Physical
+Review E</cite> <strong>74</strong> (2006): 016105</a>
+	<li>Duy Quang Vu, David R. Hunter, Michael Schweinberger, "Model-Based Clustering of Large Networks", <cite><a href="http://dx.doi.org/10.1214/12-AOAS617"><cite>Annals of Applied Statistics</citE> <strong>7</strong> (2013): 1010--1039</a>, <a href="http://arxiv.org/abs/1207.0188">arxiv:1207.0188</a>
+	<li>Matthew L. Wallace, Yves Gingras, Russell Duhon, "A new approach for detecting scientific specialties from raw cocitation networks", <a href="http://arxiv.org/abs/0807.4903">arxiv:0807.4903</a>
+	<li>Haoran Wen, E. A. Leicht and Raissa M. D'Souza,
+"Improving community detection in networks by targeted node removal",
+<a href="http://dx.doi.org/10.1103/PhysRevE.83.016114"><cite>Physical Review E</cite> <strong>83</strong>
+(2011): 016114</a>
+	<li>Kevin S. Xu, Alfred O. Hero III, "Dynamic stochastic blockmodels: Statistical models for time-evolving networks", <a href="http://arxiv.org/abs/1304.5974">arxiv:1304.5974</a>
+	<li>Bowen Yan, Steve Gregory, "Identifying Communities and Key Vertices by Reconstructing Networks from Samples", <a href="http://dx.doi.org/10.1371/journal.pone.0061006"><cite>PLoS ONE</cite> <strong>8</strong> (2013): e61006</a>,<a href="http://arxiv.org/abs/1304.6554">arxiv:1304.6554</a>
+	<li>Huijie Yang, Wenxu Wang, Tao Zhou, Binghong ang and Fangcui Zhao,
+"Reconstruct the Hierarchical Structure in a Complex Network", <a
+href="http://arxiv.org/abs/physics/0508026">physics/0508026</a> ["Based upon
+the eigenvector centrality (EC) measure, a method is proposed to reconstruct
+the hierarchical structure of a complex network. It is tested on the Santa Fe
+Institute collaboration network, whose structure is well known."]
+	<li>Jaewon Yang, Jure Leskovec
+		<ul>
+		<li>"Defining and Evaluating Network Communities based on Ground-truth", <a href="http://arxiv.org/abs/1205.6233">arxiv:1205.6233</a>
+		<li>"Structure and Overlaps of Communities in Networks", <a href="http://arxiv.org/abs/1205.6228">arxiv:1205.6228</a>
+		</ul>
+	<li>Se-Young Yun, Alexandre Proutier, "Community Detection via Random and Adaptive Sampling", <a href="http://jmlr.org/proceedings/papers/v35/yun14.html">pp. 138--175 in COLT 2014</a>
+	<li>Hugo Zanghi, Franck Picard, Vincent Miele, Christophe Ambroise, "Strategies for Online Inference of Model-Based Clustering in large Networks",
+<a href="http://arxiv.org/abs/0910.2034">arxiv:0910.2034</a>
+	<li>Anderson Y. Zhang, Harrison H. Zhou, "Minimax Rates of Community Detection in Stochastic Block Models", <a href="http://arxiv.org/abs/1507.05313">arxiv:1507.05313</a>
+	<li>Pan Zhang, "A revisit to evaluating accuracy of community detection using the normalized mutual information", <a href="http://arxiv.org/abs/1501.03844">arxiv:1501.03844</a>
+	<li>Pan Zhang, Florent Krzakala, J&ouml;rg Reichardt, Lenka Zdeborov&aacute;, "Comparative Study for Inference of Hidden Classes in Stochastic Block Models", <a href="http://arxiv.org/abs/1207.2328">arxiv:1207.2328</a>
+	<li>Shuqin Zhang and Hongyu Zhao
+		<ul>
+		<li>"Community identification in networks with unbalanced structure", <a href="http://dx.doi.org/10.1103/PhysRevE.85.066114"><cite>Physical
+Review E</cite> <strong>85</strong> (2012): 066114</a>
+		<li>"Normalized modularity optimization method for community identification with degree adjustment", <a href="http://dx.doi.org/10.1103/PhysRevE.88.052802"><cite>Physical Review E</cite> <strong>88</strong> (2013): 052802</a>
+		</ul>
+	<li>Yuan Zhang, Elizaveta Levina, Ji Zhu, "Detecting Overlapping Communities in Networks Using Spectral Methods", <a href="http://arxiv.org/abs/1412.3432">arxiv:1412.3432</a>
+	<li>Zhong-Yuan Zhang, Yong Wang, Yong-Yeol Ahn, "Overlapping Community Detection in Complex Networks using Symmetric Binary Matrix Factorization", <a href="http://arxiv.org/abs/1303.5855">arxiv:1303.5855</a>
+	<li>Haijun Zhou
+		<ul>
+		<li>"Distance, dissimilarity index, and network community
+structure," <a href="http://arxiv.org/abs/physics/0302032">physics/0302032</a>
+		<li>"Network Landscape from a Brownian Particle's
+Perspective," <a
+href="http://arxiv.org/abs/physics/0302030">physics/0302030</a>
+		</ul>
+	<li>Ales Ziberna, "Blockmodeling of multilevel networks", <a href="http://dx.doi.org/10.1016/j.socnet.2014.04.002"><cite>Social Networks</cite> <strong>39</strong> (2014): 46--61</a>, <a href="http://arxiv.org/abs/1405.5978">arxiv:1405.5978</a>
+	</ul>
+
+<ul>To finish writing:
+	<li>"Functional Community Discovery II"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/community-discovery.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/community-discovery.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Low-Regret Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Low-Regret Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 12 May 2012</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder.
+
+<P>A.k.a. "prediction with expert advice", "individual-sequence prediction",
+"on-line learning".  (That last name bugs me.  Strictly speaking, one could
+have an on-line learning algorithm which <em>didn't</em> aim at low regret but
+at, say, low risk, and indeed the old uses
+of <a href="stochastic-approximation.htm">stochastic optimization</a> for
+regression aimed implicitly at just that.)
+
+<ul>See also:
+	<li><a href="ensemble-ml.html">Ensemble Methods in Machine Learning</a>
+	<li><a href="non-stationary-forecasting.htm">Forecasting Non-Stationary Processes</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="universal-prediction.html">Universal Prediction</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Nicol&ograve; Cesa-Bianchi and G&aacute;bor Lugosi, <citE>Prediction, Learning,
+and Games</cite> [<a href="../weblog/algae-2008-07.html#prediction">Mini-review</a>]
+	<li>J. Michael Steele, <a href="http://www-stat.wharton.upenn.edu/~steele/Resources/Projects/SequenceProject/SequenceProjectIndex.htm">The Scary Sequences Project</a> [Notes
+and references on individual-sequence prediction]
+	</ul>
+
+<ul>Recommended, details:
+	<li>Alekh Agarwal and John C. Duchi, "The Generalization Ability of
+Online Algorithms for Dependent
+Data", <a href="http://arxiv.org/abs/1110.2529">arxiv:1110.2529</a> [If you
+have a learning algorithm which achieves low regret against some class of
+alternatives, and the data source is suitably strongly-mixing, your algorithm
+will generalize almost as well as the best rival.]
+	<li>Nicol&ograve; Cesa-Bianchi, A. Conconi and C. Gentile, "On the Generalization
+Ability of On-Line Learning
+Algorithms", <a href="http://dx.doi.org/10.1109/TIT.2004.833339"><cite>IEEE
+Transactions on Information Theory</cite> <strong>50</strong> (2004):
+2050--2057</a>
+	<li>Nicol&ograve; Cesa-Bianchi, Pierre Gaillard, G&aacute;bor Lugosi and Gilles Stoltz, "A New Look at Shifting Regret", <a href="http://arxiv.org/abs/1202.3323">arxiv:1202.3323</a>
+	<li>Nicol&ograve; Cesa-Bianchi and G&aacute;bor Lugosi, "On prediction of individual sequences", <a href="http://projecteuclid.org/euclid.aos/1017939242"><cite>Annals of Statistics</cite> <strong>27</strong>
+(1999): 1865--1895</a>
+	<li>Marie Devaine, Pierre Gaillard, Yannig Goude, Gilles Stoltz, "Forecasting electricity consumption by aggregating specialized experts", <a href="http://arxiv.org/abs/1207.1965">arxiv:1207.1965</a>
+	<li>Eric C. Hall, Rebecca M. Willett
+		<ul>
+		<li>"Online Optimization in Dynamic Environments", <a href="http://arxiv.org/abs/1307.5944">arxiv:1307.5944</a>
+		<li>"Dynamical Models and Tracking Regret in Online Convex Programming", <a href="http://arxiv.org/abs/1301.1254">arxiv:1301.1254</a>
+		</ul>
+	<li>Joseph Y. Halpern, Rafael Pass, "Iterated Regret Minimization: A More Realistic Solution Concept", <a href="http://arxiv.org/abs/0810.3023">arxiv:0810.3023</a>
+	<li>Mark Herbster and Manfred K. Warmuth, "Tracking the Best
+Expert", <a href="http://dx.doi.org/10.1023/A:1007424614876"><cite>Machine Learning</cite> <strong>32</strong> (1998): 151--178</a>
+[<a href="http://www.cse.ucsc.edu/~mark/papers/track-long.ps">PS version</a>
+via <a href="http://www.cs.ucl.ac.uk/staff/m.herbster/">Dr. Herbster</a>]
+	<li>Elad Hazan and Satyen Kale, "Extracting certainty from uncertainty: regret bounded by variation in costs", <a href="http://dx.doi.org/10.1007/s10994-010-5175-x"><cite>Machine Learning</cite> <strong>80</strong> (2010): 165--188</a>
+	<li>Claire Monteleoni and  Tommi S. Jaakkola,
+"Online Learning of Non-stationary Sequences", <a href="http://books.nips.cc/papers/files/nips16/NIPS2003_LT04.pdf">pp. 1093--1100 in
+NIPS 2003 (vol. 16)</a> [Figuring out at what rate to switch between experts]
+	<li>Claire Monteleoni, Gavin Schmidt, Shailesh Saroha and Eva Asplund, "Tracking Climate Models", <a href="https://doi.org/10.1002/sam.10126"><cite>Statistical Analysis and Data Mining</cite> <strong>4</strong> (2011): 372--392</a>
+ [<a href="https://www.colorado.edu/faculty/claire-monteleoni/sites/default/files/attached-files/trackingclimatemodels.pdf">PDF reprpint</a> via Prof. Monteleoni]
+	<li>Maxim Raginsky, Roummel F. Marcia, Jorge Silva and Rebecca M.
+Willett, "Sequential Probability Assignment via Online Convex Programming
+Using Exponential Families" [ISIT 2009; <a href="http://people.ee.duke.edu/~willett/papers/raginsky_marcia_silva_willett_ISIT09.pdf">PDF</a>]
+	<li>Maxim Raginsky, Rebecca M. Willett, C. Horn, Jorge Silva and Roummel F. Marcia, "Sequential anomaly detection in the presence of noise and limited feedback", <cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 5544--5562, <a href="http://arxiv.org/abs/0911.2904">arxiv:0911.2904</a>
+	<li>Alexander Rakhlin, Karthik Sridharan, Ambuj Tewari
+		<ul>
+		<li>"Online Learning; Beyond Regret", <a href="http://arxiv.org/abs/1011.3168">arxiv:1011.3168</a>
+		<li>"Online Learning: Random Averages, Combinatorial Parameters, and Learnability", <a href="http://arxiv.org/abs/1006.1138">arxiv:1006.1138</a>
+		</ul>
+	<li>Tom F. Sterkenburg, "Solomonoff Prediction and Occam's Razor",
+<a href="https://doi.org/10.1086/687257"><cite>Philosophy of Science</cite> <strong>83</strong> (2016): 459--479</a>, <a href="http://philsci-archive.pitt.edu/12429/">phil-sci/12429</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, the lectures on low-regret learning in my course on <a href="https://www.stat.cmu.edu/~cshalizi/sml/">Conceptual Foundations of Statistical Learning</a> (i.e., <a href="learning-theory.html">learning theory</a> for undergraduate statisticians), which were lectures <a href="https://www.stat.cmu.edu/~cshalizi/sml/21/lectures/23/lecture-23.html">23</a> and <a href="https://www.stat.cmu.edu/~cshalizi/sml/21/lectures/24/lecture-24.html">24</a> in the <a href="https://www.stat.cmu.edu/~cshalizi/sml/21/">latest iteration (2021)</a>.  (The lecture notes refer to homework problems which you can find in the same place.)
+	<li>CRS, Abigail Z. Jacobs, Kristina Lisa Klinkner and Aaron Clauset, "Adapting to Non-stationarity with Growing Expert Ensembles", <a href="http://arxiv.org/abs/1103.0949">arxiv:1103.0949</a>
+	</ul>
+
+<ul>To read:
+	<li>Jacob Abernethy, Alekh Agarwal, Peter L. Bartlett, Alexander Rakhlin, "A Stochastic View of Optimal Regret through Minimax Duality", <a href="http://arxiv.org/abs/0903.5328">arxiv:0903.5328</a>
+	<li>Oren Anava, Elad Hazan, Shie Mannor, Ohad Shamir, "Online Learning for Time Series Prediction", <a href="http://arxiv.org/abs/1302.6927">arxiv:1302.6927</a>
+	<li>O. Besbes, Y. Gur, A. Zeevi, "Non-stationary Stochastic Optimization", <a href="http://arxiv.org/abs/1307.5449">arxiv:1307.5449</a>
+	<li>S&eacute;bastien Bubeck, Nicol&ograve; Cesa-Bianchi, Sham M. Kakade, "Towards minimax policies for online linear optimization with bandit feedback", <a href="http://arxiv.org/abs/1202.3079">arxiv:1202.3079</a>
+	<li>Nicol&ograve; Cesa-Bianchi, Pierre Gaillard, G&aacute;bor Lugosi, Gilles Stoltz, "A new look at shifting regret", <a href="http://arxiv.org/abs/1202.3323">arxiv:1202.3323</a>
+	<li>Nicol&ograve; Cesa-Bianchi, Shai Shalev-Shwartz and Ohad Shamir,
+"Online Learning of Noisy Data with Kernels", <a href="http://arxiv.org/abs/1005.2296">arxiv:1005.2296</a>
+	<li>Alexey Chernov and Fedor Zhdanov, "Prediction with Expert Advice under Discounted Loss", <a href="http://arxiv.org/abs/1005.1918">arxiv:1005.1918</a>
+	<li>Alexey Chernov, Vladimir Vovk, "Prediction with Advice of Unknown Number of Experts", <a href="http://arxiv.org/abs/1006.0475">arxiv:1006.0475</a>
+	<li>Steven de Rooij, Tim van Erven, Peter D. Gr&uuml;nwald, Wouter M. Koolen, "Follow the Leader If You Can, Hedge If You Must", <a href="http://arxiv.org/abs/1301.0534">arxiv:1301.0534</a>
+	<li>Luc Devroye, G&aacute;bor Lugosi, Gergely Neu, "Prediction by Random-Walk Perturbation", <a href="http://arxiv.org/abs/1302.5797">arxiv:1302.5797</a>
+	<li>Elad Eban, Aharon Birnbaum, Shai Shalev-Shwartz, Amir Globerson, "Learning the Experts for Online Sequence Prediction", <a href="http://arxiv.org/abs/1206.4604">arxiv:1206.4604</a>
+	<li>S&eacute;bastien Gerchinovitz, "Sparsity Regret Bounds for Individual Sequences in Online Linear Regression", <a href="http://jmlr.org/papers/v14/gerchinovitz13a.html"><citE>Journal of Machine Learning Research</cite> <strong>14</strong> (2013): 729--769</a>
+	<li>Eyal Gofer, Nicol&ograve; Cesa-Bianchi, Claudio Gentile, Yishay Mansour, "Regret Minimization for Branching Experts", <a href="http://jmlr.org/proceedings/papers/v30/Gofer13.html">COLT 2013 / <cite>Journal of Machine Learning Research</cite> Workshops and Conference Porceedings <strong>30</strong> (2013): 618--638</a>
+	<li>Nick Gravin, Yuval Peres, Balasubramanian Sivan, "Towards Optimal Algorithms for Prediction with Expert Advice", <a href="http://arxiv.org/abs/1409.3040">arxiv:1409.3040</a>
+	<li>Shantanu Gupta, Zachary C. Lipton, David Childers, "Efficient Online Estimation of Causal Effects by Deciding What to Observe", <a href="http://arxiv.org/abs/2108.09265">arxiv:2108.09265</a>
+	<li>Andr&aacute;s Gyorgy, Tam&aacute;s Linder, G&aacute;bor Lugosi, "Efficient Tracking of Large Classes of Experts", <a href="http://arxiv.org/abs/1110.2755">arxiv:1110.2755</a>
+	<li>Joseph Y. Halpern, Samantha Leung, "Minimizing regret in dynamic decision problems", <a href="http://dx.doi.org/10.1007/s11238-015-9526-8"><citE>Theory and Decision</cite> <strong>81</strong> (2016): 123--151</a>
+	<li>Wei Han, Alexander Rakhlin, Karthik Sridharan, "Competing With Strategies", <a href="http://arxiv.org/abs/1302.2672">arxiv:1302.2672</a>
+	<li>Elad Hazan, Satyen Kale, "Projection-free Online Learning", <a href="http://arxiv.org/abs/1206.4657">arxiv:1206.4657</a>
+	<li>Joao P. Hespanha, Daniel Liberzon and A. Stephen Morse, "Hysteresis-based switching algorithms for supervisory control of uncertain systems",
+<cite>Automatica</cite> <strong>39</strong> (2003): 263--272
+	<li>Yu-Guan Hsieh, Franck Iutzeler, Jerome Malick, Panayotis Mertikopoulos, "Multi-Agent Online Optimization with Delays: Asynchronicity, Adaptivity, and Optimism", <a href="https://jmlr.org/papers/v23/20-1393.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 78</a>
+	<li>Purushottam Kar, Bharath K Sriperumbudur, Prateek Jain, Harish C Karnick, "On the Generalization Ability of Online Learning Algorithms for Pairwise Loss Functions", <a href="http://arxiv.org/abs/1305.2505">arxiv:1305.2505</a>
+	<li>Haipeng Luo, Robert E. Schapire, "Towards Minimax Online Learning with Unknown Time Horizon", <a href="http://arxiv.org/abs/1307.8187">arxiv:1307.8187</a>
+	<li>Shie Mannor, Ohad Shamir, "From Bandits to Experts: On the Value of Side-Observations", <a href="http://arxiv.org/abs/1106.2436">arxiv:1106.2436</a>
+	<li>E. Meron and M. Feder, "Finite-Memory Universal Prediction of
+Individual Sequences", <cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 1506--1523
+	<li>Georgy Noarov, Ramya Ramalingam, Aaron Roth, Stephan Xie, "High-Dimensional Prediction for Sequential Decision Making", <a href="http://arxiv.org/abs/2310.17651">arxiv:2310.17651</a> [Framed as an alternative to conformal prediction, rather than an instance of it...]
+	<li>Francesco Orabona, Nicol&ograve; Cesa-Bianchi and Claudio Gentile, "Beyond Logarithmic Bounds in Online Learning" [<a href="http://homes.di.unimi.it/~cesabian/Pubblicazioni/274_paper.pdf">PDF</a>]
+	<li>Maxim Raginsky, Angelia Nedi&cacute;, "Online discrete optimization in social networks in the presence of Knightian uncertainty", <a href="http://arxiv.org/abs/1307.0473">arxiv:1307.0473</a>
+	<li>Alexander Rakhlin and Karthik Sridharan
+		<ul>
+		<li>"Statistical Learning Theory and Sequential Prediction" [<a href="http://www-stat.wharton.upenn.edu/~rakhlin/courses/stat928/stat928_notes.pdf">PDF lecture notes</a>]
+		<li>"Online Learning with Predictable Sequences", <a href="http://arxiv.org/abs/1208.3728">arxiv:1208.3728</a>
+		</ul>
+	<li>Stephane Ross, J. Andrew Bagnell, "Stability Conditions for Online Learnability", <a href="http://arxiv.org/abs/1108.3154">arxiv:1108.3154</a>
+	<li>Ankan Saha and Ambuj Tewari, "Improved Regret Guarantees for Online Smooth Convex Optimization with Bandit Feedback", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/saha11a.html">AI Stats 2011</a>
+	<li>Yevgeny Seldin, Peter Bartlett, Koby Crammer, "Advice-Efficient Prediction with Expert Advice", <a href="http://arxiv.org/abs/1304.3708">arxiv:1304.3708</a>
+	<li>Shai Shalev-Shwartz, "Online Learning and Online Convex
+Optimization", <a href="http://dx.doi.org/10.1561/2200000018"><cite>Foundations and Trends in Machine Learning</cite> <strong>4</strong> (2012): 107--194</a>,
+<a href="http://www.cs.huji.ac.il/~shais/papers/OLsurvey.pdf">PDF preprint</a>
+	<li>Shahin Shahrampour, Alexander Rakhlin, Ali Jadbabaie, "Online Learning of Dynamic Parameters in Social Networks", <a href="http://arxiv.org/abs/1310.0432">arxiv:1310.0432</a>
+	<li>Nathan Srebro, Karthik Sridharan, Ambuj Tewari, "On the Universality of Online Mirror Descent", <a href="http://arxiv.org/abs/1107.4080">arxiv:1107.4080</a>
+	<li>Nina Vaits, Edward Moroshko, Koby Crammer, "Second-Order Non-Stationary Online Learning for Regression", <a href="http://arxiv.org/abs/1303.0140">arxiv:1303.0140</a>
+	<li>Tim van Erven, Peter Gr&uuml;nwald, Wouter M. Koolen, Steven de Rooij, "Adaptive Hedge", <a href="http://arxiv.org/abs/1110.6416">arxiv:1110.6416</a>
+	<li>Vladimir V. V'yugin, "Online Learning in Case of Unbounded Losses Using the Follow Perturbed Leader Algorithm",
+<a href="http://jmlr.csail.mit.edu/papers/v12/vyugin11a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>12</strong> (2011):
+241--266</a>, <a href="http://arxiv.org/abs/1008.4232">arxiv:1008.4232</a>
+	<li>T. Weissman, "How to Filter an `Individual Sequence with Feedback'",
+<a href="http://dx.doi.org/10.1109/TIT.2008.926457"><cite>IEEE Transactions on Information Theory</cite> <strong>54</strong> (2008): 3831--3841</a>
+	<li>Tianbao Yang, Rong Jin, Mehrdad Mahdavi, "Regret Bound by Variation for Online Convex Optimization", <a href="http://dx.doi.org/10.1007/s10994-013-5418-8"><cite>Machine Learning</cite> <strong>95</strong> (2014): 183--223</a>,
+<a href="http://arxiv.org/abs/1111.6337">arxiv:1111.6337</a>
+	<li>Jacob Ziv, Neri Merhva, "On context-tree prediction of individual sequences", <a href="http://arxiv.org/abs/cs/0508127">arxiv:cs/0508127</a>
+	</ul>
+
+
+<ul>To write:
+	<li>Co-conspirators to be named later + CRS, "Regret Minimization and Knightian Uncertainty"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/low-regret-learning.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/low-regret-learning.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

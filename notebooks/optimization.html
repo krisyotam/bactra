@@ -1,0 +1,213 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Optimization</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Optimization</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 23 Oct 2025 10:50</i>
+<br><i><a href="faq.html#5.4">First version</a>: Before 14 September 2013</i>
+
+<hr>
+
+<P>
+
+
+<P>A more than usually inadequate palceholder.
+
+<P>One important question: why does gradient descent work so well in machine
+learning, especially for <a href="neural-nets.html">neural networks</a>?
+
+<ul>See also:
+	<li><a href="calculus-of-variations-and-optimal-control.html">Calculus of Variations and Optimal Control Theory</a>
+	<li><a href="computational-complexity.html">Computational Complexity</a>
+	<li><a href="control.html">Control Theory</a>
+	<li><a href="decision-theory.html">Decision Theory</a>
+	<li><a href="economics.html">Economics</a>
+	<li><a href="evol-comp.html">Evolutionary Computation</a>
+	<li><a href="learning-games.html">Learning in Games</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="low-regret-learning.html">Low-Regret Learning</a>
+	<li><a href="math.html">Math I Ought to Learn</a>
+	<li><a href="planned-economies.html">Planned Economies</a>
+	<li><a href="stochastic-approximation.html">Stochastic Approximation (Including Stochastic Gradient Descent)</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Aharon Ben-Tal and Arkadi Nemirovski, <cite>Lectures on Modern Convex Optimization</cite> [<a href="http://www2.isye.gatech.edu/~nemirovs/Lect_ModConvOpt.pdf">PDF via Prof. Nemirovski</a>]
+	<li>Cristopher Moore and Stephan Mertens, <a href="http://www.nature-of-computation.org/"><cite>The Nature of Computation</cite></a> [Cris and Stephan were kind enough to let me read this in manuscript; it's magnificent.  Review: <a href="../reviews/nature-of-computation.html">Intellects Vast and Warm and Sympathetic</a>]
+	<li>Stephen J. Wright and Benjamin Recht, <a href="https://doi.org/10.1017/9781009004282"><cite>Optimization for Data Analysis</cite></a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Alekh Agarwal, Peter L. Bartlett, Pradeep Ravikumar, Martin J. Wainwright, "Information-theoretic lower bounds on the oracle complexity of stochastic convex optimization", <a href="http://arxiv.org/abs/1009.0571">arxiv:1009.0571</a>
+	<li>Aureli Alabert, Alessandro Berti, Ricard Caballero, Marco Ferrante, "No-Free-Lunch Theorems in the continuum", <a href="http://arxiv.org/abs/1409.2175">arxiv:1409.2175</a>
+	<li>L&eacute;on Bottou and Olivier Bosquet, "The Tradeoffs of Large Scale Learning", in Sra <em>et al.</em> (eds.), below [<a href="ttp://leon.bottou.org/publications/pdf/mloptbook-2011.pdf">PDF reprint via Dr. Bottou</a>]
+	<li>Venkat Chandrasekaran and Michael I. Jordan, "Computational and Statistical Tradeoffs via Convex Relaxation", <a href="https://doi.org/10.1073/pnas.1302293110"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): E1181--E1190</a>, <a href="http://arxiv.org/abs/1211.1073">arxiv:1211.1073</a>
+	<li>Paul Mineiro, Nikos Karampatziakis, "Loss-Proportional Subsampling for Subsequent ERM", <a href="http://arxiv.org/abs/1306.1840">arxiv:1306.1840</a>
+	<li>Maxim Raginsky, Alexander Rakhlin, "Information-based complexity, feedback and dynamics in convex programming", <a href="http://arxiv.org/abs/1010.2285">arxiv:1010.2285</a>
+	<li>Suvrit Sra, Sebastian Nowozin and Stephen J. Wright (eds.), <cite>Optimization for Machine Learning</cite>
+	<li>Ben Recht, <a href="https://www.argmin.net/p/convex-optimization-live-blog">Convex Optimization Live Blog</a> (2024)
+	<li>Margaret H. Wright, "The interior-point revolution in optimization: History, recent developments, and lasting consequences",
+<a href="http://www.ams.org/journals/bull/2005-42-01/S0273-0979-04-01040-7/home.html"><cite>Bulletin of the Amererican Mathematical Society (New Series)</cite>
+<strong>42</strong> (2005): 39--56</a>
+	<li>David H. Wolpert and William G. Macready, "No free lunch theorems for optimization", <a href="https://doi.org/10.1109/4235.585893"><cite>IEEE Transactions on Evolutionary Computation</cite> <strong>1</strong> (1997): 67--82</a>,
+[<a href="https://www.santafe.edu/research/results/working-papers/no-free-lunch-theorems-for-search">SFI Working Paper</a>]
+	</ul>
+
+<ul>Recommended, historical interest:
+	<li>Richard Bellman (ed.), <a href="https://doi.org/10.1525/9780520319875"><cite>Mathematical Optimization Techniques</cite></a> [University of California Press, 1963]
+	</ul>
+
+<ul>To read, history and historical interest:
+	<li>George B. Dantzig, <a href="https://www.jstor.org/stable/j.ctt1cx3tvg"><cite>Linear Programming and Extensions</cite></a>
+	<li>Giorgio Giorgi and Tinne Hoff Kjeldsen (eds.), <a href="http://www.springer.com/book/9783034804387"><cite>Traces and Emergence of Nonlinear Programming</cite></a>
+	<li>I. Gumowski and C. Mira, <cite>Optimization in Control Theory and Practice</cite>
+	<li>William Thomas, <a href="http://mitpress.mit.edu/9780262028509"><cite>Rational Action: The Sciences of Policy in Britain and America, 1940--1960</cite></a>
+	</ul>
+
+<ul>To read, textbooks/big picture:
+	<li>Dimitri P. Bertsekas, <cite>Constrained Optimization and Lagrange Multiplier Methods</cite> [<a href="http://www.mit.edu/~dimitrib/Constrained-Opt.pdf">PDF reprint via Prof. Bertsekas</a>]
+	<li>Stephen Boyd and Lieven Vandenberghe, <a href="https://web.stanford.edu/~boyd/cvxbook/"><cite>Convex Optimization</cite></a> [Yes, I should have finished this decades ago; no, I haven't]
+	<li>Jan Brinkhuis and Vladimir Tikhomirov, <a href="https://www.jstor.org/stable/j.ctt7s71d"><cite>Optimization: Insights and Applications</cite></a>
+	<li>Giuseppe C. Calafiore and Laurent El Ghaoui, <a href="https://doi.org/10.1017/CBO9781107279667"><cite>Optimization Models</cite></a>
+	<li>Paulo Cortez, <a href="https://doi.org/10.1007/978-3-030-72819-9"><cite>Modern Optimization with R</cite></a>
+	<li>B. Guenin, J. K&ouml;nemann and L. Tun&ccedil;el, <a href="http://cambridge.org/9781107658790"><cite>A Gentle Introduction to Optimization</cite></a>
+	<li>Andrzej Ruszczynski, <a href="https://doi.org/10.2307/j.ctvcm4hcj"><cite>Nonlinear Optimization</cite></a>
+	<li>James C. Spall, <a href="http://www.jhuapl.edu/ISSO"><cite>Introduction to Stochastic Search and Optimization</cite></a>
+	<li>Rangarajan K. Sundaram, <a href="https://doi.org/10.1017/CBO9780511804526"><cite>First Course in Optimization Theory</cite></a>
+	<li>Nisheeth K. Vishnoi, <a href="https://doi.org/10.1017/9781108699211"><cite>Algorithms for Convex Optimization</cite></a>
+	</ul>
+
+<ul>To read, close-ups:
+	<li>Dennis Amelunxen, Martin Lotz, Michael B. McCoy, Joel A. Tropp, "Living on the edge: Phase transitions in convex programs with random data", <a href="http://arxiv.org/abs/1303.6672">arxiv:1303.6672</a>
+	<li>Marcin Andrychowicz, Misha Denil, Sergio Gomez, Matthew W. Hoffman, David Pfau, Tom Schaul, Brendan Shillingford, Nando de Freitas, "Learning to learn by gradient descent by gradient descent", <a href="http://arxiv.org/abs/1606.04474">arxiv:1606.04474</a>
+	<li>Giorgio Ausiello, Alberto Marchetti-Spaccamela, Pierluigi Crescenzi, Giorgio Gambosi, Marco Protasi, Viggo Kann, <a href="https://doi.org/10.1007/978-3-642-58412-1"><cite>Complexity and Approximation: Combinatorial
+Optimization Problems and Their Approximability Properties</cite></a>
+	<li>Francis Bach,  Rodolphe Jenatton,
+Julien Mairal, Guillaume Obozinski, "Optimization with Sparsity-Inducing Penalties",
+<a href="https://doi.org/10.1561/2200000015"><cite>Foundations and Trends in Machine Learning</cite> <strong>4</strong> (2011): 1--106</a>, <a href="http://arxiv.org/abs/1108.0775">arxiv:1108.0775</a>
+	<li>Gerard Ben Arous, Reza Gheissari, Aukosh Jagannath, "Online stochastic gradient descent on non-convex losses from high-dimensional inference", <a href="http://arxiv.org/abs/2003.10409">arxiv:2003.10409</a>
+	<li>Aharon Ben-Tal, Laurent El Ghaoui and Arkadi Nemirovski, <a href="https://doi.org/10.1515/9781400831050"><cite>Robust Optimization</cite></a>
+	<li>Yatao Bian, Xiong Li, Yuncai Liu, Ming-Hsuan Yang, "Parallel Coordinate Descent Newton Method for Efficient $\ell_1$-Regularized Minimization",
+<a href="http://arxiv.org/abs/1306.4080">arxiv:1306.4080</a>
+	<li>S&eacute;bastien Bubeck
+		<ul>
+		<li><a href="http://www.princeton.edu/~sbubeck/BubeckLectureNotes.pdf"><cite>Introduction to Online Optimization</cite></a>
+		<li>"Convex Optimization: Algorithms and Complexity", <a href="https://doi.org/10.1561/2200000050"><cite>Foundations and Trends in Machine Learning</cite> <strong>8</strong> (2015): 231--357</a>, <a href="http://arxiv.org/abs/1405.4980">arxiv:1405.4980</a>
+		</ul>
+	<li>Rocco Caprio, Juan Kuntz, Samuel Power, Adam M. Johansen, "Error bounds for particle gradient descent, and extensions of the log-Sobolev and Talagrand inequalities", <a href="http://arxiv.org/abs/2403.02004">arxiv:2403.02004</a>
+	<li>C. Cartis, N. I. M. Gould and Ph. L. Toint, "On the complexity of steepest descent, Newton’s and regularized Newton’s methods for nonconvex unconstrained optimization", <a href="https://doi.org/10.1137/090774100"><cite>SIAM Journal on Optimization</cite> <strong>20</strong> (2010): 2833--2852</a>
+	<li>Miguel &Aacute;. Carreira-Perpi&ntilde;&aacute;n and Weiran Wang, "Distributed optimization of deeply nested systems", <a href="http://arxiv.org/abs/1212.5921">arxiv:1212.5921</a> [Remarkable if true]
+	<li>Sourav Chatterjee, "Convergence of gradient descent for deep neural networks", <a href="http://arxiv.org/abs/2203.16462">arxiv:2203.16462</a>
+	<li>Guilherme Fran&ccedil;a, Daniel P. Robinson, and Ren&eacute; Vidal, "Gradient flows and proximal splitting methods: A unified view on accelerated and stochastic optimization", <a href="https://doi.org/10.1103/PhysRevE.103.053304"><cite>Physical Review E</cite> <strong>103</strong> (2021): 053304</a>
+	<li>Moritz Hardt, Tengyu Ma, Benjamin Recht, "Gradient Descent Learns Linear Dynamical Systems", <a href="https://www.jmlr.org/papers/v19/16-465.html"><cite>Journal of Machine Learning Research</cite> <strong>19</strong> (2018): 29</a>
+	<li>Elad Hazan, Satyen Kale, "Projection-free Online Learning", <a href="http://arxiv.org/abs/1206.4657">arxiv:1206.4657</a>
+	<li>Tamir Hazan, George Papandreou, and Daniel Tarlow (eds.),  <a href="https://doi.org/10.7551/mitpress/10761.001.0001"><cite>Perturbations, Optimization, and Statistics</cite></a>
+	<li>Philipp Hennig and Martin Kiefel, "Quasi-Newton Methods: A New Direction", <a href="http://arxiv.org/abs/1206.4602">arxiv:1206.4602</a>
+	<li>Prateek Jain, Purushottam Kar, "Non-convex Optimization for Machine Learning", <a href="https://doi.org/10.1561/2200000058"><cite>Foundations and Trends in Machine Learning</cite> <strong>10</strong> (2017): 142--336</a>,
+<a href="http://arxiv.org/abs/1712.07897">arxiv:1712.07897</a>
+	<li>Adel Javanmard, Andrea Montanari, and Federico Ricci-Tersenghi,
+"Phase transitions in semidefinite relaxations", <a href="https://doi.org/10.1073/pnas.1523097113"><cite>Proceedings of the National Academy of Sciences</cite> <strong>113</strong> (2016): E2218--E2223</a>
+	<li>Chi Jin, Praneeth Netrapalli, Rong Ge, Sham M. Kakade and Michael I. Jordan, "On Nonconvex Optimization for Machine Learning: Gradients, Stochasticity, and Saddle Points", <a href="https://doi.org/10.1145/3418526"><cite>Journal of the ACMV</cite> <strong>68</strong> (2021): 11</a>
+	<li>Michael I. Jordan, Guy Kornowski, Tianyi Lin, Ohad Shamir, Manolis Zampetakis, "Deterministic Nonsmooth Nonconvex Optimization", <a href="http://arxiv.org/abs/2302.08300">arxiv:2302.08300</a>
+	<li>Soeren Laue, "A Hybrid Algorithm for Convex Semidefinite Optimization", <a href="http://arxiv.org/abs/1206.4608">arxiv:1206.4608</a>
+	<li>Adrian S. Lewis, Tonghua Tian, "The complexity of first-order optimization methods from a metric perspective", <a href="http://arxiv.org/abs/2305.03208">arxiv:2305.03208</a>
+	<li>Mehrdad Mahdavi, Rong Jin, "MixedGrad: An O(1/T) Convergence Rate Algorithm for Stochastic Smooth Optimization", <a href="http://arxiv.org/abs/1307.7192">arxiv:1307.7192</a>
+	<li>Mehrdad Mahdavi, Rong Jin, Tianbao Yang, "Trading Regret for Efficiency: Online Convex Optimization with Long Term Constraints", <a href="http://arxiv.org/abs/1111.6082">arxiv:1111.6082</a>
+	<li>Luke Metz, C. Daniel Freeman, Niru Maheswaranathan, Jascha Sohl-Dickstein, "Training Learned Optimizers with Randomly Initialized Learned Optimizers", <a href="http://arxiv.org/abs/2101.07367">arxiv:2101.07367</a>
+	<li>Peter Orbanz, "Global optimality under amenable symmetry constraints", <a href="http://arxiv.org/abs/2402.07613">arxiv:2402.07613</a>
+	<li>N. Parikh and S. Boyd, "Proximal Algorithms", <cite>Foundations and Trends in Optimization</cite> <strong>1</strong> (2014): 123--231 [<a href="http://web.stanford.edu/~boyd/papers/prox_algs.html">PDF reprint and other resources via Prof. Boyd</a>]
+	<li>Luc Pronzato, Henry P. Wynn and Anatoly A. Zhigljavsky
+		<ul>
+		<li><cite>Dynamical Search: Applications of Dynamical Systems in Search and Optimization</cite>
+		<li>"An Introduction to Dynamical Search", <a href="https://doi.org/10.1007/978-1-4757-5362-2_4">pp. 115--150</a> in Panos M. Pardalos and H. Edwin Romeijn (eds.), <a href="https://doi.org/10.1007/978-1-4757-5362-2"><cite>Handbook of Global Optimization</cite>, volume 2</a>
+		</ul>
+	<li>Debasish Roy and G. Visweswara Rao, <a href="https://doi.org/10.1017/9781316863107"><cite>Stochastic Dynamics, Filtering and Optimization</cite></a>
+	<li>Levent Sagun, V. Ugur Guney, Gerard Ben Arous, Yann LeCun, "Explorations on high dimensional landscapes", <a href="http://arxiv.org/abs/1412.6615">arxiv:1412.6615</a>
+	<li>Rachael Tappenden, Peter Richt&aacute;rik, Jacek Gondzio, "Inexact Coordinate Descent: Complexity and Preconditioning", <a href="http://arxiv.org/abs/1304.5530">arxiv:1304.5530</a>
+	<li>Matus Telgarsky, "Stochastic linear optimization never overfits with quadratically-bounded losses on general data", <a href="http://arxiv.org/abs/2202.06915">arxiv:2202.06915</a>
+	<li>Belinda Tzen, Anant Raj, Maxim Raginsky, Francis Bach, "Variational Principles for Mirror Descent and Mirror Langevin Dynamics", <a href="http://arxiv.org/abs/2303.09532">arxiv:2303.09532</a>
+	<li>Matthew D. Zeiler, "ADADELTA: An Adaptive Learning Rate Method", <a href="http://arxiv.org/abs/1212.5701">arxiv:1212.5701</a>
+	<li>Lijun Zhang, Tianbao Yang, Rong Jin, Xiaofei He, "O(logT) Projections for Stochastic Optimization of Smooth and Strongly Convex Functions", <a href="http://arxiv.org/abs/1304.0740">arxiv:1304.0740</a>
+	<li>Hui Zhang, Wotao Yin, "Gradient methods for convex minimization: better rates under weaker conditions", <a href="http://arxiv.org/abs/1303.4645">arxiv:1303.4645</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/optimization.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/optimization.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

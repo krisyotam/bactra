@@ -1,0 +1,467 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Self-Organization</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Self-Organization</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 7 July 1997</i>
+
+<hr>
+
+<P>
+
+
+<P>Something is self-organizing if, left to itself, it tends to become more
+organized.  This is an unusual, indeed quite counter-intuitive property: we
+expect that, left to themselves, things get messy, and that when we encounter a
+very high degree of order, or an increase in order, something, someone, or at
+least some peculiar thing, is responsible.  (This is the heart of the Argument
+from Design.)  But we now know of many instances where this expectation is
+simply wrong, of things which can start in a highly random state and, without
+being shaped from the outside, become more and more organized.  Thus
+self-organization, which I find to be one of the most interesting concepts in
+modern science --- if also one of the most nebulous, because the ideas of
+organization, pattern, order and so forth are, as used normally, quite vague.
+
+<P>Self-organization is not just something I find interesting, it's also my
+research topic.  More exactly, I did my Ph.D. dissertation on quantitative
+measures of self-organization, especially in <a
+href="cellular-automata.html">cellular automata</a>; the idea was to remove
+some of the vagueness in the idea of organization, and so make
+self-organization at least a bit less nebulous.  I've explained this at
+(doubtless excessive) length in my <a
+href="../Self-organization/soup-done/">"Is the Primordial Soup Done Yet?"</a>,
+which is based on a talk I gave to <a
+href="http://www.physics.wisc.edu/Chaos-Complexity/">Madison Chaos &amp;
+Complexity Seminar</a> in 1996, and which served as the basis for the first two
+chapters of my dissertation.
+
+<P>Well, I think I <em>did</em> come up with a good quantitative measure of
+self-organization.  The complexity of a process ought to be measured by how
+much <a href="information-theory.html">information</a> is needed to predict its
+future behavior.  (This is done locally for spatially extended systems --- how
+much do I need to know to predict what <em>this</em> point is going to do?)
+This in turn depends on the organization of the process, on its causal
+architecture; the higher the complexity, the greater the (effective) number of
+parts in that architecture.  An autonomous process --- one which receives
+either constant or purely random inputs from the outside --- self-organizes if
+its complexity increases over time.  So far as I can tell, this definition
+matches all the cases where people are agreed, intuitively, about whether or
+not something self-organizes, and it can definitely be applied to real data
+sets from real experiments.  If you want to know more about this, read my paper
+with Kris Shalizi and Rob Haslinger, "Quantifying Self-Organization with
+Optimal Predictors", <a
+href="http://arxiv.org/abs/nlin.AO/0409024">nlin.AO/0409024</a>.
+
+<P>This leaves, however, the problem of "exorcising demons": how to tell
+self-organization from being organized by something else?  How <em>much</em>
+can the outside world increase something's complexity, if the relevant part of
+the outside world has only a certain amount of complexity itself?  There seem
+to be many situations like this --- embryological development, learning (with
+or without instruction), etc.  Mitch Porter has been taxing me for not tackling
+this point since 1996, but I have only the vaguest notion of how to proceed.
+
+<P>Many writers conflate the notion of self-organization with that of <a
+href="emergent-properties.html">emergence</a>.  Properly defined, however,
+there can be self-organization without emergence and emergence without
+self-organization.  There is a link between them, but it's fairly subtle.  See
+ch. 11 the dissertation.
+
+<P><em>History of the idea.</em> (Discussed at more length in ch. 1 of my
+dissertation.)  The idea that the dynamics of a system can tend, of themselves,
+to make it more orderly, is very old.  The first statement of it (naturally, a
+clear and distinct one) that I can find is by Descartes, in the fifth part of
+his <cite>Discourse on Method,</cite> where he presents it hypothetically, as
+something God could have arranged to have happen, if He hadn't wanted to create
+everything Himself.  Descartes elaborated on the idea at great length in a book
+called <cite>Le Monde,</cite> which he never published during his life, for
+obvious reasons.  (I strongly suspect the hypothetical form of his discussion
+was simply to keep himself out of trouble with the churches, but I'm not enough
+of a scholar of his life and thought to show that.)  Of course, the ancient
+atomists (among others) had argued that a designing intelligence was
+unnecessary, but their arguments were all of the "worlds enough and time"
+variety: given enough time and space and matter, organization is bounded to
+happen somewhere, sometime, by sheer chance.  (<a
+href="lucretius.html">Lucretius</a> gives this the interesting twist that
+stable forms, produced by chance, will last longer than unstable ones, but
+doesn't take it anyplace.)  What Descartes introduced was the idea that the
+ordinary laws of nature <em>tend</em> to produce organization.  --- Since there
+are people, taken seriously by fellow scholars, who say that self-organization
+u.s.w. represents a break with the Cartesian, mechanistic, <a
+href="reductionism.html">reductionist</a>, etc. tradition of science, I find
+this more amusing and significant than it probably is.  (For related history,
+see Avram Vartanian, <cite>From Descartes to Diderot.</cite>)
+
+<P>More modernly, the term "self-organizing" seems to have been introduced in
+1947 by <a href="ashby.html">W. Ross Ashby</a>, and not (as some references
+claim) by a pair of computer scientists in 1954; the paper of theirs which is
+generally cited in support of this claim in fact refers to Ashby!  It had the
+misfortune to get wrapped up with <a href="systems-theory.html">general systems
+theory</a> in the 1960s, but was taken up by physicists and people working on
+complex systems in the 1970s and 1980s, which is when the real deluge began.
+When queried with the keyword <tt>self-organ*</tt>, <cite>Disertation
+Abstracts</cite> finds nothing before 1954, and only four total before 1970.
+There were 17 in the years 1971--1980; 126 in 1981--1990; and 593 in
+1991--2000.  A truly distressing number of these are in the social sciences.
+Some of them use the term in a perfectly legitimate way, e.g., "the
+self-organization of a miner's union".  (In fact, Raymond Aron speaks of ideas
+and interests "organizing themselves" in <cite>The Opium of the
+Intellectuals,</cite> the French original of which was published in 1955.  It
+would be interesting to know what the French phrase translated this way is,
+when it was introduced, and whether Aron might have run across Ashby or some
+other cyberneticist.)  Still, there's an immense quantity of fluff peddled
+under this label.  (I have mentioned only a few of the least offensive below.)
+
+<P><a href="soc.html">"Self-organized criticality"</a> is a rather different
+story, though I now encounter a fair number of physicists who infer the meaning
+of "self-organized" backwards from that term.
+
+<P><em>Self-organization in action:</em> some instances of <a
+href="evol-comp.html">evolutionary computation</a> and <a
+href="darwin-machines.html">Darwin Machines</a>; <a
+href="qwerty.html">qwerty</a>; <a href="cellular-automata.html">cellular
+automata</a> (some of them), <a href="dissipative-structures.html">dissipative
+structures</a>, and <a href="pattern-formation.html">pattern formation</a> in
+general; the so-called <a href="edge-of-chaos.html">edge of chaos</a>.
+Nest-building by social insects.  Flocking.
+
+<P>Many phase transitions look self-organizing (e.g., magnetization, crystal
+growth, and <a href="liquid-crystals.html">liquid crystal</a> phenomena) ---
+but are all of them?  (Of course, the transitions in the opposite direction
+would be self-<em>dis</em>organization, and all of them are or can be in
+thermodynamic equilibrium.)
+
+<P><em>Iffy.</em> <a href="turbulence.html">Turbulence</a>.  <a
+href="ecology.html">Ecosystems,</a> especially during succession.  "Financial
+euphoria" and other market behavior.  (Iffy phenomena are reasons to want a
+test for self-organization.)
+
+<P><strong>Addendum</strong>, 17 December 2007: I have just found an
+earlier (but apparently passing and incidental) use of "self-organizing":
+"The self-organisation of society depends on commonly diffused symbols evoking
+commonly diffused ideas, and at the same time indicating commonly
+understood action" --- A. N. Whitehead, <cite>Symbolism: Its Meaning and
+Effect</cite> (Macmillan, 1927), p. 76.
+
+<ul>See also:
+	<li><a href="adaptation.html">adaptation</a>
+	<li><a href="christopher-alexander.html">Christopher Alexander</a>
+	<li><a href="biological-order.html">biological order</a>
+	<li><a href="complexity.html">complexity theory</a>
+	<li><a href="complexity-measures.html">complexity measures</a>
+	<li><a href="computational-mechanics.html">computational mechanics</a>
+	<li><a href="cybernetics.html">cybernetics</a>
+	<li><a href="arch-design.html">design principles</a>
+	<li><a href="chaos.html">non-linear dynamics</a>
+	<li><a href="simon.html">Herbert Simon</a>
+	<li><a href="simulations.html">simulation and modelling</a>
+	<li><a href="stat-mech.html">statistical mechanics</a>
+	</ul>
+	
+
+<ul>Recommended, non-technical:
+	<li>Philip Ball, <cite>The Self-Made Tapestry: Pattern Formation in
+Nature</cite> [<a href="../reviews/self-made-tapestry/">Review: The Blind
+Snowflake-Maker</a>]
+	<li>David Griffeath, <a href="http://psoup.math.wisc.edu/">Primordial
+Soup Kitchen</a> [For the pictures]
+	<li><a href="john-holland.html">John Holland</a>, <cite>Emergence: From
+Chaos to Order</cite> [<a href="../reviews/holland-on-emergence/">Review: Game
+Rules, or, Emergence according to Holland, or, Confessions of a Creative
+Reductionist</a>]
+	<li>Steven Johnson, <cite>Emergence: The Connected Lives of Ants,
+Brains, Cities and Software</cite> [Unusually engaging popular book that's
+really about self-organization;]
+	<li>Chris Lucas, <a
+href="http://www.calresco.force9.co.uk/sos/sosfaq.htm">Self-Organization
+FAQ</a> [I don't agree with all of it, particularly the bits about <a
+href="reductionism.htm">reductionism</a> and <a
+href="emergent-properties.html">emergents</a>.]
+	<li>Heinz Pagels, <cite>The Dreams of Reason: The Computer and the Rise
+of the Sciences of Complexity</cite>
+	<li>Mitchel Resnick, <cite>Turtles, Termites and Traffic Jams:
+Explorations in Massively Parallel Microworlds</cite> [<a
+href="../reviews/turtles-termites-traffic-jams/">Review: Turtles Up the *</a>]
+	</ul>
+
+<ul>Recommended, technical:
+	<li><a href="http://arxiv.org/list/nlin.AO/recent">nlin.AO</a>,
+electronic preprints in adaptation and self-organizing systems; see also <a
+href="http://arxiv.org/list/cond-mat.stat-mech/recent">statistical
+mechanics</a>
+	<li><a href="http://www.santafe.edu/projects/CompMech/">Computational
+Mechanics Group</a> at <a href="http://www.santafe.edu/">SFI</a> [Disclaimer: I
+was a part of this research group from 1998 to 2002]
+	<li>J. Doyne Farmer, Alan Lapedes, Norman Packard and Burton Wendroff
+(eds.), <cite>Evolution, Games, and Learning: Models for Adaptation in Machines
+and Nature</cite> (a.k.a. <a href="https://www.sciencedirect.com/journal/physica-d-nonlinear-phenomena/vol/22/issue/1"><cite>Physica D</cite> <strong>22</strong> (1986)</a>.)
+	<li>David Griffeath, <a href="http://psoup.math.wisc.edu/">Primordial
+Soup Kitchen</a> [For the papers]
+	<li>Stuart Kauffman, <a href="https://doi.org/10.1093/oso/9780195079517.001.0001">The Origins of Order: Self-Organization and Selection in Evolution</cite></a>  [<a href="complexity.html#ooo"><cite>Brief comments</a>]
+	<li>Paul Krugman, <cite>The Self-Organizing Economy</cite> [<a
+href="../reviews/self-organizing-economy/">Review</a>]
+	<li><a href="http://homepages.feis.herts.ac.uk/~comqdp1/">Daniel
+Polani</a>, "Measuring Self-Organization via Observers", pp. 667--675 in
+W. Banzhaf et al. (eds.), <cite>Advances in Artificial Life, 7th European
+Conference (ECAL 2003)</cite> [This definition is actually very close to the
+one I advocate.]
+	<li>Max Rietkerk, Stefan C. Dekker, Peter C. de Ruiter and Johan van de
+Koppel, "Self-Organized Patchiness and Catastrophic Shifts in
+Ecosystems", <cite>Science</cite> <strong>305</strong> (2004): 1926--1929
+	<li>Satoshi Sawai, Peter A. Thomason and Edward C. Cox, "An
+autoregulatory circuit for long-range self-organization
+in <em>Dictyostelium</em> cell populations", <a
+href="https://doi.org/10.1038/nature03228"><cite>Nature</cite> <strong>433</strong>
+(2005): 323--326</a>
+	<li>M. G. Shats, H. Xia and H. Punzmann, "Self-organization in
+turbulence as a route to order in plasma and fluids", <a
+href="http://arxiv.org/abs/physics/0409074">physics/0409074</a>
+	<li>Jose G. Venegas, Tilo Winkler, Guido Musch, Marcos F. Vidal Melo,
+Dominick Layfield, Nora Tgavalekos, Alan J. Fischman, Ronald J. Callahan,
+Giacomo Bellani and R. Scott Harris, "Self-organized patchiness in asthma as a
+prelude to catastrophic shifts", <a
+href="https://doi.org/10.1038/nature03490"><cite>Nature</cite>
+<strong>434</strong> (2005): 777--782</a>
+	</ul>
+
+<ul>Recommended, historical sources:
+	<li>W. Ross Ashby, "Principles of the Self-Organizing Dynamic System", <cite>Journal
+of General Psychology</cite> (1947) <strong>37</strong>: 125--128 [Comments
+in my <a href="ashby.html#princip-self-org">notebook on Ashby</a>]
+	<li>B. Farley and W. Clark, "Simulation of self-organizing systems by digital computer", <a href="https://doi.org/10.1109/TIT.1954.1057468"><cite>Transactions of the IRE Professional Group on Information Theory</cite> <strong>4</strong> (1954): 76--84</a>
+	<li>Heinz Von Foerster and George W. Zopf, Jr. (eds.), <cite>Principles
+of Self-Organization</cite>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="../thesis/"><cite>Causal Architecture, Complexity and
+Self-Organization for Time Series and Cellular Automata</cite></a>
+[Ph.D. thesis, University of Wisconsin-Madison, 2001]
+	<li>CRS, Kristina Lisa Klinkner and Robert Haslinger, "Quantifying
+Self-Organization with Optimal Predictors", <cite>Physical Review
+Letters</cite> <strong>93</strong> (2004): 118701, <a
+href="http://arxiv.org/abs/nlin.AO/0409024">nlin.AO/0409024</a>
+	</ul>
+
+<ul>Disrecommended:
+	<li>Hermann Haken [Did good deeds by encouraging work in the area in
+the 1970s and early 1980s.  His books, however, have been repeating the same
+handful of ideas ever since, with no real applicability beyond the few examples
+he started with.  "Synergetics" is a truly awful name, too.]
+	<li>Wolfgang Krohn, G&uuml;nther K&uuml;ppers and Helga Nowotny (eds.),
+<cite>Selforganization: Portrait of a Scientific Revolution</cite> [The only
+available study of the history of the concept.  Not reliable, however,
+scientifically, historically or methodologically.]
+	<li>Humberto Maturana and Francisco Varela [I have read extensively in
+their works, starting with <cite>Autopoesis,</cite> without extracting a single
+<em>distinctive</em> insight or result of value.  I regret this, since everyone
+I know who's met them says they are very engaging, modest, and open people.]
+	<li><a href="prigogine.html">Ilya Prigogine</a> [Like Haken, encouraged
+people to work on these problems in the 1970s.  His own theories, however, are
+completely outmoded, and his philosophizing below even the usual standard for
+Nobel Prize winners.]
+	</ul>
+
+<ul>To read, historical:
+	<li>Max Hancock, "Spontaneity and Control: Friedrich Hayek, Stafford Beer, and the Principles of Self-Organization",
+<a href="https://doi.org/10.1017/S1479244324000076"><cite>Modern Intellectual History</cite> forthcoming (2024+)</a>
+	<li>Evelyn Fox Keller, "Organisms, Machines, and Thunderstorms: A History of Self-Organization"
+		<ol>
+		<li>"Part One", <a href="https://doi.org/10.1525/hsns.2008.38.1.45"><cite>Historical Studies in the Natural Sciences</cite> <strong>38</strong> (2008): 45--75</a> [<a href="http://hdl.handle.net/1721.1/50990">Ungated reprint</a>]
+		<li>"Part Two. Complexity, Emergence, and Stable Attractors",
+<a href="https://doi.org/10.1525/hsns.2009.39.1.1"><cite>Historical Studies in the Natural Sciences</cite> <strong>39</strong> (2009): 1--31</a> [<a href="http://hdl.handle.net/1721.1/50263">Ungated reprint</a>]
+		</ol>
+	<li>Jonathan Sheehan and Dror Harman, <a href="https://doi.org/10.7208/9780226233741"><cite>Invisible Hands: Self-Organization and the Eighteenth Century</cite></a>
+	</ul>
+
+<ul>To read, eventually:
+	<li>Don Anderson, <a
+href="http://www.mantleplumes.org/TopPages/SelfOrganisedTop.html">Plate
+tectonics as a far-from-equilibrium, self-organized system</a>
+	<li>Maarten C. Boerlijst, <cite>Selfstructuring: a Substrate for
+Evolution</cite> [Ph.D. thesis, Utrecht University, 1994]
+	<li>Eric Bonabeau, Guy Theraulaz, Jean-Louis Deneubourg, Serge Aron and
+Scott Camazine, "Self-Organization in Social Insects," SFI Working Paper
+97-04-032 = <cite>Trends in Ecology and Evolution</cite> <strong>12</strong>
+(1997): 188--193
+	<li>Eric Bonebeau, Guy Theraulazx and Francois Cogne, "The Design of
+Complex Architectures by Simple Agents," SFI Working Paper 98-01-005
+	<li>Sven Brueckner et al (eds.), <cite>Engineering Self-Organizing
+Systems</cite>
+	<li>Scott Camazine, Nigel R. Franks and Jean-Louis Deneubourg,
+<a href="https://doi.org/10.1515/9780691212920"><cite>Self-Organization in Biological Systems</cite></a>
+	<li>Gail A. Carpenter and Stephen Grossberg (eds.), <cite>Pattern
+Recognition by Self-Organizing Neural Networks</cite>
+	<li>Debashish Chowdhury, Katsuhiro Nishinari and Andreas
+Schadschneider, "Self-organized patterns and traffice flow in colonies of
+organisms: from bacteria and social insect to vertebrates", <a
+href="http://arxiv.org/abs/q-bio.PE/0401006">q-bio.PE/0401006</a>
+	<li>Seung-Bae Cools, Carlos Gershenson, and Bart D'Hooghe,
+"Self-organizing traffic lights: A realistic
+simulation", <a href="http://arxiv.org/abs/nlin.AO/0610040">nlin.AO/0610040</a>
+	<li>Rashimi Desai and Raymond Kapral, <a href="https://doi.org/10.1017/CBO9780511609725"><cite>Dynamics of Self-Organized and Self-Assembled Structures</cite></a>
+	<li>Peter Dittrich and Pietro Speroni di Fenizio, "Chemical
+organization theory: towards a theory of constructive dynamical systems", <a
+href="http://arxiv.org/abs/q-bio.MN/0501016">q-bio.MN/0501016</a>
+	<li>Peter G&aacute;cs, "Reliable Cellular Automata with
+Self-Organization," <a
+href="http://arxiv.org/abs/math.PR/0003117">math.PR/0003117</a>
+	<li>Carlos Gershenson
+		<ul>
+		<li>"A General Methodology for Designing Self-Organizing
+Systems", <a href="http://arxiv.org/abs/nlin.AO/0505009">nlin.AO/0505009</a>
+		<li>"Self-Organizing Traffic Lights", <a
+href="http://arxiv.org/abs/nlin.AO/0411066">nlin.AO/0411066</a>
+		</ul>
+	<li>G. Gregoire and H. Chate, "Onset of collective and cohesive
+motion", <a href="http://arxiv.org/abs/cond-mat/0401208">cond-mat/0401208</a>
+	<li>Robert L. Jack Michael F. Hagan and David Chandler,
+"Fluctuation-dissipation ratios in the dynamics of self-assembly",
+<a href="https://doi.org/10.1103/PhysRevE.76.021119"><cite>Physical Review
+E</cite> <strong>76</strong> (2007): 021119</a>
+	<li>Karin John and Markus B&auml;r, "Alternative mechanisms of
+structuring biomembranes: Self-assembly
+vs. self-organization", <a
+href="http://arxiv.org/abs/q-bio.CB/0506033">q-bio.CB/0506033</a> = <a
+href="https://doi.org/10%2E1103/PhysRevLett%2E95%2E198101"><cite>Physical
+Review Letters</cite> <strong>95</strong> (2005): 198101</a>
+	<li>William Jones and C. N. R. Rao (eds.), <cite>Supramolecular
+Organization and Materials Design</cite> ["Supramolecular chemistry deals with
+the design, synthesis, and study of molecular structures held together by
+non-covalent interactions. Structures of this type are ubiquitous in nature and
+are frequently used as blueprints for the design of synthetic equivalents. This
+reference demonstrates the seminal importance of supramolecular chemistry and
+self-organization in the design and synthesis of novel organic materials,
+inorganic materials, and biomaterials. With contributions from leading workers
+in the field, the book shows how the bottom-up approach of supramolecular
+chemistry can be used not only to synthesize new materials, but to operate
+specific molecular devices as well."]
+	<li>Pier Luigi Luisi, <a href="https://doi.org/10.1017/CBO9781316135990"><cite>The Emergence of Life: From Chemical Origins to Synthetic Biology</cite></a>
+	<li>Pedro M&aacute;rquez-Zacar&iacute;as, Andr&eacute;s Ortiz-Mu&ntilde;oz, Emma P. Bingham, "The Nature of Organization in Living Systems", <a href="http://arxiv.org/abs/2503.03950">arxiv:2503.03950</a>
+	<li>Jonathan H. McCoy, Will Brunner, Werner Pesch and Eberhard Bodenschatz, "Self-Organization of Topological Defects due to Applied Constraints",
+<a href="https://doi.org/10.1103/PhysRevLett.101.254102"><cite>Physical Review Letters</cite> <strong>101</strong> (2008): 254102</a>
+	<li>Roderick J. McIntosh, <a href="http://cambridge.org/0521012430"><cite>Ancient Middle Niger: Urbanism and the Self-Organizing Landscape</cite></a>
+	<li>Pierre-Yves Oudeyer, <a href="http://www.csl.sony.fr/~py/book.htm"><cite>Self-Organization in the Evolution of
+Speech</cite></a> [Thanks to Dr. Oudeyer for sending me a copy of this book]
+	<li>Ricard V. Sol&eacute; and Jordi Bascompte, <a href="https://doi.org/10.1515/9781400842933l"><cite>Self-Organization in Complex Ecosystems</cite></a>
+	<li>Ricard V. Sol&eacute;, Eric Bonebeau, Jordi Delgado, Pau
+Fern&aacute;ndez and Jesus Mar&iacute;n, "Pattern Formation and Optimization
+in Army Ant Raids," SFI Working Paper 99-10-074
+	<li>Quentin F. Stout, "Using Clerks in Parallel Processing",
+pp. 272--279 in <cite>Proceedings of the 23rd IEEE Symposium on Foundations of
+Computer Science</cite> (1982) [<em>Abstract</em>: "Some models of parallel
+computers consist of copies of a single finite state automaton connected
+together in a regular fashion. In such computers a self-organizing structure
+called <em>clerks</em> can be useful, enabling one to simulate a more powerful
+computer for which optimal algorithms are easier to design. The computation
+proceeds by having the cellular automata organize themselves into clerks, and
+then a stepwise simulation of the more powerful computer is performed. For a
+system of n automata, each clerk contains \Theta(log n) automata, so first they
+need to determine log(n), despite the fact that no single automata can count
+higher than a fixed
+number."  <a href="http://www.eecs.umich.edu/~qstout/abs/FOCS82.html">Link</a>]
+	<li>David J. T. Sumpter, <cite><a hef="https://doi.org/10.1515/9781400837106">Collective Animal Behavior</cite></a>
+	<li>Konrad Thurmer, Robert Q. Hwang and Norman C. Bartelt, "Surface
+Self-Organization Caused by Dislocation
+Networks", <a
+href="https://doi.org/10.1126/science.1120224"><cite>Science</cite> <strong>311</strong>
+(2006): 1272--1274</a>
+	<li>J. Scott Turner, <cite>The Tinkerer's Accomplice: How Design Emerges From Life Itself</cite>
+	<li>Alexandros G. Vanakaras and Demetri J. Photinos, "Molecular Theory
+of Dendritic Liquid Crystals: Self Organization and Phase Transitions", <a
+href="http://arxiv.org/abs/cond-mat/0501184">cond-mat/0501184</a>
+	<li>R. Vilela Mendes
+		<ul>
+		<li>"Conditional Exponents, Entropies and Measure of Dynamical
+Self-Organization," <a
+href="http://arxiv.org/abs/adap-org/9802001/">adap-org/9802001</a>
+		<li>"Characterizing Self-Organization and Coevolution by
+Ergodic Invaraints," <cite>Physica A</cite> <strong>276</strong> (2000):
+550--571
+		</ul>
+	</ul>
+
+<hr>
+
+Non-trivial edit dates: 10 March 2025; 25 November 2024; 17 December 2007; 24 November 2001; 28 September 2001; 30 May 2000; 7 July 1997
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/self-organization.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/self-organization.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

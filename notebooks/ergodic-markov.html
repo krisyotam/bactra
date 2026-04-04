@@ -1,0 +1,374 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Ergodic Theory of Markov and Related Processes</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Ergodic Theory of Markov and Related Processes</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 24 Sep 2025 09:18</i>
+<br><i><a href="faq.html#5.4">First version</a>: 20 August 2007, actual content added 1 May 2025</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\]
+
+<P>Yet Another Inadequate Placeholder of references.
+
+<P>--- Oh, OK, I'll take a stab at this.  Suppose we have a $k$ state Markov
+chain, with current state \( X_t \), and with transition matrix $\mathbf{p}$.  By an ancient convention,
+\( \mathbf{p}_{ij} \) is the probability of going from state $i$ to state $j$, 
+\( \mathbf{p}_{ij} = \Prob{X_{t+1}=j|X_t=i} \), so
+if $f$ is a length-$k$ vector of state probabilities at one time,
+\( f \mathbf{p} \) is the vector of state probabilities at the next time step, and \( f \mathbf{p}^t \) is the vector of state probabilities at time $t$.
+Let's <em>assume</em> that $\mathbf{p}$ has only a single connected component
+and is aperiodic, so we can go from every state to every other state and back again, and there are no periodicities to the possible <a href="recurrence-times.html">return times</a>.  Then we know that (i) the largest eigenvalue of $\mathbf{p}$, \( \lambda_1 \), is 1, and (ii) there is a unique all-positive left eigenvector going along with
+this eigenvalue, say \( v_1 \).  (That's the Frobenius-Perron theorem, or at any rate its
+application to this situation.)  We can scale this vector until its entries sum to 1.  Since they're non-negative and add up to 1, they're a possible probability distribution on the states of the chain.  Since \( v_1 \mathbf{p} = v_1 \), this
+distribution is invariant.
+
+<P>Now further assume that the linear-algebra gods are kind and the
+left eigenvectors of $\mathbf{p}$ \( v_1, v_2, \ldots v_k \), form a basis, so we can
+write
+\[
+f=\sum_{i=1}^{k}{c_i v_i}
+\]
+Now the dynamics under the Markov chain are simple:
+\[
+f \mathbf{p} = \sum_{i=1}^{k}{c_i v_i \mathbf{p}} = \sum_{i=1}^{k}{c_i v_i \lambda_i}
+\]
+and indeed
+\[
+f \mathbf{p}^t = \sum_{i=1}^{k}{c_i v_i \lambda_i^t}
+\]
+Since 1 is the largest eigenvalue, \( |\lambda_i| < 1 \) for \( i >1 \).  Thus every component of \( f \mathbf{p} \) which comes from the <em>other</em> eigenvectors is shrinking exponentially fast, and
+\[
+f \mathbf{p}^t \rightarrow c_1 v_1
+\]
+Since \( f \mathbf{p}^t \) must be a probability distribution, and so add up to 1, and since \( v_1 \) adds up to 1, we can conclude that \( c_1=1 \).  Thus
+\[
+f \mathbf{p}^t \rightarrow v_1
+\]
+
+<P>To sum up: starting from <em>any</em> initial distribution, the distribution
+of the Markov chain approaches the invariant distribution.  This holds
+in particular even if $f$ puts probability 1 on a particular state $x$:
+\[
+X_{t}|X_0=x \rightsquigarrow v_1
+\]
+This means that \( X_t \) becomes asymptotically independent of \( X_0 \) as $t\rightarrow\infty$.  But since there's nothing special about starting at time 0, that means that \( X_t \) and \( X_s \) become asymptotically independent as $|t-s| \rightarrow \infty$.
+
+<P>Now consider some real-valued function of the state \( h(X_t) \).  By the argument about, \( h(X_t) \) and \( h(X_s) \) will be asymptotically independent as $|t-s| \rightarrow \infty$.  In fact, one can show that the correlation between \( h(X_t) \) and \( h(X_s) \) will decay exponentially fast, with the exponent depending on the <em>second</em> eigenvalue $\lambda_2$.  (I'll write this out some other time,
+it's more linear algebra than this nap of my son's will allow.)  But now we invoke
+the <a href="http://bactra.org/weblog/668.html">world's simplest ergodic
+theorem</a> and conclude that $\frac{1}{n}\sum_{t=1}^{n}{h(X_t)}$ converges (in mean square) to the expected value of $h(X)$ under the distribution \( v_1 \).
+
+<P><em>The promised argument about exponential decay of correlations, done during another of my son's naps (14 August 2025)</em>:  Let's assume, for simplicity, that the chain starts in its invariant distribution, \( X_0 \sim v_1 \).  We're interested in the covariance, at lag $t$, between \( h(X_0) \) and \( h(X_t) \), let us say $\gamma(t)$:
+
+\[
+\gamma(t) \equiv \Expect{h(X_0) h(X_t)} - \Expect{h(X_0)} \Expect{h(X_t)}
+\]
+
+By stationarity, \( \Expect{h(X_0)} = \Expect{h(X_t)} = h(v_1) \), abusing (or
+extending) notation to denote the expected value of a function under a
+distribution over states.  So let's tackle the product term in the covariance, using the law of total expectation:
+\[
+\begin{eqnarray}
+\Expect{h(X_0) h(X_t)}  & = & \Expect{ \Expect{h(X_0) h(X_t)|X_0} }\\
+& = & \Expect{ h(X_0) \Expect{h(X_t)|X_0} }
+\end{eqnarray}
+\]
+As above, the distribution which puts probability 1 on the state \( x_0 \) can be expressed as a linear combination of the \( v_i \), with coefficients \( c_i(x_0) \), with \( c_1=1 \) always.  So
+\[
+\begin{eqnarray}
+\Expect{h(X_t)|X_0 = x_0} & = & \sum_{j=1}^{k}{h(j) \Prob{X_t=j|X_0=x_0}}\\
+& = & \sum_{j=1}^{k}{h(j) \sum_{i=1}^{k}{c_i(x_0) \lambda_i^t v_{ij}}}\\
+& = & \sum_{i=1}^{k}{ c_i(x_0) \lambda_i^t \sum_{j=1}^{k}{h(j) v_{ij}}}\\
+& = & \sum_{i=1}^{k}{ h(v_i) c_i(x_0) \lambda_i^t}\\
+& = & h(v_1) + \sum_{i=2}^{k}{h(v_i) c_i(X_0) \lambda_i^t}
+\end{eqnarray}
+\]
+exchanging the order of summation in the middle.  Substituting in,
+\[
+\begin{eqnarray}
+\Expect{h(X_0) h(X_t)} & = & h(v_1)\Expect{h(X_0)} + \Expect{h(X_0) \sum_{i=2}^{k}{h(v_i) c_i(X_0) \lambda_i^t}}\\
+& = & h(v_1)^2 + \sum_{i=2}^{k}{h(v_i) \Expect{h(X_0) c_i(X_0)} \lambda_i^t}\\
+\gamma(t) & = & \sum_{i=2}^{k}{h(v_i) \Expect{h(X_0) c_i(X_0)} \lambda_i^t}
+\end{eqnarray}
+\]
+remembering the definition of \( h(v_1) \), and interchanging (finite) sums and expectations.
+
+<P>Since \( |\lambda_i| < 1 \) for \( i > 1 \), each of the (finitely many) terms in the sum is going to zero exponentially in $t$.  In fact, for large $t$, the covariance must be at most \( O(\lambda_2^t) \), because all the other exponentials are that small or smaller.  Thus, as promised, the covariance of any function of the state decays to zero exponentially fast, with the exponent being controlled by the second-largest eigenvalue \( \lambda_2 \).
+
+<P>(What if we didn't start the chain in its invariant distribution, but said
+\( X_0 \sim \rho \neq v_1 \) instead?  Basically the same thing, but with
+more annoying terms to keep track of, and re-assure ourselves are exponentially
+small.  Express \( \rho = \sum_{i=1}^{k}{d_i v_i} \), where again \( d_1 = 1 \) to ensure proper normalization.  Re-doing the algebra above, we get \( \Expect{h(X_0)} = h(\rho) \), \( \Expect{h(X_t)} = h(v_1) + O(\lambda_2^t) \), and \( \Expect{h(X_0) h(X_t)} = h(\rho)  h(v_1) + O(\lambda_2^t) \), so, once again, everything's as promised.)
+
+<P>(I am pretty sure I had a different, more linear-algebraic argument in mind
+in May, but I forget what it was.)
+
+
+
+<ul>See also:
+	<li><a href="chains-with-complete-connections.html">Chains with Complete Connections</a>
+	<li><a href="deviation-inequalities.html">Deviation Inequalities</a>
+	<li><a href="ergodic-theory.html">Ergodic Theory</a>
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	<li><a href="markov.html">Markov and Hidden Markov Models</a>
+	<li><a href="mixing-and-weak-dependence.html">Mixing</a>
+	<li><a href="monte-carlo.html">Monte Carlo</a>
+	<li><a href="noneq-sm.html">Non-Equilibrium Statistical Mechanics</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>J. Doob, <a href="../weblog/algae-2006-02.html#doob"><cite>Stochastic Processes</cite></a>
+	<li>Shaul R. Foguel, <cite>The Ergodic Theory of Markov Processes</cite>
+	<li>Andrzej Lasota and Michael C. Mackey, <cite>Chaos, Fractals, and
+Noise: Stochastic Aspects of Dynamics</cite>
+	<li>Murray Rosenblatt, <cite>Markov Processes: Structure and Asymptotic
+Behavior</cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Pavel Chigansky and Ramon van Handel, "A complete solution to Blackwell's unique ergodicity problem for hidden Markov chains", <a href="http://projecteuclid.org/euclid.aoap/1287494562"><cite>Annals of
+Applied Probability</cite> <strong>20</strong> (2010): 2318--2345</a>
+	<li>Marius Iosifescu and Serban Grigorescu, <cite>Dependence with Complete Connections and Its Applications</cite> [Review: <a href="../reviews/complete-connections/">Memories Fading to Infinity</a>]
+	<li>Leonid (Aryeh) Kontorovich  [I really don't know why Leo bothered to take my <a href="http://www.stat.cmu.edu/~cshalizi/754/">class</a>]
+		<ul>
+		<li>"Obtaining Measure Concentration from Markov Contraction", <a href="http://arxiv.org/abs/0711.0987">arxiv:0711.0987</a>
+		<li>"Measure Concentration of Hidden Markov
+Processes", <a href="http://arxiv.org/abs/math.PR/0608064">math.PR/0608064</a>
+		</ul>
+	<li>Aryeh Kontorovich and Anthony Brockwell, "A Strong Law of Large Numbers for Strongly Mixing Processes", <a href="http://arxiv.org/abs/0807.4665">arxiv:0807.4665</a>
+	<li>Aryeh Kontorovich and Roi Weiss, "Uniform Chernoff and Dvoretzky-Kiefer-Wolfowitz-type inequalities for Markov chains and related processes", <a href="http://arxiv.org/abs/1207.4678">arxiv:1207.4678</a>
+	<li>Ioannis Kontoyiannis, L. A. Lastras-Montano and S. P. Meyn,
+"Relative Entropy and Exponential Deviation Bounds for General Markov Chains",
+ISIT 2005 [<a href="https://netfiles.uiuc.edu/meyn/www/spm_files/Papers_pdf/markovISIT05.pdf">PDF reprint</a> via Prof. Meyn]
+	<li>Mathieu Sinn, Bei Chen, "Central Limit Theorems for Conditional Markov Chains", <A href="http://jmlr.org/proceedings/papers/v31/sinn13a.html">AIStats 2013</a>
+	</ul>
+
+<ul>To read:
+	<li>Radoslaw Adamczak, Witold Bednorz, "Exponential Concentration Inequalities for Additive Functionals of Markov Chains", <a href="http://arxiv.org/abs/1201.3569">arxiv:1201.3569</a>
+	<li>Peter H. Baxendale, "Renewal theory and computable convergence
+rates for geometrically ergodic Markov chains",
+<a href="https://doi.org/10.1214/105051604000000710"><cite>Annals of
+Applied Probability</cite> <strong>15</strong> (2005): 700--738</a> = <a
+href="http://arxiv.org/abs/math.PR/0503515">math.PR/0503515</a>
+	<li>Itai Benjamini, Krzysztof Burdzy, Zhen-Qing Chen, "Shy couplings",
+<a href="http://arxiv.org/abs/math.PR/0509458">math.PR/0509458</a> ["We say
+that a coupling is ``shy'' if the processes never come closer than some
+(random) strictly positive distance from each other."]
+	<li>Gordon Blower and Francois Bolley, "Concentration inequalities on
+product spaces with applications to Markov processes", <a
+href="http://arxiv.org/abs/math.PR/0505536">math.PR/0505536</a>
+	<li>Anne-Severine Boudou, Pietro Caputo, Paolo Dai Pra and Gustavo
+Posta, "Spectral gap estimates for interacting particle systems via a Bakry
+&amp; Emery-type
+approach", <a href="http://arxiv.org/abs/math.PR/0505533">math.PR/0505533</a>
+["We develop a general technique, based on the Bakry-Emery approach, to
+estimate spectral gaps of a class of Markov operators. We apply this technique
+to various interacting particle systems."]
+	<li>Anton Bovier, Michael Eckhoff, Veronique Gayrard and Markus Klein,
+"Metastability and Small Eigenvalues in Markov Chains," <a
+href="http://arxiv.org/abs/cond-mat/0007343">cond-mat/0007343</a>
+	<li>Patrick Cattiaux, Djalil Chafai, Arnaud Guillin, "Central limit theorems for additive functionals of ergodic Markov diffusions processes", <a href="http://arxiv.org/abs/1104.2198">arxiv:1104.2198</a>
+	<li>Patrick Cattiaux and Arnaud Guillin, "Trends to Equilibrium in
+Total Variation
+Distance", <a href="http://arxiv.org/abs/math.PR/0703451">math.PR/0703451</a>
+	<li>Mu-Fa Chen
+		<ul>
+		<li><a href="http://www.springer.com/mathematics/probability/book/978-1-85233-868-8"><cite>Eigenvalues, Inequalities, and Ergodic
+Theory</cite></a>
+		<li>"Ergodic convergence rates of Markov
+processes--eigenvalues, inequalities and ergodic
+theory", <a href="http://arxiv.org/abs/math.PR/0304367">math.PR/0304367</a>
+		</ul>
+	<li>Xia
+Chen, <a href="http://www.ams.org/bookstore?fn=20&arg1=probability&item=MEMO-139-664"><cite>Limit
+Theorems for Functionals of Ergodic Markov Chains with General State
+Space</cite></a>
+	<li>Robert Cogburn, "The central limit theorem for Markov processes",
+<a href="http://projecteuclid.org/euclid.bsmsp/1200514234"><cite>Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 2, pp. 485-512</a>
+	<li>G. B. DiMasi and L. Stettner, "Ergodicity of hidden Markov models",
+<a href="https://doi.org/10.1007/s00498-005-0153-8"><cite>Mathematics of
+Control, Signals, and Systems</cite> <strong>17</strong> (2005): 269--296</a>
+	<li>R. Douc, E. Moulines, and Jeffrey S. Rosenthal, "Quantitative
+bounds on convergence of time-inhomogeneous Markov chains", <a
+href="https://doi.org/10.1214/105051604000000620"><cite>Annals of Applied
+Probability</cite> <strong>14</strong> (2004): 1643--1665</a> = <a
+href="http://arxiv.org/abs/math.PR/0403532">math.PR/0403532</a>
+	<li>Cyrille Dubarry and Sylvain Le Corff, "Non-asymptotic deviation inequalities for smoothed additive functionals in nonlinear state-space models", 
+<a href="https://doi.org/10.3150/12-BEJ450"><cite>Bernoulli</cite> <strong>19</strong> (2013): 2222--2249</a>
+	<li>D&eacute;borah Ferr&eacute;, Lo&iuml;c Herv&eacute;, James Ledoux, "Limit theorems for stationary Markov processes with L2-spectral gap",
+<a href="https://doi.org/10.1214/11-AIHP413"><cite>Annales de l'Institut Henri Poincar&eacute;, Probabilités et Statistiques</cite> <strong>48</strong> (2012): 396--423</a>,
+<a href="http://arxiv.org/abs/1201.4579">arxiv:1201.4579</a>
+	<li>Steven R. Finch, "Another Look at AR(1)", <a href="http://arxiv.org/abs/0710.5419">arxiv:0710.5419</a> [Central limit theorems and exponential growth]
+	<li>Nicolas Fournier, Arnaud Guillin, "On the rate of convergence in Wasserstein distance of the empirical measure", <a href="http://arxiv.org/abs/1312.2128">arxiv:1312.2128</a>
+	<li>Leonid Galtchouk, Serguei Pergamenchtchikov, "Geometric ergodicity for families of homogeneous Markov chains", <a href="http://arxiv.org/abs/1002.2341">arxiv:1002.2341</a>
+	<li>Steven T. Garren and Richard L. Smith, "Estimating the second largest eigenvalue of a Markov transition matrix", <a href="http://projecteuclid.org/euclid.bj/1081788027"><cite>Bernoulli</cite>
+<strong>6</strong> (2000): 215--242</a>
+	<li>Arnaud Guillin, Ald&eacute;ric Joulin, "Measure concentration through non-Lipschitz observables and functional inequalities", <a href="http://arxiv.org/abs/1202.2341">arxiv:1202.2341</a>
+	<li>Olle H&auml;ggstr&ouml;m, "On the central limit theorem for
+geometrically ergodic Markov chains", <a
+href="https://doi.org/10.1007/s00440-004-0390-7"><cite>Probability Theory and
+Related Fields</cite> <strong>132</strong> (2005): 74--82</a>
+	<li>Stefano Isola
+		<ul>
+		<li>"On the rate of convergence to equilibrium for
+countable ergodic Markov
+chains", <a href="http://arxiv.org/abs/math.PR/0308018">math.PR/0308018</a>
+["Using elementary methods, we prove that for a countable Markov chain $P$ of
+ergodic degree $d > 0$ the rate of convergence towards the stationary
+distribution is subgeometric of order $n^{-d}$, provided the initial
+distribution satisfies certain conditions of asymptotic decay. ... Explicit
+conditions allowing to obtain the actual asymptotics for the rate of
+convergence are also discussed."]
+		<li>"On systems with finite ergodic
+degree", <a href="http://arxiv.org/abs/math.DS/0308019">math.DS/0308019</a>
+		</ul>
+	<li>Milton Jara, Tomasz Komorowski and Stefano Olla,
+"Limit theorems for additive functionals of a Markov chain", <a href="http://arxiv.org/abs/0809.0177">arxiv:0809.0177</a> [Convergence to alpha-stable
+distributions]
+	<li>Minjun Kim and Jinsu Kim, "A Path Method for Non-exponential Ergodicity of Markov Chains and Its Application for Chemical Reaction Systems",
+<a href="https://doi.org/10.1007/s10955-025-03453-6"><cite>Journal of Statistical Physics</cite> <strong>192</strong> (2025): 74</a>
+	<li>Tomasz Komorowski, Szymon Peszat, Tomasz Szarek, "On ergodicity of some Markov processes", <cite>Annals of Probability</cite> <strong>38</strong> (2010): 1401--1443, <a href="http://arxiv.org/abs/0810.4609">arxiv:0810.4609</a>
+	<li>Tomasz Komorowski, Anna Walczuk, "Central limit theorem for Markov processes with spectral gap in Wasserstein metric", <a href="http://arxiv.org/abs/1102.1842">arxiv:1102.1842</a>
+	<li>I. Kontoyiannis and S. P. Meyn, "Geometric ergodicity and the spectral gap of non-reversible Markov chains", <a href="https://doi.org/10.1007/s00440-011-0373-4"><cite>Probability Theory and Related Fields</cite> <strong>154</strong> (2012): 327--339</a>
+	<li>Krzysztof Latuszynski, Blazej Miasojedow, Wojciech Niemiro, "Nonasymptotic bounds on the estimation error of MCMC algorithms", <a href="https://doi.org/10.3150/12-BEJ442"><cite>Bernoulli</cite> <strong>19</strong> (2013): 2033--2066</a>,
+<a href="http://arxiv.org/abs/1106.4739">arxiv:1106.4739</a>
+	<li>Andreas Nordvall Lageras and Orjan Stenflo, "Central limit theorems
+for contractive Markov chains", <a
+href="https://doi.org/10.1088/0951-7715/18/5/005"><cite>Nonlinearity</cite>
+<Strong>18</strong> (2005): 1955--1965</a>
+	<li>Martial Longla, Magda Peligrad, "Some Aspects of Modeling Dependence in Copula-based Markov chains", <a href="http://arxiv.org/abs/1107.1794">arxiv:1107.1794</a>
+	<li>Neal Madras and Dana Randall, "Markov chain decomposition
+for convergence rate analysis", <cite>Annals of Applied Probability</cite>
+<strong>12</strong> (2002): 581--606
+	<li>Neal Madras and Deniz Sezer, "Quantitative bounds for Markov chain convergence: Wasserstein and total variation distances", <a href="http://projecteuclid.org/euclid.bj/1281099888"><cite>Bernoulli</cite> <strong>16</strong> (2010): 882--908</a>, <a href="http://arxiv.org/abs/1102.5245">arxiv:1102.5245</a>
+	<li>Sean P. Meyn and Richard L. Tweedie, <cite>Markov Chains and
+Stochastic Stability</cite>
+[<a href="http://decision.csl.uiuc.edu/~meyn/pages/book.html">Full text of the
+first edition free online</a>, courtesy of Prof.  Meyn.]
+	<li>Blazej Miasojedow, "Hoeffding's inequalities for geometrically ergodic Markov chains on general state space", <a href="http://arxiv.org/abs/1201.2265">arxiv:1201.2265</a>
+	<li>F. Rassoul-Agha and T. Seppalainen, "An Almost Sure Invariance
+Principle for Additive Functionals of Markov Chains", <a
+href="http://arxiv.org/abs/math.PR/0411603">math.PR/0411603</a>
+	<li>Frank Redig, Florian V&ouml;llering, "Concentration of Additive Functionals for Markov Processes and Applications to Interacting Particle Systems", <a href="http://arxiv.org/abs/1003.0006">arxiv:1003.0006</a>
+	<li>Sunder Sethuraman and S. R. S. Varadhan, "A martingale proof of
+Dobrushin's theorem for non-homogeneous Markov chains", <a
+href="http://arxiv.org/abs/math.PR/0404231">math.PR/0404231</a> [As you know,
+Bob, Dobrushin's theorem is a central limit theorem for Markov chains]
+	<li>Wojciech Slomczynski, <cite>Dynamical Entropy, Markov Operators, and
+Iterated Function Systems</cite> [Many thanks to Dr. Slomczynski for sending a
+copy of his work]
+	<li>Xin Thomson Tong, Ramon van Handel, "Ergodicity and stability of the conditional distributions of nondegenerate Markov chains",
+<a href="https://doi.org/10.1214/11-AAP800"><cite>Annals of Applied Probability</cite> <strong>22</strong> (2012): 1495--1540</a>, <a href="http://arxiv.org/abs/1101.1822">arxiv:1101.1822</a>
+	<li>Feng-Yu Wang, "Coupling and Applications", <a href="http://arxiv.org/abs/1012.5687">arxiv:1012.5687</a> ["self-contained account for coupling arguments and applications in the context of Markov processes"]
+	<li>Ivan Werner [The sequence of papers on contractive Markov systems
+look interesting, but I keep not finding the time to read them...]
+		<ul>
+		<li>"Contractive Markov Systems", <a
+href="https://doi.org/10.1112/S0024610704006088"><cite>Journal of the London
+Mathematical Society</cite> <strong>71</strong> (2005): 236--258</a>
+		<li>"Contractive Markov systems II", <a
+href="http://arxiv.org/abs/math.PR/0503633">math.PR/0503633</a>
+		<li>"Fundamental Markov
+systems", <a href="http://arxiv.org/abs/math.PR/0509120">math.PR/0509120</a>
+		<li>"The generalized Markov measure as an equilibrium
+state", <a href="http://arxiv.org/abs/math.DS/0503644">math.DS/0503644</a> = <a
+href="https://doi.org/10.1088/0951-7715/18/5/019"><cite>Nonlinearity</cite> <strong>18</strong>
+(2005): 2261--2274</a>
+		<li>"Kolmogorov-Sinai entropy of a generalized Markov
+shift", <a href="http://arxiv.org/abs/math.DS/0502389">math.DS/0502389</a>
+		<li>"On coding by Feller contractive Markov systems", <a
+href="http://arxiv.org/abs/math.DS/0506476">math.DS/0506476</a>
+		<li>"A necessary condition for the uniqueness of the stationary
+state of a Markov system", <a
+href="http://arxiv.org/abs/math.PR/0508054">math.PR/0508054</a>
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/ergodic-markov.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/ergodic-markov.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

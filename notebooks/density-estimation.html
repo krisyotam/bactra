@@ -1,0 +1,245 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Density Estimation</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Density Estimation</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 17 Sep 2025 08:57</i>
+<br><i><a href="faq.html#5.4">First version</a>: 5 October 2010</i>
+
+<hr>
+
+<P>
+
+
+<P>Two topics of particular interest: estimating <em>conditional</em>
+densities, and estimating the densities of short subsequences from
+<a href="time-series.html">time series</a>.
+
+<ul>See also:
+	<li><a href="density-estimation-on-graphs.html">Density Estimation on
+Graphical Models</a>
+	<li><a href="exponential-families.html">Exponential Families</a>
+	<li><a href="generative-diffusion-models.html">Generative Diffusion Models</a>
+	<li><a href="independence-and-dependence.html">Independence Tests
+and Dependence Measures</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="mixture-models.html">Mixture Models</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+<ul>Recommended, bigger picture:
+	<li>Luc Devorye and Gabor Lugosi, <a href="../weblog/algae-2009-11.html#combinatorial-methods"><cite>Combinatorial Methods in Density
+Estimation</cite></a>
+	<li>Peter Hall, Jeff Racine and Qi Li, "Cross-Validation and the Estimation of Conditional Probability Densities", <cite>Journal of the American Statistical Association</cite> <strong>99</strong> (2004): 1015--1026 [<a href="http://www.ssc.wisc.edu/~bhansen/workshop/QiLi.pdf">PDF</a>]
+	<li>Jeffrey S. Racine, "Nonparametric Econometrics: A Primer",
+<a href="https://doi.org/10.1561/0800000009"><cite>Foundations and Trends in Econometrics</cite>
+<strong>3</strong> (2008): 1--88</a> [Good primer of nonparametric techniques
+for regression, density estimation and hypothesis testing; next to no economic
+content (except for examples).  Presumes reasonable familiarity with parametric
+statistics.  <a href="http://socserv.mcmaster.ca/racine/ECO0301.pdf">PDF
+reprint</a>]
+	<li>Jeffrey S. Simonoff, <cite>Smoothing Methods in Statistics</cite>
+	<li><a href="http://www.stat.cmu.edu/~larry/">Larry Wasserman</a>
+		<ul>
+		<li><cite>All of Statistics</cite>
+		<li><cite>All of Nonparametric Statistics</cite>
+		</ul>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Andrew R. Barron and Chyong-Hwa Sheu, "Approximation of Density
+Functions by Sequences of Exponential Families", <a href="https:/doi.org/10.1214/aos/1176348252"><cite>Annals of Statistics</cite> <strong>19</strong> (1991): 1347--1369</a>
+	<li>Giulio Biroli and Marc M&eacute;zard, "Kernel Density Estimators in Large Dimensions", <a name="biroli-mezard-2024" href="http://arxiv.org/abs/2408.05807">arxiv:2408.05807</a> [Dep't. of "<a href="spin-glasses.html">of course it's really a spin glass</a>".  More exactly: for large enough bandwidths and rich enough sample sizes (relative to the dimension), there are lots of sample points near any place where we're evaluating the density and a central limit theorem holds.  Below that point, as the bandwidth shrinks or we have fewer samples, things start to look spin-glass-y, with weird large fluctuations.  And below <em>that</em>, every density estimate is basically driven a few, often just one, sample points.]
+	<li>Susan M. Buchman, Ann B. Lee, Chad M. Schafer, "High-Dimensional Density Estimation via SCA: An Example in the Modelling of Hurricane Tracks", <a href="http://arxiv.org/abs/0907.0199">arxiv:0907.0199</a>
+	<li>Bruce E. Hansen
+		<ul>
+		<li>"Nonparametric Conditional Density
+Estimation" [<a href="http://www.ssc.wisc.edu/~bhansen/papers/ncde.pdf">PDF preprint</a>, 2004]
+		<li>"Nonparametric Estimation of Smooth Conditional Distributions" [<a href="http://www.ssc.wisc.edu/~bhansen/papers/cdf.html">Preprint</a>]
+		</ul>
+	<li>Dirk Husmeier, <a href="https://doi.org/10.1007/978-1-4471-0847-4"><cite>Neural Networks for Conditional Probability Estimation: Forecasting Beyond Point Predictions</cite></a>
+	<li>Rafael Izbicki, <cite>A Spectral Series Approach to High-Dimensional Nonparametric Inference</cite> [Ph.D. thesis, CMU statistics department, 2014]
+	<li>Rafael Izbicki, Ann Lee, Chad Schafer, "High-Dimensional Density Ratio Estimation with Extensions to Approximate Likelihood Computation",
+<a href="http://jmlr.org/proceedings/papers/v33/izbicki14.html">AISTATS 2014: 420--429</a>
+	<li>Daniel McDonald, "Minimax Density Estimation for Growing Dimension", <a href="https://proceedings.mlr.press/v54/mcdonald17a.html"><cite>AIStats 2017</cite> 194--203</a>
+	<li>Abdelkader Mokkadem, Mariane Pelletier, Yousri Slaoui, "The stochastic approximation method for the estimation of a multivariate probability density", <a href="http://arxiv.org/abs/0807.2960">arxiv:0807.2960</a>
+	<li>Alessandro Rinaldo, Aarti Singh, Rebecca Nugent, Larry Wasserman, "Stability of Density-Based Clustering", <a href="http://arxiv.org/abs/1011.2771">arxiv:1011.2771</a>
+	<li>Makoto Yamada, Taiji Suzuki, Takafumi Kanamori, Hirotaka Hachiya,
+Masashi Sugiyama, "Relative Density-Ratio Estimation for Robust Distribution Comparison",
+<a href="https://doi.org/10.1162/NECO_a_00442"><cite>Neural Computation</cite> <strong>25</strong> (2013): 1324--1370</a> [This is <em>not</em> the relative density between \( p \) and \( q \) in the Handcock-Morris sense, just the ratio between \( p \) and \( ap+(1-a)q \), for adjustable \( a \).  (This is to keep the density ratio from going to infinity anywhere.)  The thing seems a bit hackish, but still worth considering...]
+	<li>Lin Yuan, Sergey Kirshner, Robert Givan, "Estimating Densities with Non-Parametric Exponential Families", <a href="http://arxiv.org/abs/1206.5036">arxiv:1206.5036</a>
+	<li>Yan Zheng, Jeffrey Jestes, Jeff M. Phillips, Feifei Li, "Quality and efficiency for kernel density estimates in large data", <a href="https://doi.org/10.1145/2463676.2465319">pp. 433--444 of <cite>SIGMOD '13: Proceedings of the 2013 ACM SIGMOD International Conference on Management of Data</cite></a> [<a href="https://users.cs.utah.edu/~lifeifei/papers/kernelsigmod13.pdf">Reprint via Dr. Li</a>]
+	<li>Victoria Zinde-Walsh, "Nonparametric functionals as generalized functions", <a href="http://arxiv.org/abs/1303.1435">arxiv:1303.1435</a>
+	</ul>
+
+<ul>Recommended, of historical interest:
+	<li>Emanuel Parzen, "On Estimation of a Probability Density Function and Mode", <a href="https://doi.org/10.1214/aoms/1177704472"><cite>Annals of Mathematical Statistics</cite> <strong>33</strong> (1962): 1065--1076</a>
+	<li>Murray Rosenblatt, "Remarks on Some Nonparametric Estimates of a Density Function", <a href="https://doi.org/10.1214/aoms/1177728190"><cite>Annals of Mathematical Statistics</cite> <strong>27</strong> (1956): 832--837</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>The lecture on density estimation in my <a href="http://www.stat.cmu.edu/~cshalizi/uADA/">advanced data analysis class notes</a>
+	</ul>
+
+<ul>To read:
+	<li>Ethan Anderes, Marc Coram, "A general spline representation for nonparametric and semiparametric density estimates using diffeomorphisms", <a href="http://arxiv.org/abs/1205.5314">arxiv:1205.5314</a>
+	<li>Alain Berlinet, G&eacute;rard Biau and Laurent Rouvi&egrave;re,
+"Optimal L1 Bandwidth selection for variable kernel density estimates",
+<a href="https://doi.org/10.1016/j.spl.2005.04.036"><cite>Statistics and
+Probability Letters</cite> <strong>74</strong> (2005): 116--128</a> ["[O]ne can
+improve performance of kernel density estimates by varying the bandwidth with
+the location and/or the sample data at hand. Our interest in this paper is in
+the data-based selection of a variable bandwidth...  an automatic selection
+procedure inspired by the combinatorial tools developed in Devroye and
+Lugosi... the expected L1 error of the corresponding selected estimate is up to
+a given constant multiple of the best possible error plus an additive term
+which tends to zero under mild assumptions"]
+	<li>Blair Bilodeau, Dylan J. Foster, Daniel M. Roy, "Minimax rates for conditional density estimation via empirical entropy", <a href="https://doi.org/10.1214/23-AOS2270"><cite>Annals of Statistics</cite> <strong>51</strong> (2023): 762--790</a>, <a href="http://arxiv.org/abs/2109.10461">arxiv:2109.10461</a>
+	<li>Z. I. Botev, J. F. Grotowski, and D. P. Kroese, "Kernel density estimation via diffusion", <a href="http://projecteuclid.org/euclid.aos/1281964340"><cite>Annals of Statistics</cite> <strong>38</strong> (2010): 2916--2957</a>
+	<li>Blair Bilodeau, Dylan J. Foster, Daniel M. Roy, "Minimax rates for conditional density estimation via empirical entropy", <a href="https://doi.org/10.1214/23-AOS2270"><cite>Annals of Statistics</cite> <strong>51</strong> (2023): 762--790</a>, <a href="http://arxiv.org/abs/2109.10461">arxiv:2109.10461</a>
+	<li>Serge Cohen, Erwan Le Pennec, "Conditional Density Estimation by Penalized Likelihood Model Selection", <a href="http://arxiv.org/abs/1103.2021">arxiv:1103.2021</a>
+	<li>Tilman M. Davies, Martin L. Hazelton, Jonathan. C Marshall, "sparr: Analyzing Spatial Relative Risk Using Fixed and Adaptive Kernel Density Estimation in R", <a href="http://www.jstatsoft.org/v39/i01"><cite>Journal of Statistical Software</cite> <strong>39:1</strong> (2011)</a>
+	<li>Sam Efromovich
+		<ul>
+		<li>"Distribution estimation for biased data",
+<a href="https://doi.org/10.1016/S0378-3758(03)00202-7"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>124</strong> (2004):
+1--43</a>
+		<li>"Conditional density estimation in a regression
+setting", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2504--2535, <a href="http://arxiv.org/abs/0803.2984">arxiv:0803.2984</a>
+		<li>"Dimension Reduction and Adaptation in Conditional Density
+Estimation", <a href="https://doi.org/10.1198/jasa.2010.tm09426"><cite>Journal
+of the American Statistical Association</cite> <strong>105</strong> (2010):
+761--774</a>
+		</ul>
+	<li>Bradley Efron and Robert Tibshirani, "Using Specially Designed Exponential Families for Density Estimation", <a href="http://projecteuclid.org/euclid.aos/1032181161"><cite>Annals of Statistics</cite>
+<strong>24</strong> (1996): 2431--2461</a>
+	<li>Michael Feindt, "A Neural Bayesian Estimator for Conditional
+Probability Densities", <a
+href="http://arxiv.org/abs/physics/0402093">physics/0402093</a>
+	<li>Evarist Gin&eacute; and Hailin Sang, "Uniform asymptotics for kernel density estimators with variable bandwidths", <a href="http://arxiv.org/abs/1007.4350">arxiv:1007.4350</a>
+	<li>Evarist Gin&eacute; and Richard Nickl
+		<ul>
+		<li>"Adaptive estimation of a distribution function and its density in sup-norm loss by wavelet and spline projections", <a href="http://projecteuclid.org/euclid.bj/1290092899"><cite>Bernoulli</cite> <strong>16</strong> (2010): 1137--1163</a>, <a href="http://arxiv.org/abs/0805.1404">arxiv:0805.1404</a>
+		<li>"Uniform limit theorems for
+wavelet density estimators", <a href="http://arxiv.org/abs/0805.1406">arxiv:0805.1406</a> = <cite>Annals of Probability</cite> <strong>37</strong> (2009):
+1605--1646
+		<li>"Confidence bands in density estimation",
+<a href="http://projecteuclid.org/euclid.aos/1266586625"><cite>Annals of Statistics</cite> <strong>38</strong> (2010):
+1122--1170</a>
+		</ul>
+	<li>David Haussler, Manfred Opper, "Mutual information, metric entropy and cumulative relative entropy risk",
+<a href="https://doi.org/10.1214/aos/1030741081"><cite>Annals of Statistics</cite> <strong>25</strong> (1997): 2451--2492</a>
+	<li>Nima S. Hejazi, Mark J. van der Laan and David Benkeser, "haldensify: Highly adaptive lasso conditional density estimation in R", <a href="https://doi.org/10.21105/joss.04522"><cite>Journal of Open Source Software</cite> <strong>7</strong> (2022): 4522</a>
+	<li>Han Liu, John Lafferty and Larry Wasserman, "Tree
+Density Estimation", <a href="http://arxiv.org/abs/1001.1557">arxiv:1001.1557</a>
+	<li>Han Liu, Min Xu, Haijie Gu, Anupam Gupta, John Lafferty, Larry Wasserman, "Forest Density Estimation", <a href="http://jmlr.csail.mit.edu/papers/v12/liu11a.html"><cite>Journal of Machine
+Learning Research</cite> <strong>12</strong> (2011): 907--951</a>
+	<li>Yanyuan Ma, Jeffrey D. Hart and Raymond J. Carroll, "Density Estimation in Several Populations With Uncertain Population Membership", <a href="https://doi.org/10.1198/jasa.2011.tm10798"><cite>Journal of the American Statistical Association</cite> <strong>106</strong> (2011): 1180--1192</a>
+	<li>Reason Lesego Machete, "Early Warning with Calibrated and Sharper Probabilistic Forecasts", <a href="http://arxiv.org/abs/1112.6390">arxiv:1112.6390</a>
+	<li>Brendan P. M. McCabe, Gael M. Martin, David Harris, "Efficient probabilistic forecasts for counts", <a href="https://doi.org/10.1111/j.1467-9868.2010.00762.x"><cite>Journal
+of the Royal Statistical Society</cite> B <strong>73</strong> (2011): 253--272</a>
+	<li>Andrew B. Nobel, Gusztav Morvai, Sanjeev R. Kulkarni, "Density estimation from an individual numerical sequence", <cite>IEEE Transactions on
+Information Theory</cite> <strong>44</strong> (1998): 537--541, <a href="http://arxiv.org/abs/0710.2500">arxiv:0710.2500</a>
+	<li>Andriy Norets, "Approximation of conditional densities by smooth mixtures of regressions", <cite>Annals of Statistics</cite> <strong>38</strong>
+(2010): 1733--1766</a>, <a href="http://arxiv.org/abs/1010.0581">arxiv:1010.0581</a>
+	<li>Michael Nussbaum, "Asymptotic Equivalence of Density Estimation and
+Gaussian White Noise", <a href="http://projecteuclid.org/euclid.aos/1032181160"><cite>Annals of Statistics</cite> <strong>24</strong>
+(1996): 2399--2430</a>
+	<li>Seonjo Park and Panos M. Pardalos, "Deep data density estimation through Donsker-Varadhan representation", <a href="https://doi.org/10.1007/s10472-024-09943-9"><cite>Annals of Mathematics and Artificial Intelligence</cite> <strong>93</strong> (2025): 7--17</a> [Honestly, this looks weird, but possible cool]
+	<li>Alessandro Rinaldo and Larry Wasserman, "Generalized Density
+Clustering", <cite>Annals of Statistics</cite> <strong>38</strong>
+(2010): 2678--2722, <a href="http://arxiv.org/abs/0907.3454">arxiv:0907.3454</a>
+	<li>Olga Y. Savchuk, Jeffrey D. Hart, and Simon J. Sheather, "Indirect
+Cross-Validation for Density
+Estimation", <a href="https://doi.org/10.1198/jasa.2010.tm08532"><cite>Journal
+of the American Statistical Association</cite> <strong>105</strong> (2010):
+415--423</a>
+	<li>Bharath Sriperumbudur, Kenji Fukumizu, Arthur Gretton, Aapo Hyv\"{a}rinen, Revant Kumar, "Density Estimation in Infinite Dimensional Exponential Families", <a href="http://www.jmlr.org/papers/v18/16-011.html"><cite>Journal of Machine Learning Research</cite> <strong>18:57</strong> (2017): 1--59</a>
+	<li>Yuefeng Wu, Subhashis Ghosal, "Kullback Leibler property of kernel mixture priors in Bayesian density estimation", <a href="https://doi.org/10.1214/07-EJS130"><cite>Electronic Journal
+of Statistics</cite> <strong>2</strong> (2008): 298--331</a>, <a href="http://arxiv.org/abs/0710.2746">arxiv:0710.2746</a>
+	<li>Bin Yu, "Density Estimation in the $L^{\infty}$ Norm for Dependent Data with Applications to the Gibbs Sampler", <a href="https://doi.org/10.1214/aos/1176349146"><cite>Annals of Statistics</cite>
+<strong>21</strong> (1993): 711--735</a>
+	<li>Adriano Zanin Zambom, Ronaldo Dias, "A Review of Kernel Density Estimation with Applications to Econometrics", <a href="http://arxiv.org/abs/1212.2812">arxiv:1212.2812</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/density-estimation.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/density-estimation.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

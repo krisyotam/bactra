@@ -1,0 +1,267 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Homophily and Influence in Social Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Homophily and Influence in Social Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>See <a href="../weblog/656.html">this post</a> for an explanation of what
+this means, and the last section of my paper with Andrew Thomas (link below)
+for the technical/methodological questions which most interest me in this area.
+
+<P>I am, of course, convinced that social influence happens.  (I'm convinced
+I've <em>been</em> influenced.)  I am also convinced that most
+social-scientific studies of such questions provide us with no information
+whatsoever.  (In a more charitable mood, I might allow that they are
+"suggestive".)  This is not a comfortable straddle.
+
+<P><em>Query</em>: to what extent do the same problems show up when looking
+at other sorts of networks, say of neurons, or of gene regulatory elements?
+
+<P>Somewhat arbitrarily, I have put references on defining causal effects and
+counter-factuals under <a href="network-experiments.html">experiments on social
+networks</a>.
+
+<ul>See also:
+	<li><a href="network-data-analysis.html">Analysis of Network Data</a>
+	<li><a href="causal-inference.html">Causal Inference</a>
+	<li><a href="network-experiments.html">Experiments on Social Networks</a>
+	<li><a href="social-contagion.html">Social Contagion</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Elizabeth L. Ogburn, "Challenges to estimating contagion effects from observational data", <a href="http://arxiv.org/abs/1706.08440">arxiv:1706.08440</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Aris Anagnostopoulos, Ravi Kumar and Mohammad Mahdian, "Influence
+and Correlation in Social Networks", in <cite>KDD 2008</cite> [Thanks
+to Dr. Madian for a preprint]
+	<li>Sinan Aral, Lev Muchnik and Arun Sundararajan, "Distinguishing
+influence-based contagion from homophily-driven diffusion in dynamic
+networks", <a href="http://dx.doi.org/10.1073/pnas.0908800106"><citE>Proceedings of the National Academy of Sciences</cite> (USA) <strong>106</strong>
+(2009): 21544--21549</a>
+	<li>Sumit Basu, Tanzeem Choudhury, Brian Clarkson and Alex (Sandy)
+Pentland, "Learning Human Interactions with the Influence
+Model", <a
+href="http://alumni.media.mit.edu/~sbasu/papers/InfluenceModel_TR_539.pdf">Media
+Lab Vision and Modeling Technical Report 539 (June 2001)</a> [This is an
+interesting but rather special model for social influence: basically, one fits
+a model of pairwise influence for each dyad, and then predicts the behavior of
+a given individual by taking a weighted sum of the predictions of those models.
+So one needs to learn the pairwise model parameters and the prediction weights.
+Not at all obvious how to do specification testing in this framework...  Thanks
+to Gustavo Lacerda and Kevin Murphy for the pointer]
+	<li>Jake Bowers, Mark Frederickson, Costas Panagopoulos,
+"Reasoning about Interference Between Units: A General Framework",
+<a href="http://arxiv.org/abs/1208.0366">arxiv:1208.0366</a>
+	<li>Damon Centola, "An Experimental Study of Homophily in the Adoption of Health Behavior", <a href="http://dx.doi.org/10.1126/science.1207055"><cite>Science</cite>
+<strong>334</strong> (2011): 1269--1272</a>
+	<li>Stephen Judd, Michael Kearns, and Yevgeniy Vorobeychik, "Behavioral dynamics and influence in networked coloring and consensus", <a href="http://dx.doi.org/10.1073/pnas.1001280107"><cite>Proceedings of the National Academy of Sciences</cite>
+<strong>107</strong> (2010): 14978--14982</a> [Comments under <a href="collective-cognition.html">collective cognition</a>]
+	<li>Timothy La Fond and Jennifer Neville, "Randomization Tests for
+Distinguishing Social Influence and Homophily Effects", WWW 2010
+[<a href="http://www.cs.purdue.edu/homes/neville/papers/lafond-neville-www2010.pdf">PDF
+reprint</a> via Prof. Neville]
+	<li>Roger Th. A. J. Leenders
+		<ul>
+		<li><cite>Structure and Influence:
+Statistical Models for the Dynamics of Actor Attributes, Network Structure and
+Their Interdependence</cite> [<a href="../weblog/algae-2008-06.html#leenders">mini-review</a>]
+		<li>"Modeling social influence through network autocorrelation:
+constructing the weight
+matrix", <a href="http://dx.doi.org/10.1016/S0378-8733(01)00049-"><cite>Social
+Networks</cite> <strong>24</strong> (2002): 21--47</a> [Basically, part of
+chapter 3 of his <cite>Structure and Influence</cite> --- mostly section
+3.3.  <a
+href="http://som.eldoc.ub.rug.nl/FILES/reports/themeB/2002/02B09/02B09.pdf">PDF
+preprint</a>]
+		</ul>
+	<li>Russell Lyons, "The Spread of Evidence-Poor Medicine via Flawed
+Social-Network
+Analysis", <cite>Statistics, Politics, and Policy</cite> <strong>2</strong>
+(2011): 1, <a href="http://arxiv.org/abs/1007.2876">arxiv:1007.2876</a>
+	<li>Miller McPherson, Lynn Smith-Loving and James M. Cook, "Birds of a
+Feather: Homophily in Social Networks", <a
+href="http://dx.doi.org/10.1146/annurev.soc.27.1.415"><cite>Annual Review of
+Sociology</cite> <strong>27</strong> (2001): 415--444</a>
+	<li>Hans Noel and Brendan Nyhan, "The ``Unfriending'' Problem: The
+Consequences of Homophily in Friendship Retention for Causal Estimates of
+Social
+Influence", <a href="http://dx.doi.org/10.1016/j.socnet.2011.05.003"><cite>Social
+Networks</cite> forthcoming
+(2011)</a>, <a href="http://arxiv.org/abs/1009.3243">arxiv:1009.3243</a>
+	<li>Betsy Sinclair, <cite><a href="http://bactra.org/weblog/algae-2013-09.html#sinclair">The Social Citizen: Peer Networks and Political Behavior</cite></a>
+	<li>Tom A. B. Snijders, Johan Koskinen, and Michael Schweinberger, "Maximum likelihood estimation for social network dynamics", <a href="http://projecteuclid.org/euclid.aoas/1280842131"><cite>Annals
+of Applied Statistics</cite> <strong>4</strong> (2010): 567--588</a>, <a href="http://arxiv.org/abs/1011.1753">arxiv:1011.1753</a>
+	<li>Christian Steglich, Tom A. B. Snijders and Michael Pearson,
+"Dynamic Networks and Behavior: Separating Selection from Influence",
+<cite>Sociological Methodology</cite> <strong>40</strong> (2010): 329--392
+[<a href="http://www.stats.ox.ac.uk/~snijders/siena/SteglichSnijdersPearson2009.pdf">Preprint</a>]
+	<li>Tyler J. VanderWeele, "Sensitivity Analysis for Contagion Effects
+in Social Networks", <a
+href="http://dx.doi.org/10.1177/0049124111404821"><citE>Sociological Methods
+and Research</cite> <strong>17</strong> (2011): 240--255</a>
+	<li>Tyler J. VanderWeele, Elizabeth L. Ogburn and Eric J. Tchetgen Tchetgen, "Why and When 'Flawed' Social Network Analyses Still Yield Valid Tests of no Contagion", <a href="http://dx.doi.org/10.1515/2151-7509.1050"><cite>Statistics, Politics, and Policy</cite> <strong>3</strong> (2012)</a> [and my <a href="http://www.stat.cmu.edu/~cshalizi/spp2012.pdf">comment</a>]
+	<li>Greg Ver Steeg and Aram Galstyan
+		<ul>
+		<li>"Ruling out latent homophily
+in social networks", NIPS 2010 workshop on social computing [<a href="http://mlg.cs.purdue.edu/lib/exe/fetch.php?id=schedule&cache=cache&media=machine_learning_group:projects:paper19.pdf">PDF</a>]
+		<li>"Statistical Tests for Contagion in Observational Social Network Studies", AISTATS 2013, <a href="http://arxiv.org/abs/1211.4889">arxiv:1211.4889</a>
+		</ul>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Edward McFowland III and CRS, 
+"Estimating Causal Peer Influence in Homophilous Social Networks by Inferring Latent Locations", <a href="https://doi.org/10.1080/01621459.2021.1953506"><cite>Journal of the American Statistical Association</cite> <strong>118</strong> (2023): 707--718</a>, <a href="http://arxiv.org/abs/1607.06565">arxiv:1607.06565</a>
+	<li>CRS, "Social Media as Windows on the Social Life of the Mind", <a href="http://arxiv.org/abs/0710.4911">arxiv:0710.4911</a>
+	<li>CRS and Andrew C. Thomas, "Homophily and Contagion Are Generically
+Confounded in Observational Social Network Studies",
+<a href="http://dx.doi.org/10.1177/0049124111404820"><cite>Sociological
+Methods and Research</cite> <strong>40</strong> (2011):
+211--239</a>, <a href="http://arxiv.org/abs/1004.4704">arxiv:1004.4704</a>
+	</ul>
+
+<ul>Pride compels me to recommend:
+	<li>Hannah Worrall, "Community Detection as a Method to Control For Homophily in Social Networks", <a href="http://repository.cmu.edu/hsshonors/221/">Senior honors thesis, Statistics Department, Carnegie Mellon University (2014)</a>
+	</ul>
+
+<ul>To read, real-world case studies where I am interested to see how (if at all) they handle these issues:
+	<li>Syed Ali and Margaret M. Chin, <cite><a href="https://doi.org/10.18574/nyu/9781479805068.001.0001">The Peer Effect: How Your Peers Shape Who You Are and Who You Will Become</a></cite>
+	<li>Andy Baker, Barry Ames and Lucio Renno, <cite><a href="https://doi.org/10.2307/j.ctv10vkzkv">Persuasive Peers: Social Communication and Voting in Latin America</a></cite>
+	<li>Mark E. Feinberg and D. Wayne Osgood (eds.), <cite><a href="https://doi.org/10.1093/oso/9780197602317.001.0001">Teen Friendship Networks, Development, and Risky Behavior</a></cite>
+	<li>Craig M. Rawlings, Daniel M. McFarland, Linus Dahlander,
+Dan Wang, "Streams of Thought: How Ties Form and Influence Flows among New Faculty" [<a href="http://www.soc.ucsb.edu/staff/rawlings/streams%20of%20thought%20current.pdf">PDF preprint</a>]
+	<li>Brandon Michael Stewart and Yuri M. Zhukov, "Choosing Your Neighbors: Networks of Diffusion in International Relations" [<a href="http://hdl.handle.net/1902.1/21595">Preprint</a>]
+	</ul>
+
+<ul>To read:
+	<li>Damon Centola and Michael W. Macy, "Complex Contagion and the
+Weakness of Long Ties", <cite>American Journal of Sociology</cite> submitted
+[<a href="ftp://hive.soc.cornell.edu/mwm14/webpage/WLT.pdf">PDF preprint</a>
+via <a href="http://www.people.cornell.edu/pages/mwm14/">Macy</a>]
+	<li>Yen-Sheng Chiang, "Birds of Moderately Different Feathers: Bandwagon Dynamics and the Threshold Heterogeneity of Network Neighbors",
+<a href="http://dx.doi.org/10.1080/00222500601013536"><cite>Journal of
+Mathematical Sociology</cite> <strong>31</strong> (2006): 47--69</a>
+	<li>Gregorio D'Agostino, Antonio Scala, Vinko Zlatic, Guido Caldarelli, "Assortativity Effects on Diffusion-like Processes in Scale-free Networks",
+<a href="http://arxiv.org/abs/1105.3574">arxiv:1105.3574</a>
+	<li>Noah E. Friedkin, <cite><a href="http://cambridge.org/0521454824">A Structural Theory of Social
+Influence</a></cite>
+	<li>Rumi Ghosh, Kristina Lerman, "Predicting Influential Users in Online Social Networks", <a href="http://arxiv.org/abs/1005.4882">arxiv:1005.4882</a>
+	<li>Benjamin Golub, Matthew O. Jackson, "How Homophily Affects Diffusion and Learning in Networks", <a href="http://arxiv.org/abs/0811.4013">arxiv:0811.4013</a>
+	<li>Manuel Gomez-Rodridguez, Jure Leskovec and Andreas Krause,
+"Inferring Networks of Diffusion and Influence", <a href="http://arxiv.org/abs/1006.0234">arxiv:1006.0234</a>
+	<li>Shawndra Hill, Adrian Benton, Lyle Ungar, Sofus Macskassy, Annie Chung, John H. Holmes, "A Cluster-based Method for Isolating Influence on Twitter" [<a href="http://www.shawndrahill.com/papers/paper21.clusterbasedMethodforIsolatingInfluenceonTwitter.pdf">PDF preprint</a>
+	<li>Robert Huckfeldt, Paul E. Johnson and John Sprague, <citE>Political
+Disagreement: The Survival of Diverse Opinions within Communication
+Networks</cite>
+	<li>Nicholas Lanchier, "Opinion dynamics with confidence threshold: an alternative to the Axelrod model", <a href="http://arxiv.org/abs/1003.0115">arxiv:1003.0115</a>
+	<li>Marc Lelarge, "Diffusion and Cascading Behavior in Random Networks", <a href="http://arxiv.org/abs/1012.2062">arxiv:1012.2062</a>
+	<li>Sune Lehmann and Yong-Yeol Ahn (eds.), <cite>Complex Spreading Phenomena in Social Systems</cite> [The <a href="https://socialcontagionbook.github.io/">book's website</a> very nicely contains links to online versions of all the papers, including both the final version (for those with library access) and the arxiv preprints.  I've read many of the papers and recommend them, but I have a strict rule about not recommending books unless I've read all of them, so...]
+	<li>Kevin Lewis, Marco Gonzalez and Jason Kaufman, "Social selection and peer influence in an online social network", <a href="http://dx.doi.org/10.1073/pnas.1109739109"><cite>Proceedings of the National Academy of Sciences</cite> <strong>109</strong> (2012): 68--72</a>
+	<li>Omar Lizardo, "How Cultural Tastes Shape Personal Networks" [<a href="http://www.nd.edu/~olizardo/papers/asr-taste-networks.pdf">PDF preprint</a>]
+	<li>Elizabeth L. Ogburn, Oleg Sofrygin, Ivan Diaz, Mark J. van der Laan, "Causal inference for social network data", <a href="http://arxiv.org/abs/1705.08527">arxiv:1705.08527</a> [I've heard Prof. Ogburn talk about this work,
+but I need to study the paper in depth]
+	<li>Jukka-Pekka Onnela and Felix Reed-Tsochas, "Spontaneous emergence of social influence in online systems", <a href="http://dx.doi.org/10.1073/pnas.0914572107"><cite>Proceedings of the National
+Academy of Sciences</cite> <strong>107</strong> (2010): 18375--18380</a>
+	<li>Daniel T. Ragan, D. Wayne Osgood, Nayan G. Ramirez, James Moody and Scott D. Gest, "A Comparison of Peer Influence Estimates from SIENA Stochastic Actor–based Models and from Conventional Regression Approaches", <a href="https://doi.org/10.1177/0049124119852369"><cite>Sociological Methods and Research</cite> <strong>51</strong> (2022): 357--395</a>
+	<li>Fergal Reid, Neil Hurley, "Diffusion in Complex Networks With Overlapping Community Structure", <a href="http://arxiv.org/abs/1105.5849">arxiv:1105.5849</a>
+	<li>Jon C. Rogowski and Betsy Sinclair, "Estimating the Causal Effects of Social Interaction with Endogenous Networks", <a href="http://dx.doi.org/10.1093/pan/mps016"><cite>Political Analysis</cite> forthcoming (2012)</a>
+	<li>Christian Steglich, Philip Sinclair, Jo Holliday and Laurence Moore,
+"Actor-based analysis of peer influence in A Stop Smoking In Schools Trial (ASSIST)", <a href="http://dx.doi.org/10.1016/j.socnet.2010.07.001"><cite>Social Networks</cite> <strong>forthcoming</strong>
+(2010)</a>
+	<li>Christophe Van den Bulte and Gary L. Lilien, "<cite>Medical
+Innovation</cite> Revisited: Social Contagion versus Marketing
+Effort", <a href="https://doi.org/10.1086/320819"><cite>American Journal of Sociology</cite> <strong>106</strong>
+(2001): 1409--1435</a>
+	<li>H. Peyton Young, "The diffusion of innovations in social
+networks", in L. E. Blume and S. N. Durlauf (eds.), <cite>The Economy as
+an Evolving Complex System III</cite> (2003)
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/homophily-vs-influence.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/homophily-vs-influence.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

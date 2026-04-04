@@ -1,0 +1,304 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Inference for Stochastic Differential Equations</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Inference for Stochastic Differential Equations</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 27 Feb 2026 12:25</i>
+<br><i><a href="faq.html#5.4">First version</a>: 28 June 2021</i>
+
+<hr>
+
+<P>
+
+
+<P>Spun off from <a href="stoch-diff-eqs.html">stochastic
+differential equations</a>, and/or <a href="inference-markov.html">inference
+for Markov models</a>.
+
+<P>I'm considering situations in which we observe a trajectory
+\( x(t) \) of a stochastic process \( X \) that obeys an SDE
+\[
+dx = a(x;\theta) dt + b(x;\theta) dW
+\]
+and want to do inference on the parameter \( \theta \).  (The "parameter"
+here might be a whole function.)
+
+<P>The "easy" case is discrete-time, equally-spaced  data, without loss of generality
+\( x(0), x(h), x(2h), \ldots x(nh) \).  Because \( X \) is (by hypothesis) a Markov process, there is a conditional probability kernel \( P_h(y|x;\theta) \),
+which one could find by integrating the generator of the SDE, and the log-likelihood
+is just
+\[
+L(\theta) = \sum_{k=0}^{n-1}{\log{P_h(x((k+1)h)|x(kh); \theta)}}
+\]
+(As usual with Markov processes, this is really a conditional likelihood,
+conditioning on the first observation \( x(0) \).)
+Of course, "just" integrating the generator is not necessarily an easy issue...
+
+<P>Let me give a somewhat heuristic example, though.  Say that \( X(t) \) is one-dimensional, that the driving
+noise process \( W \) is a standard Wiener process, and the time interval \( h \) is very small.  (Vector-valued processes just mean more notation here.)  Then we can say that
+\[
+X(t+h)|X(t)=x(t) \sim \mathcal{N}(x(t) + ha(x(t)), h b^2(x(t)))
+\]
+and so write out the log-likelihood explicitly:
+\[
+L(\theta) = -\frac{n}{2}\log{2\pi h} + \sum_{k=0}^{n-1}{-\log{b(x(kh); \theta)} - \frac{1}{2}\frac{(x((k+1)h) - x(kh) - ha(x(kh); \theta))^2}{hb^2(x(kh); \theta)}}
+\]
+Of course this relies on \( h \) being small, and funny things are clearly
+going to happen as \( h \rightarrow 0 \) --- the parameter-and-data independent term out front is going to blow up, but the number of terms in the sum will
+become infinite...
+
+<P>In fact, in many ways, the most natural sort of data to want to use
+here would be a whole function, a sample path or trajectory over an interval of
+time, say \( x[0,T] \).  One would hope that the log-likelihood sum
+above, for discrete times, would pass over to an integral as \( h \rightarrow 0
+\).  But this raises some technical difficulties.  When we talk about the
+likelihood of parameter value \( \theta \) on data \( x \), say \(
+\mathcal{L}(\theta, x) \), what we really mean is \( \mathcal{L}(\theta; x) =
+\frac{dP_{\theta}}{dM}(x) \), where \( P_{\theta} \) is the probability measure
+induced by the model when the parameter is \( \theta \), and \(
+\frac{dP_{\theta}}{dM} \) is the Radon-Nikodym derivative* of this measure
+w.r.t. some reference measure \( M \) which dominates \( P_{\theta} \) for all
+\( \theta \).  In the usual baby-stats problems, we silently take \( M = \)
+counting measure for discrete sample spaces, or \( M = \) Lebesgue measure for
+when the data live in \( \mathbb{R}^n \).  Coming up with a good reference
+measure for infinite-dimensional data is non-trivial: it has to dominate all
+the different measures on trajectories the SDE might generate with different \(
+\theta \)'s, and ideally we should actually be able to calculate the
+likelihood!  You might hope we could get away with, so to speak, hanging a copy
+of the Lebesgue measure from every point on the time interval \( [0,T] \) and
+taking the uncountably-infinite product, but, very annoyingly, that turns out
+not to work.  What <em>can</em> work, however, is to use the measure of the
+driving noise process that I wrote as \( W \) above; this turns out to be
+especially nice when \( W \) is, as the label suggests, a standard Wiener
+process.  (There are some rather nice formulas in standard references,
+which I will reproduce another time.)
+
+<P><font size="-1">*: As you know, Babur, the Radon-Nikodym derivative of one measure, \( Q \),
+with respect to another measure, \( M \), written \( \frac{dQ}{dM} \), is a
+function \( f \) such that \( Q(A) = \int_{A}{f(x) dM(x) } \).  Morally
+speaking, \( f(x) \) says what the that the ratio of the measure density is at
+the point \( x \).  This only works if \( M(A) = 0 \) implies \( Q(A) = 0 \),
+in which case we say \( M \) dominates \( Q \), or that \( Q \) is absolutely
+continuous w.r.t. \( M \).  Neither measure has to be a probability measure,
+though they can be.  Also, a function \( f \) like this is only a "version" of
+the R-N derivative; if \( g(x) = f(x) \) <em>except</em> on a set \( B \) where
+\( M(B)=0 \), then \( g \) is also a perfectly acceptable version of the R-N
+derivative.</font>
+
+
+
+
+
+<ul>See also:
+	<li><a href="equations-of-motion-from-a-time-series.html">Equations of Motion from a Time series</a> [for hints towards nonparametric approaches]
+	  </ul>
+
+<ul>Recommended, big picture:
+	<li>Stefano M. Iacus, <a href="https://doi.org/10.1007/978-0-387-75839-8"><cite>Simulation and Inference for Stochastic Differential Equations: With R Examples</cite></a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>David R. Brillinger, Brent S. Stewart, Charles L. Littnan, "Three
+months journeying of a Hawaiian monk
+seal", <a href="http://dx.doi.org/10.1214/193940307000000473">pp. 246--264 of
+Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics: Essays
+in Honor of David A. Freedman</citE> (2008)</a>,
+<a href="http://arxiv.org/abs/0805.3019">arxiv:0805.3019</a> [A pretty
+application, dealt with mostly non-parametrically, rather than by a parametric
+likelihood approach]
+	<li>Luca Capriotti
+		<ul>
+		<li>"A Closed-Form Approximation of Likelihood
+Functions for Discretely Sampled Diffusions: the Exponent Expansion",
+<a href="http://arxiv.org/abs/physics/0703180">physics/0703180</a>
+		<li>"The Exponent Expansion: An Effective Approximation of
+Transition Probabilities of Diffusion Processes and Pricing Kernels of
+Financial Derivatives",
+<cite>International Journal of Theoretical and Applied
+Finance</cite> <strong>9</strong> (2006): 1179--1199,
+<a href="http://arxiv.org/abs/physics/0602107">physics/0602107</a>
+		</ul>
+	<li>Christopher C. Heyde, <cite><a href="http://bactra.org/weblog/algae-2020-08.html#heyde">Quasi-Likelihood and Its Applications: A General Approach to Optimal Parameter Estimation</a></cite>
+	<li>Robert S. Liptser and Albert N. Shiryaev, <cite>Statistics of
+Random Processes</cite> [Ch. 17, in vol. II, is devoted to a concise by
+rigorous treatment of this issue.  Very roughly speaking, the likelihood
+approach here is to take the sum I wrote above and let it become an integral
+as \( h \rightarrow 0 \), and the data becomes an entire continuously-observed
+trajectory.  A careful treatment of this requires at the least
+something like Liptser and Shiryaev's ch. 7 in vol. I ("Absolute Continuity"),
+and <em>that</em> needs a bunch of earlier material as well...]
+</ul>
+
+<ul>To read:
+	<li>Jose Bento, Morteza Ibrahimi and Andrea Montanari
+		<ul>
+		<li>"Learning Networks of Stochastic Differential
+Equations", <a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0715.pdf">NIPS
+23 (2010)</a>,
+<a href="http://arxiv.org/abs/1011.0415">arxiv:1011.0415</a>
+		<li>"Information Theoretic Limits on Learning Stochastic Differential Equations", <a href="http://arxiv.org/abs/1103.1689">arxiv:1103.1689</a>
+		</ul>
+	<li>Xi Chen, Ilya Timofeyev, "Non-parametric estimation of Stochastic Differential Equations from stationary time-series", <a href="http://arxiv.org/abs/2007.08054">arxiv:2007.08054</a>
+	<li>Daan Crommelin, "Estimation of Space-Dependent Diffusions and Potential Landscapes from Non-equilibrium Data", <a href="http://dx.doi.org/10.1007/s10955-012-0597-4"><cite>Journal of Statistical Physics</cite> <strong>149</strong> (2012): 220--233</a>
+	<li>Serguei Dachian, Yury A. Kutoyants, "On the Goodness-of-Fit Tests for Some Continuous Time
+Processes", <a href="http://arxiv.org/abs/0903.4642">arxiv:0903.4642</a> ["We
+present a review of several results concerning the construction of the
+Cramer-von Mises and Kolmogorov-Smirnov type goodness-of-fit tests for
+continuous time processes. As the models we take a stochastic differential
+equation with small noise, ergodic diffusion process, Poisson process and
+self-exciting point processes"]
+	<li>Arnak Dalalyan and Markus Reiss, "Asymptotic statistical
+equivalence for ergodic diffusions: the multidimensional case", <a
+href="http://arxiv.org/abs/math.ST/0505053">math.ST/0505053</a>
+	<li>A. De Gregorio and S. M. Iacus, "Adaptive Lasso-type estimation
+for ergodic diffusion processes", <a href="http://arxiv.org/abs/1002.1312">arxiv:1002.1312</a>
+	<li>D. Dehay and Yu. A. Kutoyants, "On confidence intervals for
+distribution function and density of ergodic diffusion process", <a
+href="http://dx.doi.org/10.1016/S0378-3758(03)00195-2"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>124</strong> (2004):
+63--73</a>
+	<li>D. Florens and H. Pham, "Large Deviations in Estimation of an
+Ornstein-Uhlenbeck Model," <cite>Journal of Applied Probability</cite>
+<strong>36</strong> (1999): 60--77
+	<li>Christiane Fuchs, <cite>Inference for Diffusion Processes: With Applications in Life Sciences</cite>
+	<li>Shota Gugushvili, Peter Spreij, "Parametric inference for stochastic differential equations: a smooth and match approach", <a href="http://arxiv.org/abs/1111.1120">arxiv:1111.1120</a>
+	<li>Stefano M. Iacus
+		<ul>
+		<li>"Statistical analysis of stochastic resonance
+with ergodic diffusion noise," <a
+href="http://arxiv.org/abs/math.PR/0111153">math.PR/0111153</a>
+		<li>"On Lasso-type estimation for dynamical systems with
+small noise", <a href="http://arxiv.org/abs/0912.5078">arxiv:0912.5078</a>
+		</ul>
+	<li>D. Kleinhans, R. Friedrich, A. Nawroth and J. Peinke, "An iterative
+procedure for the estimation of drift and diffusion coefficients of Langevin
+processes", <a
+href="http://dx.doi.org/10.1016/j.physleta.2005.07.077"><cite>Physics Letters
+A</cite> <strong>346</strong> (2005): 42--46</a>,
+<a href="http://arxiv.org/abs/physics/0502152">physics/0502152</a>
+	<li>Yury A. Kutoyants
+		<ul>
+		<li><cite>Statistical Inference for Ergodic Diffusion
+Processes</cite>
+		<li>"On the Goodness-of-Fit Testing for Ergodic Diffusion Processes", <a href="http://arxiv.org/abs/0903.4550">arxiv:0903.4550</a>
+		<li>"Goodness-of-Fit Tests for Perturbed Dynamical Systems", <a href="http://arxiv.org/abs/0903.4612">arxiv:0903.4612</a>
+		</ul>
+	<li>Chenxu Li, "Maximum-likelihood estimation for diffusion processes via closed-form density expansions", <a href="http://dx.doi.org/10.1214/13-AOS1118"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 1350--1380</a>
+	<li>Martin Lysy, Natesh S. Pillai, "Statistical Inference for Stochastic Differential Equations with Memory", <a href="http://arxiv.org/abs/1307.1164">arxiv:1307.1164</a>
+	<li>Javier R. Movellan, Paul Mineiro, and R. J. Williams, "A Monte
+Carlo EM Approach for Partially Observable Diffusion Processes: Theory and
+Applications to Neural Networks," <cite>Neural Computation</cite>
+<strong>14</strong> (20020: 1507--1544
+	<li>Ilia Negri, "Efficiency of a class of unbiased estimators for the
+invariant distribution function of a diffusion
+process", <a href="http://arxiv.org/abs/math.ST/0609590">math.ST/0609590</a>
+	<li>Ilia Negri and Yoichi Nishiyama, "Goodness of fit test for ergodic
+diffusions by tick time sample scheme", <a href="http://dx.doi.org/10.1007/s11203-010-9041-z"><cite>Statistical Inference for stochastic Processes</cite> <strong>13</strong>
+(2010): 81--95</a>
+	<li>Jun Ohkubo, "Nonparametric model reconstruction for stochastic
+differential equations from discretely observed time-series data",
+<a href="http://dx.doi.org/10.1103/PhysRevE.84.066702"><cite>Physical Review E</cite> <strong>84</strong> (2011): 066702</a>
+	<li>B. L. S. Prakasa Rao, <cite>Statistical Inference for Diffusion-Type Proccesses</cite>
+	<li>E. Racca and A. Porporato, "Langevin equations from time series",
+<a href="http://link.aps.org/abstract/PRE/v71/e027101"><cite>Physical Review
+E</cite> <strong>71</strong> (2005): 027101</a>
+	<li>Aad van der Vaart and Harry van Zanten, "Donsker theorems for
+diffusions: Necessary and sufficient conditions", <a
+href="http://dx.doi.org/10%2E1214/009117905000000152"><cite>Annals of
+Probability</cite> <strong>33</strong> (2005): 1422--1451</a>, <a
+href="http://arxiv.org/abs/math.PR/0507412">math.PR/0507412</a>
+	<li>Harry van Zanten / J H. van Zanten
+		<ul>
+		<li>"On Uniform Laws of Large Numbers for Ergodic
+Diffusions and Consistency of Estimators", <cite>Statistical Inference for
+Stochastic Processes</cite> <strong>6</strong> (2003): 199--213 ["In contrast
+with uniform laws of large numbers for i.i.d. random variables, we do not need
+conditions on the 'size' of the class [of functions] in terms of bracketing or
+covering numbers.  The result is a consequence of a number of asymptotic
+properties of diffusion local time that we derive."]
+		<li>"On the Uniform Convergence of the Empirical
+Density of an Ergodic Diffusion", <cite>Statistical Inference for
+Stochastic Processes</cite> <strong>3</strong> (2000): 251--262
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/sde-inference.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/sde-inference.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

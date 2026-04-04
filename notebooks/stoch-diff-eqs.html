@@ -1,0 +1,488 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Stochastic Differential Equations</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Stochastic Differential Equations</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 26 Mar 2026 12:56</i>
+<br><i><a href="faq.html#5.4">First version</a>: 27 September 2007</i>
+
+<hr>
+
+<P>
+
+
+<P>Non-stochastic differential equations are models
+of <a href="chaos.html">dynamical systems</a> where the state evolves
+continuously in time.  If they are autonomous, then the state's future values
+depend only on the present state; if they are non-autonomous, it is allowed to
+depend on an exogeneous "driving" term as well.  (This may not be the standard
+way of putting it, but I think it's both correct and more illuminating than the
+more analytical viewpoints, and anyway is the line taken by V. I. Arnol'd in
+his excellent book on differential equations.)  Stochastic differential
+equations (SDEs) are, conceptually, ones where the the exogeneous driving term
+is a <a href="stochastic-processes.html">stochatic process</a>.  --- While
+"differential equation", unmodified, covers both ordinary differential
+equations, containing only time derivatives, and partial differential
+equations, containing both time and space derivatives, "stochastic differential
+equation", unmodified, refers only to the ordinary case.  Stochastic partial
+differential equations are just what you'd think.
+
+<P>The solution of an SDE is, itself, a stochastic process.  To understand how
+this comes about, it helps to start by thinking through what an ordinary
+differential equation is, what constitutes a solution, and how to find a
+solution.  The canonical sort of autonomous ordinary differential equation
+looks like
+
+\[
+\frac{dx}{dt} = f(x)
+\]
+
+or
+
+\[
+\frac{dx}{dt} = f(x,t)
+\]
+
+if it's non-autonomous.  (I won't keep noting all the modifications for
+non-autonomous equations when they're clear.)  Here \( f \) is the <strong>vector
+field</strong> which gives the rate of change of the system's variables, either as a
+function of their current value (autonomous), or their current value and the
+time (non-autonomous).  A solution to the equation is a function \( x(t) \)
+whose time derivative matches the field:
+
+\[
+\frac{dx}{dt}(t) = f(x(t))
+\]
+
+Now, you'll recall from baby calculus that \( x(t) \) and \( x(t)+c \) have the
+same time derivative, for any constant \( c \).  This means that the solution
+to an ODE isn't unique.  We typically add on an extra requirement, such as an
+initial condition,
+
+\[
+x(0) = x_0
+\]
+
+to make the solution unique (and to represent the initial state of the system).
+
+<P>Finding a solution to the ODE means finding such a function, which in
+principle we can do by integrating.  This is easiest to see if the equation
+isn't just non-autonomous, but doesn't depend on \( x \) at all,
+
+\[
+\frac{dx}{dt} = f(t)
+\]
+
+Then we integrate both sides over time, from 0 to our time of interest \( t \);
+I'll write the variable of integration as \( s \) to keep it distinct:
+
+\[
+\begin{eqnarray*}
+\int_{0}^{t}{\frac{dx}{dt} ds} & = & \int_{0}^{t}{f(s) ds}\\
+x(t) - x(0) & = & \int_{0}^{t}{f(s) ds}\\
+x(t) & = & x_0 + \int_{0}^{t}{f(s) ds}
+\end{eqnarray*}
+\]
+
+using the fundamental theorem of calculus, and the initial condition.  Even if the equation isn't completely externally driven, we can still in
+principle do the same thing:
+
+\[
+x(s) = x_0 + \int_{0}^{t}{f(x(s), s) ds}
+\]
+
+<P>We can actually <em>calculate</em> such a thing by using many different
+numerical schemes.  One which is particularly helpful to going forward
+is Euler's method.  Pick a small increment of time \( h \).  We
+start with \( x(0) = x_0 \).  Then we say
+
+\[
+x(t+h) = x(t) + h f(x(t))
+\]
+
+for the points \( t=0 \), \( t=h \), \( t=2h \), etc.  In between those points
+we interpolate linearly.  This gives us a function which doesn't quite obey the
+differential equation, but one can show that it comes closer and closer to
+doing so as \( h \rightarrow 0 \).  (As I recall, Arnol'd's textbook, mentioned
+above, contains a pretty proof.)
+
+<P>Now let's thing about making all this stochastic.  The easiest thing to
+do is to add some sort of stochastic noise on the right-hand side of the
+differential equation:
+
+\[
+\frac{dX}{dt}(t) = f(X(t)) + Z(t)
+\]
+
+A solution will, once again, be a function \( X \) which satisfies this
+equation.  Since \( Z \) is a random function of time, \( X \) will also be
+random.  But if we could somehow fix \( Z \), we'd just be back to the kind of
+equation we know how to solve:
+
+\[
+X(t) = x_0 + \int_{0}^{t}{f(X(s)) ds} + \int_{0}^{t}{Z(t) dt}
+\]
+
+<P>To make sense of such an expression <em>in general</em>, we need to know how
+to integrate stochastic processes.  In particular, we need to understand when
+one process, say \( \zeta \), is the time-integral of another, say \( Z \),
+and vice versa.  If we know that, then we can actually use Euler's method to
+find solutions.  We would, once again, start with \( X(t) = x_0 \), set
+
+\[
+X(t+h) = X(t) + h f(X(t)) + \zeta(t+h) - \zeta(t)
+\]
+
+and linearly interpolate between the points \( t=0 \), \( t=h \), \( t=2h \),
+etc.  We then let \( h\rightarrow 0 \) to recover an exact solution.
+
+
+<P>In fact, so long as expressions like this last one make sense, we could use
+them to <em>define</em> what it means for one stochastic process, say \( Z \),
+to be the time-derivative of another, \( \zeta \).  This may seem crazy or,
+more politely, of merely mathematical interest, but there are lots of
+situations where \( \zeta \) is a much better behaved process than is \( Z \).
+
+The premier example is when \( \zeta \) is the Gaussian process called the
+<strong>Wiener process</strong> or (slightly inaccurately) <strong>Brownian
+motion</strong> [<a href="#nbrownian" name="bbrownian">1</a>], defined by
+\( W(0) = 0 \), \( W(t) \sim \mathcal{N}(0, t) \) (i.e., a Gaussian or "Normal"
+distribution with mean 0 and variance \( t \)), and the
+<strong>increment</strong> \( W(t) - W(s) \) being
+statistically independent of the increment over any other (non-overlapping)
+interval of time.  If we try to compute the time-derivative of \( W \), we find
+that it is almost-surely ill-defined <a href="#no-deriv-for-wiener"
+name="deriv-for-wiener">[2]</a>.  You might say "Well, then maybe we shouldn't
+use the Wiener process as something giving us noise in a differential
+equation", but look at what it means in the Euler scheme: over the time
+interval from \( t \) to \( t+h \), the trajectory moves from \( X(t) \) to
+\( X(t) + hf(X(t)) + W(t+h) - W(t) \).  That is to say, the the process follows
+the deterministic differential equation, <em>plus</em> a little Gaussian random
+kick --- that seems very natural!  It's even natural that the variance of the
+Gaussian perturbation should scale with \( h \), since that's what we'd see in,
+say, a random walk...
+
+<P>So there should be <em>some</em> way of making sense of seeing a Wiener
+process as an integral.  There is, in fact, a whole theory of stochastic
+integrals, developed in the 1940s, by M. Loeve, K. Ito, and R. Stratonovich
+(all building on earlier work by, among
+others, <a href="wiener.html">N. Wiener</a>).  The theory of SDEs more strictly
+is largely owed to Ito and Stratonovich (in two slightly different forms,
+corresponding to subtle differences between Euler methods).
+
+<P>Most of what one encounters, in applications, as the theory of SDEs assumes
+that the driving noise is in fact white noise, i.e., Gaussian and uncorrelated
+over time.  On the one hand, this is less of a restriction than it might seem,
+because many other natural sorts of noise process can be represented as
+stochastic integrals of white noise.  On the other hand, the same mathematical
+structure can be used directly to define stochastic integrals and stochastic
+DEs driven by a far broader class of stochastic processes; on this topic
+Kallenberg is a very good introduction.
+
+
+<P><font size="-1"><a name="nbrownian">[1]</a>: "Slightly inaccurately", because
+the physical process known as "Brownian motion" is actually rather more
+accurately described by an <strong>Ornstein-Ulhenbeck process</strong>, which is the solution
+of the <strong>Langevin</strong> SDE for the momentum \( \vec{P}(t) \), \( d\vec{P} = -\gamma \vec{P} dt + \delta \mathbf{I} dW \), the constants \( \gamma \) and \( \delta \) telling us about how effective friction and diffusion are (respectively).  One can actually recover the Wiener process as the appropriate
+limit from this, so the Wiener process <em>approximates</em> Brownian
+motion, but just identifying the two is a lie told to children, or rather
+to probability theorists.  See Selmeczi et al. 2006, <a href="http://arxiv.org/abs/physics/0603142">arxiv:physics/0603142</a>, and sec. 18.1 of <cite>Almost None of the Theory of Stochastic Processes</cite>. <a href="#bbrownian">^</a></font>
+
+<P><font size="-1"><a name="no-derive-for-wiener">[2]</a>: The argument is so pretty that I can't resist repeating it.
+The time-derivative is of course \( \lim_{h\rightarrow 0}{\frac{W(t+h) - W(t)}{h}} \).  By the defining properties of the Wiener process, the numerator inside the
+limit is a Gaussian random variable with expectation 0 and variance \( h \).  The
+ratio in the limit is therefore a Gaussian random variable with expectation 0
+and variance \( 1/h \), so the variance will blow up to infinity as \( h \) shrinks.
+Moreover, for any other time \( s \), no matter how close \( s \) might be to \( t \),
+eventually the intervals \( (s, s+h) \) and \( (t, t+h) \) will not over-lap, so
+the increments will be statistically independent.  <a href="#deriv-for-wiener">^</a></font>
+
+<ul>See also:
+	<li><a href="generative-diffusion-models.html">Generative Diffusion Models</a>
+	<li><a href="sde-inference.html">Inference for Stochastic Differential Equations</a>
+	<li><a href="inference-markov.html">Inference for Markov and Hidden Markov Models</a>
+	<li><a href="markov.html">Markov Models</a>
+	<li><a href="mori-zwanzig.html">Mori-Zwanzig Formalims</a> (SDEs as approximations to macroscopic dynamics where the underlying micro dynamics are deterministic)
+	<li><a href="classical-path-integrals.html">Path Integrals and Feynman Diagrams for Classical Stochastic Processes</a>
+	</ul>
+
+
+
+<ul>Recommended, more introductory:
+	<li>Geoffrey Grimmett and David Stirzaker, <cite>Probability and Random
+Processes</cite> [The last chapter of the 3rd edition has a good, if rather
+heuristic, first-glimpse look at SDEs.  I can't recall if it appeared in
+earlier editions or not.]
+	<li>Josef Honerkamp, <cite>Stochastic Dynamical Systems</cite>
+	<li>Joel Keizer, <cite>Statistical Thermodynamics of Nonequilibrium
+Processes</cite> [Describes SDEs, in the Ito framework, from a heuristic
+viewpoint, motivated by, precisely, the need to model non-equilibrium
+thermodynamic processes; goes on to use them in many interesting physical
+applications.]
+	<li>Andrzej Lasota and Michael C.  Mackey, <cite>Chaos, Fractals and
+Noise: Stochastic Aspects of Dynamics</cite> [The later chapters give
+a solid introduction to SDEs, starting from the Euler-Bernstein approach, but to
+my mind somewhat slighting the quite real advantages of the Ito calculus
+for more advanced problems]
+	<li><a href="http://www.eng.tau.ac.il/~liptser/">Robert
+S. Liptser</a>, <cite><a
+href="http://www.eng.tau.ac.il/~liptser/list.html">Lectures on Stochastic
+Processes</cite></a> [See especially <a
+href="http://www.eng.tau.ac.il/~liptser/lectures/lect_new10.pdf">lecture
+10</a>, on white noise,
+and <a href="http://www.eng.tau.ac.il/~liptser/lectures/lect_new12.pdf">lecture
+12</a>, on Ito integrals.]
+	<li>Bernt Oksendal, <a href="http://bactra.org/weblog/algae-2005-07.html#oksendal"><cite>Stochastic Differential Equations</cite></a>
+	</ul>
+
+<ul>Recommended, more advanced and/or specialized:
+	<li>Ole E. Barndorff-Nielsen, Fred Espen Benth and Almut E. D. Veraart, <cite>Ambit Stochastics</cite>
+	<li>David R. Brillinger, "The 2005 Neyman Lecture: Dynamic Indeterminism in Science", <a href="https://doi.org/10.1214/07-STS246"><cite>Statistical Science</cite>
+<strong>23</strong> (2008): 48--64</a>, <a href="http://arxiv.org/abs/0808.0620">arxiv:0808.0620</a> [With discussions and response]
+	<li>David R. Brillinger, Brent S. Stewart, Charles L. Littnan, "Three
+months journeying of a Hawaiian monk
+seal", <a href="https://doi.org/10.1214/193940307000000473">pp. 246--264 of
+Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics: Essays
+in Honor of David A. Freedman</cite> (2008)</a>,
+<a href="http://arxiv.org/abs/0805.3019">arxiv:0805.3019</a> [A pretty
+application]
+	<li>I. I. Gikhman and A. V. Skorokhod, <a href="http://bactra.org/weblog/algae-2006-02.html#gikhman-and-skorokhod"><cite>Introduction to the Theory
+of Random Processes</cite></a> [Excellent long chapter on stochastic integrals and
+SDEs; these authors went on to publish several more books on SDEs, but I
+confess I have not read them.]
+	<li>Olav Kallenberg, <a href="http://bactra.org/weblog/algae-2006-02.html#kallenberg"><cite>Foundations of Modern Probability</cite></a>
+[Builds up the theory of stochastic integrals and stochastic differential
+equations from scratch, ending with a very general framework which makes it
+clear just which parts of the original approach, tied to the Wiener process,
+were necessary and which were accidental.  However, Kallenberg's book is
+intended as a comprehensive textbook on <a href="probability.html">probability theory</a>, from measure theory
+through <a href="large-deviations.html">large deviations</a>.  This means that
+it is both mathematically demanding, and that he takes a "spiral" approach,
+revisitng this topic, like many others, repeatedly through the text.  There
+are, however, abundant cross-references.]
+	<li>Robert S. Liptser and Albert N. Shiryaev, <cite>Statistics of
+Random Processes</cite> [<a href="https://doi.org/10.1007/978-3-662-13043-8">Vol. I</a> gives a very detailed account of the classical,
+Wiener-process theory and its uses in <a href="filtering.html">optimal
+filtering</a>; <a href="https://doi.org/10.1007/978-3-662-10028-8">vol. II</a> considers numerous applications in statistics and
+signal-processing, as well as some generalizations and extensions.]
+	<li>Michel Loeve, <a href="http://bactra.org/weblog/algae-2006-02.html#loeve"><cite>Probability Theory</cite></a> [Gives
+a very elegant account of Loeve's contributions to the theory of
+stochastic integrals]
+	<li>Maxim Raginsky, "A variational approach to sampling in diffusion processes",  <a href="https://cot.mathres.org/archives/2289"><cite>Communications in Optimization Theory</cite <strong>2026:30</strong> (2026): 1--20</a>, <a href="http://arxiv.org/abs/2405.00126">arxiv:2405.00126</a>
+	<li>L. C. G. Rogers and D. Williams, <cite>Diffusions, Markov
+Processes, and Martingales</cite> [See especially <a href="https://doi.org/10.1017/CBO9780511805141">Vol. II, <cite>It&ocirc; Calculus</cite></a>.]
+	</ul>
+
+<ul>Semi-recommended:
+	<li>Don S. Lemons, <cite> <a href="http://bactra.org/weblog/algae-2022-07.html#lemons">An Introduction to Stochastic Processes in Physics</cite></a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS with Aryeh Kontorovich, <cite><a
+href="http://www.stat.cmu.edu/~cshalizi/almost-none">Almost None of the Theory
+of Stochastic Processes</cite></a> [Part IV, current chapters 16--20, is about stochastic integrals and SDEs, and very much what I've ripped off for the stuff above, including the jokes.]
+	</ul>
+
+<ul>To read:
+	<li>Lakhdar Aggoun and Robert Elliott, <a href="https://doi.org/10.1017/CBO9780511755330"><cite>Measure Theory and Filtering: Introduction with Applications</cite></a>
+	<li>David Applebaum, <a href="https://doi.org/10.1017/CBO9780511809781"><cite>L&eacute;vy Processes and Stochastic Calculus</cite></a>
+	<li>Ari Arapostathis, Vivek S. Borkar, Mrinal K. Ghosh,
+<a href="https://doi.org/10.1017/CBO9781139003605"><cite>Ergodic Control of Diffusion Processes</cite></a>
+	<li>Yuri Bakhtin and Jonathan C. Mattingly, "Stationary Solutions of
+Stochastic Differential Equation with Memory and Stochastic Partial
+Differential Equations", <a
+href="http://arxiv.org/abs/math.PR/0509166">math.PR/0509166</a>
+	<li>Viorel Barbu, Philippe Blanchard, Giuseppe Da Prato, Michael
+R&ouml;ckner, "Self-organized criticality via stochastic partial differential
+equations",
+<a href="http://arxiv.org/abs/0811.2093">arxiv:0811.2093</a>
+	<li>Ole E. Barndorff-Nielsen and Albert Shiryaev, <a href="https://doi.org//10.1142/9609"><cite>Change of Time and Change of Measure</cite></a>
+	<li>Fran&ccedil;ois Bolley, Ivan Gentil, Arnaud Guillin, "Convergence
+to equilibrium in Wasserstein distance for Fokker-Planck equations",
+<a href="https://doi.org/10.1016/j.bbr.2011.03.031"><cite>Journal of Functional Analysis</cite> <strong>263</strong> (2012): 2430--2457</a>, <a href="http://arxiv.org/abs/1110.3606">arxiv:1110.3606</a>
+	<li>Nicolas Bouleau and Dominique L&eacute;pngle, <a href="https://www.wiley.com/en-us/Numerical+Methods+for+Stochastic+Processes-p-9780471546412"><cite>Numerical Methods for Stochastic Process</cite></a>
+	<li>A. A. Budini and M.O. Caceres, "Functional characterization of
+generalized Langevin
+equations", <a href="http://arxiv.org/abs/cond-mat/0402311">cond-mat/0402311</a>
+["exact functional formalism to deal with linear Langevin equations with
+arbitrary memory kernels and driven by any noise structure characterized
+through its characteristic functional..."]
+	<li>Peng Chen, Qi-Man Shao, Lihu Xu, "A probability approximation framework: Markov process approach", <a href="http://arxiv.org/abs/2011.10985">arxiv:2011.10985</a>
+	<li>Alberto Chiarini, Markus Fischer, "On large deviations for small noise Ito processes", <a href="https://doi.org/10.1239/aap/1418396246"><cite>Advances in Applied Probability</cite> <strong>46</strong> (2014): 1126--147</a>, <a href="http://arxiv.org/abs/1212.3223">arxiv:1212.3223</a>
+	<li>Carson C. Chow, Michael A. Buice, "Path Integral Methods for Stochastic Differential Equations", <a href="http://arxiv.org/abs/1009.5966">arxiv:1009.5966</a>
+	<li>Emmanuelle Cl&eacute;ment, Arturo Kohatsu-Higa, Damien Lamberton,
+"A duality approach for the weak approximation of stochastic differential
+equations", <a href="http://arxiv.org/abs/math.PR/0610178">math.PR/0610178</a>
+= <cite>Annals of Applied Probability</cite> <strong>16</strong> (2006):
+1124--1154 ["a new methodology to prove weak approximation results for general
+stochastic differential equations. Instead of using a partial differential
+equation approach as is usually done for diffusions, the approach considered
+here uses the properties of the linear equation satisfied by the error
+process"]
+	<li>Jacky Cresson and S&eacute;bastien Darses, "Stochastic embedding of
+dynamical systems", <a href="http://arxiv.org/abs/math.PR/0509713">math.PR/0509713</a>
+	<li>A. M. Davie, "Uniqueness of solutions of stochastic differential equations", <a href="http://arxiv.org/abs/0709.4147">arxiv:0709.4147</a>
+	<li>Freddy Delbaen, Jinniao Qiu, Shanjian Tang, "Forward-Backward Stochastic Differential Systems Associated to Navier-Stokes Equations in the Whole Space", <a href="http://arxiv.org/abs/1303.5329">arxiv:1303.5329</a>
+	<li>Cai Dieball, Aljaz Godec, "Feynman-Kac theory of time-integrated functionals: Ito versus functional calculus", <a href="http://arxiv.org/abs/2206.04034">arxiv:2206.04034</a>
+	<li>Bruno Dupire, "Functional It&ocirc; Calculus", <a href="https://doi.org/10.2139/ssrn.1435551">Bloomberg Portfolio Research Paper No. 2009-04-FRONTIERS</cite>
+	<li>Peter Friz and Nicolas B. Victoir, <a href="http://cambridge.org/9780521876070"><cite>Multidimensional Stochastic Processes as Rough Paths:
+Theory and Applications</cite></a>
+	<li>Peipei Gao, Yong Liu, Yue Sun, Zuohuan Zheng, "Large deviations principle for stationary solutions of stochastic differential equations with multiplicative noise", <a href="http://arxiv.org/abs/2206.02356">arxiv:2206.02356</a>
+	<li>Jorge Garcia, "A Large Deviation Principle for Stochastic
+Integrals", <a href="https://doi.org/10.1007/s10959-007-0136-4"><cite>Journal of Theoretical Probability</cite> <strong>21</strong> (2008): 476--501</a>
+	<li>Leszek Gawarecki and Vidyadhar Mandrekar, <a href="https://doi.org/10.1007/978-3-642-16194-0"><cite>Stochastic Differential Equations in Infinite Dimensions, with Applications to Stochastic Partial Differential Equations</cite></a>
+	<li>Martin Hairer, "Exponential Mixing Properties of Stochastic PDEs
+Through Asymptotic Coupling," <a
+href="http://arXiv.org/abs/math/0109115">math.PR/0109115</a>
+	<li>David Hochberg, Carmen Molina-Paris, Juan P&eacute;rez-Mercader and
+Matt Visser, "Effective Action for Stochastic Partial Differential
+Equations," <a
+href="http://arxiv.org/abs/cond-mat/9904215">cond-mat/9904215</a>
+	<li>Helge Holden, Bernt Oksendal, Jan Uboe and Tusheng Zhang, <a href="https://doi.org/10.1007/978-0-387-89488-1"><cite>Stochastic Partial Differential
+Equations: A Modeling, White Noise Functional Approach</cite></a>
+	<li>Xiangping Hu, Daniel Simpson, Finn Lindgren, Havard Rue, "Multivariate Gaussian Random Fields Using Systems of Stochastic Partial Differential Equations", <a href="http://arxiv.org/abs/1307.1379">arxiv:1307.1379</a>
+	<li>Yoshifusa Ito and Izumi Kubo, "Calculus on Gaussian and Poisson
+White Noises", <a href="https://projecteuclid.org/euclid.nmj/1118781051"><cite>Nagoya Mathematical Journal</cite> <strong>111</strong> (1988): 41--84</a>
+	<li>Gopinath Kallianpur and Jie Xiong, <a href="https://doi.org/10.1214/lnms/1215451864"><cite>Stochastic Differential Equations in Infinite Dimensional Spaces</cite></a>
+	<li>Hye-Won Kang, Thomas G. Kurtz, Lea Popovic, "Central limit theorems and diffusion approximations for multiscale Markov chain models", <a href="http://arxiv.org/abs/1208.3783">arxiv:1208.3783</a>
+	<li>Lingkai Kong, Jimeng Sun, Chao Zhang, "SDE-Net: Equipping Deep Neural Networks with Uncertainty Estimates", <a href="http://arxiv.org/abs/2008.10546">arxiv:2008.10546</a>
+	<li>Ioannis Kontoyiannis, Sean P. Meyn, "Approximating a Diffusion by a Hidden Markov Model", <a href="http://arxiv.org/abs/0906.0259">arxiv:0906.0259</a>
+	<li>Peter Kotelenez, <a href="https://doi.org/10.1007/978-0-387-74317-2"><cite>Stochastic Ordinary and Stochastic Partial Differential Equations: Transition from Microscopic to Macroscopic Equations</cite></a>
+	<li>Peter M. Kotelenez and Thomas G. Kurtz, "Macroscopic limits for stochastic partial differential equations of McKean-Vlasov type", <a href="https://doi.org/10.1007/s00440-008-0188-0"><cite>Probability Theory and Related Fields</cite> <strong>146</strong>
+ (2010): 189--222</a>
+	<li>H. Kunita, <a href="http://cambridge.org/0521599253"><cite>Stochastic Flows and Stochastic Differential Equations</cite></a>
+	<li>Kai Liu, <a href="https://doi.org/10.1017/9781108653039"><cite>Stochastic Stability of Differential Equations in Abstract Spaces</cite></a>
+	<li>S. V. Lototsky and B. L. Rozovskii
+		<ul>
+		<li>"Wiener Chaos Solutions of Linear Stochastic Evolution
+Equations", <a href="http://arxiv.org/abs/math.PR/0504558">math.PR/0504558</a>
+		<li>"Stochastic Differential Equations: A Wiener Chaos
+Approach", <a href="http://arxiv.org/abs/math.PR/0504559">math.PR/0504559</a>
+		</ul>
+	<li>Yutao Ma, Ran Wang, Liming Wu, "Moderate Deviation Principle for dynamical systems with small random perturbation", <a href="http://arxiv.org/abs/1107.3432">arxiv:1107.3432</a>
+	<li>Jonathan C. Mattingly, Andrew M. Stuart, M.V. Tretyakov, "Convergence of Numerical Time-Averaging and Stationary Measures via Poisson Equations", <a href="http://arxiv.org/abs/0908.4450">arxiv:0908.4450</a>
+	<li>Anatolii V. Mokshin, Renat M. Yulmetyev, and Peter H&auml;nggi,
+"Simple Measure of Memory for Dynamical Processes Described by a Generalized
+Langevin Equation", <a
+href="https://doi.org/10.1103/PhysRevLett.95.200601"><cite>Physical Review
+Letters</cite> <strong>95</strong> (2005): 200601</a>
+	<li>Esteban Moro and Henri Schurz, "Non-negativity preserving numerical
+algorithms for stochastic differential
+equations", <a href="http://arxiv.org/abs/math.NA/0509724">math.NA/0509724</a>
+	<li>Cyril Odasso, "Exponential mixing for stochastic PDEs: the
+non-additive
+case", <a href="https://doi.org/10.1007/s00440-007-0057-2"><cite>Probability
+Theory and Related Fields</cite> <strong>140</strong> (2008): 41--82</a>
+	<li>Fabien Panloup, "Recursive computation of the invariant measure of
+a stochastic differential equation driven by a L\'{e}vy
+process", <a href="http://arxiv.org/abs/math.PR/0509712">math.PR/0509712</a>
+	<li>Giovanni Peccati and Murad S. Taqqu, "Moments, cumulants and diagram formulae for non-linear functionals of random measures", <a href="http://arxiv.org/abs/0811/1726">arxiv:0811/1726</a>
+	<li>S. Peszat and J. Zabczyk, <a href="https://doi.org/10.1017/CBO9780511721373"><cite>Stochastic Partial Differential Equations with L&eacute;vy Noise: An evolution Equation Approach</cite></a>
+	<li>Philip Protter, <a href="https://doi.org/10.1007/978-3-662-10061-5"><cite>Stochastic Integration and Differential Equations</cite></a>
+	<li>Maxim Raginsky
+		<ul>
+		<li><cite>Stochastic Differential Equations: A Systems-Theoretic Approach</cite> [<a href="https://maxim.ece.illinois.edu/teaching/spring23/SDE_book.pdf">PDF draft via Prof. Raginsky</a>.  The parts I've read are extremely good, and I hope he finishes it soon.]
+		</ul>
+	<LI>A. J. Roberts, "Normal form transforms separate slow and fast modes in stochastic dynamical systems", <a href="http://arxiv.org/abs/math.DS/0701623">math.DS/0701623</a>
+	<li>Simo S&auml;rkk&auml; and Arno Solin, <a href="https://doi.org/10.1017/9781108186735"><cite>Applied Stochastic Differential Equations</cite></a>
+	<li>Alexander Sokol, Niels Richard Hansen, "Causal interpretation of stochastic differential equations", <a href="https://doi.org/10.1214/EJP.v19-2891"><cite>Electronic Journal of Probability</cite> <strong>19</strong> (2014): 100</a>, <a href="http://arxiv.org/abs/1304.0217">arxiv:1304.0217</a>
+	<li>Daniel W. Stroock, <a href="https://doi.org/10.1515/9781400835577"><cite>Markov Processes from K. Ito's Perspective</cite></a>
+	<li>Arne Traulsen, Jens Christian Claussen, Christoph Hauert,
+"Stochastic differential equations for evolutionary dynamics with demographic
+noise and mutations", <a href="http://arxiv.org/abs/1203.3367">arxiv:1203.3367</a>
+	<li>Ramon van Handel, "Almost Global Stochastic Stability", <a
+href="http://arxiv.org/abs/math.PR/0411311">math.PR/0411311</a> ["We develop a
+method to prove almost global stability of stochastic differential equations in
+the sense that almost every intial point ... is asymptotically attracted to the
+origin with unit probability."]
+	<li>Wei Wang and Jinqiao Duan, "Invariant manifold reduction and
+bifurcation for stochastic partial differential
+equations", <a href="http://arxiv.org/abs/math.DS/0607050">math.DS/0607050</a>
+	<li>Wei Wang, A. J. Roberts and Jinqiao Duan, "Large deviations for
+slow-fast stochastic partial differential
+equations", <a href="http://arxiv.org/abs/1001.4826">arxiv:1001.4826</a> ["the
+rate function is exactly that of the averaged equation plus the fluctuating
+deviation which is a stochastic partial differential equation with small
+Gaussian perturbation"]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/stoch-diff-eqs.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/stoch-diff-eqs.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

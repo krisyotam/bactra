@@ -1,0 +1,603 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Causal Inference</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Causal Inference</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 06 Feb 2026 14:20</i>
+<br><i><a href="faq.html#5.4">First version</a>: 11 May 2012</i>
+
+<hr>
+
+<P>
+
+
+<P>Spun off
+from <a href="causality.html">Causality</a>.  <a href="graphical-causal-models.html">Graphical
+causal models</a> are, I think very strongly, the best way to approach this,
+and so they get their own notebook.
+
+<P>Things I need to learn more about: <a href="instrumental-variables.html">non-linear and non-parametric instrumental
+variables estimators</a>.
+
+<P><em>Something that puzzles me</em>: Can we estimate the causal effects of
+common institutions?  To give the concrete example that made this strike me:
+suppose we want to know whether offering new Ph.D.s "good" post-doctoral
+fellowships helps their later career.  Any one post-doc program could try to
+estimate its effect in any of several well-established ways.  (For instance, it
+might compare those who accept their fellowships to those just below the
+cut-off, or those to whom it made offers which were declined.)  However, those
+control cases are very likely individuals who are going to get such
+fellowships, or similar treatment, anyway.  The program is at most getting at
+its differential effect, compared to going into a different but similar
+program, in an institutional context where such programs are common (for the
+relevant population).  It is entirely possible that each program has no
+differential effect, but that if they were all shut down, everyone would be
+much worse off.  Is there any way to identify the effect of a pervasive
+institution, short of doing the experiment of, say, arbitrarily excluding half
+the relevant population?  (This is obviously related to all sorts of questions,
+like paradoxes of composition, interference, etc.)
+
+<P>See also:
+	<a href="computational-mechanics.html">Computational Mechanics</a>;
+	<a href="network-experiments.html">Experiments on Social Networks</a>;
+	<a href="graphical-models.html">Graphical Models</a>;
+	<a href="homophily-vs-influence.html">Homophily and Influence in Social Networks</a>;
+	<a href="learning-inference-induction.html">Machine Learning,
+Statistical Inference, and Induction</a>
+
+<ul>Recommended (current big picture):
+	<li><a href="http://www.hss.cmu.edu/philosophy/faculty-glymour.php">Clark Glymour</a>
+		<ul>
+		<li><cite>The Mind's Arrows: Bayes Nets and Graphical Causal
+Models in Psychology</cite>
+[<a href="../weblog/algae-2006-07.html#glymour-arrows">Mini-review</a>]
+		<li>"What Went Wrong?  Reflections on Science by Observation
+and <cite>The Bell Curve</cite>", <cite>Philosophy of Science</cite>
+<strong>65</strong> (1998): 1--32
+[<a href="http://www.hss.cmu.edu/philosophy/glymour/glymour1998.pdf">PDF
+reprint</a> via Prof. Glymour]
+		</ul>
+	<li>Sander Greenland, Judea Pearl and James M. Robins,
+"Causal Diagrams for Epidemiologic Research", <cite>Epidemiology</cite>
+<strong>10</strong> (1999): 37--48 [<a href="http://ftp.cs.ucla.edu/pub/stat_ser/r251.pdf">PDF via Prof. Pearl</a>.  Very much <em>not</em> just for
+epidemiologists.]
+	<li>Stephen L. Morgan and Christopher Winship, <cite>Counterfactuals
+and Causal Inference: Methods and Principles for Social Research</cite>
+[<a href="../weblog/algae-2010-07.html#morgan-winship">Mini-review</a>]
+	<li>Judea Pearl
+		<ul>
+		<li>"Causal Inference in Statistics: An Overview",
+<a href="http://projecteuclid.org/euclid.ssu/1255440554"><cite>Statistics Surveys</cite> <strong>3</strong> (2009): 96--146</a>
+		<li><cite>Causality: Models, Reasoning and
+Inference</cite>
+		</ul>
+	<li>Donald B. Rubin and Richard P. Waterman, "Estimating the Causal
+Effects of Marketing Interventions Using Propensity Score
+Methodology", <a href="http://arxiv.org/abs/math.ST/0609201">math.ST/0609201</a>
+= <cite>Statistical Science</cite> <strong>21</strong> (2006): 206--222 [A good
+description of Rubin et al.'s methods for causal inference, adapted to the
+meanest understanding.  I list this here rather than under "more specialized"
+because Rubin and Waterman do a very good job of explaining, in a clear and
+concrete problem, just how and why the newer techniques of causal inference are
+valuable, with just enough technical detail that it doesn't seem like magic.
+Rubin's paper-collection, <cite>Matched Sampling for Causal Effects</cite>, has
+much, much more if this appeals to you, though it is just a paper collection
+and not a proper book, so there's a lot of redundancy.]
+	<li>Peter Spirtes, Clark Glymour and Richard Scheines, <cite>Causation,
+Prediction and Search</cite> [<a href="../weblog/algae-2009-12.html#SGS">Comments</a>]
+	</ul>
+
+<ul>Recommended (close ups):
+	<li>Kevin Arceneaux, Alan S. Gerber, Donald P. Green,
+"A Cautionary Note on the Use of Matching to Estimate Causal Effects: An Empirical Example Comparing Matching Estimates to an Experimental Benchmark",
+<a href="https://doi.org/10.1177/0049124110378098">Sociological Methods and
+Research</cite> <strong>39</strong> (2010): 256--282</a> ["Cautionary" is
+not really strong enough.]
+	<li>Peter M. Aronow and Cyrus Samii, "Does Regression Produce Representative Estimates of Causal Effects?", <a href="http://ssrn.com/abstract=2224964">ssrn/2224964</a>
+	<li>Bryant Chen and Judea Pearl, "Regression and Causation: A Critical Examination of Econometrics Textbooks" [<a href="http://ftp.cs.ucla.edu/pub/stat_ser/r395.pdf">PDF preprint</a> via Prof. Pearl]
+	<li>Tianjiao Chu and Clark Glymour, "Search for Additive Nonlinear Time Series Causal Models", <a href="http://jmlr.csail.mit.edu/papers/v9/chu08a.html"><cite>Journal of Machine Learning Research</cite> <strong>9</strong> (2008): 967--991</a>
+	<li>Diego Colombo, Marloes H. Maathuis, Markus Kalisch, Thomas S. Richardson, "Learning high-dimensional directed acyclic graphs with latent and selection variables", <a href="http://arxiv.org/abs/1104.5617">arxiv:1104.5617</a>
+	<li>Allan Dafoe, "First Do No Harm: The Risks of Modeling Temporal Dependence" [<a href="http://polmeth.wustl.edu/media/Paper/DafoeFDNH_1.pdf">PDF preprint</a>]
+	<li>Angus Deaton, "Instruments, Randomization, and Learning about
+Development", <a href="https://doi.org/10.1257/jel.48.2.424"><cite>Journal
+of Economic Literature</cite> <strong>48</strong> (2010): 424--455</a> [<a
+href="http://www.princeton.edu/~deaton/downloads/deaton%20instruments%20randomization%20learning%20about%20development%20jel%202010.pdf">PDF reprint</a> via Prof. Deaton]
+	<li>Vanessa Didelez, "Causal Reasoning for Events in Continuous Time: A Decision–Theoretic Approach", <a href="http://www.homepages.ucl.ac.uk/~ucgtrbd/uai2015_causal/papers/didelez.pdf">UAI 2015</a>
+	<li>Vanessa Didelez, Sha Meng, Nuala A. Sheehan, "Assumptions of IV Methods for Observational Epidemiology", <cite>Statistical Science</cite>
+<strong>25</strong> (2010): 22--40, <a href="http://arxiv.org/abs/1011.0595">arxiv:1011.0595</a>
+	<li>Felix Elwert and Nicholas A. Christakis,
+"Wives and Ex-Wives: A New Test for Homogamy Bias in the Widowhood Effect",
+<a href="https://doi.org/10.1353/dem.0.0029"><cite>Demography</cite> <strong>45</strong> (2008): 851--873</a> [<a href="http://www.ssc.wisc.edu/soc/faculty/pages/docs/elwert/Elwert_Triads%20proofs.pdf">PDF preprint</a> courtesy of Prof. Elwert]
+	<li>Robin J. Evans and Vanessa Didelez, "Recovering from Selection Bias using Marginal Structure in Discrete Models", <a href="http://www.homepages.ucl.ac.uk/~ucgtrbd/uai2015_causal/papers/evans.pdf">UAI 2015</a>
+	<li>Franklin M. Fisher, "A Correspondence Principle for Simultaneous
+Equation
+Models", <a href="http://www.jstor.org/stable/1909242"><cite>Econometrica</cite> <strong>38</strong>
+(1970): 73--92</a> [When are simultaneous systems of equations legitimate
+limits of models of time-evolution? And when does it make sense to calculate
+causal effects in simultaneous-equation models by "surgery"?]
+	<li>Carlos Fern&anacute;ndez-Lor&iacute;a, Foster Provost, "Causal Decision Making and Causal Effect Estimation Are Not the Same... and Why It Matters", <a href="http://arxiv.org/abs/2104.04103">arxiv:2104.04103</a> [<a href="http://bactra.org/weblog/1182.html">Comments</a>]
+	<li>Clive Granger, "Investigating Causal Relations by Econometric
+Models and Cross Spectral
+Methods", <cite>Econometrica</cite> <Strong>37</strong> (1969): 424--439 [His
+original paper on what has come to be called "Granger causality".  It's
+actually very interesting &mdash; I hadn't realized he got the idea from
+reading <a href="wiener.html">Norbert Wiener</a>, but in retrospect that makes
+sense and explains why he formulated his test in the frequency domain &mdash;
+but I feel it's very much a dead end for actual causal inference.]
+	<li>Kevin D. Hoover, <a href="http://bactra.org/weblog/algae-2013-08.html#causality-in-macro"><cite>Causality in Macroeconomics</cite></a>
+	<li>Edward H. Kennedy
+		<ul>
+		<li>"Optimal doubly robust estimation of heterogeneous causal effects", <a href="http://arxiv.org/abs/2004.14497">arxiv:2004.14497</a>
+		<li>"Semiparametric doubly robust targeted double machine learning: a review", <a href="http://arxiv.org/abs/2203.06469">arxiv:2203.06469</a>
+		</ul>
+	<li>Gary King and Richard Nielsen, "Why Propensity Scores Should Not Be Used for Matching" [<a href="http://gking.harvard.edu/publications/why-Propensity-Scores-Should-Not-Be-Used-Formatching">Preprint via Prof. King</a>.  The point about
+trying to mimic an fully randomized rather than a blocked experiment is an
+interesting and I think correct one...]
+	<li>Samantha Kleinberg, <cite>An Algorithmic Enquiry Concerning Causality</cite> [Ph.D. thesis, NYU, 2010; <a href="http://cs.nyu.edu/web/Research/Theses/kleinberg_samantha.pdf">PDF</a>]
+	<li>Gustavo Lacerda, Peter Spirtes, Joseph Ramsey and Patrik O. Hoyer,
+"Discovering Cyclic Causal Models by using Independent Components Analysis"
+[<a href="http://www.optimizelife.com/cyclic-discovery.pdf">PDF draft</a> via
+Gustavo]
+	<li>Jan Lemeire, Dominik Janzing, "Replacing Causal Faithfulness with Algorithmic Independence of Conditionals", <a href="https://doi.org/10.1007/s11023-012-9283-1"><cite>Minds and Machines</cite> <strong>23</strong> (2013): 227--249</a>
+	<li>Judith Lok, <cite>Statistical Modeling of Causal Effects in Time</cite> (Ph.D. thesis, Vrije Universiteit Amsterdam, 2001)
+	<li>Marloes H. Maathuis, Markus Kalisch, Peter B&uuml;hlmann, "Estimating high-dimensional intervention effects from observational data", <cite>Annals
+of Statistics</cite> <strong>37</strong> (2009): 3133--31654, <a href="http://arxiv.org/abs/0810.4214">arxiv:0810.4214</a>
+	<li>Nicolaj Norgaard M&uuml;hlbach, "Tree-based Control Methods: Consquences of Moving the US Embassy", <a href="http://arxiv.org/abs/1909.03968">arxiv:1909.03968</a> [I find the methodology interesting, but am not sure that the application really meets the assumptions...]
+	<li><a href="http://www.cs.cas.cz/~mp">Milan Palus</a> and Aneta
+Stefanovska, "Direction of coupling from phases of interacting oscillators: An
+information-theoretic approach", <a
+href="https://doi.org/10.1103/PhysRevE.67.055201"><cite>Physical Review
+E</cite> <strong>67</strong> (2003): 055201</a> [Thanks to Prof. Palus for a
+reprint.  This is a kind of information-theoretic generalization of Granger
+causality.]
+	<li>Judea Pearl, "Linear Models: A Useful ``Microscope'' for Causal Analysis", <a href="https://doi.org/10.1515/jci-2013-0003"><cite>Journal of Causal Inference</cite> <strong>1</strong> (2013): 155--170</a>
+	<li>Tom Pepinsky, <a href="http://blogs.cornell.edu/indolaysia/2011/12/21/omfg-exogenous-variation-or-can-you-find-good-nails-when-you-find-an-indonesian-politics-hammer/">"OMFG Exogenous Variation! Or, Can You Find Good Nails When You Find an Indonesian Politics Hammer?"</a> [Admittedly,
+less formal in presentation than many of the rest of these links]
+	<li>Maxim Raginsky, "Directed information and Pearl's causal calculus", <a href="http://arxiv.org/abs/1110.0718">arxiv:1110.0718</a>
+	<li>J. D. Ramsey, S. J. Hanson, C. Hanson, Y. O. Halchenko,
+R. A. Poldrack and C. Glymour, "Six Problems for Causal Inference from
+fMRI", <cite>NeuroImage</cite> <strong>49</strong> (2010): 1545--1558
+[<a href="http://psychology.rutgers.edu/~jose/Six_problems.pdf">PDF</a> via
+Prof. Hanson; thanks to Prof. Glymour for having shared a preprint with me]
+	<li>James M. Robins, Richard Scheines, Peter Spirtes and Larry
+Wasserman, "Uniform Consistency in Causal Inference",
+<cite>Biometrika</cite> <strong>90</strong> (2003): 491--515
+[<a href="http://www.stat.cmu.edu/tr/tr725/tr725.html">CMU Statistics Tech
+Report 725</a>, 2000]
+	<li>Mark R. Rosenzweig and Kenneth I. Wolpin, <a href="https://doi.org/10.1257/jel.38.4.827">"Natural "Natural Experiments" in Economics", <cite>Journal of Economic Literature</cite> <strong>38</strong> (2000): 827--874</a>
+	<li>Heather Sarsons, "Rainfall and Conflict" [From the Annals of Invalid Instruments...  <a href="http://www.econ.yale.edu/conference/neudc11/papers/paper_199.pdf">PDF preprint</a>]
+	<li>Amit Sharma, Jake M. Hofman and Duncan J. Watts, "Estimating the Causal Impact of Recommendation Systems from Observational Data", pp. 453--470 in
+Michal Feldman, Michael Schwarz and Tim Roughgarden (eds.), <a href="https://doi.org/10.1145/2764468.2764488"><cite>Proceedings of the Sixteenth ACM Conference on Economics and Computation</cite> [EC '15]</a>, <a href="http://arxiv.org/abs/1510.05569">arxiv:1510.05569</a> [Recommendable in this context as a nice case study]
+	<li><a href="simon.html">Herbert Simon</a>
+		<ul>
+		<li>"Causal Ordering and Identifiability", in <cite>Studies in
+Econometric Method</cite>, 1953; reprinted as chapter 1 in Simon's <cite>Models
+of Man</cite>
+[<a href="http://cowles.econ.yale.edu/P/ccdp/st/s-0353.pdf">PDF</a> of the 1950
+preprint version, as "The Causal Principle and the Identification Problem"]
+		<li>"Spurious Correlation: A Causal Interpretation",
+<cite>Journal of the American Statistical
+Association</cite> <strong>49</strong> (1954): 467-479
+[<a href="http://cowles.econ.yale.edu/P/cp/p00b/p0089.pdf">PDF reprint</a>]
+		</ul>
+	<li>Rahul Singh, Maneesh Sahani and Arthur Gretton, "Kernel Instrumental Variable Regression", <a href="http://arxiv.org/abs/1906.00232">arxiv:1906.00232</a>
+	<li>Bonnie Smith, Elizabeth L. Ogburn, Matt McGue, Saonli Basu, Daniel O. Scharfstein, "Causal Effects in Twin Studies: the Role of Interference", <a href="http://arxiv.org/abs/2007.04511">arxiv:2007.04511</a> [Comments under <a href="heritability.html#ogburn-twin">Heritability</a>]
+	<li>Michael E. Sobel
+		<ul>
+		<li>"Does Marriage Boost Men's Wages? Identification of Treatment Effects in Fixed Effects Regression Models for Panel Data", <a href="https://doi.org/10.1080/01621459.2011.646917"><cite>Journal of the American Statistical Association</cite> <strong>107</strong> (2012): 521--529</a>
+		<li>"What Do Randomized Studies of Housing Mobility Demonstrate? Causal Inference in the Face of Interference", <a href="https://doi.org/10.1198/016214506000000636"><cite>Journal of the American Statistical Association</cite> <strong>101</strong> (2006): 1398--1407</a>
+		</ul>
+	<li>Peter Spirtes, "Limits on Causal Inference from
+Observational Data" [<a href="http://www.hss.cmu.edu/philosophy/spirtes/rosenbaum.ps">PostScript preprint</a>; <a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.34.7504&rep=rep1&type=pdf">PDF</a>]
+	<li>Bastian Steudel and Nihat Ay, "Information-theoretic inference of common ancestors", <a href="http://arxiv.org/abs/1010.5720">arxiv:1010.5720</a>
+	<li>Elizabeth A. Stuart, "Matching Methods for Causal Inference: A Review and a Look Forward", <a href="http://projecteuclid.org/euclid.ss/1280841730"><cite>Statistical Science</cite> <strong>25</strong> (2010): 1--21</a>, <a href="http://arxiv.org/abs/1010.5586">arxiv:1010.5586</a>
+	<li>C. Uhler, G. Raskutti, B. Yu, Peter B&uuml;hlmann, "Geometry of faithfulness assumption in causal inference", <a href="http://arxiv.org/abs/1207.0547">arxiv:1207.0547</a>
+	<li>Halbert White and Karim Chalak, "Settable Systems: An Extension of Pearl's Causal Model with Optimization, Equilibrium, and Learning",
+<a href="http://jmlr.csail.mit.edu/papers/v10/white09a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>10</strong> (2009): 1759--1799</a> [Thanks to Doug White for a preprint]
+	<li><a href="http://www.wjh.harvard.edu/soc/faculty/winship/">Christopher Winship</a>
+		<ul>
+		<li><a
+href="http://www.wjh.harvard.edu/~cwinship/cfa.html">Counterfactual Causal
+Analysis</a> [Repository page with papers aimed
+at <a href="sociology.html">sociological</a> applications]
+		<li>and Stephen L. Morgan, "Estimation of Causal Effects from
+Observational Data," <cite>Annual Review of
+Sociology</cite> <strong>25</strong> (1999): 659--706
+[<a
+href="http://www.wjh.harvard.edu/~cwinship/cfa_papers/theestimationof.pdf">PDF
+reprint, large</a>]
+		<li>and Michael Sobel, "Causal Inference in Sociological
+Studies" [<a
+href="http://www.wjh.harvard.edu/~cwinship/cfa_papers/causalinference.pdf">PDF
+preprint</a>]
+		</ul>
+	</ul>
+
+<ul>Recommended, communication:
+	<li>Samuel J. Gershman and Tomer D. Ullman, "Causal implicatures from correlational statements", <a href="https://doi.org/10.1371/journal.pone.0286067" name="gershman-ullman"><cite>PLoS ONE</cite> <strong>18</strong> (2023): e0286067</a> [I will quote the abstract in full: "Correlation does not imply causation, but this does not necessarily stop people from drawing causal inferences from correlational statements. We show that people do in fact infer causality from statements of association, under minimal conditions. In Study 1, participants interpreted statements of the form 'X is associated with Y' to imply that Y causes X. In Studies 2 and 3, participants interpreted statements of the form 'X is associated with an increased risk of Y' to imply that X causes Y. Thus, even the most orthodox correlational language can give rise to causal inferences."  The moral I would draw from this is that scientists might as well do proper causal inference, because hedging language isn't going to accomplish anything anyway.]
+	</ul>
+
+<ul>Recommended (historical):
+	<li>Hubert M. Blalock, <cite>Causal Inferences in Nonexperimental
+Research</cite> [<a href="../weblog/algae-2011-06.html#blalock">Comments</a>]
+	<li>Jerzy Neyman, "On the Application of Probability Theory to
+Agricultural Experiments: Essay on Principles, Section
+9", <a href="http://projecteuclid.org/euclid.ss/1177012031"><cite>Statistical
+Science</cite> <strong>5</strong> (1990): 465--472</a> [Translation of part of Neyman's 1923 dissertation]
+	</ul>
+
+<ul>Not altogether recommended:
+	<li>Guido W. Imbens and Donald B. Rubin, <cite>Causal
+Inference for Statistics, Social, and Biomedical Sciences: An Introduction</cite> [for reasons given in my <a href="https://doi.org/10.1080/01621459.2016.1235436">review for the <cite>Journal of the American Statistical Association</cite></a>]
+	<li>Yuta Saito, Shota Yasui, "Counterfactual Cross-Validation: Stable
+Model Selection Procedure for Causal Inference
+Models", <a href="http://arxiv.org/abs/1909.05299">arxiv:1909.05299</a> [My
+notes after reading were as follows: Their goal is a good one, but the
+fundamental issue is that we don't <em>have</em> observations of
+individual-level causal effects to cross-validate against. So they proxy that
+by a very standard doubly-robust estimator of said effects; at which point, why
+not just use that estimator? In any case, I want to see comparisons to the
+Naive Statistician's approach of just cross-validating for outcomes (rather
+than differences in potential outcomes).  I should add that I've only read
+version 1 of the paper, from September 2019, and as I add this, in July 2020, they're up to version 5...]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="http://www.stat.cmu.edu/~cshalizi/uADA/"><cite>Advanced Data Analysis from an Elementary Point of View</cite></a>, Part III (chapters on causal inference for statistics students)
+	<li>CRS and Andrew C. Thomas, "Homophily and Contagion Are Generically
+Confounded in Observational Social Network
+Studies", <a href="http://arxiv.org/abs/1004.4704">arxiv:1004.4704</a>
+[<a href="http://bactra.org/weblog/656.html">Less-technical weblog version</a>]
+	</ul>
+
+<ul>To read:
+	<li>Mickel Aickin, <cite>Causal Analysis in Biomedicine and
+Epidemiology: Based on Minimal Sufficient Causation</cite>
+	<li>Nicola Ancona, Daniele Marinazzo and Sebastiano Stramaglia,
+"Extending Granger causality to nonlinear systems", <a
+href="http://arxiv.org/abs/physics/0405009">physics/0405009</a>
+	<li>Sivaraman Balakrishnan, Edward H. Kennedy, Larry Wasserman, "The Fundamental Limits of Structure-Agnostic Functional Estimation", <a href="http://arxiv.org/abs/2305.04116">arxiv:2305.04116</a>
+	<li>Aron Barbey and Phillip Wolff, "Learning Causal Structure from
+Reasoning", <a href="http://philsci-archive.pitt.edu/archive/00003176/">phil-sci/3176</a>
+	<li>Michael Baumgartner, "Inferring Causal
+Complexity", <a
+href="http://philsci-archive.pitt.edu/archive/00002879/">phil-sci/2879</a>
+[Identifying causal structures among Boolean variables, handling "both mutually
+dependent causes, i.e. causal chains, and multiple effects, i.e. epiphenomena"]
+	<li>Derek Beach and Rasmus Brun Pedersen, <a href="https://www.press.umich.edu/10072208/process_tracing_methods"><cite>Process-Tracing Methods:
+Foundations and Guidelines</cite></a>
+	<li>Alexandre Belloni, Victor Chernozhukov, Christian Hansen, "Inference on Treatment Effects After Selection Amongst High-Dimensional Controls", <a href="http://arxiv.org/abs/1201.0224">arxiv:1201.0224</a>
+	<li>Alexandre Belloni, Victor Chernozhukov, Ivan Fern&aacute;ndez-Val, Christian Hansen, "Program Evaluation and Causal Inference with High-Dimensional Data",
+<cite>Econometrica</cite> <strong>85</strong> (2017): 233--298</a>,
+<a href="http://arxiv.org/abs/1311.2645">arxiv:1311.2645</a>
+	<li>Andrew Bennett, "Process Tracing and Causal Inference",
+<a href="http://philsci-archive.pitt.edu/8872/">phil-sci/8872</a>
+	<li>Carlo Berzuini, Luisa Bernardinell and Philip Dawid (eds.), <cite>Causality: Statistical Perspectives and Applications</cite>
+	<li>Aaron P. Blaisdell, Kosuke Sawa, Kenneth J. Leising, and Michael
+R. Waldmann, "Causal Reasoning in Rats", <a
+href="https://doi.org/10.1126/science.1121872"><cite>Science</cite>
+<strong>311</strong> (2006): 1020--1022</a>
+	<li>Hans-Peter Blossfeld and Gotz Rohwer, <cite>Techniques of
+Event-History Modeling: New Approach to Causal Analysis</cite>
+	<li>Kenneth A. Bollen and Shawn Bauldry, "Model Identification and Computer Algebra", <a href="https://doi.org/10.1177/0049124110366238"><cite>Sociological Methods and Research</cite> <strong>39</strong> (2010): 127--156</a>
+	<li>Michael B. Bracken, <a href="http://yalebooks.com/book/9780300216837/risk-chance-and-causation"><cite>Risk, Chance, and Causation: Investigating the Origins and Treatment of Disease</cite></a>
+	<li>John G. Bullock and Donald P. Green Shang E. Ha, "Yes, But What’s the Mechanism? (Don’t Expect an Easy Answer)", <a href="https://doi.org/10.1037/a0018933"><cite>Journal of Personality and Social Psychology</cite> <strong>98</strong> (2010): 550--558 [<a href="http://bullock.research.yale.edu/papers/mediation_JPSP_final.pdf">PDF reprint</a> via Dr. Bullock]
+	<li>Zhihong Cai, Manabu Kuroki, "On Identifying Total Effects in the
+Presence of Latent Variables and Selection Bias", UAI
+2008, <a href="http://arxiv.org/abs/1206.3239">arxiv:1206.3239</a>
+	<li>Yonghong Chen, Steven L. Bressler, and Mingzhou Ding, "Frequency
+decomposition of conditional Granger causality and application to multivariate
+neural field potential
+data", <a href="http://arxiv.org/abs/q-bio.NC/0608034">q-bio.NC/0608034</a>
+= <cite>Journal of Neuroscience Methods</cite> <strong>150</strong> (2006):
+228--237</a>
+	<li>Victor Chernozhukov, Kaspar W&uuml;thrich, Yinchu Zhu, "An Exact and Robust <a href="conformal-prediction.html">Conformal Inference</a> Method for Counterfactual and Synthetic Controls", <a href="http://arxiv.org/abs/1712.09089">arxiv:1712.09089</a>
+	<li>Fotini Christia, Jessy Xinyi Han, Andrew Miller, Devavrat Shah, S. Craig Watkins, Christopher Winship, "A Causal Framework to Evaluate Racial Bias in Law Enforcement Systems", <a href="http://arxiv.org/abs/2402.14959">arxiv:2402.14959</a>
+	<li>David Clingingsmith, Asim Ijaz Khwaja and Michael Kremer, "Estimating the Impact of The Hajj: Religion and Tolerance in Islam's Global Gathering",
+<a href="https://doi.org/10.1162/qjec.2009.124.3.1133"><cite>Quarterly
+Journal of Economics</cite>
+<strong>124</strong> (2009): 1133--1170</a>
+	<li>Timothy G. Conley, Christian B. Hansen and Peter E. Rossi,
+"Plausibly
+Exogenous", <a href="https://doi.org/10.1162/REST_a_00139"><cite>The Review
+of Economics and Statistics</cite> <strong>94</strong> (2012): 260--272</a>
+	<li>Daniel Commenges, Anne Gegout-Petit, "A general dynamical statistical model with possible causal interpretation", <a href="https://doi.org/10.1111/j.1467-9868.2009.00703.x"><cite>Journal of the Royal Statistical Society</cite> B <strong>71</strong> (2009): 719--736</a>, <a href="http://arxiv.org/abs/0710.4396">arxiv:0710.4396</a>
+	<li>Alexander D'Amour, "On Multi-Cause Causal Inference with Unobserved Confounding: Counterexamples, Impossibility, and Alternatives", <a href="http://arxiv.org/abs/1902.10286">arxiv:1902.10286</a>
+	<li>P. Daniusis, D. Janzing, J. Mooij, J. Zscheischler, B. Steudel, K. Zhang and B. Sch&ouml;lkopf, "Inferring deterministic causal relations",
+<cite>UAI 2010</cite> [<a href="http://www.kyb.mpg.de/publication.html?publ=6620">Abstract, preprint</a>.  I heard the talk,
+which was very interesting, but want to understand the idea better.  If you fed
+this a seauence from the Arnold cat map, could it get the arrow of time?]
+	<li>A. Philip Dawid and Vanessa Didelez, "Identifying the consequences of dynamic treatment strategies: A decision-theoretic overview", <a href="http://projecteuclid.org/euclid.ssu/1289579930"><cite>Statistics Surveys</cite> <strong>4</strong> (2010): 184--231</a>
+	<li>Vanessa Didelez, Svend Kreiner and Niels Keiding, "Graphical Models
+for Inference Under Outcome-Dependent
+Sampling", <a href="http://projecteuclid.org/euclid.ss/1294167965"><cite>Statistical
+Science</cite> <strong>25</strong> (2010): 368--387</a>, <a href="http://arxiv.org/abs/1101.0901">arxiv:1101.0901</a>
+	<li>Mingzhou Ding, Yonghong Chen and Steve L. Bressler,
+"Granger Causality: Basic Theory and Application to Neuroscience",
+<a href="http://arxiv.org/abs/q-bio.QM/0608035">q-bio.QM/0608035</a> = pp.
+451--474 in B. Schelter, M. Winterhalder, and J. Timmer (eds.), <cite>Handbook
+of Time Series Analysis</cite>
+	<li>Patrick Doreian, "Causality in Social Network Analysis",
+<a href="https://doi.org/10.1177/0049124101030001005"><cite>Sociological
+Methods and Research</cite> <strong>30</strong> (2001): 81--114</a>
+	<li>Thad Dunning, "Improving Causal Inference: Strengths and Limitations
+of Natural Experiments", <a href="https://doi.org/10.1177/1065912907306470"><cite>Political
+Research Quarterly</cite> <strong>61</strong> (2008): 282--293</a>
+[<a href="http://www.thaddunning.com/wp-content/uploads/2010/03/Dunning_PRQ.pdf">PDF reprint</a> via Prof. Dunning]
+	<li>Frederick Eberhardt and Richard Scheines, "Interventions and Causal
+Inference", <a
+href="http://philsci-archive.pitt.edu/archive/00002944/">phil-sci/2944</a>
+	<li>Michael Eichler
+		<ul>
+		<li>"Graphical modelling of multivariate time
+series", <a href="http://arxiv.org/abs/math.ST/0610654">math.ST/0610654</a>
+		<li>"Graphical Gaussian modelling of multivariate time series with latent variables", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v9/eichler10a.html"><cite>Journal of Machine Learning Research</cite> Proceedings <strong>9</strong> (2010): 193--200</a>
+		</ul>
+	<li>Elena Erosheva, Emily W. Walton and David T. Takeuchi, "Self-Rated
+Health among Foreign- and U.S.-Born Asian Americans: A Test of
+Comparability", <a
+href="http://www.lww-medicalcare.com/pt/re/medcare/abstract.00005650-200701000-00011.htm;jsessionid=HYlGLmcDppvFBcT2Sqf3kz9ZdwjyvWSgYJcSJvP91DycpG6pYgXF!1071114
+923!181195629!8091!-1"><cite>Medical
+Care</cite> <strong>45</strong> (2007): 80--87</a> [As an application of
+propensity-score matching to a multi-level response]
+	<li>Carlos Fern&aacute;ndez-Lor&iacute;a, Foster Provost, "Causal Classification: Treatment Effect Estimation vs. Outcome Prediction", <a href=""><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 59</a>
+	<li>David A. Freedman
+		<ul>
+		<li>"On Specifying Graphical Models for Causation," UCB
+Stat. Tech. Rep. 601 [<a
+href="http://www.stat.berkeley.edu/tech-reports/601.abstract">abstract</a>, <a
+href="http://www.stat.berkeley.edu/~census/601.pdf">pdf</a>]
+		<li><a href="http://cambridge.org/9780521195003"><cite>Statistical Models and Causal Inference: A Dialogue with the Social Sciences</cite></a>
+		</ul>
+	<li>Anne Gegout-Petit and Daniel Commenges, "A general definition of
+influence between stochastic processes", <a href="http://arxiv.org/abs/0905.3619">arxiv:0905.3619</a>
+	<li>Glymour and Cooper (eds.), <cite>Computation, Causation and
+Discovery</cite>
+	<li>Adam Glynn and Kevin Quinn, "Non-parametric Mechanisms and Causal
+Modeling" [<a href="http://polmeth.wustl.edu/retrieve.php?id=703">PDF
+preprint</a>]
+	<li>Jorge Goncalves and Sean Warnick, "Dynamical Structure Functions
+for the Estimation of LTI Networks with Limited Information", <a
+href="http://arxiv.org/abs/q-bio.MN/0610008">q-bio.MN/0610008</a>
+[LTI = "linear, time-invariant"]
+	<li>Alison Gopnik and Laura Schulz (eds.), <cite>Causal Learning:
+Psychology, Philosophy and Computation</cite>
+	<li>James B. Grace, <cite>Structural Equation Modeling and Natural Systems</cite> [<a href="https://doi.org/9780521546539">Blurb</a>]
+	<li>Shantanu Gupta, Zachary C. Lipton, David Childers, "Efficient Online Estimation of Causal Effects by Deciding What to Observe", <a href="http://arxiv.org/abs/2108.09265">arxiv:2108.09265</a>
+	<li>Stefan Haufe, Guido Nolte, Klaus-Robert Mueller and Nicole Kraemer,
+"Sparse Causal Discovery in Multivariate Time
+Series", <a href="http://arxiv.org/abs/0901.1234">arxiv:0901.1234</a> [I am not
+altogether happy with defining "causes" as "has a non-zero coefficient in a
+vector autoregression"...]
+	<li>Jeffrey Haydu, "Reversals of fortune: path dependency,
+problem solving, and temporal cases", <a href="https://doi.org/10.1007/s11186-009-9098-0"><cite>Theory and Society</cite> <strong>39</strong> (2010):
+25--48</a>
+	<li>Yang-Bo He and Zhi Geng, "Active Learning of Causal
+Networks with Intervention Experiments and Optimal Designs",
+<a href="http://jmlr.csail.mit.edu/papers/v9/he08a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>9</strong> (2008): 2523--2547</a>
+	<li>Jennifer L. Hill, "Bayesian nonparametric modeling for
+causal inference", <a href="https://doi.org/10.1198/jcgs.2010.08162"><cite>Journal of Computational and Graphical
+Statistics</cite> <strong>20</strong> (2011): 217--240</a> [Abstract doesn't address issues of identifiability, or the causation/prediction difference]
+	<li>Kosuke Imai, <cite>Quantitative Social Science</cite>
+	<li>Kosuke Imai, Luke Keele, and Teppei Yamamoto, "Identification,
+Inference and Sensitivity Analysis for Causal Mediation
+Effects", <a href="http://projecteuclid.org/euclid.ss/1280841733"><cite>Statistical
+Science</cite> <strong>25</strong> (2010): 51--71</a>
+	<li>Kosuke Imai, Gary King and Elizabeth Stuart, "Misunderstandings
+among Experimentalists and Observationalists about Causal Inference"
+[<a href="http://polmeth.wustl.edu/retrieve.php?id=720">PDF pre-print</a>]
+	<li>Katsuhiko Ishiguro, Nobuyuki Otsu, Max Lungarella and Yasuo
+Kuniyoshi, "Comparison of nonlinear Granger causality extensions for
+low-dimensional
+systems", <a href="https://doi.org/10.1103/PhysRevE.77.036217"><cite>Physical
+Review E</cite> <strong>77</strong> (2008): 036217</a>
+	<li>Michael Jachan, Kathrin Henschel, Jakob Nawrath, Ariane Schad, Jens
+Timmer and Bjorn Schelter, "Inferring direct directed-information flow from
+multivariate nonlinear time
+series", <a href="https://doi.org/10.1103/PhysRevE.80.011138"><cite>Physical
+Review E</cite> <strong>80</strong> (2009): 011138</a>
+	<li>Dominik Janzing, Xiaohai Sun and Bernhard Sch&ouml;lkopf, "Distinguishing Cause and Effect via Second Order Exponential Models", <a href="http://arxiv.org/abs/0910.5561">arxiv:0910.5561</a>
+	<li>David D. Jensen, Andrew S. Fast, Brian J. Taylor, Marc E. Maier,
+"Automatic Identification of Quasi-Experimental Designs for Discovering Causal
+Knowledge", <cite>SIGKDD</cite> 2008
+[<a href="http://kdl.cs.umass.edu/papers/Jensen-et-al-kdd2008.pdf">PDF
+reprint</a>]
+	<li>Changsung Kang, Jin Tian, "Inequality Constraints in Causal Models with Hidden Variables", <a href="http://arxiv.org/abs/1206.6829">arxiv:1206.6829</a>
+	<li>Amir-Hossein Karimi, Krikamol Muandet, Simon Kornblith, Bernhard Sch&ouml;lkopf, Been Kim, "On the Relationship Between Explanation and Prediction: A Causal View", <a href="http://arxiv.org/abs/2212.06925">arxiv:2212.06925</a>
+[To be clear, they mean the relations between methods for (supposedly) extracting an explanation for a model's decision, not between explaining and predicting phenomena outside the model.]
+	<li>Jack Katz, "From How to Why: On Luminous Description and
+Causal Inference in Ethnography"
+		<ul>
+		<li>"Part I", <cite>Ethnography</cite>
+<strong>2</strong> (2001): 443--473 [<a href="http://www.sscnet.ucla.edu/soc/faculty/katz/pubs/FromHow2Why_pt1.pdf">PDF reprint</a>]
+		<li>"Part II", <cite>Ethnography</cite> <strong>3</strong>
+(2002): 63--90 [<a href="http://www.sscnet.ucla.edu/soc/faculty/katz/pubs/FromHow2Why_pt2.pdf">PDF reprint</a>]
+		</ul>
+	<li>Alon Keinan, Ben Sandbank, Claus C. Hilgetag, Isaac Meilijson and
+Eytan Ruppin, "Fair Attribution of Functional Contribution in Artificial and
+Biological Networks", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/9/1887"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1887--1915</a>
+	<li>Samantha Kleinberg, <cite>Why: A Guide to Finding and Using Causes</cite>
+	<li>Dean Knox, Christopher Lucas, and Wendy K. Tam Cho, "Testing Causal Theories with Learned Proxies", <a href="https://doi.org/10.1146/annurev-polisci-051120-111443"><cite>Annual Review of Political Science</cite> <strong>25</strong> (2022): forthcoming</a>
+	<li>Ioannis Kontoyiannis, Maria Skoularidou, "Estimating the Directed Information and Testing for Causality", <a href="http://arxiv.org/abs/1507.01234">arxiv:1507.01234</a>
+	<li>Eliza Kosoy, David M. Chan, Adrian Liu, Jasmine Collins, Bryanna Kaufmann, Sandy Han Huang, Jessica B. Hamrick, John Canny, Nan Rosemary Ke, Alison Gopnik, "Towards Understanding How Machines Can Learn Causal Overhypotheses", <a href="http://arxiv.org/abs/2206.08353">arxiv:2206.08353</a>
+	<li>Manabu Kuroki, "Bounds on average causal effects in studies with a
+latent response variable", <a
+href="https://doi.org/10.1007/s001840400324"><cite>Metrika</cite>
+<strong>61</strong> (2005): 63--71</a>
+	<li>Manabu Kuroki, Zhihong Cai, Hiroki Motogaito "The Graphical
+Identification for Total Effects by using Surrogate Variables", UAI
+2005, <a href="http://arxiv.org/abs/1207.1392">arxiv:1207.1392</a>
+	<li>Vincent Lariviere, Yves Gingras, "The impact factor's Matthew effect: a natural experiment in bibliometrics", <a href="http://arxiv.org/abs/0908.3177">arxiv:0908.3177</a>
+	<li>Stephen A. Lauer, Nicholas G. Reich, Laura B. Balzer, "The covariate-adjusted residual estimator and its use in both randomized trials and observational settings", <a href="http://arxiv.org/abs/1910.11397">arxiv:1910.11397</a>
+	<li>Lihua Lei, Emmanuel J. Cand&egrave;s, "Conformal Inference of Counterfactuals and Individual Treatment Effects", <a href="http://arxiv.org/abs/2006.06138">arxiv:2006.06138</a> [Heard the talk...]
+	<li>Max A. Little, Reham Badawy, "Causal bootstrapping", <a href="http://arxiv.org/abs/1910.09648">arxiv:1910.09648</a>
+	<li>Liu Leqi, Edward H. Kennedy, "Median Optimal Treatment Regimes", <a href="http://arxiv.org/abs/2103.01802">arxiv:2103.01802</a>
+	<li>Judith J. Lok
+		<ul>
+		<li>"Mimicking counterfactual outcomes for the
+estimation of causal effects", <a
+href="http://arxiv.org/abs/math.ST/0409045">math.ST/0409045</a>
+		<li>"Statistical modelling of causal effects in continuous
+time", <cite>Annals of Statistics</cite> <strong>36</strong> (2008): 1464--1507, <a href="http://arxiv.org/abs/math.ST/0410271">math.ST/0410271</a>
+		</ul>
+	<li>Daniele Marinazzo, Mario Pellicoro and Sebastiano Stramaglia,
+"Nonlinear parametric model for Granger causality of time series",
+<a href="https://doi.org/10.1103/PhysRevE.73.066216"><cite>Physical Review
+E</cite> <strong>73</strong> (2006): 066216</a>,
+<a href="http://arxiv.org/abs/cond-mat/0602183">cond-mat/0602183</a>
+	<li>Conor Mayo-Wilson
+		<ul>
+		<li>"The Problem of Piecemeal Induction",
+<a href="https://doi.org/10.1086/662564"><cite>Philosophy of Science</cite> <strong>78</strong> (2011): 864--874</a>
+		<li><cite>Combining Causal Theories and Dividing Scientific Labor</cite> [Ph.D. thesis, CMU Philosophy Dept., 2012; thanks to Dr. Mayo-Wilson for a copy]
+		</ul>
+	<li>Vaughn R. McKim and Stephen P. Turner (ed.), <cite>Causality in
+Crisis?  Statistical Methods and the Search for Causal Knowledge in the Social
+Sciences</cite>
+	<li>Carlos García Meixide, David Ríos Insua, "Generative invariance: causal extrapolation without exogeneity", <a href="http://arxiv.org/abs/2402.15502">arxiv:2402.15502</a> [Big, if true, but I am <em>a priori</em> skeptical]
+	<li>K. Mengersen, S. A. Moynihan, R. L. Tweedie, "Causality and
+Association: The Statistical and Legal
+Approaches", <a href="http://arxiv.org/abs/0710.4459">arxiv:0710.4459</a>
+	<li>Trang Quynh Nguyen, Elizabeth A. Stuart, "Propensity score analysis with latent covariates: Measurement error bias correction using the covariate's posterior mean, aka the inclusive factor score", <a href="http://arxiv.org/abs/1907.12709">arxiv:1907.12709</a>
+	<li>Georgia Papadogeorgou, Kosuke Imai, Jason Lyall, Fan Li, "Causal Inference with Spatio-temporal Data: Estimating the Effects of Airstrikes on Insurgent Violence in Iraq", <a href="http://arxiv.org/abs/2003.13555">arxiv:2003.13555</a>
+	<li>Judea Pearl, "On Measurement Bias in Causal Inference",
+UAI 2010, <a href="http://arxiv.org/abs/1203.3504">arxiv:1203.3504</a>
+	<li>Jonas Peters, Dominik Janzing and Bernhard Sch&ouml;kopf
+		<ul>
+		<li>"Causal
+Inference on Discrete Data using Additive Noise
+Models", <a href="http://arxiv.org/abs/0911.0280">arxiv:0911.0280</a>
+		<li><a href="https://mitpress.mit.edu/books/elements-causal-inference"><cite>Elements of Causal Inference: Foundations and Learning Algorithms</cite></a>
+		</ul>
+	<li>Adam Przeworski, "Is the Science of Comparative Politics Possible?"
+[<a href="http://politics.as.nyu.edu/docs/IO/2800/isthescience.pdf">PDF
+preprint</a>.  On drawing causal conclusions from natural "quasi-experiments".]
+	<li>Roland R. Ramsahai,
+		<ul>
+		<li>"Causal Bounds and Instruments", UAI 2007, <a href="http://arxiv.org/abs/1206.5262">arxiv:1206.5262</a>
+		<li>"Causal Bounds and Observable Constraints for Non-deterministic Models", <a href="http://jmlr.csail.mit.edu/papers/v13/ramsahai12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 829--848</a>
+		</ul>
+	<li>Paul R. Rosenbaum, <a href="http://www.hup.harvard.edu/catalog.php?isbn=9780674975576"><cite>Observation and Experiment: An Introduction to Causal Inference</cite></a>
+	<li>Federica Russo, "Correlational data, causal hypotheses, and validity", <a href="http://philsci-archive.pitt.edu/8349/">phil-sci/8349</a>
+	<li>Federica Russo and Jon Williamson, "Generic versus Single-case Causality: the Case of Autopsy", <a href="http://philsci-archive.pitt.edu/archive/00005148/">phil-sci/5148</a>
+	<li>Anil K. Seth and Gerald M. Edelman, "Distinguishing Causal
+Interactions in Neural Populations", <a
+href="http://neco.mitpress.org/cgi/content/abstract/19/4/910"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 910--933</a>
+	<li><a href="http://www.glennshafer.com/">Glenn Shafer</a>, <cite>The
+Art of Causal Conjecture</cite> [Bought from
+an <a href="www.labyrinthbooks.com/">on-line bookstore</a>
+which gave the title as <cite>The Art of Casual Conjecture</cite>; a book which
+should be
+written.  <a
+href="http://www.hss.cmu.edu/philosophy/glymour/glymour-shafer1998.pdf">Reviwed
+by Glymour (PDF)</a>]
+	<li>Ilya Shpitser, Judea Pearl, "Complete Identification Methods for
+the Causal
+Hierarchy", <a
+href="http://jmlr.csail.mit.edu/papers/v9/shpitser08a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>9</strong> (2008): 1941--1979</a> 
+	<li>Linda Sommerlade, Michael Eichler, Michael Jachan, Kathrin Henschel,
+Jens Timmer, and Bjorn Schelter, "Estimating causal dependencies in
+networks of nonlinear stochastic dynamical systems", <a href="https://doi.org/10.1103/PhysRevE.80.051128"><cite>Physical
+Review E</cite> <strong>80</strong> (2009): 051128</a>
+	<li>Jinghao Sun, Forrest W. Crawford, "Causal identification for continuous-time stochastic processes", <a href="http://arxiv.org/abs/2211.15934">arxiv:2211.15934</a>
+	<li>Ioannis Tsamardinos, Sofia Triantafillou, Vincenzo Lagani, "Towards Integrative Causal Analysis of Heterogeneous Data Sets and Studies",
+<a href="http://jmlr.csail.mit.edu/papers/v13/tsamardinos12a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>13</strong> (2012): 1097--1157</a>
+	<li>Mark J. van der Laan, "Causal Inference for Networks",
+<a href="http://biostats.bepress.com/cgi/viewcontent.cgi?article=1303&context=ucbbiostat">UC Berkeley Biostatistics working paper no. 300 (2012)</a>
+	<li>Mark J. van der Laan and Sherri Rose, <a href="http://www.springer.com/book/978-1-4419-9781-4"><cite>Targeted Learning:
+Causal Inference for Observational and Experimental Data</cite></a>
+	<li>P. F. Verdes, "Assessing causality from multivariate time series",
+<a href="https://doi.org/10.1103/PhysRevE.72.026222"><cite>Physical Review
+E</cite> <strong>72</strong> (2005):v 026222</a>
+	<li>Jonas Wildberger, Siyuan Guo, Arnab Bhattacharyya, Bernhard Sch&ouml;lkopf, "On the Interventional Kullback-Leibler Divergence", <a href="http://arxiv.org/abs/2302.05380">arxiv:2302.05380</a>
+	<li>Kenneth I. Wolpin, <a href="http://mitpress.mit.edu/9780262019088"><cite>The Limits of Inference without Theory</cite></a>
+	<li>S. Yang, L. Wang, P. Ding, "Causal inference with confounders missing not at random", <a href="https://doi.org/10.1093/biomet/asz048"><cite>Biometrika</cite> <strong>106</strong> (2019): 875--888</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/causal-inference.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/causal-inference.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

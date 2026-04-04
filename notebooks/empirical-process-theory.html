@@ -1,0 +1,298 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Empirical Process Theory</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Empirical Process Theory</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:46</i>
+<br><i><a href="faq.html#5.4">First version</a>: 7 September 2009</i>
+
+<hr>
+
+<P>
+
+
+<P>(I first used the next few paragraphs as part of
+a <a href="../weblog/algae-2008-07.html#pollard">review</a> of Pollard's book
+of lecture notes.  I have no shame about self-plagiarism.)
+
+<P>The simplest sort of empirical process arises when trying to estimate a
+probability distribution from sample data.  The difference between the
+<a href="http://en.wikipedia.org/wiki/Empirical_distribution_function">empirical
+distribution function</a> \( F_n(x) \) and the true distribution function \(
+F(x) \) converges to zero everywhere (by the law of large numbers), and &mdash;
+this is non-trivial &mdash; the <em>maximum</em> difference between the
+empirical and true distribution functions converges to zero, too (by
+the <a href="http://en.wikipedia.org/wiki/Glivenko-Cantelli_theorem">Glivenko-Cantelli</a>
+theorem, a <em>uniform</em> law of large numbers).  The "empirical process" \(
+E_n(x) \) is the re-scaled difference, \( n^{1/2} \left[ F_n(x) - F(x) \right]
+\), and <em>it</em> converges to a Gaussian stochastic process that only
+depends on the true distribution (by
+the <a href="http://en.wikipedia.org/wiki/Donsker%27s_theorem">functional
+central limit theorem</a>).  Empirical process theory is concerned with
+generalizing this sort of material to other stochastic processes determined by
+random samples, and indexed by infinite classes (like the real line, or the
+class of all Borel sets on the line, or some space parameterizing
+a <a href="regression.html">regression</a> model).  The typical objects of
+concern are proving uniform limit theorems, and with establishing
+distributional limits.  (For instance, one might one want to prove that the
+errors of <em>all</em> possible regression models in some class will come close
+to their expected errors, so that maximum-likelihood or least-squares
+estimation is consistent.  [For more on that line of thought,
+see <a href="http://www.stat.math.ethz.ch/~geer/">Sara van de Geer's</a>
+book.])  This endeavor is closely linked to
+<a href="learning-theory.html">Vapnik-Chervonenkis-style learning theory</a>,
+and in fact one can see VC theory as an application of empirical process
+theory.
+
+<P>As usual, I am most interested in results
+for <a href="dependent-learning.html">dependent data</a>.
+
+<P>See also:
+	<a href="concentration-of-measure.html">Concentration of Measure</a>
+
+
+<ul>Recommended:
+	<li>David Pollard
+		<ul>
+		<li>"Asymptotics via Empirical Processes",
+<a href="http://projecteuclid.org/euclid.ss/1177012394"><cite>Statistical Science</cite> <strong>4</strong> (1989): 341--354</a>
+		<li><cite>Convergence of Stochastic Processes</cite>
+		<li><a href="../weblog/algae-2008-07.html#pollard"><cite>Empirical Processes: Theory and Applications</cite></a>
+		</ul>
+	<li>Sara van de Geer, <cite>Empirical Processes in M-Estimation</cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Patrizia Berti, Irene Crimaldi, Luca Pratelli, and Pietro Rigo,
+"Rate of convergence of predictive distributions for dependent data",
+<a href="https://doi.org/10.3150/09-BEJ191"><cite>Bernoulli</cite> <strong>15</strong> (2009): 1351--1367</a> [Only for exchangeable sequences, sadly]
+	<li>Bruce E. Hansen
+		<ul>
+		<li>"The Likelihood Ratio Test Under Nonstandard
+Conditions: Testing the Markov Switching Model of GNP", <cite>Journal of
+Applied Econometrics</cite>
+<strong>7</strong> (1992): S61--S82 [I very much like the approach of treating
+the likelihood ratio as an empirical process; why haven't I seen it before?
+(Also, the state-of-the-art in simulating Gaussian processes must be much
+better now than what Hansen had in '92, which would make this even more
+practical.) <a href="http://www.ssc.wisc.edu/~bhansen/papers/jae_92.pdf">PDF
+reprint</a>.]
+		<li>"Inference when a nuisance parameter is not identified under the null hypothesis", <a href="http://www.ssc.wisc.edu/~bhansen/papers/ecnmt_96.html"><cite>Econometrica</cite> <strong>64</strong> (1996): 413--430</a>
+		</ul>
+	<li>Thomas Lumley, "A plug-in uniform law of large numbers", <a href="https://notstatschat.rbind.io/2022/09/28/uniform-law-of-large-numbers/">28 September 2022, Biased and Inefficient</a>
+	<li><a href="http://web.me.com/pascal.massart/Site/Home.html">Pascal
+Massart</a>, <cite>Concentration Inequalities and Model Selection</cite> [Using
+empirical process theory to get finite-sample, i.e., non-asymptotic, risk
+bounds for various forms of <a href="model-selection.html">model selection</a>.
+Available for free as
+a <a href="http://eprints.pascal-network.org/archive/00002827/">large PDF
+preprint</a>.
+My <a href="../weblog/algae-2010-01.html#massart">mini-review</a>]
+	<li>Maxim Raginsky, "Empirical processes, typical sequences and coordinated actions in standard Borel spaces", <a href="https://doi.org/10.1109/TIT.2012.2227669"><cite>IEEE Transactions on Information Theory</cite> <strong> 59</strong> (2013): 1288--1301</a>, <a href="http://arxiv.org/abs/1009.0282">arxiv:1009.0282</a>
+	<li>Ramon van Handel, "The universal Glivenko-Cantelli property",
+<a href="http://arxiv.org/abs/1009.4434">arxiv:1009.4434</a>
+	<li>Mathukumalli Vidyasagar, <cite>A Theory of Learning and
+Generalization: With Applications to Neural Networks and Control Systems</cite>
+[<a href="../weblog/algae-209-01.html#vidyasagar">Mini-review</a>]
+	<li>Bin Yu, "Rates of Convergence for Empirical Processes of Stationary
+Mixing Sequences," <a href="http://projecteuclid.org/euclid.aop/1176988849"><cite>Annals of Probability</cite> <strong>22</strong>
+(1994): 94--116</a>
+	</ul>
+
+<ul>To read:
+	<li>Radoslaw Adamczak, "A tail inequality for suprema of unbounded
+empirical processes with applications to Markov
+chains", <a href="http://arxiv.org/abs/0709.3110">arxiv:0709.3110</a>
+	<li>Radoslaw Adamczak, Witold Bednorz, "Exponential Concentration Inequalities for Additive Functionals of Markov Chains", <a href="http://arxiv.org/abs/1201.3569">arxiv:1201.3569</a>
+	<li>Donald W. K. Andrews and David Pollard, "An Introduction
+to Functional Central Limit theorems for Dependent Stochastic Processes",
+<cite>International Statistical Review</cite> <strong>62</strong> 91994): 119--132 [<a href="http://cowles.econ.yale.edu/~dwka/pub/p0870.pdf">PDF reprint</a>]
+	<li>Miguel A. Arcones and Evarist Gine, "Limit Theorems for U-Processes",
+<a href="https://doi.org/10.1214/aop/1176989128"><cite>Annals of Probability</cite> <strong>21</strong> (1993): 1494--1542</a>
+	<li>Yannick Baraud, "A Bernstein-type inequality for suprema of random processes with an application to statistics", <a href="http://arxiv.org/abs/0904.3295">arxiv:0904.3295</a>
+	<li>Eric Beutner, Henryk Z&auml;hle, "Continuous mapping approach to the asymptotics of U- and V-statistics", <a href="http://arxiv.org/abs/1203.1112">arxiv:1203.1112</a>
+	<li>S.G. Bobkov and F. G&ouml;tze, "Concentration of empirical distribution functions with applications to non-i.i.d. models",
+<a href="http://projecteuclid.org/euclid.bj/1290092911"><cite>Bernoulli</cite> <strong>16</strong> (2010): 1385--1414</a>
+	<li>Axel B&uuml;cher, Johan Segers, Stanislav Volgushev, "When uniform weak convergence fails: empirical processes for dependence functions via epi- and hypographs", <a href="http://arxiv.org/abs/1305.6408">arxiv:1305.6408</a>
+	<li>Jannis Buchsteiner, "Weak Convergence of the Sequential Empirical Process of some Long-Range Dependent Sequences with Respect to a Weighted Norm", 
+<a href="https://doi.org/10.1016/j.spl.2014.09.022"><cite>Statistics and Probability Letters</cite> <strong>96</strong> (2015): 170--179</a>, <a href="http://arxiv.org/abs/1312.5894">arxiv:1312.5894</a>
+	<li>Victor Chernozhukov, Denis Chetverikov, Kengo Kato, "Gaussian
+approximation of suprema of empirical processes",
+<a href="https://doi.org/10.1214/14-AOS1230"><cite>Annals of Statistics</cite>
+<strong>42</strong> (2014): 1564--1597</a>,
+<a href="http://arxiv.org/abs/1212.6885">arxiv:1212.6885</a>
+	<li>Yifeng Chu, Maxim Raginsky, "Majorizing Measures, Codes, and Information", <a href="http://arxiv.org/abs/2305.02960">arxiv:2305.02960</a>
+	<li>Rainer Dahlhaus and Wolfgang Polonik, "Empirical spectral processes for locally stationary time series", <cite>Bernoulli</cite> <Strong>15</strong>
+(2009): 1--39, <a href="http://arxiv.org/abs/902.1448">arxiv:902.1448</a>
+	<li>Paul Deheuvels and Sarah Ouadah, "Uniform-in-Bandwidth Functional Limit Laws", <a href="https://doi.org/10.1007/s10959-011-0376-1"><cite>Journal of Theoretical Probability</cite> <strong>26</strong> (2013): 697--721</a>
+	<li>Herold Dehling (ed.), <a href="http://www.springer.com/978-0-8176-4201-3"><cite>Empirical Process Techniques for
+Dependent Data</cite></a>
+	<li>Herold Dehling and Olivier Durieu, "Empirical Processes of Multidimensional Systems with Multiple Mixing Properties", <a href="http://arxiv.org/abs/1004.1088">arxiv:1004.1088</a>
+	<li>Herold Dehling, Olivier Durieu, Marco Tusche
+		<ul>
+		<li>"Empirical Processes of Markov Chains and Dynamical Systems Indexed by Classes of Functions", <a href="http://arxiv.org/abs/1201.2256">arxiv:1201.2256</a>
+		<li>"Approximating class approach for empirical processes of dependent sequences indexed by functions", <a href="https://doi.org/10.3150/13-BEJ525"><cite>Bernoulli</cite> <strong>20</strong> (2014): 1372--1403</a>
+		</ul>
+	<li>Herold Dehling, Olivier Durieu and Dalibor Volny,
+"New Techniques for Empirical Process of Dependent Data", <a href="http://arxiv.org/abs/0806.2941">arxiv:0806.2941</a>
+	<li>Eustacio del Barrio, Paul Deheuvels and Sara van de Geer,
+<cite>Lectures on Empirical Processes: Theory and Statistical Applications</cite>
+	<li>Emanuele Dolera and Eugenio Regazzini, "Uniform rates of the Glivenko–Cantelli convergence and their use in approximating Bayesian inferences",
+<a href="https://doi.org/10.3150/18-BEJ1077"><cite>Bernoulli</cite> <strong>25</strong> (2019): 2982--3015</a>
+	<li>P. Doukhan, P. Massart and E. Rio, "Invariance principles for absolutely regular empirical processes", <a href="http://www.numdam.org/item?id=AIHPB_1995__31_2_393_0"><cite>Annales de l'institut Henri Poincar&eacute;</cite> B <strong>31</strong> (1995): 393--427</a>
+	<li>Lutz Duembgen, Perla Zerial, "On Low-Dimensional Projections of High-Dimensional Distributions", <a href="http://arxiv.org/abs/1107.0417">arxiv:1107.0417</a>
+	<li>Olivier Durieu, Marco Tusche, "An Empirical Process Central Limit Theorem for Multidimensional Dependent Data", 
+<a href="https://doi.org/10.1007/s10959-012-0450-3"><cite>Journal of Theoretical
+Probability</cite> <strong>27</strong> (2014): 249--277</a>, <a href="http://arxiv.org/abs/1110.0963">arxiv:1110.0963</a>
+	<li>Omar El-Dakkak, "Limit Behaviour of Sequential Empirical Measure Processes", <a href="http://arxiv.org/abs/0810.5565">arxiv:0810.5565</a>
+	<li>James M. Feagin, <cite>Weighted Empirical Processes in Dynamic Nonlinear Models</cite>
+	<li>Daniel J. Fresen, Richard A. Vitale, "Concentration of random polytopes around the expected convex hull", <a href="http://arxiv.org/abs/1402.2718">arxiv:1402.2718</a>
+	<li>Robert Hable, "Asymptotic Normality of Support Vector Machines for Classification and Regression", <a href="http://arxiv.org/abs/1010.0535">arxiv:1010.0535</a>
+	<li>Bruce E. Hansen, "Stochastic Equicontinuity for Unbounded Dependent
+Heterogeneous Arrays", <cite>Econometric Theory</cite> <strong>12</strong>
+(1996): 347--359 [<a href="http://www.ssc.wisc.edu/~bhansen/papers/et_96.pdf">PDF reprint via Prof. Hansen</a>]
+	<li>Jikai Hou, "Empirical Process of Multivariate Gaussian under General Dependence", <a href="http://arxiv.org/abs/1910.09319">arxiv:1910.09319</a>
+	<li>Michael R. Kosorok, <a href="http://www.springer.com/978-0-387-74977-8"><cite>Introduction to Empirical Processes and
+Semiparametric Inference</cite></a>
+[<a href="http://www.bios.unc.edu/~kosorok/current.pdf">PDF preprint</a>]
+	<li>James Kuelbs, Thomas Kurtz, Joel Zinn, "A CLT for Empirical Processes Involving Time Dependent Data", <a href="http://arxiv.org/abs/1008.2697">arxiv:1008.2697</a>
+	<li>Johannes C. Lederer, Sara A. van de Geer, "New Concentration Inequalities for Suprema of Empirical Processes", 
+<a href="https://doi.org/10.3150/13-BEJ549"><cite>Bernoulli</cite> <strong>20</strong> (2014): 2020--2038</a>, <a href="http://arxiv.org/abs/1111.3486">arxiv:1111.3486</a>
+	<li>Ji Hyung Lee and Kyungchul Song, "Stable limit theorems for empirical processes under conditional neighborhood dependence", 
+<a href="https://doi.org/10.3150/17-BEJ1018"><cite>Bernoulli</cite> <strong>25</strong> (2019): 1189--1224</a>
+	<li>Jean-Francois Marckert, "One more approach to the convergence of the empirical process to the Brownian bridge", <a href="http://arxiv.org/abs/0710.3296">arxiv:0710.3296</a>
+	<li>D. Marinucci, "The Empirical Process for Bivariate Sequences with
+Long Memory", <a
+href="https://doi.org/10.1007/s11203-004-2790-9"><cite>Statistical Inference
+for Stochastic Processes</cite> <strong>8</strong> (2005): 205--224</a>
+	<li>Song Mei, Yu Bai, Andrea Montanari, "The Landscape of Empirical Risk for Non-convex Losses", <a href="http://arxiv.org/abs/1607.06534">arxiv:1607.06534</a>
+	<li>Shahar Mendelson, "On weakly bounded empirical processes", <a href="http://arxiv.org/abs/math/0512554">arxiv:math/0512554</a>
+	<li>Shahar Mendelson, Grigoris Paouris, "On generic chaining and the smallest singular value of random matrices with heavy tails", <a href="http://arxiv.org/abs/1108.3886">arxiv:1108.3886</a> ["We present a very general chaining method which allows one to control the supremum of the empirical process $\sup_{h \in H} |N^{-1}\sum_{i=1}^N h^2(X_i)-\E h^2|$ in rather general situations..."]
+	<li>Whitney K. Newey, "Uniform Conference in Probability and Stochastic Equicontinuity", <a href="https://www.princeton.edu/~erp/ERParchives/archivepdfs/M342.pdf">Princeton Econometric Research Program, Research Memorandum No, 342 (1989)</a> [Check for formally-published version?]
+	<li>Dragan Radulovi&cacute;, Marten Wegkamp, "Uniform Central Limit
+Theorems for pregaussian classes of
+functions", <a href="http://projecteuclid.org/euclid.imsc/1265119263">pp. 84--102
+in Christian Houdr&eacute;, Vladimir Koltchinskii, David M. Mason and Magda
+Peligrad (eds.) <cite>High Dimensional Probability V: The Luminy
+Volume</cite></a>
+	<li>Richard Samworth and Oliver Johnson, "The empirical process in
+Mallows distance, with application to goodness-of-fit tests", <a
+href="http://arxiv.org/abs/math.ST/0504424">math.ST/0504424</a>
+	<li>Galen R. Shorack and Jon A. Wellner, <cite>Empirical Processes
+with Applications to Statistics</cite>
+	<li>Michal Talagrand
+		<ul>
+		<li>"Majorizing measures: the generic chaining",
+<a href="http://projecteuclid.org/euclid.aop/1065725175"><cite>Annals of Probability</cite> <strong>24</strong> (1996): 1049--1103</a>
+		<li><cite>The Generic Chaining: Upper and Lower
+Bounds of Stochastic Processes</cite>
+		<li><cite>Upper and Lower Bounds for Stochastic Processes</cite>
+		</ul>
+	<li>Sara van de Geer and Johannes Lederer, "The Bernstein-Orlicz norm and deviation inequalities", 
+<a href="https://doi.org/10.1007/s00440-012-0455-y"><cite>Probability Theory and Related Fields</cite> <strong>157</strong> (2013): 225--250</a>
+<a href="http://arxiv.org/abs/1111.2450">arxiv:1111.2450</a>
+	<li>Aad W. van der Vaart, Jon A. Wellner
+		<ul>
+		<li><cite>Weak Convergence and Empirical Processes: With
+Applications to Statistics</cite>
+		<li>"Empirical processes indexed
+by estimated
+functions", <a href="http://arxiv.org/abs/07-9.1013">arxiv:0709.1013</a> ["We
+consider the convergence of empirical processes indexed by functions that
+depend on an estimated parameter $\eta$ and give several alternative conditions
+under which the ``estimated parameter'' $\eta_n$ can be replaced by its natural
+limit $\eta_0$ uniformly in some other indexing set $\Theta$"]
+		<li>"A local maximal inequality under uniform entropy",
+<a href="http://projecteuclid.org/euclid.ejs/1302784853"><cite>Electronic Journal of Statistics</cite> <strong>5</strong>
+(2011): 192--203</a>
+		</ul>
+	<li>Ramon van Handel
+		<ul>
+		<li>"Chaining, Interpolation, and Convexity", <a href="http://arxiv.org/abs/1508.05906">arxiv:1508.05906</a>
+		<li><a href="https://www.princeton.edu/~rvan/ORF570.pdf">Probability in High Dimension</a> [PDF lecture notes]
+		</ul>
+	<li>Vincent Q. Vu and Jing Lei, "Squared-Norm Empirical Process in Banach Space", <a href="http://arxiv.org/abs/1312.1005">arxiv:1312.1005</a>
+	<li>Chao Zhang, "Bennett-type Generalization Bounds: Large-deviation Case and Faster Rate of Convergence", <a href="http://arxiv.org/abs/1309.6876">arxiv:1309.6876</a>
+	<li>Chao Zhang and Dachen Tao, "Generalization Bound for Infinitely Divisible Empirical Process", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/zhang11b.html"><cite>Journal of Machine Learning Research</cite> Workshops and Conference Proceedings <strong>15</strong> (2011): 864--872</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/empirical-process-theory.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/empirical-process-theory.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

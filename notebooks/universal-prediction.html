@@ -1,0 +1,404 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Universal Prediction Algorithms</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Universal Prediction Algorithms</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 03 Apr 2026 11:59</i>
+<br><i><a href="faq.html#5.4">First version</a>: 16 February 2008</i>
+
+<hr>
+
+<P>
+
+
+<P><em>Given</em>: a single <a href="time-series.html">time series</a>, perhaps
+a very long one, from a <a href="stochastic-process.html">stochastic
+process</a> which is basically unknown; perhaps merely that it is stationary
+and <a href="ergodic-theory.html">ergodic</a>.
+
+<P><em>Desired</em>: a forecast which will converge on the best possible
+forecast, as the series becomes longer and longer.  <em>Or</em> (much weaker):
+the best possible forecast from within a fixed class of forecasting algorithms.
+
+<P>A solution is called a <em>universal</em> prediction algorithm because it
+applied equally to all the processes within the class, and is not tailored to
+any one of them.
+
+<P>This has connections to <a href="information-theory.html">information
+theory</a> (via universal compression algorithms), to the problem of
+finding <a href="prediction-process.html">Markovian representations</a>
+and <a href="inference-markov.html">inference for Markov models</a>, and to
+many other topics.  Presumably they could be used
+for <a href="bootstrap.html">bootstrapping</a> time series.
+
+<P><strong>Addendum, September 2024</strong>: This is a topic which I began
+studying in graduate school, then mostly left fallow except for noticing the
+occasional reference.
+But <a href="nn-attention-and-transformers.html">probabilistic sequence
+prediction is having an unexpected day of fame</a>, and I want to think through
+what this literature might have to contribute...
+
+<h4>Addendum, 29 March 2026: The Ornstein-Algoet Idea</h4>
+
+<blockquote>Material written for a student project, but suitable for re-use here.  This does not explain what Algoet added to Ornstein, nor some subtleties they had to deal with arising from imagining seeing only one, infinitely long sample path, whereas my student will be dealing with multiple paths.</blockquote>
+
+\[
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\newcommand{\Indicator}[1]{\mathbb{1}\left( #1 \right)}
+\]
+
+Suppose we observe a sequence of categorical random variables $ X_1, X_2, \ldots X_n $.  There is some probability distribution which generates this sequence,
+which we'll call $ \Prob{ \cdot} $.  We'll assume that this distribution is stationary, so
+\[
+ \Prob{X_1 = x_1} = \Prob{X_2 = x_1} = \Prob{(X_t = x_t} ~,
+\]
+and 
+\[
+ \Prob{X_1=x_1, X_2=x_2} = \Prob{X_2=x_1, X_3=x_2} = \Prob{(X_t = x_1, X_{t+1}=x_2} ~ ,
+\]
+ and in general 
+\[
+ \Prob{X_{1:h}=x_{1:h}} = \Prob{ X_{t+1:t+h}=x_{1:h}} 
+\]
+ for any whole numbers $h, t$.  I will introduce a little over-loaded abbreviation, so $ p(k) = \Prob{X_1 = k} $, $ p(k|j) = \Prob{X_2=k | X_1=j} $, etc.
+
+We want to make a probabilistic prediction of $ X_{n+1} $, that is,
+we want to guess at $ X_{n+1} $ but our guess should take the form of a probability
+distribution over the <strong>alphabet</strong> of possible categories.  Let's call this
+guessed distribution  $ f $, for "forecast".
+
+One natural guess is the empirical distribution observed to date:
+\[
+f_0(k) = \frac{1}{n}\sum_{t=1}^{n}{\Indicator{X_t} = k}
+\]
+(The meaning of the subscript 0 will be clear in a moment or two.)  For a stationary process, $ f_0(k) \rightarrow p(k) $ as $ n\rightarrow \infty $, by the <a href="ergodic-theory.html">ergodic theorem</a>.  We can also modify this estimate by some amount of smoothing,
+\[
+\hat{f}_0(k) = \frac{\alpha_k + \sum_{t=1}^{n}{\Indicator{X_t} = k}}{n + \sum_{k}{\alpha_k}}
+\]
+where the constants $ \alpha_k > 0 $ bias the estimate to give <em>some</em> probability to every symbol.  (Often however we just choose $ \alpha_k = c $ for all $ k $, especially $ \alpha_k = 1 $.)  All of the other estimates I'll introduce in a moment can be similarly smoothed.
+
+<P>Now $ f_0 $ is usually not a very good prediction, because it ignores the <strong>context</strong> of the immediately preceding values.  Specifically, $ X_{n} $ will
+usually tell us something about which values of $ X_{n+1} $ are more or less likely.
+Let us suppose that $ X_{n} = j $.  Then  define
+\[
+I(j) \equiv \left{ t \in 1:(n-1) ~|~ X_t = j\right\}
+\]
+That is, the set of all places in the data where we have previously seen the symbol $ j $, <em>and</em> we know the next symbol.  Then
+\[
+f_1(k|j) \equiv \frac{\sum_{t \in I(j)}{\Indicator{X_{t+1}=k}}}{\# I(j)}
+\]
+The numerator is the number of times we saw $ j $ followed by $ k $, and the denominator is the number of times we saw $ j $ (regardless of what it was followed by).  This will converge to $ p(k|j) $.  (To see this, divide both the numerator and denimonator by $ n $.  Then the numerator converges to $ \Prob{X_t=j, X_{t+1}=k } $ and the denominator to $ \Prob{X_t=j} $, in both cases by the ergodic theorem again.)
+
+<P>We can now define $ f_h $.  Suppose that $ X_{n-h+1:n} = w $, for some <strong>word</strong> $ w $ of length $ h $.  Then
+\[
+I(w)  \equiv \left\{ t \in h:(n-1) ~| ~ X_{t-h+1:t} = w \right\}
+\]
+and
+\[
+f_h(k|w) \equiv \frac{\sum_{t \in I(w)}{\Indicator{X_{t+1}=k}}}{\# I(w)}
+\]
+and this, too, converges to the conditional probability $ \Prob{X_{t+1}=k|X_{t-h+1:t}=w} = p(k|w) $.
+
+<P>Now the difficulty is that we do not know how long a <strong>memory</strong> $ h $ we should
+use.
+<ol>
+<li> On the one hand, we generally want to use the longest memory we can get
+away with.  Just as $ f_1 $ makes use of more informative context than $ f_0 $, $ f_2 $ uses more context than $ f_1 $, and in general $ f_{h+r} $ uses more than $ f_h $.
+   <ul>
+   <li> In fact, let's consider conditioning on either $ w $, of length $ h $, or on $ uw $, of length $ h + r $, and ignore issues of finite data and estimation for the moment.  A little algebra with the definition of conditional probability says that $ p(k|w) = \sum_{v: |v|=r}{p(k|vw) p(v|w) } $.  The conditional distribution of $ X_{n+1} $ given the actual longer context $ uw $, $ p(k|uw) $,  is in that sum, but it's averaged together with a bunch of other distributions, for other contexts which did <em>not</em> bring us to time $ n $.  
+So the true predictive distribution, that we'd actually want, would be the distribution conditional on the <em>infinite</em> past.  (<a href="prediction-process.html">Cf.</a>)  Conditioning on a shorter history instead mixes or blends that distribution with others, making our forecast less precise and less accurate.
+    </ul>
+<li> On the other hand, the more often we've
+seen $ w $, the better $ f_h(k|w) $ will be as an estimate of $p(k|w)$.  With
+finite data, beyond some length we're always better off using a more reliable
+estimate of a smoothed-out distribution than a very noisy estimate of a more
+targeted distribution.  (If the data is small enough, we'll accept a lot of bias to kill off even more variance.)
+</ol>
+
+<P>If we knew that the process was a Markov chain, we would use $ h=1 $, because
+there's no point to anything larger.  If we knew it was a Markov chain of higher order, we'd (presumably) use that order.  But we usually don't <em>know</em> the
+order, and most processes aren't Markov chains of any finite order.  We could
+try letting $ h=h(n) $ for some growing function, but there are theoretical
+results which show that there's no way of picking the growth rate <em>independently</em> of the process which will work for <em>all</em> processes.  In
+particular, depending on the process, and on $ w $, we might or might not have
+enough data to make $ f_h(k|w) $ a reliable estimate of $ p(k|w) $.  If $ f_h(k|w) $ <em>is</em> a good estimate of $ p(k|w) $, then we should, in that context, use a
+memory length of at least $ h $.  (Maybe we should go on to consider even more
+context, and use  memory length greater than $h$, but we shouldn't use <em>less</em> context.)  But how are we to decide on this?
+
+<P>The ingenious idea of Ornstein-guessing and, following him, Algoet-universal-schemes, starts from the
+following observation.  Suppose we divide the data into multiple parts, and
+re-estimate $ f_h(k|w) $ separately on every part.  If each part is going to
+infinity, then <em>every</em> estimate should be close to $ p(k|w) $, and so all the
+estimates will be close to each other.  (If each estimate is within $ \epsilon $
+of the limit, then the distance between any two estimates is at most
+$ 2\epsilon $.)  Moreover, there's no <em>other</em> limit which the multiple
+estimates can all converge on.
+
+<P>Turned around, if, after dividing the data into multiple parts, the estimates
+of $ f_h(k|w) $ from each part are all close to each other, then they are
+(probably) all close to the limit $ p(k|w) $.  (More precisely, the probability
+that they are close to each other and far from the limit goes to zero as
+$ n\rightarrow\infty $.)  So we can set a sequence of decreasing thresholds
+$ \epsilon_n \downarrow 0 $, and check whether estimates $ f_h(k|w) $ from
+different parts of the data all agree within $ \epsilon_n$ .  If they do, we go
+on to try increasing $ h $ by 1.  We stop just at the memory length where we can
+<em>just</em> manage to get agreement to within $ \epsilon_n $.  We use that
+$ f_h(k|w) $ (taken over the <em>whole</em> data) as our prediction. 
+
+
+<ul>See also:
+	<li><a href="conformal-prediction.html">Conformal Prediction</a>
+	<li><a href="ergodic-theory.html">Ergodic Theory</a>
+	<li><a href="learning-games.html">Learning in Games</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="low-regret-learning.html">Low-Regret Learning</a>
+	<li><a href="learning-inference-induction.html">Machine Learning, Statistical Inference and Induction</a>
+	<li><a href="sequential-decisions.html">Sequential Decisions Under Uncertainty</a>
+	<li><a href="time-series.html">Time series</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Paul H. Algoet
+		<ul>
+		<li>"Universal Schemes for Prediction, Gambling, and Portfolio
+Selection," <a href="https://doi.org/10.1214/aop/1176989811"><cite>Annals of Probability</cite> <strong>20</strong> (1992):
+901--941</a>
+and an important <a href="https://doi.org/10.1214/aop/1176988396">Correction, <strong>23</strong> (1995): 474--478</a>
+		<li>"Universal Schemes for Learning the Best Nonlinear
+Predictor Given the Infinite Past and Side Information," <cite>IEEE
+Transactions on Information Theory</cite> <strong>45</strong> (1999): 1165--1185
+		</ul>
+	<li>Nicolo Cesa-Bianchi and Gabor Lugosi, <a href="../weblog/algae-2008-07.html#prediction"><cite>Prediction, Learning, and Games</cite></a>
+	<li>Donald Ornstein and Benjamin Weiss, "How Sampling Reveals a
+Process", <a href="https://doi.org/10.1214/aop/1176990729"><cite>Annals of
+Probability</cite> <strong>18</strong> (1990): 905--930</a> [A
+truly beautiful and inspiring paper.  --- The negative results here would
+seem to depend on their very strong notion of what it means to reconstruct a
+process.  For instance, while in their sense it is not possible to always
+discriminate between two processes (unless they are Bernoulli), Ryabko and
+Ryabko (<a href="http://arxiv.org/abs/0804.0510">arxiv:0804.0510</a>) give a
+consistent test to do just this for ergodic processes, not necessarily
+Bernoulli, by employing a weaker notion of inter-process distance.]
+	<li>Vladimir Vovk, Alex Gammerman and Glenn Shafer, <cite>Algorithmic
+Learning in a Random World</cite> [<a href="../weblog/algae-2011-08.html#conformal-prediction">Mini-review</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Alekh Agarwal and John C. Duchi, "The Generalization Ability of
+Online Algorithms for Dependent
+Data", <a href="http://arxiv.org/abs/1110.2529">arxiv:1110.2529</a> [If you
+have a learning algorithm which achieves low regret against some class of
+alternatives, and the data source is suitably strongly-mixing, your algorithm
+will generalize almost as well as the best rival.]
+	<li>Pierre Alquier and Olivier Wintenberger, "Model selection and
+randomization for weakly dependent time series
+forecasting", <a href="https://doi.org/"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 883--913</a>,
+<a href="http://arxiv.org/abs/0902.2924">arxiv:0902.2924</a>
+	<li>Imre Csiszar and Zsolt Talata, "On Rate of Convergence of Statistical Estimation of Stationary Ergodic Processes", <a href="https://doi.org/10.1109/TIT.2010.2050936"><cite>IEEE Transactions on
+Information Theory</cite> <strong>56</strong> (2010): 3637--3641</a>
+	<li>Shane Legg, "Is There an Elegant Universal Theory of
+Prediction?", <a href="http://arxiv.org/abs/cs.AI/0606070">cs.AI/0606070</a> [A
+nice set of diagonalization arguments against the hope of a universal
+prediction scheme which has the nice features of Solomonoff-style induction,
+but is actually computable.]
+	<li>Donald S. Ornstein,  "Guessing the next output of a stationary process",
+<a href="https://doi.org/10.1007/BF02761077"><cite>Israel Journal of Mathematics</cite> <strong>30</strong> (1978): 292--296</a>
+	<li>Maxim Raginsky, Roummel F. Marcia, Jorge Silva and Rebecca M.
+Willett, "Sequential Probability Assignment via Online Convex Programming
+Using Exponential Families" [ISIT 2009; <a href="http://people.ee.duke.edu/~willett/papers/raginsky_marcia_silva_willett_ISIT09.pdf">PDF</a>]
+	<li>Alexander Rakhlin, Karthik Sridharan, Ambuj Tewari, "Online Learning: Random Averages, Combinatorial Parameters, and Learnability", <a href="http://arxiv.org/abs/1006.1138">arxiv:1006.1138</a>
+	</ul>
+
+<ul>To read:
+	<li>G&eacute;rard Biau, Kevin Bleakley, L&aacute;szl&oacute; Gy&ouml;rfi, Gy&ouml;rgy Ottucs&aacute;k, "Nonparametric sequential prediction of time series", <a href="http://arxiv.org/abs/0801.0327">arxiv:0801.0327</a>
+	<li>Pierre Gaillard, Paul Baudin , "A consistent deterministic regression tree for non-parametric prediction of time series", <a href="http://arxiv.org/abs/1405.1533">arxiv:1405.1533</a>
+	<li>L. Gyorfi, G. Morvai, S. Yakowitz, "Limits to consistent on-line
+forecasting for ergodic time series", <cite>IEEE Transactions on Information
+Theory</cite> <strong>44</strong> (1998): 886-892
+= <a href="http://arxiv.org/abs/0712.2430">arxiv:0712.2430</a>
+	<li>Marcus Hutter
+		<ul>
+		<li>"Convergence and Error Bounds for Universal Prediction of
+Nonbinary Sequences," <a
+href="http://arXiv.org/abs/cs/0106036">cs.LG/0106036</a>
+		<li>"Convergence and Loss Bounds for Bayesian Sequence
+Prediction," <a href="http://arxiv.org/abs/cs.LG/0301014">cs.LG/0301014</a>
+		<li>"General Loss Bounds for Universal Sequence Prediction,"
+<a href="http://arxiv.org/abs/cs.AI/0101019">cs.AI/0101019</a>
+		<li>"Optimality of Universal Bayesian Sequence Prediction for
+General Loss and Alphabet", <a
+href="http://arxiv.org/abs/cs.LG/0311014">cs.LG/0311014</a>
+		</ul>
+	<li>D. Jones, M. Kohler and H. Walk, "Weakly Universally Consistent Forecasting of Stationary and Ergodic Time Series", <a href="https://doi.org/10.1109/TIT.2011.2169648"><cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 1191--1202</a>
+	<li>Yuri Kalnishkan, Vladimir Vovk and Michael V. Vyugin, "How many
+strings are easy to predict?", <a
+href="https://doi.org/10.1016/j.ic.2005.04.001"><cite>Information and
+Computation</cite> <strong>201</strong> (2005): 55--71</a> ["It is well known
+in the theory of Kolmogorov complexity that most strings cannot be compressed;
+more precisely, only exponentially few (O(2^n-m)) binary strings of length n
+can be compressed by m bits. This paper extends the 'incompressibility'
+property of Kolmogorov complexity to the 'unpredictability' property of
+predictive complexity. The 'unpredictability' property states that predictive
+complexity (defined as the loss suffered by a universal prediction algorithm
+working infinitely long) of most strings is close to a trivial upper bound (the
+loss suffered by a trivial minimax constant prediction strategy). We show that
+only exponentially few strings can be successfully predicted and find the base
+of the exponent."]
+	<li>E. Meron and M. Feder, "Finite-Memory Universal Prediction of
+Individual Sequences", <cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 1506--1523
+	<li>Gusztav Morvai, "Guessing the output of a stationary binary time series", <a href="http://arxiv.org/abs/0710.3760">arxiv:0710.3760</a>
+	<li>Gusztav Morvai, Sanjeev R. Kulkarni, Andrew B. Nobel, "Regression estimation from an individual stable sequence", <cite>Statistics</cite>
+<strong>33</strong> (1999): 99--118 = <a href="http://arxiv.org/abs/0710.2496">arxiv:0710.2496</a>
+	<li>Guszt&aacute;v Morvai and Benjamin Weiss
+		<ul>
+		<Li>"Forecasting for Stationary Binary Times Series", <cite>Atca Appl. Math.</cite> <strong>79</strong> (2003): 25--34 = <a href="http://arxiv.org/abs/0710.5144">arxiv:0710.5144</a>
+		<li>"Forward Estimation for Ergodic Time Series",
+<cite>ann. Inst. H. Poincare Prob. Statist.</cite> <strong>41</strong>
+(2005): 859--870 <a href="http://arxiv.org/abs/0711.3856">arxiv:0711.3856</a>
+		<li>"Inferring the conditional mean", <cite>Theory of
+Stochastic Processes</cite> <strong>11</strong> (2005): 112--120
+= <a href="http://arxiv.org/abs/0710.3757">arxiv:0710.3757</a>
+		<li>"Intermittent estimation of stationary
+time series", <cite>Test</cite> <strong>13</strong> (2004): 525--542
+= <a href="http://arxiv.org/abs/0711.0350">arxiv:0711.0350</a>
+		<li>"Limitations on intermittent forecasting", <a
+href="https://doi.org/10.1016/j.spl.2004.12.016"><cite>Statistics and
+Probability Letters</cite> <strong>72</strong> (2005): 285--290</a> = <a href="http://arxiv.org/abs/0710.3773">arxiv:0710.3773</a>
+		<li>"On Classifying Processes", <cite>Bernoulli</cite>
+<strong>11</strong> (2005): 523--532 = <a href="http://arxiv.org/abs/0710.3775">arxiv:0710.3775</a>
+		<li>"On sequential estimation and prediction for
+discrete time series", <cite>Stochastics and Dynamics</cite> <strong>7</strong> (2007): 417--437</a> = <a href="http://arxiv.org/abs/0803.4332">arxiv:0803.4332</a>
+		<li>"Prediction for discrete time series", <a
+href="https://doi.org/10.1007/s00440-004-0386-3"><cite>Probability Theory and
+Related Fields</cite> <strong>132</strong> (2005): 1--12</a> = <a href="http://arxiv.org/abs/0711.0471">arxiv:0711.0471</a>
+		<li>"On universal estimates for binary renewal processes",
+<cite>Annals of Applied Probability</cite> <strong>18</strong> (2008):
+1970--1992, <a href="http://arxiv.org/abs/0811.2076">arxiv:0811.2076</a>
+		<li>"Nonparametric sequential prediction for stationary processes", <a href="http://projecteuclid.org/euclid.aop/1300281735"><cite>Annals of Probability</cite> <strong>39</strong> (2011): 1137--1160</a>
+		</ul>
+	<li>G. Morvai, S. Yakowitz, L. Gyorfi, "Nonparametric inference for ergodic, stationary time series", <cite>Annals of Statistics</cite>
+<strong>24</strong> (1996):
+370--379, <a href="http://arxiv.org/abs/0711.0367">arxiv:0711.0367</a>
+	<li>Andrew B. Nobel, Gusztav Morvai, Sanjeev R. Kulkarni, "Density
+estimation from an individual numerical sequence", <cite>IEEE Transactions on
+Information Theory</cite> <strong>44</strong> (1998): 537--541,
+<a href="http://arxiv.org/abs/0710.2500">arxiv:0710.2500</a>
+	<li>Boris Ryabko, "Application of data compression methods to nonparametric estimation of characteristics of discrete-time stochastic processes",
+<a href="https://doi.org/10.1134/S0032946007040096"><cite>Problems of Information Transmission</cite> <strong>43</strong> (2003): 367--379</a>
+	<li>Boris Ryabko and Jaakko Astola
+		<ul>
+		<li>"Prediction of Large Alphabet Processes and Its Application
+to Adaptive Source
+Coding", <a href="http://arxiv.org/abs/cs.IT/0504079">cs.IT/0504079</a>
+		<li>"Universal Codes as a Basis for Time Series
+Testing", <a href="http://arxiv.org/abs/cs.IT/0602084">cs.IT/0602084</a>
+		<li>"Universal Codes as a Basis for Nonparametric Testing of
+Serial Independence for Time Series", <a
+href="http://arxiv.org/abs/cs.IT/0506094">cs.IT/0506094</a>
+		</ul>
+	<li>Daniil Ryabko
+		<ul>
+		<li>"On Finding Predictors for Arbitrary Families of Processes", <a href="http://jmlr.csail.mit.edu/papers/v11/ryabko10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 581--602</a> = <a href="http://arxiv.org/abs/0912.4883">arxiv:0912.4883</a>
+		<li>"Sequence prediction in realizable and non-realizable cases", <a href="http://arxiv.org/abs/1005.5603">arxiv:1005.5603</a>
+		</ul>
+	<li>Daniil Ryabko and Marcus Hutter, "On Sequence Prediction for
+Arbitrary Measures", <a
+href="http://arxiv.org/abs/cs.Lg/0606077">cs.LG/0606077</a>
+	<li>Alessio Sancetta, "Universality of Bayesian Predictions",
+<a href="http://ba.stat.cmu.edu/journal/2012/vol07/issue01/sancetta.pdf"><cite>Bayesian Analysis</cite> <strong>7</strong> (2012): 1--36</a>
+	<li>Nathan Srebro, Karthik Sridharan, Ambuj Tewari, "On the Universality of Online Mirror Descent", <a href="http://arxiv.org/abs/1107.4080">arxiv:1107.4080</a>
+	<li>Hayato Takahashi, "Computational limits to nonparametric estimation for ergodic processes", <a href="https://doi.org/10.1109/TIT.2011.2165791"><cite>IEEE Transactions on Information Theory</cite> <strong>57</strong> (2011): 6995--6999</a>, <a href="http://arxiv.org/abs/1002.1559">arxiv:1002.1559</a>
+	<li>T. Weissman, "How to Filter an `Individual Sequence with Feedback'",
+<a href="https://doi.org/10.1109/TIT.2008.926457"><cite>IEEE Transactions on Information Theory</cite> <strong>54</strong> (2008): 3831--3841</a>
+	<li>S. Yakowitz, L. Gyorfi, J. Kieffer, G. Morvai, "Strongly consistent
+nonparametric forecasting and regression for stationary ergodic sequences",
+<cite>J. Multivariate Analysis</cite> <strong>71</strong> (1999): 24--41
+= <a href="http://arxiv.org/abs/0712.2592">arxiv:0712.2592</a>
+	<li>Jacob Ziv, "A Universal Prediction Lemma and Applications to
+Universal Data Compression and Prediction", <a
+href="https://doi.org/10.1109/18.923732"><cite>IEEE Transactions on
+Information Theory</cite> <strong>47</strong> (2001): 1528--1532</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/universal-prediction.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/universal-prediction.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

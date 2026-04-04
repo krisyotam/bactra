@@ -1,0 +1,225 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Basis Selection in Function Decomposition</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Basis Selection in Function Decomposition</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 25 Feb 2026 13:36</i>
+<br><i><a href="faq.html#5.4">First version</a>: 31 December 2005 (or earlier?)</i>
+
+<hr>
+
+<P>
+
+
+<P>Fourier analysis, as every schoolchild knows, is a way of taking arbitrary
+functions of time (or space; but let's stick to time) and re-writing them as
+sums of trigonometric functions.  These functions extend evenly, with constant
+amplitude, over all time, but they have unique, definite frequencies.  The
+reason physicists and engineers are drilled to death in Fourier analysis is
+this: it's very easy to figure out how a linear, time-invariant system will
+respond to an input consisting of a single pure frequency, so to see how it
+responds to a more complex signal, we resolve that signal into its Fourier
+components, calculate the response to each of them, and then sum up.  (This is
+important in <a href="quantum-mechanics.html">quantum mechanics</a>, too,
+because that's a fundamentally linear theory, and time-invariant if we're right
+about conservation of energy, which we are.)
+
+<P>The trigonometric functions form a <em>basis</em> for the space of
+functions --- a set of primitives, such that any (reasonable) function is a sum
+of functions from the basis.  To specify a function, then, we can just give the
+weight for each basis component in its decomposition.  Fourier components, as I
+said, extend with equal amplitude over all time, but have a definite frequency.
+Their direct counterparts are Dirac delta functions, which are localized to a
+single unique time, but, when Fourier transformed, evenly cover all
+frequencies.  The Dirac delta functions are another basis, but not usually a
+very convenient one, since it just amount to specifying the value of the
+function at each point!
+
+<P>The last paragraph is meant to suggest two ideas.  First, it might be
+possible to find bases which are localized in both time and frequency.  (It
+turns out that you can't have a basis which is completely localized, down to
+points, in <em>both</em> time and frequency, and in fact there's a trade-off
+between the two, which, in the context of quantum mechanics, basically is the
+Heisenberg uncertainty principle.)  If you like to think about frequencies at
+particular times, or at least particular regions of time, this would be a Nice
+Thing.  The best known venture in this direction are wavelets, but
+there are many, many, many others.
+
+<P>Second, some bases allow for more efficient description of some signals than
+others.  If your signal is a combination of a few pure tones, you just say what
+those tones are (and their amplitudes).  If your signal is a few isolated
+spikes, you use the Dirac basis and say when the spikes happen.  If it's not at
+either of these extremes, in general you'll have an infinite number of
+components in both the Fourier and Dirac bases.  Sometimes, we can get by while
+ignoring all but a (reasonably) small number of components --- these are
+signals which are well-approximated by finite Fourier representations, or
+finite Dirac representations.  But there's no general guarantee
+that <em>your</em> favorite signals can be handled in this way.  You might, in
+fact, ask yourself whether it's not possible to automatically <em>find</em> a
+basis in which your signals have a "sparse" representation, i.e., one where all
+but a few components have zero weight and can be ignored.  This is the question
+of basis selection or basis pursuit, which I'd like to understand better,
+because I currently don't.
+
+<P>Finally, it's worth noting that a given basis might let us represent our
+signal sparsely, but at the same time it might not mesh well with the dynamics
+we're interested in.  You can always Fourier transform your signal, but if you
+then run it through some nonlinear <a href="transducers.html">transducer</a>,
+that's not going to help you much.  What to do about <em>that</em>, I have even
+less idea.  Linear transducers can be characterized by saying how they respond
+to Fourier components; what one would like would be some analogous
+characterization for nonlinear systems.  <a href="wiener.html">Norbert
+Wiener</a> had a very clever proposal along these lines, which was basically to
+say how they respond to white noise.  (The fact that he invented the
+mathematical theory of white noise probably played a role here.)
+Unfortunately, there's no particular reason to think that the resulting "Wiener
+kernel expansion" is the most efficient way of represent the system...
+
+<ul>Recommended:
+	<li>James P. Crutchfield and James E. Hanson, "Turbulent Pattern Bases
+for Cellular Automata", <cite>Physica D</cite> <strong>69</strong> (1993):
+279--301
+[<a
+href="http://www.santafe.edu/projects/CompMech/papers/TurBasesTitlePage.html">Preprint</a>.  The paper which first got me interested in the problem of
+<em>discovering</em> the best basis.  But they don't actually find a function
+basis!]
+	<li>Neil Gershenfeld, <cite>The Nature of Mathematical Modeling</cite>
+[As on many topics, this book gives a very clear, if hyper-compressed,
+explanation of the basic ideas underlying functional decomposition and
+(especially) wavelets, with good references.]
+	<li>Norbert Wiener, <cite>Nonlinear Problems in Random Theory</cite>
+	</ul>
+
+<ul>To read (many thanks to Chris Genovese and Fazal Majid for recommendations):
+	<li>T. Cai, "Adaptive wavelet estimation: a block thresholding and
+oracle inequality approach", <cite>The Annals of
+Statistics</cite> <strong>27</strong> (1999): 898-924
+	<li>Chen and Donoho, "Basis Pursuit", tech report (1994)
+	<li>Coifman, Meyer, and Wickerhauser, "Wavelet analysis and signal
+processing", pp. 153--178 in <cite>Wavelets and Their Applications</cite>,
+M. B. Ruskai et al.  (eds.), 1992
+	<li>Coifman and Wickerhauser, "Entropy-based algorithms for best-basis
+selection", <cite>IEEE Transactions on Information
+Theory</cite> <strong>38</strong> (1992): 713.
+	<li>Donoho (1993), "Unconditional Bases are optimal bases for data
+compression and for statistical estimation",
+<cite>Applied and Computational Harmonic Analysis</cite>
+	<li>Donoho (1996), "Unconditional Bases and bit-level compression",
+<cite>Applied and Computational Harmonic Analysis</cite>
+	<li>Donoho and Johnstone, "Ideal Spatial Adaptation via Wavelet
+Shrinkage", <cite>Biometrika</cite> <strong>81</strong> (1994): 425
+	<li>Donoho and Johnstone, "Minimax Risk Over lp-Balls for
+lq-Error", <cite>Probability Theory and Related
+Fields</cite> <strong>99</strong> (1994): 277
+	<li>Donoho and Johnstone, "Neo-Classical Minimax Problems, Thresholding
+and Adaptation", <cite>Bernoulli</cite> <strong>2</strong> (1996): 39
+	<li>Donoho and Johnstone, "Minimax Estimation via Wavelet Shrinkage",
+<cite>Annals of Statistics</cite> <strong>26</strong> (1998): 879
+	<li>Donoho and Johnstone, "Asymptotic minimaxity of wavelet estimators
+with sampled data", <cite>Statistica Sinica</cite> <strong>9</strong> (1999):
+1--32
+	<li>Donoho, Johnstone, Kerkyacharian, and Picard, "Wavelet Shrinkage:
+Asymptopia", <cite>Journal of the Royal Statistical Society
+B</cite> <strong>57</strong> (1995): 301
+	<li>Johnstone (1994), "Minimax Bayes, asymptotic minimax and sparse
+wavelet priors", <cite>Statistical Decision Theory and Related Topics,
+V</cite> (eds. S.S. Gupta and J.O. Berger, 1994), pp. 303ff
+	<li>Johnstone and Silverman "Wavelet threshold estimators for data with
+correlated noise", <cite>Journal of the Royal Statistical Society
+B</cite> <strong>59</strong> (1998): 319.
+	<li>Johnstone and Silverman, "Needles and straw in haystacks: Empirical
+Bayes estimates of possibly sparse sequences", <cite>Annals of
+Statistics</cite> <strong>32</strong> (2004): 1594.
+	<li>Johnstone and Silverman, "Empirical Bayes selection of wavelet
+thresholds", <cite>Annals of Statistics</cite> <strong>33</strong>
+(2005): to appear.
+	<li>Sridhar Mahadevan, <cite>Representation Discovery Using Harmonic
+Analysis</cite>
+[<a href="http://dx.doi.org/10.2200/S00130ED1V01Y200806AIM004">blurb</a>]
+	<li><a href="http://www.math.wustl.edu/~victor/">Mladen Victor
+Wickerhauser</a>, <cite>Adapted Wavelet Analysis: From Theory to
+Software</cite>
+[<a href="http://www.akpeters.com/product.asp?ProdCode=0415">Blurb</a>,
+<a href="http://www.math.wustl.edu/~victor/awaftts/">author's site</a>]]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/basis-selection-in-function-decomposition.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/basis-selection-in-function-decomposition.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

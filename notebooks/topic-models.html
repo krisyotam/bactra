@@ -1,0 +1,413 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Topic Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Topic Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:01</i>
+<br><i><a href="faq.html#5.4">First version</a>: 19 January 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>Spun off from <a href="text-mining.html">Text Mining</a>.  What follows,
+between the horizontal rules, are some notes I prepared for students in the
+statistical-projects class in 2023, followed by my usual link-dump.
+
+<hr>
+
+<ul>
+<li><a href="#mixture-models">1. Mixture Models</a>
+    <ul>
+    <li><a href="#simulating-a-mixture-model">1.1 Simulating a mixture model</a></li>
+   <li><a href="#probability-of-a-new-observation">1.2 Probability of a new observation</a></li>
+    <li><a href="#picking-the-number-of-mixture-components">1.3 Picking the number of mixture components</a></li>
+     </ul>
+<li><a href="#topic-models">2. Topic models</a>
+    <ul>
+   <li><a href="#within-document-topic-shares">2.1 Within-document topic shares</a>
+  <li><a href="#over-all-topic-shares">2.2 Over-all topic shares</a>
+   <li><a href="#simulating-and-the-role-of-document-specific-topic-shares">2.3 Simulating, and the role of document-specific topic shares</a>
+     <ul>
+     <li><a href="#the-dirichlet-distribution">2.3.1 The Dirichlet distribution</a>
+    </ul>
+  <li><a href="#probability-of-a-new-document-dependence-between-words-within-a-document">2.4 Probability of a new document; dependence between words within a document</a>
+      <ul>
+      <li><a href="#dependence-between-words">2.4.1 Dependence between words</a>
+      </ul>
+    </ul>
+<li><a href="#references">References</a>
+</ul>
+
+
+\[
+\newcommand{\MixtureDist}{f_{\mathrm{mix}}}
+\newcommand{\DocumentIndex}{d}
+\newcommand{\TopicIndex}{t}
+\newcommand{\WordIndex}{w}
+\newcommand{\NumTopics}{k}
+\newcommand{\TopicDist}{\phi}
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\newcommand{\TopicSharesInDoc}{\theta}
+\newcommand{\TopicSharesInCorpus}{\alpha}
+\]
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> Contains lies told to children (mostly marked as such); you're probably better off reading Blei and Lafferty's review paper (link below).</blockquote>
+
+
+<h1>1. Mixture Models</h1>
+
+<p>A basic mixture model is a way of defining a complicated distribution as a combination or mixture of simpler distributions. Each <strong>component</strong> or <strong>cluster</strong> of the mixture has its own distribution over stuff we can observe, say \(f_1(x), f_2(x), \ldots f_\NumTopics(x) \) if there are \(\NumTopics \) clusters. (Here \(f \) is a probability mass function if the observable \(x \) is discrete, but a probability density function if \(x \) is continuous.) There are also <strong>shares</strong>, <strong>weights</strong> or <strong>probabilities</strong> for the clusters, \(\alpha_1, \alpha_2, \ldots \alpha_\NumTopics \), with the obvious restrictions that \(\alpha_\TopicIndex \geq 0 \), \(\sum_{\TopicIndex=1}^{\NumTopics}{\alpha_\TopicIndex} = 1 \). These tell us how much of the over-all distribution comes from each cluster.
+<p>A mixture model then defines an over-all distribution for the random \(X \), as a weighted combination of the clusters' distributions for \(X \):
+
+\begin{equation}
+\MixtureDist(x) = \sum_{\TopicIndex=1}^{\NumTopics}{\alpha_\TopicIndex f_\TopicIndex(x)} ~ (1) \label{eqn:mixture-dist}
+\end{equation}
+
+
+<h2>1.1 Simulating a mixture model</h2>
+<p>There are two steps to drawing from a mixture distribution, a.k.a. simulating a mixture model.
+<ol style="list-style-type: decimal">
+<li>Pick a random cluster \(C \), with the probability that \(C=c \) being given by \(\alpha_c \).
+<li>Draw \(X \) from the corresponding cluster's distribution \(f_C \).
+</ol>
+<p>You can check that this procedure gives exactly the distribution for \(X \) from Eq. (1) above. (Hint: use the law of total probability.)
+
+
+<h2>1.2 Probability of a new observation</h2>
+<p>If we're handed a new observation, say \(x_0 \), and want to know its probability according to a given mixture model, we just plug \(x_0 \) into the formula for \(\MixtureDist \) in Eq. (1).
+<p>If we want to know the log probability of \(x_0 \), that's 
+
+\[\begin{equation}
+\log{\sum_{\TopicIndex=1}^{\NumTopics}{\alpha_\TopicIndex f_\TopicIndex(x_0)}}
+\end{equation}
+\]
+
+ which unfortunately does not simplify (log of a sum isn't the sum of logs). If we were trying to <em>estimate</em> the mixture model by maximum likelihood, i.e., maximum log-likelihood, that not-simplifying would be a pain, and would lead to all sorts of computational tricks like the E-M algorithm. But if we've <em>got</em> an estimated mixture model, and we just want to see what probability it assigns to a new data point, there's no trickery needed.
+
+
+<h2>1.3 Picking the number of mixture components</h2>
+
+<p>The following approach is simple and even "basic", but it works well.
+<ol style="list-style-type: decimal">
+<li>Randomly divide the data into two parts, a training and a testing set. A testing set of, say, 10% of the data will usually be fine.
+<li>Fit mixture models with <em>different</em> numbers of clusters, from \(\NumTopics_{\min} \) up to \(\NumTopics_{\max} \), on the training set, and only on the training set.
+<ul>
+<li>\(\NumTopics_{\min} \) could be as small as 1, but you might feel that you <em>know</em> there have to be at least so many different types or clusters in your data set.
+<li>Similarly, \(\NumTopics_{\max} \) has to be less than the number of training points, but in practice you'll usually want to limit yourself to something much smaller, for purely computational reasons.
+</ul>
+<li>For each value of \(\NumTopics \), calculate the log-probability of every point in your testing set.
+<li>Pick th value of \(\NumTopics \) with the highest average log-probability <em>on the testing set</em>.
+</ol>
+
+<p>This is the value of \(\NumTopics \) which does the best job of generalizing to a new data point it didn't get to see during estimation.
+
+
+
+<h1>2 Topic models</h1>
+
+<p>A topic model is a kind of mixture model for documents. Document \(\DocumentIndex \) consists of (say) \(n_\DocumentIndex \) words. We ignore the order of the words (for these purposes), and just care about how often each word appears<a href="#fn1" id="fnref1"><sup>1</sup></a>. We can take every word in the dictionary and count how many times word \(\WordIndex \) appears in document \(\DocumentIndex \), getting (say) \(x_{\DocumentIndex\WordIndex} \), with the constraint that \(x_{\DocumentIndex\WordIndex} \geq 0 \), \(\sum_{w}{x_{\DocumentIndex\WordIndex}} = n_\DocumentIndex \). We can also think of
+
+
+\[\begin{equation}
+p_{\DocumentIndex\WordIndex} = \frac{x_{\DocumentIndex\WordIndex}}{n_\DocumentIndex}
+\end{equation}
+\]
+
+
+<p>as a distribution over words in document \(\DocumentIndex \) --- it's the probability that if we pick a word at random from document \(\DocumentIndex \), then the word will be \(\WordIndex \).<a href="#fn2" id="fnref2"><sup>2</sup></a> We'll write \(p_\DocumentIndex \) for the distribution of words within document \(\DocumentIndex \).
+<p>A <strong>topic</strong>, in this way of thinking, is a distribution over words. If there are \(\NumTopics \) topics, there will be distributions \(\TopicDist_{1}, \TopicDist_{2}, \ldots \TopicDist_\NumTopics \), each one of which will be a distribution over all the words in the dictionary. Thus \(\TopicDist_{\TopicIndex \WordIndex} \) is the probability which topic \(\TopicIndex \) gives to word \(\WordIndex \): if a document was <em>exclusively</em> about topic \(\TopicIndex \), what's the probability that a randomly-chosen word would be \(\WordIndex \)? The key idea of the topic model is that every document's distribution over words should be built up from the topic distributions (plus a little noise). In symbols, the idea is that
+
+
+\[\begin{equation}
+p_\DocumentIndex \approx \sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \TopicDist_\TopicIndex}
+\end{equation}
+\]
+
+
+<p>i.e., that for each word \(\WordIndex \),
+
+
+\[\begin{equation}
+p_{\DocumentIndex\WordIndex} \approx \sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \TopicDist_{\TopicIndex\WordIndex}} ~ (2) \label{eqn:documents-shares-topics}
+\end{equation}
+\]
+
+
+<p>The quantity \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \) says what share of document \(\DocumentIndex \) comes from topic \(\TopicIndex \), so \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \geq 0 \), \(\sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\DocumentIndex\TopicIndex}} = 1 \).
+
+<h2>2.1 Within-document topic shares</h2>
+
+<p>If we knew the topic distributions \(\TopicDist_\TopicIndex \), we could try to find the topic <em>shares</em> \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \) by, essentially, regression, starting with Eq. (2). That is, we'd take the proportions \(p_{\DocumentIndex\WordIndex} \) as the target or "dependent" variable and linearly regress them on \(\TopicDist_{\TopicIndex\WordIndex} \); the coefficients in this regression would be (estimates of) \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \). This isn't usually how it's actually done, for a variety of reasons<a href="#fn3" id="fnref3"><sup>3</sup></a>, but it's not a bad "origin myth" to keep around for thinking about where the topic shares come from.
+<p>Notice that if we knew the topic shares \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \), we could take the <em>same</em> equation and linearly regress the \(p_{\DocumentIndex\WordIndex} \)'s on those \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \)'s. The coefficients in that regression would be (estimates of) the \(\TopicDist_{\TopicIndex\WordIndex} \)'s. So if we know either the topic shares <em>or</em> the topic distributions, we could use linear regression to estimate the other. This suggests an approach called <strong>alternating least squares</strong> where we start with a <em>guess</em> about either \(\TopicSharesInDoc \) or \(\TopicDist \), and switch back and forth between re-estimating \(\TopicSharesInDoc \) given our current estimate of \(\TopicDist \) and re-estimating \(\TopicDist \) given our current estimate of \(\TopicSharesInDoc \). This can work but, again, it's not the usual approach for reasons described in the footnote.
+
+
+<h2>2.2 Over-all topic shares</h2>
+
+<p>Since each document \(\DocumentIndex \) in the corpus has a share for each topic, we could aggregate these to say what's the over-all share or weight \(\alpha_\TopicIndex \) of topic \(\TopicIndex \) in the topic model. The obvious way to do it would be to just declare \(\alpha_\TopicIndex \) the average of \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \) over documents. Again, in computational practice we usually try to maximize likelihood<a href="#fn4" id="fnref4"><sup>4</sup></a>, which doesn't <em>quite</em> amount to simple averaging.
+
+
+<h2>2.3 Simulating, and the role of document-specific topic shares</h2>
+
+<p>I said above that when we try to simulate a basic mixture model, we randomly choose a cluster or mixture component \(C \), and then draw the observable \(X \) from that component's distribution \(f_C \). That works for drawing <em>one</em> word from a topic model: we chose a topic at random, and then choose a word from that topic's distribution. What do we do when we want to generate <em>multiple</em> words, in the same document?
+<p>One possibility is that we keep drawing words from the <em>same</em> topic \(C \). If we did this, every simulated document would come from one and only one topic. This would have two undesirable consequences. First, when we fit topic models, it's very rare for a document to have a single topic, or even to give weight near 1 to a single topic; this approach is unrealistic. Second, when we look at <em>long</em> documents, by the law of large numbers, the words-in-document distributions \(p_{\DocumentIndex\WordIndex} \) will approach the words-in-topic distribution \(\TopicDist_C \). Since there are only \(\NumTopics \) topics, there should be only \(\NumTopics \) distinct word-in-document distributions for large documents. Again, this is unrealistic: even with book-length documents, every document in the corpus has a <em>somewhat</em> distinct distribution.
+<p>Another possibility is that rather than picking a single random topic for each document, we go back to the distribution over topics and pick a new topic for each word. This too has undesirable consequences. First, every document will have the <em>same</em> distribution over topics, namely the over-all topic shares (\(\pm \) sampling noise which will go to zero as the documents get longer, by the law of large numbers). Second, every document will have the same distribution over <em>words</em>, namely the over-all word distribution of the topic model. (Again, \(\pm \) shrinking sampling noise.)
+<p>The very ingenious solution of the inventors of "latent Dirichlet allocation" (Blei, Ng, and Jordan 2003) was instead as follows:
+<ol style="list-style-type: decimal">
+<li>For each document \(\DocumentIndex \), pick a <em>random</em> distribution over topics \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \), in such a way that \(\Expect{\TopicSharesInDoc_{\DocumentIndex\TopicIndex}} = \alpha_\TopicIndex \), i.e., on average within-document topic shares track corpus topic-shares. The specific trick used to do this is called the <strong>Dirichlet distribution</strong>, detailed in the next sub-subsection.
+<li>For each word in document \(\DocumentIndex \), pick a random topic according to \(\TopicSharesInDoc_{\DocumentIndex\TopicIndex} \), and then pick the word from that topic's distribution.
+</ol>
+<p>This accomplishes several things:
+<ol style="list-style-type: decimal">
+<li>Each document gets to have its own distribution of words.
+<li>Those word-in-document distributions are still mixtures of the basic topic distributions (\(\pm \) sampling noise that shrinks with the number of words in the document).
+<li>If we generate <em>many</em> documents, i.e., if we simulate a whole corpus, the over-all distribution of words in the corpus will match the over-all distribution of the topic model (\(\pm \) sampling noise that shrinks with the number of documents).
+</ol>
+
+<h3>2.3.1 The Dirichlet distribution</h3>
+
+<p>(This sub-sub-section is a little deeper into the weeds than the rest of these notes.)
+<p>I said above that the key trick is to pick a random distribution \(B \) over topics in a way which ensures that \(\Expect{B_\TopicIndex} = \alpha_\TopicIndex \). There are many ways one <em>could</em> do this, but the way which Blei, Ng, and Jordan (2003) chose was based on what's called the <strong>Dirichlet distribution</strong> (hence "latent Dirichlet allocation" or LDA). A Dirichlet distribution is a distribution over sets of \(\NumTopics \) real numbers, say \(B_1, B_2, \ldots B_\NumTopics \), with the restrictions that \(B_\TopicIndex \geq 0 \), \(\sum_{\TopicIndex=1}^{\NumTopics}{B_\TopicIndex} = 1 \). That is, the numbers \(B_\TopicIndex \) have to be (potentially) valid probabilities over a size-\(\NumTopics \) set<a href="#fn5" id="fnref5"><sup>5</sup></a>. There are \(\NumTopics \) parameters, conventionally \(\alpha_1, \alpha_2, \ldots \alpha_\NumTopics \), which are required to be \(\geq 0 \) but are <em>not</em> required to add up to one. The pdf at the point \(b_1, b_2, \ldots b_\NumTopics \) is 
+
+\[\begin{equation}
+p(b_1, \ldots b_\NumTopics; \alpha_1, \ldots \alpha_\NumTopics) = \frac{1}{Z(\alpha)} \prod_{\TopicIndex=1}^{\NumTopics}{b_\TopicIndex^{\alpha_\TopicIndex - 1}}
+\end{equation}
+\]
+
+ (The constant of proportionality \(Z(\alpha) \) can be worked out and involves a mess of gamma functions.) People often refer to \(\sum_{\TopicIndex=1}^{\NumTopics}{\alpha_\TopicIndex} \) as \(\alpha_0 \), but that's an abbreviation rather than an additional parameter.
+<p>By playing around with plots of this, when \(\NumTopics=2 \) or \(\NumTopics=3 \), you can convince yourself of a couple of things:
+<ul>
+<li>If \(\alpha_\TopicIndex > 1 \), then the distribution of \(B_\TopicIndex \) has a mode at value between 0 and 1, but if \(\alpha_\TopicIndex < 1 \), then \(B_\TopicIndex \) is bimodal, with peaks at 0 and 1.
+<li>Hence if <em>all</em> the \(\alpha_\TopicIndex < 1 \), there is a unique mode for the pdf. (What happens if all the \(\alpha_i < 1 \)?)
+<li>The bigger \(\alpha_0 \), the more tightly peaked the distribution is around its mode. Thus \(\alpha_0 \) is sometimes called the <strong>concentration</strong> level.
+</ul>
+<p>It's a bit more work --- you do need to get the constant of proportionality \(Z(\alpha) \) --- to get the expected values, but when you do, it's \(\Expect{B_\TopicIndex} = \frac{\alpha_\TopicIndex}{\alpha_0} \equiv \pi_\TopicIndex \). If we keep these ratios \(\frac{\alpha_\TopicIndex}{\alpha_0} \) constant, but scale \(\alpha_0 \) up or down, the variances \(\Var{B_\TopicIndex} \) <em>decrease</em> as \(\alpha_0 \) increases<a href="#fn6" id="fnref6"><sup>6</sup></a>.
+
+
+
+<h2>2.4 Probability of a new document; dependence between words within a document</h2>
+<p>Suppose we have a new document, and we want to know what probability it'd get under an <em>existing</em>, fitted topic model. That is, we have topic shares \(\alpha_1, \ldots \alpha_\NumTopics \), and for each topic \(\TopicIndex \) we have a distribution of words \(\TopicDist_\TopicIndex \), and now we want to know the probability of a certain bag-of-words, \(x_\WordIndex \). How do we do this?
+<p>If we knew the shares of each topic in <em>this</em> document, \(\TopicSharesInDoc_\TopicIndex \) for topic \(\TopicIndex \), then all the words would be independent of each other. Applying Eq. (1), the probability that any random word equals \(\WordIndex \) would be 
+
+\[\begin{equation}
+p_\WordIndex(\TopicSharesInDoc; \TopicDist, \alpha) = \sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_\TopicIndex \TopicDist_{\TopicIndex \WordIndex}} ~ (3) \label{eqn:prob-word-given-doc-shares}
+\end{equation}
+\]
+
+ The probability of the document would just be a multinomial, 
+
+\[\begin{equation}
+p(x|\TopicSharesInDoc; \TopicDist, \alpha) = \frac{n!}{\prod_{\WordIndex}{x_{\WordIndex}!}} \prod_{\WordIndex}{p_\WordIndex(\TopicSharesInDoc)^{x_\WordIndex}} ~ (4) 
+\end{equation}
+\]
+
+ with the products running over all words \(\WordIndex \) in the dictionary. (Notice that th big combinatorial factor out front doesn't involve any of the model parameters, so it won't actually matter if we're trying to compare different models.)
+
+<p>However, we <em>don't</em> know \(\TopicSharesInDoc \) for this new document, and it's part of the model that the \(\TopicSharesInDoc \) is actually randomly generated for each new document. So the over-all probability of the document should be given by summing over all possible \(\TopicSharesInDoc \)'s (that's the law of total probability): 
+
+\[\begin{equation}
+p(x; \TopicDist, \alpha) = \int{p(x|\TopicSharesInDoc; \TopicDist, \alpha) p(\TopicSharesInDoc; \alpha) d\TopicSharesInDoc} ~ (5) \label{eqn:total-prob-for-topic-model}
+\end{equation}
+\]
+
+ This <em>looks</em> like a mess --- try writing it out more explicitly by substituting in from Eqs. (3) and (4). In fact it <em>is</em> a mess, and computing it is intractable (Blei, Ng, and Jordan 2003, sec. 5.1), so software packages use computationally-tractable approximations.
+
+<p>One quick-and-dirty approach is as follows: Think of Eq. (5) as an integral of the form \(\int{e^{nf(b)} p(b) db} \). This is a reasonable thing to do, because \(p(x|\TopicSharesInDoc; \TopicDist, \alpha) \) is going to arise from multiplying together \(n \) different terms, and \(e^{n f(b)} = {(e^{f(b)})}^n \), so \(f(b) \) is the average log-probability per word. Written in this way, it becomes plausible that the integral will be dominated by the contribution coming from the value \(b^* \) which minimizes \(f(b) \). If we consider an alternative value of \(b = b^* + \epsilon \), then \(f(b^* + \epsilon) < f(b^*) \), because \(b^* \) is the maximum, so \(e^{nf(b^*+\epsilon)} \) will be exponentially smaller than \(e^{nf(b^*)} \). Of course the "prior" factor \(p(b) \) matters too, but that is <em>constant</em> order in \(n \), while the exponential factor is becoming more and more important as \(n \) grows. So one crude approach is simply to find the \(\TopicSharesInDoc \) which maximizes Eq. (4), and use that value. A slightly more refined approach would try to include contributions from values of \(\TopicSharesInDoc \) close to the best-fitting one --- this is called <strong>Laplace approximation</strong> (Tierney, Kass, and Kadane 1989), and I have elaborated on this in a <a href="naive-approximation-to-held-out-likelihood-for-topic-models.html">separate notebook</a>.
+
+<h3>2.4.1 Dependence between words</h3>
+
+<p>As I said, in the topic model, all the words in document \(\DocumentIndex \) are assumed to be statistically independent, <em>conditional on</em> the document's topic-shares \(\TopicSharesInDoc_\DocumentIndex \). However, <em>unconditionally</em>, the words are statistically dependent. To see this intuitively, imagine that one of the words in the document is "anteater". Seeing this should increase our probability that we're looking at topics which have to do with animals, which in turn increases the probability of seeing words like "jaguar" and "sloth". If, on the other hand, we see "Anabaptist", this should increase our probability that we're reading about Christian denominations, increasing the probability of words like "Amish" (who are a kind of Anabaptist). In symbols, 
+
+\[\begin{eqnarray}
+p(x_{\WordIndex^{\prime}}|x_\WordIndex) & = & \int{p(x_{\WordIndex^{\prime}}|\TopicSharesInDoc, x_{\WordIndex}) p(\TopicSharesInDoc|x_{\WordIndex}) d\TopicSharesInDoc}\\
+& = &  \int{p(x_{\WordIndex^{\prime}}|\TopicSharesInDoc) p(\TopicSharesInDoc|x_{\WordIndex}) d\TopicSharesInDoc}
+\end{eqnarray}
+\]
+
+ using the fact that the words are conditionally independent given the topic shares for each document. The first factor in the integrand says "what kind of words can we expect, given the topic shares?", but the second factor is "what kind of mix of topics are we looking at, given the (other) words?" Since words <em>are</em> informative about topics, there'll be a dependence between words.
+
+
+
+
+<h2>References</h2>
+
+
+<p>Blei, David M., Andrew Y. Ng, and Michael I. Jordan. 2003. "Latent Dirichlet Allocation." <cite>Journal of Machine Learning Research</cite> <strong>3</strong>: 993--1022. <a href="http://jmlr.csail.mit.edu/papers/v3/blei03a.html">http://jmlr.csail.mit.edu/papers/v3/blei03a.html</a>.
+
+<p>Tierney, Luke, Robert E. Kass, and Joseph B. Kadane. 1989. "Fully Exponential Laplace Approximations to Expectations and Variances of Nonpositive Functions." <cite>Journal of the American Statistical Association</cite> <strong>84</strong>: 710--716. <a href="http://www.stat.cmu.edu/~kass/papers/nonlinearFunctions.pdf">http://www.stat.cmu.edu/~kass/papers/nonlinearFunctions.pdf</a>.
+
+
+
+<h3>Endnotes</h3>
+
+<ol>
+<li id="fn1"><p>That is, we use a <strong>bag-of-words</strong> representation of the document. (Imagine printing out the document on paper, cutting each word out with scissors, and putting the pieces in a bag.)<a href="#fnref1" >^</a>
+<li id="fn2"><p>Pedantically: The probability that if we pick a word <em>token</em> at random, the word <em>type</em> will be \(w \). (In the sentence "The quick brown fox jumped over the lazy dog, but the cow jumped over the moon", there are four tokens of the word type "the", two tokens each of "jumped" and "over", and one token of every other word type in the sentence..)<a href="#fnref2" >^</a>
+<li id="fn3"><p>In the first place, we know that all the \(\TopicSharesInDoc \)'s are non-negative, and \(\sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\DocumentIndex\TopicIndex}} = 1 \) for each \(\DocumentIndex \). Just doing linear regression won't necessarily respect these constraints. In the second place, ordinary least squares is inefficient unless the variance is constant. But the variance of \(p_{\DocumentIndex\WordIndex} \) <em>isn't</em> constant across words \(\WordIndex \). Instead, higher-probability words will have higher variance (until the probability crosses \(1/2 \) —why?). We could fix this by doing <em>weighted</em> least squares, <em>and</em> impose constraints on our estimates, but at that point we're doing enough computational work that we might as well just calculate the log-likelihood and maximize it.<a href="#fnref3" >^</a>
+<li id="fn4"><p>More exactly, most computational implementations are "Bayesian", they start with a prior distribution over all the parameters and then use Bayes's rule and the likelihood to update it (if \(\theta \) stands for the vector of all parameters and \(x \) for the complete data, \(p(\theta|x) = \frac{p(x|\theta) p(\theta)}{\int{p(x|\theta^{\prime}) p(\theta^{\prime}) d\theta^{\prime}}} \). The first factor in the numerator is the likelihood, and the second is the prior. (The denominator is what makes the calculation hard.) Programs return summary statistics about this "posterior" distribution, or samples from it, or a point estimate which is the "maximum a posteriori (MAP)" estimate, i.e., the \(\theta \) which maximizes the product \(p(x|\theta) p(\theta) \). The MAP estimate is equivalent to maximizing \(\log{p(x|\theta)} + \log{p(\theta)} \), so it's a kind of penalized or regularized maximum likelihood.<a href="#fnref4" >^</a>
+<li id="fn5"><p>In geometry, a set like this is called the <strong>\(\NumTopics-1 \) dimensional simplex</strong> (plural, <strong>simplices</strong>). So the 1-dimensional simplex is just the unit interval \([0,1] \), the 2-dimensional simplex is the right triangle with corners at \((0,0) \), \((1,0) \) and \((0,1) \), etc.<a href="#fnref5" >^</a>
+<li id="fn6"><p>In the main text, I followed most authorities by defining the concentration level \(\alpha_0 \) and the expected values \(\pi_\TopicIndex \) in terms of the \(\alpha_\TopicIndex \). But we could equally well take the expected values \(\pi_\TopicIndex \) and the concentration level \(\alpha_0 \) as basic, and define \(\alpha_\TopicIndex = \alpha_0 \pi_\TopicIndex \). This would be a different coordinate system or "parameterization" for the Dirichlet distributions, but it would convey exactly the same information. Something is funny here, however, because there are \(k \) parameters \(\alpha_1, \ldots \alpha_\NumTopics \), but \(\NumTopics+1 \) parameters \(\alpha_0, \pi_1, \ldots \pi_\NumTopics \). Why don't the <em>number</em> of parameters match?<a href="#fnref6" >^</a>
+</ol>
+
+
+<hr>
+
+<ul>See also:
+	<li><a href="historical-genetics.html">Historical Genetics</a>
+	<li><a href="mixture-models.html">Mixture Models</a>
+	<li><a href="naive-approximation-to-held-out-likelihood-for-topic-models.html">A Naive Approximation to Held-Out Likelihood for Topic Models</a>
+	<li><a href="text-mining.html">Text Mining</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>David M. Blei and John D. Lafferty, "Topic Models",
+in A. Srivastava and M. Sahami (eds.), <cite>Text Mining: Theory and Applications</cite> (2009) [<a href="http://www.cs.columbia.edu/~blei/papers/BleiLafferty2009.pdf">PDF</a>]
+	</ul>
+
+
+<ul>Recommended, close-ups:
+	<li>David M. Blei, A. Y. Ng and Michael I. Jordan, "Latent Dirichlet
+allocation", <a href="http://jmlr.csail.mit.edu/papers/v3/blei03a.html"><cite>Journal of Machine Learning Research</cite> <strong>3</strong> (2003): 993--1022</a>
+	<li>Thomas Hofmann
+		<ul>
+		<li>"Probabilistic Latent Semantic Analysis", UAI 1999
+[<a href="http://www.cs.brown.edu/~th/papers/Hofmann-UAI99.pdf">PDF reprint</a>]
+		<li>"Unsupervised Learning by Probabilistic Latent
+Semantic Analysis", <cite>Machine Learning</cite> <strong>42</strong> (2001):
+177--196
+		</ul>
+	<li>Animashree Anandkumar, Dean P. Foster, Daniel Hsu, Sham M. Kakade, Yi-Kai Liu, "Two SVDs Suffice: Spectral decompositions for probabilistic topic modeling and latent Dirichlet allocation", <a href="http://arxiv.org/abs/1204.6703">arxiv:1204.6703</a>
+	<li>David M. Blei and John D. Laffery
+		<ul>
+		<li>"Correlated Topic Models", <cite>NIPS</cite> 2005
+		<li>"A correlated topic model of <cite>Science</cite>",
+<a href="http://dx.doi.org/10.1214/07-AOAS114"><cite>Annals of Applied
+Statistics</cite>
+<strong>1</strong> (2007): 17--35</a>, <a href="http://arxiv.org/abs/0708.3601">arxiv:0708.3601</a>
+		</ul>
+	<li>David M. Blei, Thomas L. Griffiths, Michael I. Jordan, "The nested Chinese restaurant process and Bayesian nonparametric inference of topic hierarchies", <a href="http://arxiv.org/abs/0710.0845">arxiv:0710.0845</a>
+	<li>Jonathan Chang, Jordan Boyd-Graber and David M. Blei,
+"Connections between the Lines: Augmenting Social Networks with Text",
+KDD 2009 [<a href="https://www.cs.columbia.edu/~blei/papers/ChangBoyd-GraberBlei2009.pdf">PDF reprint</a>]
+	<li>Chaitanya Chemudugunta, Padhraic Smyth, Mark Steyvers, "Text
+Modeling using Unsupervised Topic Models and Concept
+Hierarchies", <a href="http://arxiv.org/abs/0808.0973">arxiv:0808.0973</a>
+	<li>David Mimno and David Blei, "Bayesian Checking for Topic Models"
+[<a href="http://www.cs.columbia.edu/~blei/papers/MimnoBlei2011.pdf">PDF preprint</a> via Prof. Blei]
+	<li>Hanna M. Wallach, Iain Murray, Ruslan Salakhutdinov and David Mimno, "Evaluation Methods for Topic Models", <a href="https://doi.org/10.1145/1553374.1553515">pp. 1105--1112 in ICML 2009</a> ["Evaluation" = held-out likelihood]
+	<li>Yaojia Zhu, Xiaoran Yan, Lise Getoor, and Cristopher Moore,
+"Scalable Text and Link Analysis with Mixed-Topic Link Models", <a href="http://arxiv.org/abs/1303.7264">arxiv:1303.7264</a>
+	</ul>
+
+<ul>Recommended, close-ups, strange parallels:
+	<li>Jonathan K. Pritchard, Matthew Stephens and Peter Donnelly,
+"Inference of Population Structure Using Multilocus Genotype
+Data", <a href="http://www.genetics.org/content/155/2/945.short" name="pritchard-stephens-donnelly-2000"><cite>Genetics</cite> <strong>155</strong>
+(2000): 945--959</a>
+[As <a href="https://pinboard.in/u:arthegall/">"arthegall"</a> pointed out on
+Pinboard
+(<a href="https://pinboard.in/u:arthegall/b:03f9b3f34f58">i</a>, <a href="https://pinboard.in/u:arthegall/b:b6657fa43fce">ii</a>),
+this is the same model as in the famous Blei/Ng/Jordan paper, but applied to
+genes, rather than words.]
+	</ul>
+
+
+<ul>To read:
+	<li>Arthur Asuncion, Max Welling, Padhraic Smyth, Yee Whye Teh,
+"On Smoothing and Inference for Topic Models", UAI 2009, <a href="http://arxiv.org/abs/1205.2662">arxiv:1205.2662</a>
+	<li>Jordan Boyd-Graber, David M. Blei, "Syntactic Topic Models", <a href="http://arxiv.org/abs/1002.4665">arxiv:1002.4665</a>
+	<li>Weicong Ding, Mohammad H. Rohban, Prakash Ishwar, Venkatesh Saligrama, "A New Geometric Approach to Latent Topic Modeling and Discovery", <a href="http://arxiv.org/abs/1301.0858">arxiv:1301.0858</a>
+	<li>Alexander Hoyle, Pranav Goel, Denis Peskov, Andrew Hian-Cheong, Jordan Boyd-Graber, Philip Resnik, "Is Automated Topic Model Evaluation Broken?: The Incoherence of Coherence", <a href="http://arxiv.org/abs/2107.02173">arxiv:2107.02173</a>
+	<li>Craig M. Lewis and Francesco Grossetti, "A Statistical Approach for Optimal Topic Model Identification", <a href="https://jmlr.org/papers/v23/19-297.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 58</a>
+	<li>Daniel M. Romero, Chenhao Tan, Johan Ugander, "Social-Topical Affiliations: The Interplay between Structure and Popularity", <a href="http://arxiv.org/abs/1112.1115">arxiv:1112.1115</a>
+	<li>Dominic Sobhani, Amir Feder, David Blei, "Multi-environment Topic Models", <a href="http://arxiv.org/abs/2410.24126">arxiv:2410.24126</a>
+	<li>Jun Zhu, Amr Ahmed and Eric P. Xing, "MedLDA: Maximum Margin Supervised Topic Models", <a href="http://jmlr.csail.mit.edu/papers/v13/zhu12a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>13</strong> (2012): 2237--2278</a>
+	</ul>
+
+<hr>
+
+First draft, 28 November 2023.  Fixed a few typos, and moved some material about Laplace approximation into the separate notebook on <a href="naive-approximation-to-held-out-likelihood-for-topic-models.html">A very naive approach to held-out likelihood for topic models</a>, 5 March 2024.
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/topic-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/topic-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

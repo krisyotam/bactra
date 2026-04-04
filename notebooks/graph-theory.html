@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Graph Theory</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Graph Theory</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Yet another inadequate place to stash references.
+
+<P>---- I mean by this, incidentally, mathematical theory about abstract
+graphs, which primarily interests me because I want to use them as models of
+real-world networks...
+
+<ul>See also:
+	<li><a href="graph-limits.html">Graph limits and infinite exchangeable arrays</a>
+	<li><a href="graph-sampling.html">Graph sampling algorithms</a>
+	<li><a href="graph-spectra.html">Graph spectra</a>
+	<li><a href="network-comparisons.html">Network comparsions</a>
+	<li><a href="topology-and-synchronization.html">Network topology and
+synchronization</a>
+	<li><a href="random-fields.html">Random Fields</a> (including random fields on graphs)
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Rick Durrett, <cite><a href="http://www.math.duke.edu/~rtd/RGD/RGD.html">Random Graph Dynamics</a></cite>
+	<li>M. E. J. Newman, <cite>Networks: An Introduction</cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Itai Benjamini, Nicolas Curien, "Ergodic Theory on Stationary Random Graphs", <a href="http://arxiv.org/abs/1011.2526">arxiv:1011.2526</a>
+	  <li>Fan Chung, <cite><a href="http://bactra.org/weblog/algae-2014-12.html#chung">Spectral Graph Theory</a></cite>
+	<li>Nathan Linial, Eran London and Yuri Rabinovich, "The geometry of graphs and some of its algorithmic applications", <a href="http://dx.doi.org/10.1007/BF01200757"><cite>Combinatorica</cite> <strong>15</strong> (1995): 215--245</a>
+[<a href="http://www.computer.org/csdl/proceedings/focs/1994/6580/00/0365733.pdf">PDF</a> conference version]
+	</ul>
+
+
+<ul>To read:
+	<li>L. Barnett, C. L. Buckley, S. Bullock, "A Graph Theoretic Interpretation of Neural Complexity", <a href="http://arxiv.org/abs/1011.5334">arxiv:1011.5334</a>
+	<li>Arthur Benjamin, Gary Chartrand and Ping Zhang, <cite><a href="http://press.princeton.edu/titles/10314.html">The Fascinating World of Graph Theory</a></cite>
+	<li>Vincent Blondel, Anahi Gajardo, Maureen Heymans, Pierre Senellart,
+Paul Van Dooren, "A measure of similarity between graph
+vertices", <a href="http://arxiv.org/abs/cs.IR/0407061">cs.IR/0407061</a>
+	<li>Fan Chung and Linyuan Lu, <cite><a
+href="http://www.ams.org/bookstore?fn=20&arg1=cbmsseries&item=CBMS-107">Complex Graphs and Networks</a></cite>
+	  <li>Ted Dobson, Aleksander Malnic, and Dragan Marusic, <cite><a href="https://doi.org/10.1017/9781108553995">Symmetry in Graphs</a></cite>
+	<li>Ben D. MacArthur, Rub&eacute;n J. S&aacute;nchez-Garc&iacute;a, James
+W. Anderson, "On Automorphism Groups of Networks", <a href="http://dx.doi.org/10.1016/j.dam.2008.04.008"><cite>Discrete
+Applied Mathematics</cite> <strong>156</strong> (2008): 3525--3531</a>, <a href="http://arxiv.org/abs/0705.3215">arxiv:0705.3215</a>
+	<li>Anatolii A. Puhalskii, "Stochastic processes in random graphs",
+<a href="http://arxiv.org/abs/math.PR/0402183">math.PR/0402183</a> [Large
+deviations for Erdos-Renyi graphs.  Memo to self: how much work would it be to
+extend this to Markovian graphs?]
+	<li>A. Rapoport
+		<ul>
+		<li>"Contribution to the theory of random and biased
+nets", <cite>Bulletin of Mathematical Biophysics</cite> <strong>19</strong>
+(1957): 257--277
+		<li>"Cycle distribution in random nets", <cite>Bulletin
+of Mathematical Biophysics</cite> <strong>10</strong> (1968): 145--157
+		</ul>
+	<li>Gunther Schmidt, <cite><a href="http://www.cambridge.org/9780521762687">Relational Mathematics</a></cite>
+	<li>Nino Shervashidze, Pascal Schweitzer, Erik Jan van Leeuwen, Kurt Mehlhorn, Karsten M. Borgwardt, "Weisfeiler-Lehman Graph Kernels", <a href="http://jmlr.csail.mit.edu/papers/v12/shervashidze11a.html"><cite>Journal of Machine Learning Research</cite> <strong>12</strong> (2011): 2539--2561</a>
+	<li>R. Solomonoff and A. Rapoport, "Connectivity of Random Nets",
+<cite>Bulletin of Mathematical Biophysics</cite> <strong>13</strong> (1951):
+107--117 [Yes, <a href="http://world.std.com/~rjs/pubs.html">the</a>
+R. Solomonoff]
+	<li>S. V. N. Vishwanathan, Nicol N. Schraudolph, Risi Kondor, Karsten
+M. Borgwardt, "Graph
+Kernels", <a href="http://jmlr.csail.mit.edu/papers/v11/vishwanathan10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 1201--1242</a>
+["Graphs become <em>ever</em> so much easier to understand when you project
+them into a Hilbert space."  (Not an actual quote.)]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/graph-theory.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/graph-theory.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

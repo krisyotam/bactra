@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Random Feature Regularization</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Random Feature Regularization</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:13</i>
+<br><i><a href="faq.html#5.4">First version</a>: 1 May 2025</i>
+
+<hr>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> A slightly mad idea, written down to get it out of my head, without having worked on it at all.</blockquote>
+
+\[
+\DeclareMathOperator*{\argmin}{argmin}
+\]
+
+<P>Start with ordinary, unpenalized statistical estimation:
+
+\[
+\hat{\theta} = \argmin_{\theta \in \Theta}{L_n(X_{1:n}, \theta)}
+\]
+where \( X_{1:n} \) are our $n$ data points, and \( L_n \) is a loss function, e.g., mean squared error, or normalized negative log-likelihood.  Now
+add a penalty term:
+
+\[
+\tilde{\theta} = \argmin_{\theta \in \Theta}{\left( L_n(X_{1:n}, \theta) + \lambda \pi(\theta) \right)}
+\]
+
+with $\pi$ being the penalty function and $\lambda$ a factor which says how
+strong the penalty is (perhaps varying with $n$).
+
+<P>Adding a penalty term to a statistical model can help it predict better
+because it stabilizes the estimates: it adds bias (unless you're very lucky)
+but reduces variance.  (Equivalently, a penalty enforces a constraint, only the
+subset of $\Theta$ where $\pi(\theta) \leq c$ for some $c$ varying with
+$\lambda$ is feasible ["a fine is a price"], and searching over that
+constrained set is more stable than searching over the full, unconstrained
+parameter space.)  Ordinarily, the advice is to think carefully about the
+penalty function $\pi$, because different penalties will encourage different
+sorts of behavior in your model.  I have written papers with such morals
+myself.
+
+<P>Suppose instead that we draw $\pi$ <em>at random</em> from some distribution
+over (well-behaved) functions on the parameter space $\Theta$.  How much
+stabilization will we get?  How much bias and of what sorts?  Say, to be really
+concrete, that $\Theta = \mathbb{R}^d$ and we sample sine waves on $\Theta$
+from a Gaussian distribution of frequencies.  (These are perfectly
+good <a href="random-features.html">random feature bases</a> when we do this on
+the $X$ space.)  What would a linear regression with such
+random-Fourier-feature regularization look like, generically?
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/random-feature-regularization.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/random-feature-regularization.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

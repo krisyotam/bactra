@@ -1,0 +1,365 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Deviation Inequalities in Probability Theory</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Deviation Inequalities in Probability Theory</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Aug 2025 13:09</i>
+<br><i><a href="faq.html#5.4">First version</a>: 5 June 2010; added "terminological note", 26 May 2022</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\]
+
+
+
+<P>The laws of large numbers say that averages taken over large samples
+converge on expectation values.  But these are asymptotic statements which say
+nothing about what happens for samples of any particular size.  A deviation
+inequality, by contrast, is a result which says that, for realizations of
+such-and-such a stochastic process, the sample value of this functional
+deviates by so much from its typical value with no more than a certain
+probability:
+
+\[
+\Prob{\left|f(X_1, X_2, \ldots X_n) - \Expect{f}\right| \geq h } \leq r(n,h,f) ~,
+\]
+
+where the rate function \( r \) has to be given explicitly, and may depend on
+the true joint distribution of the \( X_i \) (though it's more useful if it
+doesn't depend on that very much).  (And of course one could compare to the
+median rather than the mean, or just look at fluctuations above the typical
+value rather than to other side, or get within a certain factor of the typical
+value rather than a certain distance, etc.)  The rate should be decreasing in
+\( h \) and in \( n \).
+
+<P>An elementary example is "Markov's inequality": If \( X \) is a
+non-negative random variable with a finite mean, then
+
+\[
+\Prob{X \geq h } \leq \frac{\Expect{X}}{h} ~.
+\]
+
+One can derive many other deviation inequalities from Markov's inequality by
+taking \( X = g(Y) \), where \( Y \) is another random variable and \( g \) is
+some suitable non-negative-valued function.
+
+<P>For instance if \( Y \) has a finite variance \( v \), then
+
+\[
+\Prob{ |Y-\Expect{Y}| \geq h } \leq \frac{v}{h^2} ~.
+\]
+
+This is known as "Chebyshev's inequality".  (Exercise: derive Chebyshev's
+inequality from Markov's inequality.  Since Markov was in fact Chebyshev's
+student, it would seem that the logical order here reverses the historical one,
+though guessing at priority from eponyms is always hazardous.)  Suppose that \(
+X_1, X_2, \ldots \) are random variables with a common mean \( m \) and
+variance \( v \), and \( Y \) is the average of the first \( n \) of these.
+Then Chebyshev's inequality tells us that
+
+\[
+\Prob{ |Y - m| \geq h }  \leq \frac{\Var{Y}}{h^2} ~.
+\]
+
+If the \( X_i \) are uncorrelated (e.g., independent), then \( \Var{Y}
+= v/n \), so the probability that the sample average differs from the
+expectation by \( h \) or more goes to zero, no matter how small we make \( h
+\).  This is precisely the weak law of large numbers.  If the \( X_i \) are
+correlated, but nonetheless \( \Var{Y} \) goes to zero as \( n \) grows
+(generally because correlations decay), then we get
+an <a href="../weblog/668.html">ergodic theorem</a>.  The rate of convergence
+here however is not very good, just \( O(n^{-1}) \).
+
+<P>Since \( e^u \) is a monotonically increasing function of
+\( u \), for any positive \( t \), \( X \geq h \) if and only
+if \( e^{tX} \geq e^{th} \), so we get an
+exponential inequality,
+
+\[
+\Prob{ X \geq h } \leq e^{-th} \Expect{ e^{tX} } ~.
+\]
+
+Notice that the first term in the bound does not depend on the distribution of
+\( X \), unlike the second term, which doesn't depend on the scale of the
+deviation \( h \).  We are in fact free to pick whichever \( t \) gives us the
+tightest bound.  The quantity \( \Expect{ e^{tX} } \) is called the
+<a href="cumulants.html">"moment generating function"</a> of \( X \), let's abbreviate it \( M_X(t) \), and
+can fail to exist if some moments are infinite.  (Write the power series for \(
+e^u \) and take expectations term by term to see all this.)  It has however the
+very nice property that when \( X_1 \) and \( X_2 \) are independent, \(
+M_{X_1+X_2}(t) = M_{X_1}(t)  M_{X_2}(t) \).  From this it follows that if \( Y
+\) is the sum of \( n \) independent and identically distributed copies of \( X
+\), \( M_Y(t) = {(M_X(t))}^{n} \).  Thus
+
+\[
+\Prob{ Y \geq h } \leq e^{-th} (M_X(t))^{n} ~.
+\]
+
+If \( Z = Y/n \), the sample mean, this in turn gives
+
+\[
+\Prob{ Z \geq h } = \Prob{ Y \geq hn } \leq e^{-thn} (M_X(t))^{n} ~.
+\]
+
+So we can get exponential rates of convergence for the law of large numbers
+from this.  (Students who took the CMU statistics department's probability
+qualifying exam in 2010 now know who wrote problem 9.)  Again, the restriction
+to IID random variables is not really essential, allowing dependence just means
+that the moment generating functions don't factor exactly, but if they almost
+factor than we can get results of the same form.  (Often, we end up with \( n
+\) being replaced by \( n/n_0 \), where \( n_0 \) is something like how long it
+takes dependence to decay to trivial levels.)
+
+<P>I don't feel like going into the reasoning behind the other common deviation
+bounds --- Bernstein, Chernoff, Hoeffding, Azuma, McDiarmid, etc. ---
+because I feel like I've given enough of the flavor already.  I am using this
+notebook as, actually, a notebook, more specifically a place to collect
+references on deviation inequalities, especially ones that apply to collections
+of dependent random variables.  Results here typically appeal to various
+notions of mixing or decay of correlations, as found
+in <a href="ergodic-theory.html">ergodic theory</a>.
+
+<h4>"Deviation" vs. "Concentration": A terminological note</h4>
+
+The literature is full of references to both "deviation inequalities" and
+"concentration inequalities".  I have never seen a rigorous definition
+separating the two.  When I consulted four scholars more expert than I in this
+field (I'm just a user, not an innovator, unlike my informants), I
+received four distinct answers:
+<ol>
+<li> "Concentration" inequalities get tighter as we consider more random variables, "deviation" inequalities do not.  (So in this sense Markov's inequality is just a deviation inequality, and so is Chebyshev's, but Chebyshev's <em>applied to means of uncorrelated random variables</em> is a concentration inequality.)
+<li> If we use a union bound, a "deviation" inequality becomes trivial after
+considering a merely polynomial-in-\( 1/h \) events, while a "concentration" inequality can handle unions of exponentially many events.  (Again, this would make
+Markov's inequality a "deviation" inequality, but the elaboration using the
+moment generating function a "concentration" inequality.)
+<li> "Deviation" inequalities are one-sided while "concentration" inequalities are two-sided, following the usage on the first page of <a href="https://doi.org/10.1214/aop/1019160263">Massart, 2000</a>.  This would make Markov's inequality a deviation result, and Chebyshev's a concentration result.
+<li> The terms are completely synonymous.
+</ol>
+I think the lesson is that there is no firm distinction between "deviation
+inequalities" and "concentration inequalities", except for a vague implication
+that the latter are somehow stronger.  (This will, of course, result in
+multiple people pointing me at authoritative pronouncements about a clear
+conceptual distinction which I should long have been aware of.)
+
+
+<ul>See also:
+	<li><a href="concentration-of-measure.html">Concentration of Measure</a>
+	<li><a href="cumulants.html">Cumulants, and Cumulant Generating Functions</a>
+	<li><a href="ergodic-theory.html">Ergodic Theory</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="learning-theory.html">Learning Theory</a>X
+	<li><a href="probability.html">Probability</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li><a href="http://www.kyb.mpg.de/~bousquet/">Olivier Bousquet</a>,
+<a href="http://www.lri.fr/~bouchero/">St&eacute;phane Boucheron</a>
+and <a href="http://www.econ.upf.es/~lugosi/">G&aacute;bor Lugosi</a>,
+"Introduction to Statistical Learning Theory"
+[Gives a very nice review of many deviation inequalities, with references.]
+	<li>Nicolo Cesa-Bianchi and Gabor Lugosi, <cite>Prediction, Learning,
+and Games</cite> [Provides exemplary proofs in the appendix.  <a href="../weblog/algae-2008-07.html#prediction">Mini-review</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Daniel Berend and Aryeh Kontorovich, "On the Convergence of the Empirical Distribution", <a href="http://arxiv.org/abs/1205.6711">arxiv:1205.6711</a>
+	<li>Daniel Berend, Peter Harremo&euml;s, Aryeh Kontorovich, "Minimum KL-divergence on complements of L1 balls", <a href="http://arxiv.org/abs/1206.6544">arxiv:1206.6544</a>
+	<li>G. G. Bosco, F. P. Machado and Thomas Logan Ritchie, "Exponential
+Rates of Convergence in the Ergodic Theorem: A Constructive
+Approach", <a href="https://doi.org/10.1007/s10955-010-9945-4"><cite>Journal
+of Statistical Physics</cite>
+<strong>139</strong> (2010): 367--374</a>
+	<li>J.-R. Chazottes, P. Collet, C. Kuelske and F. Redig, "Deviation
+inequalities via coupling for stochastic processes and random fields", <a
+href="http://arxiv.org/abs/math.PR/0503483">math.PR/0503483</a> [Very cool]
+	<li>Xinjia Chen, "A New Generalization of Chebyshev Inequality for Random Vectors", <a href="http://arxiv.org/abs/0707.0805">arxiv:0707.0805</a> [A very natural bound using the inverse variance matrix (= Mahalanobis distance); see Navarro for a truly clever proof]
+	<li>Ioannis Kontoyiannis, L. A. Lastras-Montano and S. P. Meyn,
+"Relative Entropy and Exponential Deviation Bounds for General Markov Chains",
+ISIT 2005 [<a href="https://netfiles.uiuc.edu/meyn/www/spm_files/Papers_pdf/markovISIT05.pdf">PDF reprint</a> via Prof. Meyn]
+	<li>Aryeh Kontorovich and Anthony Brockwell, "A Strong Law of Large Numbers for Strongly Mixing Processes", <a href="http://arxiv.org/abs/0807.4665">arxiv:0807.4665</a>
+	<li>Aryeh Kontorovich and Roi Weiss, "Uniform Chernoff and Dvoretzky-Kiefer-Wolfowitz-type inequalities for Markov chains and related processes", <a href="http://arxiv.org/abs/1207.4678">arxiv:1207.4678</a>
+	<li>Ioannis Kontoyiannis, L. A. Lastras-Montano and S. P. Meyn,
+"Relative Entropy and Exponential Deviation Bounds for General Markov Chains",
+ISIT 2005 [<a href="https://netfiles.uiuc.edu/meyn/www/spm_files/Papers_pdf/markovISIT05.pdf">PDF reprint</a> via Prof. Meyn]
+	<li>Pascal Massart, "About the constants in Talagrand's concentration inequalities for empirical processes", <a href="https://doi.org/10.1214/aop/1019160263"><cite>Annals of Probability</cite> <strong>28</strong> (2000): 863--884</a>
+	<li>Andreas Maurer and Massimiliano Pontil, "Some Hoeffding- and Bernstein-type Concentration Inequalities", <a href="http://arxiv.org/abs/2102.06304">arxiv:2102.06304</a>
+	<li>Jorge Navarro  [Two wonderfully elementary proofs of Chen's  multivariate Chebyshev inequality]
+		<ul>
+		<li>"A simple proof for the multivariate Chebyshev inequality",
+ <a href="http://arxiv.org/abs/1305.5646">arxiv:1305.5646</a>
+		<li>"A very simple proof of the multivariate Chebyshev's inequality", <a href="https://doi.org/10.1080/03610926.2013.873135"><cite>Communications in Statistics: Theory and Methods</cite> <strong>forthcoming</strong> (2014)</a> [<a href="http://www.tandfonline.com/eprint/fGzVzVrZTPPSXTG3pEkm/full">preprint</a>]
+		</ul>
+	<li>Iosif Pinelis, "Between Chebyshev and Cantelli", <a href="http://arxiv.org/abs/1011.6065">arxiv:1011.6065</a> [Cute, with an appealing proof]
+	<li>Yongqiang Tang, "A Hoeffding-Type Inequality for Ergodic Time
+Series", <a href="https://doi.org/10.1007/s10959-007-0057-2"><cite>Journal of
+Theoretical Probability</cite> <strong>20</strong> (2007): 167--176</a>
+[<a href="http://www4.stat.ncsu.edu/~sghosal/papers/Tang.pdf">PDF preprint</a>]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>The lecture notes on deviation inequalities in my course on <a href="https://www.stat.cmu.edu/~cshalizi/sml/">Conceptual Foundations of Statistical Learning</a> (5--7
+	</ul>
+
+<ul>To read:
+	<li>Yannick Baraud, "A Bernstein-type inequality for suprema of random processes with an application to statistics", <a href="http://arxiv.org/abs/0904.3295">arxiv:0904.3295</a>
+	<li>Olivier Catoni
+		<ul>
+		<li>"High confidence estimates of the mean of heavy-tailed real random variables", <a href="http://arxiv.org/abs/0909.5366">arxiv:0909.5366</a>
+		<li>"Challenging the empirical mean and empirical variance: a deviation study", <a href="http://arxiv.org/abs/1009.2048">arxiv:1009.2048</a>
+		</ul>
+	<li>Patrick Cattiaux and Nathael Gozlan, "Deviations bounds and conditional principles for thin sets", <a href="http://arxiv.org/abs/math/0510257">arxiv:math/0510257</a>
+	<li>Patrick Cattiaux and Arnaud Guillin, "Deviation bounds for additive
+functionals of Markov process", <a
+href="http://arxiv.org/abs/math.PR/0603021">math.PR/0603021</a>
+[Non-asymptotic bounds for the probability that time averages deviate from
+expectations with respect to the invariant measure, when the process is
+stationary and ergodic and the invariant measure is reasonably regular.]
+	<li>Xinjia Chen
+		<ul>
+		<li>"A Likelihood Ratio Approach for Probabilistic Inequalities", <a href="http://arxiv.org/abs/1308.4123">arxiv:1308.4123</a>
+		<li>"Concentration Inequalities from Likelihood Ratio Method", <a href="http://arxiv.org/abs/1409.6276">arxiv:1409.6276</a>
+		</ul>
+	<li>J&eacute;r&ocirc;me Dedecker, Florence Merlev&egrave;de, Magda Peligrad, Sergey Utev, "Moderate deviations for stationary sequences of bounded random variables", <a href="http://arxiv.org/abs/0711.3924">arxiv:0711.3924</a>
+	<li>Cyrille Dubarry and Sylvain Le Corff, "Non-asymptotic deviation inequalities for smoothed additive functionals in nonlinear state-space models", 
+<a href="https://doi.org/10.3150/12-BEJ450"><cite>Bernoulli</cite> <strong>19</strong> (2013): 2222--2249</a>
+	<li>Jianqing Fan, Bai Jiang, Qiang Sun, "Hoeffding's lemma for Markov Chains and its applications to statistical learning", <a href="http://arxiv.org/abs/1802.00211">arxiv:1802.00211</a>
+	<li>Xiequan Fan, Ion Grama, Quansheng Liu, "On Hoeffding's and Talagrand's inequalities", <a href="http://arxiv.org/abs/1206.2501">arxiv:1206.2501</a>
+	<li>Nicolas Fournier, Arnaud Guillin, "On the rate of convergence in Wasserstein distance of the empirical measure", <a href="http://arxiv.org/abs/1312.2128">arxiv:1312.2128</a>
+	<li>David A. Freedman, "On Tail Probabilities for Martingales",
+<a href="https://doi.org/10.1214/aop/1176996452">Annals of Probability</cite>
+<strong>3</strong> (1975): 100--118</a>
+	<li>Marian Grendar Jr. and Marian Grendar, "Chernoff's bound forms," <a
+href="http://arxiv.org/abs/math.PR/0306326">math.PR/0306326</a>
+	<li>Spencer Greenberg, Mehryar Mohri, "Tight Lower Bound on the Probability of a Binomial Exceeding its Expectation", <a href="http://arxiv.org/abs/1306.1433">arxiv:1306.1433</a>
+	<li>A. Guionnet and B. Zegarlinski, <cite>Lectures on Logarithmic Sobolev Inequalities</cite> [<a href="http://mathaa.epfl.ch/prst/mourrat/ihpin.pdf">120 pp. PDF</a>]
+	<li>H. Hang, I. Steinwart, "A Bernstein-type Inequality for Some Mixing Processes and Dynamical Systems with an Application to Learning", 
+<a href="http://arxiv.org/abs/1501.03059">arxiv:1501.03059</a>
+	<li>Bai Jiang, Qiang Sun, Jianqing Fan, "Bernstein's inequality for general Markov chains", <a href="http://arxiv.org/abs/1805.10721">arxiv:1805.10721</a>
+	<li>Emilien Joly, G&aacute;bor Lugosi, "Robust estimation of U-statistics", <a href="http://arxiv.org/abs/1504.04580">arxiv:1504.04580</a>
+	<li>Vladislav Kargin, "A large deviation inequality for vector functions on finite reversible Markov Chains", <cite>Annals of Applied Probability</cite>
+<strong>17</strong> (2007): 1202--1221, <a href="http://arxiv.org/abs/0508538">arxiv:0508538</a>
+	<li>Bahman Yari Saeed Khaloo and Gholamreza Haffari, "Novel Bernstein-like Concentration Inequalkities for the Missing Mass", <a href="http://auai.org/uai2015/proceedings/papers/146.pdf">UAI 2015</a>
+	<li>Carlos A. Leon and Francois Perron, "Optimal Hoeffding bounds for
+discrete reversible Markov
+chains", <a href="http://arxiv.org/abs/math.PR/0405296">math.PR/0405296</a>
+	<li>Zishun Liu, Sam Power, Yongxin Chen, "A New Proof of Sub-Gaussian Norm Concentration Inequality", <a href="http://arxiv.org/abs/2503.14347">arxiv:2503.14347</a>
+	<li>Dasha Loukianova, Oleg Loukianov, Eva Loecherbach, "Polynomial
+bounds in the Ergodic Theorem for positive recurrent one-dimensional diffusions
+and integrability of hitting
+times", <a href="http://arxiv.org/abs/0903.2405">arxiv:0903.2405</a>
+[<em>non-asymptotic</em> deviation bounds from bounds on moments of
+recurrence times]
+	<li>P. Major
+		<ul>
+		<li>"On a multivariate version of Bernstein's inequality",
+<a href="http://arxiv.org/abs/math.PR/0411287">math.PR/0411287</a>
+		<li>"A multivariate generalization of Hoeffding's
+ineqality", <a href="http://arxiv.org/abs/math.PR/0411288">math.PR/0411288</a>
+		</ul>
+	<li>Florence Merlev&egrave;de, Magda Peligrad, Emmanuel Rio , "A Bernstein type inequality and moderate deviations for weakly dependent sequences",
+<a href="https://doi.org/10.1007/s00440-010-0304-9"><cite>Probability Theory
+and Related Fields</cite> <strong>151</strong> (2011):
+435--474</a>, <a href="http://arxiv.org/abs/0902.0582">arxiv:0902.0582</a>
+	<li>Blazej Miasojedow, "Hoeffding's inequalities for geometrically ergodic Markov chains on general state space", <a href="http://arxiv.org/abs/1201.2265">arxiv:1201.2265</a>
+	<li>Thomas Peel, Sandrine Anthoine, Liva Ralaivola,
+"Empirical Bernstein Inequalities for U-Statistics", <a href="https://papers.nips.cc/paper/4081-empirical-bernstein-inequalities-for-u-statistics">NIPS 2010</a>
+	<li>Ohad Shamir, "A Variant of Azuma's Inequality for Martingales with Subgaussian Tails", <a href="http://arxiv.org/abs/1110.2392">arxiv:1110.2392</a>
+	<li>Ted Theodosopoulos, "A Reversion of the Chernoff Bound", <a
+href="http://arxiv.org/abs/math.PR/0501360">math.PR/0501360</a>
+	<li>Sara van de Geer and Johannes Lederer, "The Bernstein-Orlicz norm and deviation inequalities", 
+<a href="https://doi.org/10.1007/s00440-012-0455-y"><cite>Probability Theory and Related Fields</cite> <strong>157</strong> (2013): 225--250</a>
+<a href="http://arxiv.org/abs/1111.2450">arxiv:1111.2450</a>
+	<li>Lutz Warnke, "On the method of typical bounded differences", <a href="http://arxiv.org/abs/1212.5796">arxiv:1212.5796</a>
+	<li>Xinxing Wu, Junping Zhang, "Distribution-dependent concentration inequalities for tighter generalization bounds", <a href="http://arxiv.org/abs/1607.05506">arxiv:1607.05506</a>
+	<li>Chao Zhang, "Bennett-type Generalization Bounds: Large-deviation Case and Faster Rate of Convergence", <a href="http://arxiv.org/abs/1309.6876">arxiv:1309.6876</a>
+	</ul>
+
+<P>(Thanks to Michael Kalgalenko for typo-spotting)
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/deviation-inequalities.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/deviation-inequalities.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

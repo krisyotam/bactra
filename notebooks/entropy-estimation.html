@@ -1,0 +1,421 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Estimating Entropies and Informations</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Estimating Entropies and Informations</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 May 2025 13:53</i>
+<br><i><a href="faq.html#5.4">First version</a>: 31 May 2007 (or earlier?)</i>
+
+<hr>
+
+<P>
+
+
+<P>The central mathematical objects
+in <a href="information-theory.html">information theory</a> are the entropies
+of random variables.  These ("Shannon") entropies are properties of the
+probability distributions of the variables, rather than of particular
+realizations.  (This is unlike the Boltzmann entropy
+of <a href="stat-mech.html">statistical mechanics</a>, which is an objective
+property of the macroscopic
+state, <a href="http://arxiv.org/abs/cond-mat/0303625">at least once we fix our
+partition of microscopic states into macroscopic states</a>.  Confusing the two
+entropies is <a href="http://arxiv.org/abs/cond-mat/0410063">common but
+bad</a>.)  The question which concerns me here is how to estimate the entropy
+of the distribution, given a sample of realizations.  The most obvious
+approach, if one knows the form of the distribution but not the parameters, is
+to estimate the parameters and then plug in.  But it feels like one should be
+able to do this more non-parametrically.  The obvious non-parametric estimator
+is of course just the entropy of the empirical distribution, sometimes called
+the "empirical entropy".  However, the empirical distribution isn't always the
+best estimate of the true distribution (one might perfer, e.g., some kind of
+kernel density estimate).  For that matter, we often don't really care about
+the distribution, just its entropy, so some more direct estimator would be
+nice.
+
+<P>What would be really nice would be to not just have point estimates but also
+confidence intervals.  Non-parametrically, my guess is that the only feasible
+way to do this is bootstrapping.  [<strong>Update, 2022</strong>: That guess was
+wrong!  Moon and Hero (2014) and Kandasamy et al. (2015) both give
+non-parametric estimators with (asymptotic) confidence intervals that don't
+require bootstrapping.  I particularly like the Kandasamy et al. approach, but
+I admit to a certain amount of home-team bias there.]
+
+<P>For finite alphabets, one approach would be to use something like variable
+length Markov chains, or <a href="http://arxiv.org/abs/cs.LG/0406011">causal
+state reconstruction</a>, to reconstruct a get machine capable of generating
+the sequence.  From the machine, it is easy to calculate the entropy of words
+or blocks of any finite length, and even the entropy rate.  My experience with
+using <a href="http://bactra.org/CSSR/">CSSR</a> is that the entropy rate
+estimates can get very good even when the over-all reconstruction of the
+structure is very poor, but I don't have any real theory on that.  I suspect
+CSSR converges on the true entropy rate faster than do variable length Markov
+chains, because the former has greater expressive power, but again I don't know
+that for sure.
+
+<P>Using <a href="cep-gzip.html">gzip is a bad idea</a> (for this purpose; it
+works fine for data compression).
+
+<P>(Thanks to Sankaran Ramakrishnan for pointing out a think-o in an earlier
+version.)
+
+<ul>See also:
+	<li><a href="bootstrap-entropy.html">Bootstrapping Entropy Estimates</a>
+	<li><a href="cep-gzip.html">Complexity, Entropy and the Physics of <tt>gzip</tt></a>
+	<li><a href="directed-information-and-transfer-entropy.html">Directed Information and Transfer Entropy</a> (where I stash references on estimating those quantities)
+	<li><a href="nearest-neighbors.html">Nearest Neighbors</a>
+	</ul>
+
+<ul>Recommended (somewhat miscellaneous):
+	<li>D. J. Albers, George Hripcsak, "Estimation of time-delayed mutual information and bias for irregularly and sparsely sampled time-series", <a href="http://arxiv.org/abs/1110.1615">arxiv:1110.1615</a>
+	<li>Jose M. Amigo, Janusz Szczepanski, Elek Wajnryb and Maria
+V. Sanchez-Vives, "Estimating the Entropy Rate of Spike Trains via Lempel-Ziv
+Complexity", <a href="https://doi.org/10.1162/089976604322860677"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 717--736</a> [Normally,
+I have <a href="cep-gzip.html">strong views on using Lempel-Ziv to
+measure entropy rates</a>, but here they are using the 1976 Lempel-Ziv
+definitions, not the 1978 ones.  The difference is subtle, but important;
+1978 leads to gzip and practical compression algorithms, but very bad
+entropy estimates; 1976 leads, as they show numerically, to reasonable
+entropy rate estimates, at least for some processes.  Thanks to Dr. Szczepanski
+for correspondence about this paper.]
+	<li>Thomas B. Berrett, Richard J. Samworth, Ming Yuan, "Efficient multivariate entropy estimation via k-nearest neighbour distances",
+<cite>Annals of Statistics</cite> (forthcoming), <a href="http://arxiv.org/abs/1606.00304">arxiv:1606.00304</a>
+	<li>J.-R. Chazottes and D. Gabrielli, "Large deviations for empirical
+entropies of Gibbsian sources", <a
+href="https://doi.org/10.1088/0951-7715/18/6/007"><cite>Nonlinearity</cite>
+<strong>18</strong> (2005): 2545--2563</a>
+, <a href="http://arxiv.org/abs/math.PR/0406083">math.PR/0406083</a> [This is a
+very cool result which shows that block entropies, and entropy rates estimated
+from those blocks, obey the <a href="large-deviations.html">large deviation
+principle</a> even as one lets the length of the blocks grow with the amount of
+data, provided the block-length doesn't grow too quickly (only
+logarithmically).  I wish I could write papers like this.]
+	<li>Simon DeDeo, Robert X. D. Hawkins, Sara Klingenstein, Tim Hitchcock. "Bootstrap Methods for the Empirical Study of Decision-Making and Information Flows in Social Systems", <a href="http://arxiv.org/abs/1302.0907">arxiv:1302.0907</a>
+	<li>John W. Fisher III, Alexander T. Ihler and Paula A. Viola,
+"Learning Informative Statistics: A Nonparametric Approach", pp. 900--906 in
+NIPS 12 (1999) [<a href="http://books.nips.cc/papers/files/nips12/0900.pdf">PDF
+reprint</a>.  I'd call this more of a semi-parametric approach than a fully
+non-parametric one; they assume a parametric form for the dependence structure,
+but are agnostic about the distributions of innovations, and so try to maximize
+non-parametrically estimated mutual informations.]
+	<li>Yoshito Hirata and Alistair I. Mees, "Estimating topological
+entropy via a symbolic data compression technique", <a href="https://doi.org/10.1103/PhysRevE.67.026205"><cite>Physical Review E</cite> <strong>67</strong> (2003): 026205</a>
+	<li>Yongmiao Hong and Halbert White, "Asymptotic Distribution Theory
+for Nonparametric Entropy Measures of Serial Dependence",
+<cite>Econometrica</cite> <strong>73</strong> (2005): 837--901
+[<a href="http://www.jstor.org/stable/3598868">JSTOR</a>; <a href="http://dss.ucsd.edu/~hwhite/pub_files/hwcv-095.pdf">PDF reprint</a> via Prof. White]
+	<li>Kirthevasan Kandasamy, Akshay Krishnamurthy, Barnabas Poczos, Larry Wasserman, James M. Robins, "Nonparametric von Mises Estimators for Entropies, Divergences and Mutual Informations", <a href="http://papers.nips.cc/paper/5911-nonparametric-von-mises-estimators-for-entropies-divergences-and-mutual-informations">NIPS 2015</a>, <a href="http://arxiv.org/abs/1411.4342">arxiv:1411.4342</a>
+	<li>Matthew B. Kennel, Jonathon Shlens, Henry D. I. Abarbanel and
+E. J. Chichilnisky, "Estimating Entropy Rates with Bayesian Confidence
+Intervals", <a
+href="https://doi.org/10.1162/0899766053723050"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 1531--1576</a>
+	<li><a href="http://www.dam.brown.edu/people/yiannis/">Ioannis
+Kontoyiannis</a>, P. H. Algoet, Yu. M. Suhov and A. J. Wyner, "Nonparametric
+Entropy Estimation for Stationary Processes and Random Fields, with
+Applications to English Text", <cite>IEEE Transactions on Information
+Theory</cite> <strong>44</strong> (1998): 1319--1327
+	<li>Alexander Kraskov, Harald St&ouml;gbauer and Peter Grassberger,
+"Estimating Mutual Information", <cite>Physical Review
+E</cite> <strong>69</strong> (2004): 066138, <a
+href="http://arxiv.org/abs/cond-mat/0305641">cond-mat/0305641</a>
+	<li>Akshay Krishnamurthy, Kirthevasan Kandasamy, Barnabas Poczos, Larry Wasserman, "Nonparametric Estimation of Renyi Divergence and Friends",
+<a href="http://arxiv.org/abs/1402.2966">arxiv:1402.2966</a>
+	<li>Kevin R. Moon, Alfred O. Hero III, "Multivariate f-Divergence Estimation With Confidence", <a href="http://arxiv.org/abs/1411.2045">arxiv:1411.2045</a>
+	<li>Ilya Nemenman, "Inference of entropies of discrete random variables
+with unknown cardinalities,"
+<a href="http://arxiv.org/abs/physics/0207009">physics/0207009</a>
+	<li>D&aacute;vid P&aacute;l, Barnab&aacute;s P&oacute;czos, Csaba Szepesv&aacute;ri, "Estimation of R&eacute;nyi Entropy and Mutual Information Based on Generalized Nearest-Neighbor Graphs", <a href="http://arxiv.org/abs/1003.1954">arxiv:1003.1954</a>
+	<li>Liam Paninski, "Estimation of Entropy and Mutual Information",
+<a href="http://neco.mitpress.org/cgi/content/abstract/15/6/1191"><cite>Neural Computation</cite> <strong>15</strong> (2003): 1191--1253</a> [<a href="http://www.stat.columbia.edu/~liam/research/abstracts/info_est-nc-abs.html">Preprint</a>;
+<a href="http://www.stat.columbia.edu/~liam/research/info_est.html">code</a>]
+	<li>Barnabas Poczos, Jeff Schneider, "On the Estimation of alpha-Divergences", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/poczos11a.html">AIStats 2011</a>
+	<li>Thomas Schuermann and Peter Grassberger, "Entropy estimation of
+symbol sequences," <cite>Chaos</cite> <strong>6</strong> (1996): 414--427, <a
+href="http://arxiv.org/abs/cond-mat/0203436">cond-mat/0203436</a>
+	<li>Jonathon Shlens, Matthew B. Kennel, Henry D. I. Abarbanel, E. J. Chichilnisky, "Estimating Information Rates with Confidence Intervals in Neural Spike Trains", <a href="https://doi.org/10.1162/neco.2007.19.7.1683"><cite>Neural Computation</cite> <strong>19</strong> (2007): 1683--1719</a>
+	<li>Jonathan D. Victor, "Asymptotic Bias in Information Estimates and
+the Exponential (Bell) Polynomials", <cite>Neural
+Computation</cite> <strong>12</strong> (2000): 2797--2804 [Calculates the bias
+in the empirical entropy, as an estimator of the true entropy, under IID
+sampling of a discrete space.  Interestingly, the first-order (1/n) term in the
+bias does not depend on the actual distribution, though the higher-order terms
+do.]
+	<li>Vincent Q. Vu, Bin Yu, Robert E. Kass, "Information In The Non-Stationary Case", <a href="http://arxiv.org/abs/0806.3978">arxiv:0806.3978</a>
+	<li>Benjamin Weiss, <cite>Single Orbit Dynamics</cite> [Discusses
+procedures for non-parametrically estimating entropy of suitably ergodic
+sources, using just one realization of the process.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Octavio C&eacute;sar Mesner and CRS, "Conditional Mutual Information Estimation for Mixed Discrete and Continuous Variables with Nearest Neighbors", <a href="https://doi.org/10.1109/TIT.2020.3024886"><cite>IEEE Transactions on Information Theory</cite> <strong>67</strong> (2021): 464--484</a>, <a href="http://arxiv.org/abs/1912.03387">arxiv:1912.03387</a>
+	</ul>
+
+<ul>To read:
+	<li>Evan Archer, Il Memming Park, Jonathan Pillow, "Bayesian Entropy Estimation for Countable Discrete Distributions", <a href="http://arxiv.org/abs/1302.0328">arxiv:1302.0328</a>
+	<li>Andrew D. Back, Daniel Angus and Janet Wiles, "Determining the Number of Samples Required to Estimate Entropy in Natural Sequences", <a href="https://doi.org/10.1109/TIT.2019.2898412">IEEE Transactions on Information Theory</cite> <strong>65</strong> (2019): 4345--4352</a>
+	<li>M. S. Baptista, E. J. Ngamga, Paulo R. F. Pinto, Margarida Brito, J. Kurths, "Kolmogorov-Sinai entropy from recurrence times", <a href="http://arxiv.org/abs/0908.3401">arxiv:0908.3401</a>
+	<li>Andre C. Barato, David Hartich and Udo Seifert, "Rate of Mutual Information Between Coarse-Grained Non-Markovian Variables", <a href="https://doi.org/10.1007/s10955-013-0834-5"><cite>Journal of Statistical Physics</cite> <strong>153</strong> (2013): 460--478</a>
+	<li>D. Benedetto, E. Caglioti, G. Cristadoro, M. Degli Esposti, "Relative entropy via non-sequential recursive pair substitutions", <a href="http://arxiv.org/abs/1007.3384">arxiv:1007.3384</a> [The first two authors were also the
+lead authors of the epic-fail "Language Trees and Zipping" paper, <a href="http://arxiv.org/abs/cond-mat/0108530">arxiv:cond-mat/0108530</a>, but perhaps
+they've improved.]
+	<li>Visar Berisha, Alfred O. Hero, "Empirical non-parametric estimation of the Fisher Information",
+<a href="https://doi.org/10.1109/LSP.2014.2378514">IEEE Signal Processing
+Letters</cite> <strong>22</strong> (2015): 988--992</a>,
+<a href="http://arxiv.org/abs/1408.1182">arxiv:1408.1182</a>
+	<li>John A. Berkowitz and Tatyana O. Sharpee, "Quantifying Information Conveyed by Large Neuronal Populations", 
+<a href="https://doi.org/10.1162/neco_a_01193"><cite>Neural Computation</cite>
+<strong>31</strong> (2019): 1015--1047</a>
+	<li>Jeremiah Birrell, Markos A. Katsoulakis, Yannis Pantazis, "Optimizing Variational Representations of Divergences and Accelerating Their Statistical Estimation", <a href="https://doi.org/10.1109/TIT.2022.3160659"><cite>IEEE Transactions on Information Theory</cite> <strong>68</strong> (2022): 4553--4572</a>
+	<li>Juan A. Bonachela, Haye Hinrichsen, Miguel A. Munoz, "Entropy
+estimates of small data
+sets", <a href="http://arxiv.org/abs/0804.4561">arxiv:0804.4561</a>
+	<li>Salim Bouzebda and Issam Elhattab, "Uniform-in-bandwidth consistency for kernel-type estimators of Shannon's entropy", <a href="http://projecteuclid.org/euclid.ejs/1305034910"><cite>Electronic Journal of Statistics</cite> <strong>5</strong> (2011): 440--459</a>
+	<li>Clive G. Bowsher, Margaritis Voliotis, "Mutual Information and Conditional Mean Prediction Error", <a href="http://arxiv.org/abs/1407.7165">arxiv:1407.7165</a>
+	<li>H. Cai, S. R. Kulkarni and S. Verdu, "Universal Entropy Estimation
+via Block Sorting", <a
+href="https://doi.org/10.1109/TIT.2004.830771"><cite>IEEE Transactions on Information Theory</cite> <strong>50</strong>
+(2004): 1551--1561</a>
+	<li>C. J. Cellucci, A. M. Albano and P. E. Rapp, "Statistical
+validation of mutual information calculations: Comparison of alternative
+numerical algorithms", <a
+href="https://doi.org/10.1103/PhysRevE.71.066208"><cite>Physical Review
+E</cite> <strong>71</strong> (2005): 066208</a>
+	<li>Ishanu Chattopadhyay, Hod Lipson, "Computing Entropy Rate Of Symbol Sources &amp; A Distribution-free Limit Theorem", <a href="http://arxiv.org/abs/1401.0711">arxiv:1401.0711</a>
+	<li>J.-R. Chazottes, C. Maldonado, "Concentration bounds for entropy estimation of one-dimensional Gibbs measures", <a href="http://arxiv.org/abs/1102.1816">arxiv:1102.1816</a>
+	<li>J.-R. Chazottes and E. Uglade, "Entropy estimation and fluctuations
+of Hitting and Recurrence Times for Gibbsian sources", <a
+href="http://arxiv.org/abs/math.DS/0401093">math.DS/0401093</a>
+	<li>Gabriela Ciuperca and Valerie Girardin, "Estimation of the
+Entropy Rate of a Countable Markov Chain", <a href="https://doi.org/10.1080/03610920701270964"><cite>Communications in Statistics: Theory and Methods</cite> <strong>36</strong> (2007): 2543--2557</a>
+	<li>G. Ciuperca, V. Girardin and L. Lhote, "Computation and Estimation of Generalized Entropy Rates for Denumerable Markov Chains", <a href="https://doi.org/10.1109/TIT.2011.2133710"><cite>IEEE Transactions on Information Theory</cite> <strong>57</strong> (2011): 4026--4034</a> [The estimation is just plugging in the MLE of the parameters, for
+finitely-parametrized chains, but they claim to show that works well]
+	<li>Tommy W. S. Chow and D. Huang, "Estimating Optimal Feature Subsets
+Using Efficient Estimation of High-Dimensional Mutual Information", <cite>IEEE
+Transactions on Neural Networks</cite> <strong>16</strong> (2005): 213--224
+	<li>Peter Clifford and Ioana Ada Cosma, "A simple sketching algorithm
+for entropy estimation", <a href="http://jmlr.org/proceedings/papers/v31/clifford13a.html">AISTATS 2013 196--206</a>, <a href="http://arxiv.org/abs/0908.3961">arxiv:0908.3961</a>
+	<li>Marshall Crumiller, Bruce Knight, Yunguo Yu and Ehud Kaplan,
+"Estimating the amount of information conveyed by a population of neurons"
+[<a href="http://camelot.mssm.edu/~kaplane/Frontiers-review-2011.pdf">PDF preprint via Dr. Kaplan</a>]
+	<li>Pawel Czyz, Frederic Grabowski, Julia E. Vogt, Niko Beerenwinkel, Alexander Marx, "Beyond Normal: On the Evaluation of Mutual Information Estimators", <a href="http://arxiv.org/abs/2306.11078">arxiv:2306.11078</a>
+	<li>J. M. Finn, J. D. Goettee, Z. Toroczkai, M. Anghel and B. P.  Wood,
+"Estimation of entropies and dimensions by nonlinear symbolic time series
+analysis", <a
+href="https://doi.org/10.1063/1.1555471"><cite>Chaos</cite> <strong>13</strong>
+(2003): 444--456</a>
+	<li>Shuyang Gao, Greg Ver Steeg and Aram Galstyan
+		<ul>
+		<li>"Estimating
+Mutual Information by Local Gaussian Approximation",
+<a href="http://auai.org/uai2015/proceedings/papers/224.pdf">UAI 2015</a>			<li>"Efficient Estimation of Mutual Information for Strongly Dependent Variables", <a href="http://arxiv.org/abs/1411.2003">arxiv:1411.2003</a>
+		</ul>
+	<li>Yun Gao, Ioannis Kontoyiannis, Elie Bienenstock
+		<ul>
+		<li>"From the entropy
+to the statistical structure of spike
+trains", <a href="http://arxiv.org/abs/0710.4117">arxiv:0710.4117</a>
+		<li>"Estimating the entropy of binary time series: Methodology, some theory and a simulation study", <a href="http://arxiv.org/abs/0802.4363">arxiv:0802.4363</a>
+		</ul>
+	<li>M. N. Goria, N. N. Leonenko, V. V. Mergel and Pl L. Novi
+Inverardi, "A new class of random vector entropy estimators and its applications in testing statistical hypotheses", <a href="https://doi.org/10.1080/104852504200026815"><cite>Journal of Nonparametric Statistics</cite> <strong>17</strong>
+(2005): 277--297</a>
+	<li>Peter Grassberger, "Data Compression and Entropy Estimates by
+Non-sequential Recursive Pair Substitution,"
+<a href="http://arxiv.org/abs/physics/0207023">physics/0207023</a> [On
+Jimenez-Montano, Ebeling and Poeschel]
+	<li>Jean Hausser and Korbinian Strimmer, "Entropy Inference and the James-Stein Estimator, with Application to Nonlinear Gene Association Networks",
+<a href="http://jmlr.csail.mit.edu/papers/v10/hausser09a.html"><cite>Journal of Machine Learning Research</cite> <strong>10</strong>
+(2009): 1469--1484</a>
+	<li>Detlef Holstein and Holger Kantz, "Optimal Markov approximations and generalized embeddings", <a href="https://doi.org/10.1103/PhysRevE.79.056202"><cite>Physical Review E</cite> <strong>79</strong> (2009): 056202</a>
+	<li>Wentao Huang and Kechen Zhang, "Information-Theoretic Bounds and Approximations in Neural Population Coding", <a href="https://doi.org/10.1162/neco_a_01056"><cite>Neural Computation</cite> <strong>30</strong> (2018): 885--944</a>
+	<li>Marcus Hutter, "Distribution of Mutual Information,"
+<a href="http://arxiv.org/abs/cs.AI/0112019">cs.AI/0112019</a>
+	<li>Marcus Hutter, Marco Zaffalon, "Distribution of Mutual Information from Complete and Incomplete Data", <cite>Computational Statistics and
+Data Analysis</cite> <strong>48</strong> (2005): 633--657, <a href="http://arxiv.org/abs/cs/0403025">arxiv:cs/0403025</a>
+	<li>Siddharth Jain, Rakesh Kumar Bansal, "On Large Deviation Property of Recurrence Times", ISIT 2013, <a href="http://arxiv.org/abs/1303.1093">arxiv:1303.1093</a>
+	<li>Jiantao Jiao, Kartik Venkat, Tsachy Weissman
+		<ul>
+		<li>"Order-Optimal Estimation of Functionals of Discrete Distributions", <a href="http://arxiv.org/abs/1406.6956">arxiv:1406.6956</a>
+		<li>"Maximum Likelihood Estimation of Functionals of Discrete Distributions", <a href="http://arxiv.org/abs/1406.6959">arxiv:1406.6959</a>
+		</ul>
+	<li>Miguel Angel Jimenez-Montano, Werner Ebeling, and Thorsten
+Poeschel, "SYNTAX: A computer program to compress a sequence and to estimate
+its information content,"
+<a href="http://arxiv.org/abs/cond-mat/0204134">cond-mat/0204134</a>
+	<li>David K&auml;llberg, Nikolaj Leonenko, Oleg Seleznjev, "Statistical Inference for R&eacute;nyi Entropy Functionals", <a href="http://arxiv.org/abs/1103.4977">arxiv:1103.4977</a>
+	<li>Alexei Kaltchenko, "Algorithms for Estimating Information Distance
+with Applications to Bioinformatics and Linguistics", <a
+href="http://arxiv.org/abs/cs.CC/0404039">cs.CC/0404039</a>
+	<li>Shiraj Khan, Sharba Bandyopadhyay, Auroop R. Ganguly, Sunil Saigal,
+David J. Erickson, III, Vladimir Protopopescu, and George Ostrouchov, "Relative
+performance of mutual information estimation methods for quantifying the
+dependence among short and noisy data",
+<a href="https://doi.org/10.1103/PhysRevE.76.026209"><cite>Physical Review
+E</cite> <strong>76</strong> (2007): 026209</a>
+	<li>John M. Konstantinides and Ioannis Andreadis, "Optimal Code Length Estimates From Dependent Samples With Bounds on the Estimation Error", <a href="https://doi.org/10.1109/LCOMM.2016.2606106"><cite>IEEE communications Letters</cite> <strong>20</strong> (2016): 2358--2361</a>
+	<li>Nikolai Leonenko, Luc Pronzato and Vippal Savani, "A class
+of R&eacute;nyi information estimators for multidimensional densities",
+<a href="http://projecteuclid.org/euclid.aos/1223908088"><cite>Annals of Statistics</cite> <strong>36</strong>
+(2008): 2153--2182</a>, <a href="http://arxiv.org/abs/0810.5302">arxiv:0810.5302</a>
+	<li>Annick Lesne, Jean-Luc Blanc and Laurent Pezard, "Entropy
+estimation of very short symbolic sequences", <a href="https://doi.org/10.1103/PhysRevE.79.046208"><cite>Physical Review E</cite> <strong>79</strong> (2009): 046208</a>
+	<li>Christophe Letellier, "Estimating the Shannon Entropy: Recurrence
+Plots versus Symbolic Dynamics", <a
+href="https://doi.org/10.1103/PhysRevLett.96.254102"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 254102</a>
+	<li>Johan Lim, "Estimation of the Entropy Functional from Dependent
+Samples", <a
+href="https://doi.org/10.1080/03610920601126001"><cite>Communications in
+Statistics: Theory and Methods</cite> <strong>36</strong> (2007):
+1577--1589</a>
+	<li>Tiger W. Lin and George N. Reeke, "A Continuous Entropy Rate
+Estimator for Spike Trains Using a K-Means-Based Context
+Tree", <a href="https://doi.org/10.1162/neco.2009.11-08-912"><cite>Neural
+Computation</cite> <strong>22</strong> (2010): 998--1024</a>
+	<li>Han Liu, Larry Wasserman and John D. Lafferty, "Exponential Concentration for Mutual Information Estimation with Application to Forests", <a href="http://papers.nips.cc/paper/4768-exponential-concentration-for-mutual-information-estimation-with-application-to-forests">NIPS 2012</a>
+	<li>Jay Mardia, Jiantao Jiao, Ervin Tánczos, Robert D. Nowak, Tsachy Weissman, "Concentration Inequalities for the Empirical Distribution", <a href="http://arxiv.org/abs/1809.06522">arxiv:1809.06522</a>
+	<li>Ilya Nemenman, William Bialek and Rob de Ruyter van Steveninck,
+"Entropy and information in neural spike trains: Progress on the sampling
+problem",
+<a href="http://arxiv.org/abs/0306063">0306063</a>
+	<li>XuanLong Nguyen, Martin J. Wainwright, Michael I. Jordan, "Estimating divergence functionals and the likelihood ratio by convex risk minimization", <a href="http://arxiv.org/abs/0809.0853">arxiv:0809.0853</a>
+	<li>Yung-Kyun Noh, Masashi Sugiyama, Song Liu, Marthinus C. du Plessis,
+"Bias Reduction and Metric Learning for Nearest-Neighbor Estimation of Kullback-Leibler Divergence", <a href="https://doi.org/10.1162/neco_a_01092"><cite>Neural Computation</cite> <strong>30</strong> (2018): 1930--1960</a>
+	<li>Morteza Noshad, Yu Zeng, Alfred O. Hero III, "Scalable Mutual Information Estimation using Dependence Graphs", <a href="http://arxiv.org/abs/1801.09125">arxiv:1801.09125</a>
+	<li>Sebastian Nowozin, "Improved Information Gain Estimates for Decision Tree Induction", <a href="http://arxiv.org/abs/1206.4620">arxiv:1206.4620</a>
+	<li>Leandro Pardo, <cite>Statistical Inference Based on
+Divergence Measures</cite>
+	<li>Liam Paninski, "Estimating Entropy on <em>m</em> Bins Given Fewer
+Than <em>m</em> Samples", <cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 2200--2203
+	<li>Angeliki Papana and Dimitris Kugiumtzis, "Evaluation of Mutual Information Estimators for Time Series", <a href="http://arxiv.org/abs/0904.4753">arxiv:0904.4753</a>
+	<li>Paulo R. F. Pinto, M. S. Baptista, Isabel S. Labouriau, "Density of first Poincar&eacute; returns, periodic orbits, and Kolmogorov-Sinai entropy", <a href="http://arxiv.org/abs/0908.4575">arxiv:0908.4575</a>
+	<li>Barnabas Poczos), Zoubin Ghahramani, Jeff Schneider, "Copula-based Kernel Dependency Measures", <a href="http://arxiv.org/abs/1206.4682">arxiv:1206.4682</a>
+	<li>G. Pola, R. S. Petersen, A. Thiele, M. P. Young and S. Panzeri,
+"Data-Robust Tight Lower Bounds to the Information Carried by Spike Times of a
+Neuronal Population", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/9/1962"><cite>Neural
+Computation</cite>
+<strong>17</strong> (2005): 1962--2005</a>
+	<li>Paul K. Rubenstein, Olivier Bousquet, Josip Djolonga, Carlos Riquelme, Ilya Tolstikhin, "Practical and Consistent Estimation of f-Divergences", <a href="http://arxiv.org/abs/1905.11112">arxiv:1905.11112</a>
+	<li>Avraham Ruderman, Mark Reid, Dario Garcia-Garcia, James Petterson, "Tighter Variational Representations of f-Divergences via Restriction to Probability Measures", <a href="http://arxiv.org/abs/1206.4664">arxiv:1206.4664</a>
+	<li>Luis G. Sanchez Giraldo, Murali Rao, Jose C. Principe, "Measures of Entropy from Data Using Infinitely Divisible Kernels", <a href="http://arxiv.org/abs/1211.2459">arxiv:1211.2459</a>
+	<li>Hailin Sang  Yongli Sang  Fangjun Xu, "Kernel Entropy Estimation for Linear Processes", <a href="https://doi.org/10.1111/jtsa.12286"><cite>Journal of Time Series Analysis</cite> <strong>39</strong> (2018): 563--591</a>
+	<li>Thomas Sch&uuml;rmann
+		<ul>
+		<li>"Bias Analysis in Entropy Estimates", <a
+href="http://arxiv.org/abs/cond-mat/0403192">cond-mat/0403192</a>
+		<li>"Scaling behaviour of entropy estimates,"
+<a href="http://arxiv.org/abs/cond-mat/0203409">cond-mat/0203409</a>
+		<li>"A Note on Entropy Estimation",
+<a href="https://doi.org/10.1162/NECO_a_00775"><cite>Neural Computation</cite>
+<strong>27</strong> (2015): 2097--2106</a>
+		</ul>
+	<li>J. F. Silva and S. Narayanan, "Complexity-Regularized Tree-Structured Partition for Mutual Information Estimation", <a href="https://doi.org/10.1109/TIT.2011.2177771"><cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 1940--1952</a>
+	<li>Kumar Sricharan, "Ensemble Estimators for Multivariate Entropy Estimation", <a href="https://doi.org/10.1109/TIT.2013.2251456"><cite>IEEE Transactions on Information
+Theory</cite> <strong>59</strong> (2013): 4374--4388</a>
+	<li>Kumar Sricharan, Alfred O. Hero III, "Ensemble estimators for multivariate entropy estimation", <a href="http://arxiv.org/abs/1203.5829">arxiv:1203.5829</a>
+	<li>Kumar Sricharan, Raviv Raich, Alfred O. Hero III
+		<ul>
+		<li>"Empirical estimation of entropy functionals with confidence", <a href="http://arxiv.org/abs/1012.4188">arxiv:1012.4188</a>
+		<li>"Estimation of Nonlinear Functionals of Densities With Confidence", <a href="https://doi.org/10.1109/TIT.2012.2195549"><cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 4135--4159</a>
+		</ul>
+	<li>Taiji Suzuki, Masashi Sugiyama and Toshiyuki Tanaka, "Mutual information approximation via maximum likelihood estimation of desnity ratio", ISIT 2009 [<a href="http://sugiyama-www.cs.titech.ac.jp/~sugi/2009/ISIT2009.pdf">PDF preprint</a> via Prof. Sugiyama]
+	<li>Evgeniy Timofeev, Alexei Kaltchenko, "Nearest-neighbor Entropy Estimators with Weak Metrics", <a href="http://arxiv.org/abs/1205.5856">arxiv:1205.5856</a>
+	<li>Nicholas Watters and George N. Reeke, "Neuronal Spike Train Entropy Estimation by History Clustering", <a href="https://doi.org/10.1162/NECO_a_00627"><cite>Neural Computation</cite> <strong>26</strong> (2014): 1840--1872</a>
+	<li>Yihong Wu, Pengkun Yang, "Minimax rates of entropy estimation on large alphabets via best polynomial approximation", <a href="http://arxiv.org/abs/1407.0381">arxiv:1407.0381</a>
+	<li>Alexander L Young, David B Dunson, "Efficient Entropy Estimation for Stationary Time Series", <a href="http://arxiv.org/abs/1904.05850">arxiv:1904.05850</a>
+	<li>Xianli Zeng, Yingcun Xia, and Howell Tong, "Jackknife approach to the estimation of mutual information", <a href="https://doi.org/10.1073/pnas.1715593115"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>115</strong> (2018): 9956--9961</a>
+	<li>Zhiyi Zhang
+		<ul>
+		<li>"Entropy Estimation in Turing's Perspective", <a href="https://doi.org/10.1162/NECO_a_00266"><cite>Neural Computation</cite> <Strong>24</strong> (2012): 1368--1389</a>
+		<li>"A Normal Law for the Plug-in Estimator of Entropy",
+<a href="https://doi.org/10.1109/TIT.2011.2179702"><cite>IEEE Transactions on
+Information Theory</cite> <strong>58</strong> (2012): 2745--2747</a>
+		</ul>
+	<li>Zhiyi Zhang and Michael Grabchak, "Nonparametric Estimation
+of K&uuml;llback-Leibler Divergence", <a href="https://doi.org/10.1162/NECO_a_00646"><cite>Neural Computation</cite> <strong>26</strong> (2014): 2570--2593</a> [Kullback did not spell his name with an umlaut]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/entropy-estimation.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/entropy-estimation.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

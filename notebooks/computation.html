@@ -1,0 +1,341 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Computation, Automata, Languages</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Computation, Automata, Languages</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 11 Jul 2025 14:07</i>
+<br><i><a href="faq.html#5.4">First version</a>: 11 March 2001</i>
+
+<hr>
+
+<P>
+
+
+<blockquote>Computers aren't made of <em>matter.</em>
+	<br>--- Greg Egan, <cite><a
+href="../reviews/permutation-city/">Permutation City</cite></a></blockquote>
+
+Ideal, theoretical computers are rather mathematical objects: they are,
+equivalently, algorithms, or effective procedures, or abstract automata, or
+functions which can be specified recursively, or formal languages.
+
+<P><em>Things to learn more about:</em> Classifications of machines and
+languages (beyond the classical, four-level Chomsky hierarchy).  Hierarchies of
+computational power.  Abstract-algebraic treatment of automata.  Effects of
+making automata stochastic.  Techniques for proving equivalence of automata; of
+minimizing automata.
+Bisimulation.  <a href="grammatical-inference.html">Techniques for inferring
+automata or grammars from their languages, especially when generation is
+stochastic</a>.  Non-finite-state transducers.  Stochastic context-free
+grammars and their connections
+with <a href="branching-processes.html">branching processes</a>.  "Logics of
+time and computation".
+
+<P><a href="computational-complexity.html">Computational complexity</a>: not "what can be computed, at all?", but "given that something can be computed, what resources does the computation require?"
+
+<P>Analog computation.  What forms are structurally stable? Other forms of
+unconventional computation.  DNA computation doesn't interest me very much,
+because that's just another kind of hardware, and slow, big and noisy at that.
+But quantum computation is very interesting, because it can do something new.
+So, possibly, is computation in dynamical systems.
+
+<P><a href="physics-computation-information.html">If you <em>do</em> insist on
+making a computer out of matter, what limits does that impose on the
+computation?</a>  Conversely: <a href="computation-by-physical-systems.html">when do physical systems compute</a>?
+
+<ul>See also:
+	<li><a href="ai.html">AI</a>
+	<li><a href="algorithmic-information-theory.html">Algorithmic Information Theory</a>
+	<li><a href="bio-computers.html">Biological computers</a>
+	<li><a href="cellular-automata.html">Cellular Automata</a>
+	<li><a href="complexity.html">Complexity</a>
+	<li><a href="complexity-measures.html">Complexity Measures</a>
+	<li><a href="computational-mechanics.html">Computational Mechanics</a> (for exploring the intrinsic computation of physical processes)
+	<li><a href="computers.html">Computers</a>
+	<li><a href="chaos.html">Dynamics</a>
+	<li><a href="godels-theorem.html">G&oumldel's Theorem</a> 
+	<li><a href="grammatical-inference.html">Grammatical Inference</a>
+	<li><a href="math.html">Math I Ought to Learn</a>
+	<li><a href="learning-inference-induction.html">Machine Learning, Statistical Inference and Induction</a>
+	<li><a href="parallel.html">Parallel and Distributed Computing</a>
+	<li><a href="physics-computation-information.html">Physics of Computation and Information</a>
+	<li><a href="programming.html">Programming</a>
+	<li><a href="quantum-mechanics.html">Quantum Mechanics</a> (for quantum
+computers)
+	<li><a href="symbolic-dynamics.html">Symbolic Dynamics</a>
+	<li><a href="transducers.html">Transducers</a>
+	<li><a href="visual-grammars.html">Visual Grammars</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Gary William Flake, <cite>The Computational Beauty of Nature:
+Computer Explorations of Fractals, Chaos, Complex Systems, and
+Adaptation</cite>
+[Review: <a href="../reviews/computational-beauty-of-nature/">A Garden of
+Bright Images</a>]
+	<li>Harry R. Lewis and Christos H. Papadimitriou, <cite>Elements of the
+Theory of Computation</cite> [Very nice textbook; the proofs, for instance, are
+comprehensible and correct, which is not always the case with the competition.]
+	<li>Marvin Minsky, <cite>Computation: Finite and Infinite Machines</cite>
+	<li>Cristopher Moore and Stephan Mertens, <a href="http://www.nature-of-computation.org/">The Nature of Computation</cite></a> [Cris and Stephan were kind enough to let me read this in manuscript; it's magnificent.  Review: <a href="../reviews/nature-of-computation.html"><cite>Intellects Vast and Warm and Sympathetic</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Michael Arbib, <cite>Brains, Machines and Mathematics</cite>
+	<li>George S. Boolos and Richard C. Jeffrey, <cite>Computability and
+Logic</cite>
+	<li>Taylor L. Booth, <cite>Sequential Machines and Automata
+Theory</cite> [Fascinating material on probabilistic machines which has dropped
+out of later texts]
+	<li>J. Richard B&uuml;chi, <a href="http://bactra.org/weblog/algae-2015-12.html#buchi"><cite>Finite Automata, Their Algebras and Grammars: Towards a Theory of Formal Expressions</cite></a>
+	<li>J. H. Conway, <cite>Regular Algebra and Finite Machines</cite>
+	<li>Philippe Flajolet and Robert Sedgewick, <a href="http://bactra.org/weblog/algae-2025-03.html#analytic-combinatorics"><cite>Analytic Combinatorics</cite></a> 
+	<li>Joseph Y. Halpern, "Beyond Nash Equilibrium: Solution Concepts for the 21st Century", <a href="http://arxiv.org/abs/0806.2139">arxiv:0806.2139</a>
+	<li>Eric Mjolsness, "Stochastic Process Semantics for Dynamical Grammar
+Syntax: An
+Overview", <a href="http://arxiv.org/abs/cs.AI/0511073">cs.AI/0511073</a>
+	<li><a href="http://www.santafe.edu/~moore/">Cristopher Moore</a>,
+"Recursion Theory on the Reals and Continuous-Time Computation,"
+<cite>Theoretical Computer Science,</cite> <strong>162</strong> (1999): 23--44
+	<li>E. Vidal, F. Thollard, C. de la Higuera, F. Casacuberta and
+R. C. Carrasco, "Probabilistic Finte-State Machines"
+		<ol>
+		<li><a
+href="https://doi.org/10.1109/TPAMI.2005.147"><cite>IEEE Transactions on
+Pattern Analysis and Machine Intelligence</cite> <strong>27</strong> (2005):
+1013--1025</a>
+		<li><a
+href="https://doi.org/10.1109/TPAMI.2005.148"><cite>IEEE Transactions on
+Pattern Analysis and Machine Intelligence</cite> <strong>27</strong> (2005):
+1026--1039</a>
+		</ol>
+	</ul>
+
+<ul>Recommended, close-ups, historical interest:
+	<li>Noam Chomsky, "Three Models for the Description of Language",
+<a href="https://doi.org/10.1109/TIT.1956.1056813"><cite>IRE Transactions on Information Theory</cite> <strong>2</strong> (1956): 113--124</a>
+	<li>J. Hartmanis and R. E. Stearns, <cite>Algebraic Structure Theory of
+Sequential Machines</cite>
+	<li>Anil Nerode, "Linear Automaton Transformations", <a href="https://doi.org/10.1090/S0002-9939-1958-0135681-9"><cite>Proceedings of the American Mathematical Society</cite> <strong>9</strong> (1958): 541--544</a>
+	<li>George N. Raney, "Sequential Functions", <a href="https://doi.org/10.1145/320924.320930"><cite>Journal of the ACM</cite> <strong>5</strong> (1958): 177--180</a>
+	<li>Claude Shannon and John McCarthy (eds.). <a href="https://www.jstor.org/stable/j.ctt1bgzb3s"><cite>Automata Studies</cite></a> [Think of this as a collection of many of the ways computer
+science <em>could</em> have gone, including some of the ways it did, e.g.,
+Kleene's paper introducing regular expressions and finite automata]
+	</ul>
+
+<ul>To read, big picture:
+	<li>James Anderson, <a href="http://cambridge.org/9780521613248"><cite>Automata Theory with Modern Applications</cite></a>
+	<li>John Carroll and Darrell Long, <cite>Theory of Finite Automata:
+with an Introduction to Formal Languages</cite> [Good chapter on finite-state
+transducers; dunno about the rest yet]
+	<li>Gy&ouml;rgy E. R&eacute;v&eacute;sz, <cite>Introduction to Formal
+Languages</cite>
+	<li>Hartley Rogers Jr., <cite>Theory of Recursive Functions and
+Effective Computability</cite>
+	<li>Arto Salomaa, <cite>Computation and Automata</cite>
+	</ul>
+
+<ul>To read, history and philosophy:
+	<li>Jeffrey M. Binder, <a href="https://press.uchicago.edu/ucp/books/book/chicago/L/bo181533760.html">Language and the Rise of the Algorithm</cite></a> [Learned of from <a href="https://thonyc.wordpress.com/2023/07/26/when-is-an-algorithm-not-an-algorithm/"><cite>this review</a>]
+	<li>Paul Bohan Broderick, "On Communication and Computation",
+<cite>Minds and Machines</cite> <strong>14</strong> (2004): 1--19 ["The most
+famous models of computation and communication, Turing Machines and
+(Shannon-style) information sources, are considered.  The most significant
+difference lies in the types of state-transitions allowed in each sort of
+model. This difference does not correspond to the difference that would be
+expected after considering the ordinary usage of these terms."]
+	<li>Giuseppe Longo, "The difference between Clocks and Turing Machines" [<a href="https://www.di.ens.fr/users/longo/files/PhilosophyAndCognition/clocksVSturingM.pdf">PDF via Dr. Longo</a>]
+	<li>Marcin Milkowski, <a href="http://mitpress.mit.edu/9780262018869"><cite>Explaining The Computational Mind</cite></a> [For the material on what it
+means to explain phenomena computationally]
+	<li>Jan von Plato, <a href="http://press.princeton.edu/titles/10979.html"><cite>The Great Formal Machinery Works:
+Theories of Deduction and Computation at the Origins of the Digital Age</cite></a>
+	</ul>
+
+<ul>To read, historical interest:
+	<li>M. A. Arbib, "Automata Theory and Control Theory --- A Rapproachement", <a href="https://doi.org/10.1016/0005-1098(66)90011-2"><cite>Automatica</cite> <strong>3</strong> (1966): 161--189</a>
+	<li>National Research Council (USA), <a href="https://doi.org/10.17226/2026"><cite>Probability and
+Algorithms</cite></a> [1992, so now of merely historical interest, but I've been meaning to read it since the mid-1990s...]
+	</ul>
+
+<ul>To read, connections of automata and languages to abstract algebra and category theory:
+	<li>Jiri Adamek and Vera Trnkova, <cite>Automata and Algebras in
+Categories</cite>
+	<li>M. A. Arbib, <cite>Algebraic Theory of Machines, Langauges, and
+Semigroups</cite>
+	<li>Joseph A. Goguen and Grant Malcolm, <cite>Algebraic Semantics of Imperative Programs</cite>
+	<li>R. F. Walters, <cite>Categories and Computer Science</cite>
+	</ul>
+
+<ul>To read, probabilistic automata and algorithms (which one <em>could</em> handle as just another input, but that's not illuminating):
+	<li>Falk Bartels, Ana Sokolova and Erik de Vink, "A hierarchy of
+probabilistic system types", <a
+href="https://doi.org/10.1016/j.tcs.2004.07.019"><cite>Theoretical Computer
+Science</cite>
+<strong>327</strong> (2004): 3--22</a>
+	<li>Asa Ben-Hur, Alexander Roitershtein and Hava T. Siegelmann,
+"Probabilistic analog automata", <a
+href="https://doi.org/10.1016/j.tcs.2004.03.003"><cite>Theoretical Computer
+Science</cite> <strong>320</strong> (2004): 449--464</a>
+	<li>E.-E. Doberkat, <cite>Stochastic Automata: Stability,
+Nondeterminism and Prediction</cite>
+	<li>A. A. Lorents, <cite>Stochastic automata: constructive theory</cite>
+	<li>Rajeev Motwani, <cite>Randomized Algorithms</cite>
+	</ul>
+
+<ul>To read, particle- or collision- based computing:
+	<li>Andrew Adamatzky (ed.), <cite>Collison-Based Computing</cite>
+	<li>Tanya Sienko, Andrew Adamatzky and Nicholas Rambidi
+(eds.), <cite>Molecular Computing</cite>
+	</ul>
+
+<ul>To read, analog computing and computing in dynamical systems (some overlap with other topics):
+	<li>Manuel Lameiras Campagnolo, Cristopher Moore, and Jos&eacute;
+F&eacute;lix Costa, "Iteration, Inequailities, and Differentiability in Analog
+Computers" [<a href="http://www.santafe.edu/~moore/pubs/iter.html">On-line</a>]
+	<li>Manuel Lameiras Campagnolo and Cristopher Moore, "Upper and lower
+bounds on continuous-time computation" [<a
+href="http://www.santafe.edu/~moore/pubs/umc00.html">On-line</a>]
+	<li>Jean-Charles Delvenne, Petr Kurka and Vincent Blondel,
+"Computational Universality in Symbolic Dynamical Systems", <a
+href="http://arxiv.org/abs/cs.CC/0404021">cs.CC/0404021</a>
+	<li>Yuzuru Sato, <cite>Logic and Computation in Dynamical
+Systems</cite> [Ph.D. thesis, University of Tokyo, 2000.  I remember Yuzuru explaining a lot of this when we shared an office...]
+	</ul>
+
+<ul>To read, synchronizing and/or re-setting words for automata, especially finite automata (related to a particular slow-moving project):
+	<li>Jorg Olschewski, Michael Ummels, "The Complexity of Finding Reset Words in Finite Automata", <a href="http://arxiv.org/abs/1004.3246">arxiv:1004.3246</a>
+	</ul>
+
+<ul>To read, comparisons and especially distances between languages and automata (again, related to particular projects):
+	<li>Edward P. Stabler and Edward L. Keenan, "Structural similarity
+within and among languages," <a
+href="https://doi.org/10.1016/S0304-3975(01)00351-6"><cite>Theoretical
+Computer Science</cite>
+<strong>293</strong> (2003): 345--363</a>
+	</ul>
+
+
+<ul>To read, not yet or not otherwise classified:
+	<li>Udi Boker and Nachum Dershowitz, "Comparing Computational Power",
+<a href="http://arxiv.org/abs/cs.LO/0510069">cs.LO/0510069</a>
+	<li>C. S. Calude, J. Casti, and M. J. Dinneen, eds.,
+<cite>Unconventional Models of Computation</cite>
+	<li>Alan John Dix, <cite>Formal Methods for Interactive Systems</cite>
+	<li>David Doty and Jared Nichols, "Pushdown Dimension",
+<a href="http://arxiv.org/abs/cs.IT/0504047">cs.IT/0504047</a>
+	<li>Robert Goldblatt, <cite>Logics of Time and Computation</cite>
+	<li>Gramss, Bornholdt, Gross, Mitchell and Pellizzari (eds.),
+<cite>Non-Standard Computation: Molecular Computation --- Cellular Automata ---
+Evolutionary Algorithms --- Quantum Computers</cite>
+	<li>Thomas A. Henzinger, Rupak Majumdar and Jean-Francois Raskin, "A
+Classification of Symbolic Transition Systems," <a
+href="http://arxiv.org/abs/cs.LO/0101013">cs.LO/0101013</a>
+	<li>Marcus Hutter, "The Fastest and Shortest Algorithm for All
+Well-Defined Problems," <a
+href="http://arxiv.org/abs/cs.CC/0206022">cs.CC/0206022</a>
+	<li>Giorgi Japaridze, "Computatbility Logic: A Formal Theory of
+Interaction", <a href="http://arxiv.org/abs/cs.LO/0404024">cs.LO/0404024</a>
+	<li>Marc Mezard and Andrea Montanari, <a href="http://www.oup.com/us/catalog/general/subject/Mathematics/ComputationalMathematics/?view=usa&ci=9780198570837"><cite>Information, Physics, and Computation</cite></a>
+	<li>David Sankoff, "Branching Processes with Terminal Types:
+Application to Context-Free Grammars", <cite>Journal of Applied
+Probability</cite> <strong>8</strong> (1971): 233--240
+[<a
+href="http://www.jstor.org/pss/3211893">JSTOR</a>]
+	<li>G&eacute;raud S&eacute;nizergues, "Complete Formal Systems for
+Equivalence Problems," <cite>Theoretical Computer Science</cite>
+<strong>231</strong> (2000): 309--334
+	<li>J. V. Tucker and J. I. Zucker
+		<ul>
+		<li>"Abstract Computability, Algebraic Specification and
+Initiality," <a href="http://arXiv.org/abs/cs/0109001">cs.LO/0109001</a>
+		<li>"Abstract versus Concrete Computation on Metric Partial
+Algebras," <a href="http://arXiv.org/abs/cs/0108007">cs.LO/0108007</a>
+		</ul>
+	<li>Antii Valmari, "Fast brief practical DFA minimization",
+<a href="https://doi.org/10.1016/j.ipl.2011.12.004">Information Processing Letters</cite> <strong>112</strong> (2012): 213--217</a>
+	<li>Wlodek Zadrozny, "Minimum Description Length and
+Compositionality," <a
+href="http://arxiv.org/abs/cs.CL/0001002">cs.CL/0001002</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/computation.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/computation.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

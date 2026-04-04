@@ -1,0 +1,955 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Complex Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Complex Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Having written a whole pop-sci article about these things (see <a
+href="#bulletin">below</a>), I won't explain them at all here.  This notebook
+is more of a placeholder than usual.
+
+<P>Stuff I should learn more about: structural complexity measures for graphs
+and ensembles of random graphs; <a href="ergms.html">Gibbs measures for
+equilibrium ensembles of graphs</a>; Markovian graphs.  Why does it seem like
+the <em>edges</em> are the important random variables, rather than the nodes?
+
+<P><a href="network-data-analysis.html">Data analysis</a> in general
+and <a href="community-discovery.html">community discovery</a> in particular
+get their own notebooks.  So does the connection
+between <a href="topology-and-synchronization.html">network topology and
+synchronization</a>.  The <a href="homophily-vs-influence.html">"homophily or
+influence?" problem</a>.   .  <a href="graph-sampling.html">Graph sampling
+algorithms</a>, i.e., procedures for efficiently generating graphs with specified properties.  <a href="graph-spectra.html">Spectral properties</a>.
+
+<ul>See also:
+	<li><a href="biochem-network-evol.html">Biochemical Network Evolution</a>
+	<li><a href="branching-processes.html">Branching Processes</a>
+	<li><a href="citations.html">Citations and Citation Networks</a>
+	<li><a href="complexity.html">Complexity / Complex Systems</a> (in general)
+	<li><a href="complexity-measures.html">Complexity Measures</a>
+	<li><a href="ecology.html">Ecology</a>
+	<li><a href="economic-networks.html">Economic Networks</a>
+	<li><a href="epidemics-on-networks.html">Epidemics on Networks</a>
+	<li><a href="graph-limits.html">Graph limits and infinite
+exchangeable arrays</a>
+	<li><a href="graph-theory.html">Graph Theory</a>
+	<li><a href="hyperbolic-networks.html">Embedding networks
+in hyperbolic spaces</a>
+	<li><a href="input-output.html">Input-Output Models in Economics</a>
+	<li><a href="neuroscience.html">Neuroscience</a>
+	<li><a href="signal-transduction.html">Signal Transduction, Gene Regulation
+and Control of Metabolism</a>
+	<li><a href="social-networks.html">Social Networks</a>
+	<li><a href="sociology-of-science.html">Sociology of Science</a>
+	<li><a href="stability-and-complexity-of-ecosystems.html">Stability and Complexity of Ecosystems</a>
+	<li><a href="stat-mech.html">Statistical Mechanics</a>
+	<li><a href="synchronization.html">Synchronization</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Reka Albert and Albert-L&aacute;szl&oacute; Barab&aacute;si, "Statistical Mechanics of
+Complex Networks,"
+<a href="https://doi.org/10.1103/RevModPhys.74.47"><cite>Reviews of Modern Physics</cite> <strong>74</strong> (2002): 47</a>, <a href="http://arxiv.org/abs/cond-mat/0106096">cond-mat/0106096</a>
+	<li>Alain Barrat, Marc Barthelemy and Alessandro Vespignani, <cite><a href="http://bactra.org/weblog/algae-2015-08.html#dpocn">Dynamical Processes on Complex Networks</a></cite>
+	<li>Rick Durrett, <cite><a href="http://www.math.duke.edu/~rtd/RGD/RGD.html">Random Graph Dynamics</a></cite>
+	<li>Mark E. J. Newman
+		<ul>
+		<li>"The structure and function of complex
+networks," <a href="http://arxiv.org/abs/cond-mat/0303516">cond-mat/0303516</a>
+		<li><cite>Networks: An Introduction</cite> [A.k.a. "the big
+black book"]
+		</ul>
+	<li>Mark Newman, Albert-L&aacute;szl&oacute; Barab&aacute;si, and Duncan Watts (eds.), <cite>"The Structure and Dynamics of Networks</cite> [Collects many of the most important papers from the pre-history of the 1950s up through
+the early 2000s]
+	<li>Duncan Watts
+		<ul>
+		<li><cite>Small Worlds</cite>
+		<li>"The 'New' Science of Networks", <a
+href="https://doi.org/10.1146/annurev.soc.30.020404.104342"><cite>Annual
+Review of Sociology</cite> <strong>30</strong> (2004): 243--270</a>
+		</ul>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Lada A. Adamic, R. M. Lukose, A. R. Puniyani and Bernardo
+A. Huberman, "Search in Power-Law Networks,"
+<a href="http://arxiv.org/abs/cs.NI/0103016">cs.NI/0103016</a>
+	<li>Yael Artzy-Randrup, Sarel J. Fleishman, Nir Ben-Tal and Lewi Stone,
+"Comment on 'Network Motifs: Simple Building Blocks of Complex Networks' and
+'Superfamilies of Evolved and Designed Networks'", <a
+href="https://doi.org/10.1126/science.1099334"><cite>Science</cite> <strong>305</strong>
+(2004): 1107</a>
+	<li>M. Argollo de Menezes and A.-L. Barab&aacute;si, "Fluctuations in network
+dynamics", <cite>Physical Review Letters</cite> </strong>92</strong> (2004): 028701, <a href="http://arxiv.org/abs/cond-mat/0306304">cond-mat/0306304</a>
+	<li>Fan Chung and Linyuan Lu, <cite><a
+href="http://www.ams.org/bookstore?fn=20&arg1=cbmsseries&item=CBMS-107">Complex Graphs and Networks</a></cite>
+	<li>Aaron Clauset and Cristopher Moore, "How Do Networks Become
+Navigable?", <a
+href="http://arxiv.org/abs/cond-mat/0309415">cond-mat/0309415</a>
+	<li>Santo Fortunato, Alessandro Flammini, Filippo Menczer, "Scale-free
+network growth by
+ranking", <a href="http://arxiv.org/abs/cond-mat/0602081">cond-mat/0602081</a>
+	<li>Geoffrey Grimmett, <cite><a href="http://bactra.org/weblog/algae-2015-08.html#grimmett">Probability on Graphs: Random
+Processes on Graphs and Lattices</a></cite>
+	<li>Vamsi Kalapala, Vishal Sanwalani, Aaron Clauset, and Cristopher
+Moore, "Scale Invariance in Road
+Networks", <a href="http://arxiv.org/abs/physics/0510198">physics/0510198</a>
+= <cite>Physical Review E</cite> <strong>73</strong> (2006): 026130
+	<li>Eben Kenah and James Robins, "Second look at the spread of
+epidemics on
+networks", <a href="http://arxiv.org/abs/q-bio.QM/0610057">q-bio.QM/0610057</a>
+	<li>Raya Khanin and Ernst Wit, "How Scale-Free Are Biological
+Networks?",
+<a href="https://doi.org/10.1089/cmb.2006.13.810"><cite>Journal of Computational Biology</cite>
+<strong>13</strong> (2006): 810--818</a> [Ans.: not very scale-free at all.]
+	<li>Evelyn Fox Keller, "Revisiting 'scale-free'
+networks", <a
+href="https://doi.org/10.1002/bies.20294"><cite>BioEssays</cite> <strong>27</strong>
+(2005): 1060--1068</a>
+	<li>Judith Kleinfeld, "Could It Be a Big World After All?  What the
+Milgram Papers in the Yale Archive Reveal About the Original Small World Study"
+[Six degrees of separation, <em>for the general population,</em> is quite
+unsupported empirically.  Of course it works for other kinds of networks, e.g.,
+people in a common profession, or participating in a common institution; but
+that's different.  <a
+href="http://www.uaf.edu/northern/big_world.html">Preprint</a>.]
+	<li>Arnon Levy and William Bechtel, "Abstraction and the Organization of Mechanisms", <a href="https://doi.org/10.1086/670300"><cite>Philosophy
+of Science</cite> <strong>80</strong> (2013): 241--261</a>
+	<li>Adri&aacute;n L&oacute;pez Garc&iacute;a de Lomana, Qasim K. Beg,
+G. de Fabritiis and Jordi Vill&agrave;-Freixa, "Statistical Analysis of Global
+Connectivity and Activity Distributions in Cellular
+Networks", <a href="https://doi.org/10.1089/cmb.2008.0240"><cite>Journal of
+Computational Biology</cite> <strong>17</strong> (2010):
+869--878</a>, <a href="http://arxiv.org/abs/1004.3138">arxiv:1004.3138</a>
+	<li>Cristopher Moore, Gourab Ghoshal and Mark E. J. Newman, "Exact
+solutions for models of evolving networks with addition and deletion of
+nodes", <a href="http://arxiv.org/abs/cond-mat/0604069">cond-mat/0604069</a>
+= <a href="https://doi.org/10.1103/PhysRevE.74.036121"><cite>Physical Review
+E</cite> <strong>74</strong> (2006): 036121</a> [The most amusing result is
+that in a network where new nodes form links by preferential attachment, but
+the size of addition and deletion of nodes exactly balance, the degree
+distribution follows a stretched exponential (Weibull) distribution, rather
+than a power law.  This suggests, as they note, that the current exponent for
+the web should increase as its growth-rate slows.  "A sufficiently large
+exponent would make the distribution indistinguishable experimentally from an
+exponential or stretched exponential distribution, although we do not
+realistically anticipate seeing behaivor of this type any time in the near
+future."]
+	<li>Mark E. J. Newman
+		<ul>
+		<li>"Analysis of weighted networks", <a
+href="http://arxiv.org/abs/cond-mat/0407503">cond-mat/0407503</a>
+		<li>"Assortative mixing in networks,"
+<a href="http://arxiv.org/abs/cond-mat/0205405">cond-mat/0205405</a>
+		<li>"Clustering and Preferential Attachment in Growing
+Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0104029">cond-mat/0104029</a>
+		<li>"Ego-centered networks and the ripple effect,"
+<a href="http://arxiv.org/abs/cond-mat/0111070">cond-mat/0111070</a>
+		<li>"Exact solutions of epidemic models on networks,"
+<a href="http://arxiv.org/abs/cond-mat/0201433">cond-mat/0201433</a>
+		<li>"Properties of highly clustered networks,"
+<a href="http://arxiv.org/abs/cond-mat/0303183">cond-mat/0303183</a>
+		 <li>"Random graphs as models of networks,"
+<a href="http://arxiv.org/abs/cond-mat/0202208">cond-mat/0202208</a>
+		<li>"The spread of epidemic disease on networks,"
+<a href="http://arxiv.org/abs/cond-mat/0205009">cond-mat/0205009</a>
+		</ul>
+	<li>Robin Pemantle and Brian Skyrms, "Network formation by
+reinforcement learning: the long and medium run", <a
+href="http://arxiv.org/abs/math.PR/0404106">math.PR/0404106</a> =
+<cite>Mathematical Social Sciences</cite> <strong>48</strong> (2004): 315--327
+	<li>David M. Pennock et al., "Winners don't take all: Characterizing
+the competition for links on the web", <cite>Proceedings of the National
+Academy of Sciences</cite> <strong>99</strong> (2002): 5207--5211
+	<li>Bo S&ouml;derberg, "A General Formalism for Inhomogeneous Random
+Graphs", <a href="http://arxiv.org/abs/cond-mat/0211063">cond-mat/0211063</a>
+[A re-invention of block models, but a clear one]
+	<li>Ricard V. Sole, Romualdo Pastor-Satorras, Eric Smith and Thomas
+B. Kepler, "A model of large-scale proteome evolution," <cite>Advances in
+Complex Systems</cite> <strong>5</strong> (2002): 43ff = <a
+href="http://arxiv.org/abs/cond-mat/0207311">cond-mat/0207311</a>
+	<li>R. Vilela Mendes, "Tools for Network Dynamics", <a
+href="https://doi.org/10.1142/S0218127405012715"><cite>International Journal
+of Bifurcations and Chaos</cite> <strong>15</strong> (2005): 1185--1213</a>
+[There is, admittedly, something of a bias here towards tools devised by Vilela
+Mendes and collaborators, but I daresay I'd do the same were I to write such a
+piece.  More importantly, they're good stuff.]
+	<li>Duncan J. Watts, Peter S. Dodds and Mark E. J. Newman, "Identity
+and Search in Social Networks,"
+<cite>Science</cite> <strong>296</strong> (2002): 1302--1305,
+<a href="http://arxiv.org/abs/cond-mat/0205383">cond-mat/0205383</a>
+	<li>Duncan Watts and Steven Strogatz, "Collective Dynamics of
+'Small-World' Networks," <cite>Nature</cite> <strong>393</strong> (1998):
+440--442
+	</ul>
+
+<ul>Noted, but not fully recommended:
+	<li>Kartik Anand and Ginestra Bianconi, "Entropy measures for networks:
+Toward an information theory of complex
+topologies", <a href="https://doi.org/10.1103/PhysRevE.80.045102"><cite>Physical
+Review E</cite> <strong>80</strong> (2009): 045102</a>
+= <a href="http://arxiv.org/abs/0907.1514">arxiv:0907.1514</a> [Basic
+calculations comparing the log of the number of graphs compatible with given
+macroscopic properties (the Boltzmann entropy; weirdly called the Gibbs entropy
+here) with the Shannon entropy of the distribution of graphs where those
+properties hold in the mean (which is the actual Gibbs entropy in statistical
+mechanics).  These are not equivalent, which evidently causes some distress to
+the authors; no mention of the literature on ensemble in-equivalence and its
+roots (see e.g. the
+references <a href="http://arxiv.org/abs/0804.0327">here</a>) or to the vast
+literature on <a href="ergms.html">exponential families of random graphs</a>
+(i.e., ensembles of maximum Shannon entropy).]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "Growth, Form, Function, Crashes," <cite>Santa Fe Institute
+Bulletin</cite> <strong>15:2</strong> (2000) [<a
+href="http://discuss.santafe.edu/dynamics/stories/storyReader$54"
+name="bulletin">On-line</a>]
+	<li>CRS, <a href="http://bactra.org/weblog/347.html">"Networks and
+Netwars"</a>
+	</ul>
+
+<ul>To read:
+	<li>Juan A. Acebr&oacute;n, Sergi Lozano, and Alex Arenas,
+"Amplified Signal Response in Scale-Free Networks by Collaborative Signaling",
+<a href="https://doi.org/10.1103/PhysRevLett.99.128701"><cite>Physical Review
+Letters</cite> <strong>99</strong> (2007): 128701</a>
+	<li>Reka Albert, Istvan Albert and Gary L. Nakarad, "Structural
+Vulnerability of the North American Power Grid", <a
+href="http://arxiv.org/abs/cond-mat/0401084">cond-mat/0401084</a>
+	<li>David J. Aldous, "A Tractable Complex Network Model based on the
+Stochastic Mean-field Model of Distance", <a
+href="http://arxiv.org/abs/cond-mat/0304701">cond-mat/0304701</a>
+	<li>Alberto Aleta and Yamir Moreno, "Multilayer Networks in a Nutshell",
+<a href="https://doi.org/10.1146/annurev-conmatphys-031218-013259"><cite>Annual Review of Condensed Matter Physics</cite> <strong>10</strong> (2019): 45--62</a>
+	<li>Giacomo Aletti, Irene Crimaldi, Andrea Ghiglietti, "Networks of reinforced stochastic processes: a complete description of the first-order asymptotics", <a href="http://arxiv.org/abs/2206.07514">arxiv:2206.07514</a>
+	<li>Eivind Almaas and A.-L. Barab&aacute;si, "Power laws in biological
+networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0401010">q-bio.MN/0401010</a>
+	<li>Nahuel Almeira, Orlando Vito Billoni, Juan Ignacio Perotti, "Scaling of percolation transitions on Erdös-Rényi networks under centrality-based attacks", <a href="http://arxiv.org/abs/1907.13190">arxiv:1907.13190</a>
+	<li>Tanya Araujo, R. Vilela Mendes and Joao Seixas, "A dynamical
+characterization of the small world phase,"
+<a href="http://arxiv.org/abs/cond-mat/0204573">cond-mat/0204573</a>
+	<li>M. Argollo de Menezes and A.-L. Barab&aacute;si, "Separating internal and
+external dynamics of complex systems", <a
+href="http://arxiv.org/abs/cond-mat/0406421">cond-mat/0406421</a>
+	<li>K. B. Athreya, A. P. Ghosh, S. Sethuraman, "Growth of preferential
+attachment random graphs via continuous-time branching
+processes", <a href="http://arxiv.org/abs/math.PR/0701649">math.PR/0701649</a>
+	<li>J. P. Bagrow, E. M. Bollt, J. D. Skufca, D. ben-Avraham, "Portraits
+of Complex
+Networks", <a href="http://arxiv.org/abs/cond-mat/0703470">cond-mat/0703470</a>
+	<li>Duygu Balcan and Ayse Erzan, "Content-based networks: A pedagogical
+overview", <a href="https://doi.org/10.1063/1.2743613"><cite>Chaos</cite>
+<strong>17</strong> (2007): 026108</a>
+	<li>Pierre Baldi et al., <citE>Modeling the Internet and the Web:
+Probabilistic Methods and Algorithms</cite>
+	<li>Dina Barak-Pelleg, Daniel Berend, J.C. Saunders, "A Model of Random Industrial SAT", <a href="http://arxiv.org/abs/1908.00089">arxiv:1908.00089</a>
+	<li>L. Barnett, C. L. Buckley, S. Bullock, "A Graph Theoretic Interpretation of Neural Complexity", <a href="http://arxiv.org/abs/1011.5334">arxiv:1011.5334</a>
+	<li>F. Barra and P. Gaspard, "Classical Dynamics on Graphs,"
+<a href="http://arxiv.org/abs/nlin.CD/0011045">nlin.CD/0011045</a>
+	<li>Alain Barrat, Marc Barthelemy and Alessandro Vespignani
+		<ul>
+		<li>"Weighted evolving networks: coupling topology and weights
+dynamics", <a href="http://arxiv.org/abs/cond-mat/0401057">cond-mat/0401057</a>
+= <cite>PRL</cite> <strong>92</strong> (2004): 228701
+		<li>"Modeling the evolution of weighted networks", <a
+href="http://arxiv.org/abs/cond-mat/0406238">cond-mat/0406238</a>
+		<li>"The effects of spatial constraints on the evolution of
+weighted complex networks", <a
+href="http://arxiv.org/abs/physics/0504029">physics/0504029</a>
+		</ul>
+	<li>Yaneer Bar-Yam and Irving R. Epstein, "Response of complex networks
+to stimuli", <a
+href="http://www.pnas.org/cgi/content/abstract/0400673101v1?etoc"><cite>Proceedings
+of the National Academy of Sciences</cite> 10.1073/pnas.0400673101</a>
+	<li>E. Ben-Naim and P.L. Krapivsky, "Addition-Deletion Networks",
+<a href="http://arxiv.org/abs/cond-mat/0703636">cond-mat/0703636</a>
+	<li>Eli Ben-Naim and Zoltan Toroczkai (eds.), <citE>Complex
+Networks</cite>
+	<li>N. Berger, C. Borgs, J. T. Chayes, R. M. D'Souza and R. D.
+Kleinberg
+		<ul>
+		<li>"Competition-Induced Preferential Attachment", <a
+href="http://arxiv.org/abs/cond-mat/0402268">cond-mat/0402268</a> [Short
+version]
+		<li>"Degree Distribution of Competition-Induced Preferential
+Attachment Graphs", <a
+href="http://arxiv.org/abs/cond-mat/0502205">cond-mat/0502205</a> [Version with
+proofs]
+		</ul>
+	<li>Cristoly Biely and Stefan Thurner, "Statistical mechanics of
+scale-free networks at a critical point: Complexity without irreversibility?",
+<a href="http://arxiv.org/abs/cond-mat/0507670">cond-mat/0507670</a>
+	<li>Ginestra Bianconi, "A statistical mechanics approach for scale-free
+networks and finite-scale
+networks", <a href="http://arxiv.org/abs/cond-mat/0703191">cond-mat/0703191</a>
+	<li>Ginestra Bianconi and Matteo Marsili, "Clogging and self-organized
+criticality in complex networks", <cite>Physical Review
+E</cite> <strong>70</strong> (2004): 035105(R),
+<a href="http://arxiv.org/abs/cond-mat/0312537">cond-mat/0312537</a>
+	<li>Sven Bilke and C. Peterson, "Topological Properties of Citation
+and Metabolic Networks",
+<a href="http://arxiv.org/abs/cond-mat/0103361">cond-mat/0103361</a>
+	<li>Sven Bilke and F. Sjunnesson, "Stability of the Kauffman Model,"
+<a href="http://arxiv.org/abs/cond-mat/0107035">cond-mat/0107035</a>
+	<li>Golnoosh Bizhani, Peter Grassberger, and Maya Paczuski, "Random
+sequential renormalization and agglomerative percolation in networks:
+Application to Erdos-Renyi and scale-free
+graphs", <a href="http://link.aps.org/doi/10.1103/PhysRevE.84.066111"><cite>Physical
+Review E</cite> <strong>84</strong> (2011): 066111</a>
+	<li>Philippe Blanchard and T. Krueger, "The `Cameo Principle' and the
+Origin of Scale-Free Graphs in Social
+Networks," <a href="http://arxiv.org/abs/cond-mat/0302611">cond-mat/0302611</a>
+	<li>Christian Borgs, Jennifer Chayes, Constantinos Daskalakis,
+Sebastien Roch, "First to Market is not Everything: an Analysis of Preferential
+Attachment with
+Fitness", <a href="http://arxiv.org/abs/0710.4982">arxiv:0710.4982</a>
+["rigorous analysis of preferential attachment with fitness ... Depending on
+the shape of the fitness distribution, we observe three distinct phases: a
+first-mover-advantage phase, a fit-get-richer phase and an innovation-pays-off
+phase."]
+	<li>Stefan Bornholdt and H. G. Schuster (eds.), <cite>Handbook of
+Graphs and Networks: From the Genome to the Internet</cite>
+	<li>Romulus Breban, Raffaele Vardavas and Sally Blower,
+"Linking population-level models with growing networks: A class of epidemic models", <a href="https://doi.org/10.1103/PhysRevE.72.046110"><cite>Physical Review E</cite> <strong>72</strong> (2005): 046110</a>
+	<li>Markus Brede and Sitabhra Sinha, "Assortative mixing by degree
+makes a network more unstable", <a
+href="http://arxiv.org/abs/cond-mat/0507710">cond-mat/0507710</a>
+	<li>Tom Britton and Mathias Lindholm, "Dynamic Random Networks in Dynamic Populations", <cite>Journal of Statistical Physics</cite> <strong>139</strong>
+(2010): 518--535</a>
+	<li>Dirk Brockmann and Dirk Helbing, "The Hidden Geometry of Complex, Network-Driven Contagion Phenomena", <a href="https://doi.org/10.1126/science.1245200"><cite>Science</cite> <strong>342</strong> (2013): 1337--1342</a>
+	<li>Z. Burda, J. D. Correia and Andre Krzywicki, "Statistical ensemble
+of scale-free random graphs,"
+<a href="http://arxiv.org/abs/cond-mat/0104155">cond-mat/0104155</a>
+	<li>Guido Caldarelli, <cite><a href="http://www.scale-freenetworks.com/">Scale-Free Networks: Complex Webs in Nature and Technology</a></cite> [<a href="https://doi.org/10.1093/acprof:oso/9780199211517.001.0001">Publisher's version<a>]
+	  <li>Guido Caldarelli and Alessandro Vespignani (eds.), <cite>Large Scale Structure and Dynamics of Complex Networks: From Information Technology to Finance and Natural Science</cite>
+	<cite>Callaway, Hopcroft, Kleinberg, Newman and Strogatz, "Are Randomly
+Grown Graphs Really Random?"
+<a href="http://arxiv.org/abs/cond-mat/0104546">cond-mat/0104546</a>
+	<li>J. Camacho, R. Guimera and L. A. N. Amaral, "Robust Patterns in
+Food Web Structure,"
+<a href="http://arxiv.org/abs/cond-mat/0103114">cond-mat/0103114</a>
+	<li>Andrea Capocci, G. Caldarelli and P. De Los Rios, "Quantitative
+description and modeling of real networks,"
+<a href="http://arxiv.org/abs/cond-mat/0206336">cond-mat/0206336</a>
+	<li>Damon Centola, "Failure in Complex Social Networks",
+<a href="https://doi.org/10.1080/00222500802536988"><cite>Journal of Mathematical
+Sociology</cite>
+<strong>33</strong> (2009): 654--68</a>
+	<li>Sourav Chatterjee and Partha S. Dey, "Applications of Stein's method for concentration inequalities", <cite>Annals of Probability</cite>
+<Strong>38</strong> (2010): 2443--2485, <a href="http://arxiv.org/abs/0906.1034">arxiv:0906.1034</a>
+	<li>Mario Chavez, Miguel Valencia, Vito Latora, Jacques Martinerie, "Complex networks: new trends for the analysis of brain connectivity", <a href="http://arxiv.org/abs/1002.0697">arxiv:1002.0697</a>
+	<li>Hanshuang Chen, Feng Huang, Guofeng Li, Haifeng Zhang, "Large deviation and anomalous fluctuations scaling in degree assortativity on configuration networks", <a href="http://arxiv.org/abs/1907.13330">arxiv:1907.13330</a>
+	<li>Jihyeok Choi and Sunder Sethuraman, "Large deviations for the degree structure in preferential attachment schemes", <a href="https://doi.org/10.1214/12-AAP854"><cite>Annals of Applied Probability</cite> <strong>23</strong> (2013): 722--763</a>
+	<li>Giulio Cimini, Tiziano Squartini, Fabio Saracco, Diego Garlaschelli, Andrea Gabrielli, Guido Caldarelli, "The Statistical Physics of Real-World Networks", <a href="http://arxiv.org/abs/1810.05095">arxiv:1810.05095</a>
+	<li>L. Cisneros, J. Jimenez, M. G. Cosenza, and A. Parravano,
+"Information transfer and nontrivial collective behavior in chaotic coupled
+map networks,"
+<a href="http://arxiv.org/abs/nlin.CD/0202010">nlin.CD/0202010</a>
+	<li>Jens Christian Claussen, "Offdiagonal Complexity: A computationally
+quick complexity measure for graphs and networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0410024">q-bio.MN/0410024</a>
+	<li>Mauro Copelli, Paulo R. A. Campos, "Excitable Scale Free Networks",
+<a href="http://arxiv.org/abs/q-bio.NC/0703004">q-bio.NC/0703004</a>
+	<li>M. Copelli, R. M. Zorzenon dos Santos and J. S. Sa Martins,
+"Emergence of Hierarchy on a Network of Complementary Agents,"
+<a href="http://arxiv.org/abs/cond-mat/0110350">cond-mat/0110350</a>
+	<li>Francois Coppex, Michel Droz and Adam Lipowski, "Extinction
+dynamics of Lotka-Volterra ecosystems on evolving networks", <a
+href="http://arxiv.org/abs/q-bio.PE/0312030">q-bio.PE/0312030</a>
+	<li>Luciano da F. Costa, Francisco A. Rodrigues, Gonzalo Travieso and
+P. R. Villas Boas, "Characterization of complex networks: A survey of
+measurements", <a
+href="http://arxiv.org/abs/cond-mat/0505185">cond-mat/0505185</a>
+	<li>Luciano da F. Costa and Olaf Sporns, "Hierarchical Features of
+Large-Scale Cortical Connectivity", <a
+href="http://arxiv.org/abs/q-bio.NC/0508007">q-bio.NC/0508007</a>
+	<li>R. W. R. Darling and J. R. Norris, "Structure of large random
+hypergraphs", <a
+href="https://doi.org/10%2E1214/105051604000000567"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 125--152</a>, <a
+href="http://arxiv.org/abs/math.PR/0503460">math.PR/0503460</a>
+	<li>M. A. M. de Aguiar and Y. Bar-Yam, "Spectral Analysis and the
+Dynamic Response of Complex
+Networks", <a href="http://arxiv.org/abs/nlin.AO/0306043">nlin.AO/0306043</a>
+	<li>Charo I. Del Genio, Thilo Gross, and Kevin E. Bassler, "All Scale-Free Networks Are Sparse", <a href="http://link.aps.org/doi/10.1103/PhysRevLett.107.178701"><cite>Physical Review Letters</cite> <strong>107</strong> (2011): 178701</a>
+	<li>Peter Dodds and Duncan Watts, "Universal behavior in a generalized
+model of contagion", <a
+href="http://arxiv.org/abs/cond-mat/0403699">cond-mat/0403699</a>
+	<li>S. N. Dorogovtsev
+		<ul>
+		<li>"Renormalization group for evolving networks,"
+<a href="http://arxiv.org/abs/cond-mat/0301008">cond-mat/0301008</a>
+		<li><cite><a href="https://doi.org/10.1093/acprof:oso/9780199548927.001.0001">Lectures on Complex Networks</a></cite> [2010]
+		</ul>
+	<li>S. N. Dorogovtsev, A. V. Goltsev and J. F. F. Mendes
+		<ul>
+		<li>"Correlations in interacting systems with a network
+topology", <a href="http://arxiv.org/abs/cond-mat/0506002">cond-mat/0506002</a>
+[Claims to have an argument establishing "dramatic weakening of correlations
+between second and more distant neighbors on networks with fat-tailed degree
+distributions", such that in the large size limit "only the pair correlations
+between the nearest neighbors are observable".  I'm skeptical that they could
+have an adequately general argument to really establish this, but I'll read it
+before coming to any conclusion.]
+		<li>"Ising Model on Networks with an Arbitrary Distribution of
+Connections,"
+<a href="http://arxiv.org/abs/cond-mat/0203227">cond-mat/0203227</a>
+		<li>"Pseudofractal Scale-free Web,"
+<a href="http://arxiv.org/abs/cond-mat/0112143">cond-mat/0112143</a>
+		</ul>
+	<li>S. N. Dorogovtsev and J. F. F. Mendes
+		<ul>
+		<li>"Comment on `Breakdown of the Internet under Intentional
+Attack'," <a href="http://arxiv.org/abs/cond-mat/0109083">cond-mat/0109083</a>
+		<li>"Evolution of random networks,"
+<a href="http://arxiv.org/abs/cond-mat/0106144">cond-mat/0106144</a>
+		<li><cite><a href="https://doi.org/10.1093/acprof:oso/9780198515906.001.0001">Evolution of Networks: From Biological Nets to the
+Internet and WWW</a></cite> [2003]
+		<li><cite><a href="https://doi.org/10.1093/oso/9780199695119.001.0001">The Nature of Complex Networks</a></cite> [2022]
+		</ul>
+	<li>S. N. Dorogovtsev, J. F. F. Mendes and A. N. Samukhin
+		<ul>
+		<li>"Anomalous percolating properties of growing networks,"
+<a href="http://arxiv.org/abs/cond-mat/0106141">cond-mat/0106141</a>
+		<li>"Giant strongly connected component of directed
+networks,"
+<a href="http://arxiv.org/abs/cond-mat/0103629">cond-mat/0103629</a>
+		</ul>
+	<li>Raissa M. D'Souza, Soumen Roy, "Network Growth with Feedback",
+<a href="http://arxiv.org/abs/0805.4020">arxiv:0805.4020</a>
+	<li>Holger Ebel, Lutz-Ingo Mielsch and Stefan Bornholdt, "Scale-free
+topology of e-mail networks,"
+<a href="http://arxiv.org/abs/cond-mat/0201476">cond-mat/0201476</a>
+	<li>Jean-Pierre Eckmann and Elisha Moses, "Curvature of Co-Links
+Uncovers Hidden Thematic Layers in the World Wide Web,"
+<a href="http://arxiv.org/abs/cond-mat/0110338">cond-mat/0110338</a>
+	<li>Victor M. Eguiluz, Dante R. Chialvo, Guillermo A. Cecchi, Marwan
+Baliki and A. Vania Apkarian, "Scale-free brain functional networks",
+<a href="https://doi.org/10.1103/PhysRevLett.94.018102"><citE>Physical Review
+Letters</cite> <strong>94</strong> (2005): 018102</a>, <a
+href="http://arxiv.org/abs/cond-mat/0309092">cond-mat/0309092</a>
+	<li>Ernesto Estrada, <cite><a href="https://doi.org/10.1093/acprof:oso/9780199591756.001.0001">The Structure of Complex Networks: Theory and Applications</a></cite>
+	<li>Ernesto Estrada and Juan A. Rodriguez-Velazquez
+		<ul>
+		<li>"Complex Networks as Hypergraphs", <a
+href="http://arxiv.org/abs/physics/0505137">physics/0505137</a>
+		<li>"Subgraph Centrality in Complex Networks", <a
+href="http://arxiv.org/abs/cond-mat/0504730">cond-mat/0504730</a>
+		</ul>
+	<li>Ying Fan, Menghui Li, Jiawei Chen, Liang Gao, Zengru Di and Jinshan
+Wu, "Network of Econophysicists: a weighted network to investigate the
+development of Econophysics", <a
+href="http://arxiv.org/abs/cond-mat/0401054">cond-mat/0401054</a>
+	<li>Nadia Farid and Kim Christensen, "Evolving networks through
+deletion and duplication", <a
+href="http://arxiv.org/abs/physics/0609172">physics/0609172</a>
+	<li>Iles Farkas, I. Derenyi, H. Jeong, Z. Neda, Z. N. Oltvai,
+E. Ravasz, A. Schubert, Albert-L&aacute;szl&oacute; Barab&aacute;si and Tamas Vicsek, "Networks in
+life: Scaling properties and eigenvalue spectra," <a
+href="http://arxiv.org/abs/cond-mat/0303106">cond-mat/0303106</a>
+	<li>Iles Farkas, I. Derenyi, G. Palla, and T. Vicsek, "Equilibrium
+statistical mechanics of network structures", <a
+href="http://arxiv.org/abs/cond-mat/0401640">cond-mat/0401640</a>
+	<li>Iles J. Farkas, H. Jeong, Tamas Vicsek, Albert-L&aacute;szl&oacute; Barab&aacute;si and
+Z. N. Oltvai, "The topology of the transcription regulatory network in the
+yeast, <em>S. cerevisiae</em>,"
+<a href="http://arxiv.org/abs/cond-mat/0205181">cond-mat/0205181</a>
+	<li>Trevor Fenner, Mark Levene and George Loizou, "A Model for
+Collaboration Networks Giving Rise to a Power Law Distribution with an
+Exponential Cutoff", <a
+href="http://arxiv.org/abs/physics/0503184">physics/0503184</a>
+	<li>Ramon Ferrer i Cancho and Ricard V. Sole
+		<ul>
+		<li>"The Small-World of Human Language," SFI Working Paper
+01-03-016
+		<li>"Optimization in complex networks,"
+<a href="http://arxiv.org/abs/cond-mat/0111222">cond-mat/01 1222</a>
+		</ul>
+	<li>Agata Fronczak, Piotr Fronczak, Janusz A. Holyst,
+"Fluctuation-dissipation relations for complex
+networks", <a href="http://arxiv.org/abs/cond-mat/0509042">cond-mat/0509042</a>, <a href="https://doi.org/10.1103/PhysRevE.73.016108"><cite>Physical
+Review E</cite> <strong>73</strong> (2006): 016108</a> [The fluctuations are
+<em>fluctuations of the network structure</em> within an equilibrium
+ensemble.  This is an interesting idea, though I'd need to not just read it
+but also think carefully before deciding whether it really applies to actual
+networks]
+	<li>Xinchu Fu, Michael Small, Guanrong Chen, <cite><a href="https://doi.org/10.1002/9781118762783">Propagation Dynamics on Complex Networks: Models, Methods and Stability Analysis</a></cite>
+	<li>Diego Garlaschelli, Sebastian E. Ahnert, Thomas M. A. Fink and
+Guido Caldarelli, "Temperature in complex
+networks", <a href="http://arxiv.org/abs/cond-mat/0606805">cond-mat/0606805</a>
+	<li>Kwang-Il Goh, B. Kahng, and D. Kim, "Spectra and eigenvectors of
+scale-free networks,"
+<a href="http://arxiv.org/abs/cond-mat/0103337">cond-mat/0103337</a>
+	<li>Kwang-Il Goh, E. S. Oh, H. Jeong, B. Kahng, and D. Kim,
+"Classification of scale free networks,"
+<a href="http://arxiv.org/abs/cond-mat/0205232">cond-mat/0205232</a>
+	<li>Michael Golosovsky and Sorin Solomon, "Stochastic Dynamical Model
+of a Growing Citation Network Based on a Self-Exciting Point
+Process", <a href="https://doi.org/10.1103/PhysRevLett.109.098701"><cite>Physical
+Review Letters</cite> <strong>109</strong> (2012): 098701</a>
+	<li>A. V. Goltsev, S. N. Dorogovtsev and J. F. F. Mendes, "Critical
+Phenomena in Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0204596">cond-mat/0204596</a>
+	<li>Jesus Gomez-Gardenes and Vito Latora, "Entropy rate of diffusion processes on complex networks", <a href="https://doi.org/10.1103/PhysRevE.78.065102"><cite>Physical
+Review E</cite> <strong>78</strong> (2008): 065102</a>
+	<li>Sean P. Gorman, Rajendra G. Kulkarni, Laurie A. Schintler and Roger
+R. Stough, "A Predator Prey Approach to Diversity Based Defenses in
+Heterogeneous Networks", <a
+href="http://arxiv.org/abs/cond-mat/0401017">cond-mat/0401017</a>
+	<li>Andreas Gr&ouml;nlund, "The difference in directed structure of
+Neural and Transcriptional Regulation Networks", <a
+href="http://arxiv.org/abs/cond-mat/0406268">cond-mat/0406268</a>
+	<li>Andreas Gr&ouml;nlund, Kim Sneppen and Petter Minnhagen,
+"Correlations in Networks Associated to Preferential Growth", <a
+href="http://arxiv.org/abs/cond-mat/0401537">cond-mat/0401537</a>
+	<li>Thilo Gross and Bernd Blasius, "Adaptive Coevolutionary Networks -- A Review", <a href="http://arxiv.org/abs/0709.1858">arxiv:0709.1858</a>
+	<li>Jean-Loup Guillaume and Matthieu Latap, "A Realistic Model for
+Complex Networks," <a
+href="http://arxiv.org/abs/cond-mat/0307095">cond-mat/0307095</a>
+	<li>Roger Guimera, A. Arenas and A. Diaz-Guilera, "Communication and
+optimal hierarchical networks,"
+<a href="http://arxiv.org/abs/cond-mat/0103112">cond-mat/0103112</a>
+	<li>Aric Hagberg, Pieter J. Swart and Daniel A. Schult, "Designing
+threshold networks with given structural and dynamical properties", <a
+href="https://doi.org/10.1103/PhysRevE.74.056116"><cite>Physical Review
+E</cite> <strong>74</strong> (2006): 056116</a>
+	<li>Laurent H&eacute;bert-Dufresne, Pierre-Andr&eacute; No&euml;l, Vincent Marceau, Antoine Allard, Louis J. Dub&eacute;, "Propagation dynamics on networks featuring complex topologies", <a href="http://arxiv.org/abs/1005.1397">arxiv:1005.1397</a>
+	<li>Adriano de Jesus Holanda, Ivan Torres Pisa, Osame Kinouchi,
+Alexandre Souto Martinez and Evandro Eduardo Seron Ruiz, "Thesaurus as a
+complex network", <a
+href="http://arxiv.org/abs/cond-mat/0312586">cond-mat/0312586</a>
+	<li>Petter Holme
+		<ul>
+		<li>"Core-periphery organization of complex networks", <a
+href="http://arxiv.org/abs/physics/0506035">physics/0506035</a>
+		<li>"Scale-free networks with a large- to small-world
+transition", <a
+href="http://arxiv.org/abs/cond-mat/0607111">cond-mat/0607111</a>
+		<li>"Signatures of Currency Vertices", <a href="http://arxiv.org/abs/0812.3487">arxiv:0812.3487</a>
+		</ul>
+	<li>Petter Holme, Christofer R. Edling and Frederik Liljeros,
+"Structure and time evolution of an Internet dating community", <cite>Social
+Networks</cite> <strong>26</strong> (2004): 155-174
+	<li>Petter Holme and Gourab Ghoshal, "Dynamics of Networking Agents
+Competing for High Centrality and Low
+Degree", <a
+href="https://doi.org/10.1103/PhysRevLett.96.098701"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 098701</a>
+	<li>Petter Holme and Beom Jun Kim
+		<ul>
+		<li>"Growing Scale-Free Networks with Tunable Clustering,"
+<a href="http://arxiv.org/abs/cond-mat/0110452">cond-mat/0110452</a>
+		<li>"Vertex overload breakdown in evolving networks,"
+<a href="http://arxiv.org/abs/cond-mat/0204120">cond-mat/0204120</a>
+		</ul>
+	<li>Takashi Icinomiya, "Path-integral approach to the dynamics of a
+sparse random network", <a
+href="http://arxiv.org/abs/cond-mat/0507285">cond-mat/0507285</a> = <a
+href="https://doi.org/10.1103/PhysRevE.72.016109"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 016109</a>
+	<li>Mads Ipsen and Alexander S. Mikhailov, "Evolutionary
+reconstruction of networks,"
+<a href="http://arxiv.org/abs/nlin.AO/0111023">nlin.AO/0111023</a>
+	<li>Shalev Itzkovitz, Reuven Levitt, Nadav Kashtan, Ron Milo, Michael
+Itzkovitz and Uri Alon, "Coarse-Graining and Self-Dissimilarity of Complex
+Networks", <a href="http://arxiv.org/abs/q-bio.MN/0405011">q-bio.MN/0405011</a>
+	<li>Junji Ito and Kunihiko Kaneko, "Spontaneous structure formation
+in a network of chaotic units with variable connection strengths,"
+<a href="http://arxiv.org/abs/cond-mat/0108408">cond-mat/0108408</a>
+	<li>Sarika Jalan and R. E. Amritkar, "Self-organized and driven phase
+synchronization in coupled map scale free networks,"
+<a href="http://arxiv.org/abs/nlin.AO/0201051">nlin.AO/0201051</a>
+	<li>Henrik Jeldtot Jensen, "Emergence of Network Structure in Models of
+Collective Evolution and Evolutionary
+Dynamics", <a href="http://arxiv.org/abs/0709.2009">arxiv:0709.2009</a>
+	<li>J&uuml;rgen Jost and M. P. Joy, "Evolving networks with distance
+preferences," <a
+href="http://arxiv.org/abs/cond-mat/0202343">cond-mat/0202343</a>
+	<li>Alon Keinan, Ben Sandbank, Claus C. Hilgetag, Isaac Meilijson and
+Eytan Ruppin, "Fair Attribution of Functional Contribution in Artificial and
+Biological Networks", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/9/1887"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1887--1915</a>
+	<li>Susan Khor, "Concurrency and Network Disassortativity",
+<a href="https://doi.org/10.1162/artl_a_00001"><cite>Artificial Life</cite> <strong>16</strong> (2010): 225--232</a>
+	<li>Beom Jun Kim, "Performance of networks of artificial neurons: The
+role of clustering",
+<a href="http://arxiv.org/abs/q-bio.NC/0402045">q-bio.NC/0402045</a>
+	<li>Beom Jun Kim, Ala Trusina, Petter Holme, Petter Minnhagen, Jean
+S. Chung, and M. Y. Choi, "Dynamic instabilities induced by asymmetric
+influence: Prisoners' dilemma game on small-world networks,"
+<a href="http://arxiv.org/abs/cond-mat/0206533">cond-mat/0206533</a>
+	<li>Beom Jun Kim, Chang No Yoon, Seung Kee Han, and Hawoong Jeong,
+"Path finding strategies in scale-free networks,"
+<a href="http://arxiv.org/abs/cond-mat/0111232">cond-mat/0111232</a>
+	<li>J. Kim, P. L. Krapivsky, B. Kahng and Sidney Redner, "Evolving
+Protein Interaction Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0203167">cond-mat/0203167</a>
+	<li>Osame Kinouchi, A. S. Martinez, G. F. Lima, G. M. Lourenco,
+S. Risau-Gusman, "Deterministic walks in random networks: an application to
+thesaurus graphs,"
+<a href="http://arxiv.org/abs/cond-mat/0110217">cond-mat/0110217</a>
+	<li>P. L. Krapivsky and Sidney Redner, "Finiteness and Fluctuations in
+Growing Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0207107">cond-mat/0207107</a>
+	<li>P. L. Krapivsky, Sidney Redner, and F. Leyvraz, "Connectivity of
+Growing Random Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0005139">cond-mat/0005139</a>
+	<li>Andre Krzywicki, "Defining statistical ensembles of random
+graphs," <a href="http://arxiv.org/abs/cond-mat/0110574">cond-mat/0110574</a>
+	<li>Marcelo Kuperman and Damian Zanette, "Stochastic resonance in a
+model of opinion formation on small-world networks,"
+<a href="http://arxiv.org/abs/cond-mat/0111289">cond-mat/0111289</a> [<em>Of
+course</em> social psychology has to be just like the Ising model; how else
+could physicists study it?]
+	<li>Maciej Kurant and Patrick Thiran, "Layered Complex
+Networks", <a href="http://arxiv.org/abs/physics/0510194">physics/0510194</a>
+	<li>D.-S. Lee, K.-I. Goh, B. Kahng and D. Kim, "Sandpile avalanche
+dynamics on scale-free networks", <a
+href="http://arxiv.org/abs/cond-mat/0401531">cond-mat/0401531</a>
+	<li>E. A. Leicht, Petter Holme, and M. E. J. Newman, "Vertex similarity
+in
+networks", <a href="http://arxiv.org/abs/physics/0510143">physics/0510143</a>
+	<li>Chunguang Li, Philip K. Maini, "An evolving network model with
+community
+structure", <a href="http://arxiv.org/abs/physics/0510239">physics/0510239</a>, <cite>Journal
+of Physics A: Mathematical and General</cite> <strong>38</strong> (2005):
+9741--9749
+	<li>Lun Li, David Alderson, Reiko Tanaka, John C. Doyle and Walter
+Willinger, "Towards a Theory of Scale-Free Graphs: Definition, Properties, and
+Implications", <a
+href="http://arxiv.org/abs/cond-mat/0501169">cond-mat/0501169</a> ["Although
+the ``scale-free'' literature is large and growing, it gives neither a precise
+definition of scale-free graphs nor rigorous proofs of many of their claimed
+properties. In fact, it is easily shown that the existing theory has many
+inherent contradictions and verifiably false claims."  Ouch.]
+	<li>Susanna C. Manrubia, Jordi Delgado, and Bartolo Luque, "Small-world
+behavior in a system of mobile elements,"
+<a href="http://arxiv.org/abs/cond-mat/0102069">cond-mat/0102069</a>
+	<li>Sergei Maslov and Kim Sneppen
+		<ul>
+		<li>"Pattern Detection in Complex Networks: Correlation Profile
+of the Internet,"
+<a href="http://arxiv.org/abs/cond-mat/0205379">cond-mat/0205379</a>
+[Physicists rediscover bootstrap testing]
+		<li>"Specificity and stability in topology of protein
+networks,"
+<a href="http://arxiv.org/abs/cond-mat/0205380">cond-mat/0205380</a>
+		</ul>
+	<li>Vincent Marceau, Pierre-Andr&eacute; No&euml;l, Laurent H&eacute;bert-Dufresne, Antoine Allard, Louis J. Dub&eacute;, "Adaptive networks: coevolution of disease and topology", <a href="http://arxiv.org/abs/1005.1299">arxiv:1005.1299</a>
+	<li>Carsten Marr, Marc-Thorsten Huett, "Outer-totalistic cellular automata on graphs", <cite>Physics Letters A</cite> <strong>373</strong> (2008):
+546--549, <a href="http://arxiv.org/abs/0812.2408">arxiv:0812.2408</a>
+	<li>Raoul-Martin Memmesheimer and Marc Timme, "Designing Complex
+Networks", <a href="http://arxiv.org/abs/q-bio.NC/0606041">q-bio.NC/0606041</a>
+[i.e., designing networks of stylized neurons to spike in a given periodic
+pattern.  Well, it's a start...]
+	<li>Ron Milo, Shalev Itzkovitz, Nadav Kashtan, Reuven Levitt, Shai
+Shen-Orr, Inbal Ayzenshtat, Michal Sheffer and Uri Alon, "Superfamilies of
+Evolved and Designed Networks", <a
+href="https://doi.org/10.1126/science.1089167"><citE>Science</cite> <strong>303</strong>
+(2004): 1538--1542</a>
+	<li>Andre A. Moreira, Jose S. Andrade, Hans J. Herrmann, Joseph O. Indekeu, "How to make a fragile network robust and vice versa",
+<cite>Physical Review Letters</cite> <strong>102</strong> (2009): 018701,
+<a href="http://arxiv.org/abs/0812.3591">arxiv:0812.3591</a>
+	<li>Stefano Mossa, Marc Barthelemy, H. Eugene Stanley, and Luis
+A. Nunes Amaral, "Truncation of power law behavior in `scale-free' network
+models due to information filtering,"
+<a href="http://arxiv.org/abs/cond-mat/0201421">cond-mat/0201421</a>
+	<li>Adilson E. Motter, "Cascade control in complex networks", <a
+href="http://arxiv.org/abs/cond-mat/0401074">cond-mat/0401074</a>
+	<li>Adilson E. Motter, Alessandro P. S. de Moura, Ying-Cheng Lai, and
+Partha Dasgupta, "Topology of the conceptual network of language,"
+<a href="http://arxiv.org/abs/cond-mat/0206530">cond-mat/0206530</a> =
+<cite>Physical Review E</cite> <strong>65</strong> (2002): 065102(R)
+	<li>J. C. Nacher, T. Yamada, S. Goto, M. Kanehisa and T. Akutsu, "Two
+complementary representations of a scale-free network", <a
+href="http://arxiv.org/abs/physics/0402072">physics/0402072</a>
+	<li>M. E. J. Newman, I. Jensen and R. M. Ziff, "Percolation and
+epidemics in a two-dimensional small world,"
+<a href="http://arxiv.org/abs/cond-mat/0108542">cond-mat/0108542</a>
+	<li>Emi M. Nomura, Caterina Gratton, Renee M. Visser, Andrew
+Kayser, Fernando Perez and Mark D'Esposito, "Double dissociation of two cognitive control networks in patients with focal brain lesions", <a href="https://doi.org/10.1073/pnas.1002431107"><citE>Proceedings of the National Academy of Sciences</cite> (USA)
+<strong>107</strong> (2010): 121017--12022</a> [Supposedly involved
+"graph-theory properties"]
+	<li>Jukka-Pekka Onnela, Jari Saramaki, Janos Kertesz, and Kimmo Kaski,
+"Intensity and coherence of motifs in weighted complex networks",
+<a href="https://doi.org/10.1103/PhysRevE.71.065103"><cite>Physical Review
+E</cite> <strong>71</strong> (2005): 065103(R)</a>
+	<li>R. N. Onody and P. A. de Castro, "Nonlinear Barab&aacute;si-Albert
+Network", <a href="http://arxiv.org/abs/cond-mat/0402315">cond-mat/0402315</a>
+	<li>Pekka Orponen and Satu Elisa Schaeffer, "Efficient Algorithms for
+Sampling and Clustering of Large Nonuniform Networks", <a
+href="http://arxiv.org/abs/cond-mat/0406048">cond-mat/0406048</a>
+	<li>Juyong Park and M. E. J. Newman, "The origin of degree correlations
+in the Internet and other networks," <a
+href="http://arxiv.org/abs/cond-mat/0303327">cond-mat/0303327</a>
+	<li>Victor M. Preciado, Michael Zargham, Chinwendu Enyioha, Ali Jadbabaie, George Pappas, "Optimal Vaccine Allocation to Control Epidemic Outbreaks in Arbitrary Networks", <a href="http://arxiv.org/abs/1303.3984">arxiv:1303.3984</a>
+	<li>Natasa Przulj, Derek G. Corneil and Igor Jurisica, "Modeling
+Interactome: Scale-free or Geometric", <a
+href="http://arxiv.org/abs/q-bio.MN/0404017">q-bio.MN/0404017</a>
+	<li>Amit Puniyani and Rajan Lukose, "Growing random networks under
+constraints,"
+<a href="http://arxiv.org/abs/cond-mat/0107391">cond-mat/0107391</a>
+	<li>Filippo Radicchi, Alain Barrat, Santo Fortunato, Jose J. Ramasco, "Renormalization flows in complex networks", <cite>Physical Review E</cite>
+<strong>79</strong> (2009): 026104, <a href="http://arxiv.org/abs/0811.2761">arxiv:0811.2761</a>
+	<li>Abolfazl Ramzanpour and V. Karimipour, "Simple models of small
+world networks with directed links,"
+<a href="http://arxiv.org/abs/cond-mat/0205244">cond-mat/0205244</a>
+	<li>Charles Rathkopf, "Network representation and complex systems",
+<a href="https://doi.org/10.1007/s11229-015-0726-0"><cite>Synthese</cite> <strong>195</strong> (2018): 55--78</a> [Color me skeptical of at least the first of the two main theses set forth in the abstract...]
+	<li>Erzsebet Ravasz and Albert-L&aacute;szl&oacute; Barab&aacute;si, "Hierarchical
+organization in complex networks,"
+<a href="http://arxiv.org/abs/cond-mat/0206130">cond-mat/0206130</a> =
+<cite>Physical Review E</cite> <strong>67</strong> (2003): 026112
+	<li>Hermann Riecke, Alex Roxin, Santiago Madruga and Sara A.  Solla,
+"Multiple attractors, long chaotic transients, and failure in small-world
+networks of excitable
+neurons", <a href="https://doi.org/10.1063/1.2743611"><cite>Chaos</cite>
+<strong>17</strong> (2007): 026110</a>
+	<li>Olivier Rivoire and Julien Barr&eacute; "Exactly solvable models of
+adaptive
+networks", <a href="http://arxiv.org/abs/cond-mat/0606754">cond-mat/0606754</a>
+["A satisfiability (SAT-UNSAT) transition takes place for many optimization
+problems when the number of constraints, graphically represented by links
+between variables nodes, is brought above some threshold. If the network of
+constraints is allowed to adapt by redistributing its links, the SAT-UNSAT
+transition may be delayed and preceded by an intermediate phase where the
+structure self-organizes to satisfy the constraints."  Which means what, for
+the original logic problem?  I should read the paper to see...]
+	<li>Tim Rogers, "Maximum-entropy moment-closure for stochastic systems on networks", <a href="https://doi.org/10.1088/1742-5468/2011/05/P05007"><cite>Journal of Statistical Mechanics</cite> (2011): P05007</a>, <a href="http://arxiv.org/abs/1103.4980">arxiv:1103.4980</a>
+	<li>Hernan Rozenfeld and Daniel ben-Avraham, "Designer Nets from Local
+Strategies", <a
+href="http://arxiv.org/abs/cond-mat/0401196">cond-mat/0401196</a>
+	<li>Hernan D. Rozenfeld, Joseph E. Kirk, Erik M. Bollt and Daniel
+ben-Avraham, "Statistics of Cycles: How Loopy is your Network?", <a
+href="http://arxiv.org/abs/cond-mat/0403536">cond-mat/0403536</a>
+	<li>Manoj Pratim Samanta and Shoudan Liang, "Redundancies in
+Large-scale Protein Interaction Networks," <a
+href="http://arxiv.org/abs/physics/0303027">physics/0303027</a>
+	<li>Alejandro D. Sanchez, Juan M. Lopez and Miguel A. Rodriguez,
+"Nonequilibrium Phase Transitions in Directed Small-World Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0110500">cond-mat/0110500</a>
+	<li>Leonard M. Sander, C. P. Warren and I. M. Sokolov, "Epidemics
+disorder, and percolation," <a
+href="http://arxiv.org/abs/cond-mat/0301394">cond-mat/0301394</a>
+	<li>Nima Sarshar and Vwani Roychowdhury, "Scale-Free and Stable
+Structures in Complex <em>Ad hoc</em> Networks," <a
+href="http://arxiv.org/abs/cond-mat/0303041">cond-mat/0303041</a>
+	<li>N. Schwartz, R. Cohen, D. ben-Avraham, A.-L. Barab&aacute;si and S.
+Havlin, "Percolation in Directed Scale-Free Networks,"
+<a href="http://arxiv.org/abs/cond-mat/0204523">cond-mat/0204523</a>
+	<li>Philip Seliger, Stephen C. Young, and Lev S. Tsimring, "Plasticity
+and learning in a network of coupled phase oscillators,"
+<a href="http://arxiv.org/abs/nlin.AO/0110044">nlin.AO/0110044</a>
+	<li>M. Angeles Serrano and Marian Boguna
+		<ul>
+		<li>"Topology of the World Trade
+Web," <a href="http://arxiv.org/abs/cond-mat/0301015">cond-mat/0301015</a>
+		<li>"Clustering in complex networks. I. General formalism",
+<a href="http://arxiv.org/abs/cond-mat/0608336">cond-mat/0608336</a>
+		<li>"Clustering in complex networks. II. Percolation
+properties", <a
+href="http://arxiv.org/abs/cond-mat/0608337">cond-mat/0608337</a>
+		</ul>
+	<li>M. Angeles Serrano, Dmitri Krioukov and Marian Boguna,
+"Self-Similarity of Complex Networks and Hidden Metric
+Spaces", <a
+href="https://doi.org/10.1103/PhysRevLett.100.078701"><cite>Physical Review
+Letters</cite> <strong>100</strong> (2008): 078701</a>
+	<li>Dinghua Shi, Qinguha Chen and Liming Liu, "A Markov Chain-Based
+Numerical Method for Calculating Network Degree Distributions", <a
+href="http://arxiv.org/abs/math-ph/0409080">math-ph/0409080</a>
+	<li>Julian Sienkiewicz, Piotr Fronczak, and Janusz A. Holyst,
+"Log-periodic oscillations due to discrete effects in complex
+networks", <a href="http://arxiv.org/abs/cond-mat/0608273">cond-mat/0608273</a>
+	<li>Tiago Simas, Luis M. Rocha, "Stochastic model for scale-free networks with cutoffs", <a href="http://arxiv.org/abs/0901.0159">arxiv:0901.0159</a>
+	<li>Ingve Simonsen, Kasper Astrup Eriksen, Sergei Maslov and Kim
+Sneppen, "Diffusion on Complex Networks : A way to probe their large scale
+topological structures",
+<a href="http://arxiv.org/abs/cond-mat/0312476">cond-mat/0312476</a>
+= <cite>Physica A</cite> <strong>336</strong> (2004): 163--173
+	<li>Sitabhra Sinha and Sudeshna Sinha, "Evidence of universality for
+the May-Wigner stability theorem for random  networks with local dynamics",
+<a href="http://arxiv.org/abs/nlin.AO/0402002">nlin.AO/0402002</a>
+	<li>Arne Skjeltorp and Alexander Belushkin (eds.), <cite>Dynamics of
+Complex Interconnected Systems: Networks and Bioprocesses</cite>
+	<li>David M. D. Smith, Chiu Fan Lee and Neil F. Johnson, "Realistic
+network growth using only local information: From random to scale-free and
+beyond", <a href="http://arxiv.org/abs/cond-mat/0608733">cond-mat/0608733</a>
+	<li>Sara Nadiv Soffer and Alexei Vazquez, "Network clustering
+coefficient without degree-correlation biases", <a
+href="https://doi.org/10.1103/PhysRevE.71.057101"><cite>Physical Review
+E</cite> <strong>71</strong> (2005): 057101</a> ["The clustering coefficient
+quantifies how well connected are the neighbors of a vertex in a graph. In real
+networks it decreases with the vertex degree, which has been taken as a
+signature of the network hierarchical structure. Here we show that this
+signature of hierarchical structure is a consequence of degree-correlation
+biases in the clustering coefficient definition. We introduce a definition in
+which the degree-correlation biases are filtered out, and provide evidence that
+in real networks the clustering coefficient is constant or decays
+logarithmically with vertex degree."]
+	<li>Olaf Sporns, <cite><a href="http://mitpress.mit.edu/978-0-262-01469-4">Networks of the Brain</a></cite>
+	<li>Russell K. Standish, "Complexity of Networks (reprise)", <a href="http://arxiv.org/abs/0911.3482">arxiv:0911.3482</a>
+	<li>Dietrich Stauffer and Amnon Aharony, "Efficient Hopfield pattern
+recognition on a scale-free neural network," <a
+href="http://arxiv.org/abs/cond-mat/0212601">cond-mat/0212601</a>
+	<li>Hrvoje Stefancic and Vinko Zlatic, "Preferential attachment
+with information filtering: node degree probability distribution properties",
+<a href="http://arxiv.org/abs/cond-mat/0404495">cond-mat/0404495</a>
+	<li>Clara Stegehuis, Bert Zwart, "Large deviations for triangles in scale-free random graphs", <a href="http://arxiv.org/abs/2303.09198">arxiv:2303.09198</a>
+	<li>Gyorgy Szabo and Gabor Fath, "Evolutionary games on graphs",
+<a href="http://arxiv.org/abs/cond-mat/0607344">cond-mat/0607344</a>
+	<li>Gergely J Szollosi, Imre Derenyi, "Hierarchical meanfield theory of
+evolutionary games on structured
+populations", <a href="http://arxiv.org/abs/0704.0357">arxiv:0704.0357</a>
+	<li>Kazuhiro Takemoto and Chikoo Oosawa, "Evolving networks by
+merging cliques", <a href="http://link.aps.org/doi/10.1103/PhysRevE.72.046116"><cite>Physical Review E</cite> <strong>72</strong>
+(2005): 046116</a>
+	<li>Makoto Uchida and Susumu Shirayama, "Effect of initial conditions
+on Glauber dynamics in complex
+networks", <a href="http://arxiv.org/abs/cond-mat/0702482">cond-mat/0702482</a>
+	<li>S. Valverde, R. Ferrer i Cancho and R. V. Sole, "Scale-free
+Networks from Optimal Design,"
+<a href="http://arxiv.org/abs/cond-mat/0204344">cond-mat/0204344</a>
+	<li>J. van den Berg, Geoffrey R. Grimmett and Rinaldo B. Schinazi,
+"Dependent Random Graphs and Spatial Epidemics", <a
+href="http://projecteuclid.org/euclid.aoap/1028903529"><cite>Annals of Applied
+Probability</cite> <strong>8</strong> (1998): 317--336</a>
+	<li>Alexei Vazquez and Albert-L&aacute;szl&oacute; Barab&aacute;si, "The inhomogeneous
+evolution of subgraphs and cycles in complex networks", <a
+href="http://arxiv.org/abs/cond-mat/0501399">cond-mat/0501399</a>
+	<li>Alexei Vazquez and Martin Weigt, "Computational complexity arising
+from degree correlations in networks,"
+<a href="http://arxiv.org/abs/cond-mat/0207035">cond-mat/0207035</a>
+	<li>R. Vilela Mendes, "Network Dependence of Strong Reciprocity",
+<a href="https://doi.org/10.1142/S0219525904000226"><cite>Advances in Complex
+Systems</cite> <strong>7</strong> (2004): 357--368</a>
+	<li>Andreas Wagner, "How the global structure of protein interaction
+networks evolves,"
+<a href="http://arxiv.org/abs/cond-mat/0207043">cond-mat/0207043</a>
+	<li>C. P. Warren, Leonard M. Sander and I. M. Sokolov, "Geography in a
+Scale-Free Network Model,"
+<a href="http://arxiv.org/abs/cond-mat/0207324">cond-mat/0207324</a>
+	<li>Martin Weigt, "Dynamics of heuristic optimization algorithms on
+random graphs,"
+<a href="http://arxiv.org/abs/cond-mat/0203281">cond-mat/0203281</a>
+	<li>Chris Wiggins and Ilya Nemenman, "Process Pathway Inference via
+Time Series Analysis,"
+<a href="http://arxiv.org/abs/physics/0206031">physics/0206031</a>
+	<li>Walter Willinger et al., "Scaling Phenomena in the Internet:
+Critically Examining Criticality", <cite>Proceedings of the National
+Academy of Sciences</cite> <strong>99</strong> (2002): 2673--2580
+	<li>An-Cai Wu, Xin-Jian Xu, and Ying-Hai Wang, "Excitable
+Greenberg-Hastings cellular automaton model on scale-free
+networks", <a
+href="https://doi.org/10.1103/PhysRevE.75.032901"></cite>Physical Review
+E</cite> <strong>75</strong> (2007): 032901</a>
+	<li>Ramon Xulvi-Brunet and I. M. Sokolov, "Evolving networks with
+disadvantaged long-range connections,"
+<a href="http://arxiv.org/abs/cond-mat/0205136">cond-mat/0205136</a>
+	<li>Jie Zhang, Changsong Zhou, Xiaoke Xu and Michael Small, "Mapping
+from Architeture to Dynamics: A Unified View of Dynamical Processes on
+Networks", <a href="http://arxiv.org/abs/0908.2248">arxiv:0908.2248</a> [From a
+quick scan, vastly less general and ambitious than the title or even the
+abstract promises; but worth looking at more closely.]
+	<li>Chaopin Zhu, Anthony Kuh, Juan Wang and Philippe De Wilde,
+"Analysis of an evolving email
+network", <a href="https://doi.org/10.1103/PhysRevE.74.046109"><cite>Physical
+Review E</cite> <strong>74</strong> (2006): 046109</a>
+	<li>Alexander Zumdieck, Marc Timme, Theo Geisel and Fred Wolf, "Long
+Chaotic Transients in Complex Networks", <a
+href="http://arxiv.org/abs/cond-mat/0401038">cond-mat/0401038</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/complex-networks.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/complex-networks.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

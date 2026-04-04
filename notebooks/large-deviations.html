@@ -1,0 +1,587 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Large Deviations</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Large Deviations</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 28 Jan 2026 12:40</i>
+<br><i><a href="faq.html#5.4">First version</a>: Before 5 November 2005</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\]
+
+
+<P>The limit theorems of <a href="probability.html">probability</a> theory ---
+the weak and strong laws of large numbers, the central limit theorem, etc. ---
+basically say that averages taken over large samples (of well-behaved
+independent, identically distributed random variables) converge on expectation
+values.  (The strong law of large numbers asserts almost-sure convergence, the
+central limit theorem asserts a kind of convergence in distribution, etc.)
+These results say little or nothing about the <em>rate</em> of convergence,
+however, which is often important for many applications of probability theory,
+e.g., <a href="stat-mech.html">statistical mechanics</a>.  One way to address
+this is the theory of large deviations.  (The terminology that follows goes back
+to Varadhan and collaborators in the 1970s.)
+
+<P>Let me say things sloppily first, so the idea comes through, and then more
+precisely, so people who know the subject won't get too upset.  Suppose \( X \)
+is a random variable with expected value \( \Expect{X} \), and we consider \(
+S_n \equiv \frac{1}{n}\sum_{i=1}^{n}{X_i} \), the sample mean of \( n \)
+independent, identically-distributed draws of \( X \).  \( S_n \) <strong>obeys
+a large deviations principle</strong> if there is a non-negative function \( r
+\), the <strong>rate function</strong>, such that
+
+\[
+\Prob{\left(\left| \Expect{X} - S_n \right| \geq \epsilon\right)}
+\rightarrow e^{-nr(\epsilon)} ~.
+\]
+
+(The rate function has to obey some sensible but technical continuity
+conditions.)  This is a <em>large</em> deviation result, because the difference
+between the empirical mean and the expectation is remaining constant as \( n \)
+grows --- there has to be a larger and large conspiracy, as it were, among the
+samples to keep deviating from the expectation in the same way.  Now, one
+reason what I've stated isn't really enough to satisfy a mathematician is that
+the right-hand side converges on zero, so the functional form of the
+probability could be anything which also converges on zero and that'd be
+satisfied, while we want to pick out <em>exponential</em> convergence.  The
+usual way is to look at the limiting decay rate of the probability.  Also, we
+want the probability that the difference between the empirical mean and the
+expectation falls into any arbitrary set.  So one usually sees the LDP asserted
+in some form like, for any reasonable set \( A \),
+
+\[
+\lim_{n\rightarrow\infty}{-\frac{1}{n}\log{ \Prob{ \left|
+\Expect{X} - S_n \right| \in A}}} = \inf_{x\in A}{r(x)} ~.
+\]
+
+<br>(Actually, to be <em>completely</em> honest, I really shouldn't be assuming
+that there is a limit to those probabilities.  Instead I should connect the lim
+inf of that expression to the infimum of the rate function over the interior of
+\( A \), and the lim sup to the infimum of the rate function over the closure of
+\( A \).)
+
+<P>Similar large deviation principles can be stated for the empirical
+distribution of single values, the empirical distribution of pairs of
+successive values, the empirical distribution of longer sample paths,
+functionals of sample paths, etc., rather than just the empirical mean.  There
+are tricks for relating LDPs on higher-level objects, like the empirical
+distribution over trajectories, to LDPs on lower-level objects, like empirical
+means.  (These go under names like "the contraction principle".)
+
+<P>Since <a href="ergodic-theory.html">ergodic theory</a> extends the
+probabilistic limit laws to <a href="stochastic-processes.html">stochastic
+processes</a>, rather than just sequences of independent variables, it
+shouldn't be surprising that large deviation principles also hold for some
+stochastic processes.  I am particularly interested in LDPs
+for <a href="markov.html">Markov</a> processes, and their applications.  There
+are further important connections
+to <a href="information-theory.html">information theory</a>, since in an awful
+lot of situations, the large deviations rate function is the Kullback-Leibler
+divergence, a.k.a. the relative entropy.
+
+<P>Closely related, but strictly speaking distinct topics:
+<ul>
+<li>Finite-sample <a href="deviation-inequalities.html">deviation inequalities</a>, such as the Bernstein, Chernoff and Hoeffding inequalities, which bound the probability of averages departing by more than a certain amount from expectation values at given finite sample sizes \( n \);
+<li><a href="concentration-of-measure.html">Concentration of measure</a>,
+roughly speaking finite-\( n \) upper bounds on deviation probabilities holding <em>uniformly</em> over
+large classes of functions.  In contrast, large deviations principles
+give <em>matching</em> upper and lower bounds, but only for the exponential rate, and only asymptotically as \( n \rightarrow \infty \).
+</ul>
+
+<ul>See also:
+	<li><a href="bad-combinatorial-large-deviations-arguments.html">Some Bad (Heuristic) Combinatorial Large Deviations Arguments</a>
+	<li><a href="calculus-of-variations-and-optimal-control.html">Calculus of Variations and Optimal Control Theory</a>
+	<li><a href="convergence-of-stochastic-processes.html">Convergence of Stochastic Processes</a>
+	<li><a href="cumulants.html">Cumulants, and Cumulant Generating Functions</a>
+	<li><a href="empirical-likelihood.html">Empirical Likelihood</a>
+	<li><a href="exponential-families.html">Exponential Families of Probability Measures</a>
+	<li><a href="information-theory-and-statistics.html">Information Theory, Large Deviations, and Statistics</a>
+	<li><a href="laplace-approximation.html">Laplace Approximation</a>
+	<li><a href="max-ent.html">Maximum entropy</a>
+	<li><a href="random-matrix-theory.html">Random Matrix Theory</a>
+	</ul>
+
+
+
+
+<ul>Recommended, big picture:
+	<li>James Bucklew, <cite>Large Deviation Techniques in Decision,
+Simulation, and Estimation</cite>
+	<li>Thomas Cover and Joy Thomas, <cite>Elements of Information
+Theory</cite> [Very nice chapter on large deviations for IID sequences]
+	<li>Amir Dembo and Ofer Zeitouni, <cite><a href="http://bactra.org/weblog/algae-2006-05.html#dembo-zeitouni">Large Deviations Techniques and
+Applications</a></cite>
+	<li>Frank den Hollander, <cite><a href="http://bactra.org/weblog/algae-2006-05.html#den-hollander">Large Deviations</a></cite> [My favorite introductory text]
+	<li>Richard S. Ellis
+		<ul>
+		<li>"The Theory of Large Deviations: from Boltzmann's 1877
+Calculation to Equilibrium Macrostates in 2D Turbulence", <cite>Physica
+D</cite> <strong>133</strong> (1999): 106--136
+		<li><cite><a href="http://bactra.org/weblog/algae-2006-05.html#ellis-on-entropy">Entropy, Large Deviations, and Statistical Mechanics</a></cite>
+		</ul>
+	<li>M. I. Friedlin and A. D. Wentzell, <cite>Random Perturbations of
+Dynamical Systems</cite>
+	<li>Hugo Touchette, "The Large Deviations Approach to Statistical
+Mechanics", <a href="https://doi.org/10.1016/j.physrep.2009.05.002"><cite>Physics Reports</cite> <strong>478</strong> (2009): 1--69</a>, <a href="http://arxiv.org/abs/0804.0327">arxiv:0804.0327</a>
+	<li>S. R. S. Varadhan, "Large
+Deviations", <a href="https://doi.org/10.1214/07-AOP348"><cite>Annals of
+Probability</cite> <strong>36</strong> (2008): 397--419</a>, <a href="http://arxiv.org/abs/0804.2330">arxiv:0804.2330</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>F. Altarelli, A. Braunstein, L. Dall'Asta, and R. Zecchina, "Large deviations of cascade processes on graphs", <a href="https://doi.org/10.1103/PhysRevE.87.062115"><cite>Physical Review E</cite> <strong>87</strong> (2013): 062115</a>, <a href="http://arxiv.org/abs/1305.5745">arxiv:1305.5745</a> [<a href="social-contagion.html#altarelli">Comments</a>]
+	<li>Michael Assaf and Baruch Meerson, "WKB theory of large deviations in stochastic populations", <a href="https://doi.org/10.1088/1751-8121/aa669a"><cite>Journal of Physics A: Mathematical and Theoretical</cite> <strong>50</strong> (2017): 263001</a>, <a href="http://arxiv.org/abs/1612.01470">arxiv:1612.01470</a>
+	<li>R. R. Bahadur, <cite><a href="algae-2006-11.html#bahadur">Some Limit Theorems in Statistics</a></cite>
+	<li>Julien Barr&eacute;, Freddy Bouchet, <a
+href="http://perso.ens-lyon.fr/thierry.dauxois/">Thierry Dauxois</a> and
+Stefano Ruffo, "Large deviation techniques applied to systems with long-range
+interactions", <a
+href="http://arxiv.org/abs/cond-mat/0406358">cond-mat/0406358</a> = <a
+href="https://doi.org/10.1007/s10955-005-3768-8"><cite>Journal of Statistics
+Physics</cite> <strong>119</strong> (2005): 677--713</a>
+	<li>Michel Bena&iuml;n and J&ouml;rgen W. Weibull, "Deterministic
+Approximation of Stochastic Evolution in Games", <cite>Econometrica</cite>
+<strong>71</strong> (2003): 879--903 [<a href="http://www.jstor.org/pss/1555525">JSTOR</a>]
+	<li>Daniel Berend, Peter Harremo&euml;s, Aryeh Kontorovich, "Minimum KL-divergence on complements of L1 balls", <a href="http://arxiv.org/abs/1206.6544">arxiv:1206.6544</a>
+	<li>Christian Borgs, Jennifer Chayes and David Gamarnik, "Convergent
+sequences of sparse graphs: A large deviations
+approach", <a href="http://arxiv.org/abs/1302.4615">arxiv:1302.4615</a> [See
+under <a href="graph-limits.html">graph limits</a>]
+	<li>Amarjit Budhiraja and Paul Dupuis, <a href="https://doi.org/10.1007/978-1-4939-9579-0"><cite>Analysis and Approximation of Rare Events: Representations and Weak Convergence Methods</cite>
+	<li>Arijit Chakrabarty,  "Effect of truncation on large deviations for heavy-tailed random vectors", <a href="http://arxiv.org/abs/1107.2476">arxiv:1107.2476</a>
+	<li>Sourav Chatterjee and S. R. S. Varadhan, "The large deviation principle for the Erdos-Renyi random graph", <a href="http://arxiv.org/abs/1008.1946">arxiv:1008.1946</a> [See under <a href="graph-limits.html">Graph Limits</a>]
+	<li>J.-R. Chazottes and D. Gabrielli, "Large deviations for empirical
+entropies of Gibbsian sources", <a
+href="http://arxiv.org/abs/math.PR/0406083">math.PR/0406083</a> = <a
+href="https://doi.org/10.1088/0951-7715/18/6/007"><cite>Nonlinearity</cite>
+<strong>18</strong> (2005): 2545--2563</a> [This is a very cool result which
+shows that block entropies, and entropy rates estimated from those blocks, obey
+the large deviation principle even as one lets the length of the blocks grow
+with the amount of data, provided the block-length doesn't grow too quickly
+(only logarithmically).  I wish I could write papers like this.]
+	<li>W. De Roeck, Christian Maes and Karel Netocny, "H-Theorems from
+Autonomous Equations", <a
+href="http://arxiv.org/abs/cond-mat/0508089">cond-mat/0508089</a> [this
+basically derives the H-theorem of statistical mechanics as a large deviations
+result, assuming a certain reasonable Markovian form for the macroscopic
+dynamics.  In fact, <a href="http://arxiv.org/abs/cond-mat/0303625">we</a> have a separate argument that you <em>don't</em> have
+that Markovian form, you're just not trying hard enough...]
+	<li>Paul Dupuis, "Large Deviations Analysis of Some Recursive
+Algorithms with State-Dependent Noise", <a href="https://10.1214/aop/1176991581"><cite>Annals of Probability</cite> <strong>16</strong> (1988): 1509--1536</a>
+	<LI>Paul Dupuis and Richard S. Ellis, <cite> <a href="http://bactra.org/weblog/algae-2020-07.html#weak-conv-ld">A Weak Convergence Approach to the Theory of Large Deviations</a></cite>
+	<li>Gregory L. Eyink
+		<ul>
+		<li>"Action principle in nonequilbrium statistical
+dynamics," <citE>Physical Review E</cite> <strong>54</strong> (1996):
+3419--3435 [Least action as a consequence of Markovian LDP]
+		<li>"A Variational Formulation of Optimal Nonlinear
+Estimation," <a href="http://arxiv.org/abs/physics/0011049">physics/0011049</a>
+[Nice connections between optimal state estimation (assuming a known form for
+the underlying stochastic process), nonequilibrium statistical mechanics, and
+large deviations theory, leading to tractable-looking numerical schemes for
+estimation.]
+		</ul>
+	<li>Jin Feng and Thomas G. Kurtz, <cite><a href="http://bactra.org/weblog/algae-2015-01.html#feng-kurtz">Large Deviations for Stochastic
+Processes</a></cite>
+	<li>Vera Melinda Galfi, Valerio Lucarini, Francesco Ragone, Jeroen Wouters, "Applications of large deviation theory in geophysical fluid dynamics and climate science",
+<a href="https://doi.org/10.1007/s40766-021-00020-z"><cite>La Rivista del Nuovo Cimento</cite> <strong>44</strong> (2021): 291--363</a>,  <a href="http://arxiv.org/abs/2106.13546">arxiv:2106.13546</a> [<a href="http://bactra.org/weblog/1182.html#ldt">Comments</a>]
+	<li>Cristian Giardina, Jorge Kurchan, Vivien Lecomte, Julien Tailleur, "Simulating rare events in dynamical processes",
+<a href="https://doi.org/10.1007/s10955-011-0350-4"><cite>Journal of Statistical Physics</cite> <strong>145</strong> (2011): 787--811</a>,  <a href="http://arxiv.org/abs/1106.4929">arxiv:1106.4929</a>
+	<li>R. L. Kautz
+		<ul>
+		<li>"Activation energy for thermally induced escape from a basin of attraction", <a href="https://doi.org/10.1016/0375-9601(87)90151-4"><cite>Physics Letters A</cite> <strong>125</strong> (1987): 315--319</a>
+		<li>"Thermally induced escape: The principle of minimum available noise energy", <a href="https://doi.org/10.1103/PhysRevA.38.2066"><cite>Physical Review A</cite> <strong>38</strong> (1988): 2066--2080</a>
+		</ul>
+	<li>Vivien Lecomte and Julien Tailleur, "A numerical approach to large
+deviations in continuous
+time", <a href="https://doi.org/10.1088/1742-5468/2007/03/P03004">Journal of
+Statistical Mechanics: Theory and Experiment</cite> <strong>2007</strong>:
+P03004</a>
+	<li>Alberto Montfusco, <cite>Dynamic Coarse-Graining via Large-Deviation Theory</cite> [<a href="https://doi.org/10.3929/ethz-b-000354751">Doctoral thesis, ETH Zurich, 2019</a>]
+	<li>C. M. Newman, J. E. Cohen and C. Kipnis, "Neo-darwinian evolution implies punctuated equilibria", <a href="https://doi.org/10.1038/315400a0"><cite>Nature</cite> <strong>315</strong> (1985): 400--401</a>
+	<li>J.-H. Niemann, S. Winkelmann, S. Wolf,  C. Sch&uuml;tte, "Agent-based modeling: Population limits and large timescales", <a href="https://doi.org/10.1063/5.0031373"><cite>Chaos</cite> <strong>31</strong> (2021): 033140</a>
+	<li>Enzo Olivieri and Maria Eulalia Vares, <cite><a href="algae-2020-07.html#ld-metastab">Large Deviations and
+Metastability</a></cite>
+	<li>Steven Orey and Stephan Peliken, "Large deviations principles for
+stationary processes", <a href="https://doi.org/10.1214/aop/1176991579"><cite>Annals of Probability</cite> <strong>16</strong>
+(1988): 1481--1495</a>
+	<li>Francesco Ragone, Jeroen Wouters and Freddy Bouchet, "Computation of extreme heat waves in climate models using a large deviation algorithm", <a href="https://doi.org/10.1073/pnas.1712645115">Proceedings of the National Academy of Sciences</cite< <strong>115</strong> (2017): 24--29</a>, <a href="http://arxiv.org/abs/1709.03757">arxiv:1709.03757</a>
+	<li>Eric Smith, "Large-deviation principles, stochastic effective
+actions, path entropies, and the structure and meaning of thermodynamic
+descriptions", <a href="http://arxiv.org/abs/1102.3938">arxiv:1102.3938</a>
+	<li>Eric Smith and Supriya Krishnamurthy, "Symmetry and Collective Fluctuations in Evolutionary Games", <a href="http://www.santafe.edu/research/working-papers/abstract/d49ae327d6f56ce1d45bf5f012b13915/">SFI Working Paper 11-03-010</a>
+	<li>Hugo Touchette, "Asymptotic equivalence of probability measures and stochastic processes", <a href="http://arxiv.org/abs/1708.02890">arxiv:1708.02890</a>
+	</ul>
+
+
+<ul>To read, applications to Markov processes:
+	<li>Paul H. Algoet and Brian H. Marcus, "Large Deviation Theorems for
+Empirical Types of Markov Chains Constrained to Thin Sets," <cite>IEEE
+Transactions on Information Theory</cite> <strong>38</strong> (1992): 1276--1291
+	</ul>
+
+<ul>To read, applications to interacting particle systems:
+	<li>Alexei Andreanov, Giulio Biroli, Jean-Philippe Bouchaud, and
+Alexandre Lef&egrave;vre, "Field theories and exact stochastic equations for
+interacting particle
+systems", <a href="https://doi.org/10.1103/PhysRevE.74.030101"><cite>Physical
+Review E</cite> <strong>74</strong> (2006): 030101</a>,
+<a href="http://arxiv.org/abs/cond-mat/0602307">cond-mat/0602307</a>
+	<li>L. Bertini, A. De Sole, D. Gabrielli, G. Jona-Lasinio, C. Landim, "Large deviation approach to non equilibrium processes in stochastic lattice gases", <a href="http://arxiv.org/abs/math/0602557">arxiv:math/0602557</a>
+	<li>Amarjit Budhiraja, Paul Dupuis, Markus Fischer, "Large deviation properties of weakly interacting processes via weak convergence methods", <a href="http://arxiv.org/abs/1009.6030">arxiv:1009.6030</a>
+	<li>Amarjit Budhiraja, Paul Dupuis, Vasileios Maroulas, "Large
+deviations for infinite dimensional stochastic dynamical systems", <cite>Annals
+of Applied Probability</cite> <strong>36</strong> (2008):
+1390--1420, <a href="http://arxiv.org/abs/0808.3631">arxiv:0808.3631</a>
+	</ul>
+
+<ul>To read, applications to dynamical systems and statistical mechanics:
+	<li>Abdelhamid Amroun, "Equilibrium states for smooth maps", <a href="http://arxiv.org/abs/1004.2577">arxiv:1004.2577</a>
+	</ul>
+
+<ul>To read, general theory, including computational methods:
+	<li>David Andrieux, "Equivalence classes for large deviations", <a href="http://arxiv.org/abs/1208.5699">arxiv:1208.5699</a>
+	<li>J. Barral and P. Goncalves, "On the Estimation of the Large Deviations Spectrum", <a href="https://doi.org/10.1007/s10955-011-0296-6"><cite>Journal of Statistical
+Physics</cite> <strong>144</strong> (2011): 1256--1283</a>
+	<li>Patrick Cattiaux and Nathael Gozlan, "Deviations bounds and conditional principles for thin sets", <a href="http://arxiv.org/abs/math/0510257">arxiv:math/0510257</a>
+	<li>Luke Causer, Mari Carmen Bañuls, and Juan P. Garrahan, "Optimal sampling of dynamical large deviations via matrix product states", <a href="https://doi.org/10.1103/PhysRevE.103.062144"><cite>Physical Review E</cite> <strong>103</strong> (2021): 062144</a>
+	<li>Po-Ning Chen, "Generalization of Gartner-Ellis theorem",
+<a href="https://doi.org/10.1109/18.887893"><cite>IEEE Transactions on
+Information Theory</cite> <strong>46</strong> (2000): 2752--2760</a>
+	<li>A. de Acosta, "A general nonconvex large deviation result
+II", <citE>Annals of Probability</cite> <strong>32</strong> (2004): 1873--1901,
+<a href="http://arxiv.org/abs/math.PR/0410101">math.PR/0410101</a>
+	<li>Gr&eacute;goire Ferr&eacute;, "A subexponential version of Cramer's theorem", <a href="http://arxiv.org/abs/2206.05791">arxiv:2206.05791</a>
+	<li>Cristian Giardina, Jorge Kurchan, Luca Peliti, "Direct evaluation
+of large-deviation
+functions", <a href="http://arxiv.org/abs/cond-mat/0511248">cond-mat/0511248</a>
+	<li>Te Sun Han, "An information-spectrum approach to large deviation
+theorems", <a href="http://arxiv.org/abs/cs.IT/0606104">cs.IT/0606104</a>
+	<li>Yuri Kifer, S. R. S. Varadhan, "Nonconventional Large Deviations Theorems", <a href="https://doi.org/10.1007/s00440-013-0481-4"><cite>Probability Theory and Related Fields</cite>
+<strong>158</strong> (2014): 197--224</a>,
+<a href="http://arxiv.org/abs/1206.0156">arxiv:1206.0156</a>
+	<li>Brian R. La Cour, William C. Schieve, "A General Conditional Large Deviation Principle",  <a href="https://doi.org/10.1007/s10955-015-1328-4"><cite>Journal of Statistical Physics</cite> <strong>161</strong> (2015): 123--130</a>, <a href="http://arxiv.org/abs/2104.12024">arxiv:2104.12024</a>
+	<li>Christian L&eacute;onard , "Entropic Projections and Dominating Points", <a href="https://doi.org/10.1051/ps/2009003"><cite>ESAIM: Probability and Statistics</cite> <strong>14</strong> (2010): 343--381</a>, <a href="http://arxiv.org/abs/0711.0206">arxiv:0711.0206</a> ["Generalized entropic projections and dominating points are solutions to convex minimization problems related to conditional laws of large numbers"]
+	<li>David McAllester, "A Statistical Mechanics Approach to Large
+Devations Theorems" [E-print available
+via <a href="http://citeseer.ist.psu.edu/443261.html">CiteSeer</a> ---
+published?]
+	</ul>
+
+<ul>To read, scientific applications:
+	<li>Ellen Baake, Frank den Hollander and Natali Zint, "How T-Cells Use
+Large Deviations to Recognize Foreign
+Antigens", <a href="http://arxiv.org/abs/q-bio.SC/0605016">arxiv:q-bio.SC/0605016</a> [Presumably == the paper of the same title in <a href="https://doi.org/10.1007/s00285-008-0191-1"><cite>Journal of Mathematical Biology</cite> <strong>57</strong> (2008): 841--861</a>, but that orders the authors Zint, Baake and den Hollander.]
+	</ul>
+
+<ul>To read, applications to random graphs and to networks:	
+	<li>Christian Borgs, Jennifer Chayes, Julia Gaudio, Samantha Petti, Subhabrata Sen, "A large deviation principle for block models", <a href="http://arxiv.org/abs/2007.14508">arxiv:2007.14508</a>
+	<li>Hanshuang Chen, Feng Huang, Guofeng Li, Haifeng Zhang, "Large deviation and anomalous fluctuations scaling in degree assortativity on configuration networks", <a href="http://arxiv.org/abs/1907.13330">arxiv:1907.13330</a>
+	<li>Jihyeok Choi and Sunder Sethuraman, "Large deviations for the degree structure in preferential attachment schemes", <a href="https://doi.org/10.1214/12-AAP854"><cite>Annals of Applied Probability</cite> <strong>23</strong> (2013): 722--763</a>
+	<li>Andreas Engel, Remi Monasson and Alexander K. Hartmann, "On Large
+Deviation Properties of Erdos-Renyi Random Graphs", <a
+href="https://doi.org/10.1007/s10955-004-2268-6"><cite>Journal of Statistical
+Physics</cite> <strong>117</strong> (2004): 387--426</a>
+	<li>Jan Grebik, Oleg Pikhurko, "Large deviation principles for graphon sampling", <a href="http://arxiv.org/abs/2311.06531">arxiv:2311.06531</a>
+	<li>Rajat Subhra Hazra, Frank den Hollander, Maarten Markering, "Large deviation principle for the norm of the Laplacian matrix of inhomogeneous Erdos-Renyi random graphs", <a href="http://arxiv.org/abs/2307.02324">arxiv:2307.02324</a>
+	<li>Anatolii A. Puhalskii, "Stochastic processes in random graphs",
+<a href="http://arxiv.org/abs/math.PR/0402183">math.PR/0402183</a>
+	<li>Clara Stegehuis, Bert Zwart, "Large deviations for triangles in scale-free random graphs", <a href="http://arxiv.org/abs/2303.09198">arxiv:2303.09198</a>
+	</ul>
+
+<ul>To read, applications to stochastic differential equations and stochastic integrals:
+	<li>Alberto Chiarini, Markus Fischer, "On large deviations for small noise Ito processes", <a href="https://doi.org/10.1239/aap/1418396246"><cite>Advances in Applied Probability</cite> <strong>46</strong> (2014): 1126--147</a>, <a href="http://arxiv.org/abs/1212.3223">arxiv:1212.3223</a>
+	<li>Peipei Gao, Yong Liu, Yue Sun, Zuohuan Zheng, "Large deviations principle for stationary solutions of stochastic differential equations with multiplicative noise", <a href="http://arxiv.org/abs/2206.02356">arxiv:2206.02356</a>
+	<li>Jorge Garcia, "A Large Deviation Principle for Stochastic
+Integrals",
+<a href="https://doi.org/10.1007/s10959-007-0136-4"><cite>Journal of
+Theoretical Probability</cite>
+<strong>21</strong> (2008): 476--501</a>
+	<li>Alice Guionnet, "Large deviations and stochastic calculus for large
+random matrices", <a
+href="https://doi.org/10.1214/154957804100000033"><cite>Probability
+Surveys</cite> <strong>1</strong> (2004): 72--172</a>
+	<li>Wei Wang, A. J. Roberts and Jinqiao Duan, "Large deviations for
+slow-fast stochastic partial differential
+equations", <a href="http://arxiv.org/abs/1001.4826">arxiv:1001.4826</a>
+	</ul>
+
+<ul>To read, large deviation and quantum mechanics:
+	<li>Igor Bjelakovic, Jean-Dominique Deuschel, Tyll Krueger, Ruedi
+Seiler, Rainer Siegmund-Schultze and Arleta Szkola
+		<ul>
+		<li>"A quantum version of Sanov's
+theorem", <a href="https://doi.org/10.1007/s00220-005-1426-2"><cite>Communications in
+Mathematical Physics</cite> <strong>260</strong> (2005): 659--671</a>, <a href="http://arxiv.org/abs/quant-ph/0412157">quant-ph/0412157</a>
+		<li>"Typical support and Sanov large deviations of correlated
+states", <a href="https://doi.org/10.1007/s00220-008-0440-6"><cite>Communications in
+Mathematical Physics</cite> <strong>279</strong> (2008): 559--584</a>, <a href="http://arxiv.org/abs/math.PR/0703772">math.PR/0703772</a>
+		</ul>
+	<li>K. Netocny and F. Redig, "Large deviations for quantum spin
+systems", <cite>Journal of Statistical Physics</cite> <strong>117</strong> (2004):
+521--547, <a href="http://arxiv.org/abs/math-ph/0404018">math-ph/0404018</a>
+	</ul>
+
+
+
+<ul>To read, not otherwise, or not yet, classified:
+	<li>Matthias Birkner, Andreas Greven and Frank den Hollander,
+"Quenched large deviation principle for words in a letter sequence", <a href="http://arxiv.org/abs/0807.2611">arxiv:0807.2611</a>
+	<li>Adrian A. Budini, "Large deviations of ergodic counting processes: a statistical mechanics approach", <a href="https://doi.org/10.1103/PhysRevE.84.011141"><cite>Physical Review E</cite> <strong>84</strong> (2011): 011141</a>, <a href="http://arxiv.org/abs/1112.2625">arxiv:1112.2625</a>
+	<li>Rapha&euml;l Cerf and Pierre Petit, "Cram&eacute;r's theorem for asymptotically decoupled fields", <a href="http://arxiv.org/abs/1103.4415">arxiv:1103.4415</a> [The English abstract is extremely interesting, but unfortunately
+this paper is in French, so my marking it "to read" is <strike>delusional</strike> aspirational.]
+	<li>Arijit Chakrabarty, "Central Limit Theorem and Large Deviations for truncated heavy-tailed random vectors", <a href="http://arxiv.org/abs/1003.2159">arxiv:1003.2159</a>
+	<li>Zhiyi Chi
+		<ul>
+		<li>"Large deviations for template matching between point
+processes", <a
+href="https://doi.org/10%2E1214/105051604000000576"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 153--174</a> = <a
+href="http://arxiv.org/abs/math.PR/0503463">math.PR/0503463</a>
+		<li>"On the asymptotic of likelihood ratios for self-normalized
+large deviations", <a href="http://arxiv.org/abs/0709.1506">arxiv:0709.1506</a>
+		</ul>
+	<li>Igor Chueshov and Annie Millet, "Stochastic 2D hydrodynamical type systems: Well posedness and large deviations", <a href="http://arxiv.org/abs/0807.1810">arxiv:0807.1810</a>
+	<li>Zach Deitz and Sunder Sethuraman, "Large deviations for a class of
+nonhomgeneous Markov chains", <a
+href="http://arxiv.org/abs/math.PR/0404230">math.PR/0404230</a>
+	<li>Frank den Hollander, Julien Poisat, "Large deviation principles for words drawn from correlated letter sequences", <a href="http://arxiv.org/abs/1303.5383">arxiv:1303.5383</a>
+	<li>B. Derrida, "Non equilibrium steady states: fluctuations and large
+deviations of the density and of the
+current", <a href="http://arxiv.org/abs/cond-mat/0703762">cond-mat/0703762</a>
+	<li>B. Derrida, Joel L. Lebowitz and Eugene R. Speer, "Exact Large
+Deviation Functional for the Density Profile in a Stationary Nonequilibrium
+Open System," <a
+href="http://arxiv.org/abs/cond-mat/0105110">cond-mat/0105110</a>
+	<li>Manh Hong Duong, Mark A. Peletier, Upanshu Sharma, "Coarse-graining and fluctuations: Two birds with one stone", <a href="http://arxiv.org/abs/1404.1466">arxiv:1404.1466</a>
+	<li>Vlad Elgart and Alex Kamenev, "Rare Events Statistics in
+Reaction--Diffusion Systems", <a
+href="http://arxiv.org/abs/cond-mat/0404241">cond-mat/0404241</a> [i.e., large
+deviations]
+	<li>Mikhail Ermakov, "A moderate deviation principle for empirical bootstrap measure", <a href="http://arxiv.org/abs/1206.1459">arxiv:1206.1459</a>
+	<li>Parisa Fatheddin, Jie Xiong, "Large Deviation Principle for Some Measure-Valued Processes", <a href="http://arxiv.org/abs/1204.3501">arxiv:1204.3501</a>
+	<li>Shui Feng, "Large Deviations For Randomly Weighted Sums of Random Measures", <a href="http://arxiv.org/abs/2106.12493">arxiv:2106.12493</a>
+	<li>Mario Filiasi, Giacomo Livan, Matteo Marsili, Maria Peressi, Erik Vesselli, Elia Zarinelli, "On the concentration of large deviations for fat tailed distributions, with application to financial data", <a href="http://arxiv.org/abs/1201.2817">arxiv:1201.2817</a>
+	<li>Hans Follmer and Steven Orey, "Large Deviations for the Empirical Field of
+a Gibbs Measure", <a href="https://doi.org/10.1214/aop/1176991671"><citE>Annals of Probability</cite> <strong>16</strong>
+(1988): 961--977</a>
+	<li>Yuri Golubev, Vladimir Spokoiny, "Exponential bounds for minimum contrast estimators", <a href="http://arxiv.org/abs/0901.0655">arxiv:0901.0655</a>
+	<li>Nathael Gozlan and Christian L&eacute;onard
+		<ul>
+		<li>"A large deviation
+approach to some transportation cost inequalities", <a
+href="http://arxiv.org/abs/math.PR/0510601">math.PR/0510601</a>
+		<li>"Transport inequalities.  A survey", <a href="http://arxiv.org/abs/1003.3852">arxiv:1003.3852</a>
+		</ul>
+	<li>O. V. Gulinskii
+and <a href="http://www.eng.tau.ac.il/~liptser/">R. S. Liptser</a>, "Example of
+Large Deviations for Stationary Processes", <cite>Theory of Probability and
+Applications</cite> <strong>44</strong> (1999): 211--225
+[<a href="http://www.eng.tau.ac.il/~liptser/papers/helix.pdf">PDF</a>]
+	<li>Henrik Hult and Gennady Samorodnitsky, "Large deviations for point processes based on stationary sequences with heavy tails", <a href="https://doi.org/10.1239/jap/1269610814"><cite>Journal of Applied Probability</cite> <strong>47</strong> (2010): 1--40</a>
+	<li>Svante Janson, "Large deviations for sums of partly dependent
+random variables", <a href="https://doi.org/10.1002/rsa.20008"><cite>Random
+Structures and Algorithms</cite> <strong>24</strong> (2004): 234--248</a> ["We
+use and extend a method by Hoeffding to obtain strong large deviation bounds
+for sums of dependent random variables with suitable dependency structure. The
+method is based on breaking up the sum into sums of independent
+variables. Applications are given to U-statistics, random strings and random
+graphs."  Applied here only to Erdos-Renyi (IID) random graphs, but might be
+extendable to Markov random
+graphs...? <a href="http://www.math.uu.se/~svante/papers/sj150.pdf">PDF
+preprint</a>]
+	<li>Giovanni Jona-Lasinio, "From fluctuations in hydrodynamics to
+nonequilibrium
+thermodynamics", <a href="http://arxiv.org/abs/1003.4164">arxiv:1003.4164</a>
+	<li>Vladislav Kargin, "A Large Deviation Inequality for Vector
+Functions on Finite Reversible Markov
+Chains", <a href="http://arxiv.org/abs/math.PR/0508538">math.PR/0508538</a>
+	<li>Gerhard Keller, <cite><a href="http://cambridge.org/9780521595346">Equilibrium States in Ergodic Theory</a></cite>
+	<li>Michael Keyl, "Quantum state estimation and large deviations", <a
+href="http://arxiv.org/abs/quant-ph/0412053">quant-ph/0412053</a>
+	<li>Yuri Kifer, "Large deviations and adiabatic transitions for dynamical systems and Markov processes in fully coupled averaging", <a href="http://arxiv.org/abs/0710.2405">arxiv:0710.2405</a>
+	<li>F. Klebaner
+and <a href="http://www.eng.tau.ac.il/~liptser/">R. Liptser</a>, "Large
+Deviations for Past-Dependent
+Recursions", <a href="http://arxiv.org/abs/math.PR/0603407">math.PR/0603407</a>
+[Corrected version of <cite>Problems of Information
+Transmission</cite> <strong>32</strong> (1996): 23--34]
+	<li>Ioannis Kontoyiannis and S. P. Meyn
+		<ul>
+		<li>"Large deviations asymptotics and the spectral theory of
+multiplicatively regular Markov processes",
+<cite>Electronic Journal of Probability</cite> <strong>10</strong>
+(2005): 61--123, <a href="http://arxiv.org/abs/math.PR/0509310">math.PR/0509310</a>
+		<li>"Spectral Theory and Limit Theorems for Geometrically
+Ergodic Markov
+Processes", <a href="https://doi.org/10.1214/aoap/1042765670"><cite>Annals of Applied
+Probability</cite>
+<strong>13</strong> (2003): 304--362</a>, <a href="http://arxiv.org/abs/math.PR/0209200">math.PR/0209200</a>
+		<li>"Computable exponential bounds for screened estimation and simulation", <cite>Annals of Applied Probability</cite> <strong>18</strong> (2008): 1491--1518, <a href="http://arxiv.org/abs/math/0612040">arxiv:math/0612040</a>
+		</ul>
+	<li>Christian Kuehn, Martin G. Riedler, "Large Deviations for Nonlocal Stochastic Neural Fields", <a href="https://doi.org/10.1186/2190-8567-4-1"><cite>Journal of Mathematical Neuroscience</cite> <strong>4</strong> (2014): 1--33</a>, <a href="http://arxiv.org/abs/1302.5616">arxiv:1302.5616</a>
+	<li>D. Lacoste, A. W. C. Lau and K. Mallick, "Fluctuation theorem and large deviation function for a solvable model of a molecular motor", <a href="https://doi.org/10.1103/PhysRevE.78.011915"><cite>Physical Review E</cite>
+<strong>78</strong> (2008): 011915</a>
+	<li>Vivien Lecomte, C&eacute;cile Appert-Rolland, and
+Fr&eacute;d&eacute;ric van Wijland
+		<ul>
+		<li>"Thermodynamic formalism for systems with
+Markov
+dynamics", <a href="http://arxiv.org/abs/cond-mat/0606211">cond-mat/0606211</a>
+		<li>"Thermodynamic formalism and large deviation functions in
+continuous time Markov
+dynamics", <a href="http://arxiv.org/abs/cond-mat/0703435">cond-mat/0703435</a>
+		</ul>
+	<li>Raphael Lefevere, Mauro Mariani, Lorenzo Zambotti, "Large deviations for renewal processes", <a href="http://arxiv.org/abs/1009.2659">arxiv:1009.2659</a>
+	<li><a href="http://www.eng.tau.ac.il/~liptser/">Robert Sh. Liptser</a>
+and Anatolii A. Pukhalskii, "Limit theorems on large deviations for
+semimartingales", <a
+href="http://arxiv.org/abs/math.PR/0510028">math.PR/0510028</a> [But published
+in a journal in 1992]
+	<li>Fotis Loukissas, "Precise Large Deviations for Long-Tailed Distributions", <a href="https://doi.org/10.1007/s10959-011-0367-2"><cite>Journal of Theoretical Probability</cite> <strong>25</strong> (2012): 913--924</a>
+	<li>Valerio Lucarini, Vera Melinda Galfi, Gabriele Messori, Jacopo Riboldi, "Typicality of the 2021 Western North America Summer Heatwave", <a href="http://arxiv.org/abs/2206.06197">arxiv:2206.06197</a>
+	<li>Yutao Ma, Ran Wang, Liming Wu, "Moderate Deviation Principle for dynamical systems with small random perturbation", <a href="http://arxiv.org/abs/1107.3432">arxiv:1107.3432</a>
+	<li>Claudio Macci, "Large Deviations for Empirical Estimators of the Stationary Distribution of a Semi-Markov Process with Finite State Space",
+<a href="https://doi.org/10.1080/03610920802065081">Communications in
+Statistics: Theory and Methods</cite> <strong>37</strong> (2008):
+3077--3089</a>
+	<li>Claudio Macci, Mauro Piccioni, "An inverse Sanov theorem for exponential families", <a href="http://arxiv.org/abs/2111.14152">arxiv:2111.14152</a>
+	<li>Satya N. Majumdar and Alan J. Bray, "Large-Deviation Functions for
+Nonlinear Functionals of a Gaussian Stationary Markov Process", <cite>Physical Review E</cite> <strong>65</strong> (2002): 051112, <a
+href="http://arxiv.org/abs/cond-mat/0202138">cond-mat/0202138</a>
+	<li>Kevin McGoff, Sayan Mukherjee, Andrew Nobel, "Gibbs posterior convergence and the thermodynamic formalism", <a href="http://arxiv.org/abs/1901.08641">arxiv:1901.08641</a>
+	<li>Kevin McGoff, Sayan Mukherjee, Andrew Nobel, Natesh Pillai, "Consistency of maximum likelihood estimation for some dynamical systems", <a href="https://doi.org/10.1214/14-AOS1259"><cite>Annals of Statistics</cite> <strong>43</strong> (2015): 1--29</a>, <a href="http://arxiv.org/abs/1306.5603">arxiv:1306.5603</a>
+	<li>Thomas Mikosch, Olivier Wintenberger, "Precise large deviations for dependent regularly varying sequences", <a href="http://arxiv.org/abs/1206.1395">arxiv:1206.1395</a>
+	<li>Abdelkader Mokkadem, Mariane Pelletier and Baba Thiam, "Large and
+moderate deviations principles for kernel estimators of the multivariate
+regression", <a href="http://arxiv.org/abs/math.ST/0703341">math.ST/0703341</a>
+	<li>Ouassim Feliachi, Freddy Bouchet, "Dynamical large deviations for homogeneous systems with long range interactions and the Balescu--Guernsey--Lenard equation", <a href="http://arxiv.org/abs/2105.05644">arxiv:2105.05644</a>
+	<li>Magda Peligrad, Hailin Sang, Yunda Zhong, Wei Biao Wu, "Exact Moderate and Large Deviations for Linear Processes", <a href="http://arxiv.org/abs/1111.0537">arxiv:1111.0537</a>
+	<li>Huyen Pham, "Some applications and methods of large deviations in
+finance and
+insurance",<a href="http://arxiv.org/abs/math.PR/0702473">math.PR/0702473</a>
+	<li>Mark Pollicott and Richard Sharp, "Large Deviations, Fluctuations and Shrinking Intervals", <a href="https://doi.org/10.1007/s00220-008-0725-9"><cite>Communications
+in Mathematical Physics</cite> <strong>290</strong> (2009): 321--334</a>
+	<li>Anatoly Puhalskii, <cite>Large Deviations and Idempotent
+Probability</cite>
+	<li>Hong Qian, "Relative Entropy: Free Energy Associated with
+Equilibrium Fluctuations and Nonequilibrium
+Deviations", <a href="https://doi.org/10%2E1103/PhysRevE%2E63%2E042103"><cite>Physical
+Review E</cite> <strong>63</strong> (2001): 042103</a>, <a href="http://arxiv.org/abs/math-ph/0007010">math-ph/0007010</a>
+	<li>Olivier Rivoire, "The cavity method for large deviations",
+<a href="https://doi.org/10.1088/1742-5468/2005/07/P07004"><cite>Journal of
+Statistical Mechanics: Theory and Experiment</cite> (2005):
+P07004</a>, <a href="http://arxiv.org/abs/cond-mat/0506164">cond-mat/0506164</a>
+["A method is introduced for studying large deviations in the context of
+statistical physics of disordered systems. The approach, based on an extension
+of the cavity method to atypical realizations of the quenched disorder, allows
+us to compute exponentially small probabilities (rate functions) over different
+classes of random graphs."]
+	<li>David Ruelle, <cite>Thermodynamic Formalism</cite>
+	<li>Shin-ichi Sasa, "Physics of Large Deviation", <a href="http://arxiv.org/abs/1204.5584">arxiv:1204.5584</a>
+	<li>L. Saulis and V. A. Statulevicius, <cite>Limit Theorems for Large Deviations</cite>
+	<li>Carolyn Schroeder, "I-Projection and Conditional Limit Theorems
+for Discrete Parameter Markov Processes", <a href="https://doi.org/10.1214/aop/1176989265"><cite>Annals of Probability</cite> <strong>21</strong> (1993): 721--758</a>
+	<li>Adam Shwartz, <cite>Large Deviations in Performance Modeling</cite>
+	<li>Joe Suzuki, "A Markov chain analysis of genetic algorithms: large deviation principle approach", <a href="https://doi.org/10.1239/jap/1294170512"><cite>Journal of Applied
+Probability</cite> <strong>47</strong> (2010): 967--975</a>
+	<li>Hiroki Takahasi, "Level-2 Large Deviation Principle for Countable Markov Shifts Without Gibbs States", <a href="https://doi.org/10.1007/s10955-023-03126-2"><cite>Journal of Statistical Physics</cite> <strong>190</strong> (2023): 120</a>
+	<li>Hugo Touchette, Rosemary J. Harris, "Large deviation approach to nonequilibrium systems", <a href="http://arxiv.org/abs/1110.5216">arxiv:1110.5216</a>
+	<li>Jos&eacute; Trashorras, Olivier Wintenberger, "Large deviations for bootstrapped empirical measures", <a href="http://arxiv.org/abs/1110.4620">arxiv:1110.4620</a>
+	<li>A. Vulpiani, F. Cecconi, M. Cencini, A. Puglisi and D. Vergni (eds.)m <cite><a href="https://doi.org/10.1007/978-3-642-54251-0">Large Deviations in Physics: The Legacy of the Law of Large Numbers</a></cite>
+	<li>Lingjiong Zhu, "Process-Level Large Deviations for General Hawkes Processes", <a href="http://arxiv.org/abs/1108.2431">arxiv:1108.2431</a>
+	</ul>
+
+<ul>To write:
+	<li>CRS, "Large Deviations in Exponential Families of Stochastic
+Automata"
+	<li>CRS, "Large Deviations for Markovian <a href="compartment-models.html">Compartment Models</a> and Related Population Processes"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/large-deviations.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/large-deviations.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

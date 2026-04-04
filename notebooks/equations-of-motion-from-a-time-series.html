@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Equations of Motion from a Time Series</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Equations of Motion from a Time Series</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:45</i>
+<br><i><a href="faq.html#5.4">First version</a>: 28 June 2021</i>
+
+<hr>
+
+<P>
+
+
+<P>This is, of course, a phrase I've borrowed from my thesis adviser (and who
+was in turn referencing what's probably still
+his <a href="https://doi.org/10.1103/PhysRevLett.45.712">best-known and most
+influential paper</a>).  Let me try to explain.
+
+<P>Suppose I have a physical system whose state is represented by some (generally multi-dimensional) variable \( S \).  The state changes over time; without
+loss of generality, at the initial time \( t=0 \) we have the state \( S(0) \).
+By "equations of motion" physicists generally mean equations which describe
+how the state changes over time, and (this is important) how it _would_
+change if the initial condition was different.  That is, it's not enough to
+describe one curve or trajectory; the equations of motion have to give all
+possible trajectories, at least within some non-trivial domain of application.
+
+<P>Assume for simplicity that the system is time-homogeneous.  (Time-inhomogeneous stuff is basically similar but needs more notation.)  Then the general
+way we'd write the equations of motion is to introduce a family of operators \( \Phi_t \) where
+\[
+S(t) = \Phi_t S(0)
+\]
+and where, for self-consistency, the operators form a semi-group,
+\[
+S(t+h) = \Phi_h \circ \Phi_t S(0) = \Phi_h S(t) = \Phi_t S(h)
+\]
+
+<P>Even more often, the equations of motion are differential equations,
+\[
+\frac{dS}{dt} = L(S(t))
+\]
+for some differential operator \( L \).  I realize I'm being ridiculously
+abstract, so let's boil this down to something nice like the simple harmonic
+oscillator.  The  \( S \) is a two-dimensional vector, with the two dimensions
+being position and momentum, say \( S_1 \) and \( S_2 \) respectively, and
+the equations of motion are
+\[
+\left(\begin{array}{c} \frac{dS_1}{dt} \\ \frac{dS_2}{dt} \end{array}\right) = \left( \begin{array}{c} \frac{S_2}{m} \\ -k S_1 \end{array}\right) 
+\]
+(In this case the differential operator I called \( L \) is linear, but in general neither need be true.)  You can convert this to the evolution-operator form by solving the differential equations.
+
+<P>So far so good on "equations of motion".  (That's a lie, I seriously doubt
+anyone who didn't know what "equations of motion" meant followed any of that,
+but it at least fixed notation, and I might perhaps replace it with something
+genuinely explanatory later.)  Now about the "from a time series" part.
+Suppose we have observations of the one state trajectory at some finite set of
+times, say \( s(t_1), s(t_2), \ldots s(t_n) \).  Let's say we know, or are
+willing to believe, that the state evolves according to some differential
+equation, described by the differential operator \( L \).  The goal then is
+to <a href="learning-inference-induction.html">learn, induce or infer</a> the
+differential operator \( L \), and thus the equations of motion.  Or, if we can't do that, maybe we can learn the semi-group of \( \Phi_t \) for selected values
+of \( t \), perhaps just the powers of \( \Phi_h \) for some lag \( h \).
+
+<P>Obviously this problem is not solvable in general.  There are multiple
+reasons for this.  Here's a basic one: solutions of differential equations are
+(generally) continuous functions of time, but we've observed the trajectory at
+a <em>finite</em> number of time points, so we don't even know what the
+solution was.  Plus, of course, the same function of time can be the solution
+to multiple differential equations!  (This is where the bit about wanting to
+know what would happen if the initial conditions had been different becomes
+important.)  So the whole problem is ill-posed and under-determined in many,
+many ways.  One can nonetheless ask about a procedure which will be
+"consistent" in the (confusing) sense in which statisticians use the word,
+i.e., which will deliver a sequence of approximate answers which will get
+closer and closer to the truth as we get more and more data.  "More and more
+data" here might mean: more and more trajectories at the same times \( t_1,
+\ldots t_n \) but starting from different initial conditions; longer and longer
+trajectories starting from the same initial condition; or "in-fill
+asymptotics", where we keep the initial and final times fixed but increase \( n
+\), so the time elapsed between state measurements shrinks.
+
+<P>Here is a <em>very</em> crude approach.  Suppose that the intervals \( t_i - t_{i-1} \) are all equal to \( h \), and that \( h \) is small, so we can say
+\[
+\frac{dS}{dt} \approx \frac{S(t+h) - S(t)}{h}
+\]
+Now say \( Y_{i} = \frac{S(t_{i+1}) - S(t_{i})}{h} \) and \( X_i = S(t_i) \) for \( i \in 1:(n-1) \), and run your favorite nonparametric regression of \( Y \) on \( X \).  Under some very broad conditions (starting with the process being ergodic and mixing), this will actually give a consistent estimate of \( \Phi(h) \).  Getting a consistent estimate of \( L \) is a little trickier but also
+certainly possible in an in-fill regime.
+
+<P>Now, nonparametric regression methods can be notoriously hard to interpret
+(cough <a href="neural-nets.html">neural networks</a> cough), whereas we might want <em>clean</em> equations of
+motion.  One would hope that this could be achieved through regularization
+and penalties, but that's a question for investigation.
+
+<P>Obvious complications are obvious: what if we don't observe \( S(t) \) but \( X(t) = f(S(t)) \)?  What if we observe through noise?  What if there is a stochastic component to the dynamics?
+
+<ul>See also:
+	<li><a href="state-space-reconstruction.html">State-Space Reconstruction</a>
+	<li><a href="sde-inference.html">Inference for Stochastic Differential Equations</a>
+	<li><a href="prediction-process.html">Prediction Processes; Markovian (and Conceivably Causal) Representations of Stochastic Processes</a>
+	<li><a href="koopman-operator-modeling.html">Koopman Operators for Modeling Dynamical Systems and Time Series</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>James P. Crutchfield and Bruce S. McNamara, "Equations of Motion from a Data Series", <cite>Complex Systems</cite> <strong>1</strong> (1987): 417--452 [<a href="http://csc.ucdavis.edu/~cmg/papers/EoMfaDS.ComplexSystems1987.pdf">PDF reprint via Prof. Crutchfield</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Xiaowu Dai, Lexin Li, "Kernel Ordinary Differential Equations", <a href="http://arxiv.org/abs/2008.02915">arxiv:2008.02915</a>
+	</ul>
+
+<ul>To read [A lot of these abstracts provoke my skepticism, but "to be shot after a fair trial", as my mother used to say]:
+	<li>Kathleen Champion, Bethany Lusch, J. Nathan Kutz, Steven L. Brunton, "Data-driven discovery of coordinates and governing equations", <a href="http://arxiv.org/abs/1904.02107">arxiv:1904.02107</a> [Pretty sure that the "first method of its kind" stuff runs smack into Crutchfield & McNamara...]
+	<li>Toby S. Cubitt, Jens Eisert, Michael M. Wolf, "Extracting dynamical equations from experimental data is NP-hard", <cite>Physical Review Letters</cite> <strong>108</strong> (2012): 120503, <a href="http://arxiv.org/abs/1005.0005">arxiv:1005.0005</a>
+	<li>Jinchao Feng, Yunxiang Ren, Sui Tang, "Data-driven discovery of interacting particle systems using Gaussian processes", <a href="http://arxiv.org/abs/2106.02735">arxiv:2106.02735</a>
+	<liu>Gevik Grigorian, Sandip V. George, Simon Arridge, "Learning Governing Equations of Unobserved States in Dynamical Systems", <a href="http://arxiv.org/abs/2404.18572">arxiv:2404.18572</a>
+	<li>Ziming Liu and Max Tegmark, "Machine Learning Conservation Laws from Trajectories", <a href="https://doi.org/10.1103/PhysRevLett.126.180604"><cite>Physical Review Letters</cite> <strong>126</strong> (2021): 180604</a>
+	<li>Ryan Lopez, Paul J. Atzberger, "GD-VAEs: Geometric Dynamic Variational Autoencoders for Learning Nonlinear Dynamics and Dimension Reductions", <a href="http://arxiv.org/abs/2206.05183">arxiv:2206.05183</a>
+	<li>Peter Y. Lu, Samuel Kim, Marin Soljacic, "Extracting Interpretable Physical Parameters from Spatiotemporal Systems using Unsupervised Learning",
+<a href="https://doi.org/10.1103/PhysRevX.10.031056"><cite>Physical Review X</cite> <strong>10</strong> (2020): 031056</a>,  <a href="http://arxiv.org/abs/1907.06011">arxiv:1907.06011</a>
+	<li>Suryanarayana Maddu, Bevan L. Cheeseman, Christian L. M&uuml;ller, and Ivo F. Sbalzarini, "Learning physically consistent differential equation models from data using group sparsity", <a href="https://doi.org/10.1103/PhysRevE.103.042310">Physical Review E</cite> <strong>104</strong> (2021): 042310</a>
+	<li>Yahya Sattar, Samet Oymak, "Non-asymptotic and Accurate Learning of Nonlinear Dynamical Systems",
+<a href="https://jmlr.org/papers/v23/20-617.html"><cite>Journal of Machine
+Learning Research</cite>
+<strong>23:140</strong> (2022): 1−49</a>
+	<li>Agust&iacute;n Somacal, Yamila Barrera, Leonardo Boechi, Matthieu Jonckheere, Vincent Lefieux, Dominique Picard, Ezequiel Smucler, "Uncovering differential equations from data with hidden variables", <a href="http://arxiv.org/abs/2002.02250">arxiv:2002.02250</a>
+	<li>Fangzheng Sun, Yang Liu, Hao Sun, "Physics-informed Spline Learning for Nonlinear Dynamics Discovery", <a href="http://arxiv.org/abs/2105.02368">arxiv:2105.02368</a>
+	<li>Ye Yuan, Junlin Li, Liang Li, Frank Jiang, Xiuchuan Tang, Fumin Zhang, Sheng Liu, Jorge Goncalves, Henning U.Voss, Xiuting Li, J&uuml;rgen Kurths, Han Ding, "Machine Discovery of Partial Differential Equations from Spatiotemporal Data", <a href="http://arxiv.org/abs/1909.06730">arxiv:1909.06730</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/equations-of-motion-from-a-time-series.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/equations-of-motion-from-a-time-series.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

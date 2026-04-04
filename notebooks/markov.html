@@ -1,0 +1,629 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Markov Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Markov Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 23 Oct 2025 10:46</i>
+<br><i><a href="faq.html#5.4">First version</a>: 16 March 2006</i>
+
+<hr>
+
+<P>
+
+
+
+
+<P>Markov processes are my life.  Which means I don't have time to explain
+them.  Even as a pile of pointers, this is more inadequate than usual.
+
+<P>Topics of particular interest: <a href="inference-markov.html">statistical inference for Markov and hidden Markov models</a>;
+<a href="model-selection.html">model selection</a> for Markov models and HMMs;
+Markovian representation results, i.e., ways of representing non-Markovian
+processes as functions of Markov processes.
+<a href="ergodic-theory.html">Ergodic</a> and
+<a href="large-deviations.html">large-deviations</a> results.  (Ergodic theory
+for Markov processes gets <a href="ergodic-markov.html">notebook</a>.)  Markov
+random fields.  Abstractions of the usual Markov property,
+i.e., <a href="graphical-models.html">graphical models</a>.  Relationship
+between Markov properties and <a href="sufficient-statistics.html">statistical
+sufficiency</a>, i.e., if I construct a minimal predictive sufficient statistic
+for some process, is that statistic always Markovian?  (I believe the answer is
+"yes"; but as Wolfgang Loehr pointed out to me, it is false without the
+restriction to <em>minimal</em> sufficient statistics.)  Differential-equation
+approximations of Markov processes and vice versa are covered
+under <a href="convergence-of-stochastic-processes.html">convergence of
+stochastic processes</a>.
+
+<ul>See also:
+	<li><a href="chains-with-complete-connections.html">Chains with Complete Connections</a>
+	<li><a href="compartment-models.html">Compartment Models</a>
+	<li><a href="convergence-of-stochastic-processes.html">Convergence of Stochastic Processes</a>
+	<li><a href="ergodic-markov.html">Ergodic Theory of Markov and Related
+Processes</a>
+	<li><a href="filtering.html">Filtering and State Estimation</a>
+	<li><a href="hmms.html">Hidden Markov Models</a>
+	<li><a href="interacting-particle-systems.html">Interacting Particle
+Systems</a>
+	<li><a href="inference-markov.html">Inference for Markov and Hidden
+Markov Models</a>
+	<li><a href="monte-carlo.html">Monte Carlo</a>
+	<li><a href="prediction-processes.html">Prediction Processes Markovian (and Conceivably Causal) Representations of Stochastic Processes</a>
+	<li><a href="random-fields.html">Random Fields</a>
+	<li><a href="stochastic-approximation.html">Stochastic Approximation (Including Stochastic Gradient Descent)</a>
+	<li><a href="stoch-diff-eqs.html">Stochastic Differential Equations</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Pierre Br&eacute;maud, <cite>Markov Chains: Gibbs Fields, Monte
+Carlo Simulation, and Queues</cite>
+	<li>J. Doob, <cite>Stochastic Processes</cite> [<a href="../weblog/algae-2006-02.html#doob">comments</a>]
+	<li>Grimmett and Stirzaker, <cite>Probability and Random
+Processes</cite>
+	<li>Andrzej Lasota and Michael C. Mackey, <cite>Chaos, Fractals, and
+Noise: Stochastic Aspects of Dynamics</cite> [Really, an excellent textbook on
+Markov operators, particularly those arising
+from <a href="chaos.html">deterministic dynamical systems</a>.]
+	</ul>
+
+<ul>Recommended, close-ups, approximation of Markov processes  by ODEs and vice versa:
+	<li>Stewart N. Ethier and Thomas G. Kurtz, <cite>Markov Processes:
+Characterization and Convergence</cite> [<a href="../weblog/algae-2006-02.html#ethier-and-kurtz">comments</a>]
+	<li>Thomas G. Kurtz
+		<ul>
+		<li>"Solutions of Ordinary Differential Equations as Limits of
+Pure Jump Markov Processes", <cite>Journal of Applied Probability</cite>
+<strong>7</strong> (1970): 49--58
+		<li>"Limit Theorems for Sequences of Jump Markov Processes
+Approximating Ordinary Differential Processes", <cite>Journal of Applied
+Probability</cite> <strong>8</strong> (1971): 344--356
+		<li><cite>Approximation of Population Processes</cite> [<a href="../weblog/algae-2009-05.html#kurtz">comments</a>]
+		</ul>
+	</ul>
+
+<ul>Recommended, close-ups, the Gibbs-Markov correspondence:
+	<li>David Griffeath, "Introduction to Markov Random Fields", ch. 12 in
+Kemeny, Knapp and Snell, <cite>Denumerable Markov Chains</cite> [One of the
+proofs of the equivalence between the Markov property and having a Gibbs
+distribution, conventionally but misleadingly called the Hammersley-Clifford
+Theorem.  Pollard, below, provides an on-line summary.]
+	<li>David Pollard, "Markov random fields and Gibbs distributions"
+[<a
+href="http://www.stat.yale.edu/~pollard/Courses/251.spring04/Handouts/Hammersley-Clifford.pdf">Online
+PDF</a>.  A proof of the theorem linking Markov random fields to Gibbs
+distributions, following the approach of David Griffeath.]
+	</ul>
+
+<ul>Recommended, close-ups on Markovian representations of non-Markov processes:
+	<li>Hirotugu Akaike, "Markovian representation of stochastic processes and its application to the analysis of autoregressive moving average processes",
+<cite>Annals of the Institute of Statistical
+Mathematics</cite> <strong>26</strong> (1974): 363--387 [Reprinted on
+pp. 223--247 of Akaike's <cite>Selected Papers</cite>; thanks to Victor Solo
+for alerting me to this paper]
+	<li>David Blackwell and Lambert Koopmans, "On the Identifiability Problem
+for Functions of Finite Markov Chains", <a href="http://projecteuclid.org/euclid.aoms/1177706802"><cite>Annals of Mathematical
+Statistics</cite> <strong>28</strong> (1957): 1011--1015</a>
+	<li>R. V. Erickson, "Functions of Markov Chains",
+<a href="http://projecteuclid.org/euclid.aoms/1177696962"><cite>Annals of
+Mathematical Statistics</cite> <strong>41</strong> (1970): 843--850</a>
+[Necessary and sufficient conditions for a discrete-valued stochastic process
+to be a function of a Markov chain]
+	<li>Alex Heller, "On Stochastic processes Derived from Markov
+Chains", <a href="http://projecteuclid.org/euclid.aoms/1177700000"><cite>Annals
+of Mathematical Statistics</cite>
+<strong>36</strong> (1965): 1286--1291</a>
+	<li>Olof G&ouml;rnerup and Martin Nilsson Jacobi, "A method for
+inferring hierarchical dynamics in stochastic processes",
+<cite>Advances in Complex Systems</cite> <strong>11</strong> (2008):
+1--16, <a href="http://arxiv.org/abs/nlin.AO/0703034">nlin.AO/0703034</a> [A
+method for finding coarse-grainings of stochastic processes which are
+Markovian, whether or not the original process is Markovian.]
+	<li>Martin Nilsson Jacobi, Olof Goernerup, "A dual eigenvector condition for strong lumpability of Markov chains", <a href="http://arxiv.org/abs/0710.1986">arxiv:0710.1986</a>
+	<li>Frank Knight [The most powerful and general Markovian
+representation results known to me, which in fact include chunks of my thesis
+as a special case.  Specifically, for essentially any stochastic process one
+might care to consider, Knight shows how to construct a homogeneous Markov
+process, which he calls the "measure-theoretic prediction process", which
+generates the original, observed process.  The states of the prediction process
+correspond to conditional distributions over future observations: hence its
+name.  The prediction process is, though he doesn't put it this way, the
+minimal sufficient predictive statistic for the future of the observable
+process.  I recommend starting with "A Predictive View" before tackling
+<cite>Foundations</cite>; I tried it the other way around and found it very
+painful.]
+		<ul>
+		<li>"A Predictive View of Continuous Time Processes", <a href="http://projecteuclid.org/euclid.aop/1176996302"><cite>The Annals of Probability</cite> <strong>3</strong> (1975): 573--596</a>
+		<li><cite>Foundations of the Prediction Process</cite>
+		</ul>
+	<li>Laurence K. Saul and Michael I. Jordan, "Mixed Memory Markov
+Models: Decomposing Complex Stochastic Processes as Mixtures of Simpler
+Ones", <cite>Machine Learning</cite> <strong>37</strong> (1999): 75--87
+	<li>A. I. Shushin, "Non-Markovian stochastic Liouville equation and its
+Markovian representation", <cite>Physical Review E</cite> <strong>67</strong>
+(2003): 061107 [This is very much a physicist's paper.  It <em>starts</em> with
+non-Markovian fluctuations driving a relaxation process, and
+then <em>postulates</em> that those fluctuations are in turn driven by a Markov
+process.  That is, there is no systematic construction of Markovian
+representations, just the hope that they exist, and the demonstration that the
+author is clever enough to find them for some important special cases.  (Which
+is certainly more than I could do.)  Whether systematic representation results
+could improve on this at all is an interesting question.]
+	</ul>
+
+<ul>Recommended, close-ups, not otherwise categorized:
+	<li>M. Abel, K. H. Andersen and G. Lacorata, "Hierarchical Markovian
+modeling of multi-time scale systems", <a
+href="http://arxiv.org/abs/nlin.CD/0201027">nlin.CD/0201027</a>
+	<li>Gely P. Basharin, <a
+href="http://www4.ncsu.edu:8030/~anlangvi/">Amy N. Langville</a> and Valeriy A.
+Naumov, "The Life and Work of A. A. Markov", <cite>Linear Algebra and its
+Applications</cite> <strong>386</strong> (2004): 3--26 [<a
+href="http://decision.csl.uiuc.edu/~meyn/pages/Markov-Work-and-life.pdf">Online
+PDF</a>.  Includes a very nice discussion of Markov's original, elegant proof
+of the weak law of large numbers for his chains.]
+	<li>Patrick Billingsley, <cite>Statistical Inference for Markov Chains</cite>
+	<li>Ross Kindermann and J. Laurie Snell, <cite>Markov Random Fields and
+their Applications</cite> [1980 classic; dreadful typography; <a
+href="http://www.ams.org/online_bks/conm1/">full text free online</a>]
+	<li>Sergey Kirshner, Padhraic Smyth and Andrew Robertson, "Conditional
+Chow-Liu Tree Structures for Modeling Discrete-Valued Vector Time Series", in
+Chickering and Halpern (eds.), <cite>Uncertainty in Artificial Intelligence:
+Proceedings of the Twentieth Conference</cite> (UAI 2004), pp. 317--324
+[<a href="http://www.datalab.uci.edu/papers/tr0404.pdf">longer technical report
+version in PDF</a>]
+	<li>Vivien Lecomte, Cecile Appert-Rolland and Frederic van Wijland,
+"Chaotic properties of systems with Markov
+dynamics", <a href="https://doi.org/10.1103/PhysRevLett.95.010601"><cite>Physical
+Review Letters</cite> <strong>95</strong> (2005):
+010601</a>, <a href="http://arxiv.org/abs/cond-mat/0505483">cond-mat/0505483</a>
+[Showing that the thermodynamic formalism can work for continuous-time Markov
+processes, which is very nice]
+	<li>L. C. G. Rogers and D. Williams, <cite>Diffusions, Markov Processes and Martingales</cite> [<a href="../weblog/algae-2006-02.html#rogers-and-williams">comments</a>]
+	<li>Enrique Vidal, Franck Thollard, Colin de la Higuera, Francisco Casacuberta and Rafael C. Carrasco, "Probabilistic Finite-State Machines", Parts I,
+<a
+href="https://doi.org/10.1109/TPAMI.2005.147"><cite>IEEE Transactions on Pattern Analysis and Machine Intelligence</cite>
+<strong>27</strong> (2005): 1013--1025</a> and
+II, <a href="https://doi.org/10.1109/TPAMI.2005.148"><cite>IEEE Transactions
+on Pattern Analysis and Machine Intelligence</cite> <strong>27</strong> (2005):
+1026--1039</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="https://www.stat.cmu.edu/~cshalizi/almost-none/"><cite>Almost None of the Theory of Stochastic Processes</cite></a>
+	</ul>
+
+<ul>To read, teaching:
+	<li>S. R. Adke and and S. M. Manjunath, <cite>An Introduction to
+Finite Markov Processes</cite> [Continuous-time finite-state processes,
+and their likelihood-based inference]
+	<li>J. R. Norris, <cite>Markov Chains</cite>
+	</ul>
+
+
+<ul>To read, learning, variants on Markov processes over time:
+	<li>Vlad Stefan Barbu and Nikolaos Limnios, <cite>Semi-Markov
+Chains and Hidden Semi-Markov Models Toward Applications</cite>
+	<li>Jacques Janssen and Raimondo Manca, <cite>Applied Semi-Markov
+Processes</cite>
+[<a
+href="http://www.springer.com/sgw/cda/frontpage/0,11855,4-10049-22-86706147-detailsPage%253Dppmmedia%257CaboutThisBook%257CaboutThisBook,00.html">Blurb</a>]
+	</ul>
+
+<ul>To read, multiple interacting Markov chains:
+	<li>Albert Benveniste, Eric Fabre and Stefan Haar, "Markov
+Nets: Probabilistic Models for Distributed and Concurrent Systems",
+<a href="https://doi.org/10.1109/TAC.2003.819076"><cite>IEEE Transactions on
+Automatic Control</cite> <strong>48</strong> (2003): 1936--1950</a>
+	<li>Holger Hermanns, <Cite>Interactive Markov Chains</cite> [Markov
+models for distributed system analysis and design]
+	<li>Jane Hillston, <cite>A Compositional Approach to Performance
+Modelling</cite> [<a href="http://cambridge.org/9780521571890">blurb</a>]
+	</ul>
+
+<ul>To read, learning, Markov random fields and co.:
+	<li>Ruslan K. Chornei, Hans Daduna, and Pavel S. Knopov, "Controlled
+Markov Fields with Finite State Space on
+Graphs", <a href="https://doi.org/10.1080/15326340500294520"><cite>Stochastic
+Models</cite> <strong>21</strong> (2005): 847--874</a>
+	<li>M. Cassandro, A. Galves and E. L&ouml;cherbach, "Partially Observed Markov Random Fields Are Variable Neighborhood Random Fields", <a href="https://doi.org/10.1007/s10955-012-0488-8"><cite>Journal of Statistical Physics</cite>
+<strong>147</strong> (2012): 795--807</a>, <a href="http://arxiv.org/abs/1111.1177">arxiv:1111.1177</a>
+	<li>B. M. Gurevich and A. A. Tempelman, "Markov approximation of
+homogeneous lattice random fields", <a
+href="https://doi.org/10.1007/s00440-004-0383-6"><cite>Probability Theory and
+Related Fields</cite> <strong>131</strong> (2005): 519--527</a>
+	<li>M. B. Hastings, "Locality in Quantum and Markov Dynamics on
+Lattices and Networks", <a
+href="https://doi.org/10.1103/PhysRevLett.93.140402"><cite>Physical Review
+Letters</cite> <strong>93</strong> (2004): 140402</a>
+	<li>Yaron Rachlin, Rohit Negi and Pradeep Khosla, "Sensing Capacity for
+Markov Random Fields", <a
+href="http://arxiv.org/abs/cs.IT/0508054">cs.IT/0508054</a>
+	</ul>
+
+
+<ul>To read, learning, Markov processes on index sets other than \( \mathbb{N}^d \), \( \mathbb{Z}^d \) or \( \mathbb{R}^d \):
+	<li>Raluca Balan and Gail Ivanoff, "A Markov property for set-indexed
+processes", <cite>Journal of Theoretical Probability</cite> <strong>15</strong>
+(2002): 553--588 = <a
+href="http://arxiv.org/abs/math.PR/0412350">math.PR/0412350</a>
+	<li>Krzysztof Burdzy, Soumik Pal, "Markov processes on time-like graphs", <a href="http://projecteuclid.org/euclid.aop/1312555800"><cite>Annals of Probability</cite> <strong>39</strong> (2011): 1332--1364</a>, <a href="http://arxiv.org/abs/0912.0328">arxiv:0912.0328</a>
+	<li>Eugen A. Ghenciu, R. Daniel Mauldin, "Conformal Graph Directed Markov Systems", <a href="http://arxiv.org/abs/0711.1182">arxiv:0711.1182</a>
+	<li>Daniel Mauldin and Mariusz Urbanski, <cite>Graph Directed
+Markov Systems: Geometry and Dynamics of Limit Sets</cite>
+	</ul>
+
+<ul>To read, learning, meta-stability and long-range dependence:
+	<li>Richard G. Clegg and Maurice Dodson, "Markov chain-based method for
+generating long-range dependence", <a
+href="https://doi.org/10.1103/PhysRevE.72.026118"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 026118</a> [Sounds like a sofic system to
+me...]
+	<li>Mernan Larralde and Frencois Leyvraz, "Metastability for Markov
+Processes with Detailed Balance", <a
+href="https://doi.org/10.1103/PhysRevLett.94.160201"><cite>PRL</cite> <strong>94</strong>
+(2005): 160201</a>
+	<li>Francois Leyvraz, Hernan Larralde, and David P. Sanders, "A
+Definition of Metastability for Markov Processes with Detailed
+Balance", <a href="http://arxiv.org/abs/cond-mat/0509754">cond-mat/0509754</a>
+	<li>Andrew J. Majda, Christian L. Franzke, Alexander Fischer and Daniel
+T. Crommelin, "Distinct metastable atmospheric regimes despite nearly Gaussian
+statistics: A paradigm
+model", <a href="https://doi.org/10.1073/pnas.0602641103"><cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>103</strong> (2006):
+8309--8314</a> [An HMM for low-frequency modes in the atmosphere]
+	<li>Salvatore Miccich&egrave;, "Modeling long-range
+memory with stationary Markovian processes", <cite>Physical Review
+E</cite> <strong>79</strong> (2009): 031116, <a href="http://arxiv.org/abs/0806.0722">arxiv:0806.0722</a>
+	</ul>
+
+<ul>To read, learning, Markovian representations of non-Markov processes:
+	<li>A. Baule and R. Friedrich, "Joint probability distributions
+for a class of non-Markovian processes", <a
+href="http://link.aps.org/abstract/PRE/v71/e026101"><cite>Physical Review E</cite>
+<strong>71</strong> (2005): 026101</a> [From the abstract: "We consider joint
+probability distributions for the class of coupled Langevin equations
+introduced by Fogedby.... We generalize well-known results for the single-time
+probability distributions to the case of N-time joint probability
+distributions. ... [T]hese probability distribution functions can be obtained
+by an integral transform from distributions of a Markovian process. The
+integral kernel obeys a partial differential equation with fractional time
+derivatives reflecting the non-Markovian character of the process."]
+	<li>M. Fabrizio, C. Giorgi and V. Pata, "A New Approach to Equations
+with Memory", <a href="http://arxiv.org/abs/0901.4063">arxiv:0901.4063</a>
+["novel approach to the mathematical analysis of equations with memory based on
+the notion of a state, namely, the initial configuration of the system which
+can be unambiguously determined by the knowledge of the future dynamics"
+&mdash; which sounds like a Markovian representation result]
+	<li>Sandro Gallo, Matthieu Lerasle, Daniel Yasumasa Takahashi, "Upper Bounds for Markov Approximations of Ergodic Processes", <a href="http://arxiv.org/abs/1107.4353">arxiv:1107.4353</a>
+	<li>Robert L. Grossman and Richard G. Larson, "State Space Realization Theorems For Data Mining", <a href="http://arxiv.org/abs/0901.2745">arxiv:0901.2745</a>
+	<li>Frank B. Knight, <cite>Essays on the Prediction Process</cite>
+[<a href="http://projecteuclid.org/euclid.lnms/1215464503">Full text</a> now
+free online]
+	<li>Fabrizio Lillo, Salvatore Miccich&egrave; and Rosario N. Mantegna,
+"Long-range correlated stationary Markovian processes," <a
+href="http://arxiv.org/abs/cond-mat/0203442">cond-mat/0203442</a> [From the
+abstract, this sounds like they've rediscovered sofic processes.]
+	<li>Wolfgang Stadje, "The evolution of aggregated Markov chains",
+<a href="https://doi.org/10.1016/j.spl.2005.04.052"><cite>Statistics and
+Probability Letters</cite> <strong>74</strong> (2005): 303--311</a> ["Given a
+stationary two-sided Markov chain ... with finite state space ... and a
+partition ... we consider the aggregated sequence defined by [applying the
+partition], which is also stationary but in general not Markovian.  We present
+a tractable way to determine the transition probabilities of [the aggregated
+process], either given a finite part of its past or given its infinite past.
+These probabilities are linked to the Radon-Nikodym derivative of [the density
+of an exponentially-decaying sum of aggregated values, conditional on the
+unaggregated process] with respect to [the unconditional distribution of the
+exponentially-decaying sum]".]
+	</ul>
+
+<ul>To read, learning, making other Markov processes look like random walks:
+	<li>Onn Chan and T. K. Lam, "Lifting Markov Chains to Random Walks on
+Groups", <a
+href="https://doi.org/10.1017/S0963548304006352"><cite>Combinatorics,
+Probability and Computing</cite> <strong>14</strong> (2005): 269--273</a>
+	<li>Kouji Yano, Kenji Yasutomi, "Realization of a finite-state stationary Markov chain as a random walk subject to a synchronizing road coloring", <a href="http://arxiv.org/abs/1006.0534">arxiv:1006.0534</a>
+	</ul>
+
+<ul>To read, learning, mixing / recurrence / hitting / etc. times:
+	<li>Frank Aurzada, Hanna Doering, Marcel Ortgiese, Michael Scheutzow, "Moments of recurrence times for Markov chains", <a href="http://arxiv.org/abs/1104.1884">arxiv:1104.1884</a>
+	<li>Peter G. Doyle, Jean Steiner, "Commuting time geometry of ergodic Markov chains", <a href="http://arxiv.org/abs/1107.2612">arxiv:1107.2612</a>
+	<li>David A. Levin, Yuval Peres and Elizabeth L. Wilmer,
+<a href="http://www.ams.org/bookstore-getitem/item=mbk-58"><cite>Markov Chains and Mixing Times</cite></a>
+	<li>James Norris, Yuval Peres, Alex Zhai, "Surprise probabilities in Markov chains", <a href="http://arxiv.org/abs/1408.0822">arxiv:1408.0822</a>
+	</ul>
+
+<ul>To read, learning, deviation inequalities, empirical processes, etc.:
+	<li>Radoslaw Adamczak, "A tail inequality for suprema of unbounded
+empirical processes with applications to Markov
+chains", <a href="http://arxiv.org/abs/0709.3110">arxiv:0709.3110</a>
+	<li>Dominique Bakry, Patrick Cattiaux, Arnaud Guillin, "Rate of
+Convergence for ergodic continuous Markov processes: Lyapunov versus
+Poincare",
+<a href="http://arxiv.org/abs/math.PR/0703355">math.PR/0703355</a>
+	<li>Patrick Cattiaux and Arnaud Guillin, "Deviation bounds for additive
+functionals of Markov
+process", <a href="http://arxiv.org/abs/math.PR/0603021">math.PR/0603021</a>
+[Non-asymptotic bounds for the probability that time averages deviate from
+expectations with respect to the invariant measure, when the process is
+stationary and ergodic and the invariant measure is reasonably regular.]
+	<li>Vladislav Kargin, "A Large Deviation Inequality for Vector
+Functions on Finite Reversible Markov
+Chains", <a href="http://arxiv.org/abs/math.PR/0508538">math.PR/0508538</a>
+	<li>Carlos A. Leon and Francois Perron, "Optimal Hoeffding bounds for
+discrete reversible Markov
+chains", <a href="http://arxiv.org/abs/math.PR/0405296">math.PR/0405296</a>
+	<li>Pascal Lezaud, "Chernoff-Type Bound for Finite Markov Chains",
+<a href="http://projecteuclid.org/euclid.aoap/1028903453"><cite>The Annals of Applied Probability</cite> <strong>8</strong> (1998):
+849--867</a>
+	</ul>
+
+<ul>To read, learning, large deviations properties:
+	<li>Vivien Lecomte, C&eacute;cile Appert-Rolland, and
+Fr&eacute;d&eacute;ric van Wijland
+		<ul>
+		<li>"Thermodynamic formalism for systems with Markov
+dynamics", <a href="http://arxiv.org/abs/cond-mat/0606211">cond-mat/0606211</a>
+		<li>"Thermodynamic formalism and large deviation functions in
+continuous time Markov
+dynamics", <a href="http://arxiv.org/abs/cond-mat/0703435">cond-mat/0703435</a>
+		</ul>
+	<li>J. T. Lewis, C.-E. Pfister and W. G. Sullivan, "Entropy, Concentration of Probability and Conditional Limit Theorems", <cite>Markov Processes
+and Related Fields</cite> <strong>1</strong> (1995): 319--386 [<a href="https://dair.dias.ie/id/eprint/711/1/DIAS-STP-94-43.pdf">PDF preprint</a>]
+	</ul>
+
+<ul>To read, learning, information-theoretic aspects:
+	<li>Armen E. Allahverdyan, "Entropy of Hidden Markov Processes via
+Cycle Expansion", <a href="http://arxiv.org/abs/0810.4341">arxiv:0810.4341</a>
+	<li>Ziad Rached, Fady Alajaji and L. Lorne Campbell, "R&eacute;nyi's
+Divergence and Entropy Rates for Finite Alphabet Markov Sources", <a
+href="https://doi.org/10.1109/18.923736"><cite>IEEE Transactions on
+Information Theory</cite> <strong>47</strong> (2001): 1553--1561</a>
+	</ul>
+
+<ul>To read, learning, Markov models of learning and/or Markovian learning processes:
+	<li>Raluca Balan, "Q-Markov random probability measures and their
+posterior distributions", <cite>Stochastic Processes and Their
+Applications</cite> <strong>109</strong> (2004): 295--316 = <a
+href="http://arxiv.org/abs/math.PR/0412349">math.PR/0412349</a>
+	<li>Sean Escola, Michael Eisele,  Kenneth Miller and Liam
+Paninski, "Maximally Reliable Markov Chains Under Energy Constraints",
+<a href="https://doi.org/10.1162/neco.2009.08-08-843"><cite>Neural Computation</cite>
+<strong>21</strong> (2009): 1863--1912</a>
+	<li>Marius Iosifescu and Radu Theodorescu, <cite>Random Processes and Learning</cite>
+	<li>Thomas Wennekers and Nihat Ay, "Finite State Automata Resulting
+from Temporal Information Maximization and a Temporal Learning Rule",
+<a href="http://neco.mitpress.org/cgi/content/abstract/17/10/2258"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 2258--2290</a>
+	</ul>
+
+<ul>To read, learning, martingale problems:
+	<li>Abhay G. Bhatt, Rajeeva L. Karandikar, B. V. Rao, "On
+characterisation of Markov processes via martingale
+problems", <a href="http://arxiv.org/abs/math.PR/0607613">math.PR/0607613</a>
+[Extending the martingale problem \( \leftrightarrow \) Markov process connection from cadlag
+processes to ones which are just continuous in probability.]
+	<li>Hajo Holzmann, "Martingale approximations for continuous-time and
+discrete-time stationary Markov processes", <a
+href="https://doi.org/10.1016/j.spa.2005.04.001"><cite>Stochastic Processes
+and their Applications</cite> <strong>115</strong> (2005): 1518--1529</a> [More
+exactly, martingale approximations to additive functionals of stationary
+ergodic Markov processes]
+	</ul>
+
+<ul>To read, learning, generic / typical / randomly-selected Markov processes;
+	<li>Martin Horvat, "The ensemble of random Markov matrices", <a href="http://arxiv.org/abs/0812.0567">arxiv:0812.0567</a>
+	<li>Faheem Mosam, Diego Vidaurre, Eric De Giuli, "Breakdown of random matrix universality in Markov models", 
+<a href="https://doi.org/10.1103/PhysRevE.104.024305"><cite>Physical Review E</cite> <strong>104</strong> (2021): 024305</a>, <a href="http://arxiv.org/abs/2105.04393">arxiv:2105.04393</a>
+	<li>A. Vershik, "What does a generic Markov operator look like",
+<a href="http://arxiv.org/abs/math.FA/0510320">math.FA/0510320</a>
+	</ul>
+
+<ul>To read, learning, analytic aspects of continuous-time Markov processes:
+	<li>Vassili N. Kolokoltsov, "Nonlinear Markov Semigroups and
+Interacting L&eacute;vy Type
+Processes", <a href="https://doi.org/10.1007/s10955-006-9211-y"><cite>Journal
+of Statistical Physics</cite> <strong>126</strong> (2007): 585-642</a>
+	<li>Vadim Kostrykin, J&uuml;rgen Potthoff, Robert Schrader, "A Note on Feller Semigroups and Resolvents", <a href="http://arxiv.org/abs/1102.3979">arxiv:1102.3979</a>
+	</ul>
+
+<ul>To read, learning, not otherwise categorized yet:
+	<li>Patrice Bertail, Paul Doukhan and Philippe Soulier
+(eds.), <cite>Dependence in Probability and Statistics</cite> ["recent
+developments in the field of probability and statistics for dependent
+data... from Markov chain theory and weak dependence with an emphasis on some
+recent developments on dynamical systems, to strong dependence in times series
+and random fields. ... section on statistical estimation problems and specific
+applications". <a href="http://www.springer.com/0-387-31741-4">Full blurb,
+contents</a>]
+	<li>Giovanni Bussi, Alessandro Laio and Michele Parrinello,
+"Equilibrium Free Energies from Nonequilibrium Metadynamics",
+<a href="https://doi.org/10.1103/PhysRevLett.96.090601"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 090601</a> ["In this Letter we
+propose a new formalism to map history-dependent metadynamics in a Markovian
+process."]
+	<li>Krzysztof Burdzy, David White, "Markov processes with product-form stationary distribution", <a href="http://arxiv.org/abs/0711.0493">arxiv:0711.0493</a>
+	<li>Massimo Campanino and Dimitri Petritis, "On the physical relevance
+of random walks: an example of random walks on a randomly oriented lattice,"
+<a href="http://arxiv.org/abs/math.PR/0201130">math.PR/0201130</a>
+	<li>Jean-Rene Chazottes, Edgardo Ugalde
+		<ul>
+		<li>"Projection of Markov Measures May be Gibbsian",
+<cite>Journal of Statistical Physics</cite> <Strong>111</strong> (2003): 1245--1272
+		<li>"On the preservation of Gibbsianness under symbol amalgamation", <a href="http://arxiv.org/abs/0907.0528">arxiv:0907.0528</a>
+		</ul>
+	<li>R. W. R. Darling and J. R. Norris, "Structure of large random
+hypergraphs", <a
+href="https://doi.org/10%2E1214/105051604000000567"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 125--152</a> = <a
+href="http://arxiv.org/abs/math.PR/0503460">math.PR/0503460</a>
+	<li>L. de Francesco Albasini, N. Sabadini, R.F.C. Walters, "The compositional construction of Markov processes", <a href="http://arxiv.org/abs/0901.2434">arxiv:0901.2434</a>
+	<li>Amir Dembo, Jean-Dominique Deuschel, "Markovian perturbation, response and fluctuation dissipation theorem", <a href="http://arxiv.org/abs/0710.4394">arxiv:0710.4394</a>
+	<li>Gregor Diezemann, "Fluctuation-dissipation relations for Markov
+processes", <a
+href="https://doi.org/10.1103/PhysRevE.72.011104"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 0111104</a>
+	<li>R. Douc, E. Moulines, and Jeffrey S. Rosenthal, "Quantitative
+bounds on convergence of time-inhomogeneous Markov chains", <a
+href="https://doi.org/10%2E1214/105051604000000620"><cite>Annals of Applied
+Probability</cite> <strong>14</strong> (2004): 1643--1665</a> = <a
+href="http://arxiv.org/abs/math.PR/0403532">math.PR/0403532</a>
+	<li>Paul Dupuis and Hui Wang, "Dynamic importance sampling for
+uniformly recurrent Markov chains", <a
+href="https://doi.org/10%2E1214/105051604000001016"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 1--38</a>, <a
+href="http://arxiv.org/abs/math.PR/0503454">math.PR/0503454</a> 
+	<li>E. B. Dynkin
+		<ul>
+		<li><cite>Markov Processes</cite>
+		<li><cite>Markov Processes and Related Problems of Analysis:
+Selected Papers</cite> [<a href="http://cambridge.org/9780521285124">Blurb</a>.
+Memo to self, see how many of the papers are already in open-access
+archives; <a href="http://projecteuclid.org/euclid.aop/1176995424">"Sufficient Statistics and Extreme Points"</a>, for instance, certainly is.]
+		</ul>
+	<li>Wendell H. Fleming and Michel Viot, "Some Measure-Valued Markov Processes in Population Genetics Theory", <cite>Indiana University Mathematics Journal</cite> <strong>28</strong> (1979): 817--843 [<a href="http://www.jstor.org/stable/24892583">JSTOR</a>]
+	<li>Gersende Fort, Sean Meyn, Eric Moulines, and Pierre Priouret,
+"ODE methods for skip-free Markov chain stability with applications to MCMC",
+<a href="http://arxiv.org/abs/math.PR/0607800">math.PR/0607800</a>
+	<li>Katarzyna Horbacz, Jozef Myjak and Tomasz Szarek, "On Stability of
+Some General Random Dynamical System", <a
+href="https://doi.org/10.1007/s10955-004-2045-6"><cite>Journal of Statistical
+Physics</cite> <strong>119</strong> (2005): 35--60</a>
+	<li>Mark Jerrum, "On the approximation of one Markov chain by
+another", <a
+href="https://doi.org/10.1007/s00440-005-0453-4"><cite>Probability Theory and
+Related Fields</cite> <strong>135</strong> (2006): 1--14</a>
+	<li>Sophia L. Kalpazidou, <cite>Cycle Representations of Markov
+Processes</cite>
+	<li>John G. Kemeny, J. Laurie Snell and Anthony W. Knapp, with
+David Griffeath, <cite>Denumerable Markov Chains</cite>
+	<li>Stephan Lawi, "A characterization of Markov processes enjoying the
+time-inversion property", <a
+href="http://arxiv.org/abs/math.PR/0506013">math.PR/0506013</a>
+	<li>Christian Leonard, "Stochastic derivatives and generalized h-transforms of Markov processes", <a href="http://arxiv.org/abs/1102.3172">arxiv:1102.3172</a>
+	<li>Thomas M. Liggett, <cite>Continuous Time Markov Processes: An
+Introduction</cite> [Including a chapter
+on <a href="interacting-particle-systems.html">interacting particle
+systems</a>, Liggett's particular specialty.]
+	<li>David Link, "Chains to the West: Markov's Theory of Connected
+Events and Its Transmission to Western
+Europe", <a href="https://doi.org/10.1017/S0269889706001062"><cite>Science in
+Context</cite> <strong>19</strong> (2007): 561--589</a> [Apparently accompanied
+by translations of two papers by Markov]
+	<li>Michael B. Marcus and Jay Rosen, <cite>Markov Processes,
+Gaussian Processes, and Local Times</cite>
+	<li>Donald E. K. Martin, "A recursive algorithm for computing the
+distribution of the number of successes in higher-order Markovian
+trials", <a
+href="https://doi.org/https://doi.org/10.1016/j.csda.2004.09.005"><cite>Computational
+Statistics and Data Analysis <cite> <strong>50</strong> (2005): 604--610</a>
+	<li>Sean P. Meyn and Richard L. Tweedie, <cite>Markov Chains and
+Stochastic Stability</cite> [<a
+href="http://decision.csl.uiuc.edu/~meyn/pages/book.html">Full text free
+online</a>, courtesy of Prof.  Meyn.]
+	<li>Jan Nauddts and Erik Van der Straeten, "Transition records of
+stationary Markov
+chains", <a href="https://doi.org/10.1103/PhysRevE.74.040103"><cite>Physical Review
+E</cite> <strong>74</strong> (2006): 040103</a>, <a href="http://arxiv.org/abs/cond-mat/0607485">cond-mat/0607485</a>
+	<li>Fabien Panloup and Gilles Pages, "Approximation of the distribution of a stationary Markov process with application to option pricing",
+<a href="http://arxiv.org/abs/0704.0335">arxiv:0704.0335</a> [The goal here is
+to approximate the <em>process</em> distribution from an increasingly fine
+sequence of discrete-time simulations.]
+	<li>Andrea Puglisi, Lamberto Rondoni and Angelo Vulpiani, "Relevance of
+initial and final conditions for the Fluctuation Relation in Markov
+processes",<a href="http://arxiv.org/abs/cond-mat/0606526">cond-mat/0606526</a>
+	<li>Murray Rosenblatt, <cite>Markov Processes: Structure and Asymptotic
+Behavior</cite>
+	<li>William J. Stewart, <cite>Introduction to the Numerical Solution of
+Markov Chains</cite>
+	<li>R. L. Stratonovich, <cite>Conditional Markov Processes and Their
+Application to the Theory of Optimal Control</cite>
+	<li>Stroock
+		<ul>
+		<li><cite>An Introduction to Markov Processes</cite>
+		<li><a href="https://doi.org/10.1515/9781400835577"><cite>Markov Processes from K. Ito's Perspective</cite></a>
+		</ul>
+	<li>Amanda G. Turner, "Convergence of Markov processes near saddle
+fixed points", <a
+href="http://arxiv.org/abs/math.PR/0412051">math.PR/0412051</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/markov.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/markov.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

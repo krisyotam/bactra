@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Additive Models for Regression, Generalized Additive Models, etc.</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Additive Models for Regression, Generalized Additive Models, etc.</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder, because I don't feel like
+re-writing a chapter from my textbook. (See below.)
+
+<ul>See also:
+	<li><a href="regression.html">Regression, especially Nonparametric Regression</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Andreas Buja, Trevor Hastie and Robert Tibshirani, "Linear smoothers
+and additive models", <a href="http://projecteuclid.org/euclid.aos/1176347115"><cite>Annals of Statistics</cite> <strong>17</strong>
+(1989): 453--510</a> [A classic additive models paper.  The discussions and reply fill pp. 510--555.]
+	<li>Simon N. Wood, <cite>Generalized Additive Models: An Introduction with R</cite>
+	</ul>
+
+
+<ul>Recommended, close-ups:
+	<li>Markus Abel, Karsten Ahnert, J&uuml;rgen Kurths and Simon Mandelj,
+"Additive nonparametric reconstruction of dynamical systems from time
+series", <a href="http://dx.doi.org/10.1103/PhysRevE.71.015203"><cite>Physical
+Review E</cite> <strong>71</strong> (2005): 015203</a>
+	<li>Azadeh Alimadad and Matias Salibian-Barrera, "An Outlier-Robust
+Fit for Generalized Additive Models with Applications to Disease Outbreak
+Detection", <a href="http://dx.doi.org/10.1198/jasa.2011.tm09654"><cite>Journal of the
+American Statistical Association</cite> <strong>106</strong> (2011): 719--731</a>
+	<li>Tianjiao Chu and Clark Glymour, "Search for Additive Nonlinear Time Series Causal Models", <a href="http://jmlr.csail.mit.edu/papers/v9/chu08a.html"><cite>Journal of Machine Learning Research</cite> <strong>9</strong> (2008): 967--991</a>
+	<li>Jianqing Fan and Qiwei Yao, <cite><a href="http://bactra.org/reviews/fan-yao/">Nonlinear Time Series: Nonparametric and Parametric Methods</a></cite> [Has a good treatment of additive autoregression models, among many other
+topics]
+	<li>Lukas Meier, Sara van de Geer and Peter B&uuml;hlmann,
+"High-Dimensional Additive
+Modeling", <cite>Annals of Statistics</cite> <strong>37</strong> (2009): 3779--3821, <a href="http://arxiv.org/abs/0806.4115">arxiv:0806.4115</a>
+	<li>Pradeep Ravikumar, John Lafferty, Han Liu, Larry Wasserman, "Sparse
+Additive Models", <a href="https://doi.org/10.1111/j.1467-9868.2009.00718.x"><cite>Journal of the Royal Statistical Society</cite> B <strong>71</strong> (2009):
+1009--1030</a>, <a href="http://arxiv.org/abs/0711.4555">arxiv:0711.4555</a>
+[a.k.a. "SpAM"]
+	<li>Simon N. Wood, "Stable and efficient multiple smoothing parameter estimation for generalized additive models", <cite>Journal of the American Statistical Association</cite> <strong>99</strong> (2004): 673--686 [<a href="http://www.maths.bath.ac.uk/~sw283/simon/papers/magic.pdf">PDF reprint via Prof. Wood</a>]
+	</ul>
+
+<ul>Recommended, historical:
+	<li>Mordecai Ezekiel, "A Method of Handling Curvilinear Correlation for
+Any Number of Variables", <cite>Journal of the American Statistical
+Association</cite> <strong>19</strong> (1924): 431--453
+[<a href="http://www.jstor.org/pss/2281561">JSTOR</a>.  The oldest publication
+I have found introducing and advocating additive, as opposed to linear,
+regression models.  The estimation procedure Ezekiel uses is
+even <em>almost</em> the same as modern "back-fitting", but will get into
+trouble with correlated input variables.]
+	</ul>
+
+
+<ul>Modesty forbids me to recommend:
+	<li>The chapter on additive models in <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite>
+	</ul>
+
+<ul>To read:
+	<li>Chun-Hao Chang, Sarah Tan, Ben Lengerich, Anna Goldenberg, Rich Caruana, "How Interpretable and Trustworthy are GAMs?", <a href="http://arxiv.org/abs/2006.06466">arxiv:2006.06466</a>
+	<li>Christophe Chesneau, Jalal Fadili, Bertrand Maillot, "Adaptive estimation of an additive regression function from weakly dependent data", <a href="http://arxiv.org/abs/1111.3994">arxiv:1111.3994</a>
+	<li>Andreas Christmann and Robert Hable, "Support vector machines
+for additive models: consistency and robustness", <a href="http://arxiv.org/abs/1007.4062">arxiv:1007.4062</a>
+	<li>Elise Dusseldorp, Claudio Conversano, and Bart Jan Van Os, "Combining an Additive and Tree-Based Regression Model Simultaneously: STIMA", <a href="http://dx.doi.org/:10.1198/jcgs.2010.06089"><citE>Journal of Computational and Graphical Statistics</cite> (2010) forthcoming</a>
+	<li>Karl Gregory, Enno Mammen, Martin Wahl, "Statistical inference in sparse high-dimensional additive models", <a href="https://doi.org/10.1214/20-AOS2011"><cite>Annals of Statistics</cite> <strong>49</strong> (2021): 1514--1536</a>,
+<a href="http://arxiv.org/abs/1603.07632">arxiv:1603.07632</a>
+	<li>Hong Gu, Toby Kenney, Mu Zhu,
+"Partial Generalized Additive Models: An Information-Theoretic Approach for Dealing With Concurvity and Selecting Variables", <a href="http://dx.doi.org/10.1198/jcgs.2010.07139"><cite>Journal of Computational and Graphical Statistics</cite> <strong>19</strong> (2010): 531--551</a>
+	<li>Benjamin Guedj, Pierre Alquier, "PAC-Bayesian Estimation and Prediction in Sparse Additive Models", <a href="http://arxiv.org/abs/1208.1211">arxiv:1208.1211</a>
+	<li>Jian Huang, Joel L. Horowitz, and Fengrong Wei, "Variable selection in nonparametric additive models", <a href="http://projecteuclid.org/euclid.aos/1278861249"><citE>Annals of Statistics</cite> <strong>38</strong> (2010): 2282--2313</a>
+	<li>Jiancheng Jiang, Yingying Fan and Jianqing Fan, "Estimation in
+additive models with highly or nonhighly correlated
+covariates", <a href="http://projecteuclid.org/euclid.aos/1268056621"><cite>Annals
+of Statistics</cite> <strong>38</strong> (2010): 1403--1432</a>, <a href="http://arxiv.org/abs/1010.0320">arxiv:1010.0320</a>
+	<li>Randy C. S. Lai, Hsin-Cheng Huang, and Thomas C. M. Lee, "Fixed and random effects selection in nonparametric additive mixed models", <a href="http://dx.doi.org/10.1214/12-EJS695"><cite>Electronic Journal of Statistics</cite> <strong>6</strong>
+(2012): 810--842</a>
+	<li>Andreas Mayr, Nora Fenske, Benjamin Hofner, Thomas Kneib, Matthias Schmid, "Generalized additive models for location, scale and shape for high dimensional data: A flexible approach based on boosting", <a href="http://dx.doi.org/10.1111/j.1467-9876.2011.01033.x"><cite>Journal of the Royal Statistical Society</cite> C forthcoming</a>
+	<li>Juhyun Park and Burkhardt Seifert, "Local additive estimation",
+<a href="http://dx.doi.org/10.1111/j.1467-9868.2009.00731.x"><cite>Journal of the Royal
+Statistical Society</cite> B <strong>72</strong> (2010): 171--191</a>,
+<a href="http://arxiv.org/abs/0806.0612">arxiv:0806.0612</a>
+	<li>Veeranjaneyulu Sadhanala and Ryan J. Tibshirani, "Additive models with trend filtering", <a href="https://doi.org/10.1214/19-AOS1833"><cite>Annals of Statistics</cite> <strong>47</strong> (2019): 3032--3068</a>
+	<li>Simon N. Wood, "Fast stable direct fitting and smoothness selection
+for Generalized Additive
+Models", <a href="http://arxiv.org/abs/0709.3906">arxiv:0709.3906</a>
+	<li>Yingcun Xia, "A Note on the backfitting estimation of
+additive models", <a href="http://arxiv.org/abs/0903.3470">arxiv:0903.3470</a>
+	<li>Lan Xue, Annie Qu, Jianhui Zhou, "Consistent Model Selection for Marginal Generalized Additive Model for Correlated Data", <a href="http://dx.doi.org/10.1198/jasa.2010.tm10128"><cite>Journal of the American Statistical Association</cite> forthcoming</a>
+	<li>Takuma Yoshida, Kanta Naito, "Asymptotics for penalized splines in generalized additive models", <a href="http://arxiv.org/abs/1208.3920">arxiv:1208.3920</a>
+	<li>Kyusang Yu, Byeong U. Park, Enno Mammen, "Smooth backfitting in generalized additive models", <cite>Annals of Statistics</cite> <strong>36</strong> (2008): 228--260, <a href="http://arxiv.org/abs/0803.1922">arxiv:0803.1922</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/additive-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/additive-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

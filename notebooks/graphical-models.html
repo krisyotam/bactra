@@ -1,0 +1,490 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Graphical Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Graphical Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 3 November 2001</i>
+
+<hr>
+
+<P>
+
+
+<P>That is, statistical models in which are represented by graphs or networks:
+random variables are nodes, and relationships of direct statistical dependence
+are shown as edges.  I'm sticking latent-variable and path-analysis models in
+here, too, because they all pretty much work the same way.  It's
+the <a href="graphical-causal-models.html">causal modeling</a> angle which got
+me interested in this originally, and which I still think is the most
+important, but there are many other uses.
+
+<P>(Some people call all of these "Bayesian graphs" or "Bayesian networks",
+using "Bayes" as a metonym for "conditional probability" &mdash; there are
+perfectly good frequentist interpretations of these models.  Others draw a
+distinction between "Bayesian networks", with directed edges between variables,
+and "Markov networks", with undirected edges. The distinction between directed
+and undirected is important, but "Bayes" and "Markov" don't really convey it,
+since directed graphs have Markov properties and one uses Bayes's rule all the
+time in undirected graphs.)
+
+<P>Things I want to understand better: frequentist inference procedures.
+Computational learning theory for graphical models (the paper by Janzing and
+Herrmann is good).  How to treat directed cyclic graphs?  How to
+treat <a href="chaos.html">dynamical systems</a>
+and <a href="time-series.html">time series</a>?
+
+<P><em>Not even a conjecture.</em>  Back in the 1960s, Chow and Liu (reference
+below) gave a polynomial-time algorithm for finding the best approximation to a
+global joint probability distribution using only pairwise interactions among
+the variables, i.e., the one which minimized the Kullback-Leibler divergence
+between the true and the approximating distribution.  I have read that
+extending this to even three-way interactions is NP-hard, though I don't know
+if it's NP-complete.  (1) How is the intractability result established?  (2) Is
+this the same as the computational phase transition one finds in going from
+2-SAT to 3-SAT, where the critical point is at two-point-something SAT?
+(Presumably the answer to (1) would shed some light on this.)  (3) Even if not,
+is there an analogous phase transition, perhaps in a different universality
+class? (Update in 2009, several years later: Bento and Montanari,
+below, <em>sounds</em> relevant, but I haven't read it yet.)
+
+<ul>See also:
+	<li><a href="factor-models.html">Factor Models</a>
+	<li><a href="graph-sampling.html">Graph Sampling Algorithms</a> (for answering "what would a typical graphical model do?")
+	<li><a href="learning-inference-induction.html">Machine Learning</a>
+	<li<><a href="markov.html">Markov Models</a>
+	<li><a href="spatial-statistics.html">Spatial Statistics and Spatial Stochastic Processes</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	</ul>
+
+<ul>Recommended, more general:
+	<li><a href="http://www.cs.berkeley.edu/~jordan/">Michael Irwin
+Jordan</a> (ed.), <cite>Learning in Graphical Models</cite>
+	<li>Jordan and Sejnowski (eds.), <cite>Graphical Models</cite> [Nice
+collection of papers from <cite>Neural Computation</cite>]
+	<li>Steffen Lauritzen, <cite>Graphical Models</cite> [A fairly
+abstract, but quite elegant, probabilistic/mathematical-statistical treatment.]
+	<li>Judea Pearl, <cite>Probabilistic Reasoning in Intelligent Systems</cite> [Though there are some ideas here about <a href="ai.html">AI</a> which seem unhelpful]
+	</ul>
+
+<ul>Recommended, more specialized:
+	<li>Genevera I. Allen, Zhandong Liu, "A Log-Linear Graphical Model for Inferring Genetic Networks from High-Throughput Sequencing Data", <a href="http://arxiv.org/abs/1204.3941">arxiv:1204.3941</a>
+	<li>Gavin Brown, Adam Pocock, Ming-Jie Zhao, Mikel Luj&aacute;n, "Conditional Likelihood Maximisation: A Unifying Framework for Information Theoretic Feature Selection", <a href="http://jmlr.csail.mit.edu/papers/v13/brown12a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>13</strong> (2012): 27--66</a>
+	<li>Venkat Chandrasekaran, Pablo A. Parrilo, Alan S. Willsky, "Latent variable graphical model selection via convex optimization", <a href="https://doi.org/	10.1214/11-AOS949"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 1935--1967</a>, <a href="http://arxiv.org/abs/1008.1290">arxiv:1008.1290</a>
+	<li>C. K. Chow and C. N. Liu, "Approximating Discrete Probability
+Distributions with Dependence Trees", <cite>IEEE Transactions on Information
+Theory</cite> <strong>14</strong> (1968): 462--467 [An old but very nice result
+on how to get the optimal approximation to a global probability distribution
+using only pairwise interactions among the variables]
+	<li>Diego Colombo, Marloes H. Maathuis, Markus Kalisch, Thomas S. Richardson, "Learning high-dimensional directed acyclic graphs with latent and selection variables", <a href="http://arxiv.org/abs/1104.5617">arxiv:1104.5617</a>
+	<li>David
+Danks, <a href="http://bactra.org/weblog/algae-2015-05.html#danks"><cite>Unifying
+the Mind: Cognitive Representations as Graphical Models</cite></a>
+	<li>Vanessa Didelez, "Causal Reasoning for Events in Continuous Time: A Decision–Theoretic Approach", <a href="http://www.homepages.ucl.ac.uk/~ucgtrbd/uai2015_causal/papers/didelez.pdf">UAI 2015</a>
+	<li>Finale Doshe-Velez, David Wingate, Joshua Tenenbaum and Nicholas Roy, "Infinite Dynamic Bayesian Networks", <a href="http://www.icml-2011.org/papers/483_icmlpaper.pdf">ICML 2011</a>
+	<li>Zubin Ghahramani, "Learning Dynamic Bayesian Networks," in Giles
+and Gori (eds.), <cite>Adaptive Processing of Sequences and Data
+Structures</cite>
+	<li>Zubin Ghahramani and Michael Irwin Jordan, "Factorial Hidden Markov
+Models,"
+<cite>Machine Learning</cite> <strong>29</strong> (1997): 245--273
+	<li>Fang Han, Han Liu, Brian Caffo, "Sparse Median Graphs Estimation in a High Dimensional Semiparametric Model", <a href="http://arxiv.org/abs/1310.3223">arxiv:1310.3223</a>
+	<li>Dominik Janzing and Daniel J. L. Herrmann, "Reliable and
+Efficient Inference of Bayesian Networks from Sparse Data by Statistical
+Learning Theory", <a
+href="http://arxiv.org/abs/cs.LG/0309015">cs.LG/0309015</a>
+	<li>Han Liu, Fang Han, Ming Yuan, John Lafferty, and Larry Wasserman, "The Nonparanormal SKEPTIC", ICML 2012, <a href="http://arxiv.org/abs/1206.6488">arxiv:1206.6488</a>
+	<li>Han Liu, John Lafferty and Larry Wasserman, "The Nonparanormal:
+Semiparametric Estimation of High Dimensional Undirected Graphs",
+<a href="http://jmlr.csail.mit.edu/papers/v10/liu09a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>10</strong> (2009): 2295--2328</a>
+= <a href="http://arxiv.org/abs/0903.0649">arxiv:0903.0649</a>
+	<li>John C. Loehlin, <cite>Latent Variable Models: An Introduction to
+Factor, Path, and Structural Analysis</cite> [An intro. to old-school linear
+latent-variable models, especially of the sort used by psychologists.  Good in
+its own domain, but does not make enough contact with modern graphical models.]
+	<li>Eric Mjolsness, "Stochastic Process Semantics for Dynamical Grammar
+Syntax: An Overview", <a
+href="http://arxiv.org/abs/cs.AI/0511073">cs.AI/0511073</a>
+	<li>Karthika Mohan, Judea Pearl and Jin Tian, "Graphical Models for Inference with Missing Data", <a href="http://papers.nips.cc/paper/4899-graphical-models-for-inference-with-missing-data">NIPS 2013</a> [There was at least one preprint version with the more pointed title "Missing Data as a Causal Inference Problem"]
+	<li>Jennifer Neville and David Jensen, "Relational Dependency Networks",
+<a
+href="http://jmlr.csail.mit.edu/papers/volume8/neville07a/neville07a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 653--692</a>
+	<li>Christopher J. Quinn, Todd P. Coleman, Negar Kiyavash, "Causal Dependence Tree Approximations of Joint Distributions for Multiple Random Processes", <a href="http://arxiv.org/abs/1101.5108">arxiv:1101.5108</a>
+	<li>Pradeep Ravikumar, Martin J. Wainwright, and John D. Lafferty,
+"High-dimensional Ising model selection using $\ell_1$-regularized logistic
+regression", <a href="http://projecteuclid.org/euclid.aos/1268056617"><cite>Annals
+of Statistics</cite> <strong>38</strong> (2010):
+1287--1319</a>, <a href="http://arxiv.org/abs/0804.4202">arxiv:0804.4202</a>
+	<li>Bo Thiesson, David Maxwell Chickering, David Heckerman, Christopher Meek, "ARMA Time-Series Modeling with Graphical Models", pp. 552--560 in UAI 2004, <a href="http://arxiv.org/abs/1207.4162">arxiv:1207.4162</a>
+	<li>Ilya Shpitser, Karthika Mohan and Judea Pearl, "Missing Data as a Causal and Probabilistic Problem", <a href="http://auai.org/uai2015/proceedings/papers/204.pdf">UAI 2015</a>
+	<li>Greg Ver Steeg, Aram Galstyan, "Discovering Structure in High-Dimensional Data Through Correlation Explanation", <a href="http://arxiv.org/abs/1406.1222">arxiv:1406.1222</a>
+	<li>Stephen Walsh and Paul Whitney, "A Graphical Approach to Diagnosing
+the Validity of the Conditional Independence Assumptions of a Bayesian Network
+Given Data",
+<a href="https://doi.org/10.1080/10618600.2012.657122"><cite>Journal of Computational and Graphical Statistics</cite> <strong>21</strong> (2012): 961--978</a>
+[Cute, for small networks with discrete variables.]
+	<li>Pawel Wocjan, Dominik Janzing, and Thomas Beth, "Required
+sample size for learning sparse Bayesian networks with many variables," <a
+href="http://arxiv.org/abs/cs.LG/0204052">cs.LG/0204052</a>
+	<li>Eric P. Xing, Michael I. Jordan, Stuart Russell, "A Generalized Mean Field Algorithm for Variational Inference in Exponential Families", UAI 2003,
+<a href="http://arxiv.org/abs/1212.2512">arxiv:1212.2512</a>
+	</ul>
+
+<ul>To read:
+	<li>Edoardo M. Airoldi, "Getting started in probabilistic graphical models", <a href="http://arxiv.org/abs/0706.2040">arxiv:0706.2040</a> [Tutorial
+aimed at biologists]
+	<li>Animashree Anandkumar, Kamalika Chaudhuri, Daniel Hsu, Sham M. Kakade, Le Song, Tong Zhang, "Spectral Methods for Learning Multivariate Latent Tree Structure", <a href="http://arxiv.org/abs/1107.1283">arxiv:1107.1283</a>
+[This sounds very much like Spearman's "tetrad equations" from 100 years ago!]
+	<li>A. Anandkumar, D. Hsu, S. M. Kakade, "Learning High-Dimensional Mixtures of Graphical Models", <a href="http://arxiv.org/abs/1203.0697">arxiv:1203.0697</a>
+	<li>Animashree Anandkumar, Vincent Y.F. Tan, Alan. S. Willsky, "High-Dimensional Gaussian Graphical Model Selection: Tractable Graph Families", <a href="http://arxiv.org/abs/1107.1270">arxiv:1107.1270</a>
+	<li>Animashree Anandkumar and Ragupathyraj Valluvan, "Learning loopy graphical models with latent variables: Efficient methods and guarantees",
+<a href="https://doi.org/10.1214/12-AOS1070"><cite>Annals of Statistics</cite>
+<strong>41</strong> (2013): 401--435</a>
+	<li>Erik Aurell, Magnus Ekeberg, "Inverse Ising inference using all the data", <a href="http://arxiv.org/abs/1107.3536">arxiv:1107.3536</a>
+	<li>Francis R. Bach and Michael I. Jordan, "Learning Graphical Models
+for Stationary Time Series", <a
+href="http://www.stat.berkeley.edu/tech-reports/650.abstract">UCB Statistics
+Tech. Rep. 650</a>
+	<li>Onureena Banerjee, Laurent El Ghaoui, Alexandre d'Aspremont, "Model
+Selection Through Sparse Maximum Likelihood
+Estimation", <a href="http://arxiv.org/abs/0707.0704">arxiv:0707.0704</a>
+	<li>Jose Bento, Morteza Ibrahimi and Andrea Montanari, "Learning
+Networks of Stochastic Differential Equations", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0715.pdf">PDF</a>]
+	<li>Jose Bento, Andrea Montanari, "Which graphical models are difficult to learn?", <a href="http://arxiv.org/abs/0910.5761">arxiv:0910.5761</a>
+	<li>Danny Bickson, Carlos Guestrin, "Linear Characteristic Graphical Models: Representation, Inference and Applications", <a href="http://arxiv.org/abs/1008.5325">arxiv:1008.5325</a>
+	<li>David Brillinger, "Remarks Concerning Graphical Models for
+Time Series and Point Processes," <cite>Revista de Econometria</cite>
+<strong>16</strong> (1996): 1--23 [<a
+href="http://stat-www.berkeley.edu/users/brill/Papers/econometria.ps">PS</a>]
+	<li>Clive G. Bowsher, "Stochastic kinetic models: Dynamic independence,
+modularity and
+graphs", <a href="http://projecteuclid.org/euclid.aos/1278861248"><cite>Annals
+of Statistics</cite>
+<strong>38</strong> (2010): 2242--2281</a>
+	<li>Matthias Brocheler and Lise Getoor, "Computing Marginal Distributions over Continuous Markov Networks for Statistical Relational Learning", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_1292.pdf">PDF</a>]
+	<li>Venkat Chandrasekaran, Pablo A. Parrilo, and Alan S. Willsky,
+"Latent variable graphical model selection via convex optimization",
+<a href="https://doi.org/10.1214/11-AOS949"><cite>Annals of Statistics</cite>
+<strong>40</strong> (2012): 1935--1967</a>, <a href="http://arxiv.org/abs/1008.1290">arxiv:1008.1290</a>
+	<li>R. Chaves, L. Luft, T. O. Maciel, D. Gross, D. Janzing, B. Sch&ouml;lkopf, "Inferring latent structures via information inequalities",
+UAI 2014, <a href="http://arxiv.org/abs/1407.2256">arxiv:1407.2256</a>
+	<li>Jie Cheng, Elizaveta Levina, Ji Zhu, "High-dimensional Mixed Graphical Models", <a href="http://arxiv.org/abs/1304.2810">arxiv:1304.2810</a>
+	<li>Michael Chertkov and Vladimir Y. Chernyak
+		<ul>
+		<li>"Loop calculus in statistical physics and information
+science", <a href="https://doi.org/10.1103/PhysRevE.73.065102"><cite>Physical
+Review E</cite> <strong>73</strong> (2006): 065102</a>
+= <a href="http://arxiv.org/abs/cond-mat/0601487">cond-mat/0601487</a>
+		<li>"Loop series for discrete statistical models on graphs",
+<a href="http://arxiv.org/abs/cond-mat/0603189">cond-mat/0603189</a>
+		</ul>
+	<li>David Maxwell Chickering, "Optimal Structure Identification
+With Greedy Search," <cite>Journal of Machine Learning Research</cite>
+<strong>3</strong> (2002): 507--554
+	<li>Robert G. Cowell, A. Philip Dawid, Steffen L. Lauritzen and David
+J. Spiegelhalter, <cite>Probabilistic Networks and Expert Systems</cite>
+	<li>David Cox and Nanny Warmuth, <cite>Multivariate Dependcencies: Models, Analysis, and Interpretation</cite>
+	<li>Mihai Cucuringu, Jesus Puente, David Shue, "Model Selection in Undirected Graphical Models with the Elastic Net", <a href="http://arxiv.org/abs/1111.0559">arxiv:1111.0559</a>
+	<li>Rainer Dahlhaus, "Graphical interaction models for
+multivariate time series," <cite>Metrika</cite> <strong>51</strong>
+(2000): 157--172
+	<li>Bin Dai, Shilin Ding, Grace Wahba, "Multivariate Bernoulli Distribution", <a href="http://arxiv.org/abs/1206.1874">arxiv:1206.1874</a>
+	<li>Gabriel C. G. de Abreu, Rodrigo Labouriau, David Edwards, "High-dimensional Graphical Model Search with gRapHD R Package", <cite>Journal of
+Statistical Software</cite> <strong>37</strong> (2010), <a href="http://arxiv.org/abs/0909.1234">arxiv:0909.1234</a>
+	<li>Luis M. de Campos, "A Scoring Function for Learning Bayesian Networks based on Mutual Information and Conditional Independence Tests",
+<a href="http://jmlr.csail.mit.edu/papers/v7/decampos06a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>7</strong> (2006): 2149--2187</a>
+[Sounds damn cool]
+	<li>Amir Dembo and Andrea Montanari, "Gibbs Measures and Phase Transitions on Sparse Random Graphs", <a href="http://arxiv.org/abs/0910.5460">arxiv:0910.5460</a>
+	<li>Amir Dembo, Andrea Montanari, Nike Sun, "Factor models on locally tree-like graphs", <a href="http://arxiv.org/abs/1110.4821">arxiv:1110.4821</a>
+	<li>Pedro Domingos and Daniel Lowd, <a href="https://doi.org/10.2200/S00206ED1V01Y200907AIM007"><cite>Markov Logic: An Interface Layer for Artificial Intelligence</cite></a>
+	<li>Vanessa Didelez, "Graphical models for marked point processes based on local independence", <a href="http://arxiv.org/abs/0710.5874">arxiv:0710.5874</a>
+	<li>Mathias Drton, Rina Foygel, and Seth Sullivant, "Global identifiability of linear structural equation models", <a href="http://projecteuclid.org/euclid.aos/1299680957"><cite>Annals of
+Statistics</cite> <strong>39</strong> (2011): 865--886</a>
+	<li>Michael Eichler
+		<ul>
+		<li>"Fitting Graphical Interaction Models to Multivariate Time Series", UAI 2006, <a href="http://arxiv.org/abs/1206.6839">arxiv:1206.6839</a>
+		<li>"Graphical modelling of multivariate time
+series", <a href="http://arxiv.org/abs/math.ST/0610654">math.ST/0610654</a>
+		<li>"A note on global Markov properties for mixed graphs", <a href="http://arxiv.org/abs/1107.3036">arxiv:1107.3036</a>
+		</ul>
+	<li>Seif Eldawlatly, Yang Zhou, Rong Jin
+and Karim G. Oweiss, "On the Use of Dynamic Bayesian Networks in Reconstructing Functional Neuronal Networks from Spike Train Ensembles", <a href="https://doi.org/"><cite>Neural Computation</cite> <strong>22</strong> (2010): 158--189</a>
+	<li>Gal Elidan, Iftach Nachman and Nir Friedman, "'Ideal Parent'
+Structure Learning for Continuous Variable Bayesian
+Networks", <a
+href="http://jmlr.csail.mit.edu/papers/v8/elidan07a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>8</strong> (2007): 1799--1833</a>
+	<li>Sergi Elizalde and Kevin Woods, "Bounds on the number of inference
+functions of a graphical
+model", <a href="http://arxiv.org/abs/math.CO/0610233">math.CO/0610233</a>
+	<li>Robin J. Evans and Thomas S. Richardson, "Markovian acyclic
+directed mixed graphs for discrete
+data", <a href="https://doi.org/10.1214/14-AOS1206"><cite>Annals of
+Statistics</cite> <strong>42</strong> (2014): 1452--1482</a>
+	<li>Richard G. Everitt, "Bayesian Parameter Estimation for Latent Markov Random Fields and Social Networks", <a href="https://doi.org/10.1080/10618600.2012.687493"><cite>Journal of Computational and Graphical Statistic</cite>
+<strong>21</strong> (2012): 940--960</a>
+	<li>Juan Ferr&aacute;ndiz, Enrique F. Castillo and Pilar Sanmartin,
+"Temporal aggregation in chain graph models", <a
+href="https://doi.org/10.1016/j.jspi.2004.03.012"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>133</strong> (2005):
+69--93</a>
+	<li>G. David Forney, Jr., Pascal O. Vontobel, "Partition Functions of Normal Factor Graphs", <a href="http://arxiv.org/abs/1102.0316">arxiv:1102.0316</a>
+	<li>Frey, <cite>Graphical Models in Machine Learning and Data
+Communication</cite>
+	<li>Roland Fried and Vanessa Didelez, "Latent variable analysis and
+partial correlation graphs for multivariate time series", <a
+href="https://doi.org/10.1016/j.spl.2005.04.002"><cite>Statistics and
+Probability Letters</cite> <strong>73</strong> (2005): 287--296</a>
+	<li>Cyril Furtlehner, Jean-Marc Lasgouttes, Arnaud De La Fortelle,
+"Belief Propagation and Bethe approximation for Traffic Prediction",
+<a href="http://arxiv.org/abs/physics/0703159">physics/0703159</a>
+	<li>Dan Geiger, David Heckerman, Henry King, and Christopher
+Meek, "Stratified exponential families: Graphical models and model selection",
+<a href="https://doi.org/10.1214/aos/1009210550"><cite>Annals of
+Statistics</cite> <strong>29</strong> (2001): 505--529</a>
+	<li>Christophe Giraud, "Estimation of Gaussian graphs by model
+selection", <a href="http://arxiv.org/abs/0710.2044">arxiv:0710.2044</a>
+	<li>Vibhav Gogate, William Austin Webb, and Pedro Domingos, "Learning
+Efficient Markov Networks", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_1083.pdf">PDF</a>]
+	<li>Green, Hjort and Richardson (eds.), <Cite>Highly Structured
+Stochastic Systems</cite>
+	<li>Vikas Hamine and Paul Helman, "Learning Optimal Augmented Bayes
+Networks", <a href="http://arxiv.org/abs/cs.LG/0509055">cs.LG/0509055</a>
+	<li>Patrick L. Harrington, Jr., and Alfred O. Hero III, "Spatio-Temporal Graphical Model Selection", <a href="http://arxiv.org/abs/1004.2304">arxiv:1004.2304</a>
+	<li>Raymond Hemmecke, Silvia Lindner, Milan Studeny, "Learning restricted Bayesian network structures", <a href="http://arxiv.org/abs/1011.6664">arxiv:1011.6664</a>
+	<li>Holger H&ouml;fling and Robert Tibshirani, "Estimation of Sparse
+Binary Pairwise Markov Networks using
+Pseudo-likelihoods", <a
+href="http://jmlr.csail.mit.edu/papers/v10/hoefling09a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>10</strong> (2009): 883--906</a>
+	<li>Shiro Ikeda, Toshiyuki Tanaka and Shun-ichi Amari, "Stochastic
+Reasoning, Free Energy, and Information
+Geometry", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/9/1779"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1779--1810</a>
+	<li>Manfred Jaeger &amp; co., <a
+href="http://www.cs.aau.dk/~jaeger/Primula/">Primula</a> [Java implementation
+of a modeling language for relational Bayesian networks; released under GPL]
+	<li>Ali Jalali, Chris Johnson, Pradeep Ravikumar, "On Learning Discrete Graphical Models Using Greedy Methods", <a href="http://arxiv.org/abs/1107.3258">arxiv:1107.3258</a>
+	<li>Kohler and Friedman, <cite>Graphical Models</cite>
+	<li>Mladen Kolar, Eric P. Xing, "Estimating Networks With Jumps", <a href="http://arxiv.org/abs/1012.3795">arxiv:1012.3795</a>
+	<li>Nicole Kraemer, Juliane Schaefer, Anne-Laure Boulesteix,
+"Regularized estimation of large-scale gene association networks using
+graphical Gaussian
+models", <a href="http://arxiv.org/abs/0905.0603">arxiv:0905.0603</a>
+	<li>John Lafferty, Han Liu, Larry Wasserman, "Sparse Nonparametric Graphical Models", <a href="http://arxiv.org/abs/1201.0794">arxiv:1201.0794</a>
+	<li>Sophie L&egrave;bre, "Inferring dynamic genetic networks with low order independencies", <a href="http://arxiv.org/abs/0704.2551">arxiv:0704.2551</a>
+	<li>Shai Litvak and Shimon Ullman, "Cortical Circuitry Implementing Graphical Models", <a href="https://doi.org/10.1162/neco.2009.05-08-783"><cite>Neural Computation</cite>
+<strong>21</strong> (2009): 3010--3056</a> [or rather, models of cortical circuitry implementing graphical models]
+	<li>Han Liu, Xi Chen, John Lafferty, Larry Wasserman, "Graph-Valued Regression", <a href="http://arxiv.org/abs/1006.3972">arxiv:1006.3972</a>
+	<li>Han Liu, John Lafferty and Larry Wasserman, "Tree
+Density Estimation", <a href="http://arxiv.org/abs/1001.1557">arxiv:1001.1557</a>
+	<li>Han Liu, Kathryn Roeder, Larry Wasserman, "Stability Approach to Regularization Selection (StARS) for High Dimensional Graphical Models", <a href="http://arxiv.org/abs/1006.3316">arxiv:1006.3316</a> == <a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0834.pdf">NIPS 23 (2010)</a>
+	<li>Han Liu, Min Xu, Haijie Gu, Anupam Gupta, John Lafferty, Larry Wasserman, "Forest Density Estimation", <a href="http://jmlr.csail.mit.edu/papers/v12/liu11a.html"><cite>Journal of Machine
+Learning Research</cite> <strong>12</strong> (2011): 907--951</a>
+	<li>Stephen Luttrell, "Adaptive Cluster Expansion (ACE): A Hierarchical
+Bayesian Network", <a
+href="http://arxiv.org/abs/cs.NE/0410020">cs.NE/0410020</a>
+	<li>Marc Maier, Katerina Marazopoulou, David Jensen, "Reasoning about Independence in Probabilistic Models of Relational Data", <a href="http://arxiv.org/abs/1302.4381">arxiv:1302.4381</a>
+	<li>Giovanni M. Marchetti, Nanny Wermuth, "Matrix representations and independencies in directed acyclic graphs", <a href="http://arxiv.org/abs/0904.0333">arxiv:0904.0333</a>
+	<li>Lilyana Mihalkova, Lise Getoor, "Lifted Graphical Models: A Survey", <a href="http://arxiv.org/abs/1107.4966">arxiv:1107.4966</a>
+	<li>Eric Mjolsness, "Labeled graph notations for graphical models", UCI
+School of Information and Computer science Technical Report 04-03 [<a
+href="http://computableplant.ics.uci.edu/papers/graphNotationsTR.pdf">PDF</a>]
+	<li>Andrea Montanari, "Graphical Models Concepts in Compressed Sensing", <a href="http://arxiv.org/abs/1011.4328">arxiv:1011.4328</a>
+	<li>Guido Montufar, Johannes Rauh, Nihat Ay, "Maximal Information Divergence from Statistical Models defined by Neural Networks", <a href="http://arxiv.org/abs/1303.0268">arxiv:1303.0268</a>
+	<li>E. Mossel, S. Roch and A. Sly, "Robust Estimation of Latent Tree Graphical Models: Inferring Hidden States With Inexact Parameters",
+<a href="https://doi.org/10.1109/TIT.2013.2251927">IEEE Transactions on Information Theory</cite>
+<strong>59</strong> (2013): 4357--4373</a>
+	<li>Ilias Moysidis, Bing Li, "Simultaneous Estimation of Graphical Models by Neighborhood Selection", <a href="http://arxiv.org/abs/2206.08120">arxiv:2206.08120</a>
+	<li>Mukund Narasimhan, Jeff A. Bilmes, "PAC-learning bounded tree-width Graphical Models", <a href="http://arxiv.org/abs/1207.4151">arxiv:1207.4151</a>
+	<li>Henrik Nyman, Johan Pensar, Timo Koski, Jukka Corander, "Stratified Graphical Models: Context-Specific Independence in Graphical Models", <a href="https://doi.org/10.1214/14-BA882"><cite>Bayesian Analysis</cite> <strong>9</strong> (2014): 883--908</a>, <a href="http://arxiv.org/abs/1309.6415">arxiv:1309.6415</a>
+	<li>Lior Pachter and Bernd Sturmfels
+		<ul>
+		<li>"Tropical Geometry of Statistical Models", <a
+href="http://arxiv.org/abs/q-bio.QM/0311009">q-bio.QM/0311009</a>
+		<li>"Parametric Inference for Biological Sequence Analysis", <a
+href="http://arxiv.org/abs/q-bio.GN/0401033">q-bio.GN/0401033</a>
+		</ul>
+	<li>Alessandro Pelizzola, "Cluster variation method in statistical
+physics and probabilistic graphical models", <a
+href="https://doi.org/10.1088/0305-4470/38/33/R01"><cite>Journal of Physics
+A: Mathematical and General</cite> <strong>38</strong> (2005): R309--R339</a>
+= <a href="http://arxiv.org/abs/cond-mat/0508216">cond-mat/0508216</a>
+	<li>Jose M. Pena
+		<ul>
+		<li>"Reading Dependencies from Covariance Graphs", <a href="http://arxiv.org/abs/1010.4504">arxiv:1010.4504</a>
+		<li>"Every LWF and AMP chain graph originates from a set of causal models", <a href="http://arxiv.org/abs/1312.2967">arxiv:1312.2967</a>
+		</ul>
+	<li>Jose M. Pena, Roland Nilsson, Johan Bj&ouml;rkegren, Jesper Tegn&eacute;r, "Identifying the Relevant Nodes Without Learning the Model", UAI 2006,
+<a href="http://arxiv.org/abs/1206.6847">arxiv:1206.6847</a>
+	<li>Tapani Raiko, Harri Valpola, Markus Harva and Juha Karhunen,
+"Building Blocks for Variational Bayesian Learning of Latent Variable
+Models", <a
+href="http://jmlr.csail.mit.edu/papers/volume8/raiko07a/raiko07a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 155--201</a>
+	<li>Johannes Rauh, Nihat Ay, "Robustness and Conditional Independence Ideals", <a href="http://arxiv.org/abs/1110.1338">arxiv:1110.1338</a>
+	<li>Marco Reale, <cite>A Graphical Modelling Approach to Time
+Series,</cite> Ph.D. thesis, Lancaster University, 1998 [<a
+href="http://www.math.canterbury.ac.nz/~mathmcr/research.html">Reale's
+website</a>]
+	<li>Marco Reale and Granville Tunnicliffe Wilson
+		<ul>
+		<li>"Identification of vector AR models with recursive
+structural errors using conditional independence graphs"
+		<li>"The Sampling Properties of Conditional Independence Graphs
+for Structural Vector Autoregressions"
+		  </ul>
+	<li>T. Rizzo, B. Wemmenhove, H.J. Kappen, "On Cavity Approximations for
+Graphical
+Models", <a href="http://arxiv.org/abs/cond-mat/0608312">cond-mat/0608312</a>
+	<li>Joshua W. Robinson, Alexander J. Hartemink, "Learning Non-Stationary Dynamic Bayesian Networks", <a href="http://jmlr.csail.mit.edu/papers/v11/robinson10a.html">Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 3647--3680</a>
+	<li>Philipp R&uuml;timann and Peter B&uuml;hlmann, "High
+dimensional sparse covariance estimation via directed acyclic graphs",
+<a href="http://arxiv.org/abs/0911.2375">arxiv:0911.2375</a> = <a href="http://projecteuclid.org/euclid.ejs/1259677088"><cite>Electronic
+Journal of Statistics</cite> <strong>3</strong> (2009): 1133--1160</a>
+	<li>Kayvan Sadeghi, Steffen L. Lauritzen, "Markov Properties for Loopless Mixed Graphs", <a href="http://arxiv.org/abs/1109.5909">arxiv:1109.5909</a>
+	<li>Federico Schl&uuml;ter, "A survey on independence-based Markov networks learning", <a href="http://arxiv.org/abs/1108.2283">arxiv:1108.2283</a>
+	<li>Marco Scutari
+		<ul>
+		<li>"Learning Bayesian Networks with the bnlearn
+Package", <a href="http://arxiv.org/abs/0908.3817">arxiv:0908.3817</a>
+		<li>"Measures of Variability for Bayesian Network Graphical Structures", <a href="http://arxiv.org/abs/1005.4214">arxiv:1005.4214</a>
+		</ul>
+	<li>Timo J. Septer, Jacob Dijkstra and Frans N. Stokman, "Detecting and measuring crucial differences between cognitive maps", <a href="https://doi.org/10.1177/1043463112463915"><cite>Rationality and Society</cite> <strong>24</strong> (2012): 383--407</a>
+	<li>Tomi Silander, Teemu Roos, Petri Myllymaki, "Locally Minimax Optimal Predictive Modeling with Bayesian Networks", <cite>Journal of Machine
+Learning Research Workshop and Conference Proceedings</cite> <strong>5</strong> (AISTATS 2009): 504--511</a>
+	<li>Ricardo Silva, Robert B. Gramacy, "Gaussian Process Structural Equation Models with Latent Variables", <a href="http://arxiv.org/abs/1002.4802">arxiv:1002.4802</a> [Heard the talk at UAI 2010, but I want the details.]
+	<li>Milan Studeny, <cite>Probabilistic Conditional Independence
+Structures</cite> ["The main topic of the monograph is a non-graphical
+algebraic method for describing probabilistic CI structures. However, one of
+the first two chapters in the book recalls and gathers basic mathematical tools
+for study of probabilistic conditional independence (CI) and the other one is a
+sketchy overview of recent advanced graphical approaches to the desciption of
+CI structures. The next four chapters develop the non-graphical method. The
+last standard chapter is an attempt to apply the method in practice: it is
+devoted to learning Bayesian nets and it is more mathematical (and
+'philosophical') revision of some methods for learning Bayesian networks. The
+main aim of that chapter is to indicate that an algebraic approach can also be
+applied in this area."]
+	<li>Charles Sutton, Andrew McCallum, "An Introduction to Conditional Random Fields", <a href="http://arxiv.org/abs/1011.4088">arxiv:1011.4088</a>
+	<li>Charles Sutton, Andrew McCallum and Khashayar Rohanimanesh,
+"Dynamic Conditional Random Fields: Factorized Probabilistic Models for
+Labeling and Segmenting Sequence Data", <a
+href="http://jmlr.csail.mit.edu/papers/volume8/sutton07a/sutton07a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 693--723</a>
+	<li>Vincent Y. F. Tan, Animashree Anandkumar, Lang Tong and Alan
+S. Willsky, "A Large-Deviation Analysis of the Maximum-Likelihood Learning of
+Markov Tree
+Structures", <a href="https://doi.org/10.1109/TIT.2011.2104513"><cite>IEEE Transactions on Information Theory</cite> <strong>57</strong> (2011): 1714--1735</a>, <a href="http://arxiv.org/abs/0905.0940">arxiv:0905.0940</a>
+[Large deviations for Chow-Liu trees]
+	<li>Sara van de Geer, Peter B&uuml;hlmann, "$\ell_0$-penalized maximum likelihood for sparse directed acyclic graphs", <a href="http://arxiv.org/abs/1205.5473">arxiv:1205.5473</a>
+	<li>Guy Van den Broeck, Kristian Kersting, Sriraam Natarajan, David Poole (eds.), <a href="https://doi.org/10.7551/mitpress/10548.001.0001"><cite>]
+';An Introduction to Lifted Probabilistic Inference</cite></a>
+	<li>Vivian Viallon, Onureena Banerjee, Gregoire Rey, Eric Jougla, Joel Coste, "An empirical comparative study of approximate methods for binary graphical models; application to the search of associations among causes of death in French death certificates", <a href="http://arxiv.org/abs/1004.2287">arxiv:1004.2287</a>
+	<li>Martin J. Wainwright and Michael I. Jordan, "Graphical Models,
+Exponential Families, and Variational Inference", <a href="http:/dx.doi.org/10.1561/2200000001"><cite>Foundations and Trends in Machine Learning</cite> <strong>1</strong> (2008): 1--305</a> [<a href="http://www.cs.berkeley.edu/~jordan/papers/wainwright-jordan-fnt.pdf">PDF reprint via Prof. Jordan</a>]
+	<li>Nanny Wermuth, "Probability distributions with summary graph structure", <cite>Bernoulli</cite> <strong>17</strong> (2011): 845--879, <a href="http://arxiv.org/abs/1003.3259">arxiv:1003.3259</a>
+	<li>Nanny Wermuth, D.R. Cox, "Concepts and a case study for a flexible class of graphical Markov models", <a href="http://arxiv.org/abs/1303.1436">arxiv:1303.1436</a>
+	<li>David H. Wolpert, "Uncertainty relations and fluctuation theorems for Bayes nets", <a href="http://arxiv.org/abs/1911.02700">arxiv:1911.02700</a>
+	<li>Lingzhou Xue, Hui Zou, "Regularized rank-based estimation of high-dimensional nonparanormal graphical models", <cite>Annals of Statistics</cite>
+<strong>40</strong> (2012): 2541--2571, <a href="http://arxiv.org/abs/1302.3082">arxiv:1302.3082</a>
+	<li>Gui-Bo Ye, Yuanfeng Wang, Yifei Chen, Xiaohui Xie, "Efficient Latent Variable Graphical Model Selection via Split Bregman Method", <a href="http://arxiv.org/abs/1110.3076">arxiv:1110.3076</a>
+	<li>Jonathan S. Yedidia, William T. Freeman and Yair Weiss,
+"Understanding Belief Propagation and its Generalizations", <a
+href="http://www.merl.com/publications/TR2001-022/">Mitsubshi Electric Research
+Laboratories Tech. Rep. 2001-22</a>
+	<li>Marco Zaffalon and Marcus Hutter, "Robust Inference of Trees",
+<a href="http://arxiv.org/abs/cs.LG/0511087">cs.LG/0511087</a>
+	<li>Tuo Zhao, Han Liu, Kathryn Roeder, John Lafferty, Larry Wasserman, "The <tt>huge</tt> Package for High-dimensional Undirected Graph Estimation in R",
+<a href="http://jmlr.org/papers/v13/zhao12a.html"><cite>Journal of Machine
+Learning Research</cite> <strong>13</strong> (2012): 1059--1062</a>
+	<li>Shuheng Zhou, John Lafferty, Larry Wasserman, "Time Varying Undirected Graphs", <a href="http://arxiv.org/abs/0802.2758">arxiv:0802.2758</a>
+	<li>Or Zuk, Shiri Margel, Eytan Domany, "On the Number of Samples Needed to Learn the Correct Structure of a Bayesian Network", UAI 2006, <a href="http://arxiv.org/abs/1206.6862">arxiv:1206.6862</a>
+	<li>Piotr Zwiernik, "An Asymptotic Behaviour of the Marginal Likelihood for General Markov Models", <a href="http://jmlr.csail.mit.edu/papers/v12/zwiernik11a.html"><cite>Journal of Machine Learning Research</cite> <strong>12</strong> (2011): 3283--3310</a> [where "general Markov models" == "binary graphical tree models where all the inner nodes of a tree represent binary hidden variables"]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/graphical-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/graphical-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

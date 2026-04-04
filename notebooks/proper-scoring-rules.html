@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Proper Scoring Rules</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Proper Scoring Rules</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 31 Mar 2026 09:20</i>
+<br><i><a href="faq.html#5.4">First version</a>: 30 March 2026</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\]
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> Re-purposed teaching material (down to the horizontal rule).</blockquote>
+
+<P>We want to guess at $Y$, a binary random variable that's either 0 or 1, with $
+\Prob{Y=1}=p $, but we want to predict a <em>probability</em> $ 0 \leq q \leq 1
+$ that $ Y=1 $.  After we make our prediction, we incur a <strong>loss</strong>
+$ \ell(Y, q) $.  Examples include:
+<ul>
+<li> the <strong>absolute loss</strong> $ \ell(Y,q) = |Y-q| $;
+<li> the squared
+   error loss
+   $\ell(Y,q) = (Y-q)^2$;
+	<ul>
+	<li> Also called, in this context, the "Brier score"
+	</ul> 
+<li> and the negative log probability loss $ \ell(Y,q) = -y\log{q} - (1-y)\log{(1-q)} $.
+	<ul>
+	<li> A.k.a. "log probability loss", "log loss", and other synonyms.
+	</ul>
+</ul>
+
+A loss function, for this kind of probability prediction, is called
+a <strong>proper scoring function</strong>, and leads to a <strong>proper
+scoring rule</strong>, when $ \Expect{\ell(Y, q)} $ is uniquely minimized by
+setting $ q=p $.
+
+<ol>Exercises:
+<li> Show that the squared error loss is a
+         proper scoring function.
+<li> Show that the log probability loss is a
+        proper scoring function.  <em>Hint</em>: show that $ \frac{x}{1-x} $ is invertible for $x \in [0,1]$.
+<li> Show that the absolute loss is minimized by setting $q=1$ if $p>1/2$ and $q=0$ if $p<1/2$, so it is not a proper scoring function.
+<li> <em>Proper scoring and accuracy</em>: Alice and Babur are both asked to
+      predict a sequence of independent and identically distributed $ Y_1, Y_2,
+      \ldots Y_n, \ldots $.  Suppose that $ \Prob{Y_i=1} = p $ (for all $i$); that
+      Alice thinks the probability that $ Y_i=1 $ is in fact $p$; and that Babur
+      thinks that the probability that $ Y_i=1 $ is $ q \neq p $.  Both Alice and
+      Babur are evaluated using a proper scoring rule --- the <em>same</em> proper scoring rule.  Explain why, in the
+      long run, Alice will have a lower (that is, better) score than Babur.
+<li> <em>Proper scoring and honesty</em>: Babur truly
+       believes the probability that $ Y=1 $ is $p$, but he is tempted to
+       publicly predict a different probability $q$.  Show that, if Babur is
+       evaluated using a proper scoring rule, his expectation of his score is
+       minimized by predicting $ q=p $ (that is, by honestly reporting his true
+       belief, and not something else).
+<li> <em>Proper scoring and calibration</em>: A
+       probability forecast is <strong>calibrated</strong> when the events it claims have
+       probability $q$ actually happen with frequency $q$.  (It snows on
+       90% of the days where the forecast claims a 90% chance of snow, and so
+       forth.)  Explain the connection between calibration and proper scoring
+       rules.
+</ol>
+
+All of this extends to more-than-binary outcomes, and to conditional probabilities,
+with only some notational overhead.
+
+<hr>
+
+<ul>Queries:
+	<li>For what proper scoring rules is it sufficient to know the distribution only up to a constant factor, so that we do not need to calculate the normalizing factor for the distribution?
+	<li>If the distribution <em>is</em> normalized, what are the best reasons to use a proper scoring function <em>other than</em> log probability?
+	</ul>
+
+<P>Embarrassingly, for teaching, I have no earthly recollection of where I
+learned about this subject.
+
+<ul>See also:
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+
+
+<ul>Recommended (completely inadequate):
+	<li>Tilmann Gneiting, Fadoua Balabdaoui and Adrian E. Raftery, "Probabilistic Forecasts, Calibration and Sharpness", <a href="https://doi.org/10.1111/j.1467-9868.2007.00587.x"><cite>Journal of the Royal Statistical Society B</cite> <strong>69</strong> (2007): 243--268</a>
+	<li>Johanna F. Ziegel and Tilmann Gneiting, "Copula Calibration",
+<a href="http://arxiv.org/abs/1307.7650">arxiv:1307.7650</a>
+	</ul>
+
+<ul>To read:
+	<li>Jonas R. Brehmer, Kirstin Strokorb, "Why scoring functions cannot assess tail properties", <a href="https://doi.org/10.1214/19-EJS1622"><cite>Electronic Journal of Statistics</cite> <strong>13</strong> (2019): 4015--4034</a>
+	<li>A. Philip Dawid, Steffen Lauritzen, Matthew Parry, "Proper local scoring rules on discrete sample spaces",
+<a href="https://doi.org/10.1214/12-AOS972"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 593--608</a>
+	<li>A. Philip Dawid and Monica Musio, "Theory and Applications of Proper Scoring Rules", <a href="https://doi.org/10.1007/s40300-014-0039-y"><cite>Metron</cite> <strong>72</strong> 92014): 169--183</a> <a href="http://arxiv.org/abs/1401.0398">arxiv:1401.0398</a>
+	<li>Philip Dawid, Monica Musio, and Laura Ventura, "Minimum scoring rule inference", <a href="https://doi.org/10.1111/sjos.12168"><cite>Scandinavian Journal of Statistics</cite> <strong>43</strong> (2016): 123--138</a>, <a href="http://arxiv.org/abs/1403.3920">arxiv:1403.3920</a>
+	<li>Hailiang Du, "Beyond Strictly Proper Scoring Rules: The Importance of Being Local", <a href="http://arxiv.org/abs/2012.12499">arxiv:2012.12499</a>
+	<li>Werner Ehm, and Tilmann Gneiting, "Local proper scoring rules of order two", <a href="https://doi.org/10.1214/12-AOS973"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 609--637</a>
+	<li>Luciana Ferrer, Daniel Ramos, "Evaluating Posterior Probabilities: Decision Theory, Proper Scoring Rules, and Calibration", <a href="http://arxiv.org/abs/2408.02841">arxiv:2408.02841</a>
+	<li>Tilmann Gneiting and Matthias Katzfuss, "Probabilistic Forecasting", <a href="https://doi.org/10.1146/annurev-statistics-062713-085831"><cite>Annual Review of Statistics and Its Application</cite> <strong>1</strong> (2014): 125--151</a>
+	<li>Alexander Henzi, Johanna F. Ziegel, "Valid sequential inference on probability forecast performance", <a href="http://arxiv.org/abs/2103.08402">arxiv:2103.08402</a>
+	<li>Alexander Jordan, Fabian Kr&uuml;ger, and Sebastian Lerch, "Evaluating Probabilistic Forecasts with scoringRules", <a href="https://doi.org/10.18637/jss.v090.i12"><cite>Journal of Statistical Software</cite> <strong>90:12</strong> (2019): 1--37</a>
+	<li>Tze Leung Lai, Shulamith T. Gross, David Bo Shen, "Evaluating probability forecasts", <a href="https://doi.org/10.1214/11-AOS902"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 2356--2382</a>, <a href="http://arxiv.org/abs/1202.5140">arxiv:1202.5140</a>
+	<li>Matthew Parry, A. Philip Dawid, Steffen Lauritzen, "Proper local scoring rules", <a href="https://doi.org/10.1214/12-AOS971"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 561--592</a>
+	<li>Joel Predd, Robert Seiringer, Elliott H. Lieb, Daniel Osherson, Vincent Poor, Sanjeev Kulkarni, "Probabilistic coherence and proper scoring rules",
+<cite>IEEE Transactions on Information Theory</cite> <strong>55</strong> (2009): 4786, <a href="http://arxiv.org/abs/0710.3183">arxiv:0710.3183</a>
+	<li>Alexander Tsyplakov, "Evaluation of Probabilistic Forecasts:
+Proper Scoring Rules and Moments", <a href="https://mpra.ub.uni-muenchen.de/45186/">MPRA 45186</a> (2013)
+	<li>Florian Ziel, Kevin Berk, "Multivariate Forecasting Evaluation: On Sensitive and Strictly Proper Scoring Rules", <a href="http://arxiv.org/abs/1910.07325">arxiv:1910.07325</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/proper-scoring-rules.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/proper-scoring-rules.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,211 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Recovering Networks from Noisy Observations</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Recovering Networks from Noisy Observations</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 06 Mar 2026 07:27</i>
+<br><i><a href="faq.html#5.4">First version</a>: 29 September 2024</i>
+
+<hr>
+
+<P>
+
+
+<blockquote>First version 19 November 2021 (as an e-mail to colleagues after a seminar); prepared for posting 29 September 2024 because I ran across it again cleaning stuff up, and had done nothing with it in the meanwhile.</blockquote>
+
+Suppose $G^{(n)}$ is a simple undirected graph on $n$ nodes, generated from some well-behaved
+network model, for simplicity here
+a <a href="stochastic-block-models.html">stochastic block model</a>.  As I
+explain below, I think the argument will carry over to
+any <a href="graph-limits.html">conditionally-independent dyad/graphon</a>
+network model, so long as the edge probabilities are bounded away from 0 and 1,
+but the jargon is a little easier if I talk about block models.
+
+<P>We observe not $G^{(n)}$ but $A^{(n)}$, where each dyad in $G^{(n)}$ is
+corrupted by independent noise; whether this takes the form of flipping
+edge/non-edge with constant probability, or distinct false-positive and
+false-negative rates, does not I think matter.
+
+<dl>
+<dt>Query: When can $G^{(n)}$ be recovered from $A^{(n)}$?
+<dd>Conjecture: Never, even if $n \rightarrow \infty$, so long as the level of
+  observational noise is constant in $n$, and $ P(G_{ij}=1|X_i=r, X_j=s) \in (0,1) $ for all $r, s$.
+</dl>
+
+I argue this in two ways.
+
+<h4>First argument</h4>
+
+Let us focus on a single dyad, \( G_{ij} \).  (Strictly speaking this should be
+$G^{(n)}_{ij}$, but you knew that.)  Draw the <a href="graphical-models.html">graphical model</a> here.  $ A_{ij} $
+has one parent, $ G_{ij} $.  $ G_{ij} $ has two parents, $ X_i $ and $ X_j $,
+the (latent) block assignments of the nodes.  Conditional on its parents,
+$ G_{ij} $ is independent of its non-descendants, and conditioning on $ A_{ij} $
+as well doesn't activate any additional paths.  So
+$ G_{ij} $ is independent of all other $ A_{kl} $, given $ X_i, X_j, A_{ij} $.
+But the entropy of $ G_{ij} $ given
+those three variables is plainly going to be $> 0$, and be constant in $n$:
+
+\[
+H[G_{ij}|A^{(n)}, X_i, X_j] = H[G_{ij}|A_{ij}, X_i, X_j] > 0
+\]
+
+<P>So even if conditioning on all of $A$ gave us, asymptotically, perfect
+knowledge of $ X_i $ and $ X_j $, we still couldn't recover $ G_{ij} $.  More
+exactly, our conditional entropy for $ G_{ij} $ given $ A^{(n)} $ will tend to a
+constant $> 0$:
+
+\[
+H[G_{ij}|A^{(n)}] \rightarrow H[G_{ij}|A_{ij}, X_i, X_j] > 0
+\]
+
+(Note by the way that this is under the <a href="community-discovery.html">optimistic, but not crazy</a>, assumption that seeing
+a large but noisy graph asymptotically lets us pick out each node's block.)
+The constant will depend on $ X_i$ , $ X_j $ and $ A_{ij} $, say
+
+\[
+H[G_{ij}|A_{ij} = a, X_i = r, X_j=s] = c(a, r, s)
+\]
+
+<P>Now, by Fano's inequality
+(<a href="https://arxiv.org/abs/1901.00555">e.g.</a>), the probability of
+correctly classifying $ G_{ij} $ cannot approach zero, because conditional
+entropy implies a lower bound on the mis-classification probability.
+
+<P>This will be true for all dyads, and given the $X$s dyads are conditionally
+independent, so their entropies add:
+
+\[
+H[G^{(n)}|A^{(n)}] = \sum_{i, j}{H[G_{ij}|A^{(n)}]} \rightarrow \sum_{(i,j)}{H[G_{ij}|A_{ij}, X_i, X_j]}
+\]
+
+This will in turn approach
+
+\[
+n^2 \sum_{r, s}{\sum_{a=0}^{1}{c(a, r, s) P(A_{ij}=a|X_i=r, X_j=s) P(X_i=r, X_j=s)}} + O_P(n)
+\]
+
+because the independence assumptions built into the model give us a weak
+law of large numbers for the proportion of dyads belonging to any given pair
+of blocks.
+
+<P>In particular, $H[G^{(n)}]$ and $H[G^{(n)}|A^{(n)}]$ both grow $\simeq n^2$,
+though the latter will be smaller than the former.  So it's hard to see any
+sense in which we could be consistently recovering $G^{(n)}$ from $A^{(n)}$.
+
+<h4>Second argument</h4>
+
+Let's go back to our favorite dyad $(i, j)$.  Recovering the state of this dyad
+would mean that the posterior log-odds ratio for $ G_{ij}=1 $ vs. $ G_{ij}=0 $,
+conditional on $A^{(n)}$, would have to go to $\pm \infty$.  (In fact it would
+entail going to the <em>right</em> infinity, but we'll see that it doesn't go to either
+one at all.)  Now the posterior log odds are equal to the prior log odds plus
+the log likelihood ratio.  So suppose that the Oracle <em>told</em> us the
+block assignments of nodes $i$ and $j$, and the structural probability of an
+edge between those blocks.  This gives us the prior log odds, and they're
+finite, whatever they might be.  (Again, I assume none of the block-block edge
+probabilities are zero or one.)  Moreover the log likelihood ratio for edge/no
+edge is set by the observational noise levels, and those don't change as we get
+larger and larger data sets, because of the independent-noise assumption.
+Hence the posterior log odds can grow in magnitude but only up to
+a <em>finite</em> value, meaning we never approach any firm decision about
+whether or not a given edge exists.
+
+<P>Of course we don't have the Oracle, so we don't really know the true block
+assignments or structural parameters, but that could only make things worse,
+and anyway <em>if</em> the Inference Gods are kind we'll asymptotically
+approach the Oracle.
+
+<h4>Remark</h4>
+
+Both arguments imply a limitation on link prediction, even if edges are observed without noise.
+
+<h4>Escaping this</h4>
+
+<ol>
+<li> As I've said, I don't see how switching from a block model to any other graphon would make any difference, so long as the graphon bounds the edge probabilities between 0 and 1.
+<li> We could drop the graphon assumption.  For example, in an ERGM with non-dyadic terms, we might get more information about $ G_{ij} $ from pinning down <em>other</em> dyads.  Of course, the asymptotics here <a href="http://bactra.org/weblog/837.html">get tricky, to put it kindly</a>.  In terms of the second argument, this might let us send the prior log-odds for or against a given dyad towards infinity.
+<li> We might drop the <em>independent noise</em> assumption: $G^{(n)}$ would still be generated by a graphon, but $A^{(n)}$ wouldn't be, perhaps because of correlated noise among the different dyads involving node $i$.  I don't immediately see how this would help but it might let the log-likelihood go towards infinity.  Even then, however, if each dyad is subject to even a little bit of noise that's independent of what's going on in other dyads, and the magnitude of that noise doesn't go to zero as $n$ grows, we seem to be in for a version of the same trouble.
+<li> (Added 27 February 2026) We could see <em>many</em> noisy networks $ A^{(n, 1)}, A^{(n, 2)}, \ldots A^{(n, m_n)} $, all generated from the same $ G^{(n)} $.  If $ m_n \rightarrow \infty $ as $ n \rightarrow \infty$, then we could have a growing amount of information about each dyad.  (We could even square this with different noise distributions in the different noisy observations.)
+</ol>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/recovering-a-true-network-from-noisy-observations.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/recovering-a-true-network-from-noisy-observations.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

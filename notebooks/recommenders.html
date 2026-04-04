@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Recommender Systems and Collaborative Filtering</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Recommender Systems and Collaborative Filtering</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 14 August 2019</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<P>An ubiquitous application of <a href="data-mining.html">data mining</a>.
+
+<P>One of the things I find technically interesting here is the large
+role for <a href="factor-models.html">factor models</a>.  This makes all
+kinds of sense, starting with the potential simplicity of the technique
+--- you can (I have!) teach it to undergrads whose prior training
+ends at linear regression.  (Needless to say industrial-strength implementations
+are a bit more involved, but the ideas are the same.)  But, unlike many
+other applications of factor models, here people seem un-interested in
+"reifying" the factors, and indeed uninterested in interpreting them.
+
+<P>--- Some day, an essay will be written about how we got from the
+collectivist optimism of "collaborative filtering" (as in Shardanand and Maes
+1995) to being followed around the Internet by intrusive and inappropriate ads.
+This is not that day (and I may not be the right person).
+
+<ul>See also:
+	<li><a href="actually-dr-internet.html">Actually, "Dr. Internet" Is the Name of the Monsters' Creator</a>
+	<li><a href="collective-cognition.html">Collective Cognition</a>
+	<li><a href="factor-models.html">Factor Models</a>
+	<li><a href="nearest-neighbors.html">Nearest Neighbors</a>
+	</ul>
+
+
+<ul>Recommended (you should pardon the expression), origins and big picture:
+	<li>Andrey Feuerverger, Yu He, and Shashi Khatri, "Statistical Significance of the Netflix Challenge", <a href="https://doi.org/10.1214/11-STS368"><cite>Statistical Science</cite> <strong>27</strong> (2012): 202--231</a>
+	<li>Paul Resnick, "Filtering Information on the Internet",
+<cite>Scientific American</cite> March, 1997
+	<li>Paul Resnick, Neophytos Iacovou, Mitesh Suchak, Peter Bergstrom, and John Riedl, "GroupLens: an open architecture for collaborative filtering of netnews", 
+<a href="https://doi.org/10.1145/192844.192905">pp. 175--186 in <cite>Proceedings of the 1994 ACM conference on Computer supported cooperative work</cite> [CSCW '94]</a> [<a href="http://presnick.people.si.umich.edu/papers/cscw94/GroupLens.htm">HTML reprint via Prof. Resnick</a>]
+	<li>Paul Resnick and Hal R. Varian, "Recommender Systems", <a href="https://doi.org/10.1145/245108.245121"><cite>Communications of the ACM</cite> <strong>40</strong> (1997): 56--58</a> [Introduction to special section of the issue,
+pp. 59--89]
+	<li>Upendra Shardanand and Pattie Maes, "Social Information Filtering: Algorithms for
+Automating 'Word of Mouth'", <a href="https://doi.org/10.1145/223904.223931">pp. 210--217 in <cite>CHI '95: Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</cite></a> [<a href="https://www.csee.umbc.edu/~msmith27/readings/public/shardanand-1995a.pdf">PDF version of the HTML of the conference
+proceedings version</a>; <a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.30.6583&rep=rep1&type=pdf">PDF preprint via CiteSeer</a>]
+	</ul>
+
+<ul>Recommended, technical close-ups:
+	<li>G&eacute;rard Biau, Beno&icirc;t Cadre, Laurent Rouvi&egrave;re
+		<ul>
+		<li>"Statistical analysis of $k$-nearest neighbor collaborative recommendation",
+<cite>Annals of Statistics</cite> <strong>38</strong> (2010): 1568--1592,
+<a href="http://arxiv.org/abs/1010.0499">arxiv:1010.0499</a>
+		<li>"A Stochastic Model for Collaborative Recommendation",
+<a href="http://arxiv.org/abs/0910.2340">arxiv:0910.2340</a>
+		</ul>
+	<li>Maurizio Ferrari Dacrema, Paolo Cremonesi, Dietmar Jannach, "Are We Really Making Much Progress? A Worrying Analysis of Recent Neural Recommendation Approaches", <a href="https://doi.org/10.1145/3298689.3347058"><cite>Proceedings of the 13th ACM Conference on Recommender Systems (RecSys 2019)</cite></a>, <a href="http://arxiv.org/abs/1907.06902">arxiv:1907.06902</a>
+	<li>Antonia Godoy-Lorite, Roger Guimer&agrave;, Cristopher Moore, and Marta Sales-Pardo, "Accurate and scalable social recommendation using mixed-membership stochastic block models", <a href="https://doi.org/10.1073/pnas.1606316113"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>113</strong> (2016): 14207--14212</a>
+	<li>Benjamin Marlin, Richard S. Zemel, Sam Roweis, Malcolm Slaney, "Collaborative Filtering and the Missing at Random Assumption", UAI 2007, <a href="http://arxiv.org/abs/1206.5267">arxiv:1206.5267</a>
+	<li>Amit Sharma, Jake M. Hofman and Duncan J. Watts, "Estimating the Causal Impact of Recommendation Systems from Observational Data", pp. 453--470 in
+Michal Feldman, Michael Schwarz and Tim Roughgarden (eds.), <a href="https://doi.org/10.1145/2764468.2764488"><cite>Proceedings of the Sixteenth ACM Conference on Economics and Computation</cite> [EC '15]</a>, <a href="http://arxiv.org/abs/1510.05569">arxiv:1510.05569</a> 
+	<li>Yixin Wang, Dawen Liang, Laurent Charlin, David M. Blei, "The Deconfounded Recommender: A Causal Inference Approach to Recommendation", <a href="http://arxiv.org/abs/1808.06581">arxiv:1808.06581</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>The lecture notes on recommender systems in my <a href="http://www.stat.cmu.edu/~cshalizi/dm/">data mining class</a>
+	</ul>
+
+<ul>To read:
+	<li>Jacob Abernethy, Francis Bach, Theodoros Evgeniou, Jean-Philippe Vert , "A New Approach to Collaborative Filtering: Operator Estimation with Spectral Regularization", <a href="http://arxiv.org/abs/0802.1430">arxiv:0802.1430</a>
+	<li>Dhoha Almazro, Ghadeer Shahatah, Lamia Albdulkarim, Mona Kherees, Romy Martinez, William Nzoukou, "A Survey Paper on Recommender Systems", <a href="http://arxiv.org/abs/1006.5278">arxiv:1006.5278</a>
+	<li>Newsha Ardalani, Carole-Jean Wu, Zeliang Chen, Bhargav Bhushanam, Adnan Aziz, "Understanding Scaling Laws for Recommendation Models", <a href="http://arxiv.org/abs/2208.08489">arxiv:2208.08489</a>
+	<li>Marcel Blattner, Matus Medo, "Recommendation systems in the scope of opinion formation: a model", <a href="http://arxiv.org/abs/1206.3924">arxiv:1206.3924</a>
+	<li>Keith Burghardt, Kristina Lerman, "Emergent Instabilities in Algorithmic Feedback Loops", <a href="http://arxiv.org/abs/2201.07203">arxiv:2201.07203</a>
+	<li>Sarah Dean, Jamie Morgenstern, "Preference Dynamics Under Personalized Recommendations", <a href="http://arxiv.org/abs/2205.13026">arxiv:2205.13026</a>
+	<li>Aaron Defazio, Tiberio Caetano, "A Graphical Model Formulation of Collaborative Filtering Neighbourhood Methods with Fast Maximum Entropy Training", <a href="http://arxiv.org/abs/1206.4622">arxiv:1206.4622</a>
+	<li>Jiri Hron, Karl Krauth, Michael I. Jordan, Niki Kilbertus, Sarah Dean, "Modeling Content Creator Incentives on Algorithm-Curated Platforms", <a href="http://arxiv.org/abs/2206.13102">arxiv:2206.13102</a>
+	<li>Rinat Khaziev, Bryce Casavant, Pearce Washabaugh, Amy A. Winecoff, Matthew Graham, "Recommendation or Discrimination?: Quantifying Distribution Parity in Information Retrieval Systems", <a href="http://arxiv.org/abs/1909.06429">arxiv:1909.06429</a>
+	<li>Yihua Li, Devavrat Shah, Dogyoon Song, Christina Lee Yu, "Nearest Neighbors for Matrix Estimation Interpreted as Blind Regression for Latent Variable Model", <a href="http://arxiv.org/abs/1705.04867">arxiv:1705.04867</a>
+	<li>Kun Lin, Nasim Sonboli, Bamshad Mobasher, Robin Burke, "Crank up the volume: preference bias amplification in collaborative recommendation", <a href="http://arxiv.org/abs/1909.06362">arxiv:1909.06362</a> [Surely there's a question here about the extent to which stated preferences are real preferences.]
+	<li>Arvind Narayanan, "Understanding Social Media Recommendation Algorithms", <a href="https://knightcolumbia.org/content/understanding-social-media-recommendation-algorithms">Knight First Amendment Institute 9 March 2023</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/recommenders.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/recommenders.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

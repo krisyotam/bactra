@@ -1,0 +1,614 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Quantum Mechanics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Quantum Mechanics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 11:54</i>
+<br><i><a href="faq.html#5.4">First version</a>: 10 December 2000</i>
+
+<hr>
+
+<P>
+
+
+
+<P>I am <em>not</em> going to try to explain quantum mechanics here.
+
+<P>Interpetations --- Copenhagen (pure <a
+href="logical-positivism.html">logical positivism</a>, of course), quantum
+logic, many worlds.  Is there any reason to take the Bohmian (non-local hidden
+variables) interpretation seriously?
+
+<P>Entanglement (= spooky, non-classical correlations) and coherent states.
+Decoherence --- the process by which coherent, entangled states lose their
+coherence due to interaction with other things, particularly very large,
+complicated, effectively-random things (such as people and measuring devices).
+There's a growing body of work saying that the rate of decoherence depends on
+the Lyapunov exponents, which are classical measures of <a
+href="chaos.html">sensitivity to initial conditions</a> and <a
+href="information-theory.html">information production</a>.  This is very
+suggestive, and I need to look into it.
+
+<P>Quantum computing; i.e., computing with entangled quantum bits ("qubits").
+Problems for which quantum computing is more powerful than classical computing.
+(<em>To check:</em> nothing classically uncomputable is quantum-computable, is
+it?)  Avoiding decoherence of the quantum computer.  Can we test different
+interpretations by experiments on quantum computers?  Quantum <a
+href="information-theory.html">information theory</a>.
+
+<P>Quantum general relativity, a.k.a. loop quantum gravity, is really
+interesting.  But reading the introductory surveys (especially Thiemann's,
+below) reminds me of the reason I got out of fundamental theoretical physics in
+the first place (viz., I'm not smart enough).
+
+<P>The many-worlds interpretation should probably be called something more like
+"many histories".  I like it, because it completely avoids the awful notion
+of the wave function collapsing, and denies any role whatsoever to measurement,
+consciousness, etc.  And it makes the success of quantum computers remarkably
+sensible, which I don't think we can say for any of the other interpretations.
+The only exception I can think of is the Ithaca interpretation, which merges
+very nicely with many-worlds.  This is, roughly, the idea that the
+wave-function is a real, objective thing, as are correlations between systems,
+and that "measurement" is just a particular case of decoherence.  While on
+the subject of measurement, I need to learn about algebras of observables.
+
+<P><em>Things to think about:</em>
+Quantum <a href="computational-mechanics.html">computational mechanics</a>.
+Can entanglement be treated as a thermodynamic resource?  What does the quantum
+version of <a href="large-deviations.html">large deviations theory</a> look
+like?
+
+<P><em>Things far beyond my ken:</em> Where does that weird complex-valued
+not-quite-a-<a href="probability.html">probability</a> measure come from
+anyway?
+
+<p>See also <a href="field-theory.html">Field Theory</a>.
+
+<ul>Recommended, highly non-technical:
+	<li>Nick Herbert, <cite>Quantum Reality</cite> [Popular
+treatment of rival interpretations of QM, circa 1985.  Herbert's other books
+are crankish, but this one is OK.]
+	<li>David Linsdey, <cite>Where Does the Weirdness Go?  Why
+Quantum Mechanics Is Strange, but not as Strange as You Think</cite>
+[Popularization of the measurement problem and decoherence]
+	<li>Oliver Morton, "The Computable Cosmos of David Deutsch",
+<cite>American Scholar</cite> <strong>69</strong> (Summer 2000): 7ff. [Why the
+many-worlds interpretation is not, in fact, insane, and how it all relates to
+quantum computation.  Remarkably clear.]
+		</ul>
+
+<ul>Recommended, technical, big picture:
+	<li>David Z. Albert, <cite>Quantum Mechanics and
+Experience</cite> [On the interpretation of QM; very good.  I like what he
+calls the "bare theory", as he does, and don't understand his objections to
+it.  (Or rather, after reading Wallace, below, I think I understand, but also
+think they have no force.)  Supposedly this is non-technical --- he claims to
+teach the formal structure of QM to anyone with high-school math --- but I'd be
+flabbergasted if such readers really could pick it up from his exposition.
+That's not his fault or theirs, of course.]
+	<li>B. H. Bransden and C. Joachain, <cite>Quantum
+Mechanics</cite> [Undergrad-level textbook; comprehensive, and introduces Dirac
+notation pretty early.  Makes a good reference.]
+	<li>P. A. M. Dirac, <cite>Principles of Quantum
+Mechanics</cite> [Incredibly elegant; hard to learn from.]
+	<li>David Griffiths, <cite>Introduction to Quantum
+Mechanics</cite> [The best-written introductory book; but then, it's by
+Griffiths.  Good chapter on measurement, Bell's inequalities, and the Aspect
+experiment.]
+	<li><a
+href="http://www.mth.kcl.ac.uk/~streater/">R. F. Streater</a>, "Classical and
+Quantum Probability", 
+<a href="http://arxiv.org/abs/math-ph/0002049">math-ph/0002049</a> ["There are
+few mathematical topics that are as badly taught to physicists as probability
+theory."  Let me take this opportunity to recommend the rest of
+Prof. Streater's excellent website, esepcially <a
+href="http://www.mth.kcl.ac.uk/~streater/lostcauses.html">Lost Causes in
+Theoretical Physics</a> and <a
+href="http://www.mth.kcl.ac.uk/~streater/regainedcauses.html">Regained Causes
+in Theoretical Physics</a>]
+	</ul>
+
+<ul>Recommended, technical close-ups:
+	<li>K. M. R. Audenaert, J. Calsamiglia, R. Munoz-Tapia,
+E. Bagan, Ll. Masanes, A. Acin, and F. Verstraete, "Discriminating States: The
+Quantum Chernoff Bound",
+<a href="https://doi.org/10.1103/PhysRevLett.98.160501"><cite>Physical
+Review Letters</cite> <strong>98</strong> (2007): 160501</a>
+	<li>Richard D. Gill, "Teleportation into Quantum Statistics", <a
+href="http://arxiv.org/abs/math.ST/0405572">math.ST/0405572</a> [Presupposes
+some familiarity with ordinary <a href="statistics.html">statistics</a>,
+e.g., what the Cramer-Rao inequality is.]
+	<li>Domenico Giulini, Erich Joos, Claus Kiefer, Joachim Kupsch,
+Ion-Olimpiu Stamatescu and H. Dieter Zeh, <a href="https://doi.org/10.1007/978-3-662-03263-3"><cite>Decoherence and the Appearance
+of a Classical World in Quantum Theory</cite></a> [Link is to the first edition, which I've read, but I imagine anyone interested in this should look up the <a href="https://doi.org/10.1007/978-3-662-05328-7">revised edition</a>]
+	<li>Clark Glymour, "Markov Properties and Quantum Experiments", <a href="https://doi.org/10.1007/1-4020-4876-9_5">pp. 117--126 in
+W. Demopoulos and I. Pitowsky (eds.), <cite>Physical Theory and its Interpretation</cite></a> [<a href="https://www.cmu.edu/dietrich/philosophy/docs/glymour/markovquantum.pdf">PDF reprint via Clark</a>]
+	<li>Meir Hemmo and Orly Shenker, "Quantum Decoherence and the
+Approach to Equilibrium", <cite>Philosophy of
+Science</cite> <strong>70</strong> (2003): 330--358
+	<li>Erich Joos, "Elements of Environmental Decoherence", 
+<a href="http://arxiv.org/abs/quant-ph/9908008">quant-ph/9908008</a>
+	<li>Specer R. Klein and Joakim Nystrand, "Does particle decay
+cause wave function collapse: an experimental test", <a
+href="https://doi.org/10.1016/S0375-9601(03)00076-8"><cite>Physics Letters
+A</cite> <strong>308</strong> (2003): 323--328</a>
+	<li>M. Merkli, I. Im. Sigal and G. P. Berman, "Decoherence and
+Thermalization", <a href="https://doi.org/10.1103/PhysRevLett.98.130401"><cite>Physical
+Review Letters</cite> <strong>98</strong> (2007):
+130401</a>, <a href="http://arxiv.org/abs/quant-ph/0608181">quant-ph/0608181</a>
+	<li>N. David Mermin, "The Ithaca Intepretation of Quantum
+Mechanics", <cite>Pramana</cite> <strong>51</strong> (1998): 549--565, <a
+href="http://arxiv.org/abs/quant-ph/9609013">quant-ph/9609013</a>
+	<li>Sandu Popescu, Anthony J. Short, and Andreas Winter,
+"Entanglement and the Foundations of Statistical Mechanics", <a
+href="http://arxiv.org/abs/quant-ph/0511225">quant-ph/0511225</a>
+	<li>James M. Robins, Tyler J. VanderWeele, Richard D. Gill, "A proof of Bell's inequality in quantum mechanics using causal interactions", <a href="http://arxiv.org/abs/1207.4913">arxiv:1207.4913</a>
+	<li>Geoffrey Sewell, <cite>Quantum Mechanics and Its Emergent
+Macrophysics</cite>
+	<li>Max Tegmark, "The Importance of Quantum Decoherence in
+Brain Processes", <cite>Physical Review E</cite> <strong>61</strong> (2000):
+4194--4206, <a href="http://arxiv.org/abs/quant-ph/9907009">quant-ph/9907009</a>
+[Sufficient to rule out all quantum theories of consciousness (except
+<em>perhaps</em> Mitchell Porter's ideas about using topological defects for
+quantum computing).]
+	<li>Thomas Thiemann, "Lectures on Loop Quantum Gravity", <a
+href="http://arxiv.org/abs/gr-qc/0210094">gr-qc/0210094</a> [90 page
+introduction, assuming familiarity with ordinary field theory and general
+relativity.  Nicely presents the motivating idea, which is to take both those
+theories seriously, and find the minimal mathematical structures which will let
+us combine them.]
+	<li>David Wallace, "Everett and Structure", <cite>Studies In
+History and Philosophy of Science Part B: Studies In History and Philosophy of
+Modern Physics</cite> <strong>34</strong> (2003): 87--105,
+<a href="http://arxiv.org/abs/quant-ph/0107144">quant-ph/0107144</a>
+[Using ideas from <a href="dennett.html">Dennett</a> and decoherence to defend
+the many-worlds interpretation.]
+	<li>W. H. Zurek, "Quantum Darwinism and Envariance", <a
+href="http://arxiv.org/abs/quant-ph/0308163">quant-ph/0308163</a>
+		</ul>
+	</ul>
+
+<ul>To read, statistical inference and large deviations in quantum settings:
+	<li>A. Acin, E. Jan&eacute; and G. Vidal, "Optimal Estimation of
+Quantum Dynamics", <a
+href="http://arxiv.org/abs/quant-ph/0012015">quant-ph/0012015</a> [<em>Not</em>
+<a href="gore-vidal.html">Gore Vidal</a>]
+	<li>O. E. Barndorff-Nielsen and Richard D. Gill, "Fisher Information in
+Quantum Statistics", <a
+href="http://arxiv.org/abs/quant-ph/9808009">quant-ph/9808009</a>
+	<li>O. E. Barndorff-Nielsen, Richard D. Gill and P. E. Jupp, "On Quantum Statistical Inference"
+		<ul>
+		<li>I, <a href="http://arxiv.org/abs/quant-ph/0307189">quant-ph/0307189</a> [Longer, original version]
+		<li>II, <a href="http://arxiv.org/abs/quant-ph/0307191">quant-ph/0307191</a> [Shorter, published version]
+		</ul>
+	<li>V.P.Belavkin, "Quantum Diffusion, Measurement and Filtering",
+<a href="http://arxiv.org/abs/quant-ph/0510028">quant-ph/0510028</a> [Published
+in <cite>Probability Theory and Its Applications</cite> in 1993-1994]
+	<li>Igor Bjelakovic, Jean-Dominique Deuschel, Tyll Krueger, Ruedi
+Seiler, Rainer Siegmund-Schultze and Arleta Szkola, "A quantum version of
+Sanov's
+theorem", <a href="http://arxiv.org/abs/quant-ph/0412157">quant-ph/0412157</a>
+= <a href="https://doi.org/10.1007/s00220-005-1426-2"><cite>Communications in
+Mathematical Physics</cite> <strong>260</strong> (2005): 659--671</a> [Quantum
+large deviations!]
+	<li>Igor Bjelakovic, Tyll Krueger, Rainer Siegmund-Schultze and Arleta
+Szkola
+		<ul>
+		<li>"The Shannon-McMillan Theorem for Ergodic Quantum Lattice
+Systems",
+<a href="http://arxiv.org/abs/math.DS/0207121">math.DS/0207121</a>
+		<li>"Chained Typical Subspaces - a Quantum Version of Breiman's
+Theorem",
+<a href="http://arxiv.org/abs/quant-ph/0301177">quant-ph/0301177</a>
+		</ul>
+	<li>Luc Bouten and Ramon van Handel, "Quantum filtering: a reference
+probability approach", <a
+href="http://arxiv.org/abs/math-ph/0508006">math-ph/0508006</a> ["These notes
+are intended as an introduction to noncommutative (quantum) filtering theory."]
+	<li>Richard D. Gill
+		<ul>
+		<li>"Accardi contra Bell (cum mundi): The Impossible
+Coupling", <a href="http://arxiv.org/abs/quant-ph/0110137">quant-ph/0110137</a>
+		<li>"Asymptotics in Quantum Statistics", <a
+href="http://arxiv.org/abs/math.ST/0405571">math.ST/0405571</a>
+		<li>"On an Argument of David Deutsch", <a
+href="http://arxiv.org/abs/quant-ph/0307188">quant-ph/0307188</a>
+		<li>"Time, Finite Statistics, and Bell's Fifth Position",
+<a href="http://arxiv.org/abs/quant-ph/0301059">quant-ph/0301059</a>
+		</ul>
+	<li>Anna Jencova and Denes Petz, "Sufficiency in quantum statistical
+inference", <a href="http://arxiv.org/abs/math-ph/0412093">math-ph/0412093</a>
+= <a href="https://doi.org/10.1007/s00220-005-1510-7"><cite>Communications in
+Mathematical Physics</cite> <strong>263</strong> (2006): 259--276</a> [Sounds
+cool!  Among other, more important, things, a quantum version of
+<a href="sufficient-statistics.html">sufficiency</a> would open the way to a
+quantum <a href="computational-mechanics.html">computational mechanics</a>.]
+	<li>Michael Keyl, "Quantum state estimation and large deviations", <a
+href="http://arxiv.org/abs/quant-ph/0412053">quant-ph/0412053</a>
+	<li>Cris Moore and Jim Brink, "Inferring Quantum Dynamics from
+Classical Time Series" [If they ever get off their butts and write it]
+	<li>K. Netocny and F. Redig, "Large deviations for quantum spin
+systems", <a href="http://arxiv.org/abs/math-ph/0404018">math-ph/0404018</a>
+= <cite>Journal of Statistical Physics</cite> <strong>117</strong> (2004):
+521--547
+	<li>Lubashan Pathirana, Jeffrey Schenker, "Law of large numbers and central limit theorem for ergodic quantum processes", <a href="http://arxiv.org/abs/2303.08992">arxiv:2303.08992</a>
+	<li>Wim van Dam, Peter Grunwald and Richard Gill, "The statistical
+strength of nonlocality proofs", <a
+href="http://arxiv.org/abs/quant-ph/0307125">quant-ph/0307125</a>
+	</ul>
+
+<ul>To read, decoherence and the physics of measurement:
+     <li>Yury Adamov, I. V. Gornyi and A. D. Mirlin, "Loschmidt Echo and
+Lyapunov Exponent in a Quantum Disordered System", <a
+href="http://arxiv.org/abs/cond-mat/0212065">cond-mat/0212065</a>
+	<li>Eleonora Alfinito, Rosario G. Viglione and Giuseppe Vitiello, "The
+decoherence criterion", <a
+href="http://arxiv.org/abs/quant-ph/0007020">quant-ph/0007020</a>
+	<li>Armen E. Allahverdyan, Roger Balian, Theo M. Nieuwenhuizen, "Phase
+transitions and quantum measurements", <a
+href="http://arxiv.org/abs/quant-ph/0508162">quant-ph/0508162</a> ["In a
+quantum measurement, a coupling $g$ between the system S and the apparatus A
+triggers the establishment of correlations, which provide statistical
+information about S. Robust registration requires A to be macroscopic, and a
+dynamical symmetry breaking of A governed by S allows the absence of any
+bias. Phase transitions are thus a paradigm for quantum measurement
+apparatuses, with the order parameter as pointer variable. The coupling $g$
+behaves as the source of symmetry breaking. The exact solution of a model where
+S is a single spin and A a magnetic dot (consisting of $N$ interacting spins
+and a phonon thermal bath) exhibits the reduction of the state as a relaxation
+process of the off-diagonal elements of S+A, rapid due to the large size of
+$N$. The registration of the diagonal elements involves a slower relaxation
+from the initial paramagnetic state of A to either one of its ferromagnetic
+states."]
+	<li>A. Buchleitner, C. Viviescas and M. Tiersch (eds.), <a href="http://www.springer.com/physics/book/978-3-540-88168-1"><cite>Entanglement and Decoherence: Foundations and Modern Trends</cite></a>
+	<li>Gabriel G. Carlo, Giuliano Benenti, and Dima L. Shepelyansky,
+"Dissipative quantum chaos: transition from wave packet collapse to
+explosion", <a
+href="http://arxiv.org/abs/quant-ph/0503081">quant-ph/0503081</a>
+	<li>Martiao Castagnino and Roberto Laura and Olimpia Lombardi, " A General Conceptual Framework for Decoherence in Closed and Open Systems",
+<a href="http://philsci-archive.pitt.edu/archive/00002950/">phil-sci/2950</a>
+	<li>Mario Castagnino and Olimpia Lombardi, "Self-induced Decoherence: A
+New Approach", <cite>Studies in the History and Philosophy of Modern
+Physics</cite> <strong>35</strong> (2004): 73--107 = <a
+href="http://philsci-archive.pitt.edu/archive/00000801/">phil-sci/801</a>
+	<li>Doron Cohen, "Quantum Chaos, Irreversibility, dissipation and
+dephasing", <a
+href="http://arxiv.org/abs/quant-ph/0201088">quant-ph/0201088</a>
+	<li>F. M. Cucchietti, H. M. Pastawski and R. Jalabert, "Dynamical
+Origin of Decoherence in Clasically Chaotic Systems", <a
+href="http://arxiv.org/abs/cond-mat/0002207">cond-mat/0002207</a> =
+<cite>Physica A</cite> <strong>283</strong> (2000): 285--289
+	<li>Alexandre Giraud and Julien Serreau, "Decoherence and
+Thermalization of a Pure Quantum State in Quantum Field
+Theory", <a href="http://link.aps.org/doi/10.1103/PhysRevLett.104.230405"><cite>Physical
+Review Letters</cite> <strong>104</strong> (2010): 230405</a> ["real-time
+evolution of a self-interacting O(N) scalar field initially prepared in a pure,
+coherent quantum state. ... nonequilibrium quantum dynamics from a 1/N
+expansion of the two-particle-irreducible effective action at next-to-leading
+order, which includes scattering and memory effects. ... restricting one's
+attention (or ability to measure) to a subset of the infinite hierarchy of
+correlation functions, one observes an effective loss of purity or coherence
+and, on longer time scales, thermalization. .... physics of decoherence is well
+described by classical statistical field theory."]
+	<li>Sheldon Goldstein, Joel L. Lebowitz, Roderich Tumulka, and Nino
+Zanghi, "Canonical
+Typicality", <a href="https://doi.org/10.1103/PhysRevLett.96.050403">Physical
+Review Letters</cite> <strong>96</strong> (2006): 050403</a>
+	<li>J. J. Halliwell, "Decoherent Histories and the Emergent
+Classicality of Local Densities", <cite>Physical Review Letters</cite>
+<strong>83</strong> (1999): 2481--2485
+	<li>Yoseph Imry, "Elementary explanation of the inexistence of
+decoherence at zero temperature for systems with purely elastic scattering",
+<a href="http://arxiv.org/abs/cond-mat/0202044">cond-mat/0202044</a>
+	<li>Rodolfo A. Jalabert and Horacio M. Pastawski,
+"Environment-independent decoherence rate in classically chaotic systems", <a
+href="http://arxiv.org/abs/cond-mat/0002207">cond-mat/0002207</a> [or is
+it <a href="http://arxiv.org/abs/cond-mat/0010094">cond-mat/0010094</a>?]
+	<li>Joseph F. Johnson, "Statistical Mechanics of Amplifying
+Apparatus", <a
+href="http://arxiv.org/abs/quant-ph/0502044">quant-ph/0502044</a> ["We
+implement Feynman's suggestion that the only missing notion needed for the
+puzzle of Quantum Measurement is the statistical mechanics of amplifying
+apparatus. We define a thermodynamic limit of quantum amplifiers which is a
+classically describable system in the sense of Bohr, and define macroscopic
+pointer variables for the limit system. Then we derive the probabilities of
+Quantum Measurement from the deterministic Schroedinger equation by the usual
+techniques of Classical Statistical Mechanics."]
+	<li>Johannes Kofler and Caslav Brukner, "Classical World Arising out of
+Quantum Physics under the Restriction of Coarse-Grained Measurements",
+<cite>Physical Review Letters</cite> <strong>99</strong> (2007): 180403
+= <a href="http://arxiv.org/abs/quant-ph/0609079">arxiv:quant-ph/0609079</a>
+	<li>Fernando C. Lombardo and Paula I. Villar, "Decoherence in composite
+quantum open systems: the effectiveness of chaotic degrees of freedom", <a
+href="http://arxiv.org/abs/quant-ph/0507107">quant-ph/0507107</a>
+	<li>Michael B. Mensky, "Evolution of an Open System as a Continuous
+Measurement of This System by Its Environment", <a
+href="https://doi.org/10.1016/S0375-9601(02)01674-2"><cite>Physics Letters
+A</cite> <strong>307</strong> (2003): 85--92</a>
+	<li>Diana Monteoliva and Juan Pablo Paz, "Decoherence and the Rate of
+Entropy Production in Chaotic Quantum Systems" <cite>Physical Review E</cite>
+<strong>85</strong> (2000): 3373--3376
+	<li>Arjendu K. Pattanayak, "Lypaunov Exponents, Entropy Production,
+and Decoherence", <cite>Physical Review Letters</cite> <strong>83</strong>
+(1999): 4526--4529
+	<li>Juan Pablo Paz and Wojciech Hubert Zurek, "Quantum Limit of
+Decoherence: Environment Induced Superselection of Energy Eigenstates",
+<cite>Physical Review Letters</cite> <strong>82</strong> (1999): 5181--5185
+	<li>Tomaz Prosen and Thomas H. Seligman, "Decoherence of spin
+echoes", <a
+href="http://arxiv.org/abs/http://arXiv.org/abs/nlin/0201038">nlin/0201038</a>
+	<li>Maximilian Schlosshauer, "Decoherence, the measurement problem, and
+interpretations of quantum mechanics", <a
+href="https://doi.org/10%2E1103/RevModPhys%2E76%2E1267"><cite>Reviews of
+Modern Physics</cite> <strong>76</strong> (2005): 1267--1305<a> = <a
+href="http://arxiv.org/abs/quant-ph/0312059">quant-ph/0312059</a>
+	<li>Akram Touil, Bin Yan, Davide Girolami, Sebastian Deffner, and Wojciech Hubert Zurek, "Eavesdropping on the Decohering Environment: Quantum Darwinism, Amplification, and the Origin of Objective Classical Reality", <a href="https://doi.org/10.1103/PhysRevLett.128.010401"><cite>Physical Review Letters</cite> <strong>128</strong> (2022): 010401</a>, <a href="http://arxiv.org/abs/2107.00035">arxiv:2107.00035</a>
+	<li>Lev Vaidman, "The Meaning of the Interaction-Free Measurements",
+<a href="http://arxiv.org/abs/quant-ph/0103081">quant-ph/0103081</a>
+	<li>Wheeler and Zurek (eds.), <cite>Quantum Mechanics and
+Measurement</cite>
+	<li>Wojciech Hubert Zurek, <a href="https://doi.org/10.1017/9781009552868"><cite>Decoherence and Quantum
+Darwinism: From Quantum Foundations to Classical Reality</cite></a>
+	</ul>
+
+<ul>To read, interpretations of quantum mechanics:
+	<li>John S. Bell, <cite>Speakable and Unspeakable in Quantum Mechanics:
+Collected Papers on Quantum Mechanics</cite>
+	<li>Harvey R. Brown and David Wallace, "Solving the measurement
+problem: de Broglie-Bohm loses out to Everett", <a
+href="http://philsci-archive.pitt.edu/archive/00001659/">phil-sci/1659</a>
+	<li>Julian Brown, <cite>Minds, Machines, and the Multiverse</cite>
+	<li>Jeffrey Bub, <cite>Interpreting the Quantum World</cite>
+	<li>Craig Callender (ed.), <cite>Physics Meets Philosophy at the Planck
+Scale: Contemporary Theories in Quantum Gravity</cite>
+	<li>John G. Cramer, "The Transactional Interpretation of Quantum
+Mechanics", <cite>Reviews of Modern Physics</cite> <strong>58</strong> (1986):
+647--688 [<a
+href="http://www.npl.washington.edu/npl/int_rep/tiqm/TI_toc.html">Online</a>.
+Thanks to Josh Buermann for alerting me to this, which had somehow completely
+passed me by.  This despite Cramer having written a decent hard SF novel,
+<cite>Twistor.</cite>]
+	<li><a href="http://www.qubit.org/people/david/David.html">David
+Deutsch</a>, <cite>The Fabric of Reality</cite>
+	<li>Robert B. Griffiths, <a href="http://cambridge.org/0521539293"><cite>Consistent Quantum Theory</cite></a>
+	<li>Michael J. W. Hall, "Incompleteness of trajectory-based
+interpretations of quantum mechanics", <a
+href="https://doi.org/10.1088/0305-4470/37/40/015"><cite>Journal of Physics
+A</cite> <strong>37</strong> (2004): 9549--9556</a> = <a
+href="http://arxiv.org/abs/quant-ph/0406054">quant-ph/0406054</a>
+	<li>R. Jackiw and A. Shimony, "The Depth and Breadth of John Bell's
+Physics", <a href="http://arxiv.org/abs/physics/0105046">physics/0105046</a>
+	<li>Adrian Kent, "One world versus many: the inadequacy of Everettian accounts of evolution, probability, and scientific confirmation", <a href="http://arxiv.org/abs/0905.0624">arxiv:0905.0624</a>
+	<li>Nicolaas P. Landsman, "Macroscopic observables and the Born rule. 
+I. Long run frequencies", <a href="http://philsci-archive.pitt.edu/archive/00004012/">phil-sci/4012</a>
+	<li>N. David Mermin
+		<ul>
+		<li>"What Do These Correlations Know About Reality?
+Nonlocality and the Absurd", <a
+href="http://arxiv.org/abs/quant-ph/9807055">quant-ph/9807055</a>
+		<li>"What Is Quantum Mechanics Trying to Tell Us?" <a
+href="http://arxiv.org/abs/quant-ph/9801057">quant-ph/9801057</a>
+		</ul>
+	<li>Roland Omn&egrave;s, "Consistent interpretations of quantum mechanics", <a href="https://doi.org/10.1103/RevModPhys.64.339"><cite>Reviews of Modern Physics</cite> <strong>64</strong> (1992): 339--382</a>
+	<li>Dmitry A. Slavnov
+		<ul>
+		<li>"Quantum mechanics as a complete physical theory",
+<cite>Theoretical and Mathematical Physics,</cite> <strong>132</strong> (2002):
+1262--1274 = <a
+href="http://arxiv.org/abs/quant-ph/0211053">quant-ph/0211053</a>
+		<li>"Quantum measurements and Kolmogorovian probability
+theory", <a href="http://arxiv.org/abs/quant-ph/0301027">quant-ph/0301027</a>
+		</ul>
+	<li>Robert Van Wesep, "Many worlds and the emergence of probability in
+quantum mechanics", <a
+href="http://arxiv.org/abs/quant-ph/0506024">quant-ph/0506024</a> ["The
+interpretation of the squared norm as probability and the apparent stochastic
+nature of observation in quantum mechanics are derived from the strong law of
+large numbers and the algebraic properties of infinite sequences of
+simultaneous quantum observables. It is argued that this result validates the
+many-worlds view of quantum reality."]
+	<li>David Wallace
+		<ul>
+		<li>"Epistemology Quantized: circumstances in which we should
+come to believe in the Everett interpretation", <a
+href="http://philsci-archive.pitt.edu/archive/00002368/">phil-sci 2368</a>
+		<li>"In Defence of Naivete: The Conceptual Status of Lagrangian
+QFT", <a href="http://arxiv.org/abs/quant-ph/0112148">quant-ph/0112148</a>
+		<li>"The Quantization of Gravity: An Introduction", <a
+href="http://arxiv.org/abs/gr-qc/0004005">gr-qc/0004005</a>
+		<li>"Quantum Probability and Decision Theory, Revisited", <a
+href="http://arxiv.org/abs/quant-ph/0211104">quant-ph/0211104</a>
+		<li>"Worlds in the Everett Interpretation", <a
+href="http://arxiv.org/abs/quant-ph/0103092">quant-ph/0103092</a>
+		</ul>
+	</ul>
+
+<ul>To read, quantum information and computation:
+	<li>Robert Alicki, "Information-theoretical meaning of quantum
+dynamical entropy", <a
+href="http://arxiv.org/abs/quant-ph/0201012">quant-ph/0201012</a>
+	<li>Alp Atici and Rocco A. Servedio, "Improved Bounds on Quantum
+Learning Algorithms", <a
+href="http://arxiv.org/abs/quant-ph/0411140">quant-ph/0411140</a>
+	<li>Valerio Cappellini, "Quantum Dynamical Entropies and Complexity in
+Dynamical Systems", <a
+href="http://arxiv.org/abs/math-ph/0403035">math-ph/0403035</a>
+	<li><a href="http://www.santafe.edu/~jpc/">Jim Crutchfield</a> and <a
+href="http://www.santafe.edu/~moore/">Cris Moore</a>, "Quantum Automata and
+Quantum Grammars", <cite>Theoretical Computer Science</cite>
+<strong>237</strong> (2000): 275--306 [<a
+href="http://www.santafe.edu/~moore/pubs/qrl.html">online</a>]
+	<li>David Deutsch, Artur Ekert and Rossella Lupacchini, "Machines,
+Logic and Quantum Physics", <a
+href="http://arxiv.org/abs/math.LO/9911150">math.LO/9911150</a>
+	<li>Filippo Giraldi and Paolo Grigolini, "Quantum Entanglement and
+Entropy", <a href="http://arxiv.org/abs/cond-mat/0101479">cond-mat/0101479</a>
+	<li>Michal Horodecki, Jonathan Oppenheim, Ryszard Horodecki, "Are the
+laws of entanglement theory thermodynamical?", <a
+href="http://arxiv.org/abs/quant-ph/0207177">quant-ph/0207177</a>
+	<li>Oliver Johnson and Yuri Suhov, "The von Neumann Entropy and
+Information Rate for Ideal Quantum Gibbs Ensembles", <a
+href="http://arxiv.org/abs/math-ph/0109023">math-ph/0109023</a>
+	<li>Michael Nielsen, "Quantum information science as an approach to
+complex quantum systems", <a
+href="http://arxiv.org/abs/quant-ph/0208078">quant-ph/0208078</a>
+	<li><a href="http://www.theory.caltech.edu/~mnielsen/">Michael
+Nielsen</a> and Isaac Chuang, <cite>Quantum Computation and Information</cite>
+[<a href="http://www.squint.org/qci/">Web site</a>]
+	<li>Michael A. Nielsen, Christopher M. Dawson, Jennifer L. Dodd, Alexei
+Gilchrist, Duncan Mortimer, Tobias J. Osborne, Michael J. Bremner, Aram
+W. Harrow and Andrew Hines, "Quantum dynamics as a physical
+resource", <a
+href="http://arxiv.org/abs/quant-ph/0208077">quant-ph/0208077</a>
+	<li>Jonathan Oppenheim, Micha Horodecki, and Ryszard Horodecki, "Are
+There Phase Transitions in Information Space?", <a
+href="http://link.aps.org/abstract/PRL/v90/e010404 "><cite>Physical Review
+Letters</cite> <strong>90</strong> (2003): 010404</a>
+	<li>Daowen Qiu and Mingsheng Ying, "Characterization of quantum
+automata", <a
+href="https://doi.org/10.1016/j.tcs.2003.08.007"><cite>Theoretical Computer
+ Science</cite> <strong>312</strong> (2004): 479--489</a>
+	<li>Eleanor Riefeel and Wolfgang Polak, "An Introduction to Quantum
+Computing for Non-Physicists", <a
+href="http://arxiv.org/abs/quant-ph/9809016">quant-ph/9809016</a>
+	<li>Orly R. Shenker and Meir Hemmo
+		<ul>
+		<li>"The Von Neumann Entropy: A
+Reconsideration", <a
+href="http://philsci-archive.pitt.edu/archive/00002256/">phil-sci/2256</a>
+		<li>"Von Neumann's Entropy Does Not Correspond to Thermodynamic Entropy", <a href="http://philsci-archive.pitt.edu/archive/00003716/">phil-sci/3716</a>
+		</ul>
+	<li>Alexander Stotland, Andrei A. Pomeransky, Eitan Bachmat and Doron
+Cohen, "The information entropy of quantum mechanical states", <a
+href="http://arxiv.org/abs/quant-ph/0401021">quant-ph/0401021</a>
+	<li>Paul M. B. Vitanyi, "Quantum Kolmogorov Complexity Based on
+Classical Descriptions", <a
+href="http://arxiv.org/abs/quant-ph/0102108">quant-ph/0102108</a>
+	</ul>
+
+<ul>To read, other:
+	<li>Heinz-Peter Breuer and Francesco Petruccione, <a href="http://www.oup.com/uk/catalogue/?ci=9780199213900"><cite>The Theory of
+Open Quantum Systems</cite></a>
+	<li>Olivier Darrigol, <cite><a
+href="http://ark.cdlib.org/ark:/13030/ft4t1nb2gv/">From c-Numbers to q-Numbers: The Classical
+Analogy in the History of Quantum Theory</cite></a>
+	<li>N. D. Hari Dass, S. Kalyana Rama and B. Sathiapalan, "On the
+Emergence of the Microcanonical Description from a Pure State", <a
+href="http://arxiv.org/abs/cond-mat/0112439">cond-mat/0112439</a>
+	<li>Hans F. de Groote, "Observables", <a
+href="http://arxiv.org/abs/math-ph/0507019">math-ph/0507019</a>
+	<li>L. Kaplan, "Correlation function bootstrapping in quantum chaotic
+systems", <a href="https://doi.org/10.1103/PhysRevE.71.056212"><cite>Physical
+Review E</cite> <strong>71</strong> (2005): 056212</a>
+	<li>Sang Pyo Kim, "Nonequilibrium Quantum Evolution of Open Systems",
+<a href="http://arxiv.org/abs/cond-mat/9912472">cond-mat/9912472</a>
+	<li>Elliott H. Lieb, "Quantum Mechanics, the Stability of Matter and
+Quantum Electrodynamics", <a
+href="http://arxiv.org/abs/math-ph/0401004">math-ph/0401004</a>
+	<li>David T. Pegg, "Causality in quantum mechanics",
+<a href="https://doi.org/10.1016/j.physleta.2005.09.061"><cite>Physics
+Letters A</cite> <strong>349</strong> (2006): 411--414</a>
+	<li>Miklos Redei and Stephen J. Summers, "Local Primitive Causality
+and the Common Cause Principle in Quantum Field Theory", <a
+href="http://arxiv.org/abs/quant-ph/0108023">quant-ph/0108023</a> [I should
+probably learn what a von Neumann algebra is before reading this...]
+	<li>Manfred Requardt and Sisir Roy, "(Quantum) Space-Time as a
+Statistical Geometry of Fuzzy Lumps and the Connection with Random Metric
+Spaces", <a href="http://arxiv.org/abs/gr-qc/0011076">gr-qc/0011076</a>
+	<li>Thomas Thiemann
+		<ul>
+		<li>"Introduction to Modern Canonical Quantum General
+Relativity," <a href="http://arxiv.org/abs/gr-qc/0110034">gr-qc/0110034</a>
+		<li><cite> <a href="http://cambridge.org/9780521842631">Modern Canonical Quantum General Relativity</cite></a>
+		</ul>
+	<li>G. Vidal, "Entanglement Renormalization",
+<a href="https://doi.org/10.1103/PhysRevLett.99.220405"><cite>Physical Review
+LetterS</cite> <strong>99</strong> (2007): 220405</a>
+	<li>Ulrich Weiss, <cite>Quantum Dissipative Systems</cite>
+	<li>H. D. Zeh, "There is no 'first' quantization," <a
+href="https://doi.org/10.1016/S0375-9601(03)00209-3"><cite>Physics Letters
+A</cite> <strong>309</strong> (2003): 329--334</a>
+	<li>Steve Zelditch, "Quantum ergodicity and mixing", <a
+href="http://arxiv.org/abs/quant-ph/0503026">quant-ph/0503026</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/quantum-mechanics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/quantum-mechanics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

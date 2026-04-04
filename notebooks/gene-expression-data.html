@@ -1,0 +1,386 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Gene Expression Data Analysis</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Gene Expression Data Analysis</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>I won't try to explain what gene expression is or why it's important here
+(see <a href="signal-transduction.html">Signal Transduction, Gene Expression,
+and Control of Metabolism</a> instead).  This notebook is to collect
+references on the analysis of gene expression data, particularly using
+<a href="statistics.html">statistical</a> or <a
+href="learning-inference-induction.html">machine learning</a> techniques.  I'm
+especially interested in methods of recovering the structure of the regulatory
+network from data, e.g. through application of <a
+href="graphical-models.html">graphical model</a> techniques.
+
+<P><em>Aggregation.</em>  The important papers by Chu et al. and by Wimberly et
+al. (see below) reveal a major obstacle in the way of hopes for using graphical
+model methods.  This is that the data in gene expression experiments is
+typically obtained not from one cell but from many hundreds or thousands, and
+the conditional independence relations that graphical models seek to determine
+are not, in general, preserved under such aggregation.  (Chu et al. develop
+this point theoretically, and Wimberly et al. show that existing
+structure-learning methods fail on aggregated data from reasonable simulation
+models.)  Having only just read the papers, it's not clear to me where this
+leaves us.  One approach, which perhaps betrays my background as a physicist,
+would be to try to artificially
+<a href="synchronization.html">synchronize</a> the cells before measuring
+expression levels.  More subtle and statistical approaches may be possible.
+Clearly, a very significant issue.  (Thanks to Tom Heiman for letting me
+know about these papers.)
+
+<P>See also:
+	<a href="biochem-network-evol.html">Biochemical Network Evolution</a>;
+	<a href="bioinformatics.html">Bioinformatics</a>;
+	<a href="complex-networks.html">Complex Networks</a>;
+	<a href="molecular-biology.html">Molecular Biology</a>
+
+<ul>Recommended (<citE>PNAS</cite> = <cite>Proceedings of the National Academy
+of Sciences</cite> (USA)):
+	<li>Genevera I. Allen, Zhandong Liu, "A Log-Linear Graphical Model for Inferring Genetic Networks from High-Throughput Sequencing Data", <a href="http://arxiv.org/abs/1204.3941">arxiv:1204.3941</a>
+	<li>Zvi Bar-Joseph, "Analyzing time series gene expression data",
+<a
+href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=pubmed&dopt=Abstract&list_uids=15130923"><cite>Bioinformatics</cite> <strong>20</strong>
+(2004): 2493--2503</a>
+	<li>Allister Bernard and Alexander J. Hartemink, "Informative Structure
+Priors: Joint Learning of Dynamic Regulatory Networks from Multiple Types of
+Data" [An interesting approach, but I think partial observability is going to
+be a killer here.  <a
+href="http://helix-web.stanford.edu/psb05/bernard.pdf">PDF preprint</a>]
+	<li>Tianjiao Chu, Clark Glymour, Richard Scheines and Peter Spirtes, "A
+Statistical Problem for Inference to Regulatory Structure from Associations of
+Gene Expression Measurements with Microarrays", <a
+href="http://bioinformatics.oupjournals.org/cgi/content/abstract/19/9/1147"><cite>Bioinformatics</cite> <strong>19</strong>
+(2003): 1147--1152</a>
+	<li>Patrik D'haeseleer, <cite>Reconstructing Gene Networks from Large
+Scale Gene Expression Data,</cite> Ph.D. thesis, University of New Meixco,
+2000 [<a
+href="http://www.cs.unm.edu/~patrik/networks/networks.html">on-line</a>]
+	<li>Scott Gaffney and Padhraic Smyth, "Joint Probabilistic Curve
+Clustering and Alignment" in <cite>NIPS 2004</cite> [<a
+href="http://www.datalab.uci.edu/papers/sgaffney_nips2004.pdf">PDF
+preprint</a>.  General, but intended in the first instance for gene expression
+data.]
+	<li>Neal S. Holter, Amos Maritan, Marek Cieplak, Nina V. Fedoroff and
+Jayanth R. Banavar, "Dynamic Modeling of Gene Expression Data,"
+<a href="http://arxiv.org/abs/cond-mat/0102267">cond-mat/0102267</a> =
+PNAS <strong>98</strong> (2001): 1693--1698
+	<li>Neal S. Holter, Madhusmita Mitra, Amos Maritan, Marek Cieplak,
+Jayanth R. Banavar and Nina V. Fedoroff, "Fundamental Patterns Underlying
+Gene Expression Profiles: Simplicity from Complexity,"
+<cite>PNAS</cite> <strong>97</strong> (2000): 8409--8414 [<a
+href="http://www.pnas.org/cgi/doi/10.1073/pnas.150242097">abstract</a>]
+	<li>Adri&aacute;n L&oacute;pez Garc&iacute;a de Lomana, Qasim K. Beg,
+G. de Fabritiis and Jordi Vill&agrave;-Freixa, "Statistical Analysis of Global Connectivity and Activity Distributions in Cellular Networks", <a href="http://arxiv.org/abs/1004.3138">arxiv:1004.3138</a>
+	<li>Manul Middendorf, Etay Ziv and Chris Wiggins, "Inferring Network
+Mechanisms: The <em>Drosophila melanogaster</em> Protein Interaction
+Network", <a href="http://arxiv.org/abs/q-bio.QM/0408010">q-bio.QM/0408010</a>
+[Commented on under <a href="complex-networks.html">Complex Networks</a>]
+	<li>Chris J. Oates and Sach Mukherjee, "Network Inference and Biological Dynamics", <a href="http://dx.doi.org/10.1214/11-AOAS532"><cite>Annals of Applied Statistics</cite> <strong>6</strong> (2012): 1209--1235</a>, <a href="http://arxiv.org/abs/1112.1047">arxiv:1112.1047</a>
+	<li>Frank C. Wimberly, Thomas Heiman, Joseph Ramsey and Clark Glymour,
+"Experiments on the Accuracy of Algorithms for Inferring the Structure of
+Genetic Regulatory Networks from Microarray Expression Levels" [<a
+href="http://www.phil.cmu.edu/projects/genegroup/papers/wimberly2003b.pdf">PDF
+preprint</a>]
+	</ul>
+
+<ul>To read:
+	<li>Pierre Baldi and G. Wesley Hatfield, <cite>DNA Microarrays and Gene
+Expression: From Experiments to Data Analysis and Modeling</cite>
+	<li>Ziv Bar-Joseph, Georg Gerber, Itamar Simon, David K. Gifford, and
+Tommi S. Jaakkola, "Comparing the continuous representation of time-series
+expression profiles to identify differentially expressed genes ", <a
+href="http://dx.doi.org/10.1073/pnas.1732547100"><citE>PNAS</cite> <strong>100</strong>
+(2003): 10146--10151</a>
+	<li>Gr&eacute;gory Batt, Michel Page, Irene Cantone, Gregor Goessler, Pedro T. Monteiro, Hidde De Jong , "Efficient parameter search for qualitative models of regulatory networks using symbolic model checking", <a href="http://arxiv.org/abs/1005.2107">arxiv:1005.2107</a>
+	<li>Sven Bergmann, Jan Ihmels and Naama Barkai, "Iterative signature
+algorithm for the analysis of large-scale gene expression data," <a
+href="http://dx.doi.org/10.1103/PhysRevE.67.031902"><cite>Physical Review
+E</citE> <strong>67</strong> (2003): 031902</a>
+	<li>David R. Bickel, "Selecting an optimal rejection region for
+multiple testing: A decision-theoretic alternative to FDR control, with an
+application to microarrays," <a
+href="http://arxiv.org/abs/math.PR/0212028">math.PR/0212028</a>
+	<li>D. R. Bickel, Z. Montazeri, P.-C. Hsieh, M. Beatty, S. J. Lawit, N. J. Bate, "Gene network reconstruction from transcriptional dynamics under kinetic model uncertainty: a case for the second derivative", <cite>Bioinformatics</cite> <strong>25</strong> (2009): 772--779, <a href="http://arxiv.org/abs/0710.4127">arxiv:0710.4127</a>
+	<li>Justin Bleich, Adam Kapelner, Edward I. George, Shane T. Jensen, "Variable selection for BART: An application to gene regulation", 
+<a href="https://doi.org/10.1214/14-AOAS755"><cite>Annals of Applied Statistics</cite> <strong>8</strong> (2014): 1750--1781</a>, <a href="http://arxiv.org/abs/1310.4887">arxiv:1310.4887</a>
+	<li>Anne-Laure Boulesteix and Gerhard Tutz, "Identification of
+interaction patterns and classification with applications to microarray
+data", <a
+href="http://dx.doi.org/10.1016/j.csda.2004.10.004"><cite>Computational
+Statistics and Data Analysis</cite> <strong>50</strong> (2006): 783--802</a>
+[<a href="http://www.stat.uni-muenchen.de/~socher/papers/epcsda.pdf">PDF
+reprint</a>]
+	<li>Peter M. Bowers, Shawn J. Cokus, David Eisenberg and Todd
+O. Yeates, "Use of Logic Relationships to Decipher Protein Network
+Organization", <cite>Science</cite> <strong>306</strong> (2004): 2246--2249
+	<li>Jean-Philippe Brunet, Pablo Tamayo, Todd R. Golub and Jill P.
+Mesirov, "Metagenes and molecular pattern discovery using matrix
+factorization", <a
+href="http://www.pnas.org/cgi/content/abstract/101/12/4164"><cite>PNAS</cite>
+<strong>101</strong> (2004): 4164--4169</a>
+	<li>A. J. Butte and I. S. Kohane, "Mutual Information Relevance
+Networks: Functional Genomic Clustering Using Pairwise Entropy Measurements"
+[<a href="www.smi.stanford.edu/projects/helix/psb00/butte.pdf">online</a>
+	<li>Ramon Diaz-Uriarte, "A simple method for finding molecular
+signatures from gene expression data", <a
+href="http://arxiv.org/abs/q-bio.QM/0401043">q-bio.QM/0401043</a>
+	<li>Ramon Diaz-Uriarte and Sara Alvarez de Andres, "Variable selection
+from random forests: application to gene expression data", <a
+href="http://arxiv.org/abs/q-bio.MN/0503025">q-bio.MN/0503025</a>
+	<li>Diego di Bernardo, Michael J Thompson, Timothy S Gardner, Sarah E
+Chobot, Erin L Eastwood, Andrew P Wojtovich, Sean J Elliott, Scott E Schaus,
+and James J Collins, "Chemogenomic profiling on a genome-wide scale using
+reverse-engineered gene networks", <a
+href="http://dx.doi.org/10.1038/nbt1075"><citE>Nature Biotechnology</cite>
+<strong>23</strong> (2005): 377--383</a>
+	<li>Christopher J. Easley, James M. Karlinsey, Joan M. Bienvenue,
+Lindsay A. Legendre, Michael G. Roper, Sanford H. Feldman, Molly A. Hughes,
+Erik L. Hewlett, Tod J. Merkel, Jerome P. Ferrance, and James P. Landers, "A
+fully integrated microfluidic genetic analysis system with sample-in-answer-out
+capability",
+<a href="http://dx.doi.org/10.1073/pnas.0604663103"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>103</strong> (2006):
+19272--19277</a>
+	<li>Bradley Efron and Robert Tibshirani, "On testing the significance
+of sets of genes", <a
+href="http://arxiv.org/abs/math.ST/0610667">math.ST/0610667</a>
+	<li>David P. Enot, Manfred Beckmann, David Overy, and John Draper,
+"Predicting interpretability of metabolome models based on behavior, putative identity, and biological relevance of explanatory signals",
+<a href="http://dx.doi.org/10.1073/pnas.0605152103 "><cite>Porceedings of the
+National Academy of Sciences</cite> <strong>103</strong> (2006):
+14865--14870</a> [Yes, the metabolome isn't, strictly, "gene expression"; so?]
+	<li>Lorenzo Farina and Ilaria Mogno, "A Fast Reconstruction Algorithm
+for Gene Networks",
+<a href="http://arxiv.org/abs/q-bio.QM/0401044">q-bio.QM/0401044</a> [Assuming
+the underlying system is a linear time-invariant network --- hah!]
+	<li>Nir Friedman, Long Cai and X. Suney Xie, "Linking Stochastic
+Dynamics to Population Distribution: An Analytical Framework for Gene
+Expression", <a
+href="http://dx.doi.org/10.1103/PhysRevLett.97.168302"><cite>Physical Review
+Letters</cite> <strong>97</strong> (2006): 168302</a> [They seem to make
+some very strong probabilistic assumptions here, and possibly one of spatial
+uniformity across the cell as well.  Think carefully about whether these
+are really required]
+	<li>Mika Gustafsson, Michael Hornquist and Anna Lombardi, "Large-scale
+reverse engineering by the Lasso",
+<a href="http://arxiv.org/abs/q-bio.MN/0403012">q-bio.MN/0403012</a>
+	<li>Jean Hausser and Korbinian Strimmer, "Entropy Inference and the James-Stein Estimator, with Application to Nonlinear Gene Association Networks",
+<a href="http://jmlr.csail.mit.edu/papers/v10/hausser09a.html"><cite>Journal of Machine Learning Research</citE> <strong>10</strong>
+(2009): 1469--1484</a>
+	<li><a href="http://www.nordita.dk/~hertz/projects.html">John Hertz</a>
+		<ul>
+		<li>"Statistical issues in reverse engineering of genetic
+networks"
+		<li>Mattias Wahde and JH, "Modeling Genetic Regulatory
+Dynamics in Neural Development"
+		</ul>
+	<li>Laurent Jacob, Pierre Neuvial, and Sandrine Dudoit, "More power via graph-structured tests for differential expression of gene networks", 
+<a href="https://doi.org/0.1214/11-AOAS528"><cite>Annals of Applied Statistics</cite> <strong>6</strong> (2012): 561--600</a>
+	<li>Gareth M. James, Chiara Sabatti, Nengfeng Zhou, and Ji Zhu,
+"Sparse regulatory networks", <a href="http://projecteuclid.org/euclid.aoas/1280842135"><cite>Annals of Applied Statistics</cite> <strong>4</strong> (2010): 663--686</a>
+	<li>Shane T. Jensen, Guang Chen, Christian J. Stoeckert Jr, "Bayesian
+Variable Selection and Data Integration for Biological Regulatory
+Networks", <a href="http://arxiv.org/abs/math.ST/0610034">math.ST/0610034</a>
+	<li>C. Kendziorski, R. A. Irizarry, K.-S. Chen, J. D. Haag and M. N.
+Gould, "On the utility of pooling biological samples in microarray experiments",
+<a
+href="http://dx.doi.org/10.1073/pnas.0500607102"><cite>PNAS</cite> <strong>102</strong>
+(2005): 4252--4257</a> [Open access]
+	<li>R. Khanin, V. Vinciotti and E. Wit, "Reconstructing repressor
+protein levels from expression of gene targets in <em>Escherichia coli</em>",
+<a href="Http://dx.doi.org/10.1073/pnas.0603390103"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>103</strong> (2006):
+18592--18596</a>
+	<li>Isaac S. Kohane, Alvin T. Kho and Atul J. Butte, <cite>Microarrays
+for an Integrative Genomics</cite>
+	<li>Nicole Kraemer, Juliane Schaefer, Anne-Laure Boulesteix,
+"Regularized estimation of large-scale gene association networks using
+graphical Gaussian
+models", <a href="http://arxiv.org/abs/0905.0603">arxiv:0905.0603</a>
+	<li>Sophie L&egrave;bre, "Inferring dynamic genetic networks with low order independencies", <a href="http://arxiv.org/abs/0704.2551">arxiv:0704.2551</a>
+	<li>Su-In Lee, Dana Pe'er, Aim&eacute;e M. Dudley, George M. Church and
+Daphne Koller, "Identifying regulatory mechanisms using individual variation reveals key role for chromatin modification", <cite><a
+href="http://dx.doi.org/10.1073/pnas.0601852103"><cite>Porceedings of the
+National Academy of Sciences</cite> (USA) <strong>103</strong> (2006):
+14062--14067</a> [Open access]
+	<li>Michele Leone, Sumedha, Martin Weigt, "Clustering by
+soft-constraint affinity propagation: Applications to gene-expression
+data", <a href="http://arxiv.org/abs/0705.2646">arxiv:0705.2646</a>
+	<li>Wentian Li, Young Ju Shu and Jingshan Zhang, "Does Logarithm
+Transformation of Microarray Data Affect Ranking Order of Differentially
+Expressed
+Genes?", <a href="http://arxiv.org/abs/q-bio.QM/0606018">q-bio.QM/0606018</a>
+	<li>Adam A. Margolin, Ilya Nemenman, Chris Wiggins, Gustavo Stolovitzky
+and Andrea Califano, "On the Reconstruction of Interaction Networks with
+Applications to Transcriptional Regulation", <a
+href="http://arxiv.org/abs/q-bio.MN/0410036">q-bio.MN/0410036</a>
+	<li>Adam A. Margolin, Ilya Nemenman, Katia Basso, Ulf Klein, Chris
+Wiggins, Gustavo Stolovitzky, Riccardo Dalla Favera and Andrea Califano,
+"ARACNE: An algorithm for the reconstruction of gene regulatory networks in a
+mammalian cellular context", <a
+href="http://arxiv.org/abs/q-bio.MN/0410037">q-bio.MN/0410037</a>
+	<li>Vinicius Diniz Mayrink and Joseph Edward Lucas, "Sparse latent factor models with interactions: Analysis of gene expression data", <a href="https://doi.org/10.1214/12-AOAS607"><cite>Annals of Applied Statistics</cite>
+<strong>7</strong> (2013): 799--822</a>
+	<li>Manuel Middendorf, Anshul Kundaje, Chris Wiggins, Yoav Freund and
+Christina Leslie
+		<ul>
+		<li>"Predicting Genetic Regulatory Response using
+Classification: Yeast Stress Response", <a
+href="http://arxiv.org/abs/q-bio.QM/0406016">q-bio.QM/0406016</a>
+		<li>"Predicting Genetic Regulatory Response Using
+Classification", <a
+href="http://arxiv.org/abs/q-bio.MN/0411028">q-bio.MN/0411028</a>
+= <citE>Proceedings of the Twelfth International Conference on Intelligent
+Systems for Molecular Biology</cite> (ISMB 2004) I232--I240
+		</ul>
+	<li>Radhakrishnan Nagarajan, Jane E. Aubin and Charlotte A. Peterson, "
+Modeling Genetic Networks from Clonal Analysis", <a
+href="http://arxiv.org/abs/q-bio.MN/0412047">q-bio.MN/0412047</a> =
+<cite>Journal of Theoretical Biology</cite> <strong>230</strong> (2004):
+359--373
+	<li>Ilya Nemenman, "Information theory, multivariate dependence, and
+genetic network inference", <a
+href="http://arxiv.org/abs/q-bio.QM/0406015">q-bio.QM/0406015</a>
+	<li>Bernhard O. Palsson, <citE><a href="http://www.cambridge.org/0521859034">Systems Biology: Properties of
+Reconstructed Networks</a></cite>
+	<li>Giovanni Parmigiani, <cite>The Analysis of Gene Expression
+Data</cite>
+	<li>Ashoka D. Polpitiya, J. Perren Cobb and Bijoy K. Ghosh, "Genetic
+Regulatory Networks and Co-Regulation of Genes: A Dynamic Model Based
+Approach", <a href="http://dx.doi.org/10.1007/10984413_18">pp. 291ff of
+Wijesuriya P. Dayawansa, Anders Lindquist, Yishao Zhou (eds.),
+<cite>New Directions and Applications in Control Theory</cite>
+(Springer-Verlag, 2005)</a>
+	<li>Otto Pulkkinen, Johannes Berg, "Dynamics of gene expression under feedback", <a href="http://arxiv.org/abs/0807.3521">arxiv:0807.3521</a>
+	<li>Jos&eacute; M. Ranz and Carlos A. Machado, "Uncovering evolutionary
+patterns of gene expression using microarrays", <a
+href="http://dx.doi.org/10.1016/j.tree.2005.09.002"><cite>Trends in Ecology and
+Evolution</cite> <strong>21</strong> (2006): 29--37</a>
+	<li>Karen Sachs, Omar Perez, Dana Pe'er, Douglas A. Lauffenburger and
+Garry P. Nolan, "Causal Protein-Signaling Networks Derived from Multiparameter
+Single-Cell Data", <a
+href="http://dx.doi.org/10.1126/science.1105809"><cite>Science</cite>
+<strong>308</strong> (2005): 523--529</a> [This is protein interaction, not
+gene regulation, but still...]
+	<li>Areejit Samal, Olivier C. Martin, "Randomizing genome-scale metabolic networks", <a href="http://arxiv.org/abs/1012.1473">arxiv:1012.1473</a>
+	<li>Robert Tibshirani and Larry Wasserman, "Correlation-sharing for
+detection of differential gene
+expression", <a href="http://arxiv.org/abs/math.ST/0608061">math.ST/0608061</a>
+	<li>Jean-Philippe Vert, Jian Qiu and William Stafford Noble, "Metric
+learning pairwise kernel for graph inference", <a
+href="http://arxiv.org/abs/q-bio.QM/0610040">q-bio.QM/0610040</a>
+	<li>Kai Wang, Nilanjana Banerjee, Adam Margolin, Ilya Nemenman, Katia
+Basso, Riccardo Favera and Andrea Califano, "Conditional Network Analysis
+Identifies Candidate Regulator Genes in Human B Cells", <a
+href="http://arxiv.org/abs/q-bio.MN/0411003">q-bio.MN/0411003</a>
+	<li>Chris Wiggins and Ilya Nemenman, "Process Pathway Inference via
+Time Series Analysis," <a
+href="http://arxiv.org/abs/physics/0206031">physics/0206031</a>
+	<li>Roy Wilds and Leon Glass, "Contrasting methods for symbolic
+analysis of biological regulatory networks", <a href="http://dx.doi.org/10.1103/PhysRevE.80.062902"><citE>Physical Review E</cite> <strong>80</strong> (2009): 062902</a>
+	<li>Johannes Wollbold, "Attribute Exploration of Discrete Temporal
+Transitions", <a href="http://arxiv.org/abs/q-bio/0701009">q-bio/0701009</a>
+	<li>Matthew A. Zapala and Nicholas J. Schork, "Multivariate regression
+analysis of distance matrices for testing associations between gene expression
+patterns and related variables", <a
+href="http://dx.doi.org/10.1073/pnas.0609333103"><citE>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>103</strong> (2006):
+19430--19435</a>
+	<li>Shu-Dong Zhang and Timothy W. Gant, "Effect of pooling samples on
+the efficiency of comparative studies using
+microarrays", <a
+href="http://arxiv.org/abs/q-bio.QM/0510024">q-bio.QM/0510024</a>
+	<li>Etay Ziv, Manuel Middendorf and Chris Wiggins, "An
+Information-Theoretic Approach to Network Modularity", <a
+href="http://arxiv.org/abs/q-bio.QM/0411033">q-bio.QM/0411033</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/gene-expression-data.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/gene-expression-data.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,217 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>What Is the Right Null Model for Linear Regression?</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>What Is the Right Null Model for Linear Regression?</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:19</i>
+<br><i><a href="faq.html#5.4">First version</a>: Around 2000? But the oldest version I can date is from 10 April 2009</i>
+
+<hr>
+
+<P>
+
+
+<h4>Draft from c. 2000, with typos and mathematical type-setting corrected</h4>
+
+<P>When social scientists do linear regressions, they commonly take as their
+null hypothesis the model in which all the independent variables have zero
+<a href="regression.html">regression</a> coefficients.  An independent variable
+is usually taken to have a systematic influence on the dependent outcome, or,
+more cautiously, some systematic predictive power, if the regression
+coefficient is significantly different from zero, generally as assessed by
+a <em>t</em>-test.
+
+<P>There are a number of things wrong with this picture --- the easy slide from
+regression to <a href="causality.html">causation</a>, the assumption of
+linearity, the usual assumption of Gaussian noise, etc. --- but what I want to
+focus on here is taking the zero-coefficient model as the right null.  The
+point of the null model, after all, is that it embodies a deflating explanation
+of an apparent pattern, that it's somehow due to a boring, uninteresting
+mechanism, and any appearance to the contrary is just due to chance.  In other
+words, testing a null hypothesis should check for a particular kind
+of <em>error</em>.  (See <a href="../reviews/error/">further to that
+theme</a>.)  A good example of this comes
+from <a href="evolution.html">evolutionary biology</a>, where the way one
+detects <a href="adaptation.html">adaptation</a> is by first setting up a
+"neutral" model, of how evolutionary dynamics would change gene frequencies in
+the absence of adaptation, and then looking for deviations from neutrality.
+This only works if the neutral model is a good picture of all the non-adaptive
+mechanisms shaping gene frequencies.  Setting up a trivial null hypothesis
+which you are pretty sure is wrong is not actually very informative.
+
+<P>So, the question here is, what is the right null model would be in the kinds
+of situations where economists, sociologists, etc., generally use linear
+regression.  Typically, it seems to me, these are situations where we know
+there are an immense number of factors, interacting in complicated ways, but we
+get to measure only a very small of highly aggregated variables, few if any of
+which would appear in an actual causal model of the process.  In this kind of
+situation, should we expect variables which are <em>substantively</em>
+unrelated to have zero regression coefficients?  (I emphasize "substantively"
+because it's a tautology that an independent variable's regression coefficient
+will be zero if and only if it contributes nothing to the optimal linear
+predictor formed from the other independent variables.)  My intuition is rather
+that, unless one is spectacularly lucky in picking the observables, the
+regression coefficient should only rarely be zero.
+
+<P>Of course I don't really trust my intuition about things like this.  (If it
+was intuitively clear then there wouldn't be an issue!)  I <em>think</em>
+however that one could make some headway by tackling the following sort of
+model.  Suppose that the system we are really concerned with is described by a
+very large system of linear equations, with let us say \( N \) variables.
+These may be either difference equations (for time evolution) or simultaneous
+equations (for equilibria), I'm not sure which would be easier to pursue.
+Exogenous terms can also be taken to be noise.  So let's say the system is \(
+X_{t+1} = \mathbf{a} X_t + \epsilon_{t} \), where \( X_t \) and \( \epsilon_t
+\) are \( N \)-dimensional vectors, and \( \mathbf{a} \) is an \( N \times N \)
+matrix.  Most entries in the system matrix are zero, say only \( O(N) \)
+non-zero entries; those we take to be random from some distribution jiggered so
+that solutions are sensible.  In other words, imagine the distribution of
+coefficients to be random, with a big spike of probability mass at zero.  If we
+could measure these variables, then linear regression would give us sensible
+estimates of the parameters of the system (modulo all the qualifiers filling
+econometrics textbooks).
+
+<P>The trick, however, is that we don't get to observe them.  Suppose then that
+we get to observe \( K \) variables, each of which is a linear combination of the \( N \)
+underlying variables, with \( K \ll N \).  We form these aggregate
+observables in some totally dumb way, say uniform random sampling over
+variables, together with IID standard Gaussian weights, so observable \( Y_{it} = \sum_{C_{ij} X_{jt}} \) where the distribution of the coefficients \( C_{ij} \) also has a spike at zero (but is conditionally Gaussian).  We designate one of
+the \( Y_i \) as the independent variable, again at random.
+
+<P>Questions:
+<ol>
+<li> What is the distribution of regression weights for aggregate quantities,
+holding the low-level parameters fixed but randomizing over aggregations?
+<li> What is the distribution if we also randomize over the low-level
+parameters?
+<li> Does either distribution have a mass spike at zero?
+<li> In what limits do the distributions converge to zero?
+<li> What changes in the special case where the K observables are averages
+(or sums) of M observables for each of K units (so that N=MK)?
+<li> What changes in the special case where the K observables are a sample of
+the low-level variables, rather than being linear combinations of them?
+</ol>
+
+<P>--- Except in the last case, I don't think this is the same as omitted
+variable bias.  (That is what happens when your specification doesn't include
+variables it should, but does include ones correlated with it, which induces a
+bias in the estimate of the coefficients for the included variables.)  It may,
+however, be possible to treat all this using the same machinery.
+
+<P><strong>Addendum, 2009</strong>: This idea, it occurs to me, is probably related to the Thomson
+sampling model (which I've
+discussed <a href="../weblog/523.html">elsewhere</a>).
+
+<P><strong>Addendum, 2022</strong>: I'm still interested in this, and think
+it'd make a good student project.
+
+<ul>See also:
+	<li><a href="random-matrix-theory.html">Random Matrix Theory</a>
+	</ul>
+
+<ul>Recommended and relevant:
+	<li>Richard A. Berk, <cite>Regression Analysis: A Constructive Critique</cite>
+	<li>Brad DeLong and Kevin Lang, "Are All Economic Hypotheses False?"
+[<a href="http://www.j-bradford-delong.net/movable_type/archives/000620.html">PDF</a>]
+	<li>Trygve Haavelmo, "The Probability Approach in Econometrics",
+<cite>Econometrica</cite> <strong>12</strong> (1944): iii--115 [<a href="http://www.jstor.org/pss/1906935">JSTOR</a>]
+	<li>Paul E. Meehl [What I discuss above is precisely
+Meehl's "crud factor", which I didn't know about when I wrote it.]
+		<ul>
+		<li>"Why Summaries of Research on Psychological Theories
+Are Often Uninterpretable", <cite>Psychological Reports</cite> <strong>66</strong> (1990): 195--244 [<a href="https://meehl.dl.umn.edu/sites/g/files/pua1696/f/144whysummaries.pdf">PDF reprint</a>]
+		<li>"Theory-Testing in Psychology and Physics: A Methodological Paradox", <cite>Philosophy of Science</cite> <strong>34</strong> (1967): 103--115
+[<a href="http://meehl.umn.edu/sites/g/files/pua1696/f/074theorytestingparadox.pdf">PDF reprint</a>]
+		</ul>
+	<li>Christopher Tosh, Philip Greengard, Ben Goodrich, Andrew Gelman, Aki Vehtari, and Daniel Hsu, "The piranha problem: Large effects swimming in a small pond", <a href="http://arxiv.org/abs/2105.13445">arxiv:2105.13445</a> [On the
+impossibility of finding lots of variables having large effects on the
+same target variable, <em>without</em> those variables also having large effects
+on each other]
+	</ul>
+
+<ul>To read:
+	<li>Peter Spirtes, "Variable Definition and Causal
+Inference",
+Proceedings of the 13th International Congress of Logic Methodology and Philosophy of Science, pp. 514--53 <a href="https://www.cmu.edu/dietrich/philosophy/docs/spirtes/lmps13.doc">PDF reprint via Prof. Spirtes</a>]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/null-for-linear-reg.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/null-for-linear-reg.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

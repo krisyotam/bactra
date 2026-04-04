@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Statistics with Structured Data</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Statistics with Structured Data</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 5 February 2009</i>
+
+<hr>
+
+<P>
+
+
+<P>A lot of <a href="statistics.html">statistical theory and methods</a> are
+developed for fairly unstructred data --- each data-point is just that, a
+single unarticulated point in some space.  What to do when observations have
+complicated internal structure?
+
+<P>One option: Break the structures into a collection of <em>dependent</em>
+unstructured observations, i.e., each observation is a realization of a
+non-trivial stochastic process.  Examples: multivariate analysis (including its
+grown-up version, <a href="graphical-models.html">graphical models</a>),
+<a href="time-series.html">time
+series</a>, <a href="spatial-statistics.html">spatial
+statistics</a>, <a href="network-data-analysis.html">network data analysis</a>.  Time
+series and spatial statistics are much better developed than network statistics
+not least because the dependency structures there are <em>much simpler</em>.
+Directed networks give us essentially arbitrary binary relations; hypergraphs
+arbitrary relational structures.  This threatens (or promises) to bring up all sorts of issues from <a href="mathematical-logic.html">logic</a>.
+
+<P>Can one do inference on the relational structure of complex observations?
+How?  (<a href="grammatical-inference.html">Grammatical inference</a>, for
+instance?  <a href="community-discovery.html">Community discovery<a>?)
+
+<P>See also:
+	<a href="data-mining.html">Data Mining</a>;
+	<a href="learning-inference-induction.html">Machine Learning, Statistical Inference and Induction</a>;
+	<a href="statistics-on-manifolds.html">Statistics on Manifolds</a>
+
+<ul>Recommended, big-picture:
+	<li><a href="http://www.cs.umd.edu/~getoor/">Lise Getoor</a> and Ben Taskar (eds.), <cite>Introduction to Statistical Relational Learning</cite> [<a href="http://mitpress.mit.edu/978-0-262-07288-5">Official blurb</a>, Lise's <a href="http://www.cs.umd.edu/srl-book/">book site</a> with more links]
+	<li>Ulf Grenander, <cite>Elements of Pattern Theory</cite>
+	</ul>
+
+<ul>Recommended, miscellaneous close-ups:
+	<li>Tommi S. Jaakkola and David Haussler, "Exploiting generative models
+in discriminative classifiers", <cite>NIPS 11</cite> (1998)
+[<a href="http://books.nips.cc/papers/files/nips11/0487.pdf">PDF</a>]
+	<li>Leonid Peshkin, "Structure induction by lossless graph compression",
+<a href="http://arxiv.org/abs/cs.DS/0703132">cs.DS/0703132</a> [Adapting
+data-compression ideas to discover hierarchical structures in graphs, e.g., the
+4 bases from a tinker-toy model of DNA.]
+	</ul>
+
+<ul>To read:
+	<li>Yonatan Amit, Shai Shalev-Shwartz, Yoram Singer, "Online Learning
+of Complex Prediction Problems Using Simultaneous
+Projections", <a
+href="http://jmlr.csail.mit.edu/papers/v9/amit08a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>9</strong> (2008): 1399--1435</a>
+	<li>G&ouml;khan Bakir, Thomas Hofmann, Bernhard Sch&ouml;lkopf, Alexander J. Smola, Ben Taskar and S. V. N. Vishwanathan (eds.), <cite>Predicting Structred Data</cite> [<a href="http://mitpress.mit.edu/978-0-262-02617-8">blurb</a>]
+	<li>Peter J. Green, Peter, Nils Lid Hjort and Sylvia Richardson (eds.), 
+<cite>Highly Structured Stochastic Systems</cite>
+	<li>Ulf Grenander and Michael Miller, <cite>Pattern Theory:
+From Representation to Inference</cite>
+	<li>Brijnesh J. Jain, Klaus Obermayer
+		<ul>
+		<li>"Structure Spaces", <a href="http://jmlr.csail.mit.edu/papers/v10/jain09a.html"><citE>Journal of Machine Learning Research</cite> <strong>10</strong> (2009): 2667--2714</a>
+		<li>"Learning in Riemannian Orbifolds", <a href="http://arxiv.org/abs/1204.4294">arxiv:1204.4294</a>
+		</ul>
+	<li>Fionn Murtagh, "Symmetry in Data Mining and Analysis: A Unifying View based on Hierarchy", <a href="http://arxiv.org/abs/0805.2744">arxiv:0805.2744</a>
+	<li>Haonan Wang, J. S. Marron, "Object oriented data analysis: Sets of
+trees", <a href="http://arxiv.org/abs/0711.3147">arxiv:0711.3147</a> ["Object
+oriented data analysis is the statistical analysis of populations of complex
+objects"]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/structured-data.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/structured-data.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

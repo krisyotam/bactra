@@ -1,0 +1,458 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Ethical and Political Issues in Data Mining, Especially Unfairness in Automated Decision Making</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Ethical and Political Issues in Data Mining, Especially Unfairness in Automated Decision Making</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 30 Jan 2026 21:41</i>
+<br><i><a href="faq.html#5.4">First version</a>: 11 October 2018; major expansion 30 April 2021</i>
+
+<hr>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> I'm not an active researcher in this area, but many of
+my friends and colleagues are, I sit on thesis committees, etc., and so my
+recommended readings below are, no doubt, more CMU-centric than an impartial
+survey of the literature would warrant.  I wouldn't bother to mention this,
+except that some readers appear to be confused between "a personal notebook I
+put online in case others might find it useful" and "a reference work which
+makes claims to authority".
+</blockquote>
+
+<P>I won't be explaining <a href="data-mining.html">data mining</a> here.  But
+I will say that I think "ethical and political issues in data mining" is a lot
+more accurate and reasonable name for what people are really worried about than
+"algorithmic fairness".  This opinion is partly because I don't
+think <em>algorithms</em> are really at the core of a lot of the justified and
+widely-shared concerns.  The formal notions of "algorithmic fairness" could
+also be applied to human decision makers.  (It would be very interesting to see
+whether, say, unaided human loan officers are closer to, or further from, false
+positive parity than credit-scoring algorithms; maybe someone's done this
+experiment.)  Indeed, if those formal notions are good ones, we probably
+<em>ought</em> to be applying them to human decision-makers.  That doesn't mean
+those who design automated decision-making systems shouldn't pay attention, but
+it does tell me that the real issue here isn't the use of <em>algorithms</em>.
+
+<P>Or, again: it's (probably!) a fact that in contemporary English, the word
+"doctor" is more likely to refer to a man than to a woman, and vice versa for
+"nurse".  If a text-mining model picks up this actual correlation and uses it
+(for instance in an analogy-completion tassk), it is accurately reflecting
+facts about how English is used in our society.  It seems obvious to me that
+those facts are explained by untold generations of sexism.  Whether and when we
+want language models to exploit such facts would seem to depend on the uses
+we're putting those algorithms to, as well as on contested ethical and
+political choices about what kind of world we'd like to see.  (There are, after
+all, <em>plenty</em> of people who approve of a world where doctors are more
+likely to be men and nurses women.)  It would also seem to require sociological
+knowledge, or at least theories, about how modifying the output of text-mining
+systems might, or might not, contribute to changing society.  If the
+combination of political and ethical contestation with reliance on
+necessarily-speculative theories about the remote, cumulative impacts of
+technical choices on social structure seems like a recipe for disputes, well,
+you wouldn't be wrong.  I wouldn't even blame you for wanting to ignore the
+issue and get back to making the damn things work.  But the issue will not
+ignore <em>you</em>.
+
+<P>(I also dislike talk of "regulating artificial intelligence", not least
+because <a href="ai.html">artificial intelligence</a>, in the sense people like
+to think of it, <a href="http://bactra.org/weblog/imf-2017-talk.html">"is the
+technology of the future, and always will be"</a>.)
+
+<P><em>Do my homework for me</em>: A lot of the work in this area is done by
+people who more or less presuppose secular, egalitarian values, with some
+variation in how they feel about <a href="liberalism.html">liberalism</a>
+vs. <a href="socialism.html">socialism</a>.  As a secular, egaliatarian liberal
+socialist, I share these values, but this is also a <em>very</em> narrow range
+of opinion.  Is there no serious work being done by conservatives?  Is there no
+work on algorithmic fairness informed by Catholic social teaching, or by
+<a href="islamic-law.html">Islamic law</a>?  No neo-Confucians?  If anyone could
+send me pointers, I'd appreciate it.
+
+<P><em>A straightforward, if labor-intensive, project in
+the <a href="sociology-of-science.html">sociology of science</a> /
+science-and-technology-studies</em>: Go over the first, say, five years of
+conference proceedings in algorithmic fairness.  Grab the CVs of all the
+contributors.  How many of them had received any formal training in ethics,
+<a href="political-philosophy.html">political theory</a>, or even any social
+science?  (I have a guess!)  Now
+apply <a href="https://press.uchicago.edu/ucp/books/book/chicago/S/bo5965590.html">Abbott
+on the "system of professions"</a>, and in particular on claims of jurisdiction
+by would-be professions.  (To be clear,
+<em>I</em> have no formal training in any of those areas.)
+
+<P><em>A personal point of incredulity: Randomized decision-making algorithms
+as a way of achieving fairness</em>.  I understand the <em>technical</em>
+reasons why people write papers about these, but I just can't swallow it.  The
+line I used to use at thesis defenses was to imagine that your brother's case
+is being decided by such a procedure, and the judge / loan officer / etc. is
+rolling the dice right in front of you --- would you really feel your brother
+had been fairly treated?  (I no longer use this line at thesis defenses because
+(a) everyone at CMU's heard it too many times, and (b) it's not <em>fair</em>
+to take this out on graduate students who are just going along with the
+literature.)
+
+<ul>See also:
+	<li><a href="clinical-vs-actuarial.html">Clinical and Actuarial Judgment Compared</a>
+	<li><a href="law.html">Law</a>
+	<li><a href="measurement.html">Measurement, Especially in the Social and Behavioral Sciences</a>
+	<li><a href="recommenders.html">Recommendation Engines</a>
+	</ul>
+
+<ul>Recommended, big picture (links on book titles point to my reviews):
+	<li>Sam Corbett-Davies and Sharad Goel, "The Measure and
+Mismeasure of Fairness: A Critical Review of Fair Machine
+Learning", <a href="https://arxiv.org/abs/1808.00023">arxiv:1808.00023</a>
+	<li>Henry Farrell, "AI as Governance", <a href="https://doi.org/10.1146/annurev-polisci-040723-013245"><cite>Annual Review of Political Science</cite> <strong>28</strong> (2025): 375--392</a>
+	<li>Henry Farrell and Marion Fourcade, "The Moral Economy of High-Tech Modernism", <a href="https://www.amacad.org/publication/moral-economy-high-tech-modernism"><cite>Daedalus</cite> Winter 2023</a>
+	<li>Bernard E. Harcourt, <a href="../reviews/against-prediction/"><cite>Against Prediction: Profiling, Policing,
+and Punishing in an Actuarial Age</cite></a>
+[Precis as <a href="http://papers.ssrn.com/sol3/papers.cfm?abstract_id=756945">a
+43 pp. PDF working paper</a>]
+	<li>Michael Kearns and Aaron Roth, <a href="http://bactra.org/weblog/algae-2021-04.html#kearns-roth"><cite>The Ethical Algorithm: The Science of Socially Aware Algorithm Design</cite></a>
+	<li>Cathy O'Neil, <a href="http://bactra.org/weblog/algae-2019-09.html#oneil-wmd"><cite>Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy</cite></a>
+	<li>Bruce Schneier, <cite>Data and Goliath: The Hidden Battles to Collect Your Data and Control Your World </cite>
+	</ul>
+
+<ul>Recommended, close ups (very misc. for such a huge topic):
+	<li>danah boyd and Kate Crawford, "Six Provocations for Big Data" (2011)
+[<a href="https://doi.org/10.2139/ssrn.1926431">ssrn/1926431</a>]
+	<li>Josh Dzieza, "AI Is a Lot of Work", <a href="https://www.theverge.com/features/23764584/ai-artificial-intelligence-data-notation-labor-scale-surge-remotasks-openai-chatbots"><cite>The Verge</cite> 20 June 2023</a> [<a href="https://pinboard.in/u:cshalizi/b:5077d9479d14">Comments</a>]
+	<li>Henry Farrell, Abraham Newman and Jeremy Wallace, "Spirals of Delusion: How AI Distorts Decision-Making and Makes Dictators More Dangerous", <a href="https://www.foreignaffairs.com/world/spirals-delusion-artificial-intelligence-decision-making"><cite>Foreign Affairs</cite> September-October 2022</a>
+	<li>Alison Gopnik, "What AI Still Doesn't Know How to Do; Artificial intelligence programs that learn to write and speak can sound almost human --- but they can't think creatively like a small child can", <a href="https://www.wsj.com/articles/what-ai-still-doesnt-know-how-to-do-11657891316"><cite>Wall Street Jounral</cite> 15 July 2022</a> [<a href="nn-attention-and-transformers.html#gopnik">Comments</a>]
+	<li>Cynthia Rudin, "Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead", <a href="http://arxiv.org/abs/1811.10154">arxiv:1811.10154</a>
+	<li>Zeynep Tufekci, "Engineering the Public: Big Data, Surveillance, and Computational Politics", <a href="https://doi.org/10.5210/fm.v19i7.4901"><cite>First Monday</cite> <strong>19:7</strong> (2014)</a>
+	</ul>
+
+<ul>Recommended, close-ups, algorithmic fairness etc.:
+	<li>Ali Alkhatib and Michael Bernstein, "Street-Level Algorithms: A
+Theory at the Gaps Between Policy and
+Decisions", <a href="https://doi.org/10.1145/3290605.3300760">paper 530 in
+<cite>CHI Conference on Human Factors in Computing Systems Proceedings</cite> [CHI 2019]</cite></a> [<a href="https://hci.stanford.edu/publications/2019/streetlevelalgorithms/streetlevelalgorithms-chi2019.pdf">PDF reprint</a> via the Stanford HCI group.  <a href="https://pinboard.in/u:cshalizi/b:4aa7f6ce05aa">My comments</a>.]
+	<li>Richard A. Berk and Ayya A. Elzarka, "Almost Politically Acceptable Criminal Justice Risk Assessment", <a href="https://doi.org/10.1111/1745-9133.12500"><cite>Criminology and Public Policy</cite> <strong>19</strong> (2020): 1231--257</a>, <a href="http://arxiv.org/abs/1910.11410">arxiv:1910.11410</a>
+	<li>Alexandra Chouldechova, "Fair prediction with disparate impact: A study of bias in recidivism prediction instruments", <a href="http://arxiv.org/abs/1610.07524">arxiv:1610.07524</a>
+	<li>A. Feder Cooper, Katherine Lee, Madiha Zahrah Choksi, Solon Barocas, Christopher De Sa, James Grimmelmann, Jon Kleinberg, Siddhartha Sen, Baobao Zhang, "Is My Prediction Arbitrary? The Confounding Effects of Variance in Fair Classification Benchmarks", <a href="http://arxiv.org/abs/2301.11562">arxiv:2301.11562</a>
+	<li>Amanda Coston, <a href="https://www.ml.cmu.edu/research/thesis_coston_amanda.pdf"><cite>Principled Machine Learning for Societally Consequential Decision Making</cite></a> [Ph.D. thesis, Heinz College of Public Policy and Machine Learning Department, Carnegie Mellon University, 2023]
+	<li>Amanda Coston, Neel Guha, Derek Ouyang, Lisa Lu, Alexandra Chouldechova, Daniel E. Ho, "Leveraging Administrative Data for Bias Audits: Assessing Disparate Coverage with Mobility Data for COVID-19 Policy", <a href="http://arxiv.org/abs/2011.07194">arxiv:2011.07194</a> [I am convinced by their points about differential measurement error across groups, but equaly struck by this: "the estimates at the
+individual polling place location level are quite noisy: root meansquared error is 1375 voters".  This seems excessively imprecise to base <em>any</em> decisions on!]
+	<li>Amanda Coston, Alan Mishler, Edward H. Kennedy, Alexandra Chouldechova, "Counterfactual Risk Assessments, Evaluation, and Fairness", FAT* '20, <a href="http://arxiv.org/abs/1909.00066">arxiv:1909.00066</a>
+	<li>Amanda Coston, Ashesh Rambachan, Alexandra Chouldechova, "Characterizing Fairness Over the Set of Good Models Under Selective Labels", <a href="http://arxiv.org/abs/2101.00352">arxiv:2101.00352</a>
+	<li>Kate Crawford, "The Hidden Biases in Big Data",
+<a href="https://hbr.org/2013/04/the-hidden-biases-in-big-data"><cite>Harvard Business Review</cite> 1 April 2013</a> [but serious,
+despite the date!]
+	<li>Simon DeDeo, "Wrong side of the tracks: Big Data and Protected
+Categories", pp. 31--42 in Cassidy R. Sugimoto, Hamid R. Ekbia and Michael
+Mattioli, <cite>Big Data Is Not a Monolith</cite> (MIT Press,
+2016), <a href="http://arxiv.org/abs/1412.4643">arxiv:1412.4643</a> [This is
+the idea that, when Simon and I were batting it around, we called "prediction
+without racism".  Basically: you don't want to be racist (or sexist, etc.), so
+obviously you don't <em>directly</em> base your predictions /decisions on race.
+But there are lots of other innocous-seeming features which might be relevant
+to what you're trying to predict, or what course of action you should
+recommend, but are <em>also</em> really correlated, especially in bulk, with
+race.  (For
+instance, <a href-"https://www.aaai.org/ocs/index.php/ICWSM/ICWSM12/paper/view/466">your
+race and sex can be predicted with reasonable accuracy from the websites you
+visit</a>.)  So how can we use the features without just slipping in the racism
+through the back door?  Simon's very ingenious solution was to
+use <a href="information-theory.html">information theory</a> to find the
+distribution which is <em>closest</em> to the real distribution of the data,
+but where the variable we're trying to predict is independent of the protected
+variable(s).  This sets up an optimization problem which can actually be
+solved in closed form, and basically tells you how much you have to re-weight each data point in your model fitting.  It's a really clever idea, and I wish it was more widely used.]
+	<li>Julia Dressel and Hany Farid, "The accuracy, fairness, and limits of predicting recidivism",
+<a href="https://doi.org/10.1126/sciadv.aao5580"><cite>Science
+Advances</cite> <strong>4</strong> (2018): eaao5580</a> [Demonstrating that you
+can reproduce the error rates of the proprietary COMPAS score (at least on one
+data set...) using a logistic regression on age and number of priors.  This
+doesn't surprise me, because (before reading this paper!) I'd set that as an
+exercise in my undergraduate data mining class.  The Kids also convinced me
+that very small classification trees, using those two features, do only very
+slightly worse.  (<A href="http://www.stat.cmu.edu/~cshalizi/dm/20/hw/03/hw-03.pdf">The optimal tree for predicting <em>violent</em> recidivism
+has just four leaves</a>.)  Now, this doesn't necessarily mean that algorithmic
+risk prediction tools are a bad idea --- we don't have error rates for judges!
+--- but it <em>does</em> blow up the justification for using complex,
+proprietary models.  (How proprietary models can possibly have any place in a
+supposedly adversarial legal system, I cannot understand.)]
+	<li>Michael Feldman, Sorelle Friedler, John Moeller, Carlos Scheidegger and Suresh Venkatasubramanian, "Certifying and removing disparate impact", <a href="http://arxiv.org/abs/1412.3756">arxiv:1412.3756</a>
+	<li>Ira Globus-Harris, Michael Kearns, Aaron Roth, "An Algorithmic
+Framework for Bias Bounties", <a href="http://arxiv.org/abs/2201.10408"
+name="beyond-the-frontier">arxiv:2201.10408</a> [The basic idea here is
+(appropriately!) telegraphed by the abstract.  If we're using a model \( f \)
+to make predictions, and someone or something can point to a (measurable) group
+of cases \( g \) where another model \( h \) does better by the agreed-upon
+loss function, switch to a new model, which follows \( h \) on group \( g \),
+and otherwise still follows \( f \).  There is more to it than that, because
+groups might overlap and so they introduce some machinery to try to keep
+overlapping patches from interfering with each other, and there are
+interesting <a href="learning-theory.html">learning-theoretic</a> aspects to
+making sure that we're not data-mining in the bad sense, i.e., over-fitting
+accidents of the sample data.  But this idea --- when we find a group where
+another model does better, use that model instead on that group --- is the
+core.  It's a very good paper and I will certainly teach it going forward, but
+there are some limitations which I wish they'd addressed.  (1) At the basic
+level of procedural fairness (i.e., broadly-liberal ideas of justice), this is
+a recipe for treating different groups according to different criteria.  This
+is the literal definition of "privilege" (or at least its etymology); it might
+nonetheless be ethically acceptable for liberals, but there's a tension there
+which needs at least to be explored.  (2) Relatedly, I am not a lawyer,
+but <em>because</em> this constructs a patchwork of different rules and
+criteria for different groups, it'd seem very easy to attack this under
+American anti-discrimination law: these are algorithms for coding disparate
+treatment into the ultimate model! (3) The algorithms only care about
+<em>reducing</em> expected loss / "risk" conditional on group membership.  They
+do not try to <em>equalize</em> anything.  It is entirely possible that the
+minimum possible conditional risk for different demographic groups is just
+different.  But this would mean that the predictor which minimizes the
+conditional risk for every group might violate demographic parity, error rate
+parity, etc., indeed all the usual notions of algorithmic fairness.  So we seem
+to be back to the trade-offs which the paper sought to escape at its beginning:
+"Be as accurate as possible for everyone" is, at least potentially, in tension
+with "Be <em>equally</em> accurate for everyone".  My impulse, at least at the
+time I write this, is to say that it isn't really <em>fair</em> to use a model
+which is deliberately less accurate than possible for some groups, just because
+it's equally accurate for all groups.  (That is, my gut sides with this paper.)
+But the contrary position, that equal accuracy across groups (in some form) is
+what justice and/or political prudence demands, isn't self-evidently absurd.
+At the least there needs to be an ethical and/or political argument here.  (4) Since I happened to re-read chapter 2 of Kearns and Roth's <cite>The Ethical Algorithm</cite>, prior to teaching it, right after reading this paper, I'd point out that my (1)--(3) are basically all issues they raise in that chapter, which makes it a bit weirder that they're not handled here...]
+	<li>Sara Hooker, "Moving beyond 'algorithmic bias is a data problem'",
+<a href="https://doi.org/10.1016/j.patter.2021.100241"><cite>Patterns</cite> <strong>2</strong> (2021): 100241</a> [<a href="https://pinboard.in/u:cshalizi/b:b9d4fd339451">Commentary</a>]
+	<li>Abigail Z. Jacobs, Hanna Wallach, "Measurement and Fairness",
+<a href="http://arxiv.org/abs/1912.05511">arxiv:1912.05511</a>
+	<li>Wei-Yin Ko, Daniel D'souza, Karina Nguyen, Randall Balestriero, Sara Hooker, "FAIR-Ensemble: When Fairness Naturally Emerges From Deep Ensembling", <a href="http://arxiv.org/abs/2303.00586">arxiv:2303.00586</a>
+	<li>Momin M. Malik, "A Hierarchy of Limitations in Machine Learning", <a href="http://arxiv.org/abs/2002.05193">arxiv:2002.05193</a>
+	<li>Ninareh Mehrabi, Fred Morstatter, Nripsuta Saxena, Kristina Lerman, Aram Galstyan, "A Survey on Bias and Fairness in Machine Learning", <a href="http://arxiv.org/abs/1908.09635">arxiv:1908.09635</a>
+	<li>Alan Mishler, <cite>Auditing and Achieving Counterfactual Fairness</cite> [<a href="https://kilthub.cmu.edu/articles/thesis/Auditing_and_Achieving_Counterfactual_Fairness/17042774">Ph.D. thesis, CMU Statistics Dept., 2021</a>]
+	<li>Arvind Narayanan, "Translation tutorial:
+21 fairness definitions and their politics" [<a href="https://facctconference.org/static/tutorials/narayanan-21defs18.pdf">PDF</a>]
+	<li>Geoff Pleiss, Manish Raghavan, Felix Wu, Jon Kleinberg, Kilian Q. Weinberger, "On Fairness and Calibration", <a href="http://arxiv.org/abs/1709.02012">arxiv:1709.02012</a>
+	<li>Sonja B. Starr, "Evidence-Based Sentencing and the Scientific
+Rationalization of
+Discrimination", <a href="http://www.stanfordlawreview.org/print/article/evidence-based-sentencing-and-scientific-rationalization-discrimination"><cite>Stanford
+Law Review</cite> <strong>66</strong> (2014) 803--872</a> [The strongest part
+of this, to my mind, is
+the <a href="causal-inference.html">causal-inference</a> critique: predicting
+the risk that someone will re-offend within \( k \) years, under current
+conditions, is not at all the same as predicting the risk of their committing
+another crime <em>as a function of the sentence they receive</em>.  I am also
+very sympathetic to the points about the very modest predictive power of the
+existing algorithms, the possibility of great unmeasured heterogeneity within
+groups, and the ethical dubiousness of punishing someone more because of
+demographic groups they belong to.  About the legal-constitutional issues I'm
+not fit to comment.  One point to which Starr doesn't, I think, give enough
+weight is that even if risk-prediction formulas aren't any fairer or more
+accurate than what judges do now, they are however more explicit and public,
+and so both more subject to democratic control and to improvement over time. (Comment written in 2014.)]
+	<li>Megha Srivastava, Hoda Heidari, Andreas Krause, "Mathematical Notions vs. Human Perception of Fairness: A Descriptive Approach to Fairness for Machine Learning", <a href="http://arxiv.org/abs/1902.04783">arxiv:1902.04783</a>
+[The headline is that the simplest possible notion of fairness, namely "demographic parity" (equal rates of positive decisions across groups) best captures
+lay people's notions of "fairness".]
+	</ul>
+
+<ul>Recommended, now-historical close-ups:
+	<li>Kling, Scherson and Allen, "Parallel Computing and Information
+Capitalism," in Metropolis and Rota (eds.), <cite>A New Era in
+Computation</cite> (1992) [A batch of UC Irvine comp. sci. professors who write
+like <a href="sociology.html">sociologists</a>.  "'Information capitalism'
+refers to forms of organization in which data-intensive techniques and
+computerization are key strategic resources for corporate production."]
+	<li>Erik Larson, <cite>The Naked Consumer: How Our Private Lives Become Public Commodities</cite>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Henry Farrell and CRS, <a href="https://www.economist.com/by-invitation/2023/06/21/artificial-intelligence-is-a-familiar-looking-monster-say-henry-farrell-and-cosma-shalizi">"Artificial Intelligence is a Familiar-Looking Monster", <cite>The Economist</cite> 21 June 2023</a> [<a href="http://bactra.org/weblog/shoggothim.html">Commentary</a>]
+	<li>The lecture notes on algorithmic fairness from my data mining class (<a href="http://www.stat.cmu.edu/~cshalizi/dm/20/lectures/25/lecture-25.html">latest iteration</a>)
+	</ul>
+
+<ul>To read:
+	<li>Daron Acemoglu et al., <a href="http://mitpress.mit.edu/9781946511621">Redesigning AI</cite></a> [<a href="https://bostonreview.net/forum/science-nature/daron-acemoglu-redesigning-ai"><cite>magazine forum version</a>]
+	<li>Ajay Agrawal, Joshua Gans and Avi Goldfarb, <cite>Prediction Machines: The Simple Economics of Artificial Intelligence</cite>
+	<li>Ashrya Agrawal, Florian Pfisterer, Bernd Bischl, Francois Buet-Golfouse, Srijan Sood, Jiahao Chen, Sameena Shah, Sebastian Vollmer, "Debiasing classifiers: is reality at variance with expectation?", <a href="http://arxiv.org/abs/2011.02407">arxiv:2011.02407</a>
+	<li>Wael Alghamdi, Hsiang Hsu, Haewon Jeong, Hao Wang, P. Winston Michalak, Shahab Asoodeh, Flavio P. Calmon, "Beyond Adult and COMPAS: Fairness in Multi-Class Prediction", <a href="http://arxiv.org/abs/2206.07801">arxiv:2206.07801</a>
+	<li>Ifeoma Ajunwa, "The Paradox of Automation as Anti-Bias Intervention", <cite>Cardozo, Law Review</cite> <strong>41</strong> (2020): 1671 [<a href="https://doi.org/10.2139/ssrn.2746078">ssrn/2746078</a>]
+	<li>Kristen M. Altenburger and Daniel E. Ho, "When Algorithms Import Private Bias into Public Enforcement: The Promise and Limitations of Statistical Debiasing Solutions", <a href="https://doi.org/10.1628/jite-2019-0001"><cite>Journal of Institutional and Theoretical Economics</cite> <strong>175</strong> (2019): 98--122</a>
+	<li>Eugene Bagdasaryan, Vitaly Shmatikov, "Differential Privacy Has Disparate Impact on Model Accuracy", <a href="http://arxiv.org/abs/1905.12101">arxiv:1905.12101</a> [This seems extremely intuitive to me from the definition of
+differential privacy, but I've not read beyond the abstract --- and anyway who trusts <em>my</em> intuition?]
+	<li>Matias Barenstein, "ProPublica's COMPAS Data Revisited", <a href="http://arxiv.org/abs/1906.04711">arxiv:1906.04711</a>
+	<li>Solon Barocas and Andrew D. Selbst, "Big Data's Disparate Impact" (2014), <a href="http://ssrn.com/abstract=2477899">ssrn/2477899</a>
+	<li>Solon Barocas, Moritz Hardt, Arvind Narayanan, <cite>Fairness in Machine Learning: Limitations and Opportunities</cite> [<a href="https://fairmlbook.org/pdf/fairmlbook.pdf">"Incomplete working draft"</a>]
+	<li>Yahav Bechavod, Katrina Ligett, "Penalizing Unfairness in Binary Classification", <a href="http://arxiv.org/abs/1707.00044">arxiv:1707.00044</a>
+	<li>Fabian Beigang, "Reconciling Algorithmic Fairness Criteria", <a href="https://doi.org/10.1111/papa.12233"><cite>Philosophy and Public Affairs</cite> <strong>51</strong> (2023): 166--190</a> [<a href="https://onlinelibrary.wiley.com/doi/full/10.1111/papa.12233">Preliminary comments, after a first reading</a>]
+	<li>Omer Ben-Porat, Fedor Sandomirskiy, Moshe Tennenholtz, "Protecting the Protected Group: Circumventing Harmful Fairness", <a href="http://arxiv.org/abs/1905.10546">arxiv:1905.10546</a>
+	<li>Richard A. Berk, "Artificial Intelligence, Predictive Policing, and Risk Assessment for Law Enforcement", <a href="https://doi.org/10.1146/annurev-criminol-051520-012342"><cite>Annual Review of Criminology</cite> <strong>4</strong> (2021): 209--237</a>
+	<li>Richard Berk, Hoda Heidari, Shahin Jabbari, Michael Kearns, Aaron Roth, "Fairness in Criminal Justice Risk Assessments: The State of the Art",
+<a href="https://doi.org/10.1177/0049124118782533"><cite>Sociological Methods and Research</cite> <strong>50</strong> (2021): 3--44</a>, <a href="http://arxiv.org/abs/1703.09207">arxiv:1703.09207</a>
+	<li>Richard A. Berk, Arun Kumar Kuchibhotla, "Improving Fairness in Criminal Justice Algorithmic Risk Assessments Using <a href="conformal-prediction.html">Conformal Prediction Sets</a>", <a href="http://arxiv.org/abs/2008.11664">arxiv:2008.11664</a>
+	<li>Anna Bernasek and D. T. Morgan, <a href="http://www.publicaffairsbooks.com/book/hardcover/all-you-can-pay/9781568584744"><cite>All You Can Pay:
+How Companies Use Our Data to Empty Our Wallets</cite></a>
+	<li>Catherine Besteman (ed.), <cite>Life by Algorithms: How Roboprocesses Are Remaking Our World</cite>
+	<li>Reuben Binns, "Fairness in Machine Learning: Lessons from Political Philosophy", <a href="http://arxiv.org/abs/1712.03586">arxiv:1712.03586</a>
+	<li>Emily Black, John Logan Kopeke, Pauline Kim, Solon Barocas and Hingwei Hsu, "Less Discriminatory Algorithms", <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4590481">ssrn/4590481</a> (2023)
+	<li>Sarah Brayne
+		<ul>
+		<li>"Big Data Surveillance: The Case of Policing", <a href="https://doi.org/10.1177/0003122417725865"><cite>American Sociological Review</cite> <strong>82</strong> (2017): 977--1008</a>
+		<li>"The Criminal Law and Law Enforcement Implications of Big Data", <a href="https://doi.org/10.1146/annurev-lawsocsci-101317-030839"><cite>Annual Review of Law and Social Science</cite> <strong>14</strong> (2018): 293--308</a>
+		<li><a href="https://doi.org/10.1093/oso/9780190684099.001.0001"><cite>Predict and Surveil: Data, Discretion, and the Future of Policing</cite></a>
+		</ul>
+	<li>Tapabrata Chakraborti, Arijit Patra, Alison Noble, "Contrastive Fairness in Machine Learning", <a href="http://arxiv.org/abs/1905.07360">arxiv:1905.07360</a>
+	<li>Fotini Christia, Jessy Xinyi Han, Andrew Miller, Devavrat Shah, S. Craig Watkins, Christopher Winship, "A Causal Framework to Evaluate Racial Bias in Law Enforcement Systems", <a href="http://arxiv.org/abs/2402.14959">arxiv:2402.14959</a>
+	<li>Kate Crawford, <a href="https://yalebooks.yale.edu/book/9780300209570/atlas-ai"><cite>Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence</cite></a>
+	<li>Kate Crawford and Jason Schultz, "Big Data and Due Process: Toward a Framework to Redress Predictive Privacy Harms", <cite>Boston College Law Review</cite> <strong>55:93</strong> (2014), <a href="https://ssrn.com/abstract=2325784">ssrn/2325784</a>
+	<li>Elliot Creager, David Madras, Toniann Pitassi, Richard Zemel, "Causal Modeling for Fairness in Dynamical Systems", <a href="http://arxiv.org/abs/1909.09141">arxiv:1909.09141</a>
+	<li>Brian d'Alessandro, Cathy O'Neil, Tom LaGatta, "Conscientious Classification: A Data Scientist's Guide to Discrimination-Aware Classification", 
+<a href="https://doi.org/10.1089/big.2016.0048"><cite>Big Data</cite> <strong>5</strong> (2017): 120--134</a>, <a href="http://arxiv.org/abs/1907.09013">arxiv:1907.09013</a>
+	<li>Thomas Davidson, Debasmita Bhattacharya, Ingmar Weber, "Racial Bias in Hate Speech and Abusive Language Detection Datasets", <a href="http://arxiv.org/abs/1905.12516">arxiv:1905.12516</a>
+	<li>Robyn M. Dawes, "The Ethics of Using or Not Using Statistical
+Prediction Rules in Psychological Practice and Related Consulting Activities",
+<a href="https://doi.org/10.1086/341844"><cite>Philosophy of Science</cite> <strong>69</strong> (2002): S178--S184</a>
+	<li>Samuel Deng, Achille Varzi, "Methodological Blind Spots in Machine Learning Fairness: Lessons from the Philosophy of Science and Computer Science", <a href="http://arxiv.org/abs/1910.14210">arxiv:1910.14210</a>
+	<li>Hyungrok Do, Shinjini Nandi, Preston Putzel, Padhraic Smyth, Judy Zhong, "Joint Fairness Model with Applications to Risk Predictions for Under-represented Populations", <a href="http://arxiv.org/abs/2105.04648">arxiv:2105.04648</a>
+	<li>Virginia Eubanks, <cite>Automating Inequality: How High-Tech Tools Profile, Police, and Punish the Poor</cite>
+	<li>Michael Feffer, Hoda Heidari, Zachary C. Lipton, "Moral Machine or Tyranny of the Majority?", <a href="http://arxiv.org/abs/2305.17319">arxiv:2305.17319</a>
+	<li>Andrew Guthrie Ferguson, <cite>The Rise of Big Data Policing: Surveillance, Race and the Future of Law Enforcement</cite>
+	<li>Katherine B. Forrest, <a href="https://doi.org/10.1142/12172">When Machines Can Be Judge, Jury, and Executioner: Justice in the Age of Artificial Intelligence</cite></a> [By a former federal judge; <a href="https://www.nybooks.com/articles/2021/06/10/prison-terms-sentenced-by-algorithm/"><cite>review by a current federal judge in the NYRB</a>]
+	<li>Sorelle A. Friedler, Carlos Scheidegger, Suresh Venkatasubramanian, "The (Im)possibility of Fairness: Different Value Systems Require Different Mechanisms For Fair Decision Making", <a href="https://doi.org/10.1145/3433949"><cite>Communications of the ACM</cite> <strong>64</strong> (2021): 136--143</a>
+	<li>Vivek Gupta, Pegah Nokhiz, Chitradeep Dutta Roy, Suresh Venkatasubramanian, "Equalizing Recourse across Groups", <a href="http://arxiv.org/abs/1909.03166">arxiv:1909.03166</a>
+	<li>C&eacute;sar A. Hidalgo, Diana Orghiain, Jordi Albo Canals, Filipa de Almeida and Natalia Martin, <a href="http://mitpress.mit.edu/9780262045520"><cite>How Humans Judge Machines</cite></a> [Because economists are the <em>best</em> people to do empirical moral psychology...]
+	<li>Torben Iversen and Philipp Rehm, <a href="https://doi.org/10.1017/9781009151405"><cite>Big Data and the Welfare State: How the Information Revolution Threatens Social Solidarity</cite></a>
+	<li>Amir-Hossein Karimi, Krikamol Muandet, Simon Kornblith, Bernhard Sch&ouml;lkopf, Been Kim, "On the Relationship Between Explanation and Prediction: A Causal View", <a href="http://arxiv.org/abs/2212.06925">arxiv:2212.06925</a>
+[To be clear, they mean the relations between methods for (supposedly) extracting an explanation for a model's decision, not between explaining and predicting phenomena outside the model.]
+	<li>Maximilian Kasy and Rediet Abebe, "Fairness, Equality, and Power in Algorithmic Decision-Making", <a href="https://doi.org/10.1145/3442188.3445919">FAccT 21 (2021): 576--586</a>
+	<li>Rinat Khaziev, Bryce Casavant, Pearce Washabaugh, Amy A. Winecoff, Matthew Graham, "Recommendation or Discrimination?: Quantifying Distribution Parity in Information Retrieval Systems", <a href="http://arxiv.org/abs/1909.06429">arxiv:1909.06429</a>
+	<li>Niki Kilbertus, Manuel Gomez-Rodriguez, Bernhard Sch&ouml;lkopf, Krikamol Muandet, Isabel Valera, "Fair Decisions Despite Imperfect Predictions", <a href="http://arxiv.org/abs/1902.02979">arxiv:1902.02979</a>
+	<li>Niki Kilbertus, Mateo Rojas-Carulla, Giambattista Parascandolo, Moritz Hardt, Dominik Janzing, Bernhard Sch&ouml;lkopf, "Avoiding Discrimination through Causal Reasoning", NIPS 2017 pp. 656--666, <a href="http://arxiv.org/abs/1706.02744">arxiv:1706.02744</a>
+	<li>Barbara Kiviat, "Which Data Fairly Differentiate? American Views on the Use of Personal Data in Two Market Settings", <a href="https://doi.org/10.15195/v8.a2"><cite>Sociological Science</cite> <strong>8</strong> (2021): 2</a>
+	<li>Jon Kleinberg, Jens Ludwig, Sendhil Mullainathan, and Cass R. Sunstein, "Discrimination in the Age of Algorithms",  <a href="https://doi.org/10.1093/jla/laz001"><cite>Journal of Legal Analysis</cite> <strong>10</strong> (2018): 113--174</a>
+	<li>Benjamin Laufer
+		<ul>
+		<li>"Feedback Effects in Repeat-Use Criminal Risk Assessments", <a href="http://arxiv.org/abs/2011.14075">arxiv:2011.14075</a>
+		<li>"Compounding Injustice: History and Prediction in Carceral Decision-Making", <a href="http://arxiv.org/abs/2005.13404">arxiv:2005.13404</a>
+		</ul>
+	<li>Derek Leben, <a href="https://doi.org/10.7551/mitpress/15740.001.0001"><cite>AI Fairness: Designing Equal Opportunity Algorithms</cite></a>
+	<li>Kun Lin, Nasim Sonboli, Bamshad Mobasher, Robin Burke, "Crank up the volume: preference bias amplification in collaborative recommendation", <a href="http://arxiv.org/abs/1909.06362">arxiv:1909.06362</a> [Surely there's a question here about the extent to which stated preferences are real preferences.]
+	<li>Lydia T. Liu, Sarah Dean, Esther Rolf, Max Simchowitz, Moritz Hardt, "Delayed Impact of Fair Machine Learning", <a href="http://arxiv.org/abs/1803.04383">arxiv:1803.04383</a>
+	<li>Sandra G. Mayson, "Bias In, Bias Out", <a href="https://www.yalelawjournal.org/article/bias-in-bias-out"><cite>Yale Law Journal</cite>
+<strong>128</strong> (2019): 2122--2473</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3257004">SSRN/3257004</a>
+	<li>Colleen McCue, <cite>Data Mining and Predictive Analysis:
+Intelligence Gathering and Crime Analysis</cite> [To be shot after a fair trial, you should excuse the expression]
+	<li>Shira Mitchell, Eric Potash, Solon Barocas, Alexander D'Amour, and Kristian Lum, "Algorithmic Fairness: Choices, Assumptions, and Definitions", <a href="https://doi.org/10.1146/annurev-statistics-042720-125902"><cite>Annual Review of Statistics and Its Application</cite> <strong>8</strong> (2021): forthcoming</a>
+	<li>Razieh Nabi, Daniel Malinsky and Ilya Shpitser, "Learning Optimal Fair Policies", <a href="https://proceedings.mlr.press/v97/nabi19a.html">ICML 2019, pp. 4674--4682</a>
+	<li>Ziad Obermeyer, Brian Powers, Christine Vogeli and Sendhil Mullainathan, "Dissecting racial bias in an algorithm used to manage the health of populations",
+<a href="https://doi.org/10.1126/science.aax2342"><cite>Science</cite> <strong>366</strong> (2019): 447--453</a>
+	<li>David C. Parkes, Rakesh V. Vohra, et al., "Algorithmic and Economic Perspectives on Fairness", <a href="http://arxiv.org/abs/1909.05282">arxiv:1909.05282</a>
+	<li>Frank Pasquale, <a href="https://www.jstor.org/stable/j.ctt13x0hch"><cite>The Black Box Society: The Secret Algorithms That Control Money and Information</cite></a>
+	<li>Matteo Pasquinelli and Vladan Joler, "The Nooscope manifested: AI as instrument of knowledge extractivism", <a href="https://doi.org/10.1007/s00146-020-01097-6">AI and Society</cite> <strong>36</strong> (2021): 1263--1280</a>
+	<li>Stephen R. Pfohl, Agata Foryciarz, Nigam H. Shah, "An Empirical Characterization of Fair Machine Learning For Clinical Risk Prediction",
+<a href="https://doi.org/10.1016/j.jbi.2020.103621"><cite>Journal of Biomedical Informatics</cite> forthcoming (2020)</a>, <a href="http://arxiv.org/abs/2007.10306">arxiv:2007.10306</a>
+	<li>Federica Russo, Eric Schliesser and Jean Wagemans, "Connecting ethics and epistemology of AI", <a href="https://doi.org/10.1007/s00146-022-01617-6"><cite>AI and Society</cite> forthcoming (2023)</a>
+	<li>Nian Si, Karthyek Murthy, Jose Blanchet, Viet Anh Nguyen, "Testing Group Fairness via Optimal Transport Projections", ICML 2021, <a href="http://arxiv.org/abs/2106.01070">arxiv:2106.01070</a>
+	<li>Josh Simons, <a href="https://doi.org/10.2307/j.ctv2vjrj0m"><cite>Algorithms for the People: Democracy in the Age of AI</cite></a>
+	<li>Tom Slee, "The Incompatible Incentives of Private Sector AI",
+<a href="https://doi.org/10.2139/ssrn.3363342">ssrn/3363342</a> (2019)
+	<li>Nathalie A. Smuha, <a href="https://doi.org/10.1017/9781009427500"><cite>Algorithmic Rule By Law: How Algorithmic Regulation in the Public Sector Erodes the Rule of Law</cite></a>
+	<li>Thea Snow, "From satisficing to artificing: The evolution of administrative decision-making in the age of the algorithm", <a href="https://doi.org/10.1017/dap.2020.25"><cite>Data and Policy</cite> <strong>3</strong> (2021): E3</a>
+	<li>Daniel J. Solove, "Data Mining and the Security-Liberty Debate",
+<a href="http://ssrn.com/abstract=990030">SSRN/990030</a>
+	<li>David Spiegelhalter, "Should We Trust Algorithms?",
+<a href="https://doi.org/10.1162/99608f92.cb91a35a"><cite>Harvard Data Science Review</cite> <strong>2:1</strong> (2020)</a>
+	<li>Megan T. Stevenson and Jennifer L. Doleac, "Algorithmic Risk Assessment in the Hands of Humans", <a href="https://ssrn.com/abstract=3489440">ssrn/3489440</a>
+	<li>Joseph Turow, <a href="https://doi.org/10.7551/mitpress/5016.001.0001"><cite>Niche Envy: Marketing Discrimination in the Digital Age</cite></a>
+	<li>Samuel Yeom, Michael Carl Tschantz, "Discriminative but Not Discriminatory: A Comparison of Fairness Definitions under Different Worldviews", <a href="http://arxiv.org/abs/1808.08619">arxiv:1808.08619</a>
+	<li>Tom Vanderbilt, <cite>You May Also Like: Taste in an Age of Endless Choice</cite>
+	<li>Salome Viljoen, "Democratic Data: A Relational Theory For Data Governance", <a href="https://dx.doi.org/10.2139/ssrn.3727562">ssrn/3727562</a> (2020)
+	<li>Davide Viviano, Jelena Bradic, "Fair Policy Targeting", <a href="http://arxiv.org/abs/2005.12395">arxiv:2005.12395</a>
+	<li>Benjamin Wiggins, <a href="https://doi.org/10.1093/oso/9780197504000.001.0001"><cite>Calculating Race: Racial Discrimination in Risk Assessment</cite></a> [Some of the causal arrows in the book description sound <em>obviously</em> backwards to me, but...]
+	<li>Sarah Williams, <a href="http://mitpress.mit.edu/9780262044196"><cite>Data Action: Using Data for Public Good</cite></a>
+	<li>Richard Zemel, Yu (Ledell) Wu, Kevin Swersky, Toniann Pitassi and Cynthia Dwork, "Learning Fair Representations", <a href="http://proceedings.mlr.press/v28/zemel13.html">ICML 2013</a>  [TODO: Compare carefully to DeDeo's paper.]
+	<li>Han Zhao, Amanda Coston, Tameem Adel, Geoffrey J. Gordon, "Conditional Learning of Fair Representations", <a href="http://arxiv.org/abs/1910.07162">arxiv:1910.07162</a>
+	<li>Han Zhao and Geoffrey Gordon, "Inherent Tradeoffs in Learning Fair Representations", <a href="https://jmlr.org/papers/v23/21-1427.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 57</a>
+	</ul>
+
+<ul>To read, historical interest:
+	<li>Burnham, <cite>Rise of the Computer State</cite>
+	</ul>
+
+
+<ul>To write, maybe:
+	<li>CRS, "One law for the Lion &amp; the Ox is Oppression"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/ethics-politics-data-mining.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/ethics-politics-data-mining.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

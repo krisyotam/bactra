@@ -1,0 +1,84 @@
+<title>Maximum Likelihood Estimation for q-Exponential (Tsallis) Distributions</title>
+
+<cite><a href="../..">Cosma Shalizi</a> &nbsp; <a href="../">Research</a></cite>
+
+<h1>Maximum Likelihood Estimation for <em>q</em>-Exponential (Tsallis) Distributions</h1>
+
+<P>The <em>q</em>-exponential distributions are a special case of the type II
+generalized Pareto distribution; they were introduced into the literature of
+statistical mechanics by Constantino Tsallis, who argued, on theoretical
+grounds, for their applicability to systems with long-range interactions.  They
+have come to be used more generally by physicists to model the distribution of
+many heavy-tailed phenomena in complex systems.  While
+I <a href="../../notebooks/tsallis.html">have my doubts about all this</a>, if
+people are going to fit them to data they ought to fit them well, and that
+means using maximum likelihood estimates.
+
+<P>Relevant files:
+<dl>
+<dt>"Maximum Likelihood Estimation for <em>q</em>-Exponential (Tsallis)
+Distributions", <a
+href="http://arxiv.org/abs/math.ST/0701854">math.ST/0701854</a></dt>
+<dd>A short (4 pp.) paper, showing how the <em>q</em>-exponentials are a
+special case of one of the generalized Pareto distributions, recapitulating the
+derivation of the maximum likelihood estimator, and establishing its
+superiority to the practice of fitting curves to the distribution
+function.</dd>
+<dd>Last revised 31 January 2007.</dd>
+<dt><a href="http://cran.r-project.org/web/packages/tsallisqexp/">tsallisqexp:
+    Tsallis q-Exp Distribution</a>
+<dd>An R package available through <a href="http://cran.r-project.org/">CRAN</a>: Paul Higbie took the initiative
+to make this happen, and Christophe Dutang actually did the code packaging.
+</dl>
+
+<P>So as not to break links, I still have here my original code, but you should
+really use the package.
+
+<dt><a href="tsal.R"><tt>tsal.R</tt></a></dt>
+<dd>A set of functions, written in <a href="http://www.r-project.org/">R</a>,
+to do calculations with the q-exponential distributions, to implement the MLE
+described in the paper, and to do some bootstrap error checking.</dd>
+<dd>Usage information is provided in the comments, which are pretty
+extensive.</dd>
+<dd>Note that this is <em>not</em> a proper R package, because I am
+insufficiently motivated to put one together.</dd>
+<dd>This code is free, open-source software, released under
+the <a
+href="http://www.gnu.org/">Gnu</a> <a
+href="http://www.gnu.org/copyleft/gpl.html">Public License</a>.  You are free
+to redistribute it or modify it under certain conditions.  It comes with
+absolutely no warranty whatsoever.</dd>
+<dd>Last revised (version 0.2.1) on 6 February 2007.</dd>
+<dt><a href="COPYING_WARRANTY">COPYING_WARRANTY</a></dt>
+<dd>A copy of the relevant Gnu Public License.</dd>
+<dt><a href="tsal.tgz"><tt>tsal.tgz</tt></a></dt>
+<dd>A tar'd, gzip'd arxiv containing this document, the paper, the code, the
+figures below, and the legal documentation.</dd>
+</dl>
+
+<h4>Installation</h4>
+
+<P>(Again, this is all superseded by the package at CRAN.)
+
+<P>Put a copy of <tt>tsal.R</tt> in your favorite directory.  Have R source the
+file.  (From the R command line, this
+is <tt>source("path_to_tsal/tsal.R")</tt>, where <tt>path_to_tsal</tt> is the
+path from R's current working directory to wherever you put the code.)  The
+functions are now ready for use.
+
+<P>The code contains two functions, <tt>plot.tsal.quantile.transform</tt> and
+<tt>plot.tsal.LR.distribution</tt>, which are intended to sanity-check the
+quality of the implementation.  When run with their default parameters on my
+laptop, they give the following pictures, respectively (click for
+higher-resolution PDF versions, about 1.5 Mb):
+<br>
+<center><a href="relative-error-plot.pdf"><img width=300 src="relative-error-plot.jpg"></a>
+<a href="LR.distribution.pdf"><img width=300 src="LR.distribution.jpg"></a>
+</center>
+<br>Run on your machine, the results should be similar.  (But
+<tt>plot.tsal.LR.distribution</tt> calls the random number generator each time
+it is run, so if you get <em>exactly</em> the same figure, that is also
+suspicious.)
+
+<hr>
+Page created 28 January 2007, last revised 17 March 2015

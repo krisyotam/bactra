@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Information in Games and Decision-Making</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Information in Games and Decision-Making</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 20 August 2007</i>
+
+<hr>
+
+<P>
+
+
+<P>The sense in which "information" is used in decision-theory and game-theory,
+and so in economics, seems to be quite different than the way it's used in
+information theory as such.  In the latter, "information" is a numerical
+property of a random variable, or a relationship between random variables,
+related to coding or forecasting --- how much could the value of one variable
+be used to shorten the encoding of another, or tighten the best-achievable
+prediction interval for it.  In decisions, information is used in a sense
+closer to what someone knows --- which, of several possible alternatives, does
+the state of the world fall in to?  This seems to be most generally formalized
+not in terms of entropy or related quantities, but rather in terms of a sigma
+algebra.  (I am <em>not</em> going to explain sigma algebras here.)  That is,
+the agent is taken as conditioning the value of all random variables on some
+sigma algebra or another, and if the sigma algebra increases, then the agent
+knows more.  Thus the agent knows exactly the value of any function which is
+measurable w.r.t. that algebra, and has a certain conditional distribution for
+the others.  Since not all algebras are comparable, it may not be possible to
+say which of two agents knows more.
+
+<P>All well and good, but I wonder what the relationships are between this sort
+of algebraic information and entropic information.  After all, quantities like
+the Kullback divergence (relative entropy) play an important role in problems
+like hypothesis testing, which is equally a decision-theoretic problem.  I'd
+also like to know what we could intelligbly say about the <em>value</em> of
+information in a decision problem.  Given a change between one conditioning
+algebra and the other, we can imagine computing the relative entropy of any
+given random variable.  Could we somehow bound this over all variables, and use
+that to give a more quantitative idea of <em>how much</em> information an agent
+has acquired?  Again, a natural way to talk about the value of information, in
+a decision problem, would be to examine the distribution of future rewards
+conditional on the informational algebra.  Could one show that there is always
+some strategy such that the expected reward is non-decreasing as the algebra
+grows?  Could the change in expected reward be related to the KL divergence of
+the reward distribution?
+
+<P>These have the sound of questions people worked out the answers to a long
+time ago...
+
+<P><strong>Update</strong>, 12 December 2024: The <a href="https://doi.org/10.1002/cpa.3160360204">Donsker-Varadhan variational formula for KL divergence</a> might be one way of getting at the question in the next-to-last paragraph?  (Again, someone's probably worked this out!)
+
+
+<ul>See also:
+	<li><a href="decision-theory.html">Decision Theory</a>
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="learning-games.html">Learning in Games</a>
+	</ul>
+
+<ul>To read:
+	<li>Larry Samuelson, "Modeling Knowledge in Economic Analysis",
+<a href="https://doi.org/10.1257/0022051041409057"><cite>Journal of Economic Literature</cite> <strong>62</strong> (2004): 367--403</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/info-in-games.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/info-in-games.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Path Integrals and Feynman Diagrams for Classical Stochastic Processes</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Path Integrals and Feynman Diagrams for Classical Stochastic Processes</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:49</i>
+<br><i><a href="faq.html#5.4">First version</a>: 4 May 2021</i>
+
+<hr>
+
+<P>
+
+
+
+
+<P>This feels like a topic which should be obvious to me, but isn't, and so
+I want to wrap my head around it.
+
+<h4>The parts I get</h4>
+
+<P>If we want to know the probability of a process with state
+space \( \mathcal{X} \)
+moving from state \( x \) at time \( 0 \) to state \( y \) at time \( t \), I need
+\( p(X(t) = y|X(0) = x) \).  (Let's pretend everything has a density for now.)  By the law of total probability I can insert
+as many intermediate times \( t_1, t_2, \ldots t_n \) as I like, and
+\[
+p(X(t)=y|X(0)=x) = \int_{\mathcal{X}^n}{p(X(t_1) = u_1, X(t_2) = u_2, \ldots X(t_n) = u_n, X(t) = y|X(0) = x) du_{1:n}}
+\]
+which by the definition of conditional probability will be
+\[
+p(X(t)=y|X(0)=x) = \int_{\mathcal{X}^n}{\left(\prod_{i=1}^n{p(X(t_i) = u_i|X(0)=x, X(t_1) = u_1, \ldots X(t_{i-1}) = u_{i-1}) } \right) du_{1:n}}
+\]
+with the understandings that \( t_{n+1} = t \), \( u_{n+1}=y \).  If this is
+a Markov process, then earlier states become irrelevant when conditioning on
+later states,
+\[
+p(X(t)=y|X(0)=x) = \int_{\mathcal{X}^n}{\left(\prod_{i=1}^n{p(X(t_i) = u_i| X(t_{i-1}) = u_{i-1})}\right) du_{1:n}}
+\]
+or
+\[
+p(X(t)=y|X(0)=x) = \int_{\mathcal{X}^n}{\exp{\left(\sum_{i=1}^{n}{h(t_i, u_i| t_{i-1}, u_{i-1})} \right)} du_{1:n}}
+\]
+introducing the function \( h(t_i, u_i| t_{i-1}, u_{i-1}) \equiv \log{p(X(t_i) =
+u_i| X(t_{i-1}) = u_{i-1})} \).  Assuming homogeneous transitions would then
+amount to assuming only the length of the interval \( t_i - t_{i-1} \) matters, so we could
+(overloading the notation a bit) write this as \( h(t_i, u_i| t_{i-1}, u_{i-1}) =
+h(u_i|u_{i-1}; t_{i} - t_{i-1}) \).  A continuous, time-homogeneous Markov
+process will have a generator \( \mathbf{G} \), meaning that the transition
+operator over an interval \( \Delta t \) will be of the form \( e^{\Delta t
+\mathbf{G}} \).  Taking \( \Delta t \) small, the transition operator will be
+\( \approx 1 + \Delta t \mathbf{G} \), and its log \( \approx \Delta t \mathbf{G} \),
+which would let us write \( h(u_i| u_{i-1}; \Delta t) \) in terms of the generator
+\( \mathbf{G} \) (at the cost of more algebra than I want to write down just now).
+
+<P>Passing non-rigorously to the limit, the sum inside the exponential will become an integral over time, and we should be able to write
+this over-all transition probability \( p(X(t)=y|X(0)=x) \) as a sum over all
+paths or histories,
+\[
+p(X(t)=y|X(0)=x) = \int_{u: [0,1] \mapsto \mathcal{X}, u(0) = x, u(t)=y}{\exp{\left( \int_{s=0}^{t}{L(s, u(s), \dot{u}(s), \ldots) ds}\right)} du}
+\]
+where again \( L \) could be recovered from the generator if I was willing to
+do algebra.  The presence of derivatives of the path in \( L \) comes from the
+fact that generators are (usually) differential operators.
+
+<P>(At this point a mathematical quibbler might well ask what \( du \) is,
+exactly, since we're now integrating over an infinite-dimensional space of
+continuous-time functions, and Lebesgue measure, for instance, doesn't properly
+extend to this setting.  This is an important point I intend to ignore for the
+present.)
+
+<h4>So what don't I understand?</h4>
+
+Three big things stick out as especially irritating:
+
+<ol>
+<li> Where the cumulant generating function fits in to all this.  (One problem here might be that while I can and do <em>use</em> cumulants, I have no intuition about them at all.)
+<li> How to (in general) read off diagrammatic expansions from this.
+<li> What to do for non-Markov processes.  (Wio, below, suggests coming up with Markovian approximations.)
+</ol>
+
+<P>More broadly, I want to understand how much of this structure I learned as a
+physicist really has anything to do with <em>physics</em>, and how much is just
+a generality about stochastic processes.
+
+
+<ul>See also:
+	<li><a href="cumulants.html">Cumulants, and Cumulant Generating Functions</a>
+	<li><a href="field-theory.html">Field Theory</>
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="noneq-sm.html">Nonequilibrium Statistical Mechanics</a>
+	<li><a href="stoch-diff-eqs.html">Stochastic Differential Equations</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	</ul>
+
+
+
+
+<ul>Recommended (very miscellaneous):
+	<li>Kirill Ilinski, <cite><a
+href="../reviews/physics-of-finance/">Physics of Finance: Gauge Modelling in
+Non-equilibrium Pricing</a></cite>
+	<li>Richard D. Mattuck, <cite><a href="http://bactra.org/weblog/algae-2015-07.html#mattuck">A Guide to Feynman Diagrams in the Many-Body Problem</a></cite>
+	<li>Eric Mjolsness, "Stochastic Process Semantics for Dynamical Grammar
+Syntax: An
+Overview", <a href="http://arxiv.org/abs/cs.AI/0511073">cs.AI/0511073</a>
+	<li>Eric Smith, "Large-deviation principles, stochastic effective
+actions, path entropies, and the structure and meaning of thermodynamic
+descriptions", <a href="http://arxiv.org/abs/1102.3938">arxiv:1102.3938</a>
+	<li>Horacio Wio, <cite><a href="http://bactra.org/weblog/algae-2021-08.html#wio">Path Integrals for Stochastic Processes</a></cite>
+	</ul>
+
+
+<ul>To read:
+	<li>F. S. Abril and C. J. Quimbay, "Temporal fluctuation scaling in nonstationary time series using the path integral formalism", <a href="https://doi.org/10.1103/PhysRevE.103.042126"><cite>Physical Review E</cite> <strong>103</strong> (2021): 042126</a>
+	<li>Paul C. Bressloff, "Construction of stochastic hybrid path integrals using 'quantum-mechanical' operators", <a href="http://arxiv.org/abs/2012.07770">arxiv:2012.07770</a>
+	<li>Yana A. Butko, Ren&eacute; L. Schilling, Oleg G. Smolyanov, "Lagrangian and Hamiltonian Feynman formulae for some Feller semigroups and their perturbations", <a href="http://arxiv.org/abs/1203.1199">arxiv:1203.1199</a>
+	<li>Joshua C. Chang, Van Savage, Tom Chou, "A path-integral approach to Bayesian inference for inverse problems using the semiclassical approximation", <a href="http://arxiv.org/abs/1312.2974">arxiv:1312.2974</a>
+	<li>Vladimir Y. Chernyak, Mcihael Chertkov and Christopher Jarzynski,
+"Path-integral analysis of fluctuation theorems for general Langevin
+processes", <a
+href="http://arxiv.org/abs/cond-mat/0605471">cond-mat/0605471</a>
+	<li>E. G. D. Cohen, "Properties of nonequilibrium steady states: a path
+integral
+approach", <a href="http://dx.doi.org/10.1088/1742-5468/2008/07/P07014"><cite>Journal
+of Statistical Mechanics</cite> (2008): P07014</a>
+	<li>Leticia F. Cugliandolo, Vivien Lecomte, Frederic Van Wijland, "Building a path-integral calculus: a covariant discretization approach", <a href="https://doi.org/10.1088/1751-8121/ab3ad5"><cite>Journal of Physics A: Mathematical and Theoretical</cite> <strong>52</strong> (2019): 50LT01</a>, <a href="http://arxiv.org/abs/1806.09486">arxiv:1806.09486</a>
+	<li>Predrag Cvitanovi&cacute;
+		<ul>
+		<li><cite><a href="https://chaosbook.org/FieldTheory/pdf.html">Field Theory</a></cite> (1983)
+		<li><cite><a href="https://chaosbook.org/FieldTheory/postscript.html">Quantum Field Theory: A Cyclist Tour</a></cite> (2005?)
+		</ul>
+	<li>Ronald Dickman and Ronaldo Vidigal, "Path Integrals and
+Perturbation Theory for Stochastic Processes", <a
+href="http://arxiv.org/abs/cond-mat/0205321">cond-mat/0205321</a>
+	<li>Cai Dieball, Aljaz Godec, "Feynman-Kac theory of time-integrated functionals: Ito versus functional calculus", <a href="http://arxiv.org/abs/2206.04034">arxiv:2206.04034</a>
+	<li>S. H. Djah, H. Gottschalk, and H. Ouerdiane, "Feynman graphs for
+non-Gaussian measures", <a
+href="http://arxiv.org/abs/math-ph/0501030">math-ph/0501030</a>
+	<li>Masao Doi
+		<ul>
+		<li>"Second quantization representation for classical many-particle system", <a href="https://doi.org//10.1088/0305-4470/9/9/008"><cite>Journal of Physics A</cite> <strong>9</strong> (1976): 1465-1477</a>
+		<li>"Stochastic theory of diffusion-controlled reaction",
+<a href="https://doi.org/"><cite>Journal of Physics A</cite> <strong>9</strong> (1976): 1479--1495</a>
+		</ul>
+	<li>Josef Honerkamp, <cite><a href="https://www.wiley.com/en-us/Stochastic+Dynamical+Systems%3A+Concepts%2C+Numerical+Methods%2C+Data+Analysis-p-9780471188346">Stochastic Dynamical Systems</a></cite>
+	<li>Claude Itzykson and Jean-Michel Drouffe, <cite>Statistical Field
+Theory</cite>
+		<ol>
+		<li> <cite><a href="https://doi.org/10.1017/CBO9780511622779">From Brownian Motion to Renormalization and Lattice Gauge Theory</a></cite>
+		<li> <cite><a href="https://doi.org/10.1017/CBO9780511622786">Strong Coupling, Monte Carlo Methods, Conformal Field Theory and Random Systems</a></cite>
+		</ol>
+	<li>P. D. Jarvis, J. D. Bashford and J. G. Sumner, "Path integral
+formulation of phylogenetic branching processes", <a
+href="http://arxiv.org/abs/q-bio.PE/0411047">q-bio.PE/0411047</a>
+	<li>H. J. Kappen, "Path integrals and symmetry breaking for optimal control theory", <a href="https://doi.org/10.1088/1742-5468/2005/11/P11011"><cite>Journal of Statistical Mechanics: Theory and Experiment</cite> (2005): P11011</a>
+	<li>Richard Kleeman, "A path integral formalism for non-equilibrium Hamiltonian statistical systems", <a href="https://doi.org/10.1007/s10955-014-1149-x"><cite>Journal of Statistical Physics</cite> <strong>158</strong> (2015): 1271--1297</a>, <a href="http://arxiv.org/abs/1307.1102">arxiv:1307.1102</a>
+	<li>Hagen Kleinert, <cite>Path Integrals: In Quantum Mechanics, Statistics, Polymer Physics, and Financial Markets</cite>
+	<li>Daniel C. Mattis and M. Lawrence Glasser, "The uses of quantum field theory in diffusion-limited reactions", <a href="https://doi.org/10.1103/RevModPhys.70.979"><cite>Reviews of Modern Physics</cite> <strong>70</strong> (1998): 979--1002</a>
+	<li>L. Peliti, "Path integral approach to birth-death processes on a lattice", <a href="https://doi.org/10.1051/jphys:019850046090146900"><cite>Journal de Physique</cite> <strong>46</strong> (1985): 1469--1483</a> [<a href="https://hal.archives-ouvertes.fr/jpa-00210092">Ungated copy</a>]
+	<li>Michael Polyak, "Feynman diagrams for pedestrians and
+mathematicians", <a
+href="http://arxiv.org/abs/math.GT/0406251">math.GT/0406251</a>
+	<li>Uwe C. Tauber, "Field Theory Approaches to Nonequilibrium Dynamics",
+<a href="http://arxiv.org/abs/cond-mat/0511743">cond-mat/0511743</a>
+	<li>John J. Vastola, William R. Holmes, "Stochastic path integrals can be derived like quantum mechanical path integrals", <a href="http://arxiv.org/abs/1909.1299">arxiv:1909.1299</a>
+	<li>Andreas Wipf, <cite><a href="https://doi.org/10.1007/978-3-642-33105-3">Statistical Approach to Quantum Field Theory</a></cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/classical-path-integrals.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/classical-path-integrals.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

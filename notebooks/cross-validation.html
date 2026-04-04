@@ -1,0 +1,281 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Cross-Validation</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Cross-Validation</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>One of the most brilliantly simple and compelling ideas in all
+of <a href="statistics.html">statistics</a>: to estimate how well your model
+will do on new data, take your data set and divide it into two parts at random.
+Fit the model to one part and then evaluate its prediction on the other;
+average over a couple of splits into training and testing sets.
+
+<P>As a method of <a href="model-selection.html">model selection</a>; as (not
+quite the same thing) a means of estimating the generalization error of a
+statistical model; relations to <a href="bootstrap.html">bootstrapping</a>.
+How best to cross-validate <a href="time-series.html">time
+series</a>?  <a href="spatial-statistics.html">Spatial models?</a>
+<a href="network-data-analysis.html">Networks?</a>  Other kinds
+of
+<a href="structured-data.html">structured data</a>?  Relation to "stability"
+in <a href="learning-theory.html">learning theory</a>.
+
+
+<P>&mdash; I'd like to say I'm astonished at the number of people I encounter
+who think that cross-validation was invented by computer scientists rather than
+statisticians; but I know how academia works.  Some of my references below are
+to help counter this amnesia.
+
+
+<ul>Recommended, big picture:
+	<li>Sylvain Arlot and Alain Celisse, "A survey of cross-validation
+procedures for model
+selection", <a href="http://projecteuclid.org/euclid.ssu/1268143839"><cite>Statistics
+Surveys</cite>
+<strong>4</strong> (2010): 40--79</a>
+	<li>Seymour Geisser and William F. Eddy, "A Predictive Approach to Model Selection", <a href="http://dx.doi.org/10.1080/01621459.1979.10481632"><cite>Journal of the American Statistical Association</cite> <strong>74</strong> (1979): 153--160</a>
+	<li>M. Stone, "Cross-Validatory Choice and Assessment of Statistical Predictions", <cite>Journal of the Royal Statistical Society B</cite> <strong>36</strong> (1974): 111--147 [<a href="http://www.jstor.org/stable/2984809">JSTOR</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Sylvain Arlot
+		<ul>
+		<li>"V-fold cross-validation improved: V-fold
+penalization",
+<a href="http://arxiv.org/abs/0802.0566">arxiv:0802.0566</a> [Seeing
+cross-validation as a penalization method, and improving it accordingly by
+strengthening the penalty term]
+		<li>"Model selection by resampling penalization",
+<cite>Electronic Journal of Statistics</cite> <strong>3</strong> (2009):
+557--624, <a href="http://arxiv.org/abs/0906.3124">arxiv:0906.3124</a>
+		</ul>
+	<li>Sylvain Arlot and Alain Celisse, "Segmentation of the mean of heteroscedastic data via cross-validation", <cite>Statistics and Computing</cite>
+<strong>21</strong> (2011): 613--632, <a href="http://arxiv.org/abs/0902.3977">arxiv:0902.3977</a> [<a href="http://www.di.ens.fr/~arlot/code/CHPTCV.htm">MATLAB
+code</a>]
+	<li>Sylvain Arlot and Matthieu Lerasle, "Choice of V for V-Fold Cross-Validation in Least-Squares Density Estimation", <a href="http://arxiv.org/abs/1210.5830">arxiv:1210.5830</a> [The paper formerly known as "Why V=5 is enough in V-fold cross-validation"]
+	<li>Prabir Burman, Edmond Chow and Deborah Nolan, "A cross-validatory method for dependent data", <a href="http://dx.doi.org/10.1093/biomet/81.2.351"><cite>Biometrika</cite> <strong>81</strong> (1994): 351--358</a> [<a href="http://www.jstor.org/stable/2336965">JSTOR</a>]
+	<li>Patrick S. Carmack, William R. Schucany, Jeffrey S. Spence, Richard
+F. Gunst, Qihua Lin and Robert W. Haley, "Far Casting Cross Validation",
+<a href="http://dx.doi.org/10.1198/jcgs.2009.07034"><cite>Journal of Computational and Graphical Statistics</cite> <strong>18</strong> (2009): 879--893</a>
+[Leave-one-out CV, with a constant-radius window skipped around each hold-out
+point as well; this is designed to deal with correlations in time or in
+space.]
+	<li>Kehui Chen and Jing Lei, "Network Cross-Validation for Determining the Number of Communities in Network Data", <a href="http://arxiv.org/abs/1411.1715">arxiv:1411.1715</a>
+	<li>Matthieu Cornec, "Concentration inequalities of the cross-validation estimator for Empirical Risk Minimiser", <a href="http://arxiv.org/abs/1011.0096">arxiv:1011.0096</a>
+	<li>L&aacute;szlo Gy&ouml;rfi, Michael Kohler, Adam Krzyzak and Harro Walk</a>, <cite><a href="http://bactra.org/weblog/algae-2015-06.html#dftnpr">A Distribution-Free Theory of Nonparametric Regression</a></cite> [chapters 7 and 8 have important results on data splitting and cross-validation]
+	<li>Darren Homrighausen and Daniel J. McDonald
+		<ul>
+		<li>"Cross-validation is risk consistent for lasso", <a href="http://arxiv.org/abs/1206.6128">arxiv:1206.6128</a>
+		<li>"Risk-consistency of cross-validation with lasso-type procedures", <a href="http://arxiv.org/abs/1308.0810">arxiv:1308.0810</a>
+		</ul>
+	<li>Michael Kearns and Dana Ron, "Algorithmic Stability and
+Sanity-Check Bounds for Leave-One-Out Cross-Validation," <a
+href="http://neco.mitpress.org/cgi/content/abstract/11/6/1427"><cite>Neural
+Computation</cite> <strong>11</strong> (1999): 1427--1453</a>
+	<li>Guillaume Lecu&eacute; and Charles Mitchell, "Oracle inequalities for cross-validation type procedures", <a href="http://dx.doi.org/10.1214/12-EJS730"><cite>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 1803--1837</a>
+	<li>Charles Mitchell and Sara van de Geer, "General Oracle Inequalities
+for Model
+Selection", <a href="http://dx.doi.org/10.1214/08-EJS254"><cite>Electronic
+Journal of Statistics</cite> <strong>3</strong> (2009): 176--204</a> [Analyzes
+a data-set splitting scheme (like cross-validation with only one "fold")]
+	<li>Art B. Owen, Patrick O. Perry, "Bi-cross-validation of the SVD and the nonnegative matrix factorization", <citE>Annals of Applied Statistics</cite> <strong>3</strong> (2009): 564--594, <a href="http://arxiv.org/abs/0908.2062">arxiv:0908.2062</a>
+	<li><a href="http://www.mcmaster.ca/economics/racine/">Jeffrey S. Racine</a>
+		<ul>
+		<li>"Feasible Cross-Validatory Model Selection for General Stationary Processes", <cite>Journal of Applied Econometrics</cite>
+<strong>12</strong> (1997): 169--179
+[<a href="http://www.jstor.org/stable/2284910">JSTOR</a>.  This is closely
+related to (maybe algebraically just a special case of?) the familiar trick
+from splines of writing the CV criterion in terms of the
+hat/influence/projection matrix.]
+		<li>"Consistent cross-validatory model-selection for dependent
+data: hv-block
+cross-validation", <a href="http://dx.doi.org/10.1016/S0304-4076(00)00030-0"><cite>Journal
+of Econometrics</cite> <strong>99</strong> (2000): 39--61</a>
+		</ul>
+	<li>Ryan J. Tibshirani and Robert Tibshirani, "A bias correction for
+the minimum error rate in
+cross-validation", <a href="http://dx.doi.org/10%2E1214/08-AOAS224"><cite>Annals
+of Applied Statistics</citE> <strong>3</strong> (2009): 822--829</a>
+= <a href="http://arxiv.org/abs/0908.2904">arxiv:0908.2904</a>
+	<li>Mark J. van der Laan and Sandrine Dudoit, "Unified Cross-Validation
+Methodology for Selection Among Estimators and a General Cross-Validated
+Adaptive Epsilon-Net Estimator: Finite Sample Oracle Inequalities and Examples"
+[<a href="http://www.bepress.com/ucbbiostat/paper130">PDF working paper</a>,
+i.e., a 100-page tome.  The first part proves that multi-fold cross-validation
+and the like will work for selecting the best estimator out of a finite set of
+estimators (provided the loss function is nicely bounded and the data are IID).
+The second part ingeniously turns this into a complete estimation procedure, by
+effectively creating a discrete sieve and then using CV to say which part of
+the sieve to use.  This is a very cool set of results, but (1) the limitations
+to bounded loss functions make me nervous, and (2) the formulas appearing in
+the finite-sample and even asymptotic bounds are <em>ugly</em>.  On the other
+hand, they <em>have</em> finite-sample bounds! &mdash; I wonder if the
+bounded-and-IID restrictions could be lifted using the techniques in Jiang's
+"On Uniform Deviation Bounds" (link and description
+under <a href="learning-theory.html">Learning Theory</a>), or those
+in <a href="../weblog/algae-2009-04.html#weak">Dedecker et al.'s <cite>Weak
+Dependence</cite></a>.]
+	<li>Aad W. van der Vaart, Sandrine Dudoit and Mark J. van der Laan,
+"Oracle inequalities for multi-fold cross
+validation", <a href="http://dx.doi.org/10.1524/stnd.2006.24.3.351"><cite>Statistics
+and Decisions</cite> <strong>24</strong> (2006): 351--371</a> [Streamlined and
+improved versions of the key results from the van der Laan/Dudoit tome.  Thanks
+to Prof. van der Vaart for a reprint]
+	</ul>
+
+<ul>To read:
+	<li>Stephen Bates, Trevor Hastie and Robert Tibshirani, "Cross-Validation: What Does It Estimate and How Well Does It Do It?", <a href="https://doi.org/10.1080/01621459.2023.2197686"><cite>Journal of the American Statistical Association</cite> forthcoming (2023)</a>
+	<li>Yoshua Bengio and Yves Grandvalet, "No unbiased estimator of the variance of k-fold cross-validation", <a href="http://jmlr.csail.mit.edu/papers/v5/grandvalet04a.html"><citE>Journal of Machine
+Learning Research</cite> <strong>5</strong> (2004): 1089--1105</a>
+	<li>P. Burman, "A comparative study of ordinary cross-validation,
+v-fold cross-validation and the repeated learning-testing methods",
+<cite>Biometrika</cite> <strong>76</strong> (1989): 503--514
+	<li>Alain Celisse, "Model selection in density estimation via
+cross-validation", <a href="http://arxiv.org/abs/0811.0802">arxiv:0811.0802</a>
+	<li>Emily Colby and Eric Bair, "Cross-Validation for Nonlinear Mixed Effects Models", <a href="http://biostats.bepress.com/uncbiostat/art35/">technical report 35, UNC-Chapel Hill Dept. of Biostatistics, 2013</a>
+	<li>Matthieu Cornec, "Estimating Subbagging by cross-validation", <a href="http://arxiv.org/abs/1011.5142">arxiv:1011.5142</a>
+	<li>Charanpal Dhanjal, Nicolas Baskiotis, St&eacute;phan Cl&eacute;men&ccdeil;on and Nicolas Usunier, "An Empirical Comparison of V-fold Penalisation and Cross Validation for Model Selection in Distribution-Free Regression", <a href="http://arxiv.org/abs/1212.1780">arxiv:1212.1780</a>
+	<li>Sandrine Dudoit and Mark J. van der Laan, "Asymptotics of Cross-Validated Risk Estimation in Estimator Selection and Performance Assessment",
+<cite>Statistical Methodology</cite> <strong>2</strong> (2005): 131--154
+[<a href="http://www.bepress.com/ucbbiostat/paper126/">preprint</a>]
+	<li>Jianqing Fan, Shaojun Guo and Ning Hao, "Variance estimation using refitted cross-validation in ultrahigh dimensional regression", <a href="http://dx.doi.org/10.1111/j.1467-9868.2011.01005.x"><cite>Journal of the Royal Statistical Society B</cite> <strong>74</strong> (2012): 37--65</a>
+	<li>Cheryl J. Flynn, Clifford M. Hurvich, Jeffrey S. Simonoff, "On the Sensitivity of the Lasso to the Number of Predictor Variables", <a href="http://arxiv.org/abs/1403.4544">arxiv:1403.4544</a>
+	<li>Jenny H&auml;ggstr&ouml;m and Xavier de Luna, "Estimating
+Prediction Error: Cross-Validation vs. accumulated Prediction Error",
+<a href="http://dx.doi.org/10.1080/03610911003650409"><cite>Communications in Statistics: Simulation
+and Computation</citE> <strong>39</strong> (2010): 880--898<a>
+	<li>Satyen Kale, Ravi Kumar and Sergei Vassilvitskii, "Cross-Validation
+and Mean-Square Stability"
+[<a href="http://www.cs.princeton.edu/~satyen/papers/crossvalidation.pdf">PDF
+preprint</a> via Dr. Kale]
+	<li>Heeyoung Kim and Xiaoming Huo, "Asymptotic optimality of a multivariate version of the generalized cross validation in adaptive smoothing splines",
+<a href="http://dx.doi.org/10.1214/14-EJS879"><cite>Electronic Journal of Statistics</cite> <strong>8</strong> (2014): 159--183</a>
+	<li>Tammo Krueger, Danny Panknin, Mikio Braun, "Fast Cross-Validation via Sequential Testing", <a href="http://arxiv.org/abs/1206.2248">arxiv:1206.2248</a>
+	<li>Loic Le Gratiet  and Claire Cannamela, "Kriging-based sequential design strategies using fast cross-validation techniques with extensions to multi-fidelity computer codes", <a href="http://arxiv.org/abs/1210.6187">arxiv:1210.6187</a>
+	<li>Chinghway Lim, Bin Yu, "Estimation Stability with Cross Validation (ESCV)", <a href="http://arxiv.org/abs/1303.3128">arxiv:1303.3128</a>
+	<li>Art B. Owen and Jingshu Wang, "Bi-Cross-Validation for Factor Analysis", <a href="https://doi.org/10.1214/15-STS539"><cite>Statistical Science</cite> <strong>31</strong> (2016): 119--139</a>, <a href="http://arxiv.org/abs/1503.03515">arxiv:1503.03515</a>
+	<li>M. Pavlic and M. J. van der Laan, "Fitting of mixtures with
+unspecified number of components using cross validation distance
+estimate", <cite>Computational Statistics and Data
+Analysis</cite> <strong>41</strong> (2003): 413--428
+	<li>Juan Diego Rodriguez, Aritz Perez and Jose Antonio Lozano, "Sensitivty
+analysis of k-fold cross validation in prediction error estimation",
+<a href="http://dx.doi.org/10.1109/TPAMI.2009.187"><cite>IEEE Transactions on Pattern
+Analysis and Machine Intelligence</cite> <strong>32</strong> (2010): 569--575</a>
+	<li>Olga Y. Savchuk, Jeffrey D. Hart, and Simon J. Sheather, "Indirect
+Cross-Validation for Density
+Estimation", <a href="http://dx.doi.org/10.1198/jasa.2010.tm08532"><cite>Journal
+of the American Statistical Association</cite> <strong>105</strong> (2010):
+415--423</a>
+	<li>Hui Shen, William J. Welch, and Jacqueline M. Hughes-Oliver, "Efficient, adaptive cross-validation for tuning and comparing models, with application to drug discovery", <a href="http://projecteuclid.org/euclid.aoas/1324399611"><cite>Annals of Applied Statistics</cite> <strong>5</strong> (2011): 2668--2687</a>
+	<li>David Shilane, Richard H. Liang and Sandrine Dudoit, "Loss-Based
+Estimation with Evolutionary Algorithms and Cross-Validation",
+UC Berkeley Biostatistics Working Paper 227 [<a href="http://www.bepress.com/ucbbiostat/paper227/">Abstract, PDF</a>]
+	<li>Ansgar Steland
+		<ul>
+		<li>"Sequential Data-Adaptive Bandwidth Selection by Cross-Validation for Nonparametric Prediction", <a href="http://arxiv.org/abs/1010.6202">arxiv:1010.6202</a>
+		<li>"Sequential Cross-Validated Bandwidth Selection Under Dependence and Anscombe-Type Extensions to Random Time Horizons", <a href="http://arxiv.org/abs/1205.6741">arxiv:1205.6741</a>
+		</ul>
+	<li>Junhui Wang, "Consistent selection of the number of clusters via crossvalidation", <a href="http://dx.doi.org/10.1093/biomet/asq061"><cite>Biometrika</cite> <strong>97</strong> (2010): 893--904</a>
+	<li>Xiaogang Wang and James V. Zidek, "Selecting likelihood weights by
+cross-validation", <a href="http://arxiv.org/abs/math.ST/0505599">math.ST/0505599</a>
+= <a href="http://dx.doi.org/10%2E1214/009053604000001309"><cite>Annals of
+Statistics</cite> <strong>33</strong> (2005): 463--500</a>
+	<li>Jerzy Wieczorek, Cole Guerin and Thomas McMahon, "K-fold cross-validation for complex sample surveys", <a href="https://doi.org/10.1002/sta4.454"><cite>Stat</cite> <strong>11</strong> (2022): e454</a> [<a href="https://civilstat.com/2022/03/surveycv-k-fold-cross-validation-for-complex-sample-survey-designs/">Jerzy's self-exposition</a>]
+	<li>Yuhong Yang, "Consistency of cross validation for comparing regression procedures", <a href="http://arxiv.org/abs/0803.2963">arxiv:0803.2963</a>
+	<li>Xianli Zeng, Yingcun Xia, Linjun Zhang, "Double Cross Validation for the Number of Factors in Approximate Factor Models", <a href="http://arxiv.org/abs/1907.01670">arxiv:1907.01670</a>
+	</ul>
+
+<ul>To write:
+	<li>CRS, "Cross-validation for mixing processes" [using some notions
+from <a href="dependent-learning.html">learning with dependent data</a>]
+	<li>CRS + co-conspirators, "Cross-validation for networks"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/cross-validation.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/cross-validation.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

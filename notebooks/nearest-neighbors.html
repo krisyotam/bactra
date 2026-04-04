@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Nearest Neighbor Methods in Statistics and Data Mining</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Nearest Neighbor Methods in Statistics and Data Mining</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:20</i>
+<br><i><a href="faq.html#5.4">First version</a>: 24 February 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>--- In lieu of explaining here, I will point readers at my
+lecture notes on this subject from <a href="https://www.stat.cmu.edu/~cshalizi/dm/">my class on data mining / statistical
+learning</a> (<a href="https://www.stat.cmu.edu/~cshalizi/dm/22/lectures/11/lecture-11.pdf">2022 version of said notes</a>).  Much of those notes are "Cover (1968a, 1968b) and Cover and Hart (1967) made even simpler"...
+
+<P>--- Something which, in retrospect, I should have paid more attention to:
+One-nearest-neighbor regression, and one-nearest-neighbor classification,
+<a href="interpolation.html">"interpolates"</a>, i.e., it always fits the
+training data perfectly.  (Every training point is its own nearest neighbor.)
+And yet 1NN regression or classification <em>does</em> generalize; in fact the
+classical analyses by Cover show that, as the sample size goes to infinity, its
+risk approaches twice the risk of the optimal regression function/classifier.
+(There are some continuity assumptions buried in that, but not onerous ones.)
+Now if the optimal classifier is only right 75% of the time, that's
+guaranteeing 1NN will approach a coin-toss, but if the optimal classifier has
+an error rate of, say, 0.001%, then 1NN will approach an error rate of no more
+than 0.002%, which doesn't sound that bad.  The <em>point</em>, however, is
+that this clearly shows it's possible both to interpolate and to generalize.
+So some people, including me, really <em>shouldn't</em> have been so surprised
+when this turned out to happen a lot with
+deep <a href="neural-nets.html">neural networks</a>.
+
+<P>To revisit: using clustering algorithms (like k-means) as locality sensitive
+hashing for finding nearest neighbors more efficiently.  (This is not an
+original idea of mine, I just need to find where I saw it, and figure out if it
+really works...)
+
+<ul>See also:
+	<li><a href="data-mining.html">Data Mining</a>
+	<li><a href="entropy-estimation.html">Estimating Entropies and Informations</a>
+	<li><a href="interpolation.html">Interpolation in Statistical Learning</a>
+	<li><a href="recommenders.html">Recommendation Engines and Collaborative Filtering</a>
+	<li><a href="regression.html">Regression</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>L&aacute;szlo Gy&ouml;rfi, Michael Kohler, Adam Krzyzak and Harro Walk</a>, <a href="http://bactra.org/weblog/algae-2015-06.html#dftnpr"><cite>A Distribution-Free Theory of Nonparametric Regression</cite></a>
+	<li>Trevor Hastie and Robert Tibshirani and Jerome Friedman, <a href="http://www-stat.stanford.edu/~tibs/ElemStatLearn/"><cite>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</a></citE>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Alberto Abadie and Guido W. Imbens, "Large Sample Properties of Matching Estimators for Average Treatment Effects", <a href="https://doi.org/10.1111/j.1468-0262.2006.00655.x"><cite>Econometrica</cite> <strong>74</strong> (2006): 235--267</a> [<a href="http://www.ksg.harvard.edu/fs/aabadie/smep.pdf">PDF</a>.  "Matching" is essentially how you say "nearest-neighbors" in <a href="causal-inference.html">causal-inference-ese...</a>]
+	<li>Mona Azadkia, "Optimal choice of \( k \) for \( k \)-nearest neighbor regression", <a href="http://arxiv.org/abs/1909.05495">arxiv:1909.05495</a>
+	<li>G&eacute;rard Biau, Beno&icirc;t Cadre, Laurent Rouvi&egrave;re, "Statistical analysis of \( k \)-nearest neighbor collaborative recommendation",
+<cite>Annals of Statistics</cite> <strong>38</strong> (2010): 1568--1592,
+<a href="http://arxiv.org/abs/1010.0499">arxiv:1010.0499</a>
+	<li>Samory Kpotufe, "k-NN Regression Adapts to Local Intrinsic Dimension", <a href="http://papers.nips.cc/paper/4455-k-nn-regression-adapts-to-local-intrinsic-dimension">pp. 729--737 in NIPS-2011</a>
+	<li>Alexander Kraskov and Harald St&ouml;gbauer and Peter Grassberger, "Estimating Mutual Information", <a href="https://doi.org/10.1103/PhysRevE.69.066138"><cite>Physical Review E</cite> <strong>69</strong> (2004): 066138</a>, <a href="http://arxiv.org/abs/cond-mat/0305641">arxiv:cond-mat/0305641</a>
+	</ul>
+
+<ul>Recommended, historical:
+	<li>Thomas M. Cover
+		<ul>
+		<li>"Estimation by the Nearest Neighbor Rule",
+<cite>IEEE Transactions on Information Theory</cite> <strong>14</strong> (1968): 50--55 [<a href="http://www-isl.stanford.edu/~cover/papers/transIT/0050cove.pdf">PDF reprint</a>]
+		<li>"Rates of Convergence for Nearest Neighbor Procedures",
+pp. 413--415 in B. K. Kinariwala and F. F. Kuo (eds.), <cite>Proceedings of the Hawaii International Conference on Systems Sciences</cite> (Honolulu: University of Hawaii Press, 1968) [<a href="http://www-isl.stanford.edu/~cover/papers/paper009.pdf">PDF reprint</a>]
+		</ul>
+	<li>Thomas M. Cover and P. E. Hart, "Nearest Neighbor Pattern Classification", <cite>IEEE Transactions on Information Theory</cite> <strong>13</strong> (1967): 21--27</a> [<a href="http://www-isl.stanford.edu/~cover/papers/transIT/0021cove.pdf">PDF reprint</a>]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Octavio C&eacute;sar Mesner and CRS, "Conditional Mutual Information Estimation for Mixed Discrete and Continuous Variables with Nearest Neighbors",
+<a href="https://doi.org10.1109/TIT.2020.3024886"><cite>IEEE Transactions on Information Theory</cite> <strong>67</strong> (2021): 464--484</a>, <a href="http://arxiv.org/abs/1912.03387">arxiv:1912.03387</a>
+	</ul>
+
+<ul>Not sure if I recommend:
+	<li>Marcello Pelillo, "Alhazen and the nearest neighbor rule",
+<a href="https://doi.org/10.1016/j.patrec.2013.10.022"><cite>Pattern Recognition Letters</cite> <strong>38</strong> (2014): 34--37</a> [This sounds good to me, but I'd be very curious what professional historians of science would make of it.]
+	</ul>
+
+<ul>To read:
+	<li>Gerard Biau and Luc Devroye, <a href="https://doi.org/10.1007/978-3-319-25388-6"><cite>Lectures on the Nearest Neighbor Method</cite></a>
+	<li>Benoit Cadre and Qian Dong, "Dimension reduction for regression
+estimation with nearest neighbor method", <a href="http://projecteuclid.org/euclid.ejs/1272632666"><Cite>Electronic
+Journal of Statistics</cite> <strong>4</strong> (2010): 436--460</a>
+	<li>Deng Cai, "A Revisit of Hashing Algorithms for Approximate Nearest Neighbor Search", <a href="http://arxiv.org/abs/1612.07545">arxiv:1612.07545</a>
+	<li>Timothy I. Cannings, Thomas B. Berrett, Richard J. Samworth, "Local nearest neighbour classification with applications to semi-supervised learning",
+<a href="https://doi.org/10.1214/19-AOS1868"><cite>Annals of Statistics</cite> <strong>48</strong> (2020): 1789--1814</a>
+	<li>Yao-ban Chan, Peter Hall, "Robust nearest-neighbor methods for classifying high-dimensional data", <a href="https://doi.org/10.1214/08-AOS591"><cite>Annals of Statistics</cite> <strong>37</strong> (2009): 3186--3203</a>, <a href="http://arxiv.org/abs/0909.0184">arxiv:0909.0184</a>
+	<li>Yihua Li, Devavrat Shah, Dogyoon Song, Christina Lee Yu, "Nearest Neighbors for Matrix Estimation Interpreted as Blind Regression for Latent Variable Model", <a href="http://arxiv.org/abs/1705.04867">arxiv:1705.04867</a>
+
+	<li>Xingye Qiao, Jiexin Duan, Guang Cheng, "Rates of Convergence for Large-scale Nearest Neighbor Classification", <a href="http://arxiv.org/abs/1909.01464">arxiv:1909.01464</a>
+	<li>Yue Xing, Qifan Song, Guang Cheng, "Benefit of Interpolation in Nearest Neighbor Algorithms", <a href="http://arxiv.org/abs/1909.11720">arxiv:1909.11720</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/nearest-neighbors.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/nearest-neighbors.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

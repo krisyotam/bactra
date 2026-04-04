@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Interpolation in Statistical Learning, or, Memorizing the Training Data</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Interpolation in Statistical Learning, or, Memorizing the Training Data</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:33</i>
+<br><i><a href="faq.html#5.4">First version</a>: 6 March 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>One of the interesting/surprising phenomena of the current (say 2014--)
+revival of <a href="neural-networks.html">neural networks, a.k.a. "deep
+learning"</a>, is the phenomenon that models which clearly have the capacity to
+exactly memorize their training data can nonetheless generalize successfully to
+new data points.  This struck many of us --- myself very much included --- as
+very weird, even disturbing.  In retrospect, we should not have
+been <em>so</em> surprised: you could see it already with 
+ <a href="http://bactra.org/reviews/boosting.html">boosting</a>, where
+continued boosting kept improving generalization performance even past the
+point where it didn't change the fit to the training data.  For that matter,
+back at what seems like the dawn of time, Cover and Cover and Hart showed that
+the <a href="nearest-neighbors.html">one-nearest-neighbor method</a>, the
+original "memorize the training data" approach, has an asymptotic risk \( \leq
+2 \) the risk of the optimal decision rule (under some smoothness assumptions).
+
+<P>Obviously I don't think that the phenomenon of
+interpolating-yet-generalizing actually <em>contradicts</em> anything we proved
+in <a href="learning-theory.html">learning theory</a>.  But I also do not feel
+altogether easy about how to fit the parts together.  Hence this notebook,
+which for right now is mostly a collection of stuff I should work through with
+pencil-and-paper.
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\newcommand{\TrueRegFunc}{\mu}
+\newcommand{\EstRegFunc}{\widehat{\TrueRegFunc}}
+\newcommand{\Cov}[1]{\mathrm{Cov}\left[ #1 \right]}
+\]
+
+<P>Let me offer a first stab at explaining what's bugging me, which will (I
+realize) be very inadequate, but it's on my mind because I've just been
+teaching closely-related stuff.  Think about doing a regression of \( Y \) on
+(multivariate) \( X \), with data points \( (X_1, Y_1), \ldots (X_n, Y_n) \).
+There's some true regression function $\TrueRegFunc(x) \equiv \Expect{Y|X=x}$,
+so $Y=\TrueRegFunc(X) + \epsilon$, where $\Expect{\epsilon|X=x}=0$ for all $x$.
+Let's even say that $\Var{\epsilon|X=x}=\sigma^2$, to simplify the
+book-keeping below.  We take our data and come up with an estimated regression
+function $\EstRegFunc$.  Now we ask about the expected squared error if we see
+a new data set, where the \( X \) values are the same, but \( Y_i^{\prime} =
+\TrueRegFunc(x_i) + \epsilon_i^{\prime} \), and $\epsilon_i^{\prime}$ is
+independently drawn from the same ($x$-conditional) distribution as the
+original $\epsilon_i$.  A little algebra says
+
+\[
+\begin{eqnarray}
+\Expect{(Y_i^{\prime} - \EstRegFunc(x_i))^2} & = & (\Expect{Y_i^{\prime} - \EstRegFunc(x_i)})^2 + \Var{Y_i^{\prime} - \EstRegFunc(x_i)}\\
+& = & \Var{\epsilon^{\prime}_i} + (\Expect{\EstRegFunc(x_i)} - \TrueRegFunc(x_i))^2 +  + \Var{\EstRegFunc(x_i)}\\
+& = &  \sigma^2 + (\Expect{\EstRegFunc(x_i)} - \TrueRegFunc(x_i))^2 +  \Var{\EstRegFunc(x_i)}\\
+& = & \text{system noise} + \text{bias}^2 + \text{estimation variance}
+\end{eqnarray}
+\]
+
+On the other hand, if we ask about the performance on the training data, we
+get
+
+
+\[
+\begin{eqnarray}
+\Expect{(Y_i^{\prime} - \EstRegFunc(x_i))^2} & = & \Var{\epsilon_i} + (\Expect{\EstRegFunc(x_i)} - \TrueRegFunc(x_i))^2 +  + \Var{\EstRegFunc(x_i)} - 2\Cov{Y_i, \EstRegFunc(x_i)}\\
+& = & \sigma^2 + (\Expect{\EstRegFunc(x_i)} - \TrueRegFunc(x_i))^2 +  \Var{\EstRegFunc(x_i)} - 2\Cov{\epsilon_i, \EstRegFunc(x_i)}\\
+& = & \text{system noise} + \text{bias}^2 + \text{estimation variance} - \text{optimism}
+\end{eqnarray}
+\]
+
+That is, the in-sample performance is over-optimistic about the performance on
+new data by an amount that reflects how well the method can memorize the noise.
+If we average over all the data points,
+
+\begin{eqnarray}
+\text{new-data risk} - \text{in-sample MSE}
+ & = & \frac{1}{n}\sum_{i=1}^{n}{\Expect{(Y_i^{\prime} - \EstRegFunc(x_i))^2}} - \frac{1}{n}\sum_{i=1}^{n}{\Expect{(Y_i - \EstRegFunc(x_i))^2}}\\
+& = & \frac{2}{n}\sum_{i=1}^{n}{\Cov{\epsilon_i, \EstRegFunc(x_i)}}
+\end{eqnarray}
+
+<P>For a linear smoother, where $\EstRegFunc(x) = \sum_{j=1}^{n}{w(x, x_j) y_j}$, we can build the hat or influence matrix \( \mathbf{w}_{ij} = w(x_i, x_j) \) and <em>define</em> the  number of effective degrees of freedom as \( edf(\EstRegFunc) = \mathrm{tr} \mathbf{w} \); then we end up saying that the expected difference between in-sample and new performance is $\frac{\sigma^2}{n} edf(\EstRegFunc)$.
+
+<P>Now what does this (classical) set of results about effective degrees of freedom, optimism and covariance penalties say about interpolation?  Well, if
+we perfectly match the data points, $\EstRegFunc(x_i) = Y_i = \TrueRegFunc(x_i) + \epsilon_i$.  It follows that our risk for predicting the \( Y_i^{\prime} \) will be not 0, or even $\sigma^2$ (the risk of the Oracle who knows $\TrueRegFunc$), but $2\sigma^2$.  (As with one-nearest-neighbors.)  Which is true!  But notice that this doesn't at all distinguish between <em>different</em> interpolators --- they might all have risk $2\sigma^2$ if we hold the \( x_i \) fixed, but if those vary randomly, some interpolators will do decidedly better than others...
+
+<P><strong>Update</strong>, 2 April 2025: It turns out someone had actually <em>done</em> something along the lines of the previous paragraph, instead of (like me) just noodling about it, and done it by the time I was writing: see <a href="#uturn">Curth et al. (2023)</a> below.  (I should write more about this paper, which is great.)
+
+<P>(Also, if anyone was sent here when here looking for information about "interpolation" in the numerical-analysis, draw-a-curve-through-given-points sense: Sorry!  I hope everyone enjoyed the comparatively-brief period when search engines worked!)
+
+
+
+<ul>See also:
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="model-selection.html">Model Selection</a>
+	<li><a href="random-features.html">Random Features</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Mikhail Belkin, "Fit without fear: Remarkable mathematical phenomena of deep learning through the prism of interpolation", <a href="http://arxiv.org/abs/2105.14368">arxiv:2105.14368</a>
+	<li>Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, Oriol Vinyals, "Understanding deep learning (still) requires rethinking generalization",
+<a href="https://doi.org/10.1145/3446776"><cite>Communications of the ACM</cite> <strong>64</strong> (2021): 107--115</a> [previous version: <a href="http://arxiv.org/abs/1611.03530">arxiv:1611.03530</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Mikhail Belkin, Alexander Rakhlin, Alexandre B. Tsybakov, "Does data interpolation contradict statistical optimality?", <a href="http://arxiv.org/abs/1806.09471">arxiv:1806.09471</a>
+	<li>Trevor Hastie, Andrea Montanari, Saharon Rosset, Ryan J. Tibshirani, "Surprises in High-Dimensional Ridgeless Least Squares Interpolation", <a href="http://arxiv.org/abs/1903.08560">arxiv:1903.08560</a> [To be candid,
+while this made perfect sense when Ryan came from his office to mine to excitedly
+explain it, I should really work it through step-by-step...]
+	<li>Alicia Curth, Alan Jeffares, and Mihaela van der Schaar, "A U-turn on Double Descent: Rethinking Parameter Counting in Statistical Learning", <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/aec5e2847c5ae90f939ab786774856cc-Abstract-Conference.html">NeurIPS 2023</a>, <a href="http://arxiv.org/abs/2310.18988" name="uturn">arxiv:2310.18988</a>
+	</ul>
+
+
+<ul>To read:
+	<li>Peter L. Bartlett, Philip M. Long, "Failures of model-dependent generalization bounds for least-norm interpolation", <a href="http://arxiv.org/abs/2010.08479">arxiv:2010.08479</a>
+	<li>Peter L. Bartlett, Andrea Montanari, Alexander Rakhlin, "Deep learning: a statistical viewpoint", <a href="http://arxiv.org/abs/2103.09177">arxiv:2103.09177</a>
+	<li>Reza Bayat, Mohammad Pezeshki, Elvis Dohmatob, David Lopez-Paz, Pascal Vincent, "The Pitfalls of Memorization: When Memorization Hurts Generalization", <a href="http://arxiv.org/abs/2412.07684">arxiv:2412.07684</a>
+	<li>Mikhail Belkin, Daniel Hsu, Partha Mitra, "Overfitting or perfect fitting? Risk bounds for classification and regression rules that interpolate", <a href="http://arxiv.org/abs/1806.05161">arxiv:1806.05161</a>
+	<li>Mikhail Belkin, Siyuan Ma, Soumik Mandal, "To understand deep learning we need to understand kernel learning", <a href="http://arxiv.org/abs/1802.01396">arxiv:1802.01396</a>
+	<li>S&eacute;bastien Bubeck, Mark Sellke, "A Universal Law of Robustness via Isoperimetry", <a href="http://arxiv.org/abs/2105.12806">arxiv:2105.12806</a>
+	<li>Michael Celentano, Theodor Misiakiewicz, Andrea Montanari, "Minimum complexity interpolation in random features models", <a href="http://arxiv.org/abs/2103.15996">arxiv:2103.15996</a>
+	<li>Lin Chen, Yifei Min, Mikhail Belkin, Amin Karbasi, "Multiple Descent: Design Your Own Generalization Curve", <a href="http://arxiv.org/abs/2008.01036">arxiv:2008.01036</a>
+	<li>Chen Cheng, John Duchi, Rohith Kuditipudi, "Memorize to Generalize: on the Necessity of Interpolation in High Dimensional Linear Regression", <a href="http://arxiv.org/abs/2202.09889">arxiv:2202.09889</a>
+	<li>Hung-Hsu Chou, Holger Rauhut, Rachel Ward, "Robust Implicit Regularization via Weight Normalization", <a href="http://arxiv.org/abs/2305.05448">arxiv:2305.05448</a>
+	<li>Alicia Curth, "Classical Statistical (In-Sample) Intuitions Don't Generalize Well: A Note on Bias-Variance Tradeoffs, Overfitting and Moving from Fixed to Random Designs", <a href="http://arxiv.org/abs/2409.18842">arxiv:2409.18842</a>
+	<li>Verna Dankers, Ivan Titov, Dieuwke Hupkes, "Memorisation Cartography: Mapping out the Memorisation-Generalisation Continuum in Neural Machine Translation", <a href="http://arxiv.org/abs/2311.05379">arxiv:2311.05379</a>
+	<li>Marina Dubova, "Generalizing with overly complex representations",
+<a href="https://openreview.net/forum?id=qeu7F3VW8qS">InfoCog workshop at NeurIPS 2022</a>
+	<li>Marina Dubova and Sabina J. Sloman, "Excess Capacity Learning",
+<a href="https://escholarship.org/uc/item/49w48008">Proceedings of the 45th Annual Meeting of the Cognitive Science Society</a> (2023)
+	<li>Weinan E, Chao Ma, Lei Wu, "The Generalization Error of the Minimum-norm Solutions for Over-parameterized Neural Networks",
+<cite>Pure and Applied Functional Analysis</cite> <strong>5</strong> (2020): 1145--1460, <a href="http://arxiv.org/abs/1912.06987">arxiv:1912.06987</a>
+	<li>Vitaly Feldman, "Does Learning Require Memorization? A Short Tale about a Long Tail", <a href="http://arxiv.org/abs/1906.05271">arxiv:1906.05271</a>
+	<li>Liam Hodgkinson, Chris van der Heide, Robert Salomone, Fred Roosta, Michael W. Mahoney
+		<ul>
+		<li>"The Interpolating Information Criterion for Overparameterized Models", <a href="http://arxiv.org/abs/2307.07785">arxiv:2307.07785</a>
+		<li>"A PAC-Bayesian Perspective on the Interpolating Information Criterion", <a href="http://arxiv.org/abs/2311.07013">arxiv:2311.07013</a>
+		</ul>
+	<li>Michael Kohler, Adam Krzyzak, "Over-parametrized deep neural networks do not generalize well", <a href="http://arxiv.org/abs/1912.03925">arxiv:1912.03925</a>
+	<li>Tengyuan Liang, Alexander Rakhlin, "Just interpolate: Kernel 'Ridgeless' regression can generalize", <a href="https://doi.org/10.1214/19-AOS1849"><cite>Annals of Statistics</cite> <strong>48</strong> (2020): 1329--1347</a>
+	<li>Tengyuan Liang, Benjamin Recht, "Interpolating Classifiers Make Few Mistakes", <a href="http://arxiv.org/abs/2101.11815">arxiv:2101.11815</a>
+	<li>Bo Luan, Yoonkyung Lee, Yunzhang Zhu, "Predictive Model Degrees of Freedom in Linear Regression", <a href="http://arxiv.org/abs/2106.15682">arxiv:2106.15682</a>
+	<li>Naren Sarayu Manoj, Nathan Srebro, "Interpolation Learning With Minimum Description Length", <a href="http://arxiv.org/abs/2302.07263">arxiv:2302.07263</a>
+	<li>Song Mei, Andrea Montanari, "The generalization error of random features regression: Precise asymptotics and double descent curve", <a href="http://arxiv.org/abs/1908.05355">arxiv:1908.05355</a>
+	<li>Vidya Muthukumar, Kailas Vodrahalli, Vignesh Subramanian, Anant Sahai, "Harmless interpolation of noisy data in regression", <a href="http://arxiv.org/abs/1903.09139">arxiv:1903.09139</a>
+	<li>Ryumei Nakada, Masaaki Imaizumi, "Asymptotic Risk of Overparameterized Likelihood Models: Double Descent Theory for Deep Neural Networks", <a href="http://arxiv.org/abs/2103.00500">arxiv:2103.00500</a>
+	<li>Jason W. Rocks and Pankaj Mehta, "Memorizing without overfitting:
+Bias, variance, and interpolation in overparameterized
+models", <a href="https://doi.org/10.1103/PhysRevResearch.4.013201"><cite>Physical
+Review Research</cite> <strong>4</strong> (2022): 013201</a> [This turns out to
+be an 18 page abstract of / introduction to the 32
+pag <a href="https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.4.013201">"supplemental
+material"</a>, which has all the actual calculations, i.e., is the real paper.
+(I realize this is an increasingly common practice, but I hate it and I will
+complain about it whenever I get the chance.)  So I need to tackle the
+supplement, because the claimed results are interesting.  (But I thought
+everyone knew linear models interpret nonlinearities as noise?)]
+	<li>Yue Xing, Qifan Song, Guang Cheng, "Benefit of Interpolation in Nearest Neighbor Algorithms", <a href="http://arxiv.org/abs/1909.11720">arxiv:1909.11720</a>
+	<li>Zitong Yang, Yu Bai, Song Mei, "Exact Gap between Generalization Error and Uniform Convergence in Random Feature Models", <a href="http://arxiv.org/abs/2103.04554">arxiv:2103.04554</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/interpolation.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/interpolation.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

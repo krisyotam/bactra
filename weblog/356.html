@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Little Grey Cells Get Their Act Together</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 10, 2005</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/355.html">&laquo; Life in All Its Rich Variety --- Do Not Falter!</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/357.html">And You May Say to Yourself, "This Is Not My Beautiful Blog!" &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Little Grey Cells Get Their Act Together</h3>
+
+<P>
+
+
+<P>Posting has been light partly because of house-hunting (graciously hosted
+by <a href="http://www.crumpled.com/cp/personal/">John</a> and <a
+href="http://www.crumpled.com/cp/heels/">Dani</a>), but also because of
+finishing and submitting this:
+<dl>
+<dt><a href="http://www.stat.cmu.edu/~klinkner/Research/">Kristina Lisa
+Klinkner</a>, Cosma Rohilla Shalizi and <a
+href="http://www.usfca.edu/physics/faculty/camperi/marcelo.html">Marcelo
+F. Camperi</a>, "Measuring Shared Information and Coordinated Activity in
+Neuronal Networks", <a
+href="http://arxiv.org/abs/q-bio.NC/0506009">q-bio.NC/0506009</a></dt>
+<dd><em>Abstract</em>: Most nervous systems encode information about stimuli in
+the responding activity of large neuronal networks.  This activity often
+manifests itself as dynamically coordinated sequences of action potentials.
+Since multiple electrode recordings are now a standard tool in neuroscience
+research, it is important to have a measure of such network-wide behavioral
+coordination and information sharing, applicable to multiple neural spike train
+data.  We propose a new statistic, informational coherence, which measures how
+much better one unit can be predicted by knowing the dynamical state of
+another.  We argue informational coherence is a measure of association and
+shared information which is superior to traditional pairwise measures of
+synchronization and correlation.  To find the dynamical states, we use <a
+href="http://bactra.org/CSSR/">a recently-introduced algorithm</a> which <a
+href="http://arxiv.org/abs/cs.LG/0406011">reconstructs effective state spaces
+from stochastic time series</a>.  We then extend the pairwise measure to a
+multivariate analysis of the network by estimating the network
+multi-information.  We illustrate our method by testing it on a detailed model
+of the transition from gamma to beta rhythms.</dd>
+</dl>
+
+<P>This was really Kris and Marcelo's problem, and their solution; but they let
+me kibbitz.  Still, since it's mostly their work (by a <em>large</em> margin),
+I feel like I can say that it's <em>very nice</em>, without tooting my own horn
+too much.  Existing methods, like cross-correlation or <a
+href="http://mulab.physiol.upenn.edu/jpst.html">joint peristimulus time
+histograms</a>, can handle certain kinds of coordination between neurons, but
+basically they do it by making really restrictive assumptions about what
+patterns of activity the neurons might be using, and how they're related.  If
+you look at cross-correlation, for instance, you're sticking to linear
+relationships between what happens at one time to one neuron and to another
+neuron after some time-lag, and ignoring non-linear relationships or
+relationships between extended patterns (rather than just momentary activity).
+What Kris and Marcelo realized is that you don't <em>have</em> to make this
+kind of assumption.  If we had a way to <em>discover</em> each neuron's
+characteristic patterns of behavior, we could just look at the moment-to-moment
+coordination of those patterns.  But reconstructing the effective state space,
+which is something we <a href="http://arxiv.org/abs/cs.LG/0406011">know how to
+do</a>, is the same thing as discovering those patterns; and there we are.
+
+<P>Another nice feature of this approach is that, as we say in the abstract, it
+lets us get at global coordination in a way which goes beyond just averaging
+pairwise measurements.  Since we use mutual information between states, it
+would be nice to look at the global mutual information &mdash; essentially how
+far the joint distribution of all the neurons' states departs from statistical
+indepdence.  Estimating that global distribution directly is really hard, but
+it turns out one can use Chow-Liu trees to put a very reasonable lower bound on
+the global information, while only having to estimate the joint distribution of
+each pair of neurons.  This is like ignoring higher-order interactions in
+statistical mechanics, except when they can be decomposed into pairwise
+interactions, and it's actually (see <a
+href="http://www.islab.brain.riken.go.jp/~amari/pub/IGHI.pdf">Amari</a>) a kind
+of maximum-entropy approximation.  Nothing like this would work for, say,
+correlation coefficients.  &mdash; We learned about Chow-Liu trees from a
+<a href="http://www.datalab.uci.edu/papers/tr0404.pdf">cool paper by Kirshner,
+Smyth and Robertson</a> at <a href="http://research.microsoft.com/UAI2004/">UAI
+last year</a>; I'm surprised they're not better known.
+
+<P>There is no reason why informational coherence should measure
+coordination <em>only</em> between neurons.  But that will be another story.
+
+<P><em>Manual trackback</em>: <a
+href="http://www.idiolect.org.uk/notes/archives//links_for_16th_of_ju.html">Idiolect</a>
+
+<P>
+<a href="http://bactra.org/weblog/cat_cognition.html">Minds, Brains, and Neurons</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_networks.html">Networks</a>;
+<a href="http://bactra.org/weblog/cat_selfcentered.html">Self-Centered</a>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 10, 2005 13:54 | <a href="http://bactra.org/weblog/356.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

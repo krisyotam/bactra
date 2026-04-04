@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Symmetries of Neural Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Symmetries of Neural Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 02 Oct 2025 10:30</i>
+<br><i><a href="faq.html#5.4">First version</a>: 2 April 2023</i>
+
+<hr>
+
+<P>
+
+
+<P>If we think about a <a href="neural-nets.html">multi-layer neural network</a> as a statistical model, or
+even just an input-output mapping, it's specified by giving (1) the "squashing" function used by each unit, (2) the weight each unit gives to the activation of each other unit, and (3) the "bias" term for each unit.  (More clearly,
+in symbols, \( A_i = \sigma(b_i + \sum_{j}{w_{ij} A_j}) \), using \( A_i \) for the activation of neuron \( i \).)  We can get rid of (3) by adding one more
+unit whose activation is fixed to 1 all the time, and treat (1) as fixed (e.g.,
+tanh or rectified-linear), so the model is specified by the weight matrix
+\( \mathbf{w} \).
+
+<P>A little thought should make it clear that this is a very redundant way of
+specifying models; it's "over-parametrized" or, as statisticians would say,
+un-identified.  Consider just a three-layer feed-forward architecture, so
+we have input vector \( X \), middle layer activation vector \( Z \), and
+outputs \( Y \).  We can swap any two units in the middle layer without
+changing the mapping from \( X \) to \( Y \) at all.  Said differently,
+it doesn't <em>matter</em> what order we list the middle-layer units in.
+So there input-output mapping is invariant under permutations of the weight
+matrix; it's permutation-symmetric.
+
+<P>But there should also be more continuous symmetries.  In fact, I think
+there should be something like a version of the "rotation problem" from
+<a href="factor-models.html">factor models</a>.  Imagine for a moment that we
+had a <em>linear</em> three-layer network,
+so \( Z = \mathbf{u} X \) and \( Y = \mathbf{v} Z \).  Pick
+any invertible matrix \( \mathbf{r} \) and consider \( \mathbf{u}^{\prime} =
+\mathbf{r}\mathbf{u} \) and \( \mathbf{v}^{\prime} = \mathbf{v}\mathbf{r}^{-1}
+\). Clearly \( \mathbf{v}^{\prime} \mathbf{u}^{\prime} X = \mathbf{v}\mathbf{u}
+X \), so these new weights would leave the input-output mapping unchanged. If
+we restricted \( \mathbf{r} \) to being an orthogonal matrix, we'd even leave
+(lots) of norms on the internal layer activations unchanged, and we'd be really
+close to the rotation problem.  Now clearly nonlinearities will complicate
+things, it's really \( Z = \sigma(\mathbf{u} X) \) and \( Y = \sigma(\mathbf{v} Z) \), but this feels like a place to start...
+
+<P><strong>Partial identification</strong>: Clearly, some weight matrices
+<em>do</em> lead to different input-output mappings, so \( \mathbf{w} \) isn't
+totally un-identified, just <a href="partial-identification.html">partially
+identified</a>.  Say that two weight matrices are equivalent iff they produce
+exactly the same input-output mapping, \( \mathbf{w} \sim \mathbf{w}^{\prime}
+\).  Then (in the usual partial-identification jargon) the maximal identifiable
+parameter is the equivalence class \( [\mathbf{w}] \equiv \left\{ \mathbf{v} :
+\mathbf{w} \sim \mathbf{v} \right\} \).  A very natural question is then to
+geometrically describe these equivalence classes.  Permutation symmetry means
+that there will be disconnected components (in the original geometry of the
+weight matrices), but if there's anything like the rotation problem there will
+also be continuous sets of equivalent weight matrices.
+(<a href="https://arxiv.org/abs/1711.02123">Continuous latent space models for
+networks lead to a similar structure of equivalence classes</a>.)  Can we say
+anything, in general, about the dimension of these continuous sets?  Can we describe the
+maximially-identified parameter in a more direct way?  (One possibility would
+be to pick out some "canonical" member of each equivalence class, in such a way
+that if \( \mathbf{w} \not \sim \mathbf{v} \) but \( \mathbf{w} \) and \(
+\mathbf{v} \) are close, their canonical versions are also close. [Shades of locality-sensitive hashing...])
+
+<P>In fact what I'd expect is many copies (by permutation [and reflection?]) of
+one continuous set of equivalent weights.  (This is a hunch, not a result.)
+This would of course help with constructing a canonical member of the
+equivalence class.
+
+<P><strong>Interpretation</strong>: If neural networks <em>do</em> have the
+rotation problem (or something like it), I think that's a good reason to
+<em>not</em> interpret specific units as representing specific features
+of the data, even if they are highly activated by inputs with those features.
+I realize this is common now-a-days, but as an old coot who learned about
+neural networks in the early '90s, <em>I</em> was taught they give us
+distributed representations, so interpreting individual units has
+always seemed grandmother-cell-ish to me.
+
+<P>Or, at the very least: you could say that in <em>this</em> neural net, unit
+37 represents Nonna Anna's face, but also that there are completely equivalent
+networks where no one unit does so, and the fact that we got that feature
+represented so simply is just luck-of-the-draw, or rather
+luck-of-the-optimizer-initialization.
+
+<P><strong>Optimization</strong>: One puzzling aspect of neural networks
+is <em>why</em> comparatively simple optimization approaches find pretty good
+weights.  Back-propagation, e.g., is just a (clever!) way of doing the
+book-keeping for gradient descent; we know that gradient descent works poorly
+for general non-convex objective functions; and the objective function for a
+neural network, as a function of its weights, is highly non-convex.  So one
+thought here is that the landscape being searched over isn't as bad as it first
+seems, because there's actually a lot of symmetry.  The partial-identification
+ideas might actually be useful here: confine the search to the subset of
+"canonical" weight matrices, without any loss.
+
+<h4>Ignorance</h4>
+
+<P>None of the above is particularly deep, so I am sure people have much more
+fully-worked-out thoughts about this in the literature, which I need to find
+and absorb.  Shortly after starting to think about this, I chanced across
+Ainsworth, Hayase and Srinivasa (2022), which shows the importance
+of permutation symmetry for realistic neural network training, and contains
+pointers to papers from the 1990s which I need to follow up.  (In particular
+the papers by Hecht-Nielsen and collaborators.)
+
+<P><strong>Update, 24 April 2023</strong>: Since writing the above I have had a
+chance to read Chen et al. (1993), and Kurkova and Kainen (1994).  The former
+considers groups of symmetries composed from exchanging interior nodes, and
+sign flips on weights.  (That is, you could switch the weights on an interior
+node so it outputs \( -1 \times \) what it did before, provided you also
+multiply all the weights on that node by \( -1 \).)  They work out a pretty
+complete theory of this group of discrete symmetries, though they allow some
+narrow room for continuous symmetries that they don't really say much about.
+Kurkova and Kainen claim to give the complete symmetry group, which is built up
+out of node exchanges and a generalization of sign flips which I <em>think</em>
+allows for something more rotation-like.  I need to re-read the latter paper,
+to really understand it, and all of these refer to some work by Sussman which I
+need to track down, or at least record here. (12 July 2023: I now have the paper by Sussman, and some related work by Albertini and Sontag, references below, but I've not read them yet.)  Both papers make the point that
+these symmetries imply large neural networks have immense numbers of copies of
+the optimal weight configuration, which can help explain how learning from
+different starting points converges on networks with nearly-equal behavior.
+
+
+<ul>See also:
+	<li><a href="factor-models.html">Factor Models</a>
+	<li><a href="info-geo.html">Information Geometry</a>
+	<li><a href="neural-nets.html">Neural Networks, Connectionism, etc.</a>
+	<li><a href="partial-identification.html">Partial Identification</a>
+	</ul>
+
+<ul>Recommended:
+	<li>Samuel K. Ainsworth, Jonathan Hayase and Siddhartha Srinivasa, "Git Re-Basin: Merging Models modulo Permutation Symmetries", <a href="http://arxiv.org/abs/2209.04836">arxiv:2209.04836</a>
+	<li>Rachel Carrington, Karthik Bharath, Simon Preston, "Invariance and identifiability issues for word embeddings", <a href="http://arxiv.org/abs/1911.02656">arxiv:1911.02656</a> [Not all of this is about neural networks, strictly speaking...]
+	<li>An Mei Chen, Haw-minn Lu and Robert Hecht-Nielsen, "On the Geometry of Feedforward Neural Network Error Surfaces", <a href="https://doi.org/10.1162/neco.1993.5.6.910"><cite>Neural Computation</cite> <strong>5</strong> (1993): 910--927</a>
+	<li>Tolga Ergen, Mert Pilanci, "Global Optimality Beyond Two Layers: Training Deep ReLU Networks via Convex Programs", <a href="http://arxiv.org/abs/2110.05518">arxiv:2110.05518</a>[See below under Wang et al.]
+	<li>Charles Godfrey, Davis Brown, Tegan Emerson and Henry Kvinge, "On the Symmetries of Deep Learning Models and their Internal Representations", <a href="http://arxiv.org/abs/2205.14258">arxiv:2205.14258</a> [The bit at the end
+of the abstract about interpretation sounds exactly backwards to me (see above),
+but I need to re-think in light of their findings...]
+	<li>Robert Hecht-Nielsen, "On the Algebraic Structure of Feedforward Network Weight Spaces", <a href="https://doi.org/10.1016/B978-0-444-88400-8.50019-4">pp. 129--135 of Rolf Eckmiller (ed.), <cite>Advanced Neural Computers</cite> (1990)</a> [Thanks to reader R.V. for a copy of this paper!]
+	<li>Vera Kurkova and Paul C. Kainen, "Functionally Equivalent Feedforward Neural Networks", <a href="https://doi.org/10.1162/neco.1994.6.3.543"><cite>Neural Computation</cite> <strong>6</strong> (1994): 543--558</a>
+	<li>Yifei Wang, Jonathan Lacotte, Mert Pilanci, "The Hidden Convex Optimization Landscape of Two-Layer ReLU Neural Networks: an Exact Characterization of the Optimal Solutions", <a href="http://arxiv.org/abs/2006.05900">arxiv:2006.05900</a> [While it is not the main focus of this paper, or Ergen and Pilanci (above), an important step in the reduction to a convex problem is first standardizing the neural network by changing weights in ways which leave the behavior unchanged, i.e., implicitly exploiting symmetries of ReLU networks.]
+	</ul>
+
+<ul>To read (with thanks to R.V. for pointers and discussion):
+	<li>Francesca Albertini and Eduardo D. Sontag, "For Neural networks, function determines form", <a href="https://doi.org/10.1016/S0893-6080(09)80007-5"><cite>Neural Networks</cite> <strong>6</strong> (1993): 975--990</a>
+	<li>Marco Antonio Armenta, Pierre-Marc Jodoin, "The Representation Theory of Neural Networks", <a href="http://arxiv.org/abs/2007.12213">arxiv:2007.12213</a>
+	<li>H&eacute;tor J. Sussman, "Uniqueness of the weights for minimal feedforward nets with a given input-output map", <a href="https://doi.org/10.1016/S0893-6080(05)80037-1"><cite>Neural Networks</cite> <strong>5</strong> (1992): 589--594</a>
+	<li>Soledad Villar, David W. Hogg, Weichi Yao, George A. Kevrekidis, Bernhard Sch&ouml;lkopf, "The passive symmetries of machine learning", <a href="http://arxiv.org/abs/2301.13724">arxiv:2301.13724</a>
+	<li>Sumio Watanabe, <cite><a href="https://doi.org/10.1017/CBO9780511800474">Algebraic Geometry and Statistical Learning Theory</a></cite>
+	<li>Bo Zhao, Nima Dehmamy, Robin Walters, Rose Yu, "Symmetry Teleportation for Accelerated Optimization", <a href="http://arxiv.org/abs/2205.10637">arxiv:2205.10637</a>
+	<li>Bo Zhao, Robert M. Gower, Robin Walters, Rose Yu, "Improving Convergence and Generalization Using Parameter Symmetries", <a href="http://arxiv.org/abs/2305.13404">arxiv:2305.13404</a>
+	<li>Bo Zhao, Iordan Ganev, Robin Walters, Rose Yu, Nima Dehmamy, "Symmetries, flat minima, and the conserved quantities of gradient flow", <a href="http://arxiv.org/abs/2210.17216">arxiv:2210.17216</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/symmetries-of-neural-networks.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/symmetries-of-neural-networks.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

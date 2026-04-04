@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>VC Dimension and Evolving Cellular Automata</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>VC Dimension and Evolving Cellular Automata</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>In the <a href="http://www.santafe.edu/projects/evca/">Evolving Cellular
+Automata Project</a> (and related work elsewhere, but it never hurts to plug
+places you used to work), one-dimensional <a
+href="cellular-automata.html">CA</a> rules of fixed radius were evaluated on
+their ability to correctly classify the density of their initial strings ---
+i.e., how often they went to all zeroes when the initial condition was mostly
+zeroes, and to all ones when it was mostly ones.  (The lattice size was always
+odd.)  Every initial condition was statistically independent of every other,
+and all were identically distributed.  A <a href="evol-comp.html">genetic
+algorithm</a> then selected the higher-fitness rules, and introduced variations
+in the hope of finding yet fitter ones.
+
+<P><a href="../reviews/vapnik-nature/">Vapnik</a>-Chervonenkis <a
+href="learning-theory.html">learning theory</a> gives results which say how
+many IID samples are needed to guarantee, at a certain level of confidence,
+that the model which minimizes the in-sample risk comes within a certain
+distance of the actual minimum risk.  The results hold good regardless of the
+actual sample-generating distribution, provided it's IID.  In the case where
+risk is the error rate in binary classification, the bounds are particularly
+simple, and simplified yet further if one has only a finite hypothesis space,
+as is the case for CA rules of fixed radius.  (It might be interesting to try
+to calculate the VC dimension of the whole set of binary 1D CA rules, regarded
+as classifiers, but I'm not feeling ambitious.)
+
+<P><em>Query</em>: How does the rate of improvement of the fittest member of
+the population compare to the rate of improvement of the VC bounds, as a
+function of the number of initial conditions evaluated?  I could see the GA
+being faster, because the VC bounds are distribution-free, and the actual
+distribution of examples might be easier to learn than the hardest
+distribution.  Or the GA could be slower, because evolution really is a very
+messy and redundant process.  Or the GA could start out slower but overtake the
+VC bounds, as the population becomes, in some sense, adapted to the
+distribution of training examples.  And if the GA starts out faster but falls
+behind, well, that'd just be bizarre and really need explanation.  So there's
+an interesting result here no matter what!
+
+<P>If I remember the EvCA code correctly, each member of the population got a
+different, randomly generated set of initial conditions, which might mess with
+the VC results, but it'd only be a small tweak to make all the members of the
+population in a given generation use the same set of initial conditions.
+
+<P>(After conversation with Bill Rand, 2004 or 2005?)
+
+<P><em>Update</em>, 24 March 2010: Xiaojin Zhu et al. ("Human Rademacher
+Complexity",
+in <a href="http://papers.nips.cc/paper/3771-human-rademacher-complexity"><cite>NIPS
+2009)</a> [<a href="http://bactra.org/weblog/926.html">my commentary</a>]) did
+something analogous for actual human subjects, using Rademacher complexity
+rather than shattering coefficients.  Roughly speaking, the Rademacher
+complexity of a set of functions is their expected maximal correlation to pure
+noise sequences of a certain type. It's actually related to VC dimension, but
+easier to estimate, and leads to similar bounds on over-fitting.  Zhu et al.
+found that their human subjects respected the bounds (of course!), but actually
+did rather better than that, though there was some correlation between the
+actual over-fitting and the Rademacher complexity.
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/vc-dim-of-evca.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/vc-dim-of-evca.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

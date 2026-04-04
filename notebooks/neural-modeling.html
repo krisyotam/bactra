@@ -1,0 +1,504 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Neural Modeling and Data Analysis</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Neural Modeling and Data Analysis</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Especially, but not exclusively, modeling of spike trains (which is
+important for neural coding, and overlaps therewith).
+
+<P><em>Things to investigate</em>: How easy would it be to adapt spike-sorting
+algorithms to cluster or classify other kinds of time series?  Easy or not,
+would there be any point?
+
+<P>What's up with all the papers on using Ising models (and their variants) to
+model neural interactions?  Some very respectable people are involved, but just
+saying the words makes me dubious.  What's been done on
+using <a href="graphical-models.html">graphical-model structure learning</a>
+for neural data?
+
+<ul>See also:
+	<li><a href="neural-coding.html">Neural Coding</a>
+	<li><a href="neuro-synch.html">Synchronization in Neural Systems</a>
+	<li><a href="neuroscience.html">Neuroscience</a> in general
+	<li><a href="point-processes.html">Point Processes</a>
+	</ul>
+
+<ul>Recommended, bigger pictures:
+	<li>David Brillinger, "Nerve Cell Spike Train Data Analysis: A
+Progression of Technique," <cite>Journal of the American Statistical
+Association</cite>
+<strong>87</strong> (1992): 260--270
+	<li>Emery N. Brown, Robert E. Kass and Partha P. Mitra, "Multiple
+Neural Spike Train Data Analysis: State-of-the-art and Future
+Challanges", <a href="http://dx.doi.org/10.1038/nn1228"><cite>Nature
+Neuroscience</cite> <strong>7</strong> (2004): 456--461</a>
+[<a href="http://www.stat.cmu.edu/~kass/papers/bkm.pdf">PDF reprint</a> via
+Rob]
+	<li>Chris Eliasmith and Charles Anderson, <cite><a href="../weblog/algae-2006-06.html#neural-engineering">Neural Engineering:
+Computation, Representation, and Dynamics in Neurobiological Systems</a></cite>
+	<li>Robert E. Kass, Valerie Ventura and Emery N. Brown, "Statistical
+Issues in the Analysis of Neuronal
+Data", <cite><a href="http://dx.doi.org/10.1152/jn.00648.2004">Journal of
+Neurophysiology</cite> <strong>94</strong> (2005): 8--25</a>
+[<a href="http://www.stat.cmu.edu/~kass/papers/jnreview.pdf">PDF reprint via
+Rob</a>]
+	<li>Martin A. Lindquist, "The Statistical Analysis of fMRI
+Data", <cite>Statistical Science</cite> <strong>23</strong> (2008):
+439--464, <a href="http://arxiv.org/abs/0906.3662">arxiv:0906.3662</a>
+	<li>Liam Paninski, Jonathan Pillow, and Jeremy Lewi, "Statistical
+models for neural encoding, decoding, and optimal stimulus design", to appear
+in P. Cisek, T. Drew and J. Kalaska (eds.), <cite>Computational Neuroscience:
+Progress in Brain Research</cite>
+[<a href="http://www.stat.columbia.edu/~liam/research/pubs/pbr.pdf">PDF
+preprint</a>]
+	<li>Russell A. Poldrack, Jeanette A. Mumford and Thomas
+E. Nichols, <cite><a href="../weblog/algae-2015-02.html#fmri-handbook">Handbook of Functional MRI Data Analysis</a></cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>A. E. Brockwell, A. L. Rojas and R. E. Kass, "Recursive
+Bayesian Decoding of Motor Cortical Signals by Particle Filtering",
+<a href="http://dx.doi.org/10.1152/jn.00438.2003"><cite>Journal of
+Neurophysiology</cite> <strong>91</strong> (2004): 1899--1907</a> [Very nice,
+especially since they've combining data from multiple experiments.  It is
+a <em>little</em> disappointing that they set up a state-space model, but then
+only use the state to enforce a kind of weak continuity constraint on the
+decoding, rather than trying to capture the actual computations going on.  But
+I should talk to them about that... Appendix A gives a very clear and compact
+explanation of particle filtering.]
+	<li>Emery N. Brown Riccardo Barbieri Val&eacute;rie Ventura, Robert
+E. Kass and Loren M. Frank, "The Time-Rescaling Theorem and Its Applications to
+Neural Spike Train Data Analysis", <cite>Neural
+Computation</cite> <strong>14</strong> (2002): 325--346
+[<a href="http://www.stat.cmu.edu/~vventura/rescaling.pdf">PDF reprint</a>; see also <a href="random-time-changes.html">Random Time Changes for Stochastic Processes</a>]
+	<li>Sami El Boustani, Alain Destexhe, "Does brain activity stem from high-dimensional chaotic dynamics? Evidence from the human electroencephalogram, cat cerebral cortex and artificial neuronal networks", <a href="http://arxiv.org/abs/0904.4217">arxiv:0904.4217</a>
+	<li>Felipe Gerhard, Robert Haslinger, and Gordon Pipa, "Applying the Multivariate Time-Rescaling Theorem to Neural Population Models", <a href="http://dx.doi.org/"><cite>Neural Computation</cite> <strong>23</strong> (2011): 1452--1483</a>
+	<li>Stephen Jos&eacute; Hanson and Martin Bunzl, <cite><a href="../weblog/algae-2015-01.html#fmri">Foundational Issues in Human Brain Mapping</a></cite>
+	<li>Matthew T. Harrison and Stuart Geman, "A Rate and
+History-Preserving Resampling Algorithm for Neural Spike Trains",
+<a href="http://dx.doi.org/10.1162/neco.2008.03-08-730"><cite>Neural Computation</cite> <strong>21</strong> (2009): 1244--1258</a>
+	<li>Robert Haslinger, Gordon Pipa and Emery Brown,
+"Discrete Time Rescaling Theorem: Determining Goodness of Fit for
+Discrete Time Statistical models of Neural Spiking",
+<a href="http://dx.doi.org/10.1162/NECO_a_00015"><cite>Neural Computation</cite> <strong>22</strong> (2010): 2477--2506</a>
+	<li>Yoshito Hirata, Kevin Judd and Kazuyuki Aihara, "Characterizing
+chaotic response of a squid axon through generating
+partitions", <a
+href="http://dx.doi.org/10.1016/j.physleta.2005.07.081"><cite>Physics Letters
+A</cite> <strong>346</strong> (2005): 141--147</a> [The obvious approach
+to <a href="symbolic-dynamics.html">symbolic dynamics</a> for spike trains
+works.]
+	<li>Shinsuke Koyama and Shiegeru Shinomoto, "Empirical Bayes
+interpretations of random point
+events", <a href="http://dx.doi.org/10.1088/0305-4470/38/29/L04"><cite>Journal
+of Physics A: Mathematical and General</cite>
+<strong>38</strong> (2005): L531--L537</a>
+	<li>Murat Okatan, Matthew A. Wilson and Emery N. Brown,
+"Analyzing Functional Connectivity Using a Network
+Likelihood Model of Ensemble Neural Spiking Activity", <cite>Neural
+Computation</cite> <strong>17</strong> (2005): 1927--1961
+	<li>J. D. Ramsey, S. J. Hanson, C. Hanson, Y. O. Halchenko,
+R. A. Poldrack and C. Glymour, "Six Problems for Causal Inference from
+fMRI", <cite>NeuroImage</cite> <strong>49</strong> (2010): 1545--1558
+[<a href="http://psychology.rutgers.edu/~jose/Six_problems.pdf">PDF</a> via
+Prof. Hanson; thanks to Prof. Glymour for having shared a preprint with me]
+	<li>Sommer and Wichert (eds.), <cite><a href="../weblog/algae-2009-06.html#exploratory">Exploratory Analysis and Data
+Modeling in Functional Neuroimaging</a></cite>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Robert Haslinger, Kristina Lisa Klinkner and CRS, "The
+Computational Structure of Spike
+Trains", <a href="http://dx.doi.org/10.1162/neco.2009.12-07-678"><cite>Neural
+Computation</cite> <strong>22</strong> (2010): 121--157</a>
+= <a href="http://arxiv.org/abs/1001.0036">arxiv:1001.0036</a>
+	</ul>
+
+<ul>Not altogether recommended:
+	<li>F. Gregory Ashby, <cite><a href="http://bactra.org/weblog/algae-2015-05.html#ashby">Statistical Analysis of fMRI Data</a></cite>
+	</ul>
+
+<ul>To read:
+	<li>Asohan Amarasingham, Stuart Geman and Matthew T. Harrison,
+"Ambiguity and nonidentifiability in the statistical analysis of neural
+codes", <a href="http://dx.doi.org/10.1073/pnas.1506400112"><cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>112</strong> (2015):
+6455--6460</a>
+	<li>Shun-ichi Amari, "Conditional Mixture Model for Correlated Neuronal
+Spike
+Trains", <a href="http://dx.doi.org/10.1162/neco.2010.04-08-766"><cite>Neural
+Computation</cite> <strong>22</strong> (2010): 1718--1736</a>
+	<li>Pierre Baldi, "Probabilistic Models of Neuronal Spike Trains," in
+Giles and Gori (eds.), <cite>Adaptive Processing of Sequences and Data
+Structures</cite>
+	<li>Peter beim Graben, J. Douglas Saddy, Matthias Schlesewsky and
+J&uuml;rgen Kurths, "Symbolic Dynamics of Event-Related Brain Potentials,"
+<cite>Physical Review E</cite> <strong>62</strong> (2000): 5518--5541
+	<li>William Bialek, "Thinking about the brain," <a
+href="http://arxiv.org/abs/physics/0205030">physics/0205030</a>
+	<li>Hemant Bokil, Bijan Pesaran, R. A. Andersen and Partha P. Mitra, "A
+framework for detection and classification of events in neural activity", <a
+href="http://arxiv.org/abs/q-bio.NC/0507045">q-bio.NC/0507045</a>
+	<li>Romain Brette and Wulfram Gerstner, "Adaptive Exponential
+Integrate-and-Fire Model as an Effective Description of Neuronal
+Activity", <a href="http://dx.doi.org/10.1152/jn.00686.2005"><cite>Journal of
+Neurophysiology</cite> <strong>94</strong> (2005): 3637--3642</a>
+	<li>R. Brette, M. Rudolph, T. Carnevale, M. Hines, D. Beeman,
+J. M. Bower, M. Diesmann, A. Morrison, P. H. Goodman, F. C. Harris Jr.,
+M. Zirpe, T.  Natschlager, D. Pecevski, B. Ermentrout, M. Djurfeldt,
+A. Lansner, O. Rochel, T. Vieville, E. Muller, A. P. Davison, S. El Boustani,
+and A. Destexhe, "Simulation of networks of spiking neurons: A review of tools
+and strategies", <a
+href="http://arxiv.org/abs/q-bio.NC/0611089">q-bio.NC/0611089</a>
+	<li>A. Brezger, L. Fahrmeir, A. Hennerfeind, "Adaptive Gaussian Markov random fields with applications in human brain mapping", <a href="http://dx.doi.org/10.1111/j.1467-9876.2007.00580.x">Journal of the Royal Statistical Society</cite> C <strong>56</strong>
+(2007): 327--345</a>
+	<li>David Brillinger, "Some statistical methods for random process
+data from seismology and neurophysiology", <cite>Annals of Statistics</cite>
+<strong>16</strong> (1988): 1--54
+	<li>David Cai, Louis Tao and David W. McLaughlin, "An Embedded Network
+Approach for Scale-Up of Fluctuation-Driven Systems with Preservation of Spike
+Information", <a
+href="http://dx.doi.org/10.1073/pnas.0404062101"><cite>Proceedings of the
+National Academy of Sciences</cite> (2004)</a> [<em>Abstract</em>: " address
+computational 'scale-up' issues in modeling large regions of the cortex, many
+coarse-graining procedures have been invoked to obtain effective descriptions
+of neuronal network dynamics. However, because of local averaging in space and
+time, these methods do not contain detailed spike information and, thus, cannot
+be used to investigate, e.g., cortical mechanisms that are encoded through
+detailed spike-timing statistics. To retain high-order statistical information
+of spikes, we develop a hybrid theoretical framework that embeds a subnetwork
+of point neurons within, and fully interacting with, a coarse-grained network
+of dynamical background. We use a newly developed kinetic theory for the
+description of the coarse-grained background, in combination with a Poisson
+spike reconstruction procedure to ensure that our method applies to the
+fluctuation-driven regime as well as to the mean-driven regime. This
+embedded-network approach is verified to be dynamically accurate and
+numerically efficient. As an example, we use this embedded representation to
+construct 'reverse-time correlations' as spiked-triggered averages in a ring
+model of orientation-tuning dynamics." ]
+	<li>Hock Peng Chan and Wei-Liem Loh, "Some theoretical results on
+neural spike train probability
+models", <a href="http://arxiv.org/abs/math.ST/0703829">math.ST/0703829</a>
+	<li>Yonghong Chen, Steven L. Bressler, and Mingzhou Ding, "Frequency
+decomposition of conditional Granger causality and application to multivariate
+neural field potential
+data", <a href="http://arxiv.org/abs/q-bio.NC/0608034">q-bio.NC/0608034</a>
+= <cite>Journal of Neuroscience Methods</cite> <strong>150</strong> (2006):
+228--237</a>
+	<li>Todd P. Coleman and Sridevi S. Sarma, "A Computationally Efficient Method for Nonparametric Modeling of Neural Spiking Activity with Point Processes", <a href="http://dx.doi.org/10.1162/NECO_a_00001-Coleman"><cite>Neural Computation</cite> <strong>22</strong> (2010): 2002--2030</a>
+	<li>Mauro Copelli and Osame Kinouchi, "Intensity Coding in
+Two-Dimensional Excitable Neural Networks", <a
+href="http://arxiv.org/abs/q-bio.NC/0409032">q-bio.NC/0409032</a>
+[Greenberg-Hastings cellular automata as a toy model of visual response!]
+	<li>Luciano da F. Costa and Olaf Sporns, "Hierarchical Features of
+Large-Scale Cortical Connectivity", <a
+href="http://arxiv.org/abs/q-bio.NC/0508007">q-bio.NC/0508007</a>
+	<li>J. Davidsen and H. G. Schuster, "Simple model for 1/f noise,"
+<a href="http://arxiv.org/abs/cond-mat/0201198">cond-mat/0201198</a> [a null
+model]
+	<li>Peter Dayan and Larry Abbott, <cite>Theoretical Neuroscience</cite>
+[<a href="http://play.ccs.brandeis.edu/abbott/book/">website</a>]
+	<li>Matthieu Delescluse and Christophe Pouzat, "Efficient spike-sorting
+of multi-state neurons using inter-spike intervals information", <a
+href="http://arxiv.org/abs/q-bio.QM/0505053">q-bio.QM/0505053</a>
+	<li>Mingzhou Ding, Yonghong Chen and Steve L. Bressler,
+"Granger Causality: Basic Theory and Application to Neuroscience",
+<a href="http://arxiv.org/abs/q-bio.QM/0608035">q-bio.QM/0608035</a> = pp.
+451--474 in B. Schelter, M. Winterhalder, and J. Timmer (eds.), <cite>Handbook
+of Time Series Analysis</cite>
+	<li>Alexander J. Dubbs, Brad A. Seiler and Marcelo O. Magnasco,
+"A Fast <i>L</i><sub><i>p</i></sub> Spike Alignment Metric",
+<a href="http://dx.doi.org/10.1162/NECO_a_00026"><cite>Neural Computation</cite> <strong>22</strong> (2010): 2785--2808</a>
+	<li>Jean-Pierre Eckmann, Ofer Feinerman, Leor Gruendlinger, Elisha Moses, Jordi Soriano, Tsvi Tlusty, "The Physics of Living Neural Networks", <a href="http://arxiv.org/abs/1007.5465">arxiv:1007.5465</a>
+	<li>Victor M. Eguiluz, Dante R. Chialvo, Guillermo A. Cecchi, Marwan
+Baliki and A. Vania Apkarian, "Scale-free brain functional networks",
+<a href="http://dx.doi.org/10.1103/PhysRevLett.94.018102"><citE>Physical Review
+Letters</cite> <strong>94</strong> (2005): 018102</a> = <a
+href="http://arxiv.org/abs/cond-mat/0309092">cond-mat/0309092</a>
+	<li>Seif Eldawlatly, Yang Zhou, Rong Jin
+and Karim G. Oweiss, "On the Use of Dynamic Bayesian Networks in Reconstructing Functional Neuronal Networks from Spike Train Ensembles", <a href="http://dx.doi.org/"><cite>Neural Computation</cite> <strong>22</strong> (2010): 158--189</a>
+	<li>Nicholas Fisher and Arunava Banerjee, "A Novel Kernel for Learning a Neuron Model from Spike Train Data", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0490.pdf">PDF</a>]
+	<li>Michael D. Fox, Abraham Z. Snyder, Justin L. Vincent, Maurizio
+Corbetta, David C. Van Essen and Marcus E. Raichle, "The human brain is
+intrinsically organized into dynamic, anticorrelated functional networks", <a
+href="http://dx.doi.org/10.1073/pnas.0504136102">Proceedings of the National
+Academy of Sciences</cite> <strong>102</strong> (2005): 9673--9678</a>
+	<li>Yun Gao, Ioannis Kontoyiannis, Elie Bienenstock, "From the entropy to the statistical structure of spike trains", <a href="http://arxiv.org/abs/0710.4117">arxiv:0710.4117</a>
+	<li>Wulfram Gerstner, <cite>Spiking Neuron Models</cite>
+	<li>Gail Gilboa, Ronen Chen, and Naama Brenner, "History-Dependent
+Multiple-Time-Scale Dynamics in a Single-Neuron Model", <a
+href="htttp://dx.doi.org/10.1523/JNEUROSCI.0763-05.2005"><cite>Journal of
+Neuroscience</cite> <strong>25</strong> (2005): 6479--6489</a>
+	<li>Paul Glimcher, <cite>Decisions, Uncertainty, and the Brain:
+The Science of Neuroeconomics</cite>
+	<li>Andreas Gr&ouml;nlund, "The difference in directed structure of
+Neural and Transcriptional Regulation Networks", <a
+href="http://arxiv.org/abs/cond-mat/0406268">cond-mat/0406268</a>
+	<li>Richard H. R. Hahnloser, "Stationary transmission distribution of
+random spike trains by dynamical synapses," <cite>Physical Review E</cite>
+<strong>67</strong> (2003) 022901
+	<li>Ronald M. Harris-Warrick, Eve Marder, Allen I. Selverston and
+Maurice Moulins (eds.), <cite><a
+href="http://mitpress.mit.edu/0-262-08214-4">Dynamic Biological Networks: The Stomatogastric
+Nervous System</a></cite>
+	<li>Matthew T. Harrison, Asohan Amarasingham and Wilson Truccolo, "Spatiotemporal Conditional Inference and Hypothesis Tests for Neural Ensemble Spiking Precision", <a href="http://dx.doi.org/10.1162/NECO_a_00681"><cite>Neural Computation</cite> <strong>27</strong> (2015): 104--150</a>
+	<li>H. R. Heekeren, S. Marrett, P. A. Bandettini and L. G. Ungerleider,
+"A general mechanism for perceptual decision-making in the human brain",
+<a
+href="http://dx.doi.org/10.1038/nature02966"><citE>Nature</cite> <strong>431</strong>
+(859--862)</a>
+	<li>Kim L. Hoke, Michael J. Ryan, and Walter Wilczynski, "Social cues
+shift functional connectivity in the hypothalamus", <a
+href="http://dx.doi.org/10.1073/pnas.0502361102"><cite>PNAS</cite> <strong>102</strong>
+(2005): 10712--10717</a>
+	<li>Kazushi Ikeda, "Information Geometry of Interspike Intervals in
+Spiking Neurons", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/12/2719"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 2719--2735</a>
+	<li>Eugene M. Izhikevich, <cite><a href="http://mitpress.mit.edu/0-262-09043-0">Dynamical Systems in Neuroscience: The
+Geometry of Excitability and Bursting</a></cite>
+	<li>Alon Keinan, Ben Sandbank, Claus C. Hilgetag, Isaac Meilijson and
+Eytan Ruppin, "Fair Attribution of Functional Contribution in Artificial and
+Biological Networks", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/9/1887"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1887--1915</a>
+	<li>Alexei A. Koulakov, Dmitry Rinberg and Dmitry N. Tsigankov, "How to
+find decision makers in neural circuits?", <a
+href="http://arxiv.org/abs/q-bio.NC/0401005">q-bio.NC/0401005</a>
+	<li>Christian Kuehn, Martin G. Riedler, "Large Deviations for Nonlocal Stochastic Neural Fields", <a href="http://dx.doi.org/10.1186/2190-8567-4-1"><cite>Journal of Mathematical Neuroscience</cite> <strong>4</strong> (2014): 1--33</a>, <a href="http://arxiv.org/abs/1302.5616">arxiv:1302.5616</a>
+	<li>Danial Lashkari, Ramesh Sridhara and Polina Golland, "Categories and Functional Units: An Infinite Hierarchical Model for Brain Activations" [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0513.pdf">NIPS 2010</a>]
+	<li>Li Zhaoping, Alex Lewis and Silvia Scarpetta, "Mathematical
+Analysis and Simulations of the Neural Circuit for Locomotion in Lamprey", <a
+href="http://arxiv.org/abs/q-bio.NC/0404012">q-bio.NC/0404012</a>
+	<li>Wolfgang Maass and Eduardo D. Sontag, "Neural Systems as Nonlinear
+Filters," <citE>Neural Computation</cite> <strong>12</strong> (2000):
+1743--1772
+	<li>Olivier Marre, Sami El Boustani, Yves Fregnac and Alain
+Destexhe, "Prediction of spatio-temporal patterns of neural activity from pairwise correlations", <a href="http://arxiv.org/abs/0903.0127">arxiv:0903.0127</a>
+= <cite>Physical Review Letters</cite> <strong>102</strong> (2009):
+138101
+	<li>Roy Mukamel, Hagar Gelbard, Amos Arieli, Uri Hasson, Itzhak Fried
+and Rafael Malach, "Coupling Between Neuronal Firing, Field Potentials, and
+fMRI in Human Auditory Cortex", <a
+href="http://dx.doi.org/10.1126/science.1110913"><cite>Science</cite>
+<strong>309</strong> (2005): 951--954</a> ["als in auditory cortex of two
+neurosurgical patients and compared them with the fMRI signals of 11 healthy
+subjects during presentation of an identical movie segment. The predicted fMRI
+signals derived from single units and the measured fMRI signals from auditory
+cortex showed a highly significant correlation (r = 0.75, P < 10^-47). Thus,
+fMRI signals can provide a reliable measure of the firing rate of human
+cortical neurons."]
+	<li>Aatira G. Nedungadi, Govindan Rangarajan, Neeraj Jain and
+Mingzhou Ding, "Analyzing multiple spike trains with nonparametric granger causality", <a href="http://dx.doi.org/10.1007/s10827-008-0126-2"><cite>Journal of Computational
+Neuroscience</cite> <strong>27</strong> (2009): 55--64</a>
+	<li>Murat Okatan, Matthew A. Wilson and Emery N. Brown, "Analyzing
+Functional Connectivity Using a Network Likelihood Model of Ensemble Neural
+Spiking
+Activity", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/9/1927"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 1927--1961</a>
+	<li>Liam Paninski, Jonathan W. Pillow and Eero P. Simoncelli, "Maximum
+Likelihood Estimation of a Stochastic Integrate-and-Fire Neural Encoding
+Model", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/12/2533"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 2533--2561</a>
+	<li>G. Pola, R. S. Petersen, A. Thiele, M. P. Young and S. Panzeri,
+"Data-Robust Tight Lower Bounds to the Information Carried by Spike Times of a
+Neuronal Population", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/9/1962"><cite>Neural
+Computation</cite>
+<strong>17</strong> (2005): 1962--2005</a>
+	<li>R. Quian Quiroga, Z. Nadasdy and Y. Ben-Shaul, "Unsupervised Spike
+Detection and Sorting with Wavelets and Superparamagnetic
+Clustering", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/8/1661"><cite>Neural
+Computation</citE> <strong>16</strong> (2004): 1661--1687</a>
+	<li>Rajesh P. N. Rao (ed.), <cite>Probabilistic Models of the Brain:
+Perception and Neural Function</cite>
+	<li>George N. Reeke and Allan D. Coop, "Estimating the Temporal
+Interval Entropy of Neuronal
+Discharge", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/5/941"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 941--970</a> [From the abstract,
+I'm skeptical.  They're assuming that successive inter-spike intervals are
+all <em>independent</em> samples from a <em>fixed</em> distribution
+of <em>known</em> parametric form, and then using maximum likelihood to
+estimate the parameters, which of course gives them an entropy estimate and
+confidence intervals.  But all of the italicized points seem dubious to me.
+Still, I need to read it.]
+	<li>Hermann Riecke, Alex Roxin, Santiago Madruga and Sara A.  Solla,
+"Multiple attractors, long chaotic transients, and failure in small-world
+networks of excitable
+neurons", <a href="http://dx.doi.org/10.1063/1.2743611"><cite>Chaos</cite>
+<strong>17</strong> (2007): 026110</a>
+	<li>P. A. Robinson, "Propagator theory of brain dynamics", <a
+href="http://dx.doi.org/10.1103/PhysRevE.72.011904"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 011904</a>
+	<li>Yasser Roudi, Joanna Tyrcha and John Hertz, "The Ising Model for Neural Data: Model Quality and Approximate Methods for Extracting Functional Connectivity", <a href="http://arxiv.org/abs/0902.2885">arxiv:0902.2885</a>
+= <cite>Physical Review E</cite> <strong>79</strong> (2009): 051915
+	<li>Naoki Saito, "The Generalized Spike Process, Sparsity, and
+Statistical Independence,"
+<a href="http://arxiv.org/abs/math.PR/0110103">math.PR/0110103</a>
+	<li>P. S. Sastry and K. P. Unnikrishnan, "Conditional probability based
+significance tests for sequential patterns in multi-neuronal spike
+trains", <a href="http://dx.doi.org/10.1162/neco.2009.12-08-928"><cite>Neural Computation</cite> <strong>22</strong> (2010): 1025--1059</a>, <a href="http://arxiv.org/abs/0808.3511">arxiv:0808.3511</a>
+	<li>Silvia Scarpetta, Zhaoping Li and John Hertz, "Hebbian imprinting
+and retrieval in oscillatory neural networks," <a
+href="http://arxiv.org/abs/cond-mat/0111034">cond-mat/0111034</a>
+	<li>Margaret Euphrasia Sereno, <cite>Neural Computation of Pattern
+Motion</cite>
+	<li>Anil K. Seth, Gerald M. Edelman, "Distinguishing Causal
+Interactions in Neural Populations", <a
+href="http://neco.mitpress.org/cgi/content/abstract/19/4/910"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 910--933</a>
+	<li>Xilin Shen, Francois G. Meyer, "Low Dimensional Embedding of fMRI
+datasets", <a href="http://arxiv.org/abs/0709.3121">arxiv:0709.3121</a>
+["embedding optimally preserves the local functional coupling between fMRI time
+series, and provides a low-dimensional coordinate system for detecting
+activated voxels. To compute the embedding, we build a network of functionally
+connected voxels and represent it with a graph. A spectral decomposition of the
+graph probability transition matrix produces a set of eigenvectors that are
+used to define the embedding"]
+	<li>Svetlana V. Shinkareva, Vladimir Gudkov, Jing Wang, "A Network Analysis Approach to fMRI Condition-Specific Functional Connectivity", <a href="http://arxiv.org/abs/1008.0590">arxiv:1008.0590</a>
+	<li>Lavi Shpigelman, Yoram Singer, Rony Paz and Eilon Vaadia,
+"Spikernels: Predicting Arm Movements by Embedding Population Spike Rate
+Patterns in Inner-Product Spaces",
+<a href="http://neco.mitpress.org/cgi/content/abstract/17/3/671"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 671--690</a> ["Inner-product
+operators, often referred to as kernels in statistical learning, define a
+mapping from some input space into a feature space. The focus of this letter is
+the construction of biologically motivated kernels for cortical activities. The
+kernels we derive, termed Spikernels, map spike count sequences into an
+abstract vector space in which we can perform various prediction tasks. We
+discuss in detail the derivation of Spikernels and describe an efficient
+algorithm for computing their value on any two sequences of neural population
+spike counts. We demonstrate the merits of our modeling approach by comparing
+the Spikernel to various standard kernels in the task of predicting hand
+movement velocities from cortical recordings. All of the kernels that we tested
+in our experiments outperform the standard scalar product used in linear
+regression, with the Spikernel consistently achieving the best performance."]
+	<li>Sean L. Simpson, Satoru Hayasaka, Paul J. Laurienti, "Selecting an exponential random graph model for complex brain networks", <a href="http://arxiv.org/abs/1007.3230">arxiv:1007.3230</a>
+	<li>Terence R. Stanford, Stephan Quessy and Barry E. Stein, "Evaluating
+the Operations Underlying Multisensory Integration in the Cat Superior
+Colliculus", <a
+href="http://dx.doi.org/10.1523/JNEUROSCI.5095-04.2005"><cite>Journal of
+Neuroscience</cite> <strong>25</strong> (2005): 6499--6508</a>
+	<li>Wilson Truccolo, John P. Donoghue, "Nonparametric Modeling of
+Neural Point Processes via Stochastic Gradient Boosting Regression", <a
+href="http://neco.mitpress.org/cgi/content/abstract/19/3/672"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 672-705</a>
+	<li>Arjen vanOoyen (ed.), <cite>Modeling Neural Development</cite>
+	<li>J. C. Vasquez, B. Cessac and T. Vi&eacute;ville, "Entropy-based
+parametric estimation of spike train
+statistics", <a href="http://arxiv.org/abs/1003.3157">arxiv:1003.3157</a> [From
+a first glance, here "entropy-based" just
+means <a href="/exponential-families.html">"exponential-family
+distribution"</a>]
+	<li>Val&eacute;rie Ventura, "Testing for and Estimating Latency Effects
+for Poisson and Non-Poisson Spike
+Trains", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/11/2323"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 2323--2349</a>
+	<li>T. Verechtchaguina, L. Schimansky-Geier and I. M. Sokolov, "Spectra
+and waiting-time distributions in firing resonant and non-resonant neurons", <a
+href="http://arxiv.org/abs/q-bio.NC/0401013">q-bio.NC/0401013</a> [Need to see
+whether their ability to determine response properties from interspike-interval
+distributions is limited to FitzHugh-Nagumo neurons, or is more general.]
+	<li>Hugh R. Wilson, <cite>Spikes, Decisions and Actions: The Dynamical
+Foundations of Neuroscience</cite>
+	<li>Tor D. Wager and Tomas E. Nichols, "Optimization of experimental
+design in fMRI: A general framework using a genetic
+algorithm", <cite>Neuroimage</cite> <strong>18</strong> (2003): 293--309
+	<li>Masahiko Yoshioka, "The spike-timing-dependent learning rule to
+encode spatiotemporal patterns in a network of spiking neurons," <a
+href="http://arxiv.org/abs/cond-mat/0110070">cond-mat/0110070</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/neural-modeling.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/neural-modeling.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

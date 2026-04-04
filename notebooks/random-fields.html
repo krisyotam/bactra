@@ -1,0 +1,255 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Random Fields</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Random Fields</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P><a href="stochastic-processes.html">Stochastic processes</a> where the index
+variable is space, or something space-like.  (Formally, one-dimensional space
+works a lot like time; and space-time works a lot like a higher-dimensional
+space, though not always.)  This is of course important for modeling
+<a href="spatial-statistics.html">spatial</a>
+and <a href="spatio-temporal-statistics.html">spatio-temporal</a> data, but
+also <a href="network-data-analysis.html">data on networks</a>,
+and <a href="stat-mech.html">statistical mechanics</a>.
+
+<ul>See also:
+	<li><a href="cellular-automata.html">Cellular Automata</a>;
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	</ul>
+
+
+<ul>Recommended, general:
+	<li>Pierre Br&eacute;maud, <cite>Markov Chains: Gibbs Fields, Monte
+Carlo Simulation, and Queues</cite>
+	<li>Carlo Gaetan and Xavier Guyon, <cite><a href="http://bactra.org/weblog/algae-2011-07.html#gaetan-guyon">Spatial Statistics and Modeling</a></cite>
+	<li>Geoffrey Grimmett, <cite><a href="http://bactra.org/weblog/algae-2015-08.html#grimmett">Probability on Graphs: Random Processes on Graphs and Lattices</a></cite>
+	<li>Xavier Guyon, <cite>Random Fields on a Network</cite>
+	<li>Peter Guttorp, <cite>Stochastic Modeling of Scientific Data</cite>
+	<li>Brian D. Ripley, <cite>Statistical Inference for Spatial
+Processes</cite>
+	<li>Rinaldo B. Schinazi, <cite>Classical and Spatial Stochastic
+Processes</cite>
+	</ul>
+
+
+<ul>Recommended, of more specialized interest:
+	<li>Ole E. Barndorff-Nielsen, Fred Espen Benth and Almut E. D. Veraart, <cite>Ambit Stochastics</cite>
+	<li>J.-R. Chazottes, P. Collet, C. Kuelske and F. Redig, "Deviation
+inequalities via coupling for stochastic processes and random fields", <a
+href="http://arxiv.org/abs/math.PR/0503483">math.PR/0503483</a>
+	<li>J&eacute;r&ocirc;me Dedecker, Paul Doukhan, Gabriel Lang,
+Jos&eacute; Rafael Le&oacute;n R., Sana Louhichi and Cl&eacute;mentine Prieur, <cite>Weak Dependence: With Examples and Applications</cite>
+	<li>David Griffeath, "Introduction to Markov Random Fields", ch. 12 in
+Kemeny, Knapp and Snell, <cite>Denumerable Markov Chains</cite> [One of the
+proofs of the equivalence between the Markov property and having a Gibbs
+distribution, conventionally but misleadingly called the Hammersley-Clifford
+Theorem.  Pollard, below, provides an on-line summary.]
+	<li>Mark Kaiser, "Statistical Dependence in Markov Random Field Models"
+[<a
+href="http://www.stat.iastate.edu/preprint/abstracts/2007-01.pdf">abstract</a>, <a
+href="http://www.stat.iastate.edu/preprint/articles/2007-01.pdf">preprint</a>]	
+	<li>Andee Kaplan, Mark S. Kaiser, Soumendra N. Lahiri, Daniel J. Nordman, "Simulating Markov random fields with a conclique-based Gibbs sampler",
+<a href="http://arxiv.org/abs/1808.04739">arxiv:1808.04739</a> [<a href="ttp://andeekaplan.com/phd-thesis/slides/public.pdf ">Presentation by Dr. Kaplan</a>]
+	<li>David Pollard, "Markov random fields and Gibbs distributions"
+[<a
+href="http://www.stat.yale.edu/~pollard/251.spring04/Handouts/Hammersley-Clifford.pdf">Online
+PDF</a>.  A proof of the theorem linking Markov random fields to Gibbs
+distributions, following the approach of David Griffeath.]
+	<li>Jeffrey E. Steif, "Consistent estimation of joint distributions for sufficiently mixing random fields", <a href="http://doi.org/10.1214/aos/1034276630"><cite>Annals of
+Statistics</cite> <strong>25</strong> (1997): 293--304</a>
+	</ul>
+
+<ul>To read:
+	<li>Jan Ambjorn et al., <cite><a href="http://cambridge.org/052101736x">Quantum Geometry: A Statistical Field
+Theory Approach</a></cite> [I am interested in the stuff about random surfaces.]
+	<li>K. Bahlali, M. Eddahbi and M. Mellouk, "Stability and genericity
+for SPDEs driven by spatially correlated
+noise", <a href="http://arxiv.org/abs/math.PR/0610174">math.PR/0610174</a>
+	<li>Raluca M. Balan, "A strong invariance principle for associated
+random fields", <a
+href="http://dx.doi.org/10%2E1214/009117904000001071"><cite>Annals of
+Probability</cite> <strong>33</strong> (2005): 823--840</a> = <a
+href="http://arxiv.org/abs/math.OR/0503661">math.OR/0503661</a>
+	<li>M. S. Bartlett, "Physical Nearest-Neighbour Models and Non-Linear
+Time Series", <a href="https://doi.org/10.2307/3211892"><citE>Journal of Applied Probability</cite> <strong>8</strong>
+(1971): 222--232</a>
+	<li>Michel Bauer, Denis Bernard, "2D growth processes: SLE and Loewner
+chains", <a href="http://arxiv.org/abs/math-ph/0602049">math-ph/0602049</a>
+	<li>Denis Belomestny, Vladimir Spokoiny, "Concentration inequalities for smooth random fields", <a href="http://arxiv.org/abs/1307.1565">arxiv:1307.1565</a>
+	<li>Anton Bovier, <cite><a href="http://cambridge.org/0521849918">Statistical Mechanics of Disordered
+Systems</a></cite>
+	<li>Alexander Bulinski and Alexey Shashkin, "Strong invariance
+principle for dependent random
+fields", <a href="http://arxiv.org/abs/math.PR/0608237">math.PR/0608237</a>
+	<li>M. Cassandro, A. Galves and E. L&ouml;cherbach, "Partially Observed Markov Random Fields Are Variable Neighborhood Random Fields", <a href="http://dx.doi.org/10.1007/s10955-012-0488-8"><cite>Journal of Statistical Physics</cite>
+<strong>147</strong> (2012): 795--807</a>, <a href="http://arxiv.org/abs/1111.1177">arxiv:1111.1177</a>
+	<li>Ruslan K. Chornei, Hans Daduna, and Pavel S. Knopov
+		<ul>
+		<li>"Controlled
+Markov Fields with Finite State Space on
+Graphs", <a href="http://dx.doi.org/10.1080/15326340500294520"><cite>Stochastic
+Models</cite> <strong>21</strong> (2005): 847--874</a>
+		<li><cite><a href="http://www.springer.com/book/978-0-387-30409-0">Control of Spatially Structured Random Processes and
+Random Fields with Applications</a></cite>
+		</ul>
+	<li>Giuseppe Da Prato, Arnaud Debussche and Luciano Tubaro, "Coupling
+for some partial differential equations driven by white noise", <a
+href="http://arxiv.org/abs/math.AP/0410441">math.AP/0410441</a>
+	<li>Jean-Dominique Deuschel and Andreas Greven (eds.), <cite>Interacting
+Stochastic Systems</cite> [This looks <em>deeply</em> cool]
+	<li>Rick Durrett, <cite><a
+href="http://www.math.cornell.edu/~durrett/survey/survhome.html">Stochastic
+Spatial Models: A Hyper-Tutorial</a></cite>
+	<li>Vlad Elgart and Alex Kamenev, "Rare Events Statistics in
+Reaction--Diffusion Systems", <a
+href="http://arxiv.org/abs/cond-mat/0404241">cond-mat/0404241</a>
+	<li>Mohamed El Machkouri, Dalibor Volny, Wei Biao Wu, 
+"A central limit theorem for stationary random fields", <a href="http://arxiv.org/abs/1109.0838">arxiv:1109.0838</a>
+	<li>H. Follmer, "On entropy and information gain
+in random fields", <cite>Z. Wahrsh. verw. Geb.</cite> <strong>26</strong>
+(1973): 207--217
+	<li>T. Funaki, D. Surgailis and W. A. Woyczynski, "Gibbs-Cox
+Random Fields and Burgers Turbulence", <cite>Annals of Applied
+Probability</cite> <strong>5</strong> (1995): 461--492
+	<li>L. Garcia-Ojalvo and J. Sancho, <cite>Noise in Spatially Extended
+Systems</cite>
+	<li>B. M. Gurevich and A. A. Tempelman, "Markov approximation of
+homogeneous lattice random fields", <a
+href="http://dx.doi.org/10.1007/s00440-004-0383-6"><cite>Probability Theory and
+Related Fields</cite> <strong>131</strong> (2005): 519--527</a>
+	<li>Allan Gut and Ulrich Stadtmuller, "Cesaro Summation for
+Random Fields", <a href="http://dx.doi.org/10.1007/s10959-009-0223-9"><cite>Journal of Theoretical
+Probability</cite> <strong>23</strong> (2010): 715--728</a>
+	  <li>Peter Hall, <cite>Introduction to the Theory of Coverage Processes</cite> [= point process with a random shape attached to each point]
+	<li>Reza Hosseini, "Conditional information and definition of neighbor in categorical random fields", <a href="http://arxiv.org/abs/1101.0255">arxiv:1101.0255</a> ["Who then is my neighbor?" (Not an actual quote from the paper.)]
+	<li>Xiangping Hu, Daniel Simpson, Finn Lindgren, Havard Rue, "Multivariate Gaussian Random Fields Using Systems of Stochastic Partial Differential Equations", <a href="http://arxiv.org/abs/1307.1379">arxiv:1307.1379</a>
+	<li>Niels Jacob and Alexander Potrykus, "Some thoughts on
+multiparameter stochastic
+processes", <a href="http://arxiv.org/abs/math.PR/0607744">math.PR/0607744</a>
+	<li>Wolfgang Karcher, Elena Shmileva, Evgeny Spodarev, "Extrapolation of stable random fields", <a href="http://arxiv.org/abs/1107.1654">arxiv:1107.1654</a>
+	<li>M. Kerscher, "Constructing, characterizing, and simulating
+Gaussian and higher-order point distributions," <a
+href="http://arxiv.org/abs/astro-ph/0102153">astro-ph/0102153</a>
+	<li>Ross Kindermann and J. Laurie Snell, <cite>Markov Random Fields and
+Their Applications</cite> [<a href="http://www.ams.org/online_bks/conm1/">Free
+online</a>!]
+	<li>P. Kotelenez, <cite>Stochastic Space-Time Models and Limit Theorems</cite>
+	<li>Michael A. Kouritzin and Hongwei Long, "Convergence of Markov chain approximations to stochastic reaction-diffusion equations", <a href="http://projecteuclid.org/euclid.aoap/1031863180"><cite>Annals of Applied Probability</cite> <strong>12</strong> (2002): 1039--1070</a>
+	<li>Jean-Francois Le Gall, <cite>Spatial Branching Processes, Random
+Snakes and Partial Differential Equations</cite>
+	<li>Atul Mallik, Michael Woodroofe, "A Central Limit Theorem For Linear Random Fields", <a href="http://arxiv.org/abs/1007.1490">arxiv:1007.1490</a>
+	<li>Jonathan C. Mattingly, "On Recent Progress for the Stochastic
+Navier Stokes Equations", <a
+href="http://arxiv.org/abs/math.PR/0409194">math.PR/0409194</a>
+	<li>A. I. Olemskoi, D. O. Kahrchenko and I. A. Knyaz', "Phase
+transitions induced by noise cross-correlations", <a
+href="http://arxiv.org/abs/cond-mat/0403583">cond-mat/0403583</a>
+	<li>Rupert Paget, "Strong Markov Random Field Model", <cite>IEEE
+Transactions on Pattern Analysis and Machine
+Intelligence</cite> <strong>26</strong> (2004): 408--413
+	<li>Marcelo Pereyra, Nicolas Dobigeon, Hadj Batatia, Jean-Yves Tourneret, "Computing the Cramer-Rao bound of Markov random field parameters: Application to the Ising and the Potts models", <a href="http://arxiv.org/abs/1206.3985">arxiv:1206.3985</a>
+	<li>Liang Qiao, Radek Erban, C. T. Kelley and Ioannis G. Kevrekidis,
+"Spatially Distributed Stochastic Systems: equation-free and equation-assisted
+preconditioned computation", <a
+href="http://arxiv.org/abs/q-bio.QM/0606006">q-bio.QM/0606006</a>
+	<li>Havard Rue and Leonhard Held, <cite>Gaussian Markov
+Random Fields: Theory and Applications</cite>
+	<li>Andre Toom, "Law of Large Numbers for Non-Local
+Functions of Probabilistic Cellular Automata", <a href="http://dx.doi.org/10.1007/s10955-008-9643-7"><cite>Journal of Statistical Physics</cite> <strong>133</strong> (2008): 883--897</a>
+	<li>M. N. M. van Lieshout, "Markovianity in space and time",
+<a href="http://arxiv.org/abs/math.PR/0608242">math.PR/0608242</a>
+	<li>Divyanshu Vats and Jose M. F. Moura, "Telescoping Recursive Representations and Estimation of Gauss-Markov Random Fields", <a href="http://arxiv.org/abs/0907.5397">arxiv:0907.5397</a>
+	<li>Benjamin Yakir, <cite><a href="http://dx.doi.org/10.1002/9781118720608">Extremes in Random Fields: A Theory and its Applications</a></cite>
+	<li>Eunho Yang, Pradeep K. Ravikumar, Genevera I. Allen, Zhandong Liu,
+"Conditional Random Fields via Univariate Exponential Families",
+<a href="http://papers.nips.cc/paper/5154-conditional-random-fields-via-univariate-exponential-families">NIPS 2013</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/random-fields.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/random-fields.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

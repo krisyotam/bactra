@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Computational Statistics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Computational Statistics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>&mdash; I am drawing a somewhat arbitrary terminological divide between
+"<a href="statistical-computing.html">statistical computing</a>", meaning computing environments for statistical data
+analysis, and "computational
+statistics", meaning computational methods of special relevance to
+statistical problems, or tricky or interesting computational problems arising
+from statistical problems.  (One might even call it "numerical methods for
+statistics", except that some of the most relevant algorithms aren't very
+numerical.)  When I teach statistical computing, only part of what I teach
+is actually computational statistics...
+
+
+<ul>See also:
+	<li><a href="bootstrap.html">Bootstrap</a>
+	<li><a href="computation.html">Computation</a>
+	<li><a href="cross-validation.html">Cross-Validation</a>
+	<li><a href="data-mining.html">Data Mining</a>
+	<li><a href="indirect-inference.html">Indirect Inference</a>
+	<li><a href="monte-carlo.html">Monte Carlo</a>
+	<li><a href="optimization.html">Optimization</a>
+	<li><a href="programming.html">Programming</A>
+	<li><a href="simulations.html">Simulations</a>
+	<li><a href="statistical-computing.html">Statistical Computing</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="stochastic-approximation.html">Stochastic Approximation</a>
+	<li><a href="simulation-emulators.html">Statistical Emulators for Simulation Models</a>
+	</ul>
+
+<ul>Recommended, bigger picture:
+	<li>Michael I. Jordan, "On statistics, computation and scalability",
+<a href="http://dx.doi.org/10.3150/12-BEJSP17"><cite>Bernoulli</cite> <strong>19</strong> (2013): 1378--1390</a>
+	<li>John F. Monahan, <citE>Numerical Methods of Statistics</cite>
+	</ul>
+
+<ul>Recommended, very miscellaneous close-ups:
+	<li>Venkat Chandrasekaran and Michael I. Jordan, "Computational and Statistical Tradeoffs via Convex Relaxation", <a href="http://dx.doi.org/10.1073/pnas.1302293110">Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): E1181--E1190</a>, <a href="http://arxiv.org/abs/1211.1073">arxiv:1211.1073</a>
+	<li>Guosheng Yin, Yanyuan Ma, Faming Liang, and Ying Yuan, "Stochastic Generalized Method of Moments", <a href="http://dx.doi.org/10.1198/jcgs.2011.09210"><cite>Journal of
+Computational and Graphical Statistics</cite> forthcoming (2011)</a>
+	</ul>
+
+
+<ul>To read:
+	<li>St&eacute;phanie Allassonniere, Estelle Kuhn, "Convergent Stochastic Expectation Maximization algorithm with efficient sampling in high dimension. Application to deformable template model estimation", <a href="http://arxiv.org/abs/1207.5938">arxiv:1207.5938</a>
+	<li>Johannes Bl&ouml;mer, Kathrin Bujna, Daniel Kuntze,
+"A Theoretical and Experimental Comparison of the EM and SEM Algorithm",
+<a href="http://arxiv.org/abs/1310.5034">arxiv:1310.5034</a>
+	<li>Luc Devroye, <cite><a href="http://cg.scs.carleton.ca/~luc/rnbookindex.html">Non-Uniform Random Variate Generation</a></cite>
+	<li>James E. Gentle, <cite>Elements of Computational
+Statistics</cite>
+	<li>J. E. Gentle, W. H&auml;rdle, Y. Mori (eds.), <cite>Handbook of Computational Statistics</cite>
+	<li>Matt Hoffman, David M. Blei, Chong Wang and John Paisley, "Stochastic Variational Inference", <a href="http://arxiv.org/abs/1206.7051">arxiv:1206.7051</a>
+	<li>Michael Kane, John W. Emerson, Stephen Weston,
+"Scalable Strategies for Computing with Massive Data",
+<a href="http://www.jstatsoft.org/v55/i14"><cite>Journal of Statistical
+Software</cite> <strong>55</strong> (2013): 14</a>
+	<li>Robert Mariano, Til Schuermann and Melyvn J. Weeks
+(eds.), <cite>Simulation-Based Inference in Econometrics: Methods and
+Applications</cite>
+	<li>Norman Matloff, "Software Alchemy: Turning Complex Statistical Computations into Embarrassingly-Parallel Ones", <a href="http://arxiv.org/abs/1409.5827">arxiv:1409.5827</a>
+	<li>National Research Council
+		<ul>
+		<li><cite><a href="http://www.nap.edu/catalog/1910.html">The
+Future of Statistical Software</a></cite>
+		<li><cite><a href="http://books.nap.edu/html/massdata/">Massive
+Data Sets</a></cite>
+		</ul>
+	<li>Jeffrey S. Racine, "A Primer on Regression Splines" [<a href="https://cran.r-project.org/web/packages/crs/vignettes/spline_primer.pdf">PDF preprint</a>]
+	<li>Rajesh Ranganath, Sean Gerrish, David Blei, "Black Box Variational Inference", <a href="http://jmlr.org/proceedings/papers/v33/ranganath14.html">AI Stats 2014</a>
+	<li>Thomas J. Santner, Brian J. Williams and William
+J. Note, <cite>Design and Analysis of Computer Experiments</cite>
+	<li>Sonnenberg et al., "The SHOGUN Machine Learning Toolbox",
+<a href="http://jmlr.csail.mit.edu/papers/v11/sonnenburg10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 1799--1802</a>
+	<li>James C. Spall, <cite>Introduction to Stochastic Search and
+Optimization</cite> [<a href="http://www.jhuapl.edu/ISSO">Book website</a>]
+	<li>Ronald A. Thisted, <cite>Elements of Statistical Computing</cite>
+	<li>Mitchell Watnik, "Early Computational Statistics",
+<a href="http://dx.doi.org/10.1198/jcgs.2011.204b"><cite>Journal of Computational and Graphical
+Statistics</cite> <strong>20</strong> (2011): 811--817</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/computational-statistics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/computational-statistics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

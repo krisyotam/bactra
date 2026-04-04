@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Population Genetics, Evolutionary Genetics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Population Genetics, Evolutionary Genetics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 October 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>(I'm aware the two aren't <em>quite</em> synonyms, but c'mon.)
+
+<P>I'm including things like quasi-species models here, because close enough.
+
+<ul>See also:
+	<li><a href="evolution.html">Evolutionary Biology</a> (in general)
+	<li><a href="evol-comp.html">Evolutionary computation</a>
+	<li><a href="evol-game-theory.html">Evolutionary Game Theory</a>
+	<li><a href="historical-genetics.html">Historical Genetics</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>John H. Gillespie, <cite><a href="http://bactra.org/reviews/gillespie-pop-gen/">Population Genetics: A Concise Guide</a></cite>
+	<li>Josef Hofbauer and Karl Sigmund, <cite>The Theory of Evolution and
+Dynamical Systems: Mathematical Aspects of Selection</cite>
+	<li>John Maynard Smith, <cite>Evolutionary Genetics</cite> [<a
+href="http://dannyreviews.com/h/Evolutionary_Genetics.html">Review by Danny
+Yee</a>]
+	</ul>
+
+<ul>Recommended, big picture, historical interest:
+	<li>R. A. Fisher, <cite>The Genetical Theory of Natural
+Selection</cite>
+	<li>J. B. S. Haldane, <cite><a href="http://bactra.org/reviews/causes-of-evolution/">The Causes of Evolution</a></cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Armen A. Allahverdyan and Chin-Kun Hu, "Replicators in Fine-grained
+Environment: Adaptation and
+Polymorphism", <a href="http://arxiv.org/abs/0905.3297">arxiv:0905.3297</a> [A
+cute use of averaging techniques, though the particular one they employ will I
+think break down if the perturbations to fitness are not strictly periodic.]
+	<li>Carl T. Bergstrom and Michael Lachmann, "The fitness value of
+information", <a
+href="http://arxiv.org/abs/q-bio.PE/0510007">q-bio.PE/0510007</a>
+	<li>R. C. Lewontin, <cite>The Genetic Basis of Evolutionary
+Change</cite>
+	<li>C. M. Newman, J. E. Cohen and C. Kipnis, "Neo-darwinian evolution implies punctuated equilibria", <a href="https://doi.org/10.1038/315400a0"><cite>Nature</cite> <strong>315</strong> (1985): 400--401</a>
+	<li>Martin Nilsson and Nigel Snoad, "Error Thresholds for Quasispecies
+on Dynamic Fitness Landscapes," <cite>Physical Review Letters</cite>
+<strong>84</strong> (2000): 191--194
+	<li>Olivier Rivoire and Stanislas Leibler, "The Value of Information
+for Populations in Varying Environments", <a href="http://arxiv.org/abs/1010.5092">arxiv:1010.5092</a>
+	<li>Nigel Snoad, <cite>Limits to Evolvability in Changing
+Environments</cite> [Ph.D. thesis, Australian National University, 2000]
+	<li>Erik van Nimwegen, <cite>The Statistical Dynamics of Epochal
+Evolution</cite> [Ph.D. thesis, University of Utrecht,
+1999]
+	</ul>
+
+<ul>To read:
+	<li>Stevan J. Arnold, <cite><a href="https://doi.org/10.1093/oso/9780192859389.001.0001">Evolutionary Quantitative Genetics</a></cite> [2023]
+	<li>Ellen Baake and Wilfried Gabriel, "Biological Evolution through
+Mutation, Selection, and Drift: An Introductory Review," <a
+href="http://arxiv.org/abs/cond-mat/9907372">cond-mat/9907372</a>
+	<li>Ellen Baake, Hans-Otto Georgii, "Mutation, selection, and ancestry
+in branching models: a variational
+approach", <a href="http://arxiv.org/abs/q-bio.PE/0611018">q-bio.PE/0611018</a>
+	<li>Carl Boettiger, Jonathan Dushoff and Joshua S. Weitz,
+"Fluctuation Domains in Adaptive Evolution", <cite>Theoretical
+Population Biology</cite> <strong>77</strong> (2010): 6--13, <a href="http://arxiv.org/abs/1004.4233">arxiv:1004.4233</a>
+	<li>R. A. Blythe and A. J. McKane, "Stochastic Models of Evolution in
+Genetics, Ecology and
+Linguistics", <a
+href="http://arxiv.org/abs/cond-mat/0703478">cond-mat/0703478</a>
+	<li>Nicolas Champagnat, R&eacute;gis Ferri&egrave;re, Sylvie
+M&eacute;l&eacute;ar, "Individual-based probabilistic models of adaptive
+evolution and various scaling
+approximations", <a href="http://arxiv.org/abs/math.PR/0510453">math.PR/0510453</a>
+	<li>Nicolas Champagnat and Amaury Lambert, "Evolution of discrete
+populations and the canonical diffusion of adaptive
+dynamics", <a href="http://arxiv.org/abs/math.PR/0601643">math.PR/0601643</a>
+	<li>Freddy Bugge Christiansen, <cite><a href="https://www.jstor.org/stable/j.ctt1287km0">Theories of Population Variation in Genes and Genomes</a></cite>
+	<li>Jens Christian Claussen and Arne Traulsen, "Non-Gaussian
+fluctuations arising from finite populations: Exact results for the
+evolutionary Moran
+process", <a href="http://link.aps.org/abstract/PRE/v71/e025101"><cite>Physical
+Review E</cite> <strong>71</strong> (2005): 025101</a>
+	<li>Elisheva Cohen, David A. Kessler and Herbert Levine, "Recombination
+dramatically speeds up evolution of finite populations", <a
+href="http://arxiv.org/abs/q-bio.PE/0410015">q-bio.PE/0410015</a>
+	<li>Fabio Dercole and Sergio Rinaldi, <cite><a href="http://press.princeton.edu/titles/8703.html">Analysis of Evolutionary Processes: The Adaptive Dynamics Approach and Its Applications</a></citE>
+	<li>Peter Donnelly and Stephen Leslie, "The coalescent and its descendants", <a href="http://arxiv.org/abs/1006.1514">arxiv:1006.1514</a>
+	<li>Rick Durrett and Jason Schweinsberg, "A coalescent model for the
+effect of advantageous mutations on the genealogy of a population", <a
+href="http://arxiv.org/abs/math.PR/0411071">math.PR/0411071</a>
+	<li>Bryan K. Epperson, <cite><a href="https://www.jstor.org/stable/j.ctt7rt2h">Geographical Genetics</a></cite>
+	<li>A. Eriksson, B. Haubold, and B. Mehlig, "Statistics of
+selectively neutral genetic variation," <a
+href="http://arxiv.org/abs/physics/0111205">physics/0111205</a>
+	<li>Wendell H. Fleming and Michel Viot, "Some Measure-Valued Markov Processes in Population Genetics Theory", <cite>Indiana University Mathematics Journal</cite> <strong>28</strong> (1979): 817--843 [<a href="http://www.jstor.org/stable/24892583">JSTOR</a>]
+	<li>Steven A. Frank, "Wright's adaptive landscape versus Fisher's fundamental theorem", <a href="http://arxiv.org/abs/1102.3709">arxiv:1102.3709</a>
+	<li>John H. Gillespie, <cite>The Causes of Molecular Evolution</cite>
+	<li>Dan Graur and William Martin, "Reading the entrails of chickens:
+molecular timescales of evolution and the illusion of precision",
+<cite>Trends in Genetics</cite> <strong>20</strong> (2004): 80--86
+[<a
+href="http://www2.hawaii.edu/~khayes/Journal_Club/Journal_Club04/graurandmartin2004.pdf ">PDF
+reprint</a>]
+	<li>Joachim Hermisson, Oliver Redner, Holger Wagner and Ellen Baake,
+"Mutation-Selection Balance: Ancestry, Load, and Maximum Principle," <a
+href="http://arxiv.org/abs/cond-mat/0202432">cond-mat/0202432</a>
+	<li>Kavita Jain and Joachim Krug, "Evolutionary trajectories in rugged
+fitness landscapes", <a
+href="http://arxiv.org/abs/q-bio.PE/0501028">q-bio.PE/0501028</a> = <a
+href="http://dx.doi.org/10.1088/1742-5468/2005/04/P04008"><cite>Journal of
+Statistical Mechanics: Theory and Experiment</cite> (2005): P04008</a>
+	<li>P. D. Jarvis, J. D. Bashford and J. G. Sumner, "Path integral
+formulation of phylogenetic branching processes", <a
+href="http://arxiv.org/abs/q-bio.PE/0411047">q-bio.PE/0411047</a>
+	<li>Stanislas Leibler and Edo Kussell, "Individual histories and
+selection in heterogeneous
+populations", <a href="http://dx.doi.org/10.1073/pnas.0912538107"><cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>107</strong> (2010):
+13183--13188</a>
+	<li>Mohan Matthen, "Drift and 'Statistically Abstractive
+Explanation'", <a href="http://dx.doi.org/10.1086/648063"><citE>Philosophy of Science</cite>
+<strong>76</strong> (2009): 464--487</a>
+	<li>Mitton, <cite>Selection in Natural Populations</cite>
+	<li>Martin Nilsson, "Optimal Mutation Rates on Static Fitness
+Landscpes", <a
+href="http://arxiv.org/abs/physics/0005018">physics/0005018</a>
+	<li>Karen M. Page and Martin A. Nowak, "Unifying Evolutionary
+Dynamics", <a href="http://dx.doi.org/10.1006/jtbi.2002.3112"><cite>Journal of
+Theoretical Biology</cite> <strong>219</strong> (2002): 93--98</a> [Thanks
+to David Krakauer]
+	<li>Frank J. Poelwijk, Daniel J. Kiviet, Daniel M. Weinreich and Sander J. Tans, "Empirical fitness landscapes reveal accessible evolutionary paths",
+<a
+href="http://dx.doi.org/10.1038/nature05451"><cite>Nature</cite> <strong>445</strong>
+(2007): 383--386</a>
+	<li>William B. Provine
+		<ul>
+		<li><citE>The Origins of Theoretical Population Genetics</cite>
+		<li><cite>Sewall Wright and Evolutionary Biology</cite>
+		</ul>
+	<li>Francois Rousset, <cite><a href="http://press.princeton.edu/TOCs/toc_110811/c7801.html">Genetic Structure and Selection in Subdivided Populations</a></cite>
+	<li>Tor Schoenmeyr and Claus O. Wilke, "Finite genome size can halt
+Muller's ratchet," <a
+href="http://arxiv.org/abs/physics/0109058">physics/0109058</a>
+	<li>Sebastian J. Schreiber, Michel Bena&iuml;m, Kolawol&eacute; A. S. Atchad&eacute;, "Persistence in fluctuating environments", <a href="http://arxiv.org/abs/1005.2580">arxiv:1005.2580</a>
+	<li>Mark Stegeman and Paul Rhode, "Stochastic Darwinian equilibria in
+small and large populations", <a
+href="http://dx.doi.org/10.1016/j.geb.2003.10.005"><cite>Games and Economic
+Behavior</cite> <strong>49</strong> (2004): 171--214</a>
+	<li>Simon Tavar&eacute; "Ancestral Inference in Population Genetics"
+	<li>Arne Traulsen, Jens Christian Claussen, and Christoph Hauert,
+"Coevolutionary Dynamics: From Finite to Infinite Populations",
+<a href="http://dx.doi.org/10.1103/PhysRevLett.95.238701"><cite>Physical Review
+Letters</cite> <strong>95</strong> (2005): 238701</a>
+	<li>Arne Traulsen, Jorge M. Pacheco and Lorens A. Imhof, "Stochasticity
+and evolutionary stability", <a
+href="http://arxiv.org/abs/q-bio.PE/0609021">q-bio.PE/0609021</a>
+= <a href="http://dx.doi.org/10%2E1103/PhysRevE%2E74%2E021905"><citE>Physical
+Review E</cite> <strong>74</strong> (2006): 021905</a>
+	<li>Claus O. Wilke
+		<ul>
+		<li>"Adaptive evolution on neutral networks," <a
+href="http://arxiv.org/abs/physics/0101021">physics/0101021</a>
+		<li>"Selection for Fitness vs. Selection for Robustness in RNA
+Secondary Structure Folding," <a
+href="http://arxiv.org/abs/physics/0103022">physics/0103022</a>
+		</ul>
+	<li>Claus O. Wilke and D. Allan Drummond, "Population genetics of
+translational robustness", <a
+href="http://arxiv.org/abs/q-bio.PE/0509031">q-bio.PE/0509031</a>
+	<li>Claus O. Wilke, Christopher Ronnewinkel and Thomas Martinetz,
+"Dynamic Fitness Landscapes in Molecular Evolution," <a
+href="http://arxiv.org/abs/physics/9912012">physics/9912012</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/population-genetics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/population-genetics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

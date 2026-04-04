@@ -1,0 +1,336 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>The Genealogy of Complexity</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>The Genealogy of Complexity</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:40</i>
+<br><i><a href="faq.html#5.4">First version</a>: 13 May 2021</i>
+
+<hr>
+
+<P>
+
+
+<blockquote>The construction of the universe is certainly very much easier to explain than is that of a plant.  --- Lichtenberg</blockquote>
+
+<blockquote>
+<strong>Pinky</strong>: What are we going to do tonight, Brain?
+<br><strong>Brain</strong>: The same thing we do every night, Pinky --- try to take over the <em>world</em>!
+</blockquote>
+
+<P>This is an outline for a book which I drafted in 2003.  (The notes say they
+began 7 March but I kept working on it for a while that year and perhaps even
+the next.)  This was, naturally, when I was a post-doc at the University of
+Michigan's <a href="https://lsa.umich.edu/cscs">Center for the Study of Complex
+Systems</a> (after being a grad student and post-doc
+at <a href="http://www.santafe.edu/">SFI</a>), and while
+writing <a href="https://arxiv.org/abs/nlin/0307015">"Methods and Techniques of
+Complex Systems Science"</a>.  Since then, while I've mined ideas in it for
+some weblog posts (some of them linked to below), I've basically left it alone
+for 18 years, only to be reminded of it recently.  Because an outline that's
+old enough to vote is not one I am likely to get around to any time soon, I
+thought I might as well toss it out, in case someone else can make any use of
+it.  Beyond adding those links, and correcting some obvious typos, I have made
+absolutely no attempt to bring my old outline up to date.  Looking back, the
+biggest deficiency is that it doesn't give enough attention to the genuinely
+interdisciplinary aspects of the movement, and how that came about.  Also, yes,
+the <a href="complex-networks.html">networks stuff</a> proved to be a success
+story!
+
+<P>I <em>might</em> take up this project at some future point --- stranger
+things have happened --- but no promises.
+
+<P><em>Addendum</em>, 22 December 2021: Since this is getting some up-take
+without context, I should clarify that I am still affiliated with SFI --- I'm
+proud to be on the external faculty! --- and regard it as a most valuable
+institution.  (It's too pretentious a phrase, but I can't do better than
+"spiritual home".)  Also, my Ph.D. is in statistical physics,
+and <a href="http://bactra.org/thesis/">specifically on complex systems</a>,
+and I am not self-hating enough to write that off.  In case it needs saying,
+these aren't the views of any organization I'm affiliated with, but at most my
+own.  (I say "at most" because this is a <em>notebook</em> based on old notes,
+not a polished work I'd stand behind.)
+
+<ul>Recommended:
+	<li>Zach Weinersmith, <a href="http://smbc-comics.com/comic/2012-03-21"><cite>Saturday Morning Breakfast Cereal</cite> 21 March 2012</a> [This
+independently provides a portion of the argument, in cartoon form]
+	</ul>
+
+
+
+
+
+<hr>
+
+<h4>The preamble</h4>
+
+In this book, I try to answer some questions about a curious phenomenon.  At
+the end of the 20th century and the beginning of the 21st, a fairly large
+number of theoretical physicists, primarily trained in statistical mechanics,
+began to work on subjects which had traditionally been regarded as outside the
+domain of physics, generally under the rubric of "complex systems".  The most
+prominent targets of this disciplinary imperialism were evolutionary biology,
+financial markets and other areas of economics, and social networks, but there
+were also expeditions into social psychology, linguistics, information theory,
+neuroscience, immunology and organismal biology.  In all these areas, the
+physicists proposed mathematical models, as one might expect of people
+exhaustively trained in mathematical modeling, but they systematically ignored
+the existing theories and models, in favor of new, simple models of the sort
+which had been familiar in statistical mechanics since the 1920s.  Why did the
+physicists think this was a good idea?  Why did they want to study complex
+systems, instead of the traditional topics of statistical physics?  How were
+they able to make the switch?  And, finally, did it do any good?
+
+<P>Self-exemplification: this is a study in the history and sociology of
+science by somebody with absolutely no credentials in the field, but who is (if
+I say so myself) a highly trained statistical physicist, specializing in
+complex systems, who spent five years as a graduate student and post-doc at the
+Santa Fe Institute, the organizational center of the movement described.
+Clearly, any pretense of disinterested neutrality would be laughable.  But I
+try to be fair.
+
+
+<h4>The outline</h4>
+
+<ol>
+<li>The Road to Santa Fe
+    <ol>
+    <li><a href="http://www.powells.com/partner/35751/biblio/9780201328301">"The Basic Notions of Condensed Matter Physics"</a>
+<br>What people studying statistical physics learned in graduate school, circa
+1970 to the present.
+        <ul>
+        <li>The explicit curriculum: statistical mechanics, many-body
+calculations, fluctuations, perturbation theory, phase transitions, spontaneous
+symmetry breaking, order parameters, fluctuations again.
+        <li>The implicit curriculum: "generative atomism" (in the phrase of
+Paul Humphreys), generative approach to macro-phenomena; crucial role of toy
+models in pedagogy; intellectual arrogance as a part of physics culture;
+inferiority complex of condensed matter with respect to elementary particle
+theory.
+	<li>What these physicists did not learn: <a href="http://bactra.org/weblog/297.html">statistics</a>; and often, modern
+theory of random processes.  (They didn't have to learn statistics because of
+the division of labor within physics: data analysis is done by experimentalists
+or phenomenologists.)
+        </ul>
+    <li>The Renormalization Revolution, circa 1960 to 1980
+	<ul>
+	<li>Renormalization group; history from Kadanoff on, in potted form.
+	<li>Universality.  Ability to extract <em>quantitative</em> predictions from <em>qualitative</em> toy models.
+	<li>Moral: "details don't matter" (as I heard Per Bak put it more than once <em>verbatim</em>)
+	</ul>
+    <li>Nonlinear dynamics
+	<ol>
+	<li><strong><a href="chaos.html">Chaos Theory</a></strong>: Role of this in recruiting younger cohorts to the enterprise.  Qualitative
+dynamics as an end in itself (plus possible methodological justification in
+<a href="state-space-reconstruction.html">reconstruction-up-to-a-diffeomorphism</a> results).  Universality again.
+Physicists reinvent time series analysis.  (Statistical time series analysis
+develops before nonlinear dynamical systems theory, hence couldn't incorporate it.)  The
+break-out to non-physical fields. Real contribution of
+<a href="https://doi.org/10.1103/PhysRevLett.45.712">Santa Cruz</a>: bringing dynamical systems results into contact with experimental
+data.
+	<li><strong>Fractals and <a href="power-laws.html">Power
+Laws</a></strong>: Turbulence and chaos lead to  1/f  noise and power-laws.
+Self-similarity.  Additional interest in power-law fluctuations from phase
+transitions.  <a href="http://www.stat.cmu.edu/~cshalizi/462/lectures/14/14.pdf">Affirming the consequent</a>: thinking that power laws signal
+critical phenomena.  The encounter with Zipf.
+	<li><strong>Pattern Formation</strong>: The actual theory, as opposed to <a href="prigogine.html">Prigogine</a>, etc.  <a href="https://doi.org/10.1103/PhysRevLett.35.927">Swinney and Golub</a>: chaos
+stuff actually works in the lab on pattern formation!  The Turing theory of morphogenesis gets
+taken up.
+	</ol>
+    <li>Computer Power and Human Reason
+	<ul>
+	<li>Simulation becomes <em>cheap</em>.
+        <li>Code-sharing as a way of encouraging others to take up new methods.
+	<li>The parallel to developments in statistics (bootstrap, cross-validation, frequentist nonparametrics, practical Bayesianism with Markov chain Monte Carlo)
+	</ul>
+    <li>Like-Minded Independent Thinkers: Opportunities, Ambitions, and Self-Organizing Interests
+	<ul>
+	<li>Capsule history of Santa Fe, <a href="https://cnls.lanl.gov/">CNLS</a>, other centers.  But why then, and that way?
+	<li>The Malthusian dynamics of academic disciplines: Professors are
+self-reproducing.  Someone who's a faculty member for 30 years, with one
+student at a time for 5 years each, has supervised few dissertations by the
+standards of many departments.  But that professor has also reproduced
+themselves 6 times over in 30 years, for a growth rate of just over 5% per
+year.  Since faculty jobs do not grow at 5% per year (not for long anyway),
+academic disciplines perpetually face the need to (a) export their surplus
+population to industry (where they are neutered and do not themselves
+reproduce), or (b) expand the territory of subject-matter which patrons and/or
+students will pay members of that discipline to work on.
+	<li>The exhaustion of readily solvable and interesting problems in
+conventional statistical mechanics.  The apparent profusion of opportunities in
+other domains.  (Alternate outlet: <em>soft</em> condensed matter; numerically
+more important.  But complex systems are <em>sexier</em>.)  Formation of
+institutions and professional communities of physicists around these themes.
+Public cachet.  (The development of "cultural studies" out of literary
+criticism as a parallel, and nearly simultaneous, example of a discipline
+confident in its methods and running out of traditional topics claiming a
+radically wider scope.)
+	<li>Development of confidence in toy models, and that details don't
+matter.  Feeling that one (a) knows what features are important to get right in
+the model, and which can be tweaked to taste, and (b) which results generalize.
+In large part craft skill here is tradition, and learning how to analogize to
+examples in the tradition.  Backed up, in some cases, by universality or
+genericity results, which however tend to fade into the background for working
+scientists, as opposed to mathematicians.
+	</ul>
+    <li>The Curious Incidents of the Dogs That Did Not Bark in the 1970
+	<ul>
+	<li>Movements which failed to take off <em>among statistical physicists</em>: general
+systems theory, catastrophe theory, Prigogine, Haken and synergetics.
+	</ul>
+    </ol>
+<li> Boltzmanns of Animate Matter: Portraits of Physicists in the Other Sciences
+     <br>In chronological order of departure from physics.
+     <br>Query: should Prigogine be included here?
+	<ol>
+	<li>A. J. Lotka Is Devoured and Transformed by Population Dynamics
+	<li>Bob May Goes Native in Ecology
+	<li>Gene Stanley Invests Himself in the Stock Market Really Being a Polymer
+	<li>Per Bak and the Career of <a href="soc.html">Self-Organized Criticality</a>
+	<li><a href="tsallis.html">Constantino Tsallis and the Career of Non-Extensive Entropy</a>
+		<ul>
+		<li> Notice that Tsallis, even more than Stanley or Bak, is able to pitch his work directly to the community of
+physicists interested in complex systems.
+		</ul>
+	</ol>
+        There's a progression over time, whereby what these scientists do comes more and more to be seen as part of physics, and their writings can be aimed at, and read by, other physicists.  Tsallis can more or less ignore what
+people from other sciences think!
+<li>Simple Models of Complex Systems, 1985--2000
+	<ol>
+	<li>The Evolution of Simple Models of Evolution
+		<ul>
+		<li> <a href="http://arxiv.org/abs/adap-org/9910002">Shalizi and Tozier (1999)</a>
+		<li> The dubious saga of whether or not there <em>are</em> power laws in the fossil record.
+		</ul>
+	<li><a href="http://bactra.org/weblog/517.html">Econophysics</a>
+		<ul>
+		<li>The Hunt for Fat Tails
+		<li>Modeling Markets
+		<li><a href="minority-game.html">Drinking Games</a>
+		</ul>
+	<li>Physicists on Language and Information
+	<li><a href="physical-biology.html">Scaling in the Blood, or, Galileo Was Wrong</a>
+	<li><a href="http://bactra.org/weblog/347.html">Networks</a>
+	<li>Neurons, <a href="neural-coding.html">Real</a> and <a href="neural-nets.html">Fake</a>
+	<li>Miscellanea
+		<ul>
+		<li>Models of war, social influence, ...
+		</ul>
+	</ol>
+<li>Results and Prospects
+	<ol>
+	<li>The State of Complex Systems
+	<li>The Moral of the Story
+		<ul>
+		<li>Success stories: either (a) methods for data analysis, without models (e.g.,
+attractor reconstruction), or (b) applied to things which are toy models, like
+artificial neural networks.  Exceptions (possible): biological scaling and
+networks.  (Is the network stuff really just math which mathematicians didn't
+happen to do?)
+		<li>Physicists are acting as applied mathematicians.  Partly a natural upward drift
+--- applied mathematicians, themselves, drift into pure math, and pure
+mathematicians into logic and category theory (while category theorists, of
+course, map into themselves).
+		<li>There is a legitimate role for scientists specializing in the construction and
+analysis of mathematical models.  People who want to do that are probably
+not best served by first getting a degree in physics, though there doesn't
+seem to be a better discipline yet.  Physics needs to shrink, and modeling
+needs to emerge.
+		</ul>
+	</ol>
+</ol>
+
+<hr>
+
+<ul>To read:
+	<li>Tara H. Abraham, "Nicolas Rashevsky's Mathematical Biophysics",
+<a href="https://doi.org/10.1023/B:HIST.0000038267.09413.0d"><cite>Journal of the History of Biology</cite> <strong>37</strong> (2004): 333--385</a>
+	<li>Harvey J. Graff, <cite><a href="https://www.press.jhu.edu/books/title/11322/undisciplining-knowledge">Undisciplining Knowledge: Interdisciplinarity in the Twentieth Century</a></cite>
+	<li>David A. Lane and Pietro Terna (eds.), <a href="https://www.jstor.org/stable/i23722715">"Complexity and the Organization of Economic Life", special issue (vol. 18, no. 2, 2010) of <cite>History of Economic Ideas</cite></a>
+	<li>Egl&edot; Rindzeviciut&edot;, <a href="https://doi.org/10.7591/9781501706257"><cite>The Power of Systems: How Policy Sciences Opened Up the Cold War World</cite></a<>
+	<li>Fabrizio Li Vigni
+		<ul>"The failed institutionalization of 'complexity science': A focus on the Santa Fe Institute’s legitimization strategy", <a href="https://doi.org/10.1177/0073275320938295"><cite>History of Science</cite> <strong>59</strong> (2021): 344--369</a>
+		<li>"<a href="hayek.html">Hayek</a> at the Santa Fe Institute: Origins, Models, and Organization of the Cradle of Complexity Sciences", <a href="https://doi.org/10.1484/J.CNT.5.131461"><cite>Centaurus</cite> <strong>64</strong> (2022): 443--481</a> [I should give this a fair reading, but the account of my <em>own</em> views, early on, based on mis-reading <a href="http://bactra.org/bulletin/eastern-europe-and-emergence.html">this old piece</a>, does not exactly fill me with confidence]
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/genealogy-of-complexity.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/genealogy-of-complexity.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Change-Point Problems</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Change-Point Problems</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:49</i>
+<br><i><a href="faq.html#5.4">First version</a>: 23 December 2011, major expansion 16 March 2020</i>
+
+<hr>
+
+<P>
+
+
+<P>Suppose you have a <a href="time-series.html">time series</a> which has some
+(stochastic) property you're interested in, say its expected value or its
+variance.  You think this is usually constant, but that if it does change, it
+does so abruptly.  You would like to know if and when it changes, and perhaps
+to localize the time when it did.  You now have a change-point problem.
+
+<P>In an "offline" setting, where you've collected all you're data and want to
+analyze it in retrospect, there are fairly straightforward approaches,
+especially if you are willing to invoke parametric models.  We imagine that
+we've got data \( X_1, X_2, \ldots X_T \equiv X_{1:T} \), and that if there's no
+change point then these follow some known probability distribution \( p(x_{1:T};
+\theta_0) \).  If on the other hand there is a break after time \( t \), then the
+distribution is \( p(x_{1:t};\theta_0) p(x_{t+1:T};\theta_1) \).  (If you really
+want to condition the after-break stuff on the pre-break stuff go ahead.)  The
+Neyman-Pearson lemma tells us
+that <a href="http://bactra.org/weblog/630.html">the optimal test is the
+likelihood ratio test</a>, so we should locate the break-point at \( t \) if the log likelihood ratio
+\[
+\log{\frac{p(x_{1:t};\theta_0) p(x_{t+1:T};\theta_1)}{p(x_{1:T};\theta_0)}}
+\]
+is sufficiently large.  If neither the pre-change nor post-change parameters
+are exactly known, we can often still get good results by substituting in their
+maximum likelihood estimators (or other consistent, efficient estimators), say
+\[
+\log{\frac{p(x_{1:t};\hat{\theta}_0) p(x_{t+1:T};\hat{\theta}_1)}{p(x_{1:T};\tilde{\theta}_0)}}
+\]
+If the basic parametric family has \( d \) continuous parameters, then the
+version with the change point at time \( t \) has \( 2d \) continuous
+parameters, and we'd typically get a \( \chi^2_{2d-d} = \chi^2_{d} \)
+distribution for the distribution of the log likelihood ratio under the null
+hypothesis of no change.  (Notice that the estimate of \( \theta_0 \) should be
+different under the null of no change and the alternative of a change at \( t
+\), so I've given the different estimators different accent marks.)
+
+<P>We usually also don't just care about <em>one</em> particular possible
+change point \( t \), but rather want to consider a range as possibilities.
+This will often be handled by maximizing the likelihood over different possible
+values of \( t \).  Since that's not a continuous parameter, the usual \(
+\chi^2 \) theory doesn't apply.
+
+
+<ul>See also:
+	<li><a href="time-series.html">Time Series</a>
+	<li><a href="non-stationary-forecasting.html">Non-Stationary Forecasting</a>
+	<li><a href="filtering.html">Filtering and State Estimation</a>
+	</ul>
+
+
+<ul>Recommended:
+	<li>Sylvain Arlot and Alain Celisse, "Segmentation of the mean of heteroscedastic data via cross-validation", <cite>Statistics and Computing</cite>
+<strong>21</strong> (2011): 613--632, <a href="http://arxiv.org/abs/0902.3977">arxiv:0902.3977</a> [<a href="http://www.di.ens.fr/~arlot/code/CHPTCV.htm">MATLAB
+code</a>]
+	<li>Emily B. Fox, Erik B. Sudderth, Michael I. Jordan, Alan S. Willsky,
+"A sticky HDP-HMM with application to speaker diarization",
+<cite>Annals of Applied Statistics</cite> <strong>5</strong> (2011): 1020--1056,
+<a href="http://arxiv.org/abs/0905.2592">arxiv:0905.2592</a>
+	<li>Daniil Ryabko and Boris Ryabko, "Testing Statistical Hypotheses
+About Ergodic
+Processes", <a href="http://arxiv.org/abs/0804.0510">arxiv:0804.0510</a>
+[Appears to be the same as their "Nonparametric Statistical Inference for
+Ergodic
+Processes", <a href="http://dx.doi.org/10.1109/TIT.2009.2039169"><cite>IEEE
+Transactions on Information Theory</cite> <strong>56</strong> (2010):
+1430--1435</a>
+	<li>Wenguang Sun, T. Tony Cai, "Large-scale multiple testing under dependence", <a href="http://dx.doi.org/10.1111/j.1467-9868.2008.00694.x"><cite>Journal of the Royal Statistical
+Society</cite> B <strong>71</strong> (2008): 393--424</a>
+	<li>Albert Vexler, "Martingale Type Statistics Applied to Change Point
+Detection", <a href="http://dx.doi.org/10.1080/03610920701713385"><cite>Communications in Statistics - Theory and Methods</cite>
+<strong>37</strong> (2008): 1207--1224</a>
+	</ul>
+
+<ul>Recommended, historical:
+	<li>G. A. Barnard, "Control Charts and Stochastic Processes",
+<cite>Journal of the Royal Statistical Society</cite> B <strong>21</strong> (1959): 239--271</a> [<a href="https://www.jstor.org/stable/2983801">JSTOR</a>]
+	<li>P. J. Harrison and C. F. Stevens, "A Bayesian Approach to Short-term Forecasting", <a href="https://doi.org/10.2307/3008187"><cite>Operational Research Quarterly</cite> <strong>22</strong> (1971): 341-–362</a> [A reasonable approach, based on Kalman smoothing, with a <a href="cybersyn.html">wild application unintended by the authors</a>]
+	<li>E. S. Page, "Continuous Inspection Schemes", <a href="https://doi.org/10.1093/biomet/41.1-2.100"><cite>Biometrika</cite>
+<strong>41</strong> (1954): 100--115</a> [<a href="https://www.jstor.org/stable/2333009">JSTOR</a>.  Origin of the famous "cumulative sum" ("CUSUM") procedure
+for finding breaks.]
+	<li>A. Wald and J. Wolfowitz, "Optimum Character of the Sequential Probability Ratio Test", <a href="https://doi.org/10.1214/aoms/1177730197"><cite>Annals of Mathematical Statistics</cite> <strong>19</strong> (1948): 326--339</a>
+	</ul>
+
+
+
+<ul>To read:
+	<li>Alexander Aue and Lajos Horv&aacute;th, "Structural breaks in time series", <a href="http://dx.doi.org/10.1111/j.1467-9892.2012.00819.x"><cite>Journal of Time Series Analysis</cite> <strong>34</strong> (2013): 1--16</a>
+	<li>Boris Brodsky and Boris Darkhovsky, "Sequential change-point detection for mixing random sequences under composite hypotheses", <a href="http://dx.doi.org/10.1007/s11203-006-9004-6"><cite>Statistical Inference for Stochastic Processes</cite> <strong>11</strong> (2008): 35--54</a>
+	<li>S. Camargo, S. M. Duarte Quieros and C. Anteneodo, "Nonparametric segmentation of nonstationary time series", <a href="http://dx.doi.org/10.1103/PhysRevE.84.046702"><cite>Physical Review E</cite> <strong>84</strong> (2011): 046702</a>
+	<li>Cheng-Der Fuh
+		<ul>
+		<li>"SPRT and CUSUM in hidden Markov models",
+<a href="http://dx.doi.org/10.1214/aos/1056562468"><cite>Annals of Statistics</cite> <strong>31</strong> (2003): 942--977</a>
+		<li>"Asymptotic operating characteristics of an optimal
+change point detection in hidden Markov models", <a
+href="http://dx.doi.org/10%2E1214/009053604000000580"><cite>Annals of
+Statistics</cite> <strong>32</strong> (2004): 2305--2339</a> = <a
+href="http://arxiv.org/abs/math.ST/0503682">math.ST/0503682</a>
+		</ul>
+	<li>Noah D. Gade, Jordan Rodu, "Change Point Detection with Conceptors", <a href="http://arxiv.org/abs/2308.06213">arxiv:2308.06213</a>
+	<li>Samir Ben Hariz, Jonathan J. Wylie, Qiang Zhang, "Optimal rate of convergence for nonparametric change-point estimators for nonstationary sequences", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 1802--1826, <a href="http://arxiv.org/abs/0710.4217">arxiv:0710.4217</a>
+	<li>Heping He and Thomas A. Severini, "Asymptotic properties of maximum likelihood estimators in models with multiple change points", <a href="http://projecteuclid.org/euclid.bj/1281099883"><cite>Bernoulli</cite> <strong>16</strong> (2010): 759--779</a>, <a href="http://arxiv.org/abs/1102.5224">arxiv:1102.5224</a>
+	<li>C. T. Jose, B. Ismail, S. Jayasekhar, "Trend, Growth Rate, and Change Point Analysis: A Data Driven Approach", <a href="http://dx.doi.org/10.1080/03610910701812477"><cite>Communications in Statistics: Simulation and Computation</citE> <strong>37</strong> (2008): 498--506</a>
+	<li>Azadeh Khaleghi, Daniil Ryabko, "Multiple Change-Point Estimation in Stationary Ergodic Time-Series", <a href="http://arxiv.org/abs/1203.1515">arxiv:1203.1515</a>
+	<li>Shiqing Ling, "Testing for change points in time series models and limiting theorems for NED sequences", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 1213--1237, <a href="http://arxiv.org/abs/0708.2369">arxiv:0708.2369</a>
+	<li>George V. Moustakides, "Sequential change detection
+revisited", <a href="http://arxiv.org/abs/0804.0741">arxiv:0804.0741</a>
+= <cite>Annals of Statistics</cite> <strong>36</strong> (2008): 787--807
+	<li>Chun Yip Yau and Richard A. Davis, "Likelihood inference for discriminating between long-memory and change-point models", <a href="http://dx.doi.org/10.1111/j.1467-9892.2012.00797.x"><cite>Journal of Time Series Analysis</cite>
+<strong>33</strong> (2012): 649--664</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/change-points.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/change-points.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

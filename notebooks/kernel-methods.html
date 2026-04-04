@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Kernel Methods in Statistic and Machine Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Kernel Methods in Statistic and Machine Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 27 Feb 2026 12:16</i>
+<br><i><a href="faq.html#5.4">First version</a>: 15 May 2019</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<P>I mean in the sense of kernels used to measure how similar two objects or
+data-points are, rather than things like kernel regression smoothing (Nadaraya-Watson smoothing) or
+density estimation, where the kernel is used to smooth out data.  --- Why we have two distinct sets of methods with the same name is a <a href="http://bactra.org/weblog/two-kinds-of-kernel-methods.html">convoluted story</a> (you should pardon the expression).
+
+
+
+<ul>See also:
+	<li><a href="data-mining.html">Data Mining</a>
+	<li><a href="hilbert-space-for-stats.html">Hilbert Space Methods for Statistics and Probability</a>
+	<li><a href="kernel-factor-models.html">Kernelized Factor Models</a>
+	<li><a href="random-features.html">Random Feature Methods in Statistics and Machine Learning</a> [Originally, a Cool Trick for making kernel methods faster, but of independent interest]
+	<li><a href="regression.html">Regression, especially Nonparametric Regression</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>John Shawe-Taylor and Nello Cristianini, <a href="http://bactra.org/weblog/algae-2014-12.html#kernel-methods"><cite>Kernel Methods for Pattern Analysis</cite></a>
+	</ul>
+
+<ul>Recommended, historical interest:
+	<li>Emanuel Parzen</a> [Discussed <a href="optimal-linear-prediction.html#parzen">elsewhere</a>]
+		<ul>
+		<li>"A New Approach to the Synthesis of Optimal Smoothing and Prediction Systems", <a href="https://doi.org/10.1525/9780520319875-007">pp. 75--108</a> in <a href="https://doi.org/10.1525/9780520319875">Richard Bellman (ed.), <cite>Mathematical Optimization Techniques: Papers presented at the Symposium on Mathematical Optimization Techniques, Santa Monica, California, October 18--20, 1960</cite> (Berkeley: University of California Press, 1963)</a>
+		<li>"An Approach to Time Series Analysis", <cite>The Annals of Mathematical Statistics</cite> <strong>32</strong> (1961): 951--989 [<a href="https://www.jstor.org/stable/2237900">JSTOR</a>]
+		</ul>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li><a href="http://www.stat.cmu.edu/~cshalizi/dm/22/lectures/15/lecture-15.pdf">Lecture 15 for 36-462, Data Mining / Methods of Statistical Learning</a> [I've written other accounts of kernel methods for students over the years, but this is one of the more fleshed out.]
+	</ul>
+
+<ul>To read:
+	<li>Arvind Agarwal, Hal Daume III, "Generative Kernels for Exponential Families", <a href="http://proceedings.mlr.press/v15/agarwal11b.html">AISTATS 2011</a>
+	<li>Arash A. Amini and Zahra S. Razaee, "Concentration of kernel matrices with application to kernel spectral clustering", <a href="https://doi.org/10.1214/20-AOS1967"><cite>Annals of Statistics</cite> <strong>49</strong> (2021): 531--556</a>
+	<li>Marco Cuturi and Kenji Fukumizu, "Multiresolution Kernels", <a
+href="http://arxiv.org/abs/cs.LG/0507033">cs.LG/0507033</a>
+	<li>Kris De Brabanter, Jos De Brabanter, Johan A. K. Suykens and
+Bart De Moor, "Kernel Regression in the Presence of Correlated Errors",
+<a href="http://jmlr.csail.mit.edu/papers/v12/debrabanter11a.html"><cite>Journal of Machine Learning Research</cite> <strong>12</strong> (2011): 1955--1976</a>
+	<li>Michiel Debruyne, Mia Hubert, Johan A.K. Suykens, "Model Selection in Kernel Based Regression using the Influence Function", <a href=""><cite>Journal of Machine Learning Research</cite> <strong>9</strong> (2008): 2377--2400</a>
+	<li>Robert Hable, "Asymptotic Confidence Sets for General Nonparametric Regression and Classification by Regularized Kernel Methods", <a href="http://arxiv.org/abs/1203.4354">arxiv:1203.4354</a>
+	<li>Nancy Heckman, "The theory and application of penalized methods or Reproducing Kernel Hilbert Spaces made easy", <a href="http://arxiv.org/abs/1111.1915">arxiv:1111.1915</a>
+	<li>Thomas Jaki and and R. Webster West, "Maximum Kernel Likelihood Estimation", <a href="https://doi.org/10.1198/106186008X387057"><cite>Journal of Computational and Graphical Statistics</cite> <strong>17</strong> (2008): 976--993</a>
+	<li>Johan A. K. Suykens, Carlos Alzate, and Kristiaan Pelckmans, "Primal and dual model representations in kernel-based learning",
+<a href="http://projecteuclid.org/euclid.ssu/1282746475"><cite>Statistics Surveys</cite> <strong>4</strong> (2010): 148--183</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/kernel-methods.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/kernel-methods.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

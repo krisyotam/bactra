@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Density Estimation on Graphical Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Density Estimation on Graphical Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Suppose I am interested in the joint distribution of some random variables.
+I know <em>a priori</em> that these random variables satisfy certain
+conditional independence relations.  To be concrete, let's say the Oracle shows
+me the relevant <a href="graphical-model.html">graphical model</a> inscribed on
+a golden tablet, but my glasses don't let me read the actual conditional
+distributions.  Suppose I also have access to a source of samples from the
+distribution.  How can I combine the samples and the conditional independencies
+to get an estimate of the distribution?
+
+<P>If I didn't have the graphical model, I could just use my favorite
+<a href="density-estimation.html">non-parametric density estimator</a> to learn
+the underlying joint distribution.  (I am fond of kernel density estimates, but
+to each their own.)  Presumably, in fact, if I ignore the graph and just do a
+density estimate, it will, being consistent, <em>converge</em> on a
+distribution with all the conditional independencies implied by the graph.
+This would in a sense work, but it seems
+<em>wasteful</em>.  By hypothesis, I <em>know</em> some variables are
+independent of others (given third parties); I should be able to use this
+somehow to constrain the density estimates and converge faster.
+
+<P>This seems like such an obvious problem that <em>someone</em> must have
+solved it already, but I haven't been able to find anyone doing so.
+(Corrections on this point would be appreciated.)  Since I don't have the time
+right now to follow it up, what follows is one potential idea.  If you want
+to pursue this, please get in touch.
+
+<P>First of all, posit some reference distribution on the graph.  (Say the
+uniform distribution, in the appropriate sense.)  Further posit that the actual
+joint distribution is absolutely continuous w.r.t. the reference distribution.
+(We'll hope to pick up singular distributions as limits.)  So every
+distribution we'll be concerned with has a density (Radon-Nikodym derivative).
+So long as we're making posits, let's assume that the <em>log</em> density is
+well-behaved.  Now if I take the set of all such measures (not necessarily just
+probability distributions) on the graph, their log-densities form a Hilbert
+space.  If I restrict myself to measures which are faithful to the
+graph, <em>their</em> log-densities form a Hilbert <em>sub</em>-space.  The
+natural estimator which respects the conditional independence constraints is
+then the projection of the samples' empirical distribution on to the faithful
+sub-space.  To make this a bit more implementable, pick your favorite
+orthonormal basis on the faithful subspace.  Then calculate the projection of
+the empirical distribution on to the basis distributions, and obtain the
+estimated density by adding things up and exponentiating.
+
+<P>Of course, in general there are an infinite number of basis vectors, and
+infinitely many non-zero projection coefficients.  So to be really practical
+one would want to truncate the expansion of the projection after a certain
+point (which presumably grows with the sample size).  Bosq and Blanke (below)
+discuss such "adaptive projection estimators" in general terms, and on a first
+examination I can see nothing which forbids applying their methods to the
+present situation.
+
+<P>Like I said, I don't have time to pursue this, but if you (1) are interested
+in doing so, or (2) know of an existing solution, please get in touch.
+
+<ul>Recommended:
+	<li>Denis Bosq and Delphine Blanke, <cite>Inference and Prediction in Large Dimensions</cite>
+	<li>Peter Hall, Jeff Racine and Qi Li, "Cross-Validation and the
+Estimation of Conditional Probability Densities", <cite>Journal of the American
+Statistical Association</cite> <strong>99</strong> (2004): 1015--1026
+[<a href="http://www.ssc.wisc.edu/~bhansen/workshop/QiLi.pdf">PDF</a>]
+	</ul>
+
+<ul>To read:
+	<li>Han Liu, John Lafferty and Larry Wasserman, "Tree
+Density Estimation", <a href="http://arxiv.org/abs/1001.1557">arxiv:1001.1557</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/density-estimation-on-graphs.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/density-estimation-on-graphs.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

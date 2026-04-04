@@ -1,0 +1,871 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Nonequilibrium Statistcal Mechanics and Thermodynamics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Nonequilibrium Statistcal Mechanics and Thermodynamics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:19</i>
+<br><i><a href="faq.html#5.4">First version</a>: 14 December 2002</i>
+
+<hr>
+
+<P>
+
+
+
+
+<P>In equilibrium, we can use functions of states --- free energies,
+thermodynamic potentials --- to determine the most probable state.  In fact, we
+can even determine the probability of arbitrary states.  Out of equilibrium, it
+would seem that the natural generalization would be to use a functional of a
+sequence of states, of a trajectory, to determine the probability of
+trajectories.  In the case of small, linear deviations from equilibrium, the
+Onsager-Machlup (or Onsager-Rayleigh) "action" gives us such a functional of
+trajectories.  What works far from equilibrium?  In equilibrium, one can link
+the thermodynamic potentials to functions which specify the rate of decay
+of <a href="large-deviations.html">large deviations</a>, and this is still true
+out of equilibrium (see, e.g., Touchette's great review paper), but this is
+more of a mathematical result than a "physical" one.
+
+<P>Here's an argument for the ubiquity of effective actions.  Markov processes
+have Gibbs distributions over sequences of states, and Gibbs distributions,
+just by definition, arise from an effective action.  (*)  Many nonequilibrium
+systems can be described by Markov processes (say, deterministic trajectory
+plus noise).  But I'd go further and argue that <em>every</em> nonequilbrium
+system can be represented as a Markov process --- that if you haven't found
+one, you're not looking hard enough.  (That argument's in
+a <a href="http://arxiv.org/abs/cond-mat/0303625/">separate paper</a>.)  So it
+should <em>always</em> be possible to find an effective action.  But this
+doesn't establish that there should be a common form for these actions across
+different systems, which is what e.g., Keizer and Woo (separately) claim.
+
+<P>Are there universal criteria for the stability of non-equilibrium steady
+states, or must be actually investigate entire paths?  Landauer argued for the
+latter, convincingly to my mind, but I need to learn more here.
+
+<P>Approach to equilibrium doesn't interest me so much as sustained
+non-equilibrium situations, but like everybody else I suppose they're strongly
+connected.  Fluctuation-dissipation results are accordingly interesting,
+especially ones which do not assume nearness to equilibrium.  The Evans-Searles
+fluctuation theorem, which is well-supported by experiments (see e.g. the Carberry et al. paper) is extremely interesting.
+
+<P>I should try to explain some ideas about the role of smooth dynamical
+systems in the statistical mechanics here, but anyone who's geeky enough to be
+interested really ought to read Ruelle's review article rather than listen to
+me, and, after that, Dorfman's book.
+
+<P><font size="-1">*: Pedantically, a Gibbs distribution over a collection of variables \( X_t \), index by \( \mathcal{T} \), collectively \( X \), will take the form \( \mathbb{P}(X=x) \propto e^{-u(x)} \), and the "potential" \( u(x) = \sum_{A \in 2^{\mathcal{T}}}{u_A(x_A)} \), where \( u_A \) is a function only of the values of the random variables at the indices \( A \).  (Obvious measure-theoretic complications for continuous index sets are obvious.)  The sets \( A \) which actually contribute to the potential are called "cliques".  In the particular case of Markov processes in discrete time, the cliques are pairs of successive indices \( \left\{ t, t+1 \right\} \), so we can think of \( u(x) \) as being basically a discrete-time effective action.  For continuous-time Markov processes, see under <a href="classical-path-integrals.html">Path Integrals and Feynman Diagrams for Classical Stochastic Processes</a>.</font>
+
+<P>See also
+	<li><a href="fluctuation-response.html">Fluctuation-Response Relations</a>
+	<li><a href="stat-mech-foundations.html">Foundations of Statistical Mechanics</a>
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="mori-zwanzig.html">Mori-Zwanzig Formalism</a>
+	<li><a href="classical-path-integrals.html">Path Integrals and Feynman Diagrams for Classical Stochastic Processes</a>
+	<li><a href="pattern-formation.html">Pattern Formation</a>
+	<li><a href="prigogine.html">Ilya Prigogine</a>
+	<li><a href="self-organization.html">Self-organization</a>
+	<li><a href="soc.html">Self-organized Critcality</a>
+	<li><a href="stat-mech.html">Statistical Mechanics</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>S. R. de Groot and P. Mazur, <cite>Non-Equilibrium
+Thermodynamics</cite>
+	<li>J. R. Dorfman, <cite>Introduction to Chaos in Nonequilibrium
+Statistical Mechanics</cite>
+	<li>Dieter Forster, <cite>Hydrodynamic Fluctuations, Broken Symmetry,
+and Correlation Functions</cite> [An excellent book which looks
+<em>horrible.</em> Bless Donald Knuth for delivering us from type-writen
+equations!]
+	<li>Josef Honerkamp, <cite>Stochastic Dynamical Systems</cite>
+	<li>Joel Keizer, <cite>Statistical Thermodynamics of Nonequilibrium
+Processes</cite> [Review: <a href="../reviews/keizer/">Molecular Fluctuations
+for Fun and Profit</a>]
+	<li>David Ruelle, "Smooth Dynamics and New Theoretical Ideas in
+Nonequilibrium Statistical Mechanics," <cite>Journal of Statistical
+Physics</cite> <strong>95</strong> (1999): 393--468 = <a
+href="http://arxiv.org/abs/chao-dyn/9812032">chao-dyn/9812032</a>
+	<li>Geoffrey Sewell, <cite>Quantum Mechanics and Its Emergent
+Macrophysics</cite> [Including nonequilibrium quantum statistical mechanics]
+	<li>Eric Smith, "Large-deviation principles, stochastic effective
+actions, path entropies, and the structure and meaning of thermodynamic
+descriptions", <a href="http://arxiv.org/abs/1102.3938">arxiv:1102.3938</a>
+	<li>Hugo Touchette, "The Large Deviations Approach to Statistical
+Mechanics", <a href="https://doi.org/10.1016/j.physrep.2009.05.002"><cite>Physics Reports</cite> <strong>478</strong> (2009): 1--69</a>, <a href="http://arxiv.org/abs/0804.0327">arxiv:0804.0327</a>
+	</ul>
+
+<ul>Recommended, historical:
+	<li>Mark Kac, <cite>Probability in Physical Sciences and Related
+Topics</cite>
+	<li>Lars Onsager, "Reciprocal relations in irreversible processes",
+<cite>Physical Review</cite>
+<a href="https://doi.org/10.1103/PhysRev.37.405"><strong>37</strong> (1931):
+405--426</a> (part I)
+and <a href="https://doi.org/10.1103/PhysRev.38.2265"><strong>38</strong>
+(1931): 2265--2279</a> (part II)
+	<li>Lars Onsager and S. Machlup, "Fluctuations and Irreversible
+Processes", <a href="https://doi.org/10.1103/PhysRev.91.1505"><cite>Physical Review</cite> <strong>91</strong> (1953):
+1505--1512</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>D. M. Carberry, J. C. Reid, G. M. Wang, E. M. Sevick, Debra
+J. Searles and Denis J. Evans, "Fluctuations and Irreversibility: An
+Experimental Demonstration of a Second-Law-Like Theorem Using a Colloidal
+Particle Held in an Optical Trap", <a
+href="https://doi.org/10.1103/PhysRevLett.92.140601"><cite>Physical Review Letters</cite>
+<strong>92</strong> (2004): 140601</a> [An <em>extremely</em> good paper,
+giving a very nice explanation of the fluctuation theorem of Evans and Searles,
+followed by the neatest imaginable experimental demonstration of its validity.]
+	<li>S. C. Chapman, G. Rowlands and Nick W. Watkins, "The Origin of
+Universal Fluctuations in Correlated Systems: Explicit Calculation for an
+Intermittent Turbulent Cascade," <a
+href="http://arxiv.org/abs/cond-mat/0302624">cond-mat/0302624</a>
+	<li>W. De Roeck, Christian Maes and Karel Netocny, "H-Theorems from
+Autonomous Equations",  <a href="https://doi.org/10.1007/s10955-006-9079-x"><cite>Journal of
+Statistical Physics</cite> <strong>123</strong> (2006): 571--584</a>, <a
+href="http://arxiv.org/abs/cond-mat/0508089">cond-mat/0508089</a>
+["If
+for a Hamiltonian dynamics for many particles, at all times the present
+macrostate determines the future macrostate, then its entropy is non-decreasing
+as a consequence of Liouville's theorem. That observation, made since long, is
+here rigorously analyzed with special care to reconcile the application of
+Liouville's theorem (for a finite number of particles) with the condition of
+autonomous macroscopic evolution (sharp only in the limit of infinite scale
+separation); and to evaluate the presumed necessity of a Markov property for
+the macroscopic evolution."]
+	<li>S. F. Edwards, "New Kinds of Entropy", <a
+href="https://doi.org/10.1023/B:JOSS.0000037233.36686.2f"><cite>Journal of
+Statistical Physics</cite> <strong>116</strong> (2004): 29--42</a> [I need to
+think about how his last kind of entropy is related to Lloyd-Pagels
+thermodynamic depth.]
+	<li>Gregory L. Eyink, "Action principle in nonequilbrium statistical
+dynamics," <a href="https://doi.org/10.1103/PhysRevE.54.3419"><cite>Physical Review E</cite> <strong>54</strong> (1996):
+3419--3435</a>
+	<li>K. H. Fischer and J. A. Hertz, <cite>Spin Glasses</cite>
+	<li>Pierre Gaspard, <a href="https://doi.org/10.1017/CBO9780511628856"><cite>Chaos, Scattering and Statistical
+Mechanics</cite></a>
+	<li>A. Greven, G. Keller and G. Warnecke (eds.), <cite>Entropy</cite>
+	<li>Giovanni Jona-Lasinio, "From fluctuations in hydrodynamics to
+nonequilibrium
+thermodynamics", <a href="http://arxiv.org/abs/1003.4164">arxiv:1003.4164</a>
+	<li>Rolf Landauer, "Motion Out of Noisy
+States," <a href="https://doi.org/10.1007/BF01011555"><cite>Journal of
+Statistical Physics</cite> <strong>53</strong> (1988): 233--248</a> ["The
+relative occupation of competing states of local stability is not determined
+solely by the characteristics of the locally favored states, but depends on the
+noise along the whole path connecting the competing states. This is not new,
+but the sophistication of most modern treatments has obscured the simplicity of
+this central point, and here it is argued for in simple physical terms."]
+	<li>Michael Mackey, <cite>Time's Arrow: The Origin of Thermodynamic
+Behavior</cite>  [This is a very valuable short introduction to the
+<a href="ergodic-markov.html">ergodic theory of Markov operators</a>, which is
+highly relevant to the origins of irreversibility, etc., but I don't think his
+approach works, because he focuses on the <em>relative</em> entropy
+(Kullback-Leibler divergence from the invariant distribution), rather than the
+Boltzmann entropy or even the Gibbs entropy.]
+	<li>Mark Millonas (ed.), <cite>Fluctuations and Order: The New
+Synthesis</cite> [Despite the subtitle, no synthesis is in evidence.  However,
+many of the individual papers are very interesting.]
+	<li>Eric Smith, "Thermodynamic dual structure of linear-dissipative
+driven systems", <a
+href="https://doi.org/10.1103/PhysRevE.72.036130"><cite>Physical
+Review E</cite> <strong>72</strong> (2005): 036130</a>
+	<li>Hyung-June Woo, "Statistics of nonequilibrium trajectories and
+pattern
+selection", <a href="https://doi.org/10.1209/epl/i2003-00274-6"><cite>Europhysics
+Letters</cite> <strong>64</strong> (2003): 627--633</a>
+	<li>R. K. P. Zia, L. B. Shaw, B. Schmittmann and R. J. Astalos,
+"Contrasts Between Equilibrium and Non-Equilibrium Steady States: Computer
+Aided Discoveries in Simple Lattice Gases," <a
+href="http://arxiv.org/abs/cond-mat/9906376">cond-mat/9906376</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS and Cristopher Moore, "What Is a Macrostate?  Subjective
+Measurements and Objective Dynamics", <cite>Foundations of Physics</cite> forthcoming (2025+), <a href="http://arxiv.org/abs/cond-mat/0303625">cond-mat/03003625</a>
+	</ul>
+
+<ul>To read:
+	<li>D. Abreu, U. Seifert, "Thermodynamics of genuine non-equilibrium states under feedback control", <a href="http://arxiv.org/abs/1109.5892">arxiv:1109.5892</a>
+	<li>Anthony Aguirre, Sean M. Carroll, Matthew C. Johnson, "Out of equilibrium: understanding cosmological evolution to lower-entropy states", <a href="http://arxiv.org/abs/1108.0417">arxiv:1108.0417</a>
+	<li>Tameem Albash, Daniel A. Lidar, Milad Marvian, and Paolo Zanardi, "Fluctuation theorems for quantum processes", <a href="https://doi.org/10.1103/PhysRevE.88.032146"><cite>Physical Review E</cite> <strong>88</strong> (2013): 032146</a>
+	<li>D. Andrieux, P. Gaspard, S. Ciliberto, N. Garnier, S. Joubaud, and
+A. Petrosyan, "Entropy Production and Time Asymmetry in Nonequilibrium
+Fluctuations", <a
+href="https://doi.org/10.1103/PhysRevLett.98.150601"><cite>Physical Review
+Letters</cite>
+<strong>98</strong> (2007): 150601</a>
+	<li>Francis J. Alexander and Gregory L. Eyink, "Rayleigh-Ritz
+Calculation of Effective Potential Far from Equilibrium," <cite>Physical Review
+Letters</cite> <strong>78</strong> (1997): 1--4
+	<li>Bidhan Chandra Bag
+		<ul>
+		<li>"Nonequilibrium stochastic processes: Time dependence of
+entropy flux and entropy production," <a
+href="http://arxiv.org/abs/cond-mat/0205500">cond-mat/0205500</a>
+		<li>"Upper bound for the time derivative of entropy for
+nonequilibrium stochastic processes," <a
+href="http://arxiv.org/abs/cond-mat/0201434">cond-mat/0201434</a>
+		<li>BCB, Suman Kumar Banik, and Deb Shankar Ray, "The noise
+properties of stochastic processes and entropy production," <a
+href="http://arxiv.org/abs/cond-mat/0104524">cond-mat/0104524</a>
+		</ul>
+	<li>M. M. Bandi, W. I. Goldburg, J. R. Cressman Jr, "Measurement of
+entropy production rate in compressible
+turbulence", <a href="http://arxiv.org/abs/nlin.CD/0607036">nlin.CD/0607036</a>
+	<li>Julien Barre', Freddy Bouchet, Thierry Dauxois, Stefano Ruffo,
+"Out-of-equilibrium states as statistical equilibria of an effective dynamics,"
+<a href="http://arxiv.org/abs/cond-mat/0204407">cond-mat/0204407</a>
+	<li>Daniel A. Beard and Hong Qian, "Relationship between Thermodynamic
+Driving Force and One-Way Fluxes in Reversible Chemical Reactions", <a
+href="http://arxiv.org/abs/q-bio.SC/0607020">q-bio.SC/0607020</a>
+	<li>Christian Beck
+		<uL>
+		<li>"Superstatistics in hydrodynamic turbulence,"
+<a href="http://arxiv.org/abs/physics/0303061">physics/0303061</a>
+		<li>"Superstatistics: Theory and Applications,"
+<a href="http://arxiv.org/abs/cond-mat/0303288">cond-mat/0303288</a>
+		</ul>
+	<li>Eric Bertin, Kirsten Martens, Olivier Dauchot, and Michel Droz,
+"Intensive thermodynamic parameters in nonequilibrium systems",
+<a href="https://doi.org/10.1103/PhysRevE.75.031120"><cite>Physical Review
+E</cite>
+<strong>75</strong> (2007): 031120</a>
+	<li>Eric Bertin, Olivier Dauchot, Michel Droz, "Definition and
+relevance of nonequilibrium intensive thermodynamic
+parameters", <a href="https://doi.org/10.1103/PhysRevLett.96.120601"><cite>Physical
+Review Letters</cite> <strong>96</strong> (2006):
+120601</a>, <a href="http://arxiv.org/abs/cond-mat/0512116">cond-mat/0512116</a>
+	<li>L. Bertini, A. De Sole, D. Gabrielli, G. Jona-Lasinio and C. Landim
+		<ul>
+		<li>"Current Fluctations in Stochastic Lattice Gases",
+<a href="https://doi.org/10.1103/PhysRevLett.94.030601"><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 030601</a> = <a
+href="http://arxiv.org/abs/cond-mat/0407161">cond-mat/0407161</a>
+		<li>"Towards a Nonequilibrium Thermodynamics: A Self-Contained Macroscopic Description of Driven Diffusive Systems", <a href="https://doi.org/10.1007/s10955-008-9670-4"><cite>Journal of Statistical Physics</cite> <strong>135</strong>
+(2009): 857--872</a>
+		<li> "Lagrangian phase transitions in nonequilibrium thermodynamic systems", <a href="http://arxiv.org/abs/1005.1489">arxiv:1005.1489</a>
+		<li>"Large deviation approach to non equilibrium processes in stochastic lattice gases", <a href="http://arxiv.org/abs/math/0602557">arxiv:math/0602557</a>
+		</ul>
+	<li>Richard A. Blythe, "An introduction to phase transitions in
+stochastic dynamical
+systems", <a href="http://arxiv.org/abs/cond-mat/0511627">cond-mat/0511627</a>
+	<li>Doriano Brogioli, "Marginally Stable Chemical Systems as Precursors
+of
+Life", <a href="https://doi.org/10.1103/PhysRevLett.105.058102"><cite>Physical
+Review Letters</cite>
+<strong>105</strong> (2010): 058102</a>
+	<li>Stephen G. Brush, <cite>The Kind of Motion We Call Heat:
+Statistical Physics and Irreversible Processes</cite>
+	<li>A. A. Budini and M.O. Caceres, "Functional characterization of
+generalized Langevin equations", <a
+href="http://arxiv.org/abs/cond-mat/0402311">cond-mat/0402311</a> [Abstract:
+"We present an exact functional formalism to deal with linear Langevin
+equations with arbitrary memory kernels and driven by any noise structure
+characterized through its characteristic functional. No others hypothesis are
+assumed over the noise, neither the fluctuation dissipation theorem. We found
+that the characteristic functional of the linear process can be expressed in
+terms of noise's functional and the Green function of the deterministic
+(memory-like) dissipative dynamics. This object allow us to get a procedure to
+calculate all the Kolmogorov hierarchy of the non-Markov process. As examples
+we have characterized through the 1-time probability a noise-induced interplay
+between the dissipative dynamics and the structure of different noises.
+Conditions that lead to non-Gaussian statistics and distributions with long
+tails are analyzed. The introduction of arbitrary fluctuations in fractional
+Langevin equations have also been pointed out."]
+	<li>Giovanni Bussi, Alessandro Laio and Michele Parrinello,
+"Equilibrium Free Energies from Nonequilibrium Metadynamics",
+<a href="https://doi.org/10.1103/PhysRevLett.96.090601"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 090601</a>
+	<li>C. Bustamante, J. Liphardt, and F. Ritort, "The Nonequilibrium
+Thermodynamics of Small Systems", <cite>Physics
+Today</cite> <strong>58</strong> (2005): 43--48,
+<a href="http://arxiv.org/abs/cond-mat/0511629">cond-mat/0511629</a>
+	<li>Pasquale Calabrese and Andrea Gambassi, "On the definition of a
+unique effective temperature for non-equilibrium critical systems", <a
+href="http://arxiv.org/abs/cond-mat/0406289">cond-mat/0406289</a>
+	<li>T. Carlsson, L. Sjogren, E. Mamontov, and K. Psiuk-Maksymowicz,
+"Irreducible memory function and slow dynamics in disordered systems",
+<a href="https://doi.org/10.1103/PhysRevE.75.031109"><cite>Physical Review
+E</cite> <strong>75</strong> (2007): 031109</a>
+	<li>M. E. Cates and M. R. Evans (eds.), <cite>Soft and Fragile
+Matter: Nonequilibrium Dynamics, Metastability and Flow</cite>
+	<li>Philippe Chomaz, Francesca Gulminelli and Olivier Juillet,
+"Generalized Gibbs ensembles for time dependent processes", <a
+href="http://arxiv.org/abs/cond-mat/0412475">cond-mat/0412475</a>
+	<li>E. G. D. Cohen, "Properties of nonequilibrium steady states: a path
+integral
+approach", <a href="https://doi.org/10.1088/1742-5468/2008/07/P07014"><cite>Journal
+of Statistical Mechanics</cite> (2008): P07014</a>
+	<li>Leonardo Crochik and Tania Tome, "Entropy production in the
+majority-vote model", <a
+href="https://doi.org/10.1103/PhysRevE.72.057103"><cite>Physical
+Review E</cite> <strong>72</strong> (2005): 057103</a>
+	<li>Daan Crommelin, "Estimation of Space-Dependent Diffusions and Potential Landscapes from Non-equilibrium Data", <a href="https://doi.org/10.1007/s10955-012-0597-4"><cite>Journal of Statistical Physics</cite> <strong>149</strong> (2012): 220--233</a>
+	<li>Gavin E. Crooks, "Measuring Thermodynamic Length",
+<a href="https://doi.org/10.1103/PhysRevLett.99.100602"><cite>Physical Review
+Letters</cite> <strong>99</strong> (2007): 100602</a>,
+<a href="http://arxiv.org/abs/0706.0559">arxiv:0706.0559</a> ["Thermodynamic
+length is a metric distance between equilibrium thermodynamic states. Among
+other interesting properties, this metric asymptotically bounds the dissipation
+induced by a finite time transformation of a thermodynamic system. It is also
+connected to the Jensen-Shannon divergence, Fisher information, and Rao's
+entropy differential metric."]
+	<li>Gregory Bulnes Cuetara, Massimiliano Esposito, Alberto Imparato, "Exact fluctuation theorem without ensemble quantities", <a href="http://arxiv.org/abs/1402.1873">arxiv:1402.1873</a>
+	<li>B. Derrida, "Non equilibrium steady states: fluctuations and large
+deviations of the density and of the
+current", <a href="http://arxiv.org/abs/cond-mat/0703762">cond-mat/0703762</a>
+	<li>B. Derrida, Joel L. Lebowitz and Eugene R. Speer, "Exact Large
+Deviation Functional for the Density Profile in a Stationary Nonequilibrium
+Open System," <a
+href="http://arxiv.org/abs/cond-mat/0105110">cond-mat/0105110</a>
+	<li>Deepak Dhar, "Pico-canonical ensembles: A theoretical description
+of metastable states," <a
+href="http://arxiv.org/abs/cond-mat/0205011">cond-mat/0205011</a>
+<a href="http://arxiv.org/abs/math-ph/0304043">math-ph/0304043</a>
+	<li>Andreas Eibeck and Wolfgang Wagner, "Stochastic Interacting
+Particle Systems and Nonlinear Kinetic
+Equations", <a href="https://doi.org/10.1214/aoap/1060202829"><cite>Annals of
+Applied Probability</cite> <strong>13</strong> (2003): 845--889</a>
+	<li>Vlad Elgart and Alex Kamenev, "Rare Events Statistics in
+Reaction--Diffusion Systems", <a
+href="http://arxiv.org/abs/cond-mat/0404241">cond-mat/0404241</a> [i.e., large
+deviations]
+	<li>Denis J. Evans and Gary Morriss, <a href="http://cambridge.org/9780521857918"><cite>Statistical Mechanics of Nonequilibrium Liquids</cite></a>
+	<li>R. M. L. Evans
+		<ul>
+		<li>"Detailed balance has a counterpart in non-equilibrium
+steady states", <a
+href="http://arxiv.org/abs/cond-mat/0408614">cond-mat/0408614</a>
+		<li>"Rules for transition rates in nonequilibrium steady
+states", <a href="http://arxiv.org/abs/cond-mat/0402527">cond-mat/0402527</a>
+		</ul>
+	<li>Massimo Falcioni, Luigi Palatella, Simone Pigolotti, Lamberto
+Rondoni and Angelo Vulpiani, "Boltzmann entropy and chaos in a large assembly
+of weakly interacting systems", <a
+href="http://arxiv.org/abs/nlin.CD/0507038">nlin.CD/0507038</a>
+	<li>Gregory Falkovich and Alexander Fouxon, "Entropy production away
+from equilibrium", <a
+href="http://arxiv.org/abs/nlin.CD/0312033">nlin.CD/0312033</a> ["we express
+the entropy production via a two-point correlation function... the long-time
+limit gives the sum of the Lyapunov exponents"]
+	<li>Roger Filliger and Max-Olivier Hongler, "Relative entropy and
+efficiency measure for diffusion-mediated transport processes", <a
+href="https://doi.org/10.1088/0305-4470/38/6/005"><cite>Journal of Physics A:
+Mathematical and General</cite> <strong>38</strong> (2005): 1247--1255</a> 
+	<li>&Eacute;tienne Fodor, Robert L. Jack, and Michael E. Cates, "Irreversibility and Biased Ensembles in Active Matter: Insights from Stochastic Thermodynamics", <a href="https://doi.org/10.1146/annurev-conmatphys-031720-032419"><cite>Annaul Review of Condensed Matter Physics</cite> <strong>13</strong> (2022): 215--238</a>
+	<li>&eacute;tienne Fodor, Cesare Nardini, Michael E. Cates, Julien Tailleur, Paolo Visco, and Fr&eacute;d&eacute;ric van Wijland, "How Far from Equilibrium Is Active Matter?", <a href="https://doi.org/10.1103/PhysRevLett.117.038103"><cite>Physical Review Letters</cite> <strong>117</strong> (2016): 038103</a>
+	<li>Silvio Franz, "How glasses explore configuration space,"
+<a href="http://arxiv.org/abs/cond-mat/0212091">cond-mat/0212091</a>
+	<li>Henryk Fuks and Nino Boccara, "Convergence to equilibrium in a
+class of interacting particle systems evolving in discrete time," <a
+href="http://arxiv.org/abs/nlin.CG/0101037">nlin.CG/0101037</a>
+	<li>Giovanni Gallavotti
+		<ul>
+		<li>"Entropy creation in nonequilibrium
+thermodynamics: a review", <a
+href="http://arxiv.org/abs/cond-mat/0312657">cond-mat/0312657</a>
+		<li>"Stationary nonequilibrium statistical
+mechanics", <a
+href="http://arxiv.org/abs/cond-mat/0510027">cond-mat/0510027</a>
+		<li>"Fluctuation relation, fluctuation theorem, thermostats and
+entropy creation in non equilibrium statistical
+Physics", <a href="http://arxiv.org/abs/cond-mat/0612061">cond-mat/0612061</a>
+		</ul>
+	<li>J. Galvao Ramos, Aurea R. Vasconcellos and Roberto Luzzi,
+"Nonlinear Higher-Order Thermo-Hydrodynamics II: Illustrative Examples", <a
+href="http://arxiv.org/abs/cond-mat/0412231">cond-mat/0412231</a>
+	<li>Pierre Gaspard, <a href="https://doi.org/10.1017/9781108563055"><cite>The Statistical Mechanics of Irreversible Phenomena</cite></a>
+	<li>Piotr Garbaczewski
+		<ul>
+		<li>"Information Entropy Balance and Local Momentum
+Conservation Laws in Nonequilibrium Random Dynamics," <a
+href="http://arxiv.org/abs/cond-mat/0301044">cond-mat/0301044</a>
+		<li>"Shannon versus Kullback-Leibler Entropies in
+Nonequilibrium Random Motion", <a
+href="http://arxiv.org/abs/cond-mat/0504115">cond-mat/0504115</a>
+		</ul>
+	<li>Nicolas B. Garnier and Daniel K. Wojcik, "Spatiotemporal Chaos: The
+Microscopic Perspective", <a
+href="https://doi.org/10.1103/PhysRevLett.96.114101"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 114101</a>
+	<li>Pierre Gaspard, "Time-Reversed Dynamical Entropy and
+Irreversibility in Markovian Random Processes", <a
+href="https://doi.org/10.1007/s10955-004-3455-1"><cite>Journal of Statistical
+Physics</cite> <strong>117</strong> (2004): 599--615</a>
+	<li>T. Gilbert, J. R. Dorfman and P. Gaspard, "Entropy Production,
+Fractals, and Relaxation to Equilibrium," <cite>Physical Review Letters</cite>
+<strong>85</strong> (2000): 1606--1609
+	<li>S. Goldstein and J. L. Lebowitz, "On the (Boltzmann) Entropy of
+Nonequilibrium Systems,"
+<a href="http://arxiv.org/abs/cond-mat/0304251">cond-mat/0304251</a>
+	<li>S. Goldsten, J. L. Lebowitz and Y. Sinai, "Remark on the
+(Non)convergence of Ensemble Densities in Dynamical Systems," <a
+href="http://arxiv.org/abs/math-ph/9804016">math-ph/9804016</a>
+	<li>Giacomo Gradenigo, Alessandro Sarracino, Andrea Puglisi, Hugo Touchette, "Fluctuation relations without uniform large deviations", <a href="https://doi.org/10.1088/1751-8113/46/33/335002"><cite>Journal of Physics A</cite> <strong>46</strong> (2013): 335002</a>, <a href="http://arxiv.org/abs/1303.2851">arxiv:1303.2851</a>
+	<li>T. Hanney and R. B. Stinchcombe, "Real-space renormalisation group
+approach to driven diffusive
+systems", <a href="http://arxiv.org/abs/cond-mat/0606515">cond-mat/0606515</a>
+	<li>R. J. Harris, A. R&aacute;kos, G. M. Schuetz, "Breakdown of
+Gallavotti-Cohen symmetry for stochastic
+dynamics", <a href="http://arxiv.org/abs/cond-mat/0512159">cond-mat/0512159</a>
+	<li>Hisao Hayakawa and Michio Otsuki, "Nonequilibrium identities and response theory for dissipative particles", <a href="https://doi.org/10.1103/PhysRevE.88.032117"><cite>Physical Review E</cite> <strong>88</strong> (2013): 032117</a>
+	<li>Kumiko Hayashi and Hiroaki Takagi, "Fluctuation Thoerem applied
+to Dictyostelium discoideum system", <cite>Journal of the Physical
+Society of Japan</cite> <strong>10</strong> (2007): 105001, <a href="http://arxiv.org/abs/0710.0523">arxiv:0710.0523</a>
+	<li>Kumiko Hayashi, Hiroshi Ueno, Ryota  Iino, and Hiroyuki Noji,
+"Fluctuation Theorem Applied to F1-ATPase", <a href="https://doi.org/10.1103/PhysRevLett.104.218103"><cite>Physical
+Review Letters</cite> <strong>104</strong> (2010): 218103</a>
+	<li>Malte Henkel, "Ageing, dynamical scaling and its extensions in
+many-particle systems without detailed
+balance", <a href="http://arxiv.org/abs/cond-mat/0609672">cond-mat/0609672</a>
+	<li>Haye Hinrichsen, "Critical Phenomena in Nonequilibrium Systems,"
+<a href="http://arxiv.org/abs/cond-mat/0001070">cond-mat/0001070</a>
+	<li>Steven Huntsman, "Effective statistical physics of Anosov systems",
+<a href="http://arxiv.org/abs/1009.2127">arxiv:1009.2127</a>
+	<li>Pablo I. Hurtado, Carlos P&eacute;rez-Espigares, Jes&uacute;s J. del Pozo, and Pedro L. Garrido, "Symmetries in fluctuations far from equilibrium",
+<a href="https://doi.org/10.1073/pnas.1013209108"><cite>Proceedings of the National Academy
+of Sciences (USA)</cite> <strong>108</strong> (2011): 7704--7709</a>
+	<li>A. Imparato and L. Peliti
+		<ul>
+		<li>"Work probability distribution in
+systems driven out of equilibrium", <a
+href="http://arxiv.org/abs/cond-mat/0507080">cond-mat/0507080</a>
+		<li>"The distribution function of entropy flow in stochastic systems", <a href="http://arxiv.org/abs/cond-mat/0611078">cond-mat/0611078</a>
+		</ul>
+	<li>Claude Itzykson and Jean-Michel Drouffe, <cite>Statistical Field
+Theory</cite> (2 vols.)
+	<li>M. V. Ivanchenko, O. I. Kanakov, V. D. Shalfeev and S. Flach,
+"Discrete breathers in transient processes and thermal
+equilibrium", <cite>Physica D</cite> <strong>198</strong> (2004): 120--135
+	<li>Dominik Janzing, "On the Entropy Production of Time Series with
+Unidirectional
+Linearity", <a href="https://doi.org/10.1007/s10955-009-9897-8"><cite>Journal
+of Statistical Physics</cite> <strong>138</strong> (2010): 767--779</a> [Open access]
+	<li>Christopher Jarzynski, "Comparison of far-from-equilibrium work
+relations", <a
+href="http://arxiv.org/abs/cond-mat/0612305">cond-mat/0612305</a>
+	<li>Owen Jepps, Denis J. Evans and Debra J. Searles, "The fluctuation
+theorem and Lyapunov weights," <a
+href="http://arxiv.org/abs/cond-mat/0311090">cond-mat/0311090</a>
+	<li>Alex Kamenev, <a href="http://cambridge.org/9780521760829"><cite>Field Theory of Non-Equilibrium Systems</cite></a>
+	<li>Dragi Karevski, "Foundations of Statistical Mechanics: in and out
+of Equilibrium", <a
+href="http://arxiv.org/abs/cond-mat/0509595">cond-mat/0509595</a>
+	<li>Kyogo Kawaguchi and Yohei Nakayama, "Fluctuation theorem for hidden entropy production", <a href="https://doi.org/10.1103/PhysRevE.88.022147"><cite>Physical Review E</cite> <strong>88</strong> (2013): 022147</a>
+	<li>R. Kawai, J. M. R. Parrondo, C. Van den Broeck, "Dissipation: The
+phase-space
+perspective", <a
+href="http://arxiv.org/abs/cond-mat/0701397">cond-mat/0701397</a>
+	<li>Teruhisa S. Komatsu and Naoko Nakagawa, "Expression for the
+Stationary Distribution in Nonequilibrium Steady
+States", <a
+href="https://doi.org/10.1103/PhysRevLett.100.030601"><cite>Physical Review
+Letters</cite> <strong>100</strong> (2008): 030601</a>
+	<li>Teruhisa S. Komatsu, Naoko Nakagawa, Shin-Ichi Sasa and Hal Tasaki,
+"Representation of Nonequilibrium Steady States in Large Mechanical
+Systems", <a href="https://doi.org/10.1007/s10955-009-9678-4"><cite>Journal
+of Statistical Physics</cite> <strong>134</strong> (2009): 401--423</a>
+	<li>Pavel L. Krapivsky, Sidney Redner and Eli Ben-Naim,
+<a href="http://cambridge.org/9780521851039"><cite>A Kinetic View of Statistical Physics</cite></a>
+	<li>Anupam Kundu, "Nonequilibrium fluctuation theorem for systems under discrete and continuous feedback control", <a href="https://doi.org/https://doi.org/10.1103/PhysRevE.86.021107"><cite>Physical Review E</cite> <strong>86</strong> (2012): 021107</a>
+	<li>Jorge Kurchan, "Six out of equilibrium lectures",
+<a href="http://arxiv.org/abs/0901.1271">arxiv:0901.1271</a>
+	<li>Michal Kurzynski, <a
+href="https://doi.org/10.1007/3-540-33654-0"><cite>The Thermodynamic Machinery of Life</cite></a>
+	<li>Hernan Larralde, Francois Leyvraz, and David P. Sanders,
+"Metastability in Markov processes", <a href="https://doi.org/10%2E1088/1742-5468/2006/08/P08013"><cite>Journal
+of Statistical Mechanics</cite> (2006): P08013</a>, <a
+href="http://arxiv.org/abs/cond-mat/0608439">cond-mat/0608439</a>
+	<li>Joel L. Lebowitz, "Boltzmann's Entropy and Large Deviation Lyapunov Functionals for Closed and Open Macroscopic Systems", <a href="http://arxiv.org/abs/1112.1667">arxiv:1112.1667</a>
+	<li>Raphael Lefevere, "On the local space-time structure of
+non-equilibrium steady states", <a
+href="http://arxiv.org/abs/math-ph/0609049">math-ph/0609049</a>
+	<li>Dino Leporini and Roberto Mauri, "Fluctuations of non-conservative systems", <a href="https://doi.org/10.1088/1742-5468/2007/03/P03002">Journal of Statistical Mechanics: Theory and Experiment</cite> <strong>2007</strong>: P03002</a>
+	<li>Francois Leyvraz, Hernan Larralde, and David P. Sanders, "A
+Definition of Metastability for Markov Processes with Detailed
+Balance", <a href="http://arxiv.org/abs/cond-mat/0509754">cond-mat/0509754</a>
+	<li>Katja Lindenberg and Bruce West, <cite>The Nonequilibrium
+Statistical Mechanics of Open and Closed Systems</cite>
+	<li>S. Lubeck, "Universal scaling behavior of non-equilibrium phase
+transitions", <a
+href="http://arxiv.org/abs/cond-mat/0501259">cond-mat/0501259</a> [160 pp.
+review]
+	<li>David Luposchainsky, Andre Cardoso Barato, Haye Hinrichsen, "Strong fluctuation theorem for nonstationary nonequilibrium systems", <a href="https://doi.org/10.1103/PhysRevE.87.042108"><cite>Physical Review E</cite> <strong>87</strong> (2013): 042108</a>, <a href="http://arxiv.org/abs/1302.1013">arxiv:1302.1013</a>
+	<li>James F. Lutsko, "Chapman-Enskog expansion about nonequilibrium
+states: the sheared granular
+fluid", <a href="http://arxiv.org/abs/cond-mat/0510749">cond-mat/0510749</a>
+	<li>Michael C. Mackey and Marta Tyran-Kaminska, "Temporal Behavior of
+the Conditional and Gibbs' Entropies", <a
+href="http://arxiv.org/abs/cond-mat/0509649">cond-mat/0509649</a> [Weirdly,
+what Mackey calls "conditional entropy" is what everyone else calls
+"relative entropy" or "Kullback-Leibler divergence", and not at all what
+everyone else calls "conditional entropy".]
+	<li>Christian Maes
+		<ul>
+		<li>"Entropy Production in Driven Spatially Extended
+Systems," <a href="http://arxiv.org/abs/cond-mat/0101064">cond-mat/0101064</a>
+		<li>"Elements of Nonequilibrium Statistical Mechanics"
+[<a
+href="http://itf.fys.kuleuven.be/~christ/pub/leshouches.pdf">PDF</a>]
+		<li>"Statistical Mechanics of Entropy Production: Gibbsian
+hypothesis and local fluctuations," <a
+href="http://arxiv.org/abs/cond-mat/0106464">cond-mat/0106464</a>
+		</ul>
+	<li>Christian Maes and Karel Netocny
+		<ul>
+		<li>"Time-Reversal and Entropy," <a
+href="http://arxiv.org/abs/cond-mat/0202501">cond-mat/0202501</a>
+		<li>"Canonical structure of dynamical fluctuations in mesoscopic nonequilibrium steady states", <a href="http://arxiv.org/abs/0705.2344">arixv:0705.2344</a>
+		</ul>
+	<li>C. Maes, K. Netocny, B. Shergelashvili, "A selection of
+nonequilibrium
+issues", <a href="http://arxiv.org/abs/math-ph/0701047">math-ph/0701047</a>
+[Lecture notes, 55 pp.]
+	<li>Christian Maes, Karel Netocny, Bram Wynants
+		<ul>
+		<li>"On and beyond entropy
+production: the case of Markov jump
+processes", <a href="http://arxiv.org/abs/0709.4327">arxiv:0709.4327</a>
+		<li>"Dynamical fluctuations for semi-Markov processes", <cite>Journal of Physics A</cite> <strong>42</strong> (2009): 365002, <a href="http://arxiv.org/abs/0905.4897">arxiv:0905.4897</a>
+		<li>"Monotonic Return to Steady Nonequilibrium",
+<a href="https://doi.org/10.1103/PhysRevLett.107.010601"><cite>Physical Review Letters</cite>
+<strong>107</strong> (2011): 010601</a>
+		</ul>
+	<li>Christian Maes, Frank Redig and Michel Verschuere
+		<ul>
+		<li>"From Global to Local Fluctuation Theorems," <a
+href="http://arxiv.org/abs/cond-mat/0106639">cond-mat/0106639</a>
+		<li>"No current without heat," <a
+href="http://arxiv.org/abs/cond-mat/0111281">cond-mat/0111281</a>
+		</ul>
+	<li>Christian Maes, Hal Tasaki, "Second law of thermodynamics for
+macroscopic mechanics coupled to thermodynamic degrees of
+freedom", <a href="http://arxiv.org/abs/cond-mat/0511419">cond-mat/0511419</a>
+	<li>Christian Maes and Maarten H. van Wieren, "Time-Symmetric
+Fluctuations in Nonequilibrium Systems", <a
+href="https://doi.org/10.1103/PhysRevLett.96.240601"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 240601</a>,
+<a href="http://arxiv.org/abs/cond-mat/0601299">cond-mat/0601299</a>
+	<li>Ferenc Mark&uacute;s and Katalin Gamb&aacute;r, "Generalized
+Hamilton-Jacobi equation for simple dissipative processes", <cite>Physical
+Review E</cite> <strong>70</strong> (2004): 016123 [<a
+href="http://link.aps.org/abstract/PRE/v70/e016123">link</a>]
+	<li>Joaquin Marro and Ronald Dickman, <a href="http://cambridge.org/0521480620"><cite>Nonequilibrium Phase
+Transitions in Lattice Models</cite></a>
+	<li>Daniel C. Mattis and M. Larence Glasser, "The Uses of Quantum
+Field Theory in Diffusion-Limited Reactions", <cite>Reviews of Modern Physics</cite> <strong>70</strong> (1998): 979--1001
+	<li>Paul Meakin, <cite>Fractals, Scaling and Growth Far from
+Equilibrium</cite>
+	<li>S. S. Melnyk, O. V. Usatenko, and V. A. Yampol'skii, "Memory
+Functions of the Additive Markov chains: Applications to Complex Dynamic
+Systems", <a href="http://arxiv.org/abs/physics/0412169">physics/0412169</a>
+	<li>Guillaume Michel and Debra J. Searles
+		<ul>
+		<li>"Local Fluctuation Theorem for Large Systems", <a href="https://doi.org/10.1103/PhysRevLett.110.260602"><cite>Physical Review Letters</cite> <strong>110</strong> (2013): 260602</a>
+		<li>"Contribution of the stochastic forces to the fluctuation theorem", <a href="https://doi.org/10.1103/PhysRevE.85.042102"><cite>Physical Review E</cite> <strong>85</strong> (2012): 042102</a>
+		</ul>
+	<li>Emil Mittag and Denis J. Evans, "Time-dependent fluctuation
+theorem," <cite>Physical Review E</cite> <strong>67</strong> (2003): 026113
+	<li>Geza Odor, "Phase transition universality classes of classical,
+nonequilibrium systems," <a
+href="http://arxiv.org/abs/cond-mat/0205644">cond-mat/0205644</a> = <cite>Reviews of Modern Physics</cite> <strong>76</strong> (2004): 663--724
+[145pp. review]
+	<li>Hans Christian Ottinger, "Weakly and Strongly Consistent
+Formulations of Irreversible
+Processes", <a
+href="https://doi.org/10.1103/PhysRevLett.99.130602"><cite>Physical Review
+Letters</cite> <strong>99</strong> (2007): 130602</a>
+	<li>Michele Pavon, "Stochastic control and nonequilibrium thermodynamical systems", <a href="https://doi.org/10.1007/BF01448198"><cite>Applied Mathematics and Optimiztion</cite> <strong>19</strong> (1989): 187--202</a>
+	<li>Agusti Perez-Madrid, "Molecular Theory of Irreversibility",
+<a href="http://arxiv.org/abs/cond-mat/0509491">cond-mat/0509491</a>
+	<li>Hans L. P&eacute;cseli, <a href="http://cambridge.org/9780521655927"><cite>Fluctuations in Physical
+Systems</cite></a>
+	<li>Mark Pollicott and Richard Sharp, "Large Deviations, Fluctuations and Shrinking Intervals", <a href="https://doi.org/10.1007/s00220-008-0725-9"><cite>Communications
+in Mathematical Physics</cite> <strong>290</strong> (2009): 321--334</a>
+	<li>No&euml;lle Pottier, <cite>Nonequilibrium Statistical Physics:
+Linear Irreversible Processes</cite>
+	<li>Hong Qian
+		<ul>
+		<li>"A Gallavotti-Cohen-Type Symmetry in the Steady-state
+Kinetics of Single Enzyme Turnover Reactions", <a
+href="http://arxiv.org/abs/cond-mat/0507659">cond-mat/0507659</a>
+		<li>"Relative Entropy: Free Energy Associated with Equilibrium
+Fluctuations and Nonequilibrium
+Deviations", <a href="http://arxiv.org/abs/math-ph/0007010">math-ph/0007010</a>
+= <a href="https://doi.org/10%2E1103/PhysRevE%2E63%2E042103"><cite>Physical
+Review E</cite> <strong>63</strong> (2001): 042103</a>
+		</ul>
+	<li>Hong Qian and Timothy C. Reluga, "Nonequilibrium Thermodynamics and
+Nonlinear Kinetics in a Cellular Signaling Switch", <a
+href="https://doi.org/10.1103/PhysRevLett.94.028101"><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 028101</a>
+	<li>Saar Rahav and Christopher Jarzynski, "Fluctuation relations and
+coarse-graining", <cite>Journal of Statistical Mechanics</cite> (2007): P09012, <a href="http://arxiv.org/abs/0708.2437">arxiv:0708.2437</a> 
+	<li>Jorgen Rammer, <a href="http://cambridge.org/9780521874991"><cite>Quantum Field Theory of Non-equilibrium
+States</cite></a>
+	<li>J. C. Reid, D. M. Carberry, G. M. Wang, E. M. Sevick, Denis
+J. Evans and Debra J. Searles, "Reversibility in nonequilibrium trajectories of
+an optically trapped particle", <cite>Physical Review
+E</cite> <strong>70</strong> (2004): 016111 [<a
+href="http://link.aps.org/abstract/PRE/v70/e016111">link</a>]
+	<li>Pedro M. Reis, Rohit A. Ingale, Mark D. Shattuck, "Universal
+velocity distributions in an experimental granular
+fluid", <a href="http://arxiv.org/abs/cond-mat/0611024">cond-mat/0611024</a>
+[Measurable departures from the Maxwell-Boltzmann distribution, in accordance
+with theory...]
+	<li>F. Ritort, "Single molecule experiments in biophysics: exploring
+the thermal behavior of nonequilibrium small
+systems", <a href="http://arxiv.org/abs/cond-mat/0509606">cond-mat/0509606</a>
+[Review]
+	<li>Edgar Roldan, Juan M.R. Parrondo, "Estimating dissipation from single stationary trajectories", <a href="http://arxiv.org/abs/1004.2831">arxiv:1004.2831</a>
+	<li>L. Rondoni and E. G. D. Cohen, "Gibbs Entropy and Irreversible
+Thermodynamics," <a
+href="http://arxiv.org/abs/cond-mat/9908367">cond-mat/9908367</a>
+	<li>Lamberto Rondoni, Carlos Mejia-Monasterio, "Fluctuations in
+Nonequilibrium Statistical Mechanics: Models, Mathematical Theory, Physical
+Mechanisms", <a href="http://arxiv.org/abs/0709.1976">arxiv:0709.1976</a>
+	<li>David Ruelle
+		<ul>
+		<li>"Extending the definition of entropy to nonequilibrium
+steady states,"
+<a href="http://arxiv.org/abs/cond-mat/0303156">cond-mat/0303156</a>
+		<li>"Hydrodynamic turbulence as a problem in nonequilibrium statistical mechanics", <a href="https://doi.org//10.1073/pnas.1218747109"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>109</strong> (2012): 20344--20346</a>
+		</ul>
+	<li>Stefano Ruffo, "Equilibrium and nonequilibrium properties of systems with long-range interactions", <cite>European Physical Journal B</cite> <strong>64</strong> (2008): 355--363, <a href="http://arxiv.org/abs/0711/1173">arxiv:0711/1173</a>
+	<li>Himadri S. Samanta and J. K. Bhattacharjee, "Non equilibrium
+statistical physics with fictitious
+time", <a href="http://arxiv.org/abs/cond-mat/0509563">cond-mat/0509563</a>
+	<li>Shin-ichi Sasa
+		<ul>
+		<li>"Physics of Large Deviation", <a href="http://arxiv.org/abs/1204.5584">arxiv:1204.5584</a>
+		<li>"Derivation of Hydrodynamics from the Hamiltonian description of particle systems", <a href="https://doi.org/10.1103/PhysRevLett.112.100602"><cite>Physical Review Letters</cite> <strong>112</strong> (2014): 100602</a>, <a href="http://arxiv.org/abs/1306.4880">arxiv:1306.4880</a>
+		</ul>
+	<li>Shin-ichi Sasa and Teruhisa S. Komats
+		<ul>
+		<li>"Steady state thermodynamics", <a
+href="http://arxiv.org/abs/cond-mat/0411052">cond-mat/0411052</a>
+[82pp. tome]
+		<li>"Thermodynamic Entropy and Excess Information Loss in
+Dynamical Systems with Time-Dependent Hamiltonian," <a
+href="http://arxiv.org/abs/chao-dyn/9807010">chao-dyn/9807010</a>
+		<li>"Thermodynamic Irreversibility from High-Dimensionl
+Hamiltonian Chaos," <a
+href="http://arxiv.org/abs/cond-mat/9911181">cond-mat/9911181</a>
+		</ul>
+	<li>B. Schmittmann and R. K. P. Zia, <cite>Statistical Mechanics of Driven Diffusive
+Systems</cite>
+	<li>Debra J. Searles and Denis J. Evans
+		<ul>
+		<li>"Fluctuation Theorem for Stochastic Systems,"
+<cite>Physical Review E</cite> <strong>60</strong> (1999): 159--164 = <a
+href="http://arxiv.org/abs/cond-mat/9901258">cond-mat/9901258</a>
+		<li>"The Fluctuation Theorem and Green-Kubo Relations," <a
+href="http://arxiv.org/abs/cond-mat/9902021">cond-mat/9902021</a>
+		<li>"Ensemble Dependence of the Transient Fluctuation
+Theorem," <a href="http://arxiv.org/abs/cond-mat/9906002">cond-mat/9906002</a>
+		</ul>
+	<li>Udo Seifert
+		<ul>
+		<li>"Entropy production along a stochastic trajectory and
+an integral fluctuation theorem", <a
+href="http://arxiv.org/abs/cond-mat/0503686">cond-mat/0503686</a> = <a
+href="https://doi.org./10.1103/PhysRevLett.95.040602"><cite>Physical Review
+Letters</cite> <strong>95</strong> (2005): 040602</a>
+		<li>"Stochastic thermodynamics: principles
+and perspectives", <cite>European Physical Journal B</cite> <strong>64</strong> (2008): 423--431, <a href="http://arxiv.org/abs/0710.1187">arxiv:0710.1187</a>
+		</ul>
+	<li>E. M. Sevick, R. Prabhakar, Stephen R. Williams, Debra J. Searles,
+"Fluctuation Theorems", <a href="http://arxiv.org/abs/0709.3888">arxiv:0709.3888</a>
+	<li>Udo Seifert, "From Stochastic Thermodynamics to Thermodynamic Inference", <a href="https://doi.org/10.1146/annurev-conmatphys-031218-013554"><cite>Annaul Review of Condensed Matter Physics</cite> <strong<10</strong> (2019): 171--192</a>
+	<li>Geoffrey Sewell [Note to self: carefully compare these to papers by
+Woo]
+		<ul>
+		<li>"On Connections between the Quantum and Hydrodynamical Pictures of Matter", <a href="http://arxiv.org/abs/0710.1239">arxiv:0710.1239</a>
+		<li>"Quantum macrostatistical picture of
+nonequilibrium steady states", <a
+href="http://arxiv.org/abs/math-ph/0403017">math-ph/0403017</a>
+		<li>"Quantum Macrostatistical Theory of Nonequilibrium Steady
+States", <a href="http://arxiv.org/abs/math-ph/0509069">math-ph/0509069</a>
+		<li>"Quantum Theory of Irreversibility: Open Systems and
+Continuum Mechanics", pp. 7--30 in E. Benatti and R. Floreanini (eds.):
+<cite>Lecture Notes in Physics</cite> vol. 622 (Springer-Verlag, 2003)
+		<li>"Macrostatistics and Fluctuating Hydrodynamics", <a href="http://arxiv.org/abs/1206.2750">arxiv:1206.2750</a>
+		</ul>
+	<li>T. Speck and U. Seifert, "The Jarzynski relation, fluctuation
+theorems, and stochastic thermodynamics for non-Markovian
+processes", <a
+href="https://doi.org/10.1088/1742-5468/2007/09/L09002"><cite>Journal of
+Statistical Mechanics</cite> (2007) L09002</a>, <a href="http://arxiv.org/abs/0709.2236">arxiv:0709.2236</a>
+	<li>Jaeyoung Sung, "Validity condition of the Jarzynski relation for a
+classical mechanical system", <a
+href="http://arxiv.org/abs/cond-mat/0506214">cond-mat/0506214</a>
+	<li>Tooru Taniguchi, E. G. D. Cohen, "Onsager-Machlup theory for
+nonequilibrium steady states and fluctuation
+theorems", <a href="http://arxiv.org/abs/cond-mat/0605548">cond-mat/0605548</a>
+=? <a href="https://doi.org/10.1007/s10955-007-9471-1"><cite>Journal
+of Statistical Physics</cite> <strong>130</strong> (2007): 633--667</a>
+	<li>Hal Tasaki
+		<ul>
+		<li>"From Quantum Dynamics to the Second Law of
+Thermodynamics," <a
+href="http://arxiv.org/abs/cond-mat/0005128">cond-mat/0005128</a>
+		<li>"The second law of Thermodynamics as a theorem in quantum
+mechanics," <a
+href="http://arxiv.org/abs/cond-mat/0011321">cond-mat/0011321</a>
+		</ul>
+	<li>Uwe C. Tauber, "Field Theory Approaches to Nonequilibrium Dynamics",
+<a href="http://arxiv.org/abs/cond-mat/0511743">cond-mat/0511743</a>
+	<li>C. Tietz, S. Schuler, T. Speck, U. Seifert, and J. Wrachtrup,
+"Measurement of Stochastic Entropy Production", <a
+href="https://doi.org/10.1103/PhysRevLett.97.050602"><cite>Physical Review
+Letters</cite> <strong>97</strong> (2006): 050602</a>
+= <a href="http://arxiv.org/abs/cond-mat/0607407">cond-mat/0607407</a>
+	<li>Alexei V. Tkachenko, "Generalized Entropy Approach to
+Far-from-Equilibrium Statistical Mechanics," <a
+href="http://arxiv.org/abs/cond-mat/0005198">cond-mat/0005198</a>
+	<li>H. Touchette and E. G. D. Cohen, "A novel fluctuation relation for
+a L&eacute;vy
+particle", <a href="http://arxiv.org/abs/cond-mat/0703254">cond-mat/0703254</a>
+=? <a href="https://doi.org/10.1103/PhysRevE.76.020101"><cite>Physical Review
+E</cite>
+<strong>76</strong> (2007) 020101</a>
+	<li>H. Touchette, M. Costeniuc, R.S. Ellis, and B. Turkington,
+"Metastability within the generalized canonical
+ensemble", <a href="http://arxiv.org/abs/cond-mat/0509802">cond-mat/0509802</a>
+	<li>Hugo Touchette, Rosemary J. Harris, "Large deviation approach to nonequilibrium systems", <a href="http://arxiv.org/abs/1110.5216">arxiv:1110.5216</a>
+	<li>E.  H. Trepagnier, C.  Jarzynski, F.  Ritort, G.  E. Crooks, C. J.
+Bustamante and J.  Liphardt, "Experimental test of Hatano and Sasa's
+nonequilibrium steady-state equality", <a
+href="https://doi.org/10.1073/pnas.0406405101"><cite>Proceedings of the
+National Academy of Sciences USA</cite> <strong>101</strong> (2004):
+15033--15037</a>
+	  <li>Bruce Turkington, "An optimization principle for deriving nonequilibrium statistical models of Hamiltonian dynamics", <a href="https://doi.org/10.1007/s10955-013-0778-9"><cite>Journal of Statistical Physics</cite> <strong>152</strong> (2013): 569--597</a>, <a href="http://arxiv.org/abs/1207.2692">arxiv:1207.2692</a>
+	<li>Ramses van Zon, H. van Beijeren and J. R. Dorfman, "Kinetic Theory
+of Dynamical Systems," <a
+href="http://arxiv.org/abs/chao-dyn/9906040">chao-dyn/9906040</a>
+	<li>Aurea R. Vasconcellos, J. Galvao Ramos and Roberto Luzzi,
+"Nonlinear Higher-Order Thermo-Hydrodynamics: Generalized Approach in a
+Nonequilibrium Ensemble Formalism", <a
+href="http://arxiv.org/abs/cond-mat/0412227">cond-mat/0412227</a>
+	<li>G. M. Wang, J. C. Reid, D. M. Carberry, D. R. M. Williams,
+E. M. Sevick, and Denis J. Evans, "Experimental study of the fluctuation
+theorem in a nonequilibrium steady state", <a
+href="https://doi.org/10.1103/PhysRevE.71.046142"><cite>PRE</cite> <strong>71</strong>
+(2005): 046142</a>
+	<li>Stephen R. Williams, Debra J. Searles, Denis J. Evans, "Numerical
+study of the Steady State Fluctuation Relations Far from
+Equilibrium", <a
+href="http://arxiv.org/abs/cond-mat/0601328">cond-mat/0601328</a>
+	<li>Hyung-June Woo, "Variational
+formulation of nonequilibrium thermodynamics for hydrodynamic pattern
+formations," <cite>Physical Review E</cite> <strong>66</strong> (2002) 066104
+	<li>Jeroen Wouters, Valerio Lucarini, "Multi-level Dynamical Systems: Connecting the Ruelle Response Theory and the Mori-Zwanzig Approach",
+<a href="https://doi.org/10.1007/s10955-013-0726-8"><cite>Journal of Statistical Physics</cite> <strong>151</strong> (2013): 850--860</a>, <a href="http://arxiv.org/abs/1208.3080">arxiv:1208.3080</a>
+	<li>Bram Wynants, "Structures of nonequilibrium fluctuations: dissipation and activity", <a href="http://arxiv.org/abs/1011.4210">arxiv:1011.4210</a>
+	<li>V. I. Yukalov, "Principle of Pattern Selection for Nonequilibrium
+Phenomena,"
+<a href="http://arxiv.org/abs/cond-mat/0110107">cond-mat/0110107</a>
+	<li>Francesco Zamponi, "Is it possible to experimentally verify the
+fluctuation relation? A review of theoretical motivations and numerical
+evidence", <a href="http://arxiv.org/abs/cond-mat/0612019">cond-mat/0612019</a>
+	<li>Juan Zanella and Esteban Calzetta, "Renormalization group and
+nonequilibrium action in stochastic field theory,"
+<a href="http://link.aps.org/abstract/PRE/v66/e036134"><cite>Physical Review
+E</cite> <strong>66</strong> (2002): 036134</a>
+	<li>H. D. Zeh, <cite>Physical Basis of the Direction of Time</cite>
+	<li>R. K. P. Zia, B. Schmittmann, "A possible classification of
+nonequilibrium steady
+states", <a href="http://arxiv.org/abs/cond-mat/0605301">cond-mat/0605301</a>
+	<li>D. N. Zubarev et al., <cite>Statistical Mechanics of Nonequilibrium
+Processes</cite>
+	<li>Robert Zwanzig, <cite>Nonequilibrium Statistical Mechanics</cite>
+	</ul>
+
+<ul>To write someday, when I'd understand it:
+	<li>"Variational Principles in Nonequilibrium Statistical Mechanics"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/noneq-sm.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/noneq-sm.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

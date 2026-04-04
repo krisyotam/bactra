@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Text Mining (and Information Retrieval)</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Text Mining (and Information Retrieval)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 25 Jun 2025 14:39</i>
+<br><i><a href="faq.html#5.4">First version</a>: September 2013 (or earlier?)</i>
+
+<hr>
+
+<P>
+
+
+<P>At the intersection of <a href="data-mining.html">data mining</a> and
+<a href="linguistics.html">linguistics</a>.
+
+<ul>See also:
+	<li><a href="actually-dr-internet.html">Actually, "Dr. Internet" Is the Name of the Monsters' Creator</a>
+	<li><a href="text-networks.html">Joint modeling of text and networks</a>
+	<li><a href="topic-models.html">Topic Models</a> get their own notebook
+	<li><a href="nn-attention-and-transformers.html">"Attention", "Transformers", in Neural Network "Large Language Models"</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>David M. Blei and John D. Lafferty, "Topic Models",
+in A. Srivastava and M. Sahami (eds.), <cite>Text Mining: Theory and Applications</cite> (2009) [<a href="http://www.cs.princeton.edu/~blei/papers/BleiLafferty2009.pdf">PDF</a>]
+	<li>David Hand, Heikki Mannila and Padhraic Smyth, <a href="../weblog/algae-2010-01.html#data-mining"><cite>Principles of
+Data Mining</cite></a> [The textbook I teach from; also a book I learned a lot from.]
+	<li>T. K. Landauer and S. T. Dumais, "A Solution to Plato's Problem:
+The Latent Sematic Analysis Theory of the Acquisition, Induction and
+Representation of Knowledge", <cite>Psychological
+Review</cite> <strong>104</strong> (1997):211--240
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>David Dubin, <a href="http://hdl.handle.net/2142/1697">"The Most Influential Paper Gerard Salton Never Wrote"</a>
+	<li>Alison Gopnik, "What AI Still Doesn't Know How to Do; Artificial intelligence programs that learn to write and speak can sound almost human—but they can't think creatively like a small child can", <a href="https://www.wsj.com/articles/what-ai-still-doesnt-know-how-to-do-11657891316"><cite>Wall Street Journal</cite> 15 July 2022</a> [<a href="nn-attention-and-transformers.html#gopnik">Comments</a>]
+	<li>Yoav Goldberg, "A Primer on Neural Network Models for Natural Language Processing", <a href="https://doi.org/10.1613/jair.4992">Journal of Artificial Intelligence Research</cite> <strong>57</strong> (2016): 345--420</a> [Too early to include <a href="nn-attention-and-transformers.html">"transformers"</a>.]
+	<li>Zubin Jelveh, Bruce Kogut and Suresh Naidu, "Political Language in Economics", <a href="http://papers.ssrn.com/sol3/papers.cfm?abstract_id=2535453">ssrn/2535453</a>
+	<li>Zhiying Jiang, Matthew Yang, Mikhail Tsirlin, Raphael Tang, Yiqin Dai, Jimmy Lin, "``Low-Resource'' Text Classification: A Parameter-Free Classification Method with Compressors", <a href="https://aclanthology.org/2023.findings-acl.426"><cite>Findings of the Association for Computational Linguistics</cite> [ACL 2023], pp. 6810--6828</a>
+	<li>Franco Moretti and Dominique Pestre, "Bankspeak: The Language
+of World Bank Reports", <a href="https://newleftreview.org/II/92/franco-moretti-dominique-pestre-bankspeak"><cite>New Left Review</cite> <strong>92</strong> (March-April 2015)</a>
+	<li>Brendan O'Connor, <a href="http://brenocon.com/phdthesis/"><cite>Statistical Text Analysis for Social Science</cite></a> [Ph.D. thesis, 2014, CMU department of Machine Learning]
+	<li>Peter D. Turney and Michal L. Littman, "Corpus-based
+Learning of Analogies and Semantic Relations", <a href="http://arxiv.org/abs/cs/0508103">arxiv:cs/0508103</a>
+	<li>Samuel L. Ventura, Rebecca Nugent and Erica R. H. Fuchs, "Methods Matter: Revamping Inventor Disambiguation Algorithms with Classification Models and Labeled Inventor Records", <a href="http://ssrn.com/abstract=2079330">SSRN/2079330</a>
+	</ul>
+
+<ul>Recommended, on latent-semantic indexing:
+	<li>Scott Deerwester, Susan T. Dumais, George W. Furnas, Thomas K. Landauer and Richard Harshman, "Indexing by Latent Semantic Analysis", <a href="https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9"><cite>Journal of the American Society for Information Science</cite> <strong>41</strong> (1990): 391--407</a> [<a href="http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf">PDF reprint</a>]
+	<li>Susan T. Dumais, Todd A. Letsche, Michael L. Littman and Thomas K. Landuaer, "Automatic Cross-Language Retrieval Using Latent Semantic Indexing", <a href="https://www.aaai.org/Papers/Symposia/Spring/1997/SS-97-05/SS97-05-003.pdf"><cite>AAAI Spring Symposium 1997</a>
+	<li>George W. Furnas, Scott Deerwester, Susan T. Dumais, Thomas K. Landauer, Richard A. Harshman, Lynn A. Streeter and Karen E. Lochbaum, "Information Retrieval using a Singular Value Decomposition Model of Latent Semantic Structure", <a href="https://doi.org/10.1145/62437.62487">pp. 465-480 in Yves Chiaramella (ed.), <cite>SIGIR '88</cite></a> [<a href="http://susandumais.com/SIGIR1988-LSI-FurnasDeewesterDumaisEtAl.pdf">PDF reprint</a>]
+	</ul>
+
+<ul>Recommended, on new-school vector embeddings of words using neural networks (departure from my usual alphabetical order deliberate):
+	<li>Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean, "Efficient Estimation of Word Representations in Vector Space", <a href="http://arxiv.org/abs/1301.3781">arxiv:1301.3781</a>
+	<li>Marco Baroni, Georgiana Dinu and German Kruszewski, "Don't count, predict! A systematic comparison of context-counting vs. context-predicting semantic vectors", <a href="http://www.aclweb.org/anthology/P/P14/P14-1023">pp. 238--247 in <cite>Proceedings of the 52nd Annual Meeting of the Association for Computational Linguistics</cite> [ACL14]</a> (Baltimore, MD: Association for Computational Linguistics, 2014)
+	<li>Yoav Goldberg and Omer Levy, "word2vec Explained: deriving Mikolov et al.'s negative-sampling word-embedding method", <a href="http://arxiv.org/abs/1402.3722">arxiv:1402.3722</a>
+	<li>Jeffrey Pennington, Richard Socher, Christopher Manning, "GloVe: Global Vectors for Word Representation", <a href="https://doi.org/10.3115/v1/D14-1162">pp. 1532--1543 in <cite>Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing</cite> [EMNLP 2014]</a>
+	<li>Kian Kenyon-Dean, "Word Embedding Algorithms as Generalized Low Rank Models and their Canonical Form", <a href="http://arxiv.org/abs/1911.02639">arxiv:1911.02639</a>
+	<li>Lingpeng Kong, Cyprien de Masson d'Autume, Wang Ling, Lei Yu, Zihang Dai, Dani Yogatama, "A Mutual Information Maximization Perspective of Language Representation Learning", <a href="http://arxiv.org/abs/1910.08350">arxiv:1910.08350</a>
+	<li>Rachel Carrington, Karthik Bharath, Simon Preston, "Invariance and identifiability issues for word embeddings", <a href="http://arxiv.org/abs/1911.02656">arxiv:1911.02656</a>
+	</ul>
+
+
+
+<ul>Modesty forbids me to recommend:
+	<li>My <a href="http://www.stat.cmu.edu/~cshalizi/dm/">lecture notes
+for my data mining class</a>
+	</ul>
+
+<ul>To read, historical interest:
+	<li>M. E. Maron and J. L. Kuhns, "On Relevance, Probabilistic Indexing and Information Retrieval", <a href="https://doi.org/10.1145/321033.321035"><cite>Journal of the ACM</cite> <strong>7</strong> (196): 216--244</a>
+	</ul>
+
+<ul>To read:
+	<li>R. Harald Baayen, <a href="http://cambridge.org/9780521709187"><cite>Analyzing Linguistic Data: A Practical Introduction to Statistics Using R</cite></a>
+	<li>Jonathan Bischof, Edoardo Airoldi, "Poisson convolution on a tree of categories for modeling topical content with word frequency and exclusivity", ICML 2012, <a href="http://arxiv.org/abs/1206.4631">arxiv:1206.4631</a>
+	<li>Stefan B&uuml;ttcher, Charles L. A. Clarke and Gordon V. Cormack, <a href="http://mitpress.mit.edu/978-0-262-02651-2"><cite>Information Retrieval: Implementing and Evaluating Search Engines</cite></a>
+	<li>Koby Crammer, Mark Dredze, Fernando Pereira, "Confidence-Weighted Linear Classification for Text Categorization", <a href="http://jmlr.csail.mit.edu/papers/v13/crammer12a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>13</strong> (2012): 1891--1926</a>
+	<li>Khalid El-Arini, Emily B. Fox, Carlos Guestrin, "Concept Modeling with Superwords", <a href="http://arxiv.org/abs/1204.2523">arxiv:1204.2523</a>
+	<li>Ronen Feldman and James Sanger, <a href="http://cambridge.org/9780521836579"><cite>The Text Mining Handbook: Advanced Approaches in Analyzing Unstructured Data</cite></a>
+	<li>Andrey Feuerverger, Peter Hall, Gelila Tilahun, Michael Gervers, "Using statistical smoothing to date medieval manuscripts", <a href="http://arxiv.org/abs/0805.2490">arxiv:0805.2490</a>
+	<li>James M. Hughes, Nicholas J. Foti, David C. Krakauer, and Daniel N. Rockmore, "Quantitative patterns of stylistic influence in the evolution of literature", <a href="https://doi.org/10.1073/pnas.1115407109"><cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>109</strong> (2012): 7682--7686</a>
+	<li>Martin Klein and Michael L. Nelson, "Approximating Document
+Frequency with Term Count
+Values", <a href="http://arxiv.org/abs/0807.3755">arxiv:0807.3755</a>
+[Approximating inverse document frequency for the web (or other unsurveyable
+corpora) by term frequency]
+	<li>Moshe Koppel, Jonathan Schler, Elisheva Bonchek-Dokow, "Measuring
+Differentiability: Unmasking Pseudonymous
+Authors", <a href="http://jmlr.csail.mit.edu/papers/v8/koppel07a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 1261--1276</a>
+	<li>Guy Lebanon, "Sequential Document Representations and Simplicial Curves", UAI 2006, <a href="http://arxiv.org/abs/1206.6858">arxiv:1206.6858</a>
+	<li>Guy Lebanon, Yang Zhao, and Yanjun Zhao, "Modeling temporal text streams using the local multinomial model", <a href="http://projecteuclid.org/euclid.ejs/1276694115"><cite>Electronic Journal of Statistics</cite> <strong>4</strong> (2010): 566--584</a>
+	<li>Jure Leskovec, Lars Backstrom and Jon Kleinberg,
+"Meme-tracking and the Dynamics of the News Cycle", <a href="https://doi.org/10.1145/1557019.1557077">KDD 2009, pp. 497--506</a>
+	<li>Yu-Ru Lin, Drew Margolin, Brian Keegan, Andrea Baronchelli, David Lazer, "#Bigbirds Never Die: Understanding Social Dynamics of Emergent Hashtag",
+ICWSM 2013, <a href="http://arxiv.org/abs/1303.7144">arxiv:1303.7144</a>
+	<li>Christopher D. Manning, Prabhakar Raghavan and Hinrich Schutze,
+<a href="http://cambridge.org/9780521865715"><cite>Introduction to Information Retrieval</cite></a>
+	<li>Mircea Petrache, Shubhendu Trivedi, "Position Paper: Generalized grammar rules and structure-based generalization beyond classical equivariance for lexical tasks and transduction", <a href="http://arxiv.org/abs/2402.01629">arxiv:2402.01629</a>
+	<li>Daniel M. Romero, Chenhao Tan, Johan Ugander, "Social-Topical Affiliations: The Interplay between Structure and Popularity", <a href="http://arxiv.org/abs/1112.1115">arxiv:1112.1115</a>
+	<li>Julia Silge and David Robinson, <cite>Text Mining with R: A Tidy Approach</cite>
+	<li>Jeffrey Solka, "Text Data Mining: Theory and Methods",
+<cite>Statistical Surveys</cite> <strong>2</strong> (2008): 94--112
+= <a href="http://arxiv.org/abs/0807.2569">arxiv:0807.2569</a>
+	<li>Gelila Tilahun, Andrey Feuerverger, and Michael Gervers, "Dating medieval English charters", <a href="https://doi.org/10.1214/12-AOAS566"><cite>Annals of Applied
+Statistics</cite> <strong>6</strong> (2012): 1615--1640</a>, <a href="http://arxiv.org/abs/1301.2405">arxiv:1301.2405</a>
+	<li>D. Volk and M. G. Stepanov, "Resampling methods for document
+clustering,"
+<a href="http://arxiv.org/abs/cond-mat/0109006">cond-mat/0109006</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/text-mining.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/text-mining.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

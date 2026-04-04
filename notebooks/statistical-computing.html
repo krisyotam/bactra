@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Statistical Computing and Programming</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Statistical Computing and Programming</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>By this I do not <em>just</em> mean R, but R is a big part of being a
+working academic statistician these days...
+
+<P>R, for the record, is a free, open-source interpreted programming language
+(and interactive environment) for statistical computing.  It descends from a
+language developed at Bell Labs (of blessed memory) called S.  There is a
+commercial descendant of S called S-plus, but I know of no reason to use it,
+rather than R.  For that matter, I know of no reason to use any of the
+commercial statistical environments (Stata, SPSS, Minitab, ...) rather than R,
+except for pesonal and organizational inertia.  (Which is not to be slighted,
+of course.)  The only real alternative, from my point of view, is hand-written
+code in something like C/C++ or Fortran --- which can of course be integrated
+with R.  It would be a <em>bit</em> unfair to say that seeing a new method
+without an R implementation is cause for suspicion, but not <em>wildly</em>
+unfair.
+
+<P>(And, of course, people who use Excel to do statistics are perhaps to be
+pitied, but not to be taken seriously.)
+
+<P>&mdash; I am drawing a somewhat arbitrary terminological divide between
+"statistical computing", meaning computing environments for statistical data
+analysis, and "<a href="computational-statistics.html">computational
+statistics</a>", meaning computational methods of special relevance to
+statistical problems, or tricky or interesting computational problems arising
+from statistical problems.  (One might even call it "numerical methods for
+statistics", except that some of the most relevant algorithms aren't very
+numerical.)  When I teach statistical computing, <em>some</em> of it is
+computational statistics, and some of it is just plain programming, but lots of
+it is stuff like data manipulation, and reproducibility of the analysis...
+
+<P>See also:
+	<a href="statistics.html">Statistics</a>;
+	<a href="teaching-statistics.html">Teaching Statistics</a>;
+	<a href="programming.html">Programming</A>;
+
+
+<ul>Recommended, big picture:
+	<li>John M. Chambers, <citE>Software for Data Analysis: Programming
+with R</cite>
+	</ul>
+
+<ul>Recommended, gentle introductions:
+	<li>W. John Braun and Duncan J. Murdoch, <cite>A First Course in
+Statistical Programming with R</citE> [They're not kidding about being
+a first course --- experienced programmers may find it irritatingly
+slow-paced --- but they do a rather good job for total novices.]
+	<li>Norman Matloff, <cite>The Art of R Programming: A Tour of Statistical Software Design</cite>
+	</ul>
+
+<ul>Recommended, tool sources:
+	<li><a href="htttp://r-project.org/">The R Project for Statistical
+Computing</a>
+	<li><cite><a href="http://www.jstatsoft.org/">Journal of Statistical Software</a></cite>
+
+<ul>Recommended, close-ups of particular tools (very inadequate):
+	<li>Winson Change, <cite>R Graphics Cookbook</cite>
+	<li>Julian J. Faraway, <cite>Extending the Linear Model with R:
+Generalized Linear, Mixed Effects and Nonparametric Regression Models</cite>
+	<li>Tristen Hayfield and Jeffrey S. Racine, "Nonparametric Econometrics: The <tt>np</tt> Package", <a href="http://www.jstatsoft.org/v27/i05"><cite>Journal of Statistical Software</cite> <strong>27</strong> (2008): 5</a> [An extremely useful little R package]
+	<li>Michael Kane, John W. Emerson, Stephen Weston,
+"Scalable Strategies for Computing with Massive Data",
+<a href="http://www.jstatsoft.org/v55/i14"><cite>Journal of Statistical
+Software</cite> <strong>55</strong> (2013): 14</a>
+	<li>Phil Spector, <cite>Data Manipulation with R</cite>
+	<li>Paul Teetor, <cite>R Cookbook</cite>
+	<li>Hadley Wickham, "The Split-Apply-Combine Strategy for Data Analysis", <a href="http://www.jstatsoft.org/v40/i01/"><cite>Journal of Statistical Software</cite> <strong>40</strong>
+(2011): 1</a>
+	</ul>
+
+<ul>To read:
+	<li>Joseph Adler, <cite>R in a Nutshell</cite> [Glowing <a href="http://www.jstatsoft.org/v36/b02/paper">review in <cite>J. Stat. Soft.</cite></a>]
+	<li>Adrian W. Bowman and Adelchi Azzalini, <cite>Applied Smoothing
+Techniques for Data Analysis: The Kernel Approach with S-Plus
+Illustrations</cite>
+	<li>Richard Cotton, <cite>Learning R</cite>
+	<li>Garrett Grolemund, <cite>Hands-On Programming with R: Write Your Own Functions and Simulations</cite>
+	<li>Owen Jones and Robert Maillardet and Andrew Robinson, <cite>Introduction to Scientific Programming and Simulation Using R</cite>
+	<li>Ben Klemens, <cite>Modeling with Data: Tools and Techniques for
+Scientific Computing</cite> [<a href="https://www.jstor.org/stable/j.ctt7t0dt">JSTOR</a>; <a href="http://modelingwithdata.org/">author's book site</a>]
+	<li>Matthias Kohl and Peter Ruckdeschel, "R Package distrMod: S4
+Classes and Methods for Probability
+Models", <a href="http://www.jstatsoft.org/v35/i10/"><cite>Journal of
+Statistical Software</cite> <strong>35</strong> (2010): 10</a> [Use this for
+re-writing the power law code?]
+	<li>John Maidonald, <cite>Data Analysis and Graphics Using R</cite>
+	<li>Quinn E. McCallum, <cite>Parallel R</cite>
+	<li>Wes McKinney, <cite>Python for Data Analysis</cite>
+	<li>Maria L. Rizzo, <cite>Statistical Computing with R</cite>
+	<li>Hadley Wickham
+		<ul>
+		<li><cite>Advanced R</cite>
+		<li><cite>ggplot2</cite>
+		<li><cite>R Packages</cite>
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/statistical-computing.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/statistical-computing.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

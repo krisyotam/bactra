@@ -1,0 +1,343 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>So You Think You Have a Power Law &mdash; Well Isn't That Special?</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 15, 2007</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/490.html">&laquo; Reformatting in Progress</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/algae-2007-05.html">Books to Read While the Algae Grow in Your Fur, May 2007 &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">So You Think You Have a Power Law &mdash; Well Isn't That Special?</h3>
+
+<P>
+
+
+<P>Regular readers who care about such things &mdash; I think there are about
+three of you &mdash; will recall that I
+have <a href="cat_power_laws.html">long had a
+thing</a> about just how unsound many of the claims for the presence
+of <a href="http://bactra.org/notebooks/power-laws.html">power law
+distributions</a> in real data are, especially those made by theoretical
+physicists, who, with some honorable exceptions, learn nothing about data
+analysis.  (I certainly didn't.)  I have even whined about how I should really
+be working on a paper about how to do all this right, rather than merely
+snarking in a weblog.  As evidence that the age of wonders is not passed
+&mdash; and, more relevantly, that I have productive collaborators &mdash; this
+paper is now loosed upon the world:
+
+<dl>
+<dt><a href="http://www.santafe.edu/~aaronc/">Aaron Clauset</a>, CRS
+and <a href="http://www-personal.umich.edu/~mejn/">M. E. J. Newman</a>,
+"Power-law distributions in empirical
+data", <a href="http://arxiv.org/abs/0706.1062">arxiv:0706.1062</a>, with
+<a href="http://www.santafe.edu/~aaronc/powerlaws/">code</a> available
+in Matlab and R; forthcoming (2009) in <cite>SIAM Review</cite></dt>
+<dd><em>Abstract</em>: Power-law distributions occur in many situations of
+scientific interest and have significant consequences for our understanding of
+natural and man-made phenomena. Unfortunately, the empirical detection and
+characterization of power laws is made difficult by the large fluctuations that
+occur in the tail of the distribution. In particular, standard methods such as
+least-squares fitting are known to produce systematically biased estimates of
+parameters for power-law distributions and should not be used in most
+circumstances. Here we describe statistical techniques for making accurate
+parameter estimates for power-law data, based on maximum likelihood methods and
+the Kolmogorov-Smirnov statistic. We also show how to tell whether the data
+follow a power-law distribution at all, defining quantitative measures that
+indicate when the power law is a reasonable fit to the data and when it is
+not. We demonstrate these methods by applying them to twenty-four real-world
+data sets from a range of different disciplines. Each of the data sets has been
+conjectured previously to follow a power-law distribution. In some cases we
+find these conjectures to be consistent with the data while in others the power
+law is ruled out.</dd>
+</dl>
+
+<P>The paper is deliberately aimed at physicists, so we assume some things that
+they know (like some of the mechanisms, e.g. critical fluctuations, which can
+lead to power laws), and devote extra detail to things they don't but which
+e.g. statisticians do know (such as how to find the cumulative distribution
+function of a standard Gaussian).  In particular, we refrained from making a
+big deal about the need for
+an <a href="http://bactra.org/reviews/error/">error-statistical approach</a> to
+problems like this, but it
+definitely <a
+href="http://cs.unm.edu/~aaron/blog/archives/2006/07/models_errors_a_1.htm">shaped</a>
+<a
+href="http://cs.unm.edu/~aaron/blog/archives/2007/01/my_kingdom_for.htm">our</a>
+<a href="394.html">thinking</a>.
+
+<P>Aaron has
+already <a
+href="http://cs.unm.edu/~aaron/blog/archives/2007/06/power_laws_and.htm">posted</a>
+about the paper, but I'll do so myself anyway.  Partly this is to help hammer
+the message home, and partly this is because I am a basically negative and
+critical man, and this sort of work gives me an excuse to vent my feelings of
+spite under the pretense of advancing truth (unlike Aaron and Mark, who are
+basically nice guys and constructive scholars).
+
+<P>Here are the take-home points, none of which <em>ought</em> to be news, but
+which, taken together, would lead to a real change in the literature.  (For
+example, half or more each issue of <cite>Physica A</cite> would disappear.)
+
+<ol>
+<li><strong>Lots of distributions give you straight-ish lines on a log-log
+plot.</strong>  True, a Gaussian or a Poisson won't, but lots of other things
+will.  Don't even begin to talk to me about log-log plots which you claim are
+"piecewise linear".
+<li> <strong>Abusing linear regression makes the baby <a
+href="http://en.wikipedia.org/wiki/Method_of_least_squares#History">Gauss</a>
+cry.</strong>  Fitting a line to your log-log plot by least squares is a bad
+idea.  It generally doesn't even give you a probability distribution, and even
+if your data do follow a power-law distribution, it gives you a bad estimate of
+the parameters.  You cannot use the error estimates your regression software
+gives you, because those formulas incorporate assumptions which directly
+contradict the idea that you are seeing samples from a power law.  And no, you
+cannot claim that because the line "explains" (really, describes) a lot of the
+variance that you must have a power law, because you can get a very high R^2
+from other distributions (that test has no "power").  And this is without
+getting into the additional errors caused by trying to fit a line to binned
+histograms.
+<br>It's true that fitting lines on log-log graphs is what Pareto did back in
+the day when he started this whole power-law business, but "the day" was
+the <em>1890s</em>.  There's a time and a place for being old school; this
+isn't it.
+<li> <strong>Use maximum likelihood to estimate the scaling exponent.</strong>
+It's fast!  The formula is easy!  Best of all, <em>it works</em>!  The method
+of maximum likelihood was invented in 1922
+[parts <a
+href="http://digital.library.adelaide.edu.au/coll/special//fisher/18pt1.pdf">1</a>
+and <a
+href="http://digital.library.adelaide.edu.au/coll/special//fisher/18pt2.pdf">2</a>],
+by <a
+href="http://digital.library.adelaide.edu.au/coll/special//fisher/">someone</a>
+who studied statistical mechanics, no less.  The maximum likelihood estimators
+for the discrete (Zipf/zeta) and continuous (Pareto) power laws were worked out
+in <a
+href="http://www.actuaries.org.uk/files/pdf/library/JIA-078/0115-0121.pdf">1952</a>
+and 1957 (respectively).  They converge on the correct value of the scaling
+exponent with probability 1, and they do so efficiently.  You can even work out
+their sampling distribution (it's
+an <a href="http://en.wikipedia.org/wiki/Inverse_gamma_distribution">inverse
+gamma</a>) and so get exact confidence intervals.  Use the MLEs!
+<li> <strong>Use goodness of fit to estimate where the scaling region
+begins.</strong>  Few people pretend that the <em>whole</em> of their data-set
+follows a power law distribution; usually the claim is about the right or upper
+tail, the large values over some given threshold.  This ought to raise the
+question of where the tail begins.  Usually people find it by squinting at
+their log-log plot.  Mark Handcock and James Jones,
+in <a href="http://www.csss.washington.edu/Papers/wp29.pdf">one of the few
+worthwhile efforts</a> here, suggested using <a
+href="http://links.jstor.org/sici?sici=0090-5364%28197803%296%3A2%3C461%3AETDOAM%3E2.0.CO%3B2-5">Schwarz's
+information criterion</a>.  This isn't bad, but has trouble with with
+continuous data.  Aaron devised an ingenious method which finds the
+empirically-best scaling region, by optimizing the Kolmogorov-Smirnov
+goodness-of-fit statistic; it performs slightly better than the information
+criterion.
+<br>(Yes, one could imagine more elaborate semi-parametric approaches to this
+problem.  Feel free to go ahead and implement them.)
+<li> <strong>Use a goodness-of-fit test to check goodness of fit.</strong>  In
+particular, if you're looking at the goodness of fit of
+a <em>distribution</em>, use a statistic meant for <em>distributions</em>, not
+one for regression curves.  This means forgetting about R^2, the fraction of
+variance accounted for by the curve, and using the Kolmogorov-Smirnov
+statistic, the maximum discrepancy between the empirical distribution and the
+theoretical one.  If you've got the right theoretical distribution, KS
+statistic will converge to zero as you get more data (that's the
+<a href="http://en.wikipedia.org/wiki/Glivenko-Cantelli">Glivenko-Cantelli
+theorem</a>).  The one hitch in this case is that you can't use the usual
+tables/formulas for significance levels, because you're estimating the
+parameters of the power law from the data.  (If you really want to see where
+the problem comes from,
+see <a href="http://www.stat.yale.edu/~pollard/Books/1984book/">Pollard</a>,
+starting on p. 99.)  This is why God, in Her wisdom and mercy, gave
+us <a href="http://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29">the
+bootstrap</a>.
+<br>If the chance of getting data which fits the estimated distribution as
+badly as your data fits your power law is, oh, one in a thousand or less, you
+had better have some other, <em>very compelling</em> reason to think that
+you're looking at a power law.
+<li> <strong>Use Vuong's test to check alternatives, and be prepared for
+disappointment.</strong>  Even if you've estimated the parameters of your
+parameters properly, and the fit is decent, you're not done yet.  You also need
+to see whether <em>other</em>, non-power-law distributions could have produced
+the data.  This is a
+<a href="http://bactra.org/notebooks/model-selection.html">model selection</a>
+problem, with the complication that possibly neither the power law nor the
+alternative you're looking at is exactly right; in that case you'd at least
+like to know which one is closer to the truth.  There is a brilliantly simple
+solution to this problem (at least for cases like this) which was first devised
+by <a href="http://www.econ.psu.edu/~qxv1/">Quang Vuong</a> in a <a
+href="http://www.jstor.org/pss/1912557">1989 <cite>Econometrica</cite>
+paper</a>: use the log-likelihood ratio, normalized by an estimate of the
+magnitude of the fluctuations in that ratio.  Vuong showed that this test
+statistic asymptotically has a standard Gaussian distribution when the
+competing models are equally good; otherwise it will almost surely converge on
+picking out the better model.  This is extremely clever and deserves to be much
+better known.  And, unlike things like the fit to a log-log regression line, it
+actually has the power to discriminate among the alternatives.
+<br> If you use sensible, heavy-tailed alternative distributions, like the
+log-normal or the Weibull (stretched exponential), you will find that it is
+often very, very hard to rule them out.  In the two dozen data sets we looked
+at, all chosen because people had claimed they followed power laws, the
+log-normal's fit was almost always competitive with the power law, usually
+insignificantly better and sometimes substantially better.
+(To <a href="390.html">repeat</a> a joke: Gauss is not
+mocked.)
+<br>For about half the data sets, the fit is substantially improved by adding
+an exponential cut-off to the power law.  (I'm too lazy to produce the
+necessary equations; read the paper.)  This means that there is a
+characteristic scale after all, and that super-mega-enormous, as opposed to
+merely enormous, events are, indeed, exponentially rare.  Strictly speaking, a
+cut-off power law should <em>always</em> fit the data better than a pure one
+(just let the cut-off scale go to infinity, if need be), so you need to be a
+little careful in seeing whether the improvement is real or just noise; but
+often it's real.
+<li> <strong>Ask yourself whether you really care.</strong>  Maybe you
+don't.  A lot of the time, we
+think, all that's genuine important is that <em>the tail is heavy</em>, and it
+doesn't really matter whether it decays linearly in the log of the variable
+(power law) or quadratically (log-normal) or something else.  If that's all
+that matters, then you should really consider doing some kind of non-parametric
+density estimation
+(e.g. <a href="http://dx.doi.org/10.1016/S0166-5316(00)00031-6">Markovitch and Krieger's</a>
+[<a
+href="http://bactra.org/sloth/markovitch-krieger.pdf">preprint</a>]).
+<br>Sometimes, though, you do care.  Maybe you want to make a claim which
+depends heavily on just how common hugely large observations are.  Or maybe you
+have a particular model in mind for the data-generating process, and that model
+predicts some particular distribution for the tail.  Then knowing whether it
+really is a power law, or closer to a power law than (say) a stretched
+exponential, actually matters to you.  In that case, you owe it to yourself to
+do the data analysis right.  You also owe it to yourself to think carefully
+about whether there are <em>other</em> ways of checking your model.  If the
+<em>only</em> testable prediction it makes is about the shape of the tail,
+it doesn't sound like a very good model, and it will be intrinsically
+hard to check it.
+</ol>
+
+<P>Because this is, of course, what everyone ought to do with a computational
+paper, we've put our <a
+href="http://www.santafe.edu/~aaronc/powerlaws/">code</a> online, so you can
+check our calculations, or use these methods on your own data, without having to
+implement them from scratch.  I trust that I will no longer have to referee
+papers where people use <a href="http://www.gnuplot.info/">GnuPlot</a> to draw
+lines on log-log graphs, as though that meant something, and that in five to
+ten years even science journalists and <a
+href="http://whimsley.typepad.com/whimsley/2007/03/the_long_tail_l.html">editors
+of <cite>Wired</cite></a> will begin to get the message.
+
+<P><em>Manual trackbacks</em>: <a
+href="http://tsm2.blogspot.com/2007/06/power-of-laws.html">The Statistical
+Mechanic</a>; <a
+href="http://scienceblogs.com/principles/2007/06/nattering_nabobs_of_negativity.php">Uncertain
+Principles</a>;
+<a href="http://zsylvester.blogspot.com/2007/06/if-you-talk-about-power-laws-read-this.html">zs</a>;
+<a href="http://itre.cis.upenn.edu/~myl/languagelog/archives/004641.html">LanguageLog</a>;
+<a href="http://www.sunclipse.org/?p=173">Science After Sunclipse</a>;
+<a
+hrf="http://scienceblogs.com/highlyallochthonous/2007/06/philosophia_naturalis_11_power.php"><em>Philosophia
+Naturalis</em> 11</a>
+(at <a href="http://scienceblogs.com/highlyallochthonous/">Highly
+Allochthonous</a>);
+<a href="http://www.langreiter.com/space/2007-07-09-powerr">Langreiter</a>;
+<a href="http://dimer.tamu.edu/simplog/archive.php?blogid=3&pid=5841">blogs for
+industry ... blogs for the dead</a>;
+<a href="http://paul.kedrosky.com/archives/2008/03/27/linkfest_022708.html">Infectious Greed</a>;
+<a href="http://www.rajagopal.com/blog/archives/1004">No Free Lunch</a>;
+<a href="http://lookherefirst.wordpress.com/2008/04/11/power-law-material/">Look Here First</a>; <a href="http://tpmcafe.talkingpointsmemo.com/2008/06/18/getting_power_laws_wrong/">TPMCafe</a>;
+<a href="http://www.sunclipse.org/?p=769">Science After Sunclipse</a>;
+<a href="http://blogs.discovermagazine.com/cosmicvariance/2010/04/29/einstein-should-be-grateful-he-didnt-have-email/">Cosmic Variance</a>;
+<a href="http://messymatters.com/2011/03/31/powerlaws/">Messy Matters</a>;
+<a href="http://brenocon.com/blog/2012/02/save-zipfs-law/">AI and Social
+Science</a>
+
+<P><font size="-1">
+<a href="cat_power_laws.html">Power Laws</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_complexity.html">Complexity</a>
+</font>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 15, 2007 13:00 | <a href="http://bactra.org/weblog/491.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

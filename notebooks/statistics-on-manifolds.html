@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Statistics on Manifolds</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Statistics on Manifolds</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:10</i>
+<br><i><a href="faq.html#5.4">First version</a>: Before 9 December 2014 (probably 2013)</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder.
+For <a href="hyperbolic-networks.html">various reasons</a>, I am currently
+(2013) interested in what to do when the data live in hyperbolic spaces (e.g.,
+the <a href="http://en.wikipedia.org/wiki/Poincare_disk_model">Poincar&eacute;
+disk</a>).  Mostly I am interested in <a href="density-estimation.html">density
+estimation</a> and comparison of densities, but I could be persuaded to care
+about means...
+
+<P>(A very simple density estimator, which would be available on any manifold
+endowed with a metric, would take a "kernel" of bandwidth \( h \) and center \(
+x \) to be a uniform distribution on the ball of radius \( h \) centered at \(
+x \), call this \( K(x,h) \).  Then the "kernel density estimate" from a sample
+\( x_1, x_2, \ldots x_n) would be \( n^{-1} \sum_{1}^{n}{K(x_i,h)} \).  In
+Euclidean space we can achieve this by convolving the kernel density with the
+empirical distribution function, and do fast convolution through Fourier
+transforms.  The Huckemann et al. paper sets out a <em>de</em>-convolutional
+method for the hyperbolic plane, using its version of Fourier transforms.  Is
+that the same as the addition-of-densities?  Are they generally?)
+
+<P>The dual to this subject is <a href="info-geo.html">information
+geometry</a>, which concerns itself with manifolds of statistical models.
+Also, here I am concerning myself with the case where the manifold and its
+geometry are <em>known</em>.  Discovering
+a <a href="manifold-learning.html">hidden manifold structure in data</a> is
+another, and I'd say generally harder, question.
+
+<ul>See also:
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="structured-data.html">Statistics of structured data</a>
+	</ul>
+
+
+
+<ul>Recommended (currently completely inadequate):
+	<li>Stephan F. Huckemann, Peter T. Kim, Ja-Yong Koo, Axel Munk, "M&ouml;bius deconvolution on the hyperbolic plane with application to impedance density estimation", <a href="https://doi.org/10.1214/09-AOS783"><cite>Annals of Statistics</cite> <strong>38</strong> (2010): 2465--2498</a>, <a href="http://arxiv.org/abs/1010.4202">arxiv:1010.4202</a>
+	</ul>
+
+<ul>Pride compels me to recommend:
+	<li>Dena Marie Asta, "Kernel Density Estimation on Symmetric Spaces", <a href="http://arxiv.org/abs/1411.4040">arxiv:1411.4040</a>
+	</ul>
+
+<ul>To read:
+	<li>Marc Arnaudon, Fr&eacute;d&eacute;ric Barbaresco, Le Yang, "Medians and means in Riemannian geometry: existence, uniqueness and computation", <a href="http://arxiv.org/abs/1111.3120">arxiv:1111.3120</a>
+	<li>Anil Aswani, Peter Bickel, and Claire Tomlin, "Regression on manifolds: Estimation of the exterior derivative", <a href="http://projecteuclid.org/euclid.aos/1291388369"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 48--81</a>, <a href="http://arxiv.org/abs/1103.1457">arxiv:1103.1457</a>
+	<li>Nikolay H. Balov, "Comparing and interpolating distributions on manifold", <a href="http://arxiv.org/abs/0807.0782">arxiv:0807.0782</a>
+	<li>Abhishek Bhattacharya, Rabi Bhattacharya, "Nonparametric statistics on manifolds with applications to shape spaces", <a href="http://arxiv.org/abs/0805.3282">arxiv:0805.3282</a>
+	<li>Rabi Bhattacharya and Vic Patrangenaru, "Large sample theory of
+intrinsic and extrinsic sample means on manifolds--II", <a
+href="https://doi.org/10%2E1214/009053605000000093"><cite>Annals of
+Statistics</cite> <strong>33</strong> (2005): 1225--1259</a>, <a
+href="http://arxiv.org/abs/math.ST/0507423">math.ST/0507423</a>
+	<li>Ming-yen Cheng and Hau-tieng Wu, "Local Linear Regression on Manifolds and Its Geometric Interpretation", <a href="https://doi.org/10.1080/01621459.2013.827984"><cite>Journal of the American Statistical Association</cite> <strong>108</strong> (2013): 1421--1434</a>, <a href="http://arxiv.org/abs/1201.0327">arxiv:1201.0327</a>
+	<li>Persi Diaconis, Susan Holmes, Mehrdad Shahshahani, "Sampling From A Manifold", <a href="http://arxiv.org/abs/1206.6913">arxiv:1206.6913</a>
+	<li>Leif Ellingson, Vic Patrangenaru, Frits Ruymgaart, "Nonparametric Estimation of Means on Hilbert Manifolds and Extrinsic Analysis of Mean Shapes of Contours", <a href="http://arxiv.org/abs/1302.2126">arxiv:1302.2126</a>
+	<li>Wenceslao Gonzalez-Manteiga, Guillermo Henry, Daniela Rodriguez, "Partially linear models on Riemannian manifolds", <a href="http://arxiv.org/abs/1003.1573">arxiv:1003.1573</a>
+	<li>Harrie Hendriks, Zinoviy Landsman, "Asymptotic data analysis on manifolds", <a href="https://doi.org/10.1214/009053606000000993"><cite>Annals of Statistics</cite> <strong>35</strong> (2007): 109--131</a>, <a href="http://arxiv.org/abs/0708.0474">arxiv:0708.0474</a>
+	<li>Guillermo Henry, Daniela Rodriguez, "Robust Estimators in Partly Linear Regression Models on Riemannian Manifolds", <a href="http://arxiv.org/abs/1008.0446">arxiv:1008.0446</a>
+	<li>Jacob Hinkle, Prasanna Muralidharan, P. Thomas Fletcher, Sarang Joshi, "Polynomial Regression on Riemannian Manifolds", <a href="http://arxiv.org/abs/1201.2395">arxiv:1201.2395</a>
+	<li>Ian H. Jermyn, "Invariant Bayesian estimation on manifolds",  <a
+href="https://doi.org/10%2E1214/009053604000001273"><cite>Annals of
+Statistics</cite> <strong>33</strong> (2005): 583--605</a>, <a
+href="http://arxiv.org/abs/math.ST/0506296">math.ST/0506296</a>
+	<li>Sungkyu Jung, Mark Foskey, J. S. Marron, "Principal arc analysis on direct product manifolds", <a href="https://doi.org/10.1214/10-AOAS370"><Cite>Annals of Applied Statistics</cite> <strong>5</strong> (2011): 578--603</a>, <a href="http://arxiv.org/abs/1104.3472">arxiv:1104.3472</a>
+	<li>P. E. Jupp
+		<ul>
+		<li>"Data-driven Sobolev tests of uniformity on compact Riemannian manifolds", <a href="https://doi.org/10.1214/009053607000000541"><cite>Annals of Statistics</cite> <strong>36</strong> (2008): 1246--1260</a>, <a href="http://arxiv.org/abs/0806.2939">arxiv:0806.2939</a>
+		<li>"Sobolev tests of goodness of fit of distributions on compact Riemannian manifolds", <a href="https://doi.org/10.1214/009053605000000697"><cite>Annals of Statistics</cite> <strong>33</strong> (2005): 2957--2966</a>, <a href="http://arxiv.org/abs/math/0603135">arxiv:math/0603135</a>
+		</ul>
+	<li>Gerard Kerkyacharian, Richard Nickl, Dominique Picard, "Concentration Inequalities and Confidence Bands for Needlet Density Estimators on Compact Homogeneous Manifolds", <a href="https://doi.org/10.1007/s00440-011-0348-5"><cite>Probability Theory and Related Fields</cite> <strong>153</strong> (2012) 363--404</a>, <a href="http://arxiv.org/abs/1102.2450">arxiv:1102.2450</a>
+	<li>Partha Niyogi, "Manifold Regularization and Semi-supervised Learning: Some Theoretical Analyses", <a href="http://jmlr.org/papers/v14/niyogi13a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>14</strong> (2013): 1229--1250</a>
+	<li>Bruno Pelletier, "Kernel density estimation on Riemannian
+manifolds", <a
+href="https://doi.org/10.1016/j.spl.2005.04.004"><cite>Statistics and
+Probability Letters</cite> <strong>73</strong> (2005): 297--304</a>
+	<li>Alain Trouv&eacute;, Fran&ccedil;ois-Xavier Vialard, "Shape Splines and Stochastic Shape Evolutions: A Second Order Point of View", <a href="http://arxiv.org/abs/1003.3895">arxiv:1003.3895</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/statistics-on-manifolds.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/statistics-on-manifolds.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Visual Grammars (Shape, Image, Picture Grammars)</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Visual Grammars (Shape, Image, Picture Grammars)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 2 January 2025</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<P>In formal language theory, "grammars" are rules describing which sequences of symbols are allowed in a language, and so, implicitly, which sequences are not
+allowed.  Such grammars correspond to
+<a href="computation.html">abstract automata</a> which can classify such
+sequences as belonging to the language or not, or which can generate all,
+and only, the allowed sequences.  This is closely related to approaches to the
+<a href="computational-mechanics.html">complexity of time series on which I did
+my dissertation research</a>.  I was then very interested in various stabs
+people have made over the decades in extending these ideas to two and three
+dimensions, to visual grammars.  (People draw sometimes very subtle shades of
+distinction between terms like "image grammar" and "picture grammar", which I
+am going to run together here.)  I ended up being able to handle
+the <a href="spatio-temporal-statistics.html">spatio-temporal</a> cases that
+most concerned me without using such machinery, but I still find the ideas
+interesting, and want to come back to them, eventually.
+
+
+<P>The "obvious" approach is to take a 2D image composed of pixels, chose a
+path which will go through every pixel, and apply 1D, sequential ideas.  These
+is deeply unsatisfying for more reasons than I have time to list right now.  I
+will just mention that the results would seem to depend crucially on the
+arbitrary choice of path.  I am really only interested in approaches that
+actually use the 2D or 3D structure.
+
+<P><em>Issues</em>: "Parsing" an image according to a grammar.  Do human beings
+(or other animals?) use anything like a visual grammar in perception?
+Grammatical inference.
+
+<P>Grenander's "pattern theory" goes here, though it might really merit its own
+notebook someday.
+
+<ul>See also:
+	<li><a href="arch-design.html">Architecture and Design</a>
+	<li><a href="cellular-automata.html">Cellular Automata</a>
+	<li><a href="computation.html">Computation, Automata, Languages</a>
+	<li><a href="grammatical-inference.html">Grammatical Inference</a>
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="spatial-statistics.html">Spatial Statistics</a>
+	</ul>
+
+<ul>Recommended:
+	<li>Ulf Grenander, <cite>Elements of Pattern Theory</cite>
+	<li>Abraham Lempel and Jacob Ziv, "Compression of Two-Dimensional Data",
+<a href="https://doi.org/10.1109/TIT.1986.1057132"><cite>IEEE Transactions on Information Theory</cite> <strong>32</strong> (1986): 2--8</a>
+	<li>Kristian Lindgren, Cristopher Moore and Mats Nordahl, "Complexity of Two-Dimensional Patterns", <a href="https://doi.org/10.1023/A:1023027932419"><cite>Journal of Statistical Physics</cite> <strong>91</strong> (1998): 909--951</a>, <a href="http://arxiv.org/abs/cond-mat/9804071">arxiv:cond-mat/9804071</a> [In addition to its intrinsic merits, this paper has a nice bibliography and review of the literature as it stood then]
+	</ul>
+
+<ul>Recommended, but not <em>quite</em> an example of what I mean:
+	<li><a href="christopher-alexander.html">Christopher Alexander</a> et al., <cite>A Pattern Language: Towns, Buildings, Construction</cite>
+	</ul>
+
+<ul>To read:
+	<li>Richard Freedman and George L. Hersey, <a href="https://doi.org/10.7551/mitpress/5487.001.0001"><cite>Possible Palladian Villas (Plus a Few Instructively Impossible Ones)</cite></a>
+	<li>K. S. Fu
+		<ul>
+		<li>"Syntactic Image Modeling Using Stochastic Tree Grammars", <a href="https://doi.org/10.1016/B978-0-12-597320-5.50013-9">pp. 153--169</a> in Azriel Rosenfeld (ed.), <a href="https://doi.org/10.1016/C2013-0-11406-7"><cite>Image Modeling</cite></a>
+		<li><cite>Syntactic Pattern Recognition</cite>
+		</ul>
+	<li>King Sun Fu (ed.), <a href="https://doi.org/10.1007/978-3-642-66438-0"><cite>Syntactic Pattern Recognition, Applications</cite></a>
+	<li>Ulf Grenander
+		<ul>
+		<li><a href="https://doi.org/10.1093/oso/9780198536710.001.0001"><cite>General Pattern Theory: A Mathematical Study of Regular Structures</cite></a>
+		<li><cite>Lectures in Pattern Theory</cite>
+			<ol>
+			<li> <a href="https://doi.org/10.1007/978-1-4612-6369-2"><cite>Pattern Synthesis</cite></a>
+			<li> <a href="https://doi.org/10.1007/978-1-4684-9354-2"><cite>Pattern Analysis</cite></a>
+			<li> <a href="https://doi.org/10.1007/978-1-4612-5905-3"><cite>Regular Structures</cite></a>
+			</ol>
+		</ul>
+	<li>Ulf Grenander and Michael Miller, <a href="https://doi.org/10.1093/oso/9780198505709.001.0001"><cite>Pattern Theory: From Representation to Inference</cite></a>
+	<li>Kevin J. Lande, "Pictorial syntax", <a href="https://doi.org/10.1111/mila.12497"><cite>Mind and Language</cite> <strong>39</strong> (2024): 518--539</a>, <a href="https://philarchive.org/rec/LANPSO-2">philarchive.org/LANPSO-2</a>
+	<li>William J. Mitchell, <a href="https://mitpress.mit.edu/9780262631167"><cite>The Logic of Architecture: Design, Computation and Cognition</cite></a>
+	<li>David Mumford and Agn&egrave;s Desolneux, <a href="https://doi.org/10.1201/b10620"><cite>Pattern Theory:  The Stochastic Analysis of Real World Signals</cite></a> [<a href="https://www.dam.brown.edu/ptg/MDbook/index.html">Authors' website</a>]
+	<li>George Stiny, <a href="https://doi.org/10.7551/mitpress/14469.001.0001"><cite>Shapes of Imagination: Calculating in Coleridge's Magical Realm</cite></a>
+	<li>John Willats, <cite>Art and Representation: New Principles in the Analysis of Pictures</cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/visual-grammars.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/visual-grammars.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

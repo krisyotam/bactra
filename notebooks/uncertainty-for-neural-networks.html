@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Uncertainty for Neural Networks, and Other Large Complicated Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Uncertainty for Neural Networks, and Other Large Complicated Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 17 Feb 2026 13:23</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<ol>Clarifications: 
+	<li>I'm only interested in uncertainty in the predictions, not the parameters --- for the type of <a href="data-mining.html">data-mining</a>-ish application I'm thinking of,  <a href="http://www.jstor.org/stable/2345635">"all parameters are nuisance parameters"</a>
+	<li><a href="neural-nets.html">Neural networks</a> are obviously big these days but I suspect principles / methods will be more generally applicable (and hence more enduring)
+	<li>That said, neural networks may be especially nice because everything's continuous and it's fit by minimization.
+	</ol>
+
+<ul>See also:
+	<li><a href="adversarial-examples.html">Adversarial Examples</a>
+	<li><a href="conformal-prediction.html">Conformal Prediction</a> [A well-established set of techniques increasingly used for these problems, and probably where I'd start in any actual application]
+	<li><a href="prop-error-uncertainty-quant.html">Propagation of Error to the Rescue?</a> [A half-baked (at best) idea I had years ago and never did any actual work on]
+	</ul>
+
+<ul>Recommended:
+	<li>A. Feder Cooper, Katherine Lee, Madiha Zahrah Choksi, Solon Barocas, Christopher De Sa, James Grimmelmann, Jon Kleinberg, Siddhartha Sen, Baobao Zhang, "Is My Prediction Arbitrary? The Confounding Effects of Variance in Fair Classification Benchmarks", <a href="http://arxiv.org/abs/2301.11562">arxiv:2301.11562</a>
+	<li>Janis Postels, Francesco Ferroni, Huseyin Coskun, Nassir Navab, Federico Tombari, "Sampling-free Epistemic Uncertainty Estimation Using Approximated Variance Propagation", <a href="http://arxiv.org/abs/1908.00598">arxiv:1908.00598</a>
+	<li>Peter Schulam, Suchi Saria, "Can You Trust This Prediction? Auditing Pointwise Reliability After Learning", <a href="http://arxiv.org/abs/1901.00403">arxiv:1901.00403</a>
+	</ul>
+
+<ul>To read:
+	<li>Nilesh A. Ahuja, Ibrahima Ndiour, Trushant Kalyanpur, Omesh Tickoo, "Probabilistic Modeling of Deep Features for Out-of-Distribution and Adversarial Detection", <a href="http://arxiv.org/abs/1909.11786">arxiv:1909.11786</a>
+	<li>Charles Corbi&egrave;re, Nicolas Thome, Avner Bar-Hen, Matthieu Cord, Patrick P&eacute;rez, "Addressing Failure Prediction by Learning Model Confidence", <a href="http://arxiv.org/abs/1910.04851">arxiv:1910.04851</a>
+	<li>Jean Feng, Arjun Sondhi, Jessica Perry, Noah Simon, "Selective prediction-set models with coverage guarantees", <a href="http://arxiv.org/abs/1906.05473">arxiv:1906.05473</a>
+	<li>Zhaohan Daniel Guo, Mohammad Gheshlaghi Azar, Bilal Piot, Bernardo A. Pires, R&eacute;mi Munos, "Neural Predictive Belief Representations", <a href="http://arxiv.org/abs/1811.06407">arxiv:1811.06407</a>
+	<li>Liat Ein-Dor and Ido Kanter, "Confidence in prediction by neural networks", <a href="https://doi.org/10.1103/PhysRevE.60.799"><cite>Physical Review E</citE> <strong>60</strong> (1999): 799--802</a>
+	<li>Varun Gupta, Christopher Jung, Georgy Noarov, Mallesh M. Pai, Aaron Roth, "Online Multivalid Learning: Means, Moments, and Prediction Intervals", <a href="http://arxiv.org/abs/2101.01739">arxiv:2101.01739</a>
+	<li>Eyke H&uuml;llermeier, Willem Waegeman, "Aleatoric and Epistemic Uncertainty in Machine Learning: An Introduction to Concepts and Methods", <a href="http://arxiv.org/abs/1910.09457">arxiv:1910.09457</a>
+	<li>Danijel Kivaranovic, Kory D. Johnson, Hannes Leeb, "Adaptive, Distribution-Free Prediction Intervals for Deep Networks", <a href="http://arxiv.org/abs/1905.10634">arxiv:1905.10634</a>
+	<li>Lingkai Kong, Jimeng Sun, Chao Zhang, "SDE-Net: Equipping Deep Neural Networks with Uncertainty Estimates", <a href="http://arxiv.org/abs/2008.10546">arxiv:2008.10546</a>
+	<li>Max-Heinrich Laves, Sontje Ihler, Karl-Philipp Kortmann, Tobias Ortmaier, "Well-calibrated Model Uncertainty with Temperature Scaling for Dropout Variational Inference", <a href="http://arxiv.org/abs/1909.13550">arxiv:1909.13550</a>
+	<li>Tengyuan Liang, "Universal Prediction Band via Semi-Definite Programming", <a href="https://doi.org/10.1111/rssb.12542"><cite>Journal of the Royal Statistical Society</cite> B <strong>84</strong> (2022): 1558--1580</a> [An alternative]
+	<li>Zhen Lin, Shubhendu Trivedi, Jimeng Sun
+		<ul>
+		<li>"Locally Valid and Discriminative Prediction Intervals for Deep Learning Models", <a href="http://arxiv.org/abs/2106.00225">arxiv:2106.00225</a>
+		<li>"Conformal Prediction Intervals with Temporal Dependence", <a href="http://arxiv.org/abs/2205.12940">arxiv:2205.12940</a>
+		<li> "Generating with Confidence: Uncertainty Quantification for Black-box Large Language Models", <a href="http://arxiv.org/abs/2305.19187">arxiv:2305.19187</a>
+		</ul>
+	<li>Alexander Meinke, Matthias Hein, "Towards neural networks that provably know when they don't know", <a href="http://arxiv.org/abs/1909.12180">arxiv:1909.12180</a>
+	<li>Fabricio Olivetti de Franca, Gabriel Kronberger, "Prediction Intervals and Confidence Regions for Symbolic Regression Models based on Likelihood Profiles", <a href="http://arxiv.org/abs/2209.06454">arxiv:2209.06454</a>
+	<li>Raanan Y. Rohekar, Yaniv Gurwicz, Shami Nisimov, Gal Novik, "Modeling Uncertainty by Learning a Hierarchy of Deep Neural Connections", <a href="http://arxiv.org/abs/1905.13915">arxiv:1905.13915</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/uncertainty-for-neural-networks.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/uncertainty-for-neural-networks.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

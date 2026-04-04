@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Point Processes</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Point Processes</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 8 August 2018</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<ul>See also:
+	<li><a href="empirical-process-theory.html">Empirical Process Theory</a>
+	<li><a href="neural-modeling.html">Neural Modeling and Data Analysis</a>
+	<li><a href="random-time-changes.html">Random Time Changes for Stochastic Processes</a>
+	<li><a href="recurrence-times.html">Recurrence Times of Stochastic Processes</a>
+	<li><a href="crime-and-space.html">Spatial Patterns in Crime, Especially Clustering/Concentration</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	<li><a href="time-series.html">Time Series</a>
+	</ul>
+
+<ul>Recommended (big picture):
+	<li>Most good general books on stochastic processes cover at least simple point processes; I can particularly recommend Bartlett, Grimmett and Stirzaker, and Kallenberg
+	</ul>
+
+<ul>Recommended (close-ups):
+	<li><a href="http://stat-www.berkeley.edu/users/brill/">David Brillinger</a>
+		<ul>
+		<li>"Remarks concerning graphical models for time series and
+point processes," <cite>Revista de Econometria</cite> <strong>16</strong>
+(1996): 1--23
+		<li>"Second-order moments and mutual information in the
+analysis of time series and point processes," <citE>Proceedings of the
+Conference Statistics 2001 Canada</cite> [<a
+href="http://stat-www.berkeley.edu/users/brill/Papers/mont11.pdf">online</a>]
+
+		<li> "Nerve Cell Spike Train Data Analysis: A
+Progression of Technique," <cite>Journal of the American Statistical
+Association</cite>
+<strong>87</strong> (1992): 260--270
+		</ul>
+	<li>Emery N. Brown, Robert E. Kass and Partha P. Mitra, "Multiple
+Neural Spike Train Data Analysis: State-of-the-art and Future
+Challanges", <a href="http://dx.doi.org/10.1038/nn1228"><cite>Nature
+Neuroscience</cite> <strong>7</strong> (2004): 456--461</a>
+[<a href="http://www.stat.cmu.edu/~kass/papers/bkm.pdf">PDF reprint</a> via
+Rob]
+	<li>Vanessa Didelez, "Graphical models for marked point processes based on local independence", <a href="http://arxiv.org/abs/0710.5874">arxiv:0710.5874</a>
+	<li>Shinsuke Koyama and Shiegeru Shinomoto, "Empirical Bayes
+interpretations of random point
+events", <a href="http://dx.doi.org/10.1088/0305-4470/38/29/L04"><cite>Journal
+of Physics A: Mathematical and General</cite>
+<strong>38</strong> (2005): L531--L537</a>
+	<li>Patrick J. Laub, Thomas Taimre, Philip K. Pollett, "Hawkes Processes", <a href="http://arxiv.org/abs/1507.02822">arxiv:1507.02822</a>
+	<li>Brad Leun and Philip B. Stark, "Testing Earthquake Predictions",
+<a href="https://doi.org/10.1214/193940307000000509">pp. 302--315 in
+Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics: Essays in Honor of David A. Freedman</cite> (Beachwood, Ohio, USA: Institute of Mathematical Statistics, 2008)</a>
+	<li>Charles Loeffler, Seth Flaxman, "Is Gun Violence Contagious?", <a href="http://arxiv.org/abs/1611.06713">arxiv:1611.06713</a>
+	<li>Alex Reinhart, "A Review of Self-Exciting Spatio-Temporal Point Processes and Their Applications", <a href="http://arxiv.org/abs/1708.02647">arxiv:1708.02647</a>
+	<li>Alex Reinhart and Joel Greenhouse, "Self-exciting point processes with spatial covariates: modeling the dynamics of crime", <a href="https://doi.org/10.1111/rssc.12277"><cite>Journal of the Royal Statistical Society</cite> C <strong>67</strong> (2018): 1305--1329</a>, <a href="http://arxiv.org/abs/1708.03579">arxiv:1708.03579</a>
+	</ul>
+
+<ul>To read:
+	<li>E. Bacry, K. Dayri, J. F. Muzy, "Non-parametric kernel estimation for symmetric Hawkes processes. Application to high frequency financial data",
+<a href="http://arxiv.org/abs/1112.1838">arxiv:1112.1838</a>
+	<li>Emmanuel Bacry, Jean-Francois Muzy, "Second order statistics characterization of Hawkes processes and non-parametric estimation", <a href="http://arxiv.org/abs/1401.0903">arxiv:1401.0903</a>
+	<li>Adrian Baddeley et al., <cite>Spatial Point Patterns: Methodology and Applications with R</cite>
+	<li>J&eacute;r&eacute;mie Bigot, S&eacute;bastien Gadat, Thierry Klein, and Cl&eacute;ment Marteau, "Intensity estimation of non-homogeneous Poisson processes from shifted trajectories", <a href="http://dx.doi.org/10.1214/13-EJS794"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013):
+881--931</a>
+	<li>Adrian A. Budini, "Large deviations of ergodic counting processes: a statistical mechanics approach", <a href="http://dx.doi.org/10.1103/PhysRevE.84.011141"><cite>Physical Review E</cite> <strong>84</strong> (2011): 011141</a>, <a href="http://arxiv.org/abs/1112.2625">arxiv:1112.2625</a>
+	<li>Zhiyi Chi, "Large deviations for template matching between point
+processes", <a
+href="http://dx.doi.org/10%2E1214/105051604000000576"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 153--174</a>, <a
+href="http://arxiv.org/abs/math.PR/0503463">math.PR/0503463</a>
+	<li>Remy Chicheportiche, Anirban Chakraborti, "A model-free characterization of recurrences in stationary time series", <a href="http://arxiv.org/abs/1302.3704">arxiv:1302.3704</a>
+	<li>Luca Citi , Demba Ba , Emery N. Brown and Riccardo Barbieri, "Likelihood Methods for Point Processes with Refractoriness", <a href="https://doi.org/10.1162/NECO_a_00548"><citE>Neural Computation</cite> <strong>26</strong> (2014): 237--263</a>
+	<li>Jean‐Fran&ccedil;ois Coeurjolly  Fr&eacute;d&eacute;ric Lavancier, "Residuals and goodness‐of‐fit tests for stationary marked Gibbs point processes",
+<a href="https://doi.org/10.1111/j.1467-9868.2012.01043.x"><cite>Journal of the Royal Statistical Society</cite> B <strong>75</strong> (2013): 247--276</a>
+	<li>Forrest W. Crawford, Daniel Zelterman, "Markov counting models for correlated binary responses", <a href="http://arxiv.org/abs/1305.1656">arxiv:1305.1656</a>
+	<li>Serguei Dachian, Yury A. Kutoyants
+		<ul>
+		<li>"Hypotheses Testing: Poisson Versus Self-exciting",
+<cite>Scandinavian Journal of Statistics</cite> <strong>33</strong> (2006):
+391</a>,
+<a href="http://arxiv.org/abs/0903.4636">arxiv:0903.4636</a>
+		<li>"On the Goodness-of-Fit Tests for Some Continuous Time
+Processes", <a href="http://arxiv.org/abs/0903.4642">arxiv:0903.4642</a> ["We
+present a review of several results concerning the construction of the
+Cramer-von Mises and Kolmogorov-Smirnov type goodness-of-fit tests for
+continuous time processes. As the models we take a stochastic differential
+equation with small noise, ergodic diffusion process, Poisson process and
+self-exciting point processes"]
+		</ul>
+	<li>Justin Dauwels, Theophane Weber, Francois Vialatte, Toshimitsu Musha and Andrzej Cichocki, "Quantifying Statistical Interdependence, Part III: N &gt; 2$ Point Processes", <a href="http://dx.doi.org/10.1162/NECO_a_00235"><cite>Neural Computation</cite> <strong>24</strong> (2012): 408--454</a>
+	<li>Moritz Deger, Moritz Helias, Stefano Cardanobile, Fatihcan M. Atay, Stefan Rotter, "Non-equilibrium dynamics of stochastic point processes with refractoriness", <a href="http://arxiv.org/abs/1002.3798">arxiv:1002.3798</a>
+	<li>Peter J. Diggle, <cite>Statistical Analysis of Spatial and Spatio-Temporal Point Patterns</cite>
+	<li>Michael Eichler, Rainer Dahlhaus and Johannes Dueck, "Graphical Modeling for Multivariate Hawkes Processes with Nonparametric Link Functions",
+<a href="https://doi.org/10.1111/jtsa.12213"><cite>Journal of Time Series Analysis</cite> <strong>38</strong> (2017): 225--242</a>
+	<li>Seth Flaxman, Daniel Neill, Alex Smola, "Correlates of homicide: new space/time interaction tests for spatiotemporal point processes", <a href="http://repository.cmu.edu/heinzworks/409/">Heinz College (CMU) Tech Report 409</a>
+	<li>Seth Flaxman, Yee Whye Teh, Dino Sejdinovic, "Poisson intensity estimation with reproducing kernels", <a href="http://arxiv.org/abs/1610.08623">arxiv:1610.08623</a>
+	<li>Yongtao Guan, Abdollah Jalilian, Rasmus Waagepetersen, "Quasi-likelihood for Spatial Point Processes", <a href="http://dx.doi.org/10.1111/rssb.12083"><cite>Journal of the Royal Statistical Society</cite> B <strong>77</strong> (2015): 677--697</a>, <a href="http://arxiv.org/abs/1303.0188">arxiv:1303.0188</a>
+	<li>Eric C. Hall, Rebecca M. Willett, "Tracking Dynamic Point Processes on Networks", <cite>IEEE Transactions on Information Theory</cite>
+<strong>62</strong> (2016), <a href="http://arxiv.org/abs/1409.0031">arxiv:1409.0031</a>
+	<li>Niels Richard Hansen
+		<ul>
+		<li>"Penalized maximum likelihood estimation for generalized linear point processes", <a href="http://arxiv.org/abs/1003.0848">arxiv:1003.0848</a>
+		<li>"Nonparametric likelihood based estimation of linear filters for point processes", <a href="http://arxiv.org/abs/1304.0503">arxiv:1304.0503</a>
+		</ul>
+	<li>David Harte, "PtProcess: An R Package for Modelling Marked Point
+Processes Indexed by
+Time", <a href="http://www.jstatsoft.org/v35/i08/"><cite>Journal of Statistical
+Software</cite> <strong>35</strong> (2010): 8</a>
+	<li>Matthew T. Harrison, Asohan Amarasingham and Wilson Truccolo, "Spatiotemporal Conditional Inference and Hypothesis Tests for Neural Ensemble Spiking Precision", <a href="http://dx.doi.org/10.1162/NECO_a_00681"><cite>Neural Computation</cite> <strong>27</strong> (2015): 104--150</a>
+	<li>Janine Illian, Antti Penttinen, Helga Stoyan, Dietrich Stoyan, <cite><a href="http://dx.doi.org/10.1002/9780470725160">Statistical Analysis and Modelling of Spatial Point Patterns</a></cite>
+	<li>Sanja Janicevic, Lasse Laurson, Knut Jorgen Maloy, Stephane Santucci, and Mikko J. Alava, "Interevent Correlations from Avalanches Hiding Below the Detection Threshold", <a href="http://dx.doi.org/10.1103/PhysRevLett.117.230601"><cite>Physical Review Letters</cite> <strong>117</strong> (2016): 230601</a>
+	<li>Alex Kulesza, Ben Taskar, "Determinantal point processes for machine learning", <a href="http://dx.doi.org/10.1561/2200000044"><cite>Foundations and Trends in Machine Learning</cite> <strong>5</strong> (2012): 123--286</a>,
+<a href="http://arxiv.org/abs/1207.6083">arxiv:1207.6083</a>
+	<li>T. Kuna, J. L. Lebowitz and E. R. Speer, "Realizability of point
+processes", <a href="http://arxiv.org/abs/math-ph/0612075">math-ph/0612075</a>
+	<li>Gert Nieuwenhuis, "Asymptotic mean stationarity and absolute continuity of point process distributions", <a href="http://dx.doi.org/10.3150/12-BEJ423"><cite>Bernoulli</cite> <strong>19</strong> (2013): 1612--1636</a>,
+<a href="http://arxiv.org/abs/1312.2726">arxiv:1312.2726</a>
+	<li>Christopher J. Paciorek, "Spatial models for point and areal data using Markov random fields on a fine grid", <a href="http://dx.doi.org/10.1214/13-EJS791"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013): 946--972</a>
+	<li>Georgia Papadogeorgou, Kosuke Imai, Jason Lyall, Fan Li, "Causal Inference with Spatio-temporal Data: Estimating the Effects of Airstrikes on Insurgent Violence in Iraq", <a href="http://arxiv.org/abs/2003.13555">arxiv:2003.13555</a>
+	<li>Gordon J Ross, Tim Jones, "Understanding the Heavy Tailed Dynamics in Human Behavior", <a href="http://arxiv.org/abs/1505.01547">arxiv:1505.01547</a>
+	<li>Catalin V. Rusu and Razvan V. Florian, "A New Class of Metrics for Spike Trains", <a href="http://dx.doi.org/10.1162/NECO_a_00545 "><cite>Neural Computation</cite> <strong>26</strong> (2014): 306--348</a>
+	<li>David Schnoerr, Ramon Grima, Guido Sanguinetti, "Cox process representation and inference for stochastic reaction-diffusion processes", 
+<a href="http://dx.doi.org/10.1038/ncomms11729"><cite>Nature Communications</cite> <strong>7</strong> (2016): 11729</a>, <a href="http://arxiv.org/abs/1601.01972">arxiv:1601.01972</a>
+	<li>Dominic Schuhmacher, Aihua Xia, "A new metric between distributions of point processes", <a href="http://arxiv.org/abs/0708.2777">arxiv:0708.2777</a>
+	<li>Victor Solo and Syed Ahmed Pasha, "Point-Process Principal Components Analysis via Geometric Optimization", <a href="https://doi.org/10.1162/NECO_a_00382 "><cite>Neural Computation</cite> <strong>25</strong> (2013): 101--122</a>
+	<li>Wilson Truccolo, John P. Donoghue, "Nonparametric Modeling of
+Neural Point Processes via Stochastic Gradient Boosting Regression", <a
+href="http://neco.mitpress.org/cgi/content/abstract/19/3/672"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 672-705</a>
+	<li>Ke Zhou, Hongyuan Zha, Le Song, "Learning Social Infectivity in Sparse Low-rank Networks Using Multi-dimensional Hawkes Processes", <a href="http://proceedings.mlr.press/v31/zhou13a.html">AISTATS 2013</a>
+	<li>Lingjiong Zhu, "Nonlinear Hawkes Processes", <a href="http://arxiv.org/abs/1304.7531">arxiv:1304.7531</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/point-processes.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/point-processes.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

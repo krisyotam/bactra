@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Evolving Local Rules to Perform Global Computations</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Evolving Local Rules to Perform Global Computations</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>Some computational problems are very natural and easy in a centralized
+framework.  Say you have a string of bits, and want to count how many of them
+are 0s.  This is trivial, if you have a centralized memory.  But suppose you
+don't; suppose instead you can only perform and record spatially localized
+operations, where you look at a bit and a few others near it, but do this for
+each part of the string in parallel.  Then it turns out to be very hard to find
+rules which do well.  This is interesting for a number of reasons.  One, we're
+going to be building more and more <a href="parallel.html">distributed
+computers</a>, and so we'd like to understand their scope and limits, and know
+what we can and cannot ask for in the way of global properties.  Two, some of
+us are just generally into knowing about how <a href="micro-macro.html">local
+interactions produce global phenomena</a>.  Three, lots of biological
+computation, in particular what <a href="neuroscience.html">brains</a> do,
+looks an awful lot like decentralized processors with local interactions
+solving (or faking) global problems, so maybe this will teach us something
+about ourselves.
+
+<P>Inspired, in part, by the last point, and by the general hardness of the
+task, quite a few people have turned to 
+<a href="evol-comp.html">genetic algorithms</a> as a way of finding local
+rules --- especially <a href="cellular-automata.html">cellular automata</a> ---
+which peform globally-simple computations in a decentralized way.  Two of the
+leading test cases are density classification (does the input string contain
+more 0s than 1s?) and synchronization (get every cell to switch between 0 and 1
+together).  The point isn't that these are interesting or important tasks in
+themselves, which has escaped some people.  If anything, the point is that
+these are trivial tasks, which decentralized systems nonetheless find very
+hard...
+
+<P>See also:
+	<a href="collective-cognition.html">Collective Cognition</a>;
+	<a href="market-knowledge-duality.html">Duality between Knowledge Centralization and Market Completeness</a>;
+	<a href="evol-design.html">Evolutionary Design</a>
+
+<ul>Recommended:
+	<li>The <a
+href="http://www.santafe.edu/projects/evca/evca1/papers.htm">papers</a> of
+the <a href="http://www.santafe.edu/projects/evca/">Evolving Cellular Automata
+Project</a>
+	<li>James P. Crutchfield and Melanie Mitchell, "The Evolution of
+Emergent Computation", <cite>Proceedings of the National Academy of
+Sciences</cite> (USA) <strong>92</strong> (1995): 10742--10746 [<a
+href="http://www.santafe.edu/~evca/Papers/EvEmComp.pdf">PDF preprint</a>, <a
+href="http://www.pnas.org/cgi/content/abstract/92/23/10742">journal link</a>]
+	<li>Thimo Rohlf and Stefan Bornholdt
+		<ul>
+		<li>"Self-organized pattern formation and noise-induced control
+from particle computation",
+<a href="http://arxiv.org/abs/cond-mat/0312366">cond-mat/0312366</a> [Short
+version]
+		<li>"Morphogenesis by coupled regulatory networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0401024">q-bio.MN/0401024</a> [Long
+version, which includes discussion of how to implement the CA rule by means of
+highly stylized <a href="signal-transduction.html">gene regulatory
+networks</a>]
+		</ul>
+	<li>Andr&eacute; A. Moreira, Abhishek Mathur, Daniel Diermeier and
+Lu&iacute;s A. N. Amaral, "Efficient system-wide coordination in noisy
+environments", <a
+href="http://dx.doi.org/10.1073/pnas.0400672101"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>101</strong> (2004):
+12085--12090</a>
+	</ul>
+
+
+<ul>To read:
+	<li>Philippe Collard, Sebastien Verel, Manuel Clergue, "Local search
+heuristics: Fitness Cloud versus Fitness
+Landscape", <a href="http://arxiv.org/abs/0709.4010">arxiv:0709.4010</a>
+	<li>Vitaly Feldman, "Robustness of Evolvability"
+[<a href="http://www.eecs.harvard.edu/~vitaly/papers/F_EvolveRobust_09.pdf">PDF preprint</a>]
+	<li>Carlos Gershenson, "A General Methodology for Designing
+Self-Organizing Systems", <a
+href="http://arxiv.org/abs/nlin.AO/0505009">nlin.AO/0505009</a>
+	<li>Thilo Gross and Bernd Blasius, "Adaptive Coevolutionary Networks -- A Review", <a href="http://arxiv.org/abs/0709.1858">arxiv:0709.1858</a>
+	<li>S. M. D. Seaver, A. A. Moreira, M. Sales-Pardo, R. D. Malmgren, D. Diermeier, L. A. N. Amaral, "Micro-bias and macro-performance", <cite>European
+Physical Journal</cite> B <strong>67</strong> (2009): 369--375, <a href="http://arxiv.org/abs/0908.4261">arxiv:0908.4261</a>
+	<li>Colin Torney, Zoltan Neufeld and Iain D. Couzin, "Context-dependent interaction leads to emergent search behavior in social aggregates", <a href="http://dx.doi.org/10.1073/pnas.0907929106"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>106</strong>
+(2009): 22055--22060</a>
+	<li>Daniel Treisman, <cite>The Architecture of Government: Rethinking
+Political Decentralization</cite>
+[<a href="http://cambridge.org/9780521693820">blurb</a>]
+	<li>Sebastien Verel, Philippe Collard, Marco Tomassini, Leonardo
+Vanneschi, "Fitness landscape of the cellular automata majority problem: View
+from the Olympus", <a href="http://arxiv.org/abs/0709.3974">arxiv:0709.3974</a>
+= <cite>Theoretical Computer Science</cite> <strong>378</strong> (2007): 54--77
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/evolving-local-rules.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/evolving-local-rules.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

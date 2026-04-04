@@ -1,0 +1,214 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Stochastic Block Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Stochastic Block Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 4 December 2014</i>
+
+<hr>
+
+<P>
+
+
+<P>Block models originated in the study
+of <a href="social-networks.html">social networks</a>: the idea was to divide
+the nodes of the network into distinct sets, or "blocks", where all nodes in
+the same block had the same pattern of connection to nodes in other blocks.
+This was originally a rather rigid notion, lending itself to some clever
+abstract algebra.  The stochastic block model weakens this idea:
+the <em>probability</em> of an edge between two nodes just depends on which
+blocks they are in, and is independent across edges (given the assignment of
+nodes to blocks).  They have proved to be a useful statistical model for
+<a href="community-discovery.html">community discovery</a>, and,
+with infinitely many blocks, are part of the machinery of
+<a href="graph-limits.html">graph limits</a>.
+
+<P>(If we get to see the assignment of nodes to blocks, this is an example of
+an <a href="ergms.html">exponential-family random graph model</a>.  If we do
+not, which is the usual case and certainly the one of most interest for
+community discovery, the distribution is a mixture of ERGMs.)
+
+<ul>See also:
+	<li><a href="network-data-analysis.html">Analysis of Network Data</a>
+	<li><a href="recovering-a-true-network-from-noisy-observations.html">Recovering Networks from Noisy Observations</a>
+	</ul>
+
+<ul>Recommended, big pictures:
+	<li>Peter J. Bickel and Aiyou Chen, "A nonparametric view of network
+models and Newman-Girvan and other modularities", <a href="http://dx.doi.org/10.1073/pnas.0907096106"><cite>Proceedings of
+the National Academy of Sciences</cite> (USA) <strong>106</strong> (2009):
+21068--21073</a> [See under <a href="graph-limits.html">Graph Limits and Infinite Exchangeable Arrays</a>]
+	<li>Tom A. B. Snijders and Krzysztof Nowicki, "Estimation and Prediction for Stochastic Blockmodels for Graphs with Latent Block Structure",
+<a href="http://dx.doi.org/10.1007/s003579900004"><citE>Journal of Classification</cite>
+<strong>14</strong> (1997): 75--100</a> [A deservedly widely-cited paper, but
+too often cited as though it introduced SBMs, which is clearly wrong if you
+read the paper; see below]
+	</ul>
+
+<ul>Recommended, historically important:
+	<li>Stephen E. Fienberg and Stanley S. Wasserman,
+"Categorical Data Analysis of Single Sociometric Relations",
+<a href="http://dx.doi.org/10.2307/270741"><cite>Sociological Methodology</cite> <strong>12</strong> (1981): 156--192</a>
+	<li>Stephen E. Fienberg, Michael M. Meyer and Stanley S. Wasserman,
+"Statistical Analysis of Multiple Sociometric Relations",
+<a href="http://dx.doi.org/10.1080/01621459.1985.10477129"><cite>Journal of the
+American Statistical Association</cite> <strong>80</strong> (1985): 51--67</a>
+	<li>Paul W. Holland, Kathryn Blackmond Laskey and Samuel Leinhardt,
+"Stochastic blockmodels: First steps",
+<a href="http://dx.doi.org/10.1016/0378-8733(83)90021-7"><cite>Social Networks</cite> <strong>5</strong> (1983): 109--137</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Christopher Aicher, Abigail Z. Jacobs, Aaron Clauset, "Adapting the Stochastic Block Model to Edge-Weighted Networks", <a href="http://arxiv.org/abs/1305.5782">arxiv:1305.5782</a>
+	<li>Edoardo M. Airoldi, David M. Blei, Stephen E. Fienberg and
+Eric P. Xing, "Mixed membership stochastic blockmodels", <a href="http://arxiv.org/abs/0705.4485">arxiv:0705.4485</a>
+	<li>Arash A. Amini, Aiyou Chen, Peter J. Bickel, Elizaveta Levina, "Pseudo-likelihood methods for community detection in large sparse networks",
+<a href="http://dx.doi.org/10.1214/13-AOS1138"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2097--2122</a>, <a href="http://arxiv.org/abs/1207.2340">arxiv:1207.2340</a>
+	<li>Peter Bickel, David Choi, Xiangyu Chang, and Hai Zhang, "Asymptotic normality of maximum likelihood and its variational approximation for stochastic blockmodels",
+<a href="http://dx.doi.org/10.1214/13-AOS1124"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 1922--1943</a>,
+<a href="http://arxiv.org/abs/1207.0865">arxiv:1207.0865</a>
+	<li>Alain Celisse, Jean-Jacques Daudin, and Laurent Pierre, "Consistency of maximum-likelihood and variational estimators in the stochastic block model", <a href="http://dx.doi.org/10.1214/12-EJS729"><citE>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 1847--1899</a>
+	<li>Kehui Chen, Jing Lei, "Network Cross-Validation for Determining the Number of Communities in Network Data", <a href="http://arxiv.org/abs/1411.1715">arxiv:1411.1715</a>
+	<li>David S. Choi, Patrick J. Wolfe, Edoardo M. Airoldi, "Stochastic blockmodels with growing number of classes", <a href="http://dx.doi.org/10.1093/biomet/asr053"><cite>Biometrika</cite> <strong>99</strong> (2012): 273--284</a>, <a href="http://arxiv.org/abs/1011.4644">arxiv:1011.4644</a>
+	<LI>J.-J. Daudin, F. Picard and S. Robin, "A Mixture Model for Random
+Graphs", <a href="http://dx.doi.org/10.1007/s11222-007-9046-7"><cite>Statistics
+and Computing</cite> <strong>18</strong> (2008): 173--183</a>
+	<li>Aurelien Decelle, Florent Krzakala, Cristopher Moore and Lenka
+Zdeborova, "Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications", <cite>Physical Review E</cite> <strong>84</strong> (2011): 066106, <a href="http://arxiv.org/abs/1109.3041">arxiv:1109.3041</a>
+	<li>Wenjie Fu, Le Song, Eric P. Xing, "A State-Space Mixed Membership Blockmodel for Dynamic Network Tomography", <a href="http://arxiv.org/abs/0901.0135">arxiv:0901.0135</a>
+	<li>Mark S. Handcock, Adrian E. Raftery and Jeremy Tantrum, "Model-Based Clustering for Social Networks" <cite>Journal of the Royal Statistical Society A</cite> <strong>170</strong> (2007): 301--354
+[<a href="http://www.csss.washington.edu/Papers/wp46.pdf">PDF preprint</a>]
+	<li>Jake M. Hofman, Chris H. Wiggins, "A Bayesian Approach to Network
+Modularity", <a href="http://arxiv.org/abs/0709.3512">arxiv:0709.3512</a>
+[For "Bayesian", read "smoothed maximum likelihood".  But nonetheless: cool.]
+	<li>Brian Karrer, M. E. J. Newman, "Stochastic blockmodels and community structure in networks", <a href="http://dx.doi.org/10.1103/PhysRevE.83.016107"><cite>Physical Review</cite>
+<strong>83</strong> (2011): 016107</a>, <a href="http://arxiv.org/abs/1008.3926">arxiv:1008.3926</a>
+	<li>Vince Lyzinski, Daniel Sussman, Minh Tang, Avanti Athreya, Carey Priebe, "Perfect Clustering for Stochastic Blockmodel Graphs via Adjacency Spectral Embedding", <a href="http://arxiv.org/abs/1310.0532">arxiv:1310.0532</a>
+	<li>Elchanan Mossel, Joe Neeman, Allan Sly, "Stochastic Block Models and Reconstruction", <a href="http://arxiv.org/abs/1202.1499">arxiv:1202.1499</a>
+	<li>J&ouml;rg Reichardt and Douglas R. White, "Role models for complex
+networks", <a href="http://arxiv.org/abs/0708.0958">arxiv:0708.0958</a>
+[<a href="http://bactra.org/weblog/512.html">Discussion</a>]
+	<li>Purnamrita Sarkar, Peter J. Bickel, "Role of Normalization in Spectral Clustering for Stochastic Blockmodels", <a href="http://arxiv.org/abs/1310.1495">arxiv:1310.1495</a>
+	<li>Daniel L. Sussman, Minh Tang, Donniell E. Fishkind, Carey E. Priebe, "A consistent dot product embedding for stochastic blockmodel graphs", <a href="http://arxiv.org/abs/1108.2228">arxiv:1108.2228</a>
+	<li>Yaojia Zhu, Xiaoran Yan, Cristopher Moore, "Oriented and Degree-generated Block Models: Generating and Inferring Communities with Inhomogeneous Degree Distributions", <a href="http://arxiv.org/abs/1205.7009">arxiv:1205.7009</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend;
+	<li>Xiaoran Yan, Jacob E. Jensen, Florent Krzakala, Cristopher Moore, CRS, Lenka Zdeborova, Pan Zhang and Yaojia Zhu, "Model Selection for Degree-corrected Block Models", <a href="http://arxiv.org/abs/1207.3994">arxiv:1207.3994</a>
+	</ul>
+
+<ul>To read:
+	<li>Christopher Aicher, Abigail Z. Jacobs, Aaron Clauset, "Learning Latent Block Structure in Weighted Networks", <a href="http://arxiv.org/abs/1404.0431">arxiv:1404.0431</a>
+	<li>Arash A. Amini, Elizaveta Levina, "On semidefinite relaxations for the block model", <a href="http://arxiv.org/abs/1406.5647">arxiv:1406.5647</a>
+	<li>Christian Borgs, Jennifer Chayes, Julia Gaudio, Samantha Petti, Subhabrata Sen, "A large deviation principle for block models", <a href="http://arxiv.org/abs/2007.14508">arxiv:2007.14508</a>
+	<li>Antoine Channarond, Jean-Jacques Daudin, St&eacute;phane Robin, "Classification and estimation in the Stochastic Block Model based on the empirical degrees", <a href="http://dx.doi.org/10.1214/12-EJS753">Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 2574--2601</a>, <a href="http://arxiv.org/abs/1110.6517">arxiv:1110.6517</a>
+	<li>Donniell E. Fishkind, Daniel L. Sussman, Minh Tang, Joshua T. Vogelstein, Carey E. Priebe, "Consistent adjacency-spectral partitioning for the stochastic block model when the model parameters are unknown", <a href="http://arxiv.org/abs/1205.0309">arxiv:1205.0309</a>
+	<li>Qirong Ho, Le Song, Eric Xing, "Evolving Cluster Mixed-Membership Blockmodel for Time-Evolving Networks", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/ho11b.html">AISTATS 2011</a>
+	<li>Qirong Ho, Ankur Parikh, Le Song, Eric Xing, "Multiscale Community Blockmodel for Network Exploration", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/ho11a.html">AISTATS 2011</a>
+	<li>Pierre Latouche, Etienne Birmel&eacute;, and Christophe Ambroise, "Overlapping stochastic block models with application to the French political blogosphere", <a href="http://projecteuclid.org/euclid.aoas/1300715192"><cite>Annals of Applied Statistics</cite> <strong>5</strong> (2011): 309--336</a>, <a href="http://arxiv.org/abs/0910.2098">arxiv:0910.2098</a>
+	<li>Jing Lei, "A Goodness-of-fit Test for Stochastic Block Models", <a href="http://arxiv.org/abs/1412.4857">arxiv:1412.4857</a>
+	<li>Jing Lei, Alessandro Rinaldo, "Consistency of Spectral Clustering in Sparse Stochastic Block Models",
+<a href="http://dx.doi.org/10.1214/14-AOS1274"><cite>Annals of Statistics</cite>
+<strong>43</strong> (2015): 215--237</a>,
+<a href="http://arxiv.org/abs/1312.2050">arxiv:1312.2050</a>
+	<li>Jing Lei, Lingxue Zhu, "A Generic Sample Splitting Approach for Refined Community Recovery in Stochastic Block Models", <a href="http://arxiv.org/abs/1411.1469">arxiv:1411.1469</a>
+	<li>Aaron F. McDaid, Thomas Brendan Murphy, Nial Friel, Neil J Hurley, "Clustering in networks with the collapsed Stochastic Block Model", <a href="http://arxiv.org/abs/1203.3083">arxiv:1203.3083</a>
+	<li>Tiago P. Peixoto
+		<ul>
+		<li>"Parsimonious Module Inference in Large Networks",
+<a href="http://dx.doi.org/10.1103/PhysRevLett.110.148701"><cite>Physical
+Review Letters</cite> <strong>110</strong> (2013): 148701</a>, <a href="http://arxiv.org/abs/1212.4794">arxiv:1212.4794</a>
+		<li>"Efficient Monte Carlo and greedy heuristic for the inference of stochastic block models", <a href="http://arxiv.org/abs/1310.4378">arxiv:1310.4378</a>
+		<li>"Hierarchical block structures and high-resolution model selection in large networks", <a href="http://arxiv.org/abs/1310.4377">arxiv:1310.4377</a>
+		</ul>
+	<li>Lijun Peng, Luis Carvalho, "Bayesian Degree-Corrected Stochastic Block Models for Community Detection", <a href="http://arxiv.org/abs/1309.4796">arxiv:1309.4796</a>
+	<li>Karl Rohe, Sourav Chatterjee, Bin Yu, "Spectral clustering and the high-dimensional Stochastic Block Model", <cite>Annals of Statistics</cite>
+<strong>39</strong> (2011):
+1878--1915, <a href="http://arxiv.org/abs/1007.1684">arxiv:1007.1684</a>
+	<li>Karl Rohe, Tai Qin, Haoyang Fan, "The Highest Dimensional Stochastic Blockmodel with a Regularized Estimator", <a href="http://arxiv.org/abs/1206.2380">arxiv:1206.2380</a>
+	<li>Mahdi Shafiei, Hugh Chipman, "Mixed-Membership Stochastic Block-Models for Transactional Networks", <a href="http://arxiv.org/abs/1010.1437">arxiv:1010.1437</a>
+	<li>Kevin S. Xu, Alfred O. Hero III, "Dynamic stochastic blockmodels: Statistical models for time-evolving networks", <a href="http://arxiv.org/abs/1304.5974">arxiv:1304.5974</a>
+	<li>Pan Zhang, Florent Krzakala, J&ouml;rg Reichardt, Lenka Zdeborov&aacute;, "Comparative Study for Inference of Hidden Classes in Stochastic Block Models", <a href="http://arxiv.org/abs/1207.2328">arxiv:1207.2328</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/stochastic-block-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/stochastic-block-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

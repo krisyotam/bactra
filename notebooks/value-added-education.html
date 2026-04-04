@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Value-Added Measures in Education</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Value-Added Measures in Education</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 14 August 2015</i>
+
+<hr>
+
+<P>
+
+
+<P>This is an in-principle simple idea which rests on some very dubious
+premises: basically, that every teacher adds (or subtracts) some expected
+amount to all of their students' standardized test scores, and so one can
+figure out who the good teachers are by appropriate averaging.
+
+<P>The core math isn't so hard, so I'll sketch it. Start by supposing that
+everything which matters about what students in school learn is captured by
+standardized test scores.  If we give them the same test at the beginning and
+end of a school year (or end of each year, etc.), we can then measure how much
+they've learned, or forgotten, by the change in their score.  Call the change
+for student $ i $, $ Y_i $.  Inspired by ideas
+from <a href="regression.html">regression</a>, we can hope to write this as a
+function of various other variables plus noise:
+\[
+Y_i = a+m(C_i) + \epsilon_i
+\]
+
+where $a$ is the average gain over all students, the $ C_i $ are the
+"covariates" associated with student $i$, and the function $m$ is supposed to
+be the same across students.  (<em>Additive</em> noise $ \epsilon_i $ is an
+additional assumption at this stage.)  We expect that some of those covariates
+are attributes of the students, like their demographic characteristics,
+previous test scores, etc., call them collectively $ X_i $; but we might also
+think that some teachers help their students learn more than others.  Say that
+student $i$ is taught by teacher $t(i)$, and that teachers have multiple
+students.  People then make the assumption that
+
+\[
+m(C_i) = f(X_i) + V_{t(i)}
+\]
+
+where $ V_j $ is the "value" of teacher $j$, which we assume they add or
+subtract to each of their students.  (If we make this assumption, we can
+also assume that the $ V_j $ average out to 0, since if they averaged out
+to anything else we can just declare that part of the global mean $a$,
+without changing anything observable.)
+<em>If</em> you assume this sort of adding up, so that the final model is
+\[
+Y_i = f(X_i) + V_{t(i)} + \epsilon_i
+\]
+<em>and</em> you assume that there is no
+correlation between the $ V_j $ and the attributes of the students $ X_i $, then
+you could estimate the $V$'s.  Here'd be one way to do it:
+<ol>
+<li> Estimate $ f(X) $ by
+grouping together all the students with the same value of the attributes
+$ X $ and averaging them (by assuming no correlation, the $ V_{t(i)} $ terms
+just act like extra noise)
+<li> Calculate $ Y - f(X) $ for all students
+<li> Average $ Y - f(X) $ for all students of
+teacher $ j $ to get $ V_j $.
+</ol>
+Actual estimation procedures are more statistically sophisticated (e.g., they
+often assume a Gaussian distribution for the $ V_j $, because <em>reasons</em>),
+or try to include not just teacher-effect terms but ones for the school, etc.
+
+<P>I have nothing, in principle, against such hierarchical statistical models,
+but they rest on a whole pile of assumptions, and, to the extent that they're
+wrong, the results range from the meaningless to the actively misleading.
+(Even allowing all of the additivity assumptions, etc., just suppose that the
+best teachers got assigned to the hardest students.)  Before relying on them
+for public policy, hiring and firing decisions, etc., I'd very much want to see
+strong evidence that the assumptions held, or came close to holding, and that
+(e.g.) the estimated value of a student's teacher this year didn't predict
+their test scores in the past.  This sort of model-checking seems to be
+conspicuously lacking in the literature, and so my not-quite-gut (chest?)
+reaction to these methods is that they are more an abuse of statistical reason
+than an application, but I really, really ought to read much more before having
+a firm opinion.
+
+<P>See also:
+	<a href="causal-inference.html">Causal Inference</a>;
+	<a href="education-academia.html">Education and Academia</a>;
+	<a href="social-science-methodology.html">Social Science Methodology</a>
+
+<ul>Recommended (inadequate placeholder until I dig through offline notebooks):
+	<li>John Ewing, "Mathematical Intimidation: Driven by the Data",
+<a href="http://www.ams.org/notices/201105/rtx110500667p.pdf"><cite>Notices of the American Mathematical Society</cite> <strong>58</strong> (2011): 665--673</a>
+	<li>Douglas N. Harris, "Value-Added Measures and the Future of Educational Accountability", <a href="doi.org/10.1126/science.1193793"><cite>Science</cite> <strong>333</strong> (2011): 826--827</a>
+	<li>Jesse Rothstein, "Revisiting the Impact of Teachers" [<a href="http://eml.berkeley.edu/~jrothst/workingpapers/rothstein_cfr.pdf">PDF preprint</a>]
+	<li>Gary Rubinstein, "Analyzing Released NYC Value-Added Data" (2012),
+parts <a href="http://garyrubinstein.teachforus.org/2012/02/26/analyzing-released-nyc-value-added-data-part-1/">1</a>, <a href="http://garyrubinstein.teachforus.org/2012/02/28/analyzing-released-nyc-value-added-data-part-2/">2</a>, <a href="http://garyrubinstein.teachforus.org/2012/03/06/analyzing-released-nyc-value-added-data-part-iii/">3</a>, <a href="http://garyrubinstein.teachforus.org/2012/03/10/analyzing-released-nyc-value-added-data-part-4/">4</a>
+<a href="http://garyrubinstein.teachforus.org/2012/03/30/analyzing-released-nyc-value-added-data-part-5/">5</a> and <a href="http://garyrubinstein.teachforus.org/2012/09/15/analyzing-released-nyc-value-added-data-part-6/">6</a>
+	</ul>
+
+<ul>To read [needs more pro-VA references]:
+	<li>Eva L. Baker, Paul E. Barton, Linda Darling-Hammond, Edward Haertel, Helen F. Ladd, Robert L. Linn, Diane Ravitch, Richard Rothstein, Richard J. Shavelson, and Lorrie A. Shepard, "Problems with the Use of Student Test Scores to Evaluate Teachers", Economic Policy Institute briefing paper 278 (2010) [<a href="http://epi.3cdn.net/724cd9a1eb91c40ff0_hwm6iij90.pdf">PDF preprint</a>]
+	<li>Douglas N. Harris, <cite><a href="http://hepg.org/hep-home/books/value-added-measures-in-education">Value-Added Measures in
+Education: What Every Educator Needs to Know</a></cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/value-added-education.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/value-added-education.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

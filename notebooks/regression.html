@@ -1,0 +1,515 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Regression, especially Nonparametric Regression</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Regression, especially Nonparametric Regression</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 25 Feb 2026 13:59</i>
+<br><i><a href="faq.html#5.4">First version</a>: 28 March 2009</i>
+
+<hr>
+
+<P>
+
+
+<P>"Regression", in statistical jargon, is the problem of guessing the average
+level of some quantitative response variable from various predictor variables.
+
+<P>Linear regression is perhaps the single most common quantitative tool in
+economics, sociology, and many other fields; it's certainly the most common use
+of <a href="statistics.html">statistics</a>.  (Analysis of variance, arguably
+more common in psychology and biology, is a disguised form of regression.)
+While linear regression deserves <em>a</em> place in statistics, that place
+should be nowhere near as large and prominent as it currently is.  There are
+very few situations where we actually have <em>scientific</em> support for
+linear models.  Fortunately, very flexible nonlinear regression methods now
+exist, and from the user's point of view are just as easy as linear regression,
+and at least as insightful.  (<a href="trees.html">Regression trees</a>
+and <a href="additive-models.html">additive models</a>, in particular, are just
+as interpretable.)  At the very least, if you <em>do</em> have a particular
+functional form in mind for the regression, linear or otherwise, you should use
+a non-parametric regression to test the adequacy of that form.
+
+<P>From a technical point of view, the main drawback of modern regression
+methods is that their extra flexibility comes at the price of less "efficiency"
+--- estimates converge more slowly, so you have less precision for the same
+amount of data.  There are some situations where you'd prefer to have more
+precise estimates from a bad model than less precise estimates from a model
+which makes smaller systematic errors, but I don't think that's what most users
+of linear regression are chosing to do; they're just taught to
+type <tt><a href="http://stat.ethz.ch/R-manual/R-patched/library/stats/html/lm.html">lm</a></tt>
+rather
+than <tt><a href="http://stat.ethz.ch/R-manual/R-patched/library/mgcv/html/gam.html">gam</a></tt>.
+In this day and age, though, I don't understand why not.
+
+<P>(Of course, for the statistician, a lot of the more flexible regression
+methods look more or less like linear regression in some disguised form,
+because fundamentally all it does is project on to a function basis.  So it's
+not crazy to make it a foundational topic <em>for statisticians</em>.  We
+should not, however, give the rest of the world the impression that the hat
+matrix is the source of all knowledge.)
+
+<P>The use of regression, linear or otherwise,
+for <a href="causality.html">causal inference</a>, rather than prediction, is a
+different,
+and <a href="http://www.hss.cmu.edu/philosophy/glymour/glymour1998.pdf">far
+more sordid</a>, story.
+
+<ul>See also:
+	<li><a href="additive-models.html">Additive Models, Generalized Additive Models, etc.</a>
+	<li><a href="computational-statistics.html">Computational Statistics</a>
+	<li><a href="data-mining.html">Data Mining</a>
+	<li><a href="kernel-methods.html">Kernel Methods</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="model-selection.html">Model Selection</a>
+	<li><a href="nearest-neighbors.html">Nearest Neighbors</a>
+	<li><a href="neural-nets.html">Neural Nets</a>
+	<li><a href="nonparametric-confidence-sets.html">Nonparametric Confidence Sets for Functions</a> (for nonparametric regression)
+ 	<li><a href="optimal-linear-prediction.html">Optimal Linear Prediction and Estimation</a>
+	<li><a href="social-science-methodology.html">Social Science Methodology</a>
+	<li><a href="trees.html">(Decision, Classification, Regression, Prediction) Trees in Statistics and Machine Learning</a>
+	<li><a href="null-for-linear-reg.html">What Is the Right Null Model
+for Linear Regression?</a>
+	</ul>
+
+<ul>Recommended, more general:
+	<li>Richard A. Berk
+		<ul>
+		<li><cite><a href="http://bactra.org/weblog/algae-2007-11.html#berk-on-regression">Regression Analysis: A Constructive Critique</a></cite>
+		<li><cite><a href="http://bactra.org/weblog/algae-2010-04.html#berk">Statistical Learning from a Regression Perspective</a></cite>
+		</ul>
+	<li>Julian J. Faraway
+		<ul>
+		<li><cite><a href="http://bactra.org/weblog/algae-2015-12.html#faraway">Linear Models with R</a></cite>
+		<li><cite>Extending the Linear Model with R:
+Generalized Linear, Mixed Effects and Nonparametric Regression Models</cite>
+		</ul>
+	<li>Trevor Hastie and Robert Tibshirani and Jerome Friedman, <cite><a href="http://www-stat.stanford.edu/~tibs/ElemStatLearn/">The Elements of Statistical Learning: Data Mining, Inference, and Prediction</a></citE>
+[This is a corner-stone book, but is about much, much more than just
+regression.]
+	<li>Jeffrey S. Racine, "Nonparametric Econometrics: A Primer",
+<a href="http://dx.doi.org/10.1561/0800000009"><cite>Foundations and Trends in Econometrics</cite>
+<strong>3</strong> (2008): 1--88</a> [Good primer of nonparametric techniques
+for regression, density estimation and hypothesis testing; next to no economic
+content (except for
+examples).  <a href="http://socserv.mcmaster.ca/racine/ECO0301.pdf">PDF
+reprint</a>]
+	<li>Jeffrey S. Simonoff, <cite>Smoothing Methods in Statistics</cite>
+	<li><a href="http://www.stat.cmu.edu/~larry/">Larry Wasserman</a>
+		<ul>
+		<li><cite>All of Statistics</cite>
+		<li><cite>All of Nonparametric Statistics</cite>
+		<li><a href="http://www.stat.cmu.edu/~larry/=stat707/">Notes for 36-707, Regression Analysis</a>
+		</ul>
+	<li>Sanford Weisberg, <cite><a href="http://bactra.org/weblog/algae-2015-12.html#weisberg">Applied Linear Regression</a></cite>
+	</ul>
+
+<ul>Recommended, more specialized:
+	<li>Norman H. Anderson and James Shanteau, "Weak inference with linear models", <a href="http://dx.doi.org/10.1037/0033-2909.84.6.1155"><cite>Psychological Bulletin</cite> <strong>84</strong> (1977): 1155--1170</a> [A demonstration of why you should not rely on $R^2$ to back up your claims]
+	<li>Mikhail Belkin, Partha Niyogi, Vikas Sindhwani, "Manifold Regularization: A Geometric Framework for Learning from Labeled and Unlabeled Examples", <a href="http://jmlr.org/papers/v7/belkin06a.html"><cite>Journal of Machine Learning Research</cite> <strong>7</strong> (2006): 2399--2434</a>
+	<li>Peter J. Bickel and Bo Li, "Local polynomial regression on unknown
+manifolds", <a href="http://projecteuclid.org/euclid.lnms/1196794952">pp. 177--186
+in Regina Liu, William Strawderman and Cun-Hui Zhang (eds.), <cite>Complex
+Datasets and Inverse Problems: Tomography, Networks and Beyond</cite>
+(2007)</a> ["`naive' multivariate local polynomial regression can adapt to
+local smooth lower dimensional structure in the sense that it achieves the
+optimal convergence rate for nonparametric estimation of regression functions
+... when the predictor variables live on or close to a lower dimensional
+manifold"]
+	<li>Michael H. Birnbaum, "The Devil Rides Again: Correlation as an
+Index of Fit", <a href="http://dx.doi.org/10.1037/h0033853"><cite>Psychological
+Bulletin</cite> <strong>79</strong> (1973): 239--242</a>
+	<li>Lawrence D. Brown and Mark G. Low, "Asymptotic Equivalence of
+Nonparametric Regression and White Noise", <cite>Annals of Statistics</cite>
+<strong>24</strong> (1996): 2384--2398
+[<a
+href="http://www.jstor.org/stable/2242689">JSTOR</a>]
+	<li>Peter B&uuml;hlmann, M. Kalisch and M. H. Maathuis, "Variable selection in high-dimensional linear models: partially faithful distributions and the PC-simple algorithm", <a href="http://dx.doi.org/10.1093/biomet/asq008"><cite>Biometrika</cite> <strong>97</strong> (2010): 261--278</a>
+	<li>Peter B&uuml;hlmann and Sara van de
+Geer, <cite><a href="http://bactra.org/weblog/algae-2011-12.html#buhlmann-van-de-geer">Statistics
+for High-Dimensional Data: Methods, Theory and Applications</a></cite>
+[State-of-the art (2011) compendium of what's known about using
+high-dimensional regression, especially but not just the Lasso.]
+	<li>A. Buja, R. Berk, L. Brown, E. George, E. Pitkin, M. Traskin,
+K. Zhan, L. Zhao, "Models as Approximations: How Random Predictors and Model
+Violations Invalidate Classical Inference in
+Regression", <a href="http://arxiv.org/abs/1404.1578">arxiv:1404.1578</a>
+	<li>Raymond J. Carroll, Aurore Delaigle, and Peter Hall, "Nonparametric
+Prediction in Measurement Error
+Models", <cite><a href="http://dx.doi.org/10.1198/jasa.2009.tm07543">Journal of
+the American Statistical Association</cite> <strong>104</strong> (2009):
+993--1003</a>
+	<li>Raymond J. Carroll, J. D. Maca and D. Ruppert, "Nonparametric regression in the presence of measurement error", <a href="http://dx.doi.org/10.1093/biomet/86.3.541"><cite>Biometrika</cite> <strong>86</strong> (1999): 541--554</a>
+	<li>Kevin A. Clarke, "The Phantom Menace: Omitted Variables Bias in
+Econometric Research"
+[<a href="http://www.saramitchell.org/clarke05.pdf">PDF</a>.  Or: Kitchen-sink
+regressions considered harmful.  Including extra variables in your linear
+regression may or may not reduce the bias in your estimate of any particular
+coefficients of interest, depending on the correlations between the added
+variables, the predictors of interest, the response, and omitted relevant
+variables.  Adding more variables always increases the variance of your
+estimates.]
+	<li>Eduardo Corona, Terran Lane, Curtis Storlie, Joshua Neil, "Using Laplacian Methods, RKHS Smoothing Splines and Bayesian Estimation as a framework for Regression on Graph and Graph Related Domains" [Technical report, University of New Mexico Computer Science, 2008-06, <a href="http://www.cs.unm.edu/~treport/tr/08-06/laplacian-rkhs.pdf">PDF</a>]
+	<li>Paramveer S. Dhillon, Dean P. Foster, Sham M. Kakade, Lyle H. Ungar, "A Risk Comparison of Ordinary Least Squares vs. Ridge Regression", <a href="https://jmlr.org/papers/v14/dhillon13a.html"><cite>Journal of Machine Learning Research</cite> <strong>14</strong> (2013): 1505--1511</a>
+	<li>William H. DuMouchel and Greg J. Duncan, "Using Sample Survey
+Weights in Multiple Regression Analysis of Stratified
+Samples", <cite>Proceedings of the Survey Research Methods Section, American
+Statistical Association</cite> (1981), pp. 629--637
+[<a href="http://www.amstat.org/sections/SRMS/Proceedings/papers/1981_135.pdf">PDF
+reprint</a>; presumably very similar to "Using Sample Survey Weights to Compare
+Various Linear Regression Models", <cite>Journal of the American Statistical
+Association</cite> <strong>78</strong> (1983): 535--543, but I have not looked
+at the latter]
+	<li>Andrew Gelman and Iain Pardoe, "Average predictive comparisons
+for models with nonlinearity, interactions, and variance components",
+<cite>Sociological Methodology</cite> forthcoming (2007)
+[<a
+href="http://www.stat.columbia.edu/~gelman/research/published/ape17.pdf">PDF
+preprint</a>,
+Gelman's <a
+href="http://www.stat.columbia.edu/~cook/movabletype/archives/2007/08/average_predict.html">comments</a>]
+	<li>Lee-Ad Gottlieb, Aryeh Kontorovich, Robert Krauthgamer, "Efficient Regression in Metric Spaces via Approximate Lipschitz Extension", <a href="http://arxiv.org/abs/1111.4470">arxiv:1111.4470</a>
+	<li>L&aacute;szlo Gy&ouml;rfi, Michael Kohler, Adam Krzyzak and Harro Walk</a>, <cite><a href="http://bactra.org/weblog/algae-2015-06.html#dftnpr">A Distribution-Free Theory of Nonparametric Regression</a></cite>
+	<li>Berthold R. Haag, "Non-parametric Regression Tests Using Dimension
+Reduction Techniques", <a href="http://dx.doi.org/10.1111/j.1467-9469.2008.00608.x"><citE>Scandinavian Journal of Statistics</citE> <strong>35</strong> (2008): 719--738</a>
+	<li>Peter Hall, "On Bootstrap Confidence Intervals in Nonparametric
+Regression", <a href="http://projecteuclid.org/euclid.aos/1176348652"><cite>Annals of Statistics</cite> <strong>20</strong> (1992): 695--711</a>
+	<li>Peter Hall and Joel Horowitz, "A simple bootstrap method for constructing nonparametric confidence bands for functions", <a href="http://dx.doi.org/10.1214/13-AOS1137"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 1892--1921</a>, <a href="http://arxiv.org/abs/1309.4864">arxiv:1309.4864</a>
+	<li>W.  H&auml;rdle and E. Mammen, "Comparing Nonparametric Versus Parametric Regression Fits", <a href="https://doi.org/10.1214/aos/1176349403">Annals of Statistics</cite> <strong>21</strong> (1993): 1926--1947</a>
+	<li>Jeffrey D. Hart, <cite><a href="http://bactra.org/weblog/algae-2009-10.html#hart-on-smoothing">Nonparametric Smoothing and Lack-of-Fit
+Tests</a></cite>
+	<li>Yongmiao Hong and Halbert White, "Consistent Specification Testing Via Nonparametric Series Regression", <cite>Econometrica</cite> <strong>63</strong> (1995): 1133--1159 [<a href="http://www.jstor.org/stable/2171724">JSTOR</a>]
+	<li>Adel Javanmard, Andrea Montanari, "Confidence Intervals and Hypothesis Testing for High-Dimensional Regression", <a href="http://arxiv.org/abs/1306.3171">arxiv:1306.3171</a>
+	<li>M. Kohler, A. Krzyzak and D. Schafer, "Application of
+structural risk minimization to multivariate smoothing spline regression
+estimates", <a href="http://projecteuclid.org/euclid.bj/1078681380"><cite>Bernoulli</cite> <strong>8</strong> (2002): 475--490</a>
+	<li>Alexander Korostelev, "A minimaxity criterion in nonparametric regression based on large-deviations probabilities", <a href="http://dx.doi.org/10.1214/aos/1032526957"><cite>Annals of Statistics</cite> <strong>24</strong> (1996): 1075--1083</a>
+	<li>Jon Lafferty and Larry Wasserman [To be honest, I haven't checked to see how different these two papers actually are...]
+		<ul>
+		<li>"Rodeo: Sparse Nonparametric
+Regression in High Dimensions", <a
+href="http://arxiv.org/abs/math.ST/0506342">math.ST/0506342</a>
+		<li>"Rodeo: Sparse, greedy nonparametric regression", <cite>Annals of Statistics</cite> <strong>36</strong> (2008): 27--63, <a href="http://arxiv.org/abs/0803.1709">arxiv:0803.1709</a>
+		</ul>
+	<li>Diane Lambert and Kathryn Roeder, "Overdispersion Diagnostics for
+Generalized Linear Models", <cite>Journal of the American Statistical
+	    Association</cite> <strong>90</strong> (1995): 1225--1236
+[<a href="http://www.jstor.org/stable/2291513">JSTOR</a>]
+	<li>Abdelkader Mokkadem, Mariane Pelletier, Yousri Slaoui, "Revisiting
+R&eacute;v&eacute;sz's stochastic approximation method for the estimation of a
+regression
+function", <a href="http://arxiv.org/abs/0812.3973">arxiv:0812.3973</a>
+	<li>Patrick O. Perry, "Fast Moment-Based Estimation for Hierarchical Models", <a href="http://arxiv.org/abs/1504.04941">arxiv:1504.04941</a>
+	<li>Garvesh Raskutti, Martin J. Wainwright, and Bin
+Yu, "Early stopping and non-parametric regression: An optimal and data-dependent stopping rule", <a href="http://arxiv.org/abs/1306.3574">arxiv:1306.3574</a>
+	<li>B. W. Silverman, "Spline Smoothing: The Equivalent Variable Kernel
+Method", <a href="http://dx.doi.org/http://projecteuclid.org/euclid.aos/1176346710"><cite>Annals
+of Statistics</cite> <strong>12</strong> (1984): 898--916</a>
+	<li>Ryan J. Tibshirani, "Degrees of Freedom and Model Search", <a href="http://arxiv.org/abs/1402.1920">arxiv:1402.1920</a>
+	<li>Gerhard Tutz, <cite><a href="http://bactra.org/weblog/algae-2016-09.html#tutz">Regression for Categorical Data</a></cite>
+	<li>Sara van de Geer, <cite>Empirical Process Theory in
+M-Estimation</cite>
+	<li><a href="http://www.stat.wisc.edu/~wahba/">Grace Wahba</a>,
+<cite>Spline Models for Observational Data</cite>
+	<li>Jianming Ye, "On Measuring and Correcting the Effects of Data Mining and Model Selection", <a href="http://dx.doi.org/10.1080/01621459.1998.10474094"><cite>Journal of the American Statistical Association</cite> <strong>93</strong> (1998): 120--131</a>
+	</ul>
+
+<ul>Recommended, historical:
+	<li>Erich L. Lehmann, "On the history and use of some standard statistical models", <a href="http://projecteuclid.org/euclid.imsc/1207580081">pp. 114--126 in Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics: Essays in Honor of David A. Freedman</cite></a>
+	<li>E. T. Whittaker, "On a New Method of Graduation",
+<a href="http://dx.doi.org/10.1017/S001309150000359X">Proceedings of the
+Edinburgh Mathematical Society</cite> <strong>41</strong> (1922): 63--75</a>
+[Introduces splines, complete with the Bayesian derivation (if you are in to
+that sort of thing), though without the name.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li><cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite> [Presumes at least some acquaintance with linear regression, however]
+	<li><cite><a href="http://www.stat.cmu.edu/~cshalizi/TALR/">The Truth About Linear Regression</a></cite> [Draft textbook for a first course in
+linear regression for undergraduates]
+	</ul>
+
+
+<ul>To read, teaching:
+	<li>Adrian W. Bowman and Adelchi Azzalini, <cite>Applied Smoothing
+Techniques for Data Analysis: The Kernel Approach with S-Plus
+Illustrations</cite>
+	<li><a href="http://www.stat.columbia.edu/~gelman/">Andrew Gelman</a> and Jennifer Hill, <citE>Data Analysis Using Regression and Multilevel/Hierarchical Models</cite>
+	</ul>
+
+<ul>To read, learning:
+	<li>Elena Andreou and Bas J. M. Werker, "An Alternative Asymptotic Analysis of Residual-Based Statistics", <a href="http://dx.doi.org/10.1162/REST_a_00151"><cite>Review of Economics and Statistics</cite> <strong>94</strong> (2012): 88--99</a>
+	<li>Sylvain Arlot, "Choosing a penalty for model selection in heteroscedastic regression", <a href="http://arxiv.org/abs/0812.3141">arxiv:0812.3141</a>
+	<li>Sylvain Arlot and Pascal Massart, "Data-driven Calibration of Penalties for Least-Squares Regression", <a href="http://jmlr.csail.mit.edu/papers/v10/arlot09a.html"><cite>Journal of Machine Learning Research</cite> <strong>10</strong> (2009): 245--279</a>
+	<li>Anil Aswani, Peter Bickel, and Claire Tomlin, "Regression on manifolds: Estimation of the exterior derivative", <a href="http://projecteuclid.org/euclid.aos/1291388369"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 48--81</a>
+	<li>Jean-Baptiste Aubin, Samuela Leoni-Aubin, "A Simple Misspecification Test for Regression Models", <a href="http://arxiv.org/abs/1003.2294">arxiv:1003.2294</a>
+	<li>Jean-Yves Audibert and Olivier Catoni, "Robust linear least squares regression", <a href="http://dx.doi.org/10.1214/11-AOS918"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 2766--2794</a>
+	<li>Alexandre Belloni, Victor Chernozhukov, "High Dimensional Sparse Econometric Models: An Introduction", <a href="http://arxiv.org/abs/1106.5242">arxiv:1106.5242</a>
+	<li>Gilles Blanchard, Nicole Kraemer, "Kernel Conjugate Gradient is
+Universally
+Consistent", <a href="http://arxiv.org/abs/0902.4380">arxiv:0902.4380</a>
+["approximate solutions are constructed by projections onto a nested set of
+data-dependent subspaces"]
+	<li>Borowiak, <cite>Model Discrimination for Nonlinear Regression
+Models</cite>
+	<li>Lawrence D. Brown, T. Tony Cai, and Harrison H. Zhou, "Nonparametric regression in exponential families", <a href="http://projecteuclid.org/euclid.aos/1278861241"><cite>Annals of Statistics</citE> <strong>38</strong> (2010): 2005--2046</a>
+	<li>Peter B&uuml;hlmann, "Statistical significance in high-dimensional linear models", <a href="http://arxiv.org/abs/1202.1377">arxiv:1202.1377</a> [Not sure if this goes beyond what's in B&uuml;hlmann and van de Geer]
+	<li>Florentina Bunea, Seth Strimas-Mackey, Marten Wegkamp, "Interpolating Predictors in High-Dimensional Factor Regression", <a href="https://jmlr.org/papers/v23/20-112.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 10</a>
+	<li>T. Tony Cai, "Minimax and Adaptive Inference in Nonparametric Function Estimation", <a href="http://dx.doi.org/10.1214/11-STS355"><cite>Statistical Science</cite> <Strong>27</strong> (2012): 31--50</a>, <a href="http://arxiv.org/abs/1203.4911">arxiv:1203.4911</a>
+	<li>T. Tony Cai, Harrison H. Zhou, "Asymptotic equivalence and adaptive estimation for robust nonparametric regression", <cite>Annals of
+Statistics</cite> <strong>37</strong> (2009): 3204--3235, <a href="http://arxiv.org/abs/0909.0343">arxiv:0909.0343</a>
+	<li>Andrew V. Carter, "Asymptotic approximation of nonparametric regression experiments with unknown variances", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 1644--1673, <a href="http://arxiv.org/abs/0710.3647">arxiv:0710.3647</a>
+	<li>Ming-Yen Cheng, Hau-tieng Wu, "Local Linear Regression on Manifolds and its Geometric Interpretation", <a href="http://arxiv.org/abs/1201.0327">arxiv:1201.0327</a>
+	<li>La&euml;titia Comminges, Arnak Dalalyan, "Tight conditions for consistent variable selection in high dimensional nonparametric regression", <a href="http://arxiv.org/abs/1102.3616">arxiv:1102.3616</a>
+	<li>R. Dennis Cook, Liliana Forzani, and Adam J. Rothman, "Estimating sufficient reductions of the predictors in abundant high-dimensional regressions", <a href="http://dx.doi.org/10.1214/11-AOS962"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 353--384</a>
+	<li>Arnak Dalalyan and Alexandre B. Tsybakov, "Sparse Regression Learning by Aggregation and Langevin Monte-Carlo", <a href="http://arxiv.org/abs/0903.1223">arxiv:0903.1223</a>
+	<li>Laurie Davies, Lutz D&uuml;mbgen, "A Model-free Approach to Linear Least Squares Regression with Exact Probabilities and Applications to Covariate Selection", <a href="http://arxiv.org/abs/1906.01990">arxiv:1906.01990</a>
+	<li>Robert Davies, Christopher Withers, and Saralees Nadarajah, "Confidence intervals in a regression with both linear and non-linear terms", <a href="http://dx.doi.org/10.1214/11-EJS620"><cite>Electronic Journal of Statistics</cite> <strong>5</strong> (2011): 603--618</a>
+	<li>Aurore Delaigle, Peter Hall, Hans-Georg M&uuml;ller, "Accelerated convergence for nonparametric regression with coarsened predictors", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2639--2653, <a href="http://arxiv.org/abs/0803.3017">arxiv:0803.3017</a>
+	<li>Ruben Dezeure, Peter B&uuml;hlmann, Lukas Meier, Nicolai Meinshausen, "High-dimensional Inference: Confidence intervals, p-values and R-Software hdi", <a href="http://arxiv.org/abs/1408.4026">arxiv:1408.4026</a>
+	<li>Charanpal Dhanjal, Nicolas Baskiotis, St&eacute;phan Cl&eacute;men&ccdeil;on and Nicolas Usunier, "An Empirical Comparison of V-fold Penalisation and Cross Validation for Model Selection in Distribution-Free Regression", <a href="http://arxiv.org/abs/1212.1780">arxiv:1212.1780</a>
+	<li>Wei Dou, David Pollard, Harrison H. Zhou, "Functional
+regression for general exponential families", <a href="http://arxiv.org/abs/1001.3742">arxiv:1001.3742</a>
+	<li>Sam Efromovich
+		<ul>
+		<li><cite>Nonparametric Curve Estimation</cite>
+		<li>"Conditional density estimation in a regression
+setting", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2504--2535, <a href="http://arxiv.org/abs/0803.2984">arxiv:0803.2984</a>
+		</ul>
+	<li>P. P. B. Eggermont, V. N. LaRiccia, "Uniform error bounds for smoothing splines", <a href="http://arxiv.org/abs/math/0612776">arxiv:math/0612776</a>
+	<li>P. P. B. Eggermont and V. N. LaRiccia, <cite>Maximum Penalized
+Likelihood Estimation, vol. II: Regression</cite> [Enthusiastic review in
+JASA (<strong>104</strong> (2010): 1628), appears self-contained]
+	<li>Jianqing Fan, Shaojun Guo and Ning Hao, "Variance estimation using refitted cross-validation in ultrahigh dimensional regression", <a href="http://dx.doi.org/10.1111/j.1467-9868.2011.01005.x"><cite>Journal of the Royal Statistical Society B</cite> <strong>74</strong> (2012): 37--65</a>
+	<li>Cheryl J. Flynn, Clifford M. Hurvich, Jeffrey S. Simonoff, "On the Sensitivity of the Lasso to the Number of Predictor Variables", <a href="http://arxiv.org/abs/1403.4544">arxiv:1403.4544</a>
+	<li>Jose M. Gonzalez-Barrios and Silvia Ruiz-Velasco, "Regression
+analysis and dependence", <a
+href="http://dx.doi.org/10.1007/s001840400325"><cite>Metrica</cite>
+<strong>61</strong> (2005): 73--87</a>
+	<li>Juan M Gorriz, J. Ramirez, F. Segovia, F. J. Martinez-Murcia, C. Jiménez-Mesa, J. Suckling, "Statistical Agnostic Regression: a machine learning method to validate regression models", <a href="http://arxiv.org/abs/2402.15213">arxiv:2402.15213</a> [I am <a href="https://pinboard.in/u:cshalizi/b:3c164bcb0d95">intensely skeptical</a>, but I should read this before
+dismissing it.]
+	<li>Marvin H. J. Gruber, <cite><a href="http://jhupbooks.press.jhu.edu/ecom/MasterServlet/GetItemDetailsHandler?iN=9780801894268&qty=1&viewMode=3">Regression Estimators: A Comparative
+Study</a></cite>
+	<li>Chong Gu, <cite><a href="http://www.springer.com/book/978-1-4614-5368-0">Smoothing Spline ANOVA Models</a></cite>
+	<li>Haijie Gu, John Lafferty, "Sequential Nonparametric Regression", <a href="http://arxiv.org/abs/1206.6408">arxiv:1206.6408</a>
+	<li>Emmanuel Guerre and Pascal Lavergne, "Data-driven rate-optimal
+specification testing in regression models",  <a
+href="http://dx.doi.org/http://dx.doi.org/10%2E1214/009053604000001200"><cite>Annals
+of Statistics</cite> <strong>33</strong> (2005): 840--870</a>, <a
+href="http://arxiv.org/abs/math.ST/0505640">math.ST/0505640</a>
+	<li>P. Richard Hahn, Sayan Mukherjee, Carlos Carvalho, "Predictor-dependent shrinkage for linear regression via partial factor modeling", <a href="http://arxiv.org/abs/1011.3725">arxiv:1011.3725</a>
+	<li>Peter Hall, Joel L. Horowitz, "Nonparametric methods for inference in the presence of instrumental variables", <cite>Annals of Statistics</cite>
+<strong>33</strong> (2005): 2904--2929, <a href="http://arxiv.org/abs/math/0603130">arxiv:math/0603130</a>
+	<li>Bruce E. Hansen
+		<ul>
+		<li>"Uniform Convergence Rates for Kernel Estimation with
+Dependent Data", <cite>Econometric Theory</cite> <strong>24</strong>
+(2008): 726--748 [<a href="http://www.ssc.wisc.edu/~bhansen/papers/et_08.html">abstract with link to free PDF</a>]
+		<li><cite><a href="http://www.ssc.wisc.edu/~bhansen/econometrics/">Econometrics</a></cite>
+		</ul>
+	<li>Wolfgang H&auml;rdle, <cite><a href="http://fedc.wiwi.hu-berlin.de/xplore/ebooks/html/anr/">Applied Nonparametric Regression</a></cite>
+	<li>Wolfgang H&auml;rdle, Marlene M&uuml;ller, Stefan Sperlich and
+Axel Werwatz, <cite><a href="http://fedc.wiwi.hu-berlin.de/xplore/ebooks/html/spm/">Nonparametric and Semiparametric Models: An Introduction</a></cite>
+	<li>Jeffrey D. Hart, "Smoothing-inspired lack-of-fit tests based on ranks", <a href="http://arxiv.org/abs/0805.2285">arxiv:0805.2285</a>
+	<li>Elad Hazan, Tomer Koren, "Linear Regression with Limited Observation", <a href="http://arxiv.org/abs/1206.4678">arxiv:1206.4678</a>
+	<li>Mohamed Hebiri and Sara A. Van De Geer, "The Smooth-Lasso and other $\ell_1+\ell_2$-penalized methods", <a href="http://arxiv.org/abs/1003.4885">arxiv:1003.4885</a>
+	<li>Nancy Heckman, "The theory and application of penalized methods or Reproducing Kernel Hilbert Spaces made easy", <a href="http://arxiv.org/abs/1111.1915">arxiv:1111.1915</a>
+	<li>Tim Hesterberg, Nam Hee Choi, Lukas Meier, Chris Fraley, "Least angle and $\ell_1$ penalized regression: A review", <cite>Statistics Surveys</cite>
+<strong>2</strong> (2008): 61--93, <a href="http://arxiv.org/abs/0802.0964">arxiv:0802.0964</a>
+	<li>Jacob Hinkle, Prasanna Muralidharan, P. Thomas Fletcher, Sarang Joshi, "Polynomial Regression on Riemannian Manifolds", <a href="http://arxiv.org/abs/1201.2395">arxiv:1201.2395</a>
+	<li>Giles Hooker and Saharon Rosset, "Prediction-based
+regularization using data augmented regression", <a href="http://dx.doi.org/10.1007/s11222-010-9220-1"><cite>Statistics
+and Computing</cite> <strong>22</strong> (2011): 237--249</a>
+	<li>Joel L. Horowitz, Enno Mammen, "Rate-optimal estimation for a general class of nonparametric regression models with unknown link functions", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2589--2619, <a href="http://arxiv.org/abs/0803.2999">arxiv:0803.2999</a>
+	<li>Torsten Hothorn, Thomas Kneib, Peter B&uuml;hlmann, "Conditional transformation models", <a href="http://dx.doi.org/10.1111/rssb.12017"><cite>Journal of the Royal Statistical Society B</cite> <strong>forthcoming</strong></a>
+	<li>Salvatore Ingrassia, Simona C. Minotti, Giorgio Vittadini, "Local
+statistical modeling by cluster-weighted"
+[sic], <a href="http://arxiv.org/abs/0911.2634">arxiv:0911.2634</a> [Revisiting
+Gershenfeld et al.'s "cluster-weighted modeling" from a more properly
+statistical perspective]
+	<li>Sameer M. Jalnapurkar, "Learning a regression function via Tikhonov
+regularization", <a href="http://arxiv.org/abs/math.ST/0509420">math.ST/0509420</a>
+	<li>Bo Kai, Runze Li and Hui Zou, "Local composite quantile regression smoothing: an efficient and safe alternative to local polynomial regression",
+<a href="http://dx.doi.org/10.1111/j.1467-9868.2009.00725.x">Journal of the Royal Statistical Society</cite>
+B <strong>72</strong> (2010): 49--69</a>
+	<li>Gerard Kerkyacharian, Mathilde Mougeot, Dominique Picard, Karine Tribouley, "Learning Out of Leaders", <a href="http://arxiv.org/abs/1001.1919">arxiv:1001.1919</a>
+	<li>Estate V. Khmaladze, Hira L. Koul, "Goodness-of-fit problem for errors in nonparametric regression: Distribution free approach", <cite>Annals
+of Statistics</cite> <strong>37</strong> (2009): 3165--3185, <a href="http://arxiv.org/abs/0909.0170">arxiv:0909.0170</a>
+	<li>Heeyoung Kim and Xiaoming Huo, "Asymptotic optimality of a multivariate version of the generalized cross validation in adaptive smoothing splines",
+<a href="http://dx.doi.org/10.1214/14-EJS879"><cite>Electronic Journal of Statistics</cite> <strong>8</strong> (2014): 159--183</a>
+	<li>Hoyt Koepke, Mikhail Bilenko, "Fast Prediction of New Feature Utility", <a href="http://arxiv.org/abs/1206.4680">arxiv:1206.4680</a>
+	<li>Michael R. Kosorok, <cite>Introduction to Empirical Processes and
+Semiparametric Inference</cite>
+[<a href="http://www.bios.unc.edu/~kosorok/current.pdf">partial PDF
+preprint</a>]
+	<li>Nicole Kraemer, Anne-Laure Boulesteix, Gerhard Tutz, "Penalized
+Partial Least Squares Based on B-Splines
+Transformations", <a
+href="http://arxiv.org/abs/math.ST/0608576">math.ST/0608576</a>
+	<li>Tatyana Krivobokova, Thomas Kneib, and Gerda Claeskens,
+"Simultaneous Confidence Bands for Penalized Spline Estimators",
+<a href="http://dx.doi.org/10.1198/jasa.2010.tm09165"><citE>Journal of the American Statistical Association</cite>
+<strong>105</strong> (2010): 852--863</a>
+	<li>Arne Kovac, Andrew D.A.C. Smith, "Regression on a Graph", <a href="http://dx.doi.org/10.1198/jcgs.2011.09203"><cite>Journal of Computational and Graphical Statistics</cite> <strong>20</strong> (2011): 432--447</a>, <a href="http://arxiv.org/abs/0911.1928">arxiv:0911.1928</a>
+	<li>Tatyana Krivobokova, "Smoothing parameter selection in two frameworks for penalized splines", <a href="http://dx.doi.org/10.1111/rssb.12010"><cite>Journal of the Royal Statistical Society B</cite> <strong>75</strong> (2013): 725--741</a>
+	<li>Rafal Kulik and Cornelia Wichelhaus, "Nonparametric conditional variance and error density estimation in regression models with dependent errors and predictors", <a href="http://projecteuclid.org/euclid.ejs/1314018118"><cite>Electronic Journal of Statistics</cite>
+<strong>5</strong> (2011): 856--898</a>
+	<li>Pascal Lavergne, Samuel Maistre, and Valentin Patilea, "A significance test for covariates in nonparametric regression", <a href="http;//dx.doi.org/10.1214/15-EJS1005"><cite>Electronic Journal of Statistics</cite> <strong>9</strong> (2015): 643--678</a>
+	<li>Tri M. Le, Bertrand S. Clarke, "Model Averaging Is Asymptotically Bevtter Than Model Selection For Prediction", <a href="https://jmlr.org/papers/v23/20-874.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 33</a>
+	<li>Hannes Leeb, "Evaluation and selection of models for out-of-sample prediction when the sample size is small relative to the complexity of the data-generating process", <cite>Bernoulli</cite> <strong>14</strong> (2008): 661--690,
+<a href="http://arxiv.org/abs/0802.3364">arxiv:0802.3364</a>
+	<li>Qi Li and Jeffrey Scott Racine, <cite>Nonparametric Econometrics: Theory and Practice</cite>
+	<li>Yehua Li and Tailen Hsing, "Uniform convergence rates for nonparametric regression and principal component analysis in functional/longitudinal data", <a href="http://projecteuclid.org/euclid.aos/1284988408"><cite>Annals of Statistics</cite> <strong>38</strong>
+(2010): 3321--3351</a>
+	<li>Heng Lian, "Convergence of Nonparametric Functional Regression Estimates with Functional Responses", <a href="http://arxiv.org/abs/1111.6230">arxiv:1111.6230</a>
+	<li>Han Liu, Xi Chen, John Lafferty and Larry Wasserman, "Graph-Valued
+Regression", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0455.pdf">PDF</a>], <a href="http://arxiv.org/abs/1006.3972">arxiv:1006.3972</a>
+	<li>Oliver Linton and Zhijie Xiao, "A Nonparametric Regression
+Estimator That Adapts To Error Distribution of Unknown Form",
+<a href="http://dx.doi.org/10.1017/S026646660707017X"><cite>Econometric
+Theory</cite> <strong>23</strong> (2007): 371--413</a>
+	<li>James Robert Lloyd, David Duvenaud, Roger Grosse, Joshua B. Tenenbaum, Zoubin Ghahramani, "Automatic Construction and Natural-Language Description of Nonparametric Regression Models", <a href="http://arxiv.org/abs/1402.4304">arxiv:1402.4304</a>
+	<li>Po-Ling Loh, Martin J. Wainwright, "High-dimensional regression with noisy and missing data: Provable guarantees with non-convexity", <a href="http://dx.doi/org/10.1214/12-AOS1018"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 1637--1664</a>, <a href="http://arxiv.org/abs/1109.3714">arxiv:1109.3714</a>
+	<li>Djamal Louani, Sidi Mohamed Ould Maouloud, "Large Deviation Results for the Nonparametric Regression Function Estimator on Functional Data", <a href="http://arxiv.org/abs/1111.5989">arxiv:1111.5989</a>
+	<li>Enno Mammen, Christoph Rothe, and Melanie Schienle, "Nonparametric regression with nonparametrically generated covariates", <a href="http://dx.doi.org/10.1214/12-AOS995"><cite>Annals of Statististics</cite> <strong>40</strong> (2012): 1132--1170</a>
+	<li>Charles E. McCulloch, John M. Neuhaus, "Misspecifying the Shape of a Random Effects Distribution: Why Getting It Wrong May Not Matter", <cite>Statistical Science</cite> <strong>@6</strong> (2011): 388--402, <a href="http://arxiv.org/abs/1201.1980">arxiv:1201.1980</a>
+	<li>Hugh Miller and Peter Hall, "Local polynomial regression and variable selection", <a href="http://arxiv.org/abs/1006.3342">arxiv:1006.3342</a>
+	<li>Jessica Minnier, Lu Tian and Tianxi Cai, "A Perturbation Method for Inference on Regularized Regression Estimates", <a href="http://dx.doi.org/10.1198/jasa.2011.tm10382"><cite>Journal of the American Statistical Association</cite> <strong>106</strong> (2011): 1371--1382</a>
+	<li>Ursula U. M&uuml;ller and Ingrid Van Keilegom, "Efficient parameter estimation in regression with missing responses", <a href="http://dx.doi.org/10.1214/12-EJS708"><cite>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 1200--1219</a>
+	<li>Richard Nickl and Sara van de Geer, "Confidence sets in sparse regression", <a href="http://dx.doi.org/10.1214/13-AOS1170"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2852--2876</a>, <a href="http://arxiv.org/abs/1209.1508">arxiv:1209.1508</a>
+	<li>Andriy Norets, "Approximation of conditional densities by smooth mixtures of regressions", <cite>Annals of Statistics</citE> <strong>38</strong>
+(2010): 1733--1766</a>, <a href="http://arxiv.org/abs/1010.0581">arxiv:1010.0581</a>
+	<li>Philippe Rigollet, "Maximum likelihood aggregation and
+misspecified generalized linear models", <a href="http://arxiv.org/abs/0911.2919">arxiv:0911.2919</a>
+ 	<li>Cynthia Rudin, "Stability Analysis for Regularized Least Squares
+Regression", <a href="http://arxiv.org/abs/cs.LG/0502016">cs.LG/0502016</a>
+	<li>Laura M. Sangalli, James O. Ramsay, Timothy O. Ramsay, "Spatial spline regression models", <a href="http://dx.doi.org/10.1111/rssb.12009"><cite>Journal of the Royal Statistical Society B</cite> <strong>75</strong> (2013): 681--703</a>
+	<li>George A. F. Seber and C. J. Wild, <citE>Nonlinear Regression</cite>
+	<li>Arnab Sen, Bodhisattva Sen, "On Testing Independence and Goodness-of-fit in Linear Models", <a href="http://arxiv.org/abs/1302.5831">arxiv:1302.5831</a>
+	<li>Zuofeng Shang and Guang Cheng, "Local and global asymptotic inference in smoothing spline models", <a href="http://dx.doi.org/"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2608--2638</a>
+	<li>David Shilane, Richard H. Liang and Sandrine Dudoit, "Loss-Based
+Estimation with Evolutionary Algorithms and Cross-Validation",
+UC Berkeley Biostatistics Working Paper 227 [<a href="http://www.bepress.com/ucbbiostat/paper227/">Abstract, PDF</a>]
+	<li>Tom A. B. Snijders and Johannes Berkhof, "Diagnostic Checks for
+Multilevel Models"
+	<li>Emre Soyer and Robin M. Hogarth, "The illusion of predictability:
+How regression statistics mislead experts" [<a href="http://emresoyer.com/Publications_files/Soyer%20%26%20Hogarth_2012.pdf">PDF preprint</a>]
+ 	<li>Aris Spanos, "Revisiting the Omitted Variables Argument:
+Substantive vs. Statistical Adequacy" [<a href="http://www.error06.econ.vt.edu/Spanosb.pdf">PDF preprint</a>]
+	<li>Pablo Sprechmann, Igancio Ramirez, Guillermo Sapiro and Yonina C. Eldar, "C-HiLasso: A Collaborative Hierarchical Sparse Modeling Framework", <a href="http://arxiv.org/abs/1006.1346">arxiv:1006.1346</a>
+	<li>Ingo Steinwart and Andreas Christmann, <cite>Support
+Vector Machines</cite>
+	<li>Curtis B. Storlie, Howard D. Bondell, and Brian J. Reich, "A Locally Adaptive Penalty for Estimation of Functions With Varying Roughness", <a href="http://dx.doi.org/10.1198/jcgs.2010.09020"><cite>Journal of Computational and Graphical Statistics</cite> (2010): forthcoming</a>
+	<li>Liangjun Su and Aman Ullah, "Local polynomial estimation of nonparametric simultaneous equations models", <a href="http://dx.doi.org/10.1016/j.jeconom.2008.01.002"><cite>Journal of Econometrics</citE> <strong>144</strong> (2008): 193--218</a>
+	<li>Ryan J. Tibshirani, "The Lasso Problem and Uniqueness", <a href="http://arxiv.org/abs/1206.0313">arxiv:1206.0313</a>
+	<li>Jo-Anne Ting, Aaron D'Souza, Sethu Vijayakumar and Stefan Schaal,
+"Efficient Learning and Feature Selection in High-Dimensional Regression",
+<a href="http://dx.doi.org/10.1162/neco.2009.02-08-702"><cite>Neural Computation</cite> <strong>22</strong>
+(2010): 831--886</a>
+	<li>Daniell Toth and John L. Eltinge, "Building Consistent Regression Trees From Complex Sample Data", <a href="http://dx.doi.org/10.1198/jasa.2011.tm10383"><cite>Journal of the American Statistical Association</cite> <strong>106</strong> (2011): 1626--1636</a>
+	<li>Minh-Ngoc Tran, David Nott, Chenlei Leng, "The Predictive
+Lasso", <a href="http://arxiv.org/abs/1009.2302">arxiv:1009.2302</a>
+	<li>Gerhard Tutz and Sebastian Petty, "Nonparametric estimation of
+the link function including variable selection", <a href="http://dx.doi.org/10.1007/s11222-011-9246-z"><cite>Statistics and Computing</cite> <strong>22</strong> (2011): 545--561</a>
+	<li>Gerhard Tutz and Jan Ulbricht, "Penalized regression with
+correlation-based
+penalty", <a href="http://dx.doi.org/10.1007/s11222-008-9088-5"><cite>Statistics
+and Computing</cite>
+<strong>19</strong> (2008): 239--253</a>
+	<li>Samuel Vaiter, Mohammad Golbabaee, Jalal Fadili, Gabriel Peyr&eacute;, "Model Selection with Piecewise Regular Gauges", <a href="http://arxiv.org/abs/1307.2342">arxiv:1307.2342</a>
+	<li>Sara van de Geer, Johannes Lederer, "The Lasso, correlated
+design, and improved oracle inequalities", <a href="http://arxiv.org/abs/1107.0189">arxiv:1107.0189</a>
+	<li>Daniela M. Witten and Robert Tibshirani, "Covariance-regularized
+regression and classification for high dimensional problems", <a href="http://dx.doi.org/10.1111/j.1467-9868.2009.00699.x"><citE>Journal of the Royal
+Statistical Society B</cite> <strong>71</strong> (2009): 615--636</a>
+	<li>Yun Yang and Surya T. Tokdar, "Minimax-optimal nonparametric regression in high dimensions", <a href="http://dx.doi.org/10.1214/14-AOS1289"><cite>Annals of Statistics</cite> <strong>43</strong> (2015): 652--674</a>
+	<li>Adriano Zanin Zambom, Michael Akritas, "Nonparametric Model Checking and Variable Selection", <a href="http://arxiv.org/abs/1205.6761">arxiv:1205.6761</a>
+	<li>Hao Helen Zhang, Guang Cheng and Yufeng Liu, "Linear or Nonlinear? Automatic Structure Discovery for Partially Linear Models", <a href="http://dx.doi.org/10.1198/jasa.2011.tm10281"><cite>Journal of the American Statistical Association</cite> <strong>106</strong> (2011): 1099--1112</a> [Presumably they have a reason for not just using an additive model with an extra strong curvature penalty in each univariate smoother.]
+	<li>Zhibiao Zhao and Wei Biao Wu, "Confidence bands in nonparametric time series regression", <a href="http://dx.doi.org/10.1214/07-AOS533"><cite>Annals of Statistics</cite> <strong>36</strong> (2008): 1854--1878</a>, <a href="http://arxiv.org/abs/0808.1010">arxiv:0808.1010</a>
+	<li>Peng Zhau and Bin Yu, "On Model Selection Consistency of Lasso",
+<a
+href="http://jmlr.csail.mit.edu/papers/volume7/zhao06a/zhao06a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>7</strong> (2006): 2541--2563</A>
+	<li>Hongtu Zhu, Joseph G. Ibrahim, Sikyum Lee, Heping Zhang, "Perturbation selection and influence measures in local influence analysis", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2565--2588, <a href="http://arxiv.org/abs/0803.2986">arxiv:0803.2986</a>
+	<li>Ying Zhu, "Phase transitions in nonparametric regressions: a curse of exploiting higher degree smoothness assumptions in finite samples", <a href="http://arxiv.org/abs/2112.03626">arxiv:2112.03626</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/regression.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/regression.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

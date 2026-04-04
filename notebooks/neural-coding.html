@@ -1,0 +1,452 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Neural Coding</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Neural Coding</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 20 September 2001</i>
+
+<hr>
+
+<P>
+
+
+<P>And the statistics of neural spike trains more generally.
+
+<P>Since I've written about the neural coding problem, at great length, in my
+<a href="../reviews/spikes/">review</a> of <cite>Spikes</cite> (see below), I
+won't repeat myself here.
+
+<P><em>Things to try to understand:</em> Distributed and population codes.
+How much can be understood about coding without also understanding computation?
+
+<P><em>Things to do:</em> Causal-state reconstruction on real neural spike
+data.  (Done; see below.)  Transducer state reconstruction; states of the
+inferred transducer = classes of stimuli (+ internal histories) which make a
+difference to the cell.  The information coherence measure should indicate the
+quantity of distributed information in spike-trains.  Calculate for actual
+neuronal circuits; does this interpretation make sense?
+
+<ul>See also:
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="neural-modeling.html">Neural Modeling and Data Analysis</a>
+	<li><a href="parallel.html">Parallel and Distributed Computing</a>
+	<li><a href="point-processes.html">Point Processes</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	<li><a href="synchronization.html">Synchronization</a>
+	<li><a href="neuro-synch.html">Synchronization in Neural Systems</a>
+	<li><a href="time-series.html">Time Series</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Larry Abbott and Terry Sejnowski (eds.), <cite>Neural Codes and Distributed Representations</cite>
+	<li>Chris Eliasmith and Charles Anderson, <cite>Neural Engineering:
+Computation, Representation, and Dynamics in Neurobiological Systems</cite>
+	<li>Liam Paninski, Jonathan Pillow, and Jeremy Lewi, "Statistical
+models for neural encoding, decoding, and optimal stimulus design", to appear
+in P. Cisek, T. Drew and J. Kalaska (eds.), <cite>Computational Neuroscience:
+Progress in Brain Research</cite>
+[<a href="http://www.stat.columbia.edu/~liam/research/pubs/pbr.pdf">PDF
+preprint</a>]
+	<li>Alexandre Pouget, Peter Dayan and Richard S. Zemel, "Inference and
+Computation with Population Codes", <a
+href="http://dx.doi.org/10.1146/annurev.neuro.26.041002.131112"><cite>Annual
+Review of Neuroscience</cite> <strong>26</strong> (2003): 381--401</a>
+	<li>Fred Rieke, David Warland, Rob de Ruyter van Steveninck and William
+Bialek, <cite>Spikes: Exploring the Neural Code</cite>
+[Review: <a href="../reviews/spikes/">Cells That Go <em>ping,</em> or, the
+Value of the Three-Bit Spike</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Jose M. Amigo, Janusz Szczepanski, Elek Wajnryb and Maria
+V. Sanchez-Vives, "Estimating the Entropy Rate of Spike Trains via Lempel-Ziv
+Complexity",
+<a href="http://neco.mitpress.org/cgi/content/abstract/16/4/717"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 717--736</a> [Normally,
+I have <a href="cep-gzip.html">strong views on using Lempel-Ziv to
+measure entropy rates</a>, but here they are using the 1976 Lempel-Ziv
+definitions, not the 1978 ones.  The difference is subtle, but important;
+1978 leads to gzip and practical compression algorithms, but very bad
+entropy estimates; 1976 leads, as they show numerically, to quite good
+entropy rate estimates, at least for some processes.  Thanks to Dr. Szczepanski
+for correspondence about this paper.]
+	<li>Riccardo Barbieri, Loren M. Frank, David P. Nguyen, Michael
+C. Quirk, Victor Solo, Matthew A. Wilson and Emery N. Brown, "Dynamic Analyses
+of Information Encoding in Neural
+Ensembles", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/2/277"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 277--307</a>
+	<li>M. J. Barber, J. W. Clark and C. H. Anderson, "Neural
+Representation of Probabilistic Information," <cite>Neural Computation</cite>
+<strong>15</strong> (2003): 1843--1864, <a
+href="http://arxiv.org/abs/cond-mat/0108425">cond-mat/0108425</a>
+	<li>David Brillinger
+		<ul>
+		<li>"Nerve Cell Spike Train Data Analysis: A Progression of
+Technique," <cite>Journal of the American Statistical Association</cite>
+<strong>87</strong> (1992): 260--270
+		<li>and Allessandro E. P. Villa, "Assessing Connections in
+Networks of Biological Neurons", pp. 77--92 in D. R. Brillinger, L. T.
+Fernholz and S. Morgenthaler (eds.), <cite>The Practice of Data Analysis:
+Essays in Honor of John W. Tukey</cite>
+[<a href="http://stat-www.berkeley.edu/users/brill/Papers/tukey.ps">PS</a>]
+		</ul>
+	<li>A. E. Brockwell, A. L. Rojas and R. E. Kass, "Recursive
+Bayesian Decoding of Motor Cortical Signals by Particle Filtering",
+<a href="http://dx.doi.org/10.1152/jn.00438.2003"><cite>Journal of
+Neurophysiology</cite> <strong>91</strong> (2004): 1899--1907</a> [Very nice,
+especially since they've combining data from multiple experiments.  It is
+a <em>little</em> disappointing that they set up a state-space model, but then
+only use the state to enforce a kind of weak continuity constraint on the
+decoding, rather than trying to capture the actual computations going on.  But
+I should talk to them about that... Appendix A gives a very clear and compact
+explanation of particle filtering.]
+	<li>Uri T. Eden, Loren M. Frank, Riccardo Barbieri, Victor Solo and
+Emery N. Brown, "Dynamic Analysis of Neural Encoding by Point Process Adaptive
+Filtering", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/5/971"><cite>Neural
+Computation</cite> <strong>16</strong> (2005): 971-988</a>
+	<li>Nicol S. Harper and David McAlpine, "Optimal neural population
+coding of an auditory spatial cue", <a
+href="http://dx.doi.org/10.1038/nature02768"><cite>Nature</cite> <strong>430</strong>
+(2004): 682--686</a>
+	<li>Jerome Y. Lettvin, H. R. Maturana, Warren S. McCulloch and
+W. H. Pitts, "What the Frog's Eye Tells the Frog's Brain", <a href="http://dx.doi.org/10.1109/JRPROC.1959.287207"><cite>Proceedings of
+the IRE</cite>, <strong>47</strong> (1959): 1940--1951</a>
+[Reprinted in McCulloch's <cite>Embodiments of Mind</cite>, among other places,
+and available online, e.g., <a href="http://psych.mcmaster.ca/neuroclassics/LettvinEtal1968.pdf">here</a>]
+	<li>Thomas Naselaris, Kendrick N. Kay, Shinji Nishimoto and Jack L. Gallant, "Encoding and decoding in fMRI", <a href="http://dx.doi.org/10.1016/j.neuroimage.2010.07.073"><cite>Neuroimage</cite> <strong>56</strong> (2011): 400--410</a>, <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3037423/">PMC3037423</a>
+	<li>Jonathan W. Pillow, Yashar Ahmadian and Liam Paninski,
+"Model-Based Decoding, Information Estimation, and Change-Point Detection Techniques for Multineuron Spike Trains", <a href="http://dx.doi.org/10.1162/NECO_a_00058"><cite>Neural Computation</cite> <strong>23</strong> (2011): 1--45</a>
+	<li>R. Quian Quiroga, L. Reddy, G. Kreiman, C. Koch and I. Fried,
+"Invariant visual representation by single neurons in the human brain", <a
+href="http://dx.doi.org/10.1038/nature03687"><cite>Nature</cite> <strong>435</strong>
+(2005): 1102--1107</a>
+	<li>Tatyana Sharpee, Nicole C. Rust and William Bialek, "Analyzing
+neural responses to natural signals: maximally informative dimensions", <a href="http://neco.mitpress.org/cgi/content/abstract/16/2/223"><cite>Neural Computation</cite> <strong>16</strong> (2004): 223--250</a>, <a href="http://arxiv.org/abs/physics/0212110">physics/0212110</a>
+	<li>S. P. Strong, Roland Koberle, Rob de Ruyter van Steveninck and
+William Bialek, "Entropy and Information in Neural Spike Trains,"
+<cite>Physical Review Letters</cite> <strong>80</strong> (1998): 197--201
+	<li>Eric E. Thomson and William B. Kristan, "Quantifying Stimulus
+Discriminability: A Comparison of Information Theory and Ideal Observer
+Analysis",
+<a href="http://neco.mitpress.org/cgi/content/abstract/17/4/741"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 741--778</a> [A useful warning
+against a too-common abuse of information theory.  Thanks to Eric for providing
+me with a pre-print.]
+	<li>Shreejoy J. Tripathy, Krishnan Padmanabhan, Richard C. Gerkin, and Nathaniel N. Urban, "Intermediate intrinsic diversity enhances neural population coding", <a href="http://dx.doi.org/10.1073/pnas.1221214110"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): 8248--8253</a>
+	<li>Jonathan D. Victor and Keith P. Purpura, "Metric-Space Analysis of
+Spike Trains: Theory, Algorithms and Application," <cite>Network: Computation
+in Neural Systems</cite> <strong>8</strong> (1997): 127--164
+	<li>Vincent Q. Vu, Bin Yu, Robert E. Kass, "Information In The Non-Stationary Case", <a href="http://arxiv.org/abs/0806.3978">arxiv:0806.3978</a>
+
+### Modesty forbids me to recommend:
+	<li>Rob Haslinger, Kristina Klinkner and CRS, "The Computational Structure of Spike Trains", <a href="http://dx.doi.org/10.1162/neco.2009.12-07-678"><cite>Neural Computation</cite> <strong>22</strong> (2010): 121--157</a>, <a href="http://arxiv.org/abs/1001.0036">arxiv:1001.0036</a>
+
+### To read:
+	<li>Craig A. Atencio, Tatyana O. Sharpee, and Christoph E. Schreiner, "Hierarchical computation in the canonical auditory cortical circuit", <a href="http://dx.doi.org/10.1073/pnas.0908383106"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>106</strong> (2009): 21894--21899</a>
+	<li>E. D. Adrian, <cite>Physical Background of Perception</cite>
+[Adrian was one of the first --- maybe the first? --- to record spike trains
+from neurons, and realize they were how neurons communicate]
+	<li>Blaise Aguera y Arcas and Adrienne Fairhall, "What causes a neuron
+to spike?" <a href="http://arxiv.org/abs/physics/0301014">physics/0301014</a>
+	<li>Blaise Aguera y Arcas, Adrienne L. Fairhall and William Bialek,
+"Computation in a single neuron: Hodgkin and Huxley revisited,"
+<a href="http://arxiv.org/abs/physics/0212113">physics/0212113</a>
+	<li>Kazuyuki Aihara and Isao Tokuda, "Possible neural coding with
+interevent intervals of synchronous firing," <a
+href="http://link.aps.org/abstract/PRE/v66/e026212"><cite>Physical Review
+E</cite> <strong>66</strong> (2002): 026212</a>
+	<li>Vijay Balasubramanian and Michael J. Berry, "Metabolically
+Efficient Codes in The Retina," <a
+href="http://arxiv.org/abs/cond-mat/0105128">cond-mat/0105128</a>
+	<li>Vijay Balasubramanian, Don Kimber and Michael J. Berry,
+"Metabolically Efficient Information Processing," <a
+href="http://arXiv.org/abs/cond-mat/0105127">cond-mat/0105127</a>
+	<li>C. T. Bergstrom and M. Rosvall, "The transmission sense of information", <a href="http://arxiv.org/abs/0810.4168">arxiv:0810.4168</a>
+	<li>John A. Berkowitz and Tatyana O. Sharpee, "Quantifying Information Conveyed by Large Neuronal Populations", 
+<a href="https://doi.org/10.1162/neco_a_01193"><cite>Neural Computation</cite>
+<strong>31</strong> (2019): 1015--1047</a>
+	<li>Michele Bezzi, Mathew E. Diamond and Alessandro Treves,
+"Redundency and synergy arising from correlations in large ensembles," <a
+href="http://arxiv.org/abs/cond-mat/0012119">cond-mat/0012119</a>
+	<li>Michele Bezzi, Ines Samengo, Stefan Leutgeb and Sheri Mizumori,
+"Measuring information spatial densities," <a
+href="http://arxiv.org/abs/cond-mat/0111150">cond-mat/0111150</a>
+	<li>William Bialek and Rob R. de Ruyter van Steveninck, "Features and
+dimensions: Motion estimation in fly vision", <a
+href="http://arxiv.org/abs/q-bio.NC/0505003">q-bio.NC/0505003</a>
+	<li>Naama Brenner, Steven P. Strong, Roland Koberle, William Bialek and
+Rob R. de Ruter van Steveninck, "Synergy in a Neural Code," <a
+href="http://neco.mitpress.org/cgi/content/abstract/12/7/1531"><cite>Neural
+Computation,</cite> <strong>12</strong> (2000): 1531--1552</a>
+	<li>Lars Buesing and Wolfgang Maass, "A Spiking Neuron as Information Bottleneck", <a href="http://dx.doi.org/10.1162/neco.2010.08-09-1084"><cite>Neural Computation</cite>
+<strong>22</strong> (2010): 1961--1992</a>
+	<li>Daniel A. Butts, Chong Weng, Jianzhong Jin, Chun-I Yeh, Nicholas A. Lesica, Jose-Manuel Alonso and Garrett B. Stanley, "Temporal precision in the neural code and the timescales of natural vision", <a href="http://dx.doi.org/10.1038/nature06105"><cite>Nature</cite> <strong>449</strong> (2007): 92--95</a>
+	<li>C. E. Carr and M. A. Friedman, "Evolution of Time Coding
+Systems," <a
+href="http://neco.mitpress.org/cgi/content/abstract/11/1/1"><cite>Neural
+Computation</cite> <strong>11</strong> (1999): 1--20</a>
+	<li>Guillermo A. Cecchi, Mariano Sigman, Jos&eacute;e-Manuel Alonso,
+Luis Mart&iacute;nez, Dante r. Chialvo and Marcelo O. Magnasco, "Noise in
+Neurons is Message-Dependent,"
+<a href="http://arxiv.org/abs/cond-mat/0004492">cond-mat/0004492</a>
+	<li>Mircea I. Chelaru and Valentin Dragoi, "Efficient coding in
+heterogeneous neuronal
+populations", <a href="http://dx.doi.org/10.1073/pnas.0807744105"><cite>Proceedings
+of the National Academy of Sciences</cite> <strong>105</strong> (2008):
+16344--16349</a>
+	<li>Yuzhi Chen, Wilson  S. Geisler and Eyal Seidemann, "Optimal decoding of correlated neural population responses in the primate visual cortex",
+<a href="http://dx.doi.org/10.1038/nn1792"><cite>Nature
+Neuroscience</cite> <strong>9</strong> (2006): 1412--1420</a> [This sounds
+cool, and of course I shouldn't comment before reading more than just the
+abstract, but of course I will anyway.  "This optimal decoder consistently
+outperformed the monkey in the detection task, demonstrating the sensitivity of
+our techniques": yes, but doesn't that by the same token inidcate their
+irrelevance to understanding the <em>monkey's</em> neural code?]
+	<li>Marshall Crumiller, Bruce Knight, Yunguo Yu and Ehud Kaplan,
+"Estimating the amount of information conveyed by a population of neurons"
+[<a href="http://camelot.mssm.edu/~kaplane/Frontiers-review-2011.pdf">PDF preprint via Dr. Kaplan</a>]
+	<li>Isabel Dean, Nicol S Harper and David McAlpine, "Neural population
+coding of sound level adapts to stimulus
+statistics", <a href="http://dx.doi.org/10.1038/nn1541">Nature
+Neuroscience</cite> <strong>8</strong> (2005): 1684--1689</a>
+	<li>Coralie de Hemptinne, Sylvie Nozaradan, Quentin Duvivier, Philippe
+Lefevre, and Marcus Missal, "How Do Primates Anticipate Uncertain Future
+Events?",
+<a href="http://dx.doi.org/10.1523/JNEUROSCI.0388-07.2007"><cite>Journal of
+Neuroscience</cite> <strong>27</strong> (2007): 4334--4341</a>
+	<li>Valeria Del Prete, "A replica free evaluation of the neuronal
+population information with mixed continuous and discrete stimuli: from the
+linear to the asymptotic regime,"
+<a href="http://arxiv.org/abs/cond-mat/0301457">cond-mat/0301457</a>
+	<li>David R. Euston and Bruce L. McNaughton, "Apparent Encoding of
+Sequential Context in Rat Medial Prefrontal Cortex Is Accounted for by
+Behavioral Variability", <a
+href="http://dx.doi.org/10.1523/JNEUROSCI.3803-06.2006"><cite>The Journal of
+Neuroscience</cite> <strong>26</strong> (2006): 13143--13155</a>
+	<li>Hugo G. Eyherabide, Ariel Rokem, Andreas V. M. Herz, Ines Samengo,
+"Burst firing is a neural code in an insect auditory
+system", <a href="http://arxiv.org/abs/0807.2550">arxiv:0807.2550</a>
+	<li>Adrienne L. Fairhall, Geofrrey D. Lewen, William Bialek and Robert
+R. de Ruyter van Steveninck, "Efficiency and Ambiguity in an Adaptive Neural
+Code," <cite>Nature</cite> <strong>412</strong> (2001): 787--792
+	<li>Michael Famulare and Adrienne Fairhall, "Feature Selection in Simple Neurons: How Coding Depends on Spiking Dynamics", <a href="http://dx.doi.org/10.1162/neco.2009.02-09-956"><cite>Neural Computation</cite> <strong>22</strong> (2010): 581--598</a>
+	<li><a href="http://glab.bcm.tmc.edu/">F. Gabbiani</a>
+		<ul>
+		<li><a
+href="http://glab.bcm.tmc.edu/cgi-bin/gReprints/reprint-view.pl?reprint_id=340">"Rate Coding and Signal Processing"</a>
+		<li>and J. Midtgaard, <a
+href="http://glab.bcm.tmc.edu/cgi-bin/gReprints/reprint-view.pl?reprint_id=337">"Neural Information Processing"</a>
+		</ul>
+	<li>Surya Ganguli, Dongsung Huh, and Haim Sompolinsky, "Memory traces
+in dynamical systems", <a href="http://dx.doi.org/10.1073/pnas.0804451105)"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>105</strong> (2008): 18970--18975</a>
+	<li>Yun Gao, Ioannis Kontoyiannis, Elie Bienenstock, "From the entropy to the statistical structure of spike trains", <a href="http://arxiv.org/abs/0710.4117">arxiv:0710.4117</a>
+	<li>Ralf M. Haefner and Matthias Bethge, "Evaluating neuronal codes for inference using Fisher information", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0590.pdf">PDF</a>]
+	<li>Yi Hao, Alon Orlitsky, "Data Amplification: Instance-Optimal Property Estimation", <a href="http://arxiv.org/abs/1903.01432">arxiv:1903.01432</a>
+	<li>Kenneth D. Harris, "Neural Signatures of Cell Assembly
+Organization", <a href="http://dx.doi.org/10.1038/nrn1669"><cite>Nature Reviews
+Neuroscience</cite> <strong>6</strong> (2005): 399--407</a>
+	<li>V. Hok, E. Save, P. P. Lenck-Santini and B. Poucet, "Coding for
+spatial goals in the prelimbic/inframlimbic area of the rat frontal cortex", <a
+href="http://dx.doi.org/10.1073/pnas.0407332102"><cite>PNAS</cite> <strong>102</strong> (2005): 4602--4607</a>
+	<li>Toshihiko Hosoya, Stephen A. Baccus and Markus Meister, "Dynamic
+predictive coding by the retina", <a
+href="http://dx.doi.org/10.1038/nature03689"><cite>Nature</cite> <strong>436</strong> (2005): 71--77</a>
+	<li>Wentao Huang and Kechen Zhang, "Information-Theoretic Bounds and Approximations in Neural Population Coding", <a href="https://doi.org/10.1162/neco_a_01056"><cite>Neural Computation</cite> <strong>30</strong> (2018): 885--944</a>
+	<li>Quentin J. M. Huys, Richard S. Zemel, Rama Natarajan, and Peter
+Dayan , "Fast Population Coding", <a
+href="http://neco.mitpress.org/cgi/content/abstract/19/2/404"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 404--441</a>
+	<li>Ole Jensen, "Information Transfer Between Rhythmically Coupled
+Networks: Reading the Hippocampal Phase Code," <cite>Neural Computation</cite>
+vol. 13 no. 12 (December 2001)
+	<li>Christof Koch, <cite><a href="http://www.oup-usa.org/docs/0195104919.html">Biophysics of Computation: Information
+Processing in Single Neuron</a></cite>
+	<li>Philipp Kn&uuml;sel, Reto Wyss, Peter K&ouml;nig and Paul
+F.M.J. Verschure, "Decoding a Temporal Population
+Code", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/10/2079"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 2079--2100</a>
+	<li>R. Krahe, G. Kreiman, F. Gabbiani, C. Koch, W. Metzner, "Stimulus
+encoding and feature extraction by multiple sensory neurons"
+[<a href="http://glab.bcm.tmc.edu/cgi-bin/gReprints/reprint-view.pl?reprint_id=338">Reprint</a>]
+	<li>Nikolaus Kriegeskorte, <cite><a href="http://mitpress.mit.edu/9780262016247">Visual Population Codes: Towards a Common Multivariate Framework for Cell Recording and Functional Imaging</a></cite>
+	<li>Petr Lansky and Priscilla E. Greenwood, "Optimal Signal Estimation
+in Neuronal
+Models", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/10/2240"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 2240--2257</a>
+	<li>G. D. Lewen, W. Bialek and R. R. de Ruyter van Steveninck, "Neural
+coding of naturalistic motion stimuli,"
+<a href="http://arXiv.org/abs/physics/0103088">physics/0103088</a>
+	<li>Longnian Lin, Remus Osan, Shy Shoham, Wenjun Jin, Wenqi Zuo, and
+Joe Z. Tsien, "Identification of network-level coding units for real-time
+representation of episodic experiences in the hippocampus", <a
+href="http://dx.doi.org/10.1073/pnas.0408233102"><cite>PNAS</cite> <strong>102</strong> (2005): 6125--6130</a>
+	<li>Christian K. Machens, "Adaptive sampling by information
+maximization,"
+<a href="http://arxiv.org/abs/physics/0112070">physics/0112070</a>
+	<li>Gary Marsat and Gerald S. Pollack, "A Behavioral Role for Feature
+Detection by Sensory
+Bursts", <a href="http://dx.doi.org/10.1523/JNEUROSCI.2221-06.2006"><cite>The
+Journal of Neuroscience</cite>
+<strong>26</strong> (2006): 10542--10547</a>
+	<li>Laura Martignon, Gustavo Deco, Kathryn Laskey, Mathew Diamond,
+Winrich Freiwald and Eilon Vaadia, "Neural Coding: Higher-Order Temporal
+Patterns in the Neurostatistics of Cell Assemblies," <a
+href="http://neco.mitpress.org/cgi/content/abstract/12/11/2621"><cite>Neural
+Computation</cite> <strong>12</strong> (2000): 2621--2653</a>
+	<li>Mark D. McDonnell, Nigel G. Stocks, Charles E. M. Pearce and Derek
+Abbott, "Point singularities and suprathreshold stochastic resonance in optimal
+coding", <a href="http://arxiv.org/abs/cond-mat/0409528">cond-mat/0409528</a>
+	<li>Panzeri and Schultz, "A Unified Approach to the Study of Temporal,
+Correlational, and Rate Coding," <a
+href="http://neco.mitpress.org:80/cgi/content/abstract/13/6/1311"><citE>Neural
+Computation</cite> <strong>13</strong> (2001): 1311--1349</a>
+	<li>Phillips and Singer, <a
+href="http://www.bbsonline.org/documents/a/00/00/05/00/">In Search of Common
+Foundations for Cortical Computation</a>
+	<li>Jonathan W. Pillow, Liam Paninski, Valerie J. Uzzell, Eero
+P. Simoncelli, and E. J. Chichilnisky, "Prediction and Decoding of Retinal
+Ganglion Cell Responses with a Probabilistic Spiking
+Model", <a href="http://dx.doi.org/10.1523/JNEUROSCI.3305-05.2005"><cite>The
+Journal of Neuroscience</cite> <strong>25</strong> (2005): 11003--11013</a>
+	<li>Jonathan W. Pillow, Jonathon Shlens, Liam Paninski, Alexander Sher,
+Alan M. Litke, E. J. Chichilnisky and Eero P. Simoncelli, "Spatio-temporal correlations and visual signalling in a complete neuronal population", <a
+href="http://dx.doi.org/10.1038/nature07140"><cite>Nature</cite> <strong>454</strong> (2008): 995--999</a>
+	<li>Alessio Plebe and Vivian M. De La Cruz, "Neural Representations Beyond ``Plus X''", <a href="https://doi.org/10.1007/s11023-018-9457-6"><cite>Minds and Machines</cite> <strong>28</strong> (2018): 93--117</a>
+	<li>K. Prank, F. Gabbiani and G. Brabant, "Coding efficiency and
+information rates in transmembrane signaling" [<a
+href="http://glab.bcm.tmc.edu/cgi-bin/gReprints/reprint-view.pl?reprint_id=7">Abstract</a>]
+	<li>D. S. Reich, F. Mechler and J. D. Victor, "Independent and
+Redundant Information in Nearby Cortical
+Neurons", <cite>Science</cite> <strong>294</strong> (2001): 2566--2568
+	<li>Hugh P. C. Robinson and Annette Harsch, "Stages of spike time
+variability during neuronal responses to transient inputs," <cite>Physical
+Review E</cite> <strong>66</strong> (2002): 061902
+	<li>Enrico Rossoni and Jianfeng Feng, "Decoding spike train ensembles:
+tracking a moving
+stimulus", <a
+href="http://dx.doi.org/10.1007/s00422-006-0106-4"><cite>Biological
+Cybernetics</cite> <strong>96</strong> (2007): 99--112</a> [Improvements
+for some non-stationary situations through censored maximum likelihood
+estimation]
+	<li>Rob de Ruyter van Steveninck and William Bialek, "Timing and
+Counting Precision in the Blowfly Visual System,"
+<a href="http://arxiv.org/abs/physics/0202014">physics/0202014</a>
+	<li>Ines Samengo, "Information loss in an optimal maximum likelihood
+decoding," <a href="http://arxiv.org/abs/physics/0110074">physics/0110074</a>
+	<li>Elad Schneidman, William Bialek and Michael J. Berry, II, "An
+information theoretic approach to the functional classification of neurons,"
+<a href="http://arxiv.org/abs/physics/0212114">physics/0212114</a>
+	<li>Maoz Shamir and Haim Sompolinsky, "Nonlinear Population Codes",
+<a href="http://neco.mitpress.org/cgi/content/abstract/16/6/1105"><cite>Neural
+Computation</cite> <strong>16</strong> (2004): 1105--1136</a>
+	<li>Tatyana Sharpee and William Bialek, "Neural Decision Boundaries for
+Maximal Information Transmission", <a
+href="http://arxiv.org/abs/q-bio.NC/0703046">q-bio.NC/0703046</a>
+	<li>Kyle H. Srivastava, Caroline M. Holmes, Michiel Vellema, Andrea R. Pack, Coen P. H. Elemans, Ilya Nemenman, and Samuel J. Sober, "Motor control by precisely timed spike patterns", <a href="http://dx.doi.org/10.1073/pnas.1611734114"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>114</strong> (2017): 1171--1176</a>
+	<li>Richard B. Stein, E. Roderich Gossen and Kelvin E. Jones, "Neuronal
+Variability: Noise or Part of the Signal?", <a
+href="http://dx.doi.org/10.1038/nrn1668"><cite>Nature Reviews
+Neuroscience</cite> <strong>6</strong> (2005): 389--397</a>
+	<li>Michael Stiber, "Spike timing precision and neural error
+correction: local behavior", <a
+href="http://arxiv.org/abs/q-bio.NC/0501021">q-bio.NC/0501021</a>
+	<li>Giulio Tononi and Olaf Sporns, "Measuring information integration",
+<a href="http://dx.doi.org/10.1186/1471-2202-4-31"><cite>Biomedcentral
+Neuroscience</cite> <strong>4</strong> (2003): 31</a> [Really more neural
+information theory than neural <em>coding</em> as such]
+	<li>Nicholas Watters and George N. Reeke, "Neuronal Spike Train Entropy Estimation by History Clustering", <a href="https://doi.org/10.1162/NECO_a_00627"><cite>Neural Computation</cite> <strong>26</strong> (2014): 1840--1872</a>
+	<li>Brian D. Wright, Kamal Sen, William Bialek and Allison J. Doupe,
+"Spike timing and the coding of naturalistic sounds in a central auditory area of songbirds," <a
+href="http://arxiv.org/abs/physics/0201027">physics/0201027</a>
+	<li>Si Wu and Shun-ichi Amari, "Computing with Continuous Attractors: Stability and Online Aspects", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/10/2215"><cite>Neural
+Computation</cite> <strong>17</strong> (2005); 2215--2239</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/neural-coding.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/neural-coding.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

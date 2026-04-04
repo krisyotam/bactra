@@ -1,0 +1,707 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Filtering, State Estimation, and Other Forms of Signal Processing</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Filtering, State Estimation, and Other Forms of Signal Processing</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 02 Oct 2025 10:25</i>
+<br><i><a href="faq.html#5.4">First version</a>: 19 April 2006, major expansion 2 August 2019</i>
+
+<hr>
+
+<P>
+
+
+<P>Etymologically, a "filter" is something you pass a fluid through, especially
+to purify it.  In signal processing, a filter became a device or operation you
+pass a signal through, especially to remove what is (for your purposes) noise
+or irrelevancies, thereby purifying it.  Its meaning (in this sense) thus
+diverged: one the one hand, to general transformations of signals, such as
+preserving their high-frequency ("high-pass") or low-frequency ("low-pass")
+components; on the other hand, to trying to estimating some underlying true
+value or state, corrupted by distortion and noise.
+
+<P>Perhaps the classic and most influential "filter" in the latter sense was
+the one proposed by Norbert <a href="wiener.html">Wiener</a> in the 1940s.
+More specifically, Wiener considered the problem of estimating a state \( S(t)
+\), following a stationary stochastic processes, from observations of another,
+related stationary stochastic process \( X(t) \).  He restricted himself to
+linear estimates, of the form \( \hat{S}(t) = \int_{-\infty}^{t-h}{\kappa(t-s)
+X(s) ds} \) (or the equivalent sum in discrete time), and provided a solution,
+i.e., a function \( \kappa(u) \), that minimized the expected squared error \(
+\mathbb{E}[(S(t) - \hat{S}(t))^2] \).  Notice that if \( h \) is positive, this
+combines estimating the state with extrapolating it into the future, while if
+\( h \) is negative, one is estimating the state with a lag.  Wiener's solution
+did <em>not</em> assume that the true relationship between \( S \) and \( X \)
+is linear, or that either process shows linear dynamics --- just that the
+processes are stationary, and one wanted a linear estimator.
+
+<P>Later, in the late 1950s, Kalman, and Kalman and Bucy, tackled the situation
+where \( S(t) \) follows a linear, Gaussian,
+discrete-time <a href="markov.html">Markov process</a>, so \( S(t+1) = a S(t) +
+\epsilon(t) \) for some independent Gaussian noise variables \( \epsilon \), and the
+observable \( X(t) \) is linearly related to \( S(t) \), \( X(t) = b X(t) + \eta(t) \).
+They solved for the conditional distribution of \( S(t) \) given \( X(1), \ldots
+X(t) \), say \( S(t)|X(1:t) \).  This is again a Gaussian, whose mean and variance
+can be expressed in closed form given the parameters, and the mean and variance
+of \( S(t-1)|X(1:t-1) \).  The recursive computation of this conditional
+distribution came to be called the <strong>Kalman filter</strong>.  The
+Kalman <strong>smoother</strong> came to refer to the somewhat more involved
+computation of \( S(t)|X(1:n) \), \( n > t \) --- that is, going back and refining the
+estimate of the unobserved state using later observations.  This seems to be
+the root of distinguishing two ways of estimating the states
+of <a href="hmms.html">hidden Markov models</a>, filtering, i.e., getting
+\( S(t)|X(1:t) \), and smoothing, i.e., getting \( S(t)|X(1:n) \).
+
+<P>The Kalman filter also, unlike the Wiener filter, relied strongly on
+assumptions about the data-generating process, namely that it really was a
+linear, Gaussian, hidden-Markov or state-space process.  The fragility of the
+latter assumptions spurred a lot of work, over many years, seeking to either
+repeat the same pattern under different assumptions, or to use Kalman's
+solution as some kind of local approximation.
+
+<P>Separately (so far as I can tell from reading the literature), people who
+were interested in discrete-state Markov chains, observed through noise,
+considered the same problem of estimating the state from observations.  A
+recursive estimate of \( S(t)|X(1:t) \) came to be called the "forward algorithm".
+(Applying the exact same ideas to linear-Gaussian HMMs would give you the
+Kalman filter, though I don't know when people realized that.)  The forward
+algorithm, in turn, served as a component in a more elaborate recursive
+algorithm for \( S(t)|X(1:n) \), called the "backward algorithm".
+
+<P>The forward algorithm is actually very pretty, and I've just taught it, so
+I'll sketch the derivation.  Assume we've got \( \Pr(S_t|X(1:t)) \), and know
+\( \Pr(S(t+1)|S(t)) \) (all we need for the dynamics, since the state \( S \) is a
+Markov process) and \( \Pr(X(t)|S(t)) \) (all we need for the observations, since
+\( X \) is a hidden-Markov process).  First, we extrapolate the state-estimate
+forward in time:
+\begin{eqnarray*}
+\Pr(S(t+1)=s|X(1:t)) & = & \sum_{r}{\Pr(S(t+1)=s, S(t)=r|X(1:t))}\\
+& = & \sum_{r}{\Pr(S(t+1)=s|S(t)=r, X(1:t))\Pr(S(t)=r|X(1:t))}\\
+&  = & \sum_{r}{\Pr(S(t+1)=s|S(t)=r)\Pr(S(t)=r|X(1:t))}
+\end{eqnarray*}
+Next, we calculate the predictive distribution:
+\begin{eqnarray*}
+\Pr(X(t+1)=x|X(1:t)) & = & \sum_{s}{\Pr(X(t+1)=x|S(t+1)=s, X(1:t))\Pr(S(t+1)=s| X(1:t))}\\
+& = & \sum_{s}{\Pr(X(t+1)=x|S(t)=s)\Pr(S(t+1)=s|X(1:t))}
+\end{eqnarray*}
+Finally, we use Bayes's rule:
+\begin{eqnarray*}
+\Pr(S(t+1)=s|X(1:t+1)) & = & \Pr(S(t+1)=s|X(1:t), X(t+1))\\
+& = & \frac{\Pr(S(t+1)=s, X(t+1)|X(1:t))}{\Pr(X(t+1)|X(1:t))}\\
+& = & \frac{\Pr(X(t+1)|S(t+1)=s)\Pr(S(t+1)=s|X(1:t))}{\Pr(X(t+1)|X(1:t))}\\
+\end{eqnarray*}
+
+It's worth noting here that the exact same idea works if \( S(t) \) and/or \( X(t) \)
+are continuous rather than discrete --- just replace probabilities with
+probability densities, and sums with integrals as appropriate.  
+
+<P>A purely formal solution to finding \( S(t)|X(1:t) \) in arbitrary nonlinear
+processes, even in continuous time, was worked out by the 1960s; it was, again,
+a recursion which implemented Bayes's rule.  Unfortunately, with continuous
+states, it's pretty much intractable in general, since you'd need to maintain a
+probability density over possible states (and then integrate it, twice).
+This only got people more interested in the special cases which admitted
+closed forms (like the Kalman filter), or, again, to approximations
+based on those closed forms.
+
+<P>A minor revolution from the 1990s --- I forget the exact dates and I'm
+under-motivated to look them up --- was to realize that the exact nonlinear
+filter could be approximated by Monte Carlo.  Look at the way I derived the
+forward algorithm above.  Suppose we didn't know the exact distribution
+\( \Pr(S(t)|X(1:t)) \), but we did have a sample \(  R_1, R_2, \ldots R_m \)  drawn from
+it.  We could take each of these and (independently) apply the Markov process's
+transition to it, to get new states, at time \( t+2 \), say \(  S_1, S_2, \ldots S_m \).
+These values constitute a sample from \( \Pr(S(t+1)|X(1:t)) \).  The model tells us
+\( \Pr(X(t+1)=x|S(t+1)=S_i) \) for each \(  S_i \).  Averaging those distributions over
+the samples gives us an approximation to \( \Pr(X(t+1)=x|X(1:t)) \).  If we
+re-sample the \(  S_i \)'s with probabilities proportional to
+\( \Pr(X(t+1)=x(t+1)|S(t+1)=S_i) \), we are left with an approximate sample from
+\( \Pr(S(t+1)|S(1:t+1)) \).  This is the <strong>particle filter</strong>, the samples
+being "particles".  (The mathematical sciences are not known for consistent,
+well-developed metaphors.)
+
+
+<P>All of this presumed (like the Kalman filter) that the parameters of the
+process where known, and all one needed to estimate was the particular
+realization of the hidden state \( S(t) \).  (Even the Wiener filter presumes a
+knowledge of the covariance functions, though no more.)  But the forward and
+backward algorithms can be used as components in an algorithm for maximum
+likelihood estimation of the parameters of an HMM, variously called the
+"forward-backward", "Baum-Welch" or "expectation-maximization" algorithm.  (In
+fact, the forward algorithm gives us \( \Pr(X(t+1)=x|X(1:t)) \) for each \( t \).
+Multiplying these together, \( \prod_{t}{\Pr(X(t+1)=x|X(1:t))} \), clearly gives
+the probability that the model assigns to the whole observed trajectory
+\( X(1:n) \).  Since this is the likelihood of the model (in the sense
+statisticians use that word), once we've done "filtering", we can use all the
+common likelihood-based statistical techniques to estimate the model.
+(Of course, whether likelihood <em>works</em> is another issue...)
+
+<P><em>Independent component analysis.</em>
+
+<ul>See also:
+	<li><a href="branching-processes.html">Branching Processes</a>
+	<li><a href="control.html">Control Theory</a>
+	<li><a href="info-geo.html">Information Geometry</a>
+	<li><a href="markov.html">Markov Models</a>
+	<li><a href="hmms.html">Hidden Markov Models</a>
+	<li><a href="monte-carlo.html">Monte Carlo and Stochastic Simulation</a>
+	<li><a href="optimal-linear-prediction.html">Optimal Linear Prediction and Estimation</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="time-series.html">Time Series</a>
+	<li><a href="wiener.html">Norbert Wiener</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Nasir Uddin Ahmed, <cite>Introduction to Linear and Nonlinear
+Filtering for Engineers and Scientists</cite> [Clear introductory treatment
+with not-too-rigorous use of advanced probability theory, which is necessary to
+really explain what is going on and why it works for nonlinear and/or
+continuous-time signals.]
+	<!-- <li>R. W. R. Darling, <a href="http://www.nonlinearfiltering.webhop.net/">Nonlinear Filtering --- Online Survey</a> !-->
+	<li>Neil Gershenfeld, <cite>The Nature of Mathematical Modeling,</cite>
+Part III
+	<li>Holger Kantz and Thomas Schreiber, <cite>Nonlinear Time Series
+Analysis</cite>
+	<li>Robert Shumway and David Stoffer, <cite>Time Series Analysis and
+Its Applications</cite>
+	</ul>
+
+<ul>Recommended, close-ups, Kalman filter and company:
+	<li>David C. Farrow, Maria Jahja, Roni Rosenfeld, Ryan J. Tibshirani,
+"Kalman Filter, Sensor Fusion, and Constrained Regression: Equivalences and
+Insights", <a href="http://arxiv.org/abs/1905.11436">arxiv:1905.11436</a>
+[This is a clever way of writing the Kalman filter as a regression of the current state on the current observables ("sensors") and the extrapolated state from the last time step.  As they note, if you have different models for how the state evolves, you could then apply standard <a href="variable-selection.html">variable-selection</a> techniques from regression, like the lasso, to pick one...]
+	</ul>
+
+<ul>Recommended, close-ups, particle filtering:
+	<li>Arnaud Doucet, Nando De Freitas and Neil Gordon (eds.),
+<a href="https://doi.org/10.1007/978-1-4757-3437-9"><cite>Sequential Monte Carlo Methods in Practice</cite></a>
+	<li>Hans R. K&uuml;nsch, "Particle
+filters", <a href="https://doi.org/10.3150/12-BEJSP07"><cite>Bernoulli</cite> <strong>19</strong> (2013): 1391--1403</a>
+	</ul>
+
+<ul>Recommended, extreme close-ups, particle filtering:
+	<li>Thomas Bengtsson, Peter Bickel, Bo Li, "Curse-of-dimensionality revisited: Collapse of the particle filter in very large scale systems",
+<a href="http://projecteuclid.org/euclid.imsc/1207580091">pp. 316--334 in Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics: Essays in Honor of David A. Freedman</cite></a>
+	<li>A. E. Brockwell, A. L. Rojas and R. E. Kass, "Recursive
+Bayesian Decoding of Motor Cortical Signals by Particle Filtering",
+<a href="https://doi.org/10.1152/jn.00438.2003"><cite>Journal of
+Neurophysiology</cite> <strong>91</strong> (2004): 1899--1907</a> [Very nice,
+especially since they've combining data from multiple experiments.  It is
+a <em>little</em> disappointing that they set up a state-space model, but then
+only use the state to enforce a kind of weak continuity constraint on the
+decoding, rather than trying to capture the actual computations going on.  But
+I should talk to them about that... Appendix A gives a very clear and compact
+explanation of particle filtering.]
+	<li>P. Del Moral and L. Miclo, "Branching and Interacting Particle
+Systems Approximations of Feynman-Kac Formulae with Applications to Non-Linear
+Filtering", in J. Azema, M. Emery, M. Ledoux and M. Yor
+(eds)., <cite>Semainaire de Probabilites XXXIV</cite> (Springer-Verlag, 2000),
+pp. 1--145 [<a href="http://math1.unice.fr/~delmoral/seminaire.ps">Postscript
+preprint</a>.  Looks like a trial run for Del Moral's book.]
+	<li>Randal Douc, Olivier Capp&eacute; and Eric Moulines, "Comparison of
+Resampling Schemes for Particle Filtering", <a
+href="http://arxiv.org/abs/cs.CE/0507025">cs.CE/0507025</a>
+	<li>Randal Douc and Eric Moulines, "Limit theorems for weighted
+samples with applications to Sequential Monte Carlo Methods",
+<a href="http://arxiv.org/abs/math.ST/0507042">math.ST/0507042</a> [With
+application to state-space filtering]
+	<li>Jayesh H. Kotecha and Petar M. Djuric, "Gaussian Particle
+Filtering", <a href="https://doi.org/10.1109/TSP.2003.816758"><cite>IEEE
+Transactions on Signal Processing</cite> <strong>51</strong> (2003):
+2592--2601</a>
+	</ul>
+
+
+
+<ul>Recommended, close-ups, EM / Baum-Welch algorithm:
+	<li>Olivier Capp&eacute; "Online EM Algorithm for Hidden Markov
+Models", <a href="https://doi.org/10.1198/jcgs.2011.09109"><cite>Journal of Computational and Graphical Statistics</cite> <strong>20</strong> (2011): 728--749</a>, <a href="http://arxiv.org/abs/0908.2359">arxiv:0908.2359</a>
+	</ul>
+
+<ul>Recommended, close-ups, not otherwise or not yet classified:
+	<li>Jochen Br&ouml;cker and Ulrich Parlitz, "Analyzing communication
+schemes using methods from nonlinear filtering," <cite>Chaos</cite>
+<Strong>13</strong> (2003): 195--208
+	<li>Pavel Chigansky and Ramon van Handel, "A complete solution to Blackwell's unique ergodicity problem for hidden Markov chains", <a href="http://projecteuclid.org/euclid.aoap/1287494562"><cite>Annals of
+Applied Probability</cite> <strong>20</strong> (2010): 2318--2345</a>
+	<li>R. W. R. Darling, "Geometrically Intrinsic Nonlinear Recursive
+Filters," parts I and II, UCB technical reports <a
+href="http://www.stat.berkeley.edu/tech-reports/494.abstract">494</a> and <a
+href="http://www.stat.berkeley.edu/tech-reports/512.abstract">512</a>
+	<li>Uri T. Eden, Loren M. Frank, Riccardo Barbieri, Victor Solo and
+Emery N. Brown, "Dynamic Analysis of Neural Encoding by Point Process Adaptive
+Filtering", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/5/971"><cite>Neural
+Computation</cite> <strong>16</strong> (2005): 971-988</a> [Interesting
+development of filtering methods for point processes, beyond the
+neural application]
+	<li>Robert J. Elliott, Lakhdar Aggoun and John B. Moore, <a href="https://doi.org/10.1007/978-0-387-84854-9"><cite>Hidden Markov Models: Estimation and Control</cite></a>
+	<li>Gregory L. Eyink, "A Variational Formulation of Optimal Nonlinear
+Estimation," <a
+href="http://arxiv.org/abs/physics/0011049">physics/0011049</a> [Nice
+connections between optimal estimation (assuming a known form for the
+underlying stochastic process), nonequilibrium statistical mechanics, and large
+deviations theory, leading to tractable-looking numerical schemes.]
+	<li>Edward Ionides, "Inference and Filtering for Partially Observed
+Diffusion Processes" [<a
+href="http://www.stat.lsa.umich.edu/~ionides/pubs/jcgs.pdf">PDF preprint</a>]
+	<li>M. L. Kleptsyna, A. Le Breton and M.-C. Roubaud, "Parameter
+Estimation and Optimal Filtering for Fractional Type Stochastic
+Systems", <cite>Statistical Inference for Stochastic Processes</cite>
+<strong>3</strong> (2000): 173--182
+	<li>V. V. Prelov and E. C. van der Meulen, "On error-free filtering of finite-state singular processes under dependent distortions",
+<a href="https://doi.org/10.1134/S0032946007040011"><cite>Problems of
+Information Trasmission</cite>
+<strong>49</strong> (2007): 271--279</a> ["We consider the problem of finding
+some sufficient conditions under which causal error-free filtering for a
+singular stationary stochastic process \( X = \left\{ X_n \right\} \) with a finite number
+of states from noisy observations is possible. For a rather general model of
+observations where the observable stationary process is absolutely regular with
+respect to the estimated process \( X \), it is proved (using an
+information-theoretic approach) that under a natural additional condition,
+causal error-free (with probability one) filtering is possible."]
+	<li>Maxim Raginsky, "A variational approach to sampling in diffusion processes", <a href="http://arxiv.org/abs/2405.00126">arxiv:2405.00126</a>
+	</ul>
+
+<ul>Recommended, close-ups, history:
+	<li>Leonard A. McGee and Stanley F. Schmidt, "Discovery of the Kalman
+Filter as a Practical Tool for Aerospace and Industry", NASA Technical
+Memorandum 86847 (1985)
+[How we learned to aim for the stars and/or hit London.  <a
+href="http://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19860003843_1986003843.pdf">Free
+PDF</a>.]
+	<li>Maxim Raginsky, "Introduction" to Kalman, "Contributions to the Theory of Optimal Control", forthcoming in David Krakauer (ed.), <a href="https://www.foundationalpapersincomplexityscience.org/"><cite>Foundational Papers in Complexity Science</cite></a> [Thanks to Prof. Raginsky for letting me read this in advance of publication]
+	</ul>
+
+<ul>Recommended, close-ups, historical interest:
+	<li><a href="wiener.html">Norbert Wiener</a>
+		<ul>
+		<li><cite>Extrapolation, Interpolation and Smoothing of
+Stationary Time Series</cite>
+		<li><cite>Cybernetics</cite>
+		</ul>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Shinsuke Koyama, Lucia Castellanos P&eacute;rez-Bolde, CRS and Robert E. Kass, "Approximate Methods for State-Space Models", <a href="https://doi.org/10.1198/jasa.2009.tm08326"><cite>Journal of the American Statistical Association</cite> <strong>105</strong> (2010): 170--180</a>, <a href="http://arxiv.org/abs/1004.3476">arxiv:1004.3476</a>
+	</ul>
+
+<ul>To read, over-views:
+	<li>Lakhdar Aggoun and Robert Elliott, <cite>Measure Theory and
+Filtering: Introduction with Applications</cite>
+	<li>Alan Bain and Dan Crisan, <a href="https://doi.org/10.1007/978-0-387-76896-0"><cite>Fundamentals of Stochastic Filtering</cite></a>
+	</ul>
+
+<ul>To read, ICA:
+	<li>Shun-ichi Amari, "Estimating Functions of Independent Component
+Analysis for Temporally Correlated Signals," <cite>Neural Computation</cite>
+<strong>12</strong> (2000): 2083--2107
+	</ul>
+
+<ul>To read, particle filtering:
+	<li>Rocco Caprio, Juan Kuntz, Samuel Power, Adam M. Johansen, "Error bounds for particle gradient descent, and extensions of the log-Sobolev and Talagrand inequalities", <a href="http://arxiv.org/abs/2403.02004">arxiv:2403.02004</a>
+	<li>Carlos M. Carvalho, Michael S. Johannes, Hedibert F. Lopes, and Nicholas G. Polson, "Particle Learning and Smoothing", <a href="http://projecteuclid.org/euclid.ss/1280841735"><cite>Statistical Science</cite> <strong>25</strong> (2010): 88--106</a>
+	<li>Hock Peng Chan and Tze Leung Lai, "A general theory of particle filters in hidden Markov models and some applications",
+<a href="https://doi.org/10.1214/13-AOS1172"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2877--2904</a>
+	<li>Alexandre J. Chorin, Xuemin Tu, "Non-Bayesian particle filters", <a href="http://arxiv.org/abs/0905.2181">arxiv:0905.2181</a>
+	<li>Dan Crisan and Joaquin Miguez, "Particle-kernel estimation of the filter density in state-space models", <a href="https://doi.org/10.3150/13-BEJ545"><cite>Bernoulli</cite> <strong>20</strong> (2014): 1879--1929</a>
+	<li>Pierre Del Moral
+		<ul>
+		<li>"Measure-Valued Processes and Interacting Particle
+Systems. Application to Nonlinear Filtering Problems", <a href="http://projecteuclid.org/euclid.aoap/1028903535"><cite>The Annals of
+Applied Probability</cite> <strong>8</strong> (1998): 438--495</a>
+		<li><a href="https://doi.org/10.1007/978-1-4684-9393-1"><cite>Feynman-Kac Formulae: Genealogical and Interacting Particle Systems</cite></a>
+		</ul>
+	<li>Randal Douc, Aurelien Garivier, Eric Moulines, Jimmy Olsson
+		<ul>
+		<li>"On the Forward Filtering Backward Smoothing particle approximations of the smoothing distribution in general state spaces models", <a href="http://arxiv.org/abs/0904.0316">arxiv:0904.0316</a>
+		<li>"Sequential Monte Carlo smoothing for general state space hidden Markov models", <a href="https://doi.org/10.1214/10-AAP735"><cite>Annals of Applied Probability</cite> <strong>21</strong> (2011): 2109--2145</a>, <a href="http://arxiv.org/abs/1202.2945">arxiv:1202.2945</a>
+		</ul>
+	<li>Randal Douc, Eric Moulines, Jimmy Olsson, "Long-term stability of sequential Monte Carlo methods under verifiable conditions", <a href="https://doi.org/10.1214/13-AAP962"><cite>Annals of Applied Probability</cite> <strong>24</strong> (2014): 1767--1802</a>, <a href="http://arxiv.org/abs/1203.6898">arxiv:1203.6898</a>
+	<li>Paul Fearnhead, Omiros Papaspiliopoulos, Gareth Roberts, "Particle Filters for Partially Observed Diffusions", <a href="http://arxiv.org/abs/0710.4345">arxiv:0710.4345</a>
+	<li>Arnaud Guillin, Randal Douc and Jamal Najim, "Moderate Deviations
+for Particle Filtering", <a
+href="http://arxiv.org/abs/math.PR/0401058">math.PR/0401058</a> = <a
+href="https://doi.org/10%2E1214/105051604000000657"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 587--614</a>
+	<li>Dong Guo, Xiaodong Wang and Rong Chen, "New sequential Monte Carlo
+methods for nonlinear dynamic systems", <a
+href="https://doi.org/10.1007/s11222-005-6846-5"><cite>Statistics and
+Computing</cite> <strong>15</strong> (2005): 135--147</a>
+	<li>Francois LeGland and Nadia Oudjane
+		<ul>
+		<li>"Stability and uniform approximation of nonlinear filters
+using the Hilbert metric and application to particle filters",
+<a href="https://doi.org/10.1214/aoap/1075828050"><cite>Annals of Applied
+Probability</cite> <strong>14</strong> (2004): 144--187</a>
+		<li>"A roubstification approach to
+stability and to uniform particle approximation of nonlinear filters: the
+example of pseudo-mixing signals", <a
+href="https://doi.org/10.1016/S0304-4149(03)00041-3"><cite>Stochastic
+Processes and Their Applications</cite> <strong>106</strong> (2003):
+279--316</a>
+		</ul>
+	<li>Patrick Leung, Catherine S. Forbes, Gael M. Martin, Brendan McCabe, "Forecasting observables with particle filters: Any filter will do!", <a href="http://arxiv.org/abs/1908.07204">arxiv:1908.07204</a>
+	<li>Nishanth Lingala, N. Sri Namachchivaya, Nicolas Perkowski, Hoong C. Yeong, "Particle filtering in high-dimensional chaotic systems", <a href="http://arxiv.org/abs/1204.1360">arxiv:1204.1360</a>
+	<li>Isambi S. Mbalawata, Simo S&auml;rkk&auml;, "Moment Conditions for Convergence of Particle Filters with Unbounded Importance Weights", <a href="http://arxiv.org/abs/1403.6585">arxiv:1403.6585</a>
+	<li>Jimmy Olsson, Olivier Cappe, Dandal Douc and Eric Moulines,
+"Sequential Monte Carlo smoothing with application to parameter estimation in
+non-linear state space
+models",
+<a href="https://doi.org/10.3150/07-BEJ6150"><cite>Bernoulli</cite> <strong>14</strong> (2008): 155--179</a>,
+ <a href="http://arxiv.org/abs/math.ST/0609514">math.ST/0609514</a>
+	<li>Jimmy Olsson, Jonas Str&ouml;jby, "Particle-based likelihood inference in partially observed diffusion processes using generalised Poisson estimators", <a href="http://arxiv.org/abs/1008.2886">arxiv:1008.2886</a>
+	<li>Anastasia Papavasiliou, "Particle Filters for Multiscale Diffusions",
+<a href="http://arxiv.org/abs/0710.5098">arxiv:0710.5098</a>
+	<li>Sebastian Reich, "Data Assimilation: The Schr&ouml;dinger Perspective", <a href="https://doi.org/10.1017/S0962492919000011"><cite>Acta Numerica</cite> <strong>28</strong> (2019): 635--711</a>, <a href="http://arxiv.org/abs/1807.08351">arxiv:1807.08351</a>
+	<li>Simo S&auml;rkk&auml; and Tommi Sottinen, "Application of Girsanov Theorem to Particle Filtering of Discretely
+  Observed Continuous-Time Non-Linear Systems", <a href="http://arxiv.org/abs/0705.1598">arxiv:0705.1598</a>
+	<li>Ramon van Handel, "Uniform Time Average Consistency of Monte Carlo Particle Filters", <a href="https://doi.org/10.1016/j.spa.2009.09.004"><cite>Stochastic Processes and their Applications</cite> <strong>119</strong> (2009): 3835--3861</a>, <a href="http://arxiv.org/abs/0812.0350">arxiv:0812.0350</a>
+	</ul>
+
+<ul>To read, stability of filtering / forgetting of initial conditions:
+	<li>Pavel Chigansky
+		<ul>
+		<li>"On exponential stability of the nonlinear filter
+for slowly switching Markov chains", <a
+href="http://arxiv.org/abs/math.PR/0411596">math.PR/0411596</a>
+		<li>"An ergodic theorem for filtering with applications to
+stability", <a href="http://arxiv.org/abs/math.PR/0404515">math.PR/0404515</a>
+		</ul>
+	<li>Pavel Chigansky and <a href="http://www.eng.tau.ac.il/~liptser/">Robert Liptser</a>
+		<ul>
+		<li>"Stability of nonlinear filters
+in nonmixing case", <a
+href="http://arxiv.org/abs/math.PR/0304056">math.PR/0304056</a> = <a
+href="https://doi.org/10%2E1214/105051604000000873"><cite>Annals of Applied
+Probability</cite> <strong>14</strong> (2004): 2038--2056</a>
+		<li>"What is always stable in nonlinear filtering?", <a
+href="http://arxiv.org/abs/math.Pr/0504094">math.Pr/0504094</a>
+		</ul>
+	<li>G. B. DiMasi and L. Stettner, "Ergodicity of hidden Markov models",
+<a href="https://doi.org/10.1007/s00498-005-0153-8"><cite>Mathematics of
+Control, Signals, and Systems</cite> <strong>17</strong> (2005): 269--296</a>
+[Includes consideration of the ergodicity of filters for the HMM]
+	<li>Randal Douc, Gersende Fort, Eric Moulines and Pierre Priouret,
+"Forgetting of the initial distribution for Hidden Markov Models",
+<a href="http://arxiv.org/abs/math.ST/0703836">math.ST/0703836</a>
+	<li>Vladislav B. Tadic and Arnaud Doucet, "Exponential forgetting and
+geometric ergodicity for optimal filtering in general state-space models", <a
+href="https://doi.org/10.1016/j.spa.2005.03.005"><cite>Stochastic Processes
+and their Applications</cite> <strong>115</strong> (2005): 1408--1436</a>
+	</ul>
+
+<ul>To read, not otherwise or not yet classified:
+	<li>Francis Alexander, Gregy Eyink and Juan Restrepo, "Accelerated
+Monte-Carlo for Optimal Estimation of Time Series", <a
+href="https://doi.org/10.1007/s10955-005-3770-1"><cite>Journal of Statistical
+Physics</cite> <strong>119</strong> (2005): 1331--1345</a> [<a
+href="http://www.physics.arizona.edu/~restrepo/myweb/downloads/mc123.pdf">PDF</a>]
+	<li>T. Bohlin, "Information pattern for linear discrete-time models
+with stochastic coefficients," <cite>IEEE Transactions on Automatic
+Control</cite> <strong>15</strong> (1970): 104--106 [On recursively-computable
+sufficient statistics]
+	<li>D. Brigo, B. Hanzon and F. LeGland, "A differential geometric
+approach to nonlinear filtering: the projection filter," <cite>IEEE
+Transactions on Automatic Control</cite> <strong>43</strong> (1998): 247--252
+	<liL>W. Bulatek, M. Lemanczyk and E. Lesigne, "On the Filtering Problem
+for Stationary
+Random \(\mathbb{Z}^2 \)-Fields", <a
+href="https://doi.org/10.1109/TIT.2005.855613"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 3586--3593</a>
+	<li>Emmanuel Candes and Terence Tao, "Near Optimal Signal Recovery from
+Random Projections and Universal Encoding Strategies", <a
+href="http://arxiv.org/abs/math.CA/0410542">math.CA/0410542</a>
+	<li>Alexandre J. Chorin and Paul Krause, "Dimensional reduction for a
+Bayesian filter", <a
+href="https://doi.org/10.1073/pnas.0406222101"><cite>Proceedings of the
+National Academy of Sciences</cite> <strong>101</strong> (2004):
+15013--15017</a> [If I understand their abstract correctly, they're basically
+saying that you only have to worry about uncertainties along the expanding
+directions of the dynamics --- uncertainty along the contracting directions is
+going to go away anyway!  Probably it's not that simple...]
+	<li>Noel Cressie, Tao Shi, and Emily L. Kang, "Fixed Rank Filtering for Spatio-Temporal Data", <a href="https://doi.org/10.1198/jcgs.2010.09051"><cite>Journal
+of Computational and Graphical Statistics</cite> (2010) forthcoming</a>
+	<li>Irene Crimaldi and Luca Pratelli, "Two inequalities for conditional
+expectations and convergence results for filters", <a
+href="https://doi.org/10.1016/j.spl.2005.04.039"><cite>Statistics and
+Probability Letters</cite> <strong>74</strong> (2005): 151--162</a>
+	<li>Dan Crisan, Alberto Lopez-Yela, Joaquin Miguez, "Stable approximation schemes for optimal filters", <a href="http://arxiv.org/abs/1809.00301">arxiv:1809.00301</a>
+	<li>M. H. A. Davis and I. Marcus, "An Introduction to nonlinear
+filtering," pp. 53--75 in M. Hazewinkel and J. C. Willems (eds.),
+<cite>Stochastic Systems: The Mathematics of Filtering and Identification and
+Applications</cite>
+	<li>M. H. A. Davis and P. Varaiya, "Information states for linear
+stochastic systems," <cite>J. Math. Anal. Appl.</cite> <strong>37</strong>
+(1972): 384--402
+	<li>C. T. J. Dodson and H. Wang, "Iterative Approximation of
+Statistical Distributions and Relation to Information Geometry",
+<a href="https://doi.org/10.1023/A:1012289028897"><cite>Statistical Inference
+for Stochastic Processes</cite> <strong>4</strong> (2001): 307--318</a>
+["optimal control of stochastic processes through sensor estimation of
+probability density functions is given a geometric setting via information
+theory and the information metric."]
+	<li>F. Douarche, L. Buisson, S. Ciliberto and A. Petrosyan, "A Simple
+Denoising Technique", <a
+href="http://arxiv.org/abs/physics/0406055">physics/0406055</a>
+	<li>Thorsten Drautzburg, Jes&uacute;s Fern&aacute;ndez-Villaverde, Pablo A. Guerr&oacute;n-Quintana and Dick Oosthuizen, "Filtering with Limited Information", <a href="https://doi.org/10.3386/w32754">NBER working paper 32754 (2024)</a>
+	<li>Gregory L. Eyink and Juan M. Restrepo, "Most Probable Histories for
+Nonlinear Dynamics: Tracking Climate Transitions", <cite>Journal of
+Statistical Physics</cite> <strong>101</strong> (2000): 459--472 [<a
+href="http://www.physics.arizona.edu/~restrepo/myweb/downloads/estim1.pdf">PDF</a>]
+	<li>Gregory L. Eyink, Juan M. Restrepo and Francis J. Alexander, "A Statistical-Mechanical Approach to Data Assimilation"
+		<ol>
+		<li>"Analysis Approximations" [<a
+href="http://www.physics.arizona.edu/~restrepo/myweb/downloads/DOUBWELL31.pdf">PDF</a>]
+		<li>"Evolution Approximations" [<a
+href="http://www.physics.arizona.edu/~restrepo/myweb/downloads/DOUB32-rev.pdf">PDF</a>]
+		<li>"Numerical Algorithms" [<a
+href="http://www.physics.arizona.edu/~restrepo/myweb/downloads/DOUB33-rev.pdf">PDF</a>]
+		</ol>
+	<li>R. M. Fernandez-Alcala, J. Navarro-Moreno, and J. C. Ruiz-Molina,
+"A Unified Approach to Linear Estimation Problems for Nonstationary
+Processes", <a href="https://doi.org/10.1109/TIT.2005.855595"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+3594--3601</a>
+	<li>B. Fristedt, N. Jain and N. Krylov, <a href="http://www.oup.com/uk/catalogue/?ci=9780821843338"><cite>Filtering and Prediction:
+A Primer</cite></a>
+	<li>Ramazan Gencay, Faruk Selcuk
+and Brandon Whitcher, <cite>An Introduction to Wavelets and Other Filtering
+Methods in Finance and Economics</cite>
+	<li>A. Hannachi, "Probabilitic-based Approach to Optimal Filtering",
+<cite>Physical Review E</cite> <strong>61</strong> (2000): 3610--3619
+	<li>M. Hazewinkel and S. I. Marcus, "On Lie algebras and
+finite-dimensional filtering" <cite>Stochastics</cite> <strong>7</strong>
+(1982): 29--62
+	<li>M. Hazewinkel and J. C. Willems (eds.), <cite>Stochastic Systems:
+The Mathematics of Filtering and Identification and Applications</cite>
+	<li>Elizabeth Hou, Earl Lawrence, Alfred O. Hero, "Penalized Ensemble Kalman Filters for High Dimensional Non-linear Systems", <a href="http://arxiv.org/abs/1610.00195">arxiv:1610.00195</a>
+	<li>Jeffrey Humpherys, Preston Redd, and Jeremy West, "A Fresh Look at the Kalman Filter", <a href="https://doi.org/10.1137/100799666"><cite>SIAM Review</cite> <strong>54</strong> (2012): 801--823</a>
+	<li>A. Inoue, Y. Nakano and V. Anh, "Linear filtering of systems with
+memory", <a href="http://arxiv.org/abs/math.PR/0407454">math.PR/0407454</a>
+	<li>Michael T. Johnson and Richard J. Povinelli, "Generalized phase
+space projection for nonlinear noise reduction", <a
+href="https://doi.org/10.1016/j.physd.2005.01.011"><cite>Physica
+D</cite> <strong>201</strong> (2005): 306--317</a>
+	<li>Kevin Judd, "Failure of maximum likelihood methods for chaotic
+dynamical
+systems", <a href="https://doi.org/10.1103/PhysRevE.75.036210"><cite>Physical
+Review E</cite>
+<strong>75</strong> (2007): 036210</a> [He means failure for state estimation,
+not parameter estimation.  I wonder if this isn't linked to the old Fox and
+Keizer papers about amplifying fluctuations in macroscopic chaos?]
+	<li>Kevin Judd and Leonard A. Smith
+		<ul>
+		<li>"Indistinguishable States I.  Perfect Model Scenario", <a
+href="https://doi.org/10.1016/S0167-2789(01)00225-1"><cite>Physica
+D</cite> <strong>151</strong> (2001): 125--141</a>
+		<li>"Indistinguishable States II.  The Imperfect Model
+Scenario", <a
+href="https://doi.org/10.1016/j.physd.2004.03.020"><cite>Physica
+D</cite> <strong>196</strong> (2004): 224--242</a>
+		</ul>
+	<li>Kevin Judd and Thomas Sternler, "Failures of sequential Bayesian filters and the successes of shadowing filters in tracking of nonlinear deterministic and stochastic systems", <a href="https://doi.org/10.1103/PhysRevE.79.066206"><cite>Physical
+Review E</cite> <strong>7</strong> (2009): 066206</a>
+	<li>Kay, <cite>Fundamentals of Statistical Signal Processing</cite> [2
+vols.]
+	<li>R. Khasminskii, "Nonlinear Filtering of Smooth Signals",
+<a href="https://doi.org/10.1142/S0219493705001262"><cite>Stochastics and
+Dynamics</cite> <strong>5</strong> (2005): 27--35</a>
+	<li>Jin Won Kim, "Duality for nonlinear filtering", <a href="http://arxiv.org/abs/2207.07709">arxiv:2207.07709</a>
+	<li>Sangil Kim, Greg Eyink, Frank Alexander, Juan Restrepo and Greg
+Johnson, "Ensemble Filtering for Nonlinear Dynamics", <cite>Monthly Weather
+Reveiw</cite> <strong>131</strong>: 2586--2594 [<a
+href="http://www.physics.arizona.edu/~restrepo/myweb/downloads/filter.pdf">PDF</a>]
+	<li>Arthur J. Krener, "The Convergence of the Extended Kalman
+Filter," <a href="http://arxiv.org/abs/math.OC/0212255">math.OC/0212255</a>,
+also A. Rantzer and C. I. Byrnes (eds.), <cite>Directions in Mathematical
+Systems Theory and Optimiazation</cite> (Berlin: Springer-Verlag, 2002):
+173--182
+	<li>H. J. Kushner
+		<ul>
+		<li>"On the differential equations satisfied by conditional
+probability densities of Markov processes, with applications," <cite>J. SIAM
+Control</cite> <strong>A2</strong> (1962): 106--119
+		<li>"Approximation to Optimal Nonlinear Filters," <cite>IEEE
+Trans. Auto. Contr.</cite> <strong>12</strong> (1967): 546--556
+		<li><cite>Probability Methods for Approximations in Stochastic
+Control and for Elliptic Equations</cite>
+		</ul>
+	<li>Rutger-Jan Lange, "Bellman filtering and smoothing for state-space models", <a href="https://doi.org/10.1016/j.jeconom.2023.105632"><cite>Journal of Econometrics</cite> <strong>238</strong> (2024): 105632</a>, <a href="http://arxiv.org/abs/2008.11477">arxiv:2008.11477</a>
+	<li>Sylvain Le Corff and Gersende Fort, "Online Expectation Maximization based algorithms for inference in hidden Markov models", <a href="http://arxiv.org/abs/1108.3968">arxiv:1108.3968</a>
+	<li>John M. Lewis, S. Lakshmivarahan and Sudarshan Dhall, <a href="http://cambridge.org/0521851556"><cite>Dynamic
+Data Assimilation: A Least Squares Approach</cite></a>
+	<li><a href="http://www.eng.tau.ac.il/~liptser/">Robert S. Liptser</a>
+and Albert N. Shiryaev, <cite>Statistics of Random Processes</cite> [2 vols.,
+get 2nd edition]
+	<li>Xiaodong Luo, Jie Zhang and Michael Small, "Optimal phase space
+projection for noise reduction", <a
+href="http://arxiv.org/abs/nlin.CD/0506011">nlin.CD/0506011</a>
+	<li>Andrew J. Majda and Marcus J. Grote, "Explicit off-line criteria
+for stable accurate time filtering of strongly unstable spatially extended
+systems",
+<a href="https://doi.org/10.1073/pnas.0610077104"><cite>Proceedings of the
+National Academy of Sciences</cite> (USA) <strong>104</strong> (2007):
+1124--1129</a>
+	<li>Andrew J. Majda and John Harlim, <a href="http://cambridge.org/9781107016668"><cite>Filtering Complex Turbulent Systems</cite></a>
+	<li>Quentin Malartic, Alban Farchi, Marc Bocquet, "State, global and local parameter estimation using local ensemble Kalman filters: applications to online machine learning of chaotic dynamics", <a href="http://arxiv.org/abs/2107.11253">arxiv:2107.11253</a>
+	<li>W. P. Malcolm, R. J. Elliott and M. R. James, "Risk-Sensitive
+Filtering and Smoothing for Continuous-Time Markov Processes", <a
+href="https://doi.org/10.1109/TIT.2005.846405"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 1731--1738</a>
+	<li>In&eacute;s P. Mari&ntilde;o, Joaqu&iacute;n M&iacute;guez, and Riccardo Meucci, "Monte Carlo method for adaptively estimating the unknown parameters and the dynamic state of chaotic systems", <a href="https://doi.org/10.1103/PhysRevE.79.056218"><cite>Physical Review E</cite> <strong>79</strong> (2009): 056218</a>
+	<li>Sanjoy K. Mitter and Nigel J. Newton, "Information and Entropy Flow
+in the Kalman-Bucy Filter", <a
+href="https://doi.org/10.1007/s10955-004-8781-9"><cite>Journal of Statistical
+Physics</cite> <strong>118</strong> (2005): 145--176</a> [This looks rather
+strange, from the abstract, but potentially interesting...]
+	<li>Jun Morimoto and Kenji Doya, "Reinforcement Learning State
+Estimator",
+<a href="http://neco.mitpress.org/cgi/content/abstract/19/3/730"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 730--756</a>
+	<li>Jose M. F. Moura and Sanjoy K. Mitter, "Identification and
+Filtering: Optimal Recursive Maximum Likelihood Approach" [1986 technical
+report from
+MIT; <a href="http://web.mit.edu/MITTER/www/publications/44_identification_filtering.pdf">PDF
+preprint</a> --- presumably long since published]
+	<li>D. Napoletani, C. A. Berenstein, T. Sauer, D. C. Struppa and
+D. Walnut, "Delay-Coordinates Embeddings as a Data Mining Tool for Denoising
+Speech Signals", <a
+href="http://arxiv.org/abs/physics/0504155">physics/0504155</a>
+	<li>V. Olshevsky and L. Sakhnovich, "Matched Filtering for Generalized
+Stationary Processes", <a
+href="https://doi.org/10.1109/TIT.2005.853319"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 3308--3313</a>
+	<li>Edward Ott, Brian R. Hunt, Istvan Szunyogh, Matteo Corazza, Eugenia
+Kalnay, D. J. Patil, and James A. Yorke, "Exploiting Local Low Dimensionality
+of the Atmospheric Dynamics for Efficient Ensemble Kalman Filtering," <a
+href="http://arxiv.org/abs/physics/0203058">physics/0203058</a>
+	<li>E. Ott, B. R. Hunt, I. Szunyogh, A. V. Zimin, E. J. Kostelich,
+M. Corazza, E. Kalnay, D.J. Patil and J.A. Yorke, "Estimating the state of
+large spatio-temporally chaotic systems", <a
+href="https://doi.org/10.1016/j.physleta.2004.08.004"><cite>Physics Letters
+A</cite> <strong>330</strong> (2004): 365--370</a>
+	<li>Francescco Paparella, "Filling gaps in chaotic time series",
+<a href="https://doi.org/10.1016/j.physleta.2005.07.076"><cite>Physics
+Letters A</cite> <strong>346</strong> (2005): 47--53</a>
+	<li>Debasish Roy and G. Visweswara Rao, <a href="http://cambridge.org/9781107182646"><cite>Stochastic Dynamics, Filtering and Optimization</cite></a>
+	<li>W. J. Runggaldier and F. Spizzichino, "Sufficient conditions for
+finite dimensionality of filters in discrete time: A Laplace transform-based
+approach," <cite>Bernoulli</cite> <strong>7</strong> (2001): 211--221
+	<li>Boris Ryabko, Daniil Ryabko, "Confidence Sets in Time--Series Filtering", <a href="http://arxiv.org/abs/1012.3059">arxiv:1012.3059</a>
+	<li>Daniel Sanz-Alonso, Andrew M. Stuart, Armeen Taeb, "Inverse Problems and Data Assimilation", <a href="http://arxiv.org/abs/1810.06191">arxiv:1810.06191</a>
+	<li>G. Sawitzki, "Finite-dimensional filters in discrete time,"
+<cite>Stochastics</cite> <strong>5</strong> (1981): 107--114
+	<li>Alexander Y. Shestopaloff, Radford M. Neal, "MCMC for non-linear state space models using ensembles of latent sequences", <a href="http://arxiv.org/abs/1305.0320">arxiv:1305.0320</a>
+	<li>Steven T. Smith, "Covariance, Subspace, and Intrinsic Cramer-Rao
+Bounds", <cite>IEEE Transactions on Signal
+Processing</cite> <strong>forthcoming</strong> [Preprint kindly provided by
+Dr. Smith]
+	<li>Victor Solo and Xuan Kong, <cite>Adaptive Signal Processing
+Algorithms: Stability and Performance</cite>
+	<li>D. Sornette and K. Ide, "The Kalman-Levy filter," <a
+href="http://arxiv.org/abs/cond-mat/0004369">cond-mat/0004369</a>
+	<li>R. L. Stratonovich
+		<ul>
+		<li>"Conditional Markov Processes," <cite>Theoretical
+Probability and Its Applications</cite> <strong>5</strong> (1960): 156--178
+		<li><cite>Conditional Markov Processes and Their Application to
+the Theory of Optimal Control</cite>
+		</ul>
+	<li>Ronen Talmon and Ronald R. Coifman, "Empirical intrinsic geometry for nonlinear modeling and time series filtering", <a href="https://doi.org/10.1073/pnas.1307298110"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): 12535--12540</a>
+	<li>Xin Thomson Tong, Ramon van Handel, "Ergodicity and stability of the conditional distributions of nondegenerate Markov chains",
+<a href="https://doi.org/10.1214/11-AAP800"><cite>Annals of Applied Probability</cite> <strong>22</strong> (2012): 1495--1540</a>, <a href="http://arxiv.org/abs/1101.1822">arxiv:1101.1822</a>
+	<li>Fernando Tusell, "Kalman Filtering in R",
+<a href="https://www.jstatsoft.org/article/view/v039i02"><cite>Journal of Statistical Software</cite> <strong>39:2</strong> (2011)</a>
+	<li>Ramon van Handel, "Observability and nonlinear filtering",
+<cite>Probability Theory and Related Fields</cite> <strong>145</strong>
+(2009): 35--74, <a href="http://arxiv.org/abs/0708.3412">arxiv:0708.3412</a>
+	<li>T. Weissman, "How to Filter an `Individual Sequence with Feedback'",
+<a href="https://doi.org/10.1109/TIT.2008.926457"><cite>IEEE Transactions on Information Theory</cite> <strong>54</strong> (2008): 3831--3841</a>
+	<li>J. C. Willems, "Some remarks on the concept of information state,"
+pp. 285--295 in O. L. R. Jacobs (ed.), <cite>Analysis and Optimization of
+Stochastic Systems</cite>
+	<li>Wan Yang, Jeffrey Shaman, "A simple modification for improving inference of non-linear dynamical systems", <a href="http://arxiv.org/abs/1403.6804">arxiv:1403.6804</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/filtering.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/filtering.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

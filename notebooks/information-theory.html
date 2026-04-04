@@ -1,0 +1,982 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Information Theory</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Information Theory</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 02 Mar 2026 12:04</i>
+<br><i><a href="faq.html#5.4">First version</a>: 29 September 1998</i>
+
+<hr>
+
+<P>
+
+
+<P>Imagine that someone hands you a sealed envelope, containing, say, a
+telegram.  You want to know what the message is, but you can't just open it up
+and read it.  Instead you have to play a game with the messenger: you get to
+ask yes-or-no questions about the contents of the envelope, to which he'll
+respond truthfully.  Question: assuming this rather contrived and boring
+exercise is repeated many times over, and you get as clever at choosing your
+questions as possible, what's the smallest number of questions needed, on
+average, to get the contents of the message nailed down?
+
+<P>This question actually has an answer.  Suppose there are only a finite
+number of messages ("Yes"; "No"; "Marry me?"; "In Reno, divorce final"; "All is
+known stop fly at once stop"; or just that there's a limit on the length of the
+messages, say a thousand characters).  Then we can number the messages from 1
+to \( N \).  Call the message we get on this trial \( S \).  Since the game
+is repeated many times, it makes sense to say that there's a probability \( p_i
+\) of getting message number \( i \) on any given trial, i.e. \( \Pr{(S=i)}
+= p_i \).  Now, the number of yes-no questions needed to pick out any given
+message is, at most, \( \log{N} \), taking the logarithm to base two.  (If you
+were allowed to ask questions with three possible answers, it'd be log to the
+base three.  Natural logarithms would seem to imply the idea of their being
+2.718... answers per question, but nonetheless make sense mathematically.)  But
+one can do better than that: if message \( i \) is more frequent than
+message \( j \) (if \( p_i > p_j \) ), it makes sense to ask whether the
+message is \( i \) before considering the possibility that it's \( j \);
+you'll save time.  One can in fact show, with a bit of algebra, that the
+smallest average number of yes-no questions is \[ -\sum_{i}{p_i\log{p_i}} ~.
+\] This gives us \( \log{N} \) when all the \( p_i \) are
+equal, which makes sense: then there are no prefered messages, and the order of
+asking doesn't make any difference.  The sum is called, variously, the
+information, the information content, the self-information, the entropy or the
+Shannon entropy of the message, conventionally written \( H[S] \).
+
+<P>Now, at this point a natural and sound reaction would be to say "the
+mathematicians can call it what they like, but what you've described, this
+ridiculous guessing game, has squat-all to do with information."  Alas, would
+that this were so: it <em>is</em> ridiculous, but it works.  More: it was
+arrived at, simultaneously, by several mathematicians and engineers during
+World War II (among the Americans, most notably, Claude Shannon and Norbert
+Wiener), working on very serious and practical problems of coding,
+code-breaking, communication and automatic control.  The real justification for
+regarding the entropy as the amount of information is that, unsightly though it
+is, though it's abstracted away all the content of the message and almost all
+of the context (except for the distribution over messages), it works.  You can
+try to design a communication channel which doesn't respect the theorems of
+information theory; in fact, people did; you'll fail, as they did.
+
+<P>Of course, nothing really depends on guessing the contents of sealed
+envelopes; any sort of random variable will do.
+
+<P>The next natural extension is to say, "Well, I've got two envelopes here,
+and I want to know what all the messages are in both of them; how many
+questions will that take?"  Call the two variables \( S \) and \( T \).  (The
+case of more than two is a pretty simple extension, left to the reader's
+ingenuity and bored afternoons.)  To find out the value of \( S \) takes \(
+H[S] \) questions; that of \( T \), \( H[T] \); so together we need at most \(
+H[S] + H[T] \) questions.  But some combinations of messages may be more likely
+than others.  If one of them is "Marry me?", the odds are good that the other
+is "Yes" or "No".  So, by the same reasoning as before, we figure out the
+distribution of pairs of messages, and find its entropy, called the <em>joint
+entropy,</em> written \( H[S, T] \).  Lo and behold, some algebra proves that
+\( H[S, T] \) is at most \( H[S] + H[T] \), and is always lower if the two
+variables are statistically dependent.  Now suppose that we've figured out the
+contents of one message, \( S \) let us say (i.e. we've learned it's "Marry
+me?" or whatever): how many questions will it take us to find out the contents
+of \( T \)?  This is the <em>conditional entropy,</em> the entropy of \( T \)
+given \( S \), written \( H[T|S] \), and a little thought shows it must be \(
+H[T, S] - H[S] \), for consistency.  This finally leads us to the idea of
+the <em>mutual information,</em> written \( I[S; T] \), which is the amount we
+learn about \( T \) from knowing \( S \), i.e., the number of questions it
+saves us from having to ask, i.e., \( H[T] - H[T|S] \), which is, as it
+happens, always the same as \( H[S] - H[S|T] \).  (Hence "mutual.")  The mutual
+information quantifies how much one variable (say, the signal picked up by the
+receiver in the field) can tell us about another (say, the signal sent on the
+other end).
+
+<P>I should now talk about the source and channel coding theorems, and
+error-correcting codes, which are remarkably counter-intuitive beasts, but I
+don't feel up to it.
+
+<P>I should also talk about the connection to Kolmogorov complexity, too.
+Roughly, the Kolmogorov complexity of a sequence of symbols is the shortest
+computer program which will generate that sequence as its output.  For certain
+classes of random processes, the Kolmogorov complexity per symbol converges, on
+average, to the entropy per symbol, which in that case is the entropy rate, the
+entropy of the latest symbol, conditioned on all the previous ones.  This gives
+us a pretty profound result: random sequences are incompressible; and,
+conversely, an incompressible sequence looks random.  In fact it turns out that
+one can write down formal analogs to almost all the usual theorems about
+information which talk, not about the entropy, but about the length of the
+Kolmogorov program, also for this reason called the <em>algorithmic
+information.</em> &mdash; And now, <a href="algorithmic-information-theory.html">notebook of its own</a>.
+
+<P><a href="wiener.html">Norbert Wiener</a> worked out the continuous case of
+the standard entropy/coding/communication channel part of information theory
+at the same time as Shannon was doing the discrete version; I don't know
+whether anything like this exists for algorithmic information theory.
+
+<P>In addition to the use in communications and technology, this stuff is also
+of some use in <a href="stat-mech.html">statistical physics</a> (where
+"entropy" came from in the first place), in
+<a href="chaos.html">dynamics</a> (where we use an infinite family of
+generalizations of the Shannon entropy, the R&eacute;nyi entropies), and in <a
+href="probability.html">probability</a> and <a
+href="statistics.html">statistics generally</a>.  There are important
+connections to deep issues about <a
+href="learning-inference-induction.html">learning and induction</a>, though I
+think they're often misconceived.  (Another rant for another time.)  Certainly
+the occasional people who say "this isn't a communication channel, so you can't
+use information theory" are wrong.
+
+<P>Equally out of it are <a href="cep-gzip.html">physicists who try to use
+gzip to measure entropy</a>.
+
+<P>Relation to other <a href="complexity-measures.html">complexity
+measures</a>, <a href="computational-mechanics.html">computational
+mechanics</a>.  What are the appropriate extensions to things other than simple
+time-series, e.g., spatially extended systems?
+
+<ul>See also:
+	<li><a href="algorithmic-information-theory.html">Algorithmic Information Theory</a>
+	<li><a href="directed-information-and-transfer-entropy.html">Directed Information and Transfer Entropy</a>
+	<li><a href="ergodic-theory.html">Ergodic Theory</a>
+	<li><a href="entropy-estimation.html">Estimating Entropies and Informations</a>
+	<li><a href="info-geo.html">Information Geometry</a>
+	<li><a href="information-theory-and-statistics.html">Information Theory, Large Deviations, and Statistics</a>
+	<li><a href="mdl.html">The Minimum Description Length Principle</a>
+	<li><a href="recurrence-times.html">Recurrence Times of Stochastic Processes</a>
+	<li>
+	</ul>
+
+<ul>Recommended, big picture, non- or minimally technical:
+	<li>Ray and Charles
+Eames, <cite><a
+href="http://www.archive.org/details.php?identifier=communications_primer">A
+Communications Primer</a></cite> [Short film from, incredibly, 1953]
+	<li>J. R. Pierce, <cite>Symbols, Signals and Noise</cite> [The best
+non-technical book, indeed, almost the only one which isn't full of nonsense;
+but I must warn you he does use logarithms in a few places.]
+	</ul>
+
+<ul>Recommended, close-ups, non-technical:
+	<li>William Poundstone, <cite><a href="http://bactra.org/weblog/algae-2007-08.html#poundstone">Fortune's Formula</a></cite>
+	</ul>
+
+<ul>Recommended, big picture, technical:
+	<li>Thomas Cover and Joy Thomas, <cite>Elements of Information Theory</cite> [Is and deserves to be the standard text]
+	<li><a href="http://hornacek.coa.edu/dave/">Dave Feldman</a>, <a
+href="http://hornacek.coa.edu/dave/Tutorial/">Information Theory, Excess
+Entropy and Statistical Complexity</a> [Introductory, and at a lower mathematical level than Cover and Thomas.  Dave is an old, old friend, but a little log-rolling never hurt anyone...]
+	<li>R. M. Gray, <cite><a href="http://ee.stanford.edu/~gray/it.html">Entropy and Information Theory</a></cite>
+[A mathematically rigorous treatment, using measure-theoretic <a href="probability.html">probability</a>]
+	<!-- <li>Chris Hillman, <a
+href="http://www.math.washington.edu/~hillman/entropy.html">Entropy on the
+World Wide Web</a> PURGED FOR LINKROT, 2024-12-04 !-->
+	<!-- <li>Thomas Schneider, <a
+href="http://www-lmmb.ncifcrf.gov/~toms/paper/primer/">Primer on Information
+Theory</a> [for <a href="molecular-biology.html">molecular biologists</a>] PURGE FOR LINKROT, 2024-12-04 !-->
+	<li>Claude Shannon and Warren Weaver, <cite>Mathematical Theory of
+Communication</cite> [The very first work on information theory, highly
+motivated by very practical problems of communication and coding; it's still
+interesting to read.  (Weaver's essay is also of some historical interest.)]
+	</ul>
+
+<ul>Recommended, close ups, asymptotic equipartition/ergodicity/convergence rates therein:
+	<li>Paul H. Algoet and Thomas M. Cover, "A Sandwich Proof of the
+Shannon-McMillan-Breiman
+Theorem", <a href="http://projecteuclid.org/euclid.aop/1176991794"><cite>Annals
+of Probability</cite>
+<strong>16</strong> (1988): 899--909</a> [A very slick asymptotic equipartition
+result for relative entropy, with the usual equipartition theorem as a special
+case]
+	<li>Sergey Bobkov, Mokshay Madiman, "Concentration of the information in data with log-concave distributions", <a href="http://projecteuclid.org/euclid.aop/1312555807"><cite>Annals of Probability</cite> <strong>39</strong> (2011): 1528--1543</a>, <a href="http://arxiv.org/abs/1012.5457">arxiv:1012.5457</a>
+	<li>Leo Breiman, "The Individual Ergodic Theorem of Information Theory",
+<a href="https://doi.org/10.1214/aoms/1177706899"><cite>Annals of Mathematical Statistics</cite>
+<strong>28</strong> (1957): 809--811</a>
+	<li>J.-R. Chazottes and D. Gabrielli, "Large deviations for empirical
+entropies of Gibbsian sources", <a
+href="http://arxiv.org/abs/math.PR/0406083">math.PR/0406083</a> = <a
+href="https://doi.org/10.1088/0951-7715/18/6/007"><cite>Nonlinearity</cite>
+<strong>18</strong> (2005): 2545--2563</a> [This is a very cool result which
+shows that block entropies, and entropy rates estimated from those blocks, obey
+the large deviation principle even as one lets the length of the blocks grow
+with the amount of data, provided the block-length doesn't grow too quickly
+(only logarithmically).  I wish I could write papers like this.]
+	<li>Matthew T. Harrison, "The Generalized Asymptotic Equipartition Property: Necessary and Sufficient Conditions", <a href="https://doi.org/10.1109/TIT.2008.924668"><cite>IEEE Transactions on Information Theory</cite> <strong>54</strong> (2008): 3211--3216</a>, <a href="http://arxiv.org/abs/0711.2666">arxiv:0711.2666</a>
+	</ul>
+
+<ul>Recommended, close-ups, applications to statistics and learning theory:
+	<li>Massimiliano Badino, "An Application of Information Theory to the
+Problem of the Scientific
+Experiment", <cite>Synthese</cite> <strong>140</strong> (2004): 355--389 [An
+interesting attempt to formulate experimental hypothesis testing in
+information-theoretic terms, with experiments serving as a channel between the
+world and the scientist.  Badino makes what seems to me a very nice point, that
+if the source is ergodic (because, e.g., experiments are independent
+replicates), then almost surely a long enough sequence of experimental results
+will be "typical", in the sense of the asymptotic equipartition property, and
+so observing what your theory describes as an <em>a</em>-typical sequence is reason to
+reject that theory.  Two problems with this, however, are that Badino assumes
+the theory completely specifies the probability of observations, i.e., no free
+parameters to be estimated from data, and he doesn't seem to be aware of any of
+the work relating information theory to hypothesis testing, which goes back at
+least to Kullback in the 1950s.  I think something very interesting could be
+done here, about testing hypotheses on ergodic (not just IID) sources, but
+wonder if it hasn't been done
+already...  <a href="http://philsci-archive.pitt.edu/archive/00001830/">MS Word
+preprint</a>]
+	<li>David Balduzzi, "Information, learning and falsification",
+<a href="http://arxiv.org/abs/1110.3592">arxiv:1110.3592</a>
+	<li>Hrayr Harutyunyan, Maxim Raginsky, Greg Ver Steeg, Aram Galstyan, "Information-theoretic generalization bounds for black-box learning algorithms", forthcoming in NeurIPS 2021, <a href="http://arxiv.org/abs/2110.01584">arxiv:2110.01584</a>
+	<li>Solomon Kullback, <cite>Information Theory and Statistics</cite>
+	<li>Katalin Marton and Paul C. Shields, "Entropy and the Consistent Estimation of Joint Distributions", <a href="http://projecteuclid.org/euclid.aop/1176988736"><cite>Annals of Probability</citE> <strong>22</strong> (1994):
+960--977</a>
+	<li>Jonathan Scarlett and Volkan Cevher, "An Introductory Guide to Fano's Inequality with Applications in Statistical Estimation", <a href="http://arxiv.org/abs/1901.00555">arxiv:1901.00555</a>
+	<li>Jeffrey E. Steif, "Consistent estimation of joint distributions for sufficiently mixing random fields", <a href="http://projecteuclid.org/euclid.aos/1034276630"><cite>Annals of
+Statistics</cite> <strong>25</strong> (1997): 293--304</a> [Extension
+of the Marton-Shields result to random fields in higher dimensions]
+	<li>Maxim Raginsky, "Divergence-based characterization of fundamental limitations of adaptive dynamical systems", <a href="http://arxiv.org/abs/1010.2286">arxiv:1010.2286</a>
+	<li>Jorma Rissanen, <cite>Stochastic Complexity in Statistical
+Inquiry</cite> [Applications of coding ideas to statistical problems.  <a
+href="../reviews/stochastic-complexity-in-statistical-inquiry/">Review: Less Is
+More, or <em>Ecce data!</em></a>]
+	<li>Abraham Wald, "Estimation of a Parameter When the Number of Unknown Parameters Increases Indefinitely with the Number of Observations",
+<a href="https://doi.org/10.1214/aoms/1177730246"><cite>Annals of Mathematical Statistics</cite>
+<strong>19</strong> (1948): 220--227</a>
+	</ul>
+
+<ul>Recommended, close-ups, information and evolution:
+	<li>Carl T. Bergstrom and Michael Lachmann, "The fitness value of
+information", <a
+href="http://arxiv.org/abs/q-bio.PE/0510007">q-bio.PE/0510007</a>
+	<li>Hillol Kargupta, "Information Transmission in Genetic Algorithm and Shannon's Second Theorem", in Stephanie Forrest (ed.), <cite>roceedings of the 5th International Conference on Genetic Algorithms</cite> (1993)
+	<li>Olivier Rivoire and Stanislas Leibler, "The Value of Information
+for Populations in Varying Environments", <a href="http://arxiv.org/abs/1010.5092">arxiv:1010.5092</a>
+	</ul>
+
+<ul>Recommended, close-ups, coordination:
+	<li>Paul Cuff, Haim Permuter and Thomas Cover, "Coordination Capacity", <a href="http://arxiv.org/abs/0909.2408">arxiv:0909.2408</a> ["...elements of a theory of cooperation and coordination in networks. Rather than considering a communication network as a means of distributing information, or of reconstructing random processes at remote nodes, we ask what dependence can be established among the nodes given the communication constraints. Specifically, in a network with communication rates ... between the nodes, we ask what is the set of all achievable joint distributions ... of actions at the nodes of the network. ... Distributed cooperation can be the solution to many problems such as distributed games, distributed control, and establishing mutual information bounds on the influence of one part of a physical system on another."  But the networks considered are <em>very</em> simple, and a lot of them cheat by providing access to a common source of randomness.  Still, an interesting direction!]
+	<li>Yu-Chi Ho, Marcia P. Kastner and Eugene Wong, "Teams, Signaling, and Information Theory", <a href="https://doi.org/10.1109/TAC.1978.1101710"><cite>IEEE Transactions on Automatic Control</cite> <strong>23</strong> (1978): 305--312</a> [<a href="http://people.eecs.berkeley.edu/~wong/wong_pubs/wong56.pdf">Ungated copy via Prof. Wong</a>.  Thanks to Maxim Raginsky for the reference.]
+	<li>Maxim Raginsky, "Empirical processes, typical sequences and coordinated actions in standard Borel spaces", <a href="http://arxiv.org/abs/1009.0282">arxiv:1009.0282</a>
+	</ul>
+
+<ul>Recommended, close-ups, <a href="causality.html">causality</a> and <a href="causal-inference.html">causal inference</a>:
+	<li>Maxim Raginsky, "Directed information and Pearl's causal calculus", <a href="http://arxiv.org/abs/1110.0718">arxiv:1110.0718</a>
+	<li>Bastian Steudel and Nihat Ay, "Information-theoretic inference of common ancestors", <a href="http://arxiv.org/abs/1010.5720">arxiv:1010.5720</a>
+	</ul>
+
+<ul>Recommended, close-ups, not otherwise, or not yet, classified:
+	<li>Riccardo Aragona, Francesca Marzi, Filippo Mignosi, Matteo Spezialetti, "Entropy and Compression: A simple proof of an inequality of Khinchin-Ornstein-Shields", <a href="https://doi.org/10.1134/S0032946020010020"><cite>Problems of Information Transmission</cite> <strong>56</strong> (2020)</a>, <a href="http://arxiv.org/abs/1907.04713">arxiv:1907.04713</a>
+	<li>Jochen Brocker, "A Lower Bound on Arbitrary $f$-Divergences in
+Terms of the Total Variation" <a href="http://arxiv.org/abs/0903.1765">arxiv:0903.1765</a>
+	<li>Gavin Brown, Adam Pocock, Ming-Jie Zhao, Mikel Luj&aacute;n, "Conditional Likelihood Maximisation: A Unifying Framework for Information Theoretic Feature Selection", <a href="http://jmlr.csail.mit.edu/papers/v13/brown12a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>13</strong> (2012): 27--66</a>
+	<li>Nicolo Cesa-Bianchi and Gabor Lugosi, <citE>Prediction, Learning,
+and Games</cite> [<a href="../weblog/algae-2008-07.html#prediction">Mini-review</a>]
+	<li>James P. Crutchfield and David P. Feldman, "Regularities Unseen, Randomness Observed: Levels of Entropy Convergence", <a href"https://doi.org/10.1063/1.1530990"><cite>Chaos</cite> <strong>13</strong> (2003): 25--54</a>, <a href="http://arxiv.org/abs/cond-mat/0102181">arxiv:cond-mat/0102181</a>
+	<li>Karl-Erik Eriksson and Kristian Lindgren, "Entropy and Correlation in Lattice Systems", technical report, Physical Resource Theory Group, Chalmers University (n.d. but I read it in manuscript around 2000; I should see if it was ever formally published)
+	<li>Matthew T. Harrison and Ioannis Kontoyiannis, "Estimation of the Rate-Distortion Function", <a href="https://doi.org/10.1109/TIT.2008.926387"><cite>IEEE Transactions on Information Theory</cite> <strong>54</strong> (2008): 3757--3762</a>, <a href="http://arxiv.org/abs/cs/0702018">arxiv:cs/0702018</a>
+	<li>Aleks Jakulin and Ivan Bratko, "Quantifying and Visualizing
+Attribute Interactions", <a
+href="http://arxiv.org/abs/cs.AI/0308002">cs.AI/0308002</a>
+	<li>A. I. Khinchin, <cite>Mathematical Foundations of Information
+Theory</cite> [An axiomatic approach, for those who like that sort of thing]
+	<li>Ioannis Kontoyiannis, L. A. Lastras-Montano and S. P. Meyn,
+"Relative Entropy and Exponential Deviation Bounds for General Markov Chains",
+ISIT 2005 [<a href="https://netfiles.uiuc.edu/meyn/www/spm_files/Papers_pdf/markovISIT05.pdf">PDF reprint</a> via Prof. Meyn]
+	<li>Maxim Raginsky, Roummel F. Marcia, Jorge Silva and Rebecca M.
+Willett, "Sequential Probability Assignment via Online Convex Programming
+Using Exponential Families" [ISIT 2009; <a href="http://people.ee.duke.edu/~willett/papers/raginsky_marcia_silva_willett_ISIT09.pdf">PDF</a>]
+	<li>Maxim Raginsky, Rebecca M. Willett, C. Horn, Jorge Silva and Roummel F. Marcia, "Sequential anomaly detection in the presence of noise and limited feedback", <cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 5544--5562, <a href="http://arxiv.org/abs/0911.2904">arxiv:0911.2904</a>
+	<li>Alfr&eacute;d R&eacute;nyi, "On Measures of Entropy and
+Information", <a href="http://projecteuclid.org/euclid.bsmsp/1200512181">pp. 547--561
+in vol. I of <cite>Proceedings of the Fourth Berkeley Symposium on Mathematical
+Statistics and Probability</cite></a>
+	<li>Rieke et al., <cite>Spikes: Exploring the Neural Code</cite> [<a
+href="../reviews/spikes/">Review: Cells that Go Ping, or, The Value of the
+Three-Bit Spike</a>]
+	<li>Paul C. Shields, <cite>The Ergodic Theory of Discrete Sample
+Paths</cite> [Emphasis on ergodic properties relating to individual sample
+paths, as well as coding-theoretic
+arguments.  <a
+href="http://www.math.utoledo.edu/~pshields/ergodic.html">Shield's page on the
+book</a>.]
+	<li>Eric E. Thomson and William B. Kristan, "Quantifying Stimulus
+Discriminability: A Comparison of Information Theory and Ideal Observer
+Analysis",
+<a href="http://neco.mitpress.org/cgi/content/abstract/17/4/741"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 741--778</a> [A useful warning
+against a too-common abuse of information theory.  Thanks to Eric for providing
+me with a pre-print.]
+	<li>Hugo Touchette and Seth Lloyd, "Information-Theoretic Approach to
+the Study of Control Systems,"
+<a href="http://arxiv.org/abs/physics/0104007">physics/0104007</a> [Rediscovery
+and generalization of <a href="ashby.html">Ashby's</a> "law of requisite
+variety" from the 1950s; more applications than he gave, but a more tortuous
+proof]
+	<li>Tim van Erven and Peter Harremoes
+		<ul>
+		<li> "Renyi Divergence and Its Properties", <a href="http://arxiv.org/abs/1001.4448">arxiv:1001.4448</a>
+		<li> "Renyi Divergence and Kullback-Leibler Divergence", <a href="http://arxiv.org/abs/1206.2459">arxiv:1206.2459</a>
+		</ul>
+	<li>Ramon van Handel, "Ergodicity, Decisions, and Partial Information", <a href="http://arxiv.org/abs/1208.3213">arxiv:1208.3213</a>
+	<li>Greg Ver Steeg, Aram Galstyan, Fei Sha, and Simon DeDeo,
+"Demystifying Information-Theoretic Clustering", <a href="http://arxiv.org/abs/1310.4210">arxiv:1310.4210</a>
+	<li>Benjamin Weiss, <cite>Single Orbit Dynamics</cite>
+	</ul>
+
+
+
+<ul>Not recommended:
+	<li>Dario Benedetto, Emanuele Caglioti and Vittorio Loreto, "Language
+Trees and Zipping," <a
+href="http://arxiv.org/abs/cond-mat/0108530">cond-mat/0108530</a> [Though
+they're no worse than other people who use gzip as an approximation to the
+Kolmogorov complexity, this example, published in PRL, is especially egregious,
+and has called forth two separate and conclusive demolitions,
+<a href="http://arxiv.org/abs/cond-mat/0205521">cond-mat/0205521</a> and <a
+href="http://arxiv.org/abs/cond-mat/0202383">cond-mat/0202383</a>]
+	<li>B. Roy Frieden, <cite>Physics from Fisher Information: A
+Unification</cite>
+[Review: <a href="../reviews/physics-from-fisher-info/">Laboring to Bring Forth
+a Mouse</a>]
+	</ul>
+
+<ul>To be shot after a fair trial [the <em>trial</em> will be fair; my not explaining why I list these papers here is not]:
+	<li>P. Allegrini, V. Benci, P. Grigolini, P. Hamilton, M. Ignaccolo,
+G. Menconi, L. Palatella, G. Raffaelli, N. Scafetta, M. Virgilio and J. Jang,
+"Compression and diffusion: a joint approach to detect complexity,"
+<a href="http://arxiv.org/abs/cond-mat/0202123">cond-mat/0202123</a>
+	<li>Andrea Baronchelli, Emanuele Caglioti and Vittorio Loreto,
+"Artificial sequences and complexity measures", <a
+href="https://doi.org/10.1088/1742-5468/2005/04/P04002"><cite>Journal of
+Statistical Mechanics: Theory and Experiment</cite> (2005): P04002</a>
+	<li>Hong-Da Chen, Chang-Heng Chang, Li-Ching Hsieh, and Hoong-Chien
+Lee, "Divergence and Shannon Information in Genomes", <a
+href="https://doi.org/10.1103/PhysRevLett.94.178103 "><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 178103</a>
+	<li>P. A. Varotsos, N. V. Sarlis, E. S. Skordas and M. S. Lazaridou
+		<ul>
+		<li> "Entropy in the natural time-domain", <a
+href="http://arxiv.org/abs/physics/0501117">physics/0501117</a>
+= <citE>Physical Review E</cite> <strong>70</strong> (2004): 011106
+		<li> "Natural entropy fluctuations discriminate similar looking
+electric signals emitted from systems of different dynamics", <a
+href="http://arxiv.org/abs/physics/0501118">physics/0501118</a>
+= <cite>Physical Review E</cite> <strong>71</strong> (2005)
+		</ul>
+	<li>David H. Wolpert, "Information Theory - The Bridge Connecting
+Bounded Rational Game Theory and Statistical Physics", <a
+href="http://arxiv.org/abs/cond-mat/0402508">cond-mat/0402508</a> [Frankly if
+it were anyone other than David saying such stuff, I wouldn't even bother to
+read it.]
+	</ul>
+
+<ul>To read, history:
+	<li>Ronald R. Kline, <cite>The <a href="cybernetics.html#kline">Cybernetics</a> Moment: Or Why We Call Our Age the Information Age</cite>
+	<li>Jimmy Soni and Rob Goodman, <cite>A Mind at Play: How Claude Shannon Invented the Information Age</cite>
+	</ul>
+
+<ul>To read, applications in biology, particularly evolution/genetics:
+	<li>C. T. Bergstrom and M. Rosvall, "The transmission sense of information", <a href="http://arxiv.org/abs/0810.4168">arxiv:0810.4168</a>
+	<li>David J. C. MacKay. "Rate of Information Acquisition by a Species subjected to
+Natural Selection" [<a
+href="http://www.inference.phy.cam.ac.uk/mackay/Evolution.html">Link</a>]
+	</ul>
+
+<ul>To read, entropy and divergence of dynamical systems and stochastic processes:
+	<li>Armen E. Allahverdyan, "Entropy of Hidden Markov Processes via
+Cycle Expansion", <a href="http://arxiv.org/abs/0810.4341">arxiv:0810.4341</a>
+	<li>Claudio Bonanno, "The Manneville map: topological, metric and
+algorithmic entropy,"
+<a href="http://arxiv.org/abs/math.DS/0107195">math.DS/0107195</a>
+	<li>G. Ciuperca, V. Girardin and L. Lhote, "Computation and Estimation of Generalized Entropy Rates for Denumerable Markov Chains", <a href="https://doi.org/10.1109/TIT.2011.2133710"><cite>IEEE Transactions on Information Theory</cite> <strong>57</strong> (2011): 4026--4034</a> [The estimation is just plugging in the MLE of the parameters, for finitely-parametrized chains, but they claim to show that works well]
+	<li>Felix Creutzig, Amir Globerson and Naftali Tishby,
+"Past-future information bottleneck in dynamical systems", <a href="https://doi.org/10.1103/PhysRevE.79.041925"><cite>Physical Review E</cite> <strong>79</strong> (2009): 041925</a>
+	<li>Gustavo Deco and Bernd Schurmann, <cite>Information Dynamics: Foundations and Applications</cite>
+	<li>Steffen Dereich, "The quantization complexity of diffusion
+processes", <a href="http://arxiv.org/abs/math.PR/0411597">math.PR/0411597</a>
+	<li>Tomasz Downarowicz, <cite>Entropy in Dynamical Systems</cite>
+	<li>H. Follmer, "On entropy and information gain
+in random fields", <cite>Z. Wahrsh. verw. Geb.</cite> <strong>26</strong>
+91973): 207--217
+	<li>Pierre Gaspard, "Time-Reversed Dynamical Entropy and
+Irreversibility in Markovian Random Processes", <a
+href="https://doi.org/10.1007/s10955-004-3455-1"><cite>Journal of Statistical
+Physics</cite> <strong>117</strong> (2004): 599--615</a>
+	<li>George M. Gemelos and Tsachy Weissman, "On the Entropy Rate of
+Pattern Processes", <a
+href="http://arxiv.org/abs/cs.IT/0504046">cs.IT/0504046</a>
+	<li>Guangyue Han, "Limit Theorems for the Sample Entropy of Hidden Markov Chains", <a href="http://arxiv.org/abs/1102.0365">arxiv:1102.0365</a>
+	<li>Guangyue Han and Brian Marcus, "Analyticity of Entropy Rate in
+Families of Hidden Markov Chains", <a
+href="http://arxiv.org/abs/math.PR/0507235">math.PR/0507235</a>
+	<li>Mohamed Kafsi, Matthias Grossglauser, Patrick Thiran, "Entropy of Conditional Markov Trajectories", <a href="http://arxiv.org/abs/1212.2831">arxiv:1212.2831</a>
+	<li>Brian Marcus, Karl Petersen and Tsachy Weissman (eds.), <cite><a href="http://cambridge.org/9780521111133">Entropy of Hidden Markov Processes and Connections to Dynamical Systems</a></cite>
+	<li>Ziad Rached, Fady Alajaji and L. Lorne Campbell
+		<ul>
+		<li> "R&eacute;nyi's Divergence and Entropy Rates for Finite
+Alphabet Markov
+Sources", <a href="https://doi.org/10.1109/18.923736"><cite>IEEE Transactions
+on Information Theory</cite> <strong>47</strong> (2001): 1553--1561</a>
+		<li> "The Kullback-Leibler Divergence Rate Between Markov
+Sources", <a href="10.1109/TIT.2004.826687"><cite>IEEE Transactions on
+Information Theory</cite> <strong>50</strong> (2004): 917--921</a>
+		</ul>
+	<li>Mohammad Rezaeian, "Hidden Markov Process: A New Representation,
+Entropy Rate and Estimation
+Entropy", <a href="http://arxiv.org/abs/cs.IT/0606114">cs.IT/0606114</a>
+	<li>Wojciech Slomczynski, <cite>Dynamical Entropy, Markov Operators, and
+Iterated Function Systems</cite> [Many thanks to Prof. Slomczynski for sending a
+copy of his work]
+	</ul>
+
+<ul>To read, quantum information and friends:
+	<li>Robert Alicki, "Information-theoretical meaning of quantum
+dynamical entropy,"
+<a href="http://arxiv.org/abs/quant-ph/0201012">quant-ph/0201012</a>
+	<li>Fabio Benatti, Tyll Krueger, Markus Mueller, Rainer
+Siegmund-Schultze and Arleta Szkola, "Entropy and Algorithmic Complexity in
+Quantum Information Theory: a Quantum Brudno's Theorem", <a
+href="http://arxiv.org/abs/quant-ph/0506080">quant-ph/0506080</a>
+	<li>Igor Bjelakovic, Tyll Krueger, Rainer Siegmund-Schultze and Arleta Szkola
+		<ul>
+		<li> "The Shannon-McMillan Theorem for Ergodic Quantum Lattice
+Systems,"
+<a href="http://arxiv.org/abs/math.DS/0207121">math.DS/0207121</a>
+		<li> "Chained Typical Subspaces - a Quantum Version of
+Breiman's Theorem,"
+<a href="http://arxiv.org/abs/quant-ph/0301177">quant-ph/0301177</a>
+		</ul>
+	<li>Alexander Stotland, Andrei A. Pomeransky, Eitan Bachmat and Doron
+Cohen, "The information entropy of quantum mechanical states", <a
+href="http://arxiv.org/abs/quant-ph/0401021">quant-ph/0401021</a>
+	</ul>
+
+<ul>To read, upper and lower bounds to statistical inference:
+	<li>Yifeng Chu, Maxim Raginsky, "A unified framework for information-theoretic generalization bounds", <a href="http://arxiv.org/abs/2305.11042">arxiv:2305.11042</a>
+	<li>Green and Swets, <cite>Signal Detection Theory and
+Psychophysics</cite>
+	<li>Fredrik Hellstr&ouml;m, Giuseppe Durisi, Benjamin Guedj, Maxim Raginsky, "Generalization Bounds: Perspectives from Information Theory and PAC-Bayes", <a href="http://arxiv.org/abs/2309.04381">arxiv:2309.04381</a>
+	<li>S.-W. Ho and S. Verdu, "On the Interplay Between Conditional Entropy and Error Probability", <a href="https://doi.org/10.1109/TIT.2010.2080891"><cite>IEEE Transactions on Information
+Theory</cite> <strong>56</strong> (2010): 5930--5942</a>
+	<li>Oliver Johnson and Andrew Barron, "Fisher Information inequalities
+and the Central Limit Theorem,"
+<cite>Probability Theory and Related Fields</cite> <strong>129</strong>
+(2004): 391--409, <a href="http://arxiv.org/abs/math.PR/0111020">math.PR/0111020</a>
+	<li>F. Liang and A. Barron, "Exact Minimax Strategies for Predictive
+Density Estimation, Data Compression, and Model Selection", <a
+href="https://doi.org/0.1109/TIT.2004.836922"><cite>IEEE Transactions on Information Theory</cite>
+<strong>50</strong> (2004): 2708--2726</a>
+	<li>Eddy Mayer-Wolf and Moshe Zakai, "Some relations between mutual
+information and estimation error on Wiener
+space", <a href="http://arxiv.org/abs/math.PR/0610024">math.PR/0610024</a>
+	<li>Yuhong Yang and Andrew Barron,
+"Information-theoretic determination of minimax rates of convergence",
+<a href="https://doi.org/10.1214/aos/1017939142"><cite>Annals of Statistics</cite> <strong>27</strong> (1999): 1564--1599</a>
+	<li>Tong Zhang, "Information-Theoretic Upper and Lower Bounds for
+Statistical
+Estimation", <a href="https://doi.org/10.1109/TIT.2005.864439"><cite>IEEE
+Transactions on Information Theory</citE> <strong>52</strong> (2006): 1307--1321</a>
+	</ul>
+
+
+<ul>To read, information-theoretic approaches to model selection, especially variable/feature selection:
+	<li>Mario Beraha, Alberto Maria Metelli, Matteo Papini, Andrea Tirinzoni, Marcello Restelli, "Feature Selection via Mutual Information: New Theoretical Insights", <a href="http://arxiv.org/abs/1907.07384">arxiv:1907.07384</a>
+	</ul>
+
+<ul>To read, not otherwise, or not yet, classified:
+	<li>Rudolf Ahlswede, "The final form of Tao’s inequality relating conditional expectation and conditional mutual information" [<a href="http://www.mathematik.uni-bielefeld.de/ahlswede/homepage/public/217.pdf">PDF preprint</a>]
+	<li>Jose M. Amigo, Matthew B. Kennel and Ljupco Kocarev, "The
+permutation entropy rate equals the metric entropy rate for ergodic information
+sources and ergodic dynamical systems", <a
+href="http://arxiv.org/abs/nlin.CD/0503044">nlin.CD/0503044</a>
+	<li>Richard G. Baraniuk, Patrick Flandrin, Augustus J. E. M. Janssen
+and Olivier J. J. Michel, "Measuring Time-Frequency Information Content Using
+the Renyi Entropies", <cite>IEEE Transactions on Information Theory</cite> <strong>47</strong> (2001): 1391--1409
+	<li>Andrej Bratko, Gordon V. Cormack, Bogdan Filipic, Thomas R. Lynam,
+Blaz Zupan, "Spam Filtering Using Statistical Data Compression Models", <a
+href="http://jmlr.csail.mit.edu/papers/volume7/bratko06a/bratko06a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>7</strong> (2006): 2673--2698</a>
+	<li>Paul Bohan Broderick, "On Communication and Computation",
+<cite>Minds and Machines</cite> <strong>14</strong> (2004): 1--19 ["The most famous models of computation and communication, Turing Machines and (Shannon-style) information sources, are considered.  The most significant difference lies in the types of state-transitions allowed in each sort of model. This difference does not correspond to the difference that would be expected after considering the ordinary usage of these terms."]
+	<li>Joachim M. Buhmann, "Information theoretic model validation for clustering", <a href="http://arxiv.org/abs/1006.0375">arxiv:1006.0375</a>
+	<li>Massimo Cencini and Alessandro Torcini, "A nonlinear marginal
+stability criterion for information propagation,"
+<a href="http://arxiv.org/abs/nlin.CD/0011044">nlin.CD/0011044</a>
+	<li>R. Chaves, L. Luft, T. O. Maciel, D. Gross, D. Janzing, B. Sch&ouml;lkopf, "Inferring latent structures via information inequalities",
+UAI 2014, <a href="http://arxiv.org/abs/1407.2256">arxiv:1407.2256</a>
+	<li>J. Chen and T. Berger, "The Capacity of Finite-State Markov Channels with Feedback", <a
+href="https://doi.org/10.1109/TIT.2004.842697"><cite>IEEE Transactions on Information Theory</cite> <strong>51</strong>
+(2005): 780--798</a>
+	<li>Yifeng Chu, Maxim Raginsky, "Majorizing Measures, Codes, and Information", <a href="http://arxiv.org/abs/2305.02960">arxiv:2305.02960</a>
+	<li>Bob Coecke, "Entropic Geometry from Logic,"
+<a href="http://arxiv.org/abs/quant-ph/0212065">quant-ph/0212065</a>
+	<li>Imre Csiszar, "The Method of Types", <cite>IEEE Tranactions on
+Information Theory</cite> <strong>44</strong> (1998): 2505--2523
+[free <a
+href="http://www.stanford.edu/class/ee376a/handout/method_of_types">PDF
+copy</a>]
+	<li>Imre Csiszar and Janos Korner, <cite>Information Theory: Coding
+Theorems for Discrete Memoryless Systems</cite>
+	<li>&#x141;ukasz D&#x119;bowski
+		<ul>
+		<li> "On vocabulary size of grammar-based codes",
+<a href="http://arxiv.org/abs/cs.IT/0701047">cs.IT/0701047</a>
+		<li> "Variable-Length Coding of Two-sided
+Asymptotically Mean Stationary Measures", <a href="https://doi.org/10.1007/s10959-009-0264-0"><cite>Journal of Theoretical Probability</cite> <strong>23</strong> (2009): 237--256</a>
+		<li> "Mixing, Ergodic, and Nonergodic Processes with Rapidly Growing Information between Blocks", <a href="http://arxiv.org/abs/1103.3952">arxiv:1103.3952</a>
+		<li> "Hilberg Exponents: New Measures of Long Memory in the Process", <a href="http://arxiv.org/abs/1403.1757">arxiv:1403.1757</a>
+		<li>"Is Natural Language a Perigraphic Process? The Theorem about Facts and Words Revisited", <a href="https://doi.org/10.3390/e20020085"><cite>Entropy</cite> <strong>20</strong> (2018): 85</a>
+		</ul>
+	<li>Amir Dembo, "Information Inequalities and Concentration of
+Measure", <cite>The Annals of Probability</cite> <strong>25</strong> (1997):
+927--939
+	<li>A. Dembo and I. Kontoyiannis, "Source Coding, Large Deviations,
+and Approximate Pattern Matching,"
+<a href="http://arxiv.org/abs/math.PR/0103007">math.PR/0103007</a>
+	<li>Joseph DeStefano and Erik Learned-Miller, "A Probabilistic Upper
+Bound on Differential Entropy", <a
+href="http://arxiv.org/abs/cs.IT/0504091">cs.IT/0504091</a>
+	<li>Dowe, Korb and Oliver (eds.), <cite>Information, Statistics and
+Induction in Science</cite>
+	<li>M. Drmota and W. Szpankowski, "Precise minimax redundancy and
+regret", <a
+href="https://doi.org/10.1109/TIT.2004.836702"><cite>IEEE Transactions on Information Theory</cite> <strong>50</strong>
+(2004): 2686--2707</a>
+	<li>Ebanks, Sahoo and Sander, <Cite>Characterization of Information
+Measures</cite>
+	<li>Werner Ebeling and Thorsten Poeschel, "Entropy and Long range
+correlations in literary English,"
+<a href="http://arxiv.org/abs/cond-mat/0204108">cond-mat/0204108</a>
+	<li>Karl-Erik Eriksson, Kristian Lindgren, Bengt &Aring;.
+M&aring;nsson, <cite>Structure, Context, Complexity, Organization: Physical
+Aspects of Information and Value</cite> [The sort of title which usually makes
+me run away, but actually full of content]
+	<li>Roger Filliger and Max-Olivier Hongler, "Relative entropy and
+efficiency measure for diffusion-mediated transport processes", <a
+href="https://doi.org/10.1088/0305-4470/38/6/005"><cite>Journal of Physics A:
+Mathematical and General</cite> <strong>38</strong> (2005): 1247--1255</a>
+	<li>Flocchini <em>et al.</em> (eds.), <cite>Structure, Information and
+Communication Complexity</cite>
+	<li>David V. Foster and Peter Grassberger, "Lower bounds on mutual
+information", <a href="https://doi.org/10.1103/PhysRevE.83.010101"><cite>Physical
+Review E</cite> <strong>83</strong> (2011): 010101</a>
+	<li>Travis Gagie, "Compressing Probability Distributions", <a
+href="http://arxiv.org/abs/cs.IT/0506016">cs.IT/0506016</a> [<em>Abstract</em>
+(in full): "We show how to store good approximations of probability
+distributions in small space."]
+	<li>Josep Ginebra, "On the Measure of the Information in a Statistical
+Experiment", <a
+href="http://ba.stat.cmu.edu/journal/2007/vol02/issue01/ginebra.pdf"><cite>Bayesian
+Analysis</cite> <strong>2</strong> (2007): 167--212</a>
+	<li>M. Godavarti and A. Hero, "Convergence of Differential Entropies",
+<cite>IEEE Transactions on Information Theory</cite> <strong>50</strong>
+(2004): 171--176
+	<li>Goldman, <cite>Information Theory</cite> [Old (1965) text, but has
+some interesting time-series stuff which has dropped out of most modern
+presentations]
+	<li>Alexander N. Gorban, Iliya V. Karlin and Hans Christian Ottinger,
+"The additive generalization of the Boltzmann entropy,"
+<a href="http://arxiv.org/abs/cond-mat/0209319">cond-mat/0209319</a> [The
+abstract sounds like a rediscovery of Renyi entropies --- <a
+href="http://bactra.org/weblog/234.html">there's a lot of that going
+around</a> --- but presumably there's more]
+	<li>Christian Gourieroux, Alain Monfort and Eric Renault, "Kullback
+Causality Measures", <cite>Annales d'Economie et de Statistique</cite> <strong>6--7</strong> (1987): 369--410 [via Maxim Raginsky]
+	<li>A. Greven, G. Keller and G. Warnecke (eds.), <cite>Entropy</cite>
+	<li>Peter Gr&uuml;nwald and Paul Vit&aacute;nyi, "Shannon Information
+and Kolmogorov Complexity", <a
+href="http://arxiv.org/abs/cs.IT/0410002">cs.IT/0410002</a>
+	<li>Sudipto Guha, Andrew McGregor and Suresh Venkatasubramanian,
+"Streaming and Sublinear Approximation of Entropy and Information Distances",
+<cite>17th ACM-SIAM Symposium on Discrete Algorithms, 2006</cite>
+[<a href="http://www.research.att.com/~suresh/papers/jstest/">Link via
+Suresh</a>]
+	<li>Michael J. W. Hall, "Universal Geometric Approach to Uncertainity,
+Entropy and Information,"
+<a href="http://arxiv.org/abs/physics/9903045">physics/9903045</a>
+	<li>Te Sun Han
+		<ul>
+		<li> "Folklore in Source Coding: Information-Spectrum
+Approach", <a href="https://doi.org/10.1109/TIT.2004.840860"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+747--753</a> [From the abstract: "we verify the validity of the folklore that
+the output from any source encoder working at the optimal coding rate with
+asymptotically vanishing probability of error looks like almost completely
+random."]
+		<li> "An information-spectrum approach to large deviation
+theorems", <a href="http://arxiv.org/abs/cs.IT/0606104">cs.IT/0606104</a>
+		</ul>
+	<li>Te Sun Han and Kingo Kobayashi, <cite><a href="http://www.oup.co.uk/isbn/0-8218-0534-7">Mathematics of Information and Coding</a></citE>
+	<li>Masahito Hayashi, "Second order asymptotics in fixed-length source
+coding and intrinsic randomness", <a
+href="http://arxiv.org/abs/cs.IT/0503089">cs.IT/0503089</a>
+	<li>Nicolai T. A. Haydn, "The Central Limit Theorem for uniformly strong mixing measures", <a href="http://arxiv.org/abs/0903.1325">arxiv:0903.1325</a>
+[With the goal being to prove that "the measures of cylinder sets are lognormally distributed", which is relevant to asymptotic equipartition]
+	<li>Nicolai Haydn and Sandro Vaienti, "Fluctuations of the Metric
+Entropy for Mixing Measures", <a
+href="https://doi.org/10.1142/S021949370400119X"><cite>Stochastics and
+Dynamics</cite> <strong>4</strong> (2004): 595--627</a>
+	<li>D.-K. He and E.-H. Yang, "The Universality of Grammar-Based Codes
+for Sources With Countably Infinite
+Alphabets", <a href="https://doi.org/10.1109/TIT.2005.856948"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+3753--3765</a>
+	<li>Torbjorn Helvik, Kristian Lindgren and Mats G. Nordahl, "Continity
+of Information Transport in Surjective Cellular Automata" [thanks to Mats
+for a preprint]
+	<li>S.-W. Ho and R. W. Yeung, "The Interplay Between Entropy and Variational Distance", <a href="https://doi.org/10.1109/TIT.2010.2080452"><cite>IEEE Transactions on Information
+Theory</cite> <strong>56</strong> (2010): 5906--5929</a>
+	<li>Michael Hochman, "Upcrossing Inequalities for Stationary Sequences and Applications to Entropy and Complexity", <a href="http://arxiv.org/abs/math.DS/0608311">arxiv:math.DS/0608311</a> [where "complexity" = algorithmic
+information content]
+	<li>M. Hotta and I. Jochi, "Composability and Generalized Entropy,"
+<a href="http://arxiv.org/abs/cond-mat/9906377">cond-mat/9906377</a>
+	<li>Shunsuke Ihara, <cite>Information Theory for Continuous Systems</cite>
+	<li>K. Iriyama, "Probability of Error for the Fixed-Length Lossy Coding of
+General Sources", <a
+href="https://doi.org/10.1109/TIT.2004.842777"><cite>IEEE Transactions on
+Information Theory</cite> <strong>51</strong> (2005): 1498--1507</a>
+	<li>K. Iwata, K. Ikeada and H. Sakai, "A Statistical Property of
+Multiagent Learning Based on Markov Decision
+Process", <a href="https://doi.org/10.1109/TNN.2006.875990"><cite>IEEE
+Transactions on Neural Networks</cite>
+<strong>17</strong> (2006): 829--842</a> [The property is asymptotic
+equipartiton!]
+	<li>Herve Jegou and Christine Guillemot, "Entropy coding with Variable
+Length Re-writing Systems", <a href="http://arxiv.org/abs/cs.IT/0508058">cs.IT/0508058</a> [A construction method for codes where "the marginal bit probability converges
+to 0.5 as the sequence length increases and this is achieved even if the
+probability distribution function is not known by the encoder."]
+	<li>Petr Jizba and Toshihico Arimitsu, "The world according to Renyi:
+Thermodynamics of multifractal systems,"
+<a href="http://arxiv.org/abs/cond-mat/0207707">cond-mat/0207707</a>
+	<li>Oliver Johnson
+		<ul>
+		<li> "A conditional Entropy Power Inequality for dependent variables,"
+<a href="http://arxiv.org/abs/math.PR/0111021">math.PR/0111021</a>
+		<li> "Entropy and a generalisation of `Poincare's Observation',"
+<a href="http://arxiv.org/abs/math.PR/0201273">math.PR/0201273</a>
+		</ul>
+	<li>Ido Kanter and Hanan Rosemarin, "Communication near the channel
+capacity with an absence of compression: Statistical Mechanical Approach,"
+<a href="http://arxiv.org/abs/cond-mat/0301005">cond-mat/0301005</a>
+	<li>Holger Kantz and Thomas Schuermann, "Enlarged scaling ranges for
+the KS-entropy and the information dimension," <cite>Chaos</cite>
+<strong>6</strong> (1996): 167--171, 
+<a href="http://arxiv.org/abs/cond-mat/0203439">cond-mat/0203439</a>
+	<li>Matthew B. Kennel, "Testing time symmetry in time series
+using data compression dictionaries", <cite>Physical Review E</cite>
+<strong>69</strong> (2004): 056208
+	<li>J. C. Kieffer and E.-H. Yang, "Grammar-Based Lossless Universal
+Refinement Source Coding", <cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 1415--1424
+	<li><a href="http://www.dam.brown.edu/people/yiannis/">Ioannis Kontoyiannis</a>
+		<ul>
+		<li> "The Complexity and Entropy of Literary Styles"
+		<li> "Model Selection via Rate-Distortion Theory"
+		<li> "Some information-theoretic computations related to the distribution of prime numbers", <a href="http://arxiv.org/abs/0710.4076">arxiv:0710.4076</a>
+		</ul>
+	<li>Bernard H. Lavenda, "Information and coding discrimination of
+pseudo-additive entropies (PAE)", <a
+href="http://arxiv.org/abs/cond-mat/0403591">cond-mat/0403591</a>
+	<li>Jaeho Lee, Maxim Raginsky, "Learning finite-dimensional coding schemes with nonlinear reconstruction maps", <a href="http://arxiv.org/abs/1812.09658">arxiv:1812.09658</a>
+	<li>Tue Lehn-schioler, Anant Hegde, Deniz Erdogmus and Jose
+C. Principe, "Vector quantization using information theoretic concepts", <a
+href="https://doi.org/10.1007/s11047-004-9619-8"><cite>Natural
+Computation</cite> <strong>4</strong> (2005): 39--51</a>
+	<li>Kristian Lindgren, "Information Theory for Complex Systems"
+[<a href="http://frt.fy.chalmers.se/cs/cas/courses/infotheory/LectureNotes.html">Online lecture notes</a>, January 2003]
+	<li>Niklas L&uuml;dtke, Stefano Panzeri, Martin Brown, David
+S. Broomhead, Joshua Knowles, Marcelo A. Montemurro, Douglas B. Kell,
+"Information-theoretic sensitivity analysis: a general method for credit assignment in complex networks", <a href="https://doi.org/10.1098/rsif.2007.1079"><cite>Journal of
+the Royal Society: Interface</cite> <strong></strong> forthcoming (2007)</a>
+	<li>E. Lutwak, D. Yang and G. Zhang, "Cramer-Rao and Moment-Entropy
+Inequalities for Renyi Entropy and Generalized Fisher Information", <cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005): 473--478
+	<li>Christian K. Machens, "Adaptive sampling by information
+maximization,"
+<a href="http://arxiv.org/abs/physics/0112070">physics/0112070</a>
+	<li>David J. C. MacKay, <cite>Information Theory, Inference and
+Learning Algorithms</cite> [<a
+href="http://www.inference.phy.cam.ac.uk/mackay/itprnn/book.html">Online
+version</a>]
+	<li>Donald Mackay, <cite>Information, Mechanism and Meaning</cite>
+[Trying to coax some notion of "meaning" out of information theory; I've not
+read it yet, but Mackay was quite good.]
+	<li>Mokshay Madiman and Prasad Tetali, "Information Inequalities for Joint Distributions, With Interpretations and Applications", <a href="https://doi.org/10.1109/TIT.2010.2046253"><cite>IEEE
+Transactions on Information Theory</cite> <strong>56</strong> (2010): 2699--2713</a>, <a href="http://arxiv.org/abs/0901.0044">arxiv:0901.0044</a>
+	<li>Andrew J. Majda, Rafail V. Abramov and Marcus J. Grote,
+<cite><a
+href="http://www.oup.co.uk/isbn/0-8218-3843-1">Information Theory and Stochastic for Multiscale Nonlinear Systems</a></cite>
+[<a
+href="http://www.cims.nyu.edu/~abramov/paper.php?mag.pdf">PDF draft?</a>]
+	<li>David Malone and Wayne J. Sullivan, "Guesswork and Entropy",
+<cite>IEEE Transactions on Information Theory</cite> <strong>50</strong>
+(2004): 525--526
+	<li>Manolo Martinez, "Representations Are Rate-Distortion Sweet Spots",
+<a href="https://doi.org/10.1086/705493"><cite>Philosophy of Science</cite> <strong>86</strong> (2019): 1214--1226</a>
+	<li>Emin Martinian, Gregory W. wornell and Ram Zamir, "Source Coding
+with Encoder side Information", <a
+href="http://arxiv.org/abs/cs.IT/0512112">cs.IT/0512112</a>
+	<li>Robert J. McEliece, <citE>The Theory of Information and
+Coding</cite>
+	<li>Clara Meister, Tiago Pimentel, Gian Wiher, Ryan Cotterell, "Locally Typical Sampling", <a href="http://arxiv.org/abs/2202.00666">arxiv:2202.00666</a>
+	<li>N. Merhav and M. J. Weinberger, "On Universal Simulation of
+Information Sources Using Training Data", <a
+href="https://doi.org/10.1109/TIT.2003.821993"><cite>IEEE Transactions on Information Theory</cite>
+<strong>50</strong> (2004): 5--20</a>; with Addendum, <a
+href="https://doi.org/10.1109/TIT.2005.853324"><cite>IEEE Transactions on Information Theory</cite> <strong>51</strong>
+(2005): 3381--3383</a>
+	<li>E. Meron and M. Feder, "Finite-Memory Universal Prediction of
+Individual Sequences", <cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 1506--1523
+	<li>Patrick Mitran, "Typical Sequences for Polish Alphabets",
+<a href="http://arxiv.org/abs/1005.2321">arxiv:1005.2321</a>
+	<li>Roberto Monetti, Wolfram Bunk, Thomas Aschenbrenner and
+Ferdinand Jamitzky, "Characterizing synchronization in time series using information measures extracted from symbolic representations", <a href="https://doi.org/10.1103/PhysRevE.79.046207"><cite>Physical Review E</cite> <strong>79</strong> (2009): 046207</a>
+	<li>Guido Montufar, Johannes Rauh, Nihat Ay, "Maximal Information Divergence from Statistical Models defined by Neural Networks", <a href="http://arxiv.org/abs/1303.0268">arxiv:1303.0268</a>
+	<li>Ziad Naja, Florence Alberge and P. Duhamel, "Geometrical interpretation and improvements of the Blahut-Arimoto's algorithm", <a href="http://arxiv.org/abs/1001.1915">arxiv:1001.1915</a>
+	<li>Ilya Nemenman, "Information theory, multivariate dependence, and
+genetic network
+inference", <a
+href="http://arxiv.org/abs/q-bio.QM/0406015">q-bio.QM/0406015</a>
+	<li>E. Ordentlich and M. J. Weinberger, "A Distribution Dependent
+Refinement of Pinsker's
+Inequality", <a href="https://doi.org/10.1109/TIT.2005.846407"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+1836--1840</a> [As you know, Bob, Pinsker's inequality uses the total variation
+distance between two distributions to put a lower bound on their
+Kullback-Leibler divergence.]
+	<li>Leandro Pardo, <cite>Statistical Inference Based on
+Divergence Measures</cite>
+	<li><a href="http://www.cs.cas.cz/~mp">Milan Palus</a>, "Coarse-grained
+entropy rate for characterization of complex time series", <cite>Physica
+D</cite> <strong>93</strong> (1996): 64--77 [Thanks to Prof. Palus for a
+reprint]
+	<li>Hanchuan Peng, Fuhui Long and Chris Ding, "Feature Selection Based
+on Mutual Information: Criteria of Max-Dependency, Max-Relevance, and
+Min-Redundancy", <a href="https://doi.org/10.1109/TPAMI.2005.159"><cite>IEEE
+Transactions on Pattern Analysis and Machine
+Intelligence</cite> <strong>27</strong> (2005): 1226--1238</a> [This sounds
+like an idea I had in 2002, and was too dumb/lazy to follow up on.]
+	<li>Denes Petz, "Entropy, von Neumann and the von Neumann Entropy,"
+<a href="http://arxiv.org/abs/math-ph/0102013">math-ph/0102013</a>
+	<li>C.-E. Pfister and W. G. Sullivan, "Renyi entropy, guesswork
+moments, and large
+deviations", <a href="https://doi.org/10.1109/TIT.2004.836665"><cite>IEEE
+Transactions on Information Theory</cite> <strong>50</strong> (2004):
+2794--2800</a>
+	<li>Hong Qian, "Relative Entropy: Free Energy Associated with
+Equilibrium Fluctuations and Nonequilibrium
+Deviations", <a href="http://arxiv.org/abs/math-ph/0007010">math-ph/0007010</a>
+= <a href="https://doi.org/10%2E1103/PhysRevE%2E63%2E042103"><cite>Physical
+Review E</cite> <strong>63</strong> (2001): 042103</a>
+	<li>Yaron Rachlin, Rohit Negi and Pradeep Khosla, "Sensing Capacity for Markov Random Fields", <a href="http://arxiv.org/abs/cs.IT/0508054">cs.IT/0508054</a>
+	<li>Maxim Raginsky
+		<ul>
+		<li> "Achievability results for statistical learning
+under communication
+constraints", <a href="http://arxiv.org/abs/0901.1905">arxiv:0901.1905</a>
+		<li> "Joint universal lossy coding and identification of stationary mixing sources with general alphabets", <a href="http://arxiv.org/abs/0901.1904">arxiv:0901.1904</a>
+		</ul>
+	<li>M. Rao, Y. Chen, B. C. Vemuri and F. Wang, "Cumulative Residual
+Entropy: A New Measure of Information", <cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 1220--1228
+	<li>Johannes Rauh, "Optimally approximating exponential families", <a href="http://arxiv.org/abs/1111.0483">arxiv:1111.0483</a>
+	<li>Juan Ram&oacute;n Rico-Juan, Jorge Calera-Rubio and Rafael
+C. Carrasco, "Smoothing and compression with stochastic k-testable tree
+languages", <a
+href="https://doi.org/10.1016/j.patcog.2004.03.024"><cite>Pattern
+Recognition</cite> <strong>38</strong> (2005): 1420--1430</a>
+	<li>Reuven Y. Rubinstein, "A Stochastic Minimum Cross-Entropy Method for
+Combinatorial Optimization and Rare-event Estimation", <a
+href="https://doi.org/10.1007/s11009-005-6653-7"><cite>Methodology and
+Computing in Applied Probability</cite> <strong>7</strong> (2005): 5--50</a>
+	<li>Reuven Y. Rubinstein and Dirk P. Kroese, <cite>The Cross-Entropy
+Method: A Unified Approach to Combinatorial Optimization, Monte-Carlo
+Simulation, and Machine Learning,</cite>
+	<li>Brois Ryabko, "Applications of Universal Source Coding to Statistical Analysis of Time Series", <a href="http://arxiv.org/abs/0809.1226">arxiv:0809.1226</a>
+	<li>Boris Ryabko and Jaakko Astola
+		<ul>
+		<li> "Prediction of Large Alphabet Processes and Its Application
+to Adaptive Source
+Coding", <a href="http://arxiv.org/abs/cs.IT/0504079">cs.IT/0504079</a>
+		<li> "Universal Codes as a Basis for Time Series
+Testing", <a href="http://arxiv.org/abs/cs.IT/0602084">cs.IT/0602084</a>
+		<li> "Universal Codes as a Basis for Nonparametric Testing of
+Serial Independence for Time Series", <a
+href="http://arxiv.org/abs/cs.IT/0506094">cs.IT/0506094</a>
+		</ul>
+	<li>B. Ya. Ryabko and V. A. Monarev, "Using information theory approach
+to randomness
+testing", <a href="https://doi.org/10.1016/j.jspi.2004.02.010"><cite>Journal
+of Statistical Planning and Inference</cite> <strong>133</strong> (2005);
+95--110</a>
+	<li>Daniil Ryabko, "Characterizing predictable classes of processes",
+<a href="http://arxiv.org/abs/0905.4341">arxiv:0905.4341</a>
+	<li>Ines Samengo, "Information loss in an optimal maximum likelihood
+decoding," <a href="http://arxiv.org/abs/physics/0110074">physics/0110074</a>
+	<li>Thomas Sch&uuml;rmann, Peter Grassberger, "The predictability of letters in written English", <cite>Fractals</cite> <strong>4</strong> (1996): 1--5, <a href="http://arxiv.org/abs/0710.4516">arxiv:0710.4516</a> [Shades of <a href="../weblog/algae-2007-09.html#harris">Zellig Harris</a>]
+	<li>Jacek Serafin, "Finitary Codes, a short survey",
+<a href="http://arxiv.org/abs/math.DS/0608252">math.DS/0608252</a>
+	<li>Gadiel Seroussi, "On the number of t-ary trees with a given path
+length", <a href="http://arxiv.org/abs/cs.DM/0509046">cs.DM/0509046</a> ["the
+number of $t$-ary trees with path length $p$ estimates the number of universal
+types, or, equivalently, the number of different possible Lempel-Ziv'78
+dictionaries for sequences of length $p$ over an alphabet of size $t$."]
+	<li>Ofer Shayevitz, "A Note on a Characterization of R&eacute;nyi Measures and its Relation to Composite Hypothesis Testing", <a href="http://arxiv.org/abs/1012.4401">arxiv:1012.4401</a> ["The R\'enyi information measures are characterized in terms of their Shannon counterparts, and properties of the former are recovered from first principle via the associated properties of the latter."]
+	<li>Rajesh Sundaresan, "Guessing under source uncertainty",
+<a href="http://arxiv.org/abs/cs.IT/0603064">cs.IT/0603064</a>
+	<li>Joe Suzuki, "On Strong Consistency of Model Selection in
+Classification", <a href="https://doi.org/10.1109/TIT.2006.883611"><cite>IEEE
+Transactions on Information Theory</cite> <strong>52</strong> (2006):
+4767--4774</a> [Based on information-theoretic criteria]
+	<li>H. Takashashi, "Redundancy of Universal Coding, Kolmogorov
+Complexity, and Hausdorff Dimension", <a href="https://doi.org/10.1109/TIT.2004.836663"><cite>IEEE Transactions on Information
+Theory</cite> <strong>50</strong> (2004): 2727--2736</a>
+	<li>Vincent Y. F. Tan, Animashree Anandkumar, Lang Tong and Alan
+S. Willsky, "A Large-Deviation Analysis of the Maximum-Likelihood Learning of
+Markov Tree
+Structures", <a href="https://doi.org/10.1109/TIT.2011.2104513"><cite>IEEE Transactions on Information Theory</cite> <strong>57</strong> (2011): 1714--1735</a>, <a href="http://arxiv.org/abs/0905.0940">arxiv:0905.0940</a>
+[Large deviations for Chow-Liu trees]
+	<li>Inder Jeet Taneja
+		<ul>
+		<li> <cite><a
+href="http://www.mtm.ufsc.br/~taneja/book/book.html">Generalized Information Measures and Their
+Applications</a></cite>
+		<li> "Inequalities Among Symmetric divergence
+Measures and Their Refinement", <a
+href="http://arxiv.org/abs/math.ST/0501303">math.ST/0501303</a>
+		</ul>
+	<li>R. Timo, K. Blackmore and L. Hanlen, "Word-Valued Sources: An Ergodic Theorem, an AEP, and the Conservation of Entropy", <a href="https://doi.org/10.1109/TIT.2010.2046251"><cite>IEEE Transactions
+on Information Theory</cite> <strong>56</strong> (2010): 3139--3148</a>
+	<li>Pierre Tisseur, "A bilateral version of the
+Shannon-McMillan-Breiman Theorem", <a
+href="http://arxiv.org/abs/math.DS/0312125">math.DS/0312125</a>
+	<li>Gasper Tkacik, "From statistical mechanics to information theory: understanding biophysical information-processing systems", <a href="http://arxiv.org/abs/1006.4291">arxiv:1006.4291</a>
+	<li>Marc M. Van Hulle, "Edgeworth Approximation of Multivariate Differential
+Entropy", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/9/1903"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 1903--1910</a>
+	<li>Nguyen Xuan Vinh, Julien Epps, James Bailey, "Information Theoretic Measures for Clusterings Comparison: Variants, Properties, Normalization and Correction for Chance", <a href="http://jmlr.csail.mit.edu/papers/v11/vinh10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 2837--2854</a>
+	<li>Bin Wang, "<em>Minimum</em> Entropy Approach to Word Segmentation
+Problems," <a href="http://arxiv.org/abs/physics/0008232">physics/0008232</a>
+	<li>Q. Wang, S. R. Kulkarni, and S. Verdu, "Divergence Estimation of
+Continuous Distributions Based on Data-Dependent Partitions", <a
+href="https://doi.org/10.1109/TIT.2005.853314"><cite>IEEE Transactions on Information Theory</cite> <strong>51</strong>
+(2005): 3064--3074</a> [Sounds cool]
+	<li>Watanabe, <cite>Knowing and Guessing</cite>
+	<li>Edward D. Weinberger
+		<ul>
+		<li> "A Theory of Pragmatic Information and Its
+Application to the Quasispecies Model of Biological Evolution,"
+<a href="http://arxiv.org/abs/nlin.AO/0105030">nlin.AO/0105030</a>
+		<li> "A Generalization of the Shannon-McMillan-Breiman Theorem and the Kelly Criterion Leading to a Definition of Pragmatic Information", <a href="http://arxiv.org/abs/0903.2243">arxiv:0903.2243</a>
+		</ul>
+	<li>T. Weissman and N. Merhav, "On Causal Source Codes With Side
+Information", <a href="https://doi.org/10.1109/TIT.2005.856978"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+4003--4013</a>
+	<li>Jonas Wildberger, Siyuan Guo, Arnab Bhattacharyya, Bernhard Sch&ouml;lkopf, "On the Interventional Kullback-Leibler Divergence", <a href="http://arxiv.org/abs/2302.05380">arxiv:2302.05380</a>
+	<li>Paul L. Williams and Randall D. Beer, "Nonnegative Decomposition
+of Multivariate Information", <a href="http://arxiv.org/abs/1004.2515">arxiv:1004.2515</a>
+	<li>S. Yang, A. Kavcic and S. Tatikonda, "Feedback Capacity of
+Finite-State Machine Channels", <a
+href="https://doi.org/10.1109/TIT.2004.842626"><cite>IEEE Transactions on Information Theory</cite> <strong>51</strong>
+(2005): 799--810</a>
+	<li>Jiming Yu and Sergio Verdu, "Schemes for Bidirectional Modeling of
+Discrete Stationary
+Sources", <a href="https://doi.org/10.1109/TIT.2006.883626"><cite>IEEE
+Transactions on Information Theory</cite> <strong>52</strong> (2006):
+4789--4807</a>
+	<li>Lei Yu and Vincent Y. F. Tan, "Common Information, Noise Stability, and Their Extensions", <a href="https:/doi.org/10.1561/0100000122"><cite>Foundations and Trends in Communications and Information Theory</cite> <strong>19</strong> (2022): 107--389</a>
+	<li>Jacob Ziv, "A Universal Prediction Lemma and Applications to
+Universal Data Compression and Prediction", <a
+href="https://doi.org/10.1109/18.923732"><cite>IEEE Transactions on Information Theory</cite> <strong>47</strong>
+(2001): 1528--1532</a>
+	<li>Jacob Ziv, Neri Merhva, "On context-tree prediction of individual sequences", <a href="http://arxiv.org/abs/cs/0508127">arxiv:cs/0508127</a>
+	</ul>
+
+<ul>To write:
+	<li>CRS, "State Reconstruction and Source Coding"
+	<li>CRS, "Typical Measures of Complexity Grow Like Shannon Entropy"
+	</ul>
+
+
+<hr>
+
+<em>Previous versions</em>: 2005-11-09 15:33 (but first version was some time in the 1990s --- 1998?)
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/information-theory.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/information-theory.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

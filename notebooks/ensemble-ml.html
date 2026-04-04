@@ -1,0 +1,348 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Ensemble Methods in Machine Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Ensemble Methods in Machine Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 26 July 2006</i>
+
+<hr>
+
+<P>
+
+
+<P>Boosting, bagging, binning, stacking, mixtures of experts, ...
+
+<P>I have an Idea about how to use model averaging to cope with non-stationary
+<a href="time-series.html">time series</a> forecasting, but need to find time
+to work on it. [Update: Shalizi et al., 2011, link below.]
+
+<P>Value of <a href="diversity-in-ml.html">diversity</a>.
+
+<P>My recommendations here are more than usually scattered and inadequate.
+
+<ul>See also:
+	<li><a href="collective-cognition.html">Collective Cognition</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="model-selection.html">Model Selection</a>
+	<li><a href="trees.html">(Decision/Prediction/Classification/Regression) Trees</a>
+	</ul>
+
+<ul>Recommended, bigger picture:
+	<li>Nicolo Cesa-Bianchi and Gabor Lugosi, <citE>Prediction, Learning,
+and Games</cite> [<a href="../weblog/algae-2008-07.html#prediction">Mini-review</a>]
+	<li>Leo Breiman, "Random Forests", <a href="https://doi.org/10.1023/A:1010933404324"><cite<>Machine Learning</cite> <strong>45</strong> (2001): 5--32</a>
+	<li>Gerda Claeskens and Nils Lid Hjort, <cite>Model Selection
+and Model Averaging</cite> [Review: <a href="../reviews/claeskens-hjort.html">How Can You Pick Just One?</a>]
+	<li><a href="http://www.cs.washington.edu/homes/pedrod/">Pedro
+Domingos</a>, "The Role of Occam's Razor in Knowledge Discovery," <cite>Data
+Mining and Knowledge Discovery,</cite> <strong>3</strong> (1999) [<a
+href="http://www.cs.washington.edu/homes/pedrod/dmkd99.ps.gz">Online</a>.
+Ensemble methods as an apparent violation of Occam's Razor.]
+	<li>Anders Krogh and Jesper Vedelsby, "Neural Network Ensembles, Cross Validation, and Active Learning", <a href="http://books.nips.cc/papers/files/nips07/0231.pdf"><cite>NIPS 7</cite> (1994): 231--238</a> [Almost none of this is specific to neural networks]
+	<li>Robert E. Schapire and Yoav Freund, <cite>Boosting: Foundations and Algorithms</citE> [Review: <a href="../reviews/boosting.html">Weak Learners
+of the World, Unite!</a>]
+	</ul>
+
+
+<ul>Recommended (totally inadequate, what happened to come to mind cleaning
+up my files):
+	<li>Pierre Alquier and Olivier Wintenberger, "Model selection and
+randomization for weakly dependent time series
+forecasting", <a href="http://dx.doi.org/"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 883--913</a>,
+<a href="http://arxiv.org/abs/0902.2924">arxiv:0902.2924</a>
+	<li>Sanjeev Arora, Elad Hazan and Satyen Kale, "The Multiplicative
+Weights Update Method: a Meta Algorithm and Applications "
+[<a href="http://www.cs.princeton.edu/~arora/pubs/MWsurvey.pdf">PDF
+preprint</a>.  This is an interesting kind of result, which promises
+performance which comes to close that achieved by any strategy within a fixed
+class, no matter what sequence of data is observed --- but it's
+performance <em>on that sequence</em>, which, as the saying goes, "is no
+guarantee of future results".  Cesa-Bianchi and Lugosi's book has a lot more
+along these lines.]
+	<li>Daniel Berend and Aryeh Kontorovich, "Consistency of weighted majority votes", <a href="http://arxiv.org/abs/1312.0451">arxiv:1312.0451</a>
+	<li>Peter B&uuml;hlmann and Sara van de Geer,  <cite>Statistics for
+High-Dimensional Data: Methods, Theory and Applications</a></cite>
+[For the extensive treatment of boosting. <a href="../weblog/algae-2011-12.html#buhlmann-van-de-geer">Mini-review</a>]
+	<li>Marie Devaine, Pierre Gaillard, Yannig Goude, Gilles Stoltz, "Forecasting electricity consumption by aggregating specialized experts", <a href="http://arxiv.org/abs/1207.1965">arxiv:1207.1965</a>
+	<li>Bruce E. Hansen
+		<ul>
+		<li>"Least Squares Model Averaging", <cite>Econometrica</cite> <strong>75</strong> (2007): 1175--1189 [<a href="http://www.ssc.wisc.edu/~bhansen/papers/ecnmt_07.html">Reprint via Prof. Hansen</a>]
+		<li>"Least Squares Forecast Averaging", <cite>Journal of Econometrics</cite> <strong>146</strong> (2008): 342--350 [<a href="http://www.ssc.wisc.edu/~bhansen/papers/joe_08.html">Reprint via Prof. Hansen</a>]
+		</ul>
+	<li>Elad Hazan and Satyen Kale, "Extracting certainty from uncertainty: regret bounded by variation in costs", <a href="http://dx.doi.org/10.1007/s10994-010-5175-x"><cite>Machine Learning</cite> <strong>80</strong> (2010): 165--188</a>
+	<li>Robert Kleinberg, Alexandru Niculescu-Mizil,  Yogeshwer Sharma,
+"Regret Bounds for Sleeping Experts and Bandits", <a href="http://dx.doi.org/10.1007/s10994-010-5178-7"><cite>Machine Learning</cite> <strong>80</strong> (2010): 245--272</a>
+	<LI>J. Zico Kolter and Marcus A. Maloof
+		<ul>
+		<li>"Dynamic Weighted Majority: An
+Ensemble Method for Drifting
+Concepts", <a href="http://jmlr.csail.mit.edu/papers/v8/kolter07a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 2755--2790</a>
+		<li>"Using Additive Expert
+Ensembles to Cope with Concept Drift", ICML 2005
+[<a href="http://ai.stanford.edu/~kolter/lib/exe/fetch.php?media=pubs:kolter-icml05.pdf">PDF
+reprint</a> via Kolter]
+		</ul>
+	<li>Wei-Yin Ko, Daniel D'souza, Karina Nguyen, Randall Balestriero, Sara Hooker, "FAIR-Ensemble: When Fairness Naturally Emerges From Deep Ensembling", <a href="http://arxiv.org/abs/2303.00586">arxiv:2303.00586</a>
+	<li>A. Juditsky, P. Rigollet, A. B. Tsybakov, "Learning by mirror averaging", <a href="http://arxiv.org/abs/math/0511468">arxiv:math/0511468</a> =
+<cite>Annals of Statistics</cite> <strong>36</strong> (2008): 2183--2206
+	<li>G. Langer and U. Parlitz, "Modeling parameter dependence from time
+series", <a href="http://dx.doi.org/10.1103/PhysRevE.70.056217"><cite>Physical
+Review E</cite> <strong>70</strong> (2004): 056217</a> [Interesting use of
+ensemble methods in state space modeling]
+	<li>Guillaume Lecu&eacute; and Charles Mitchell, "Oracle inequalities for cross-validation type procedures", <a href="http://dx.doi.org/10.1214/12-EJS730"><cite>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 1803--1837</a> [Much of this is actually about model averaging]
+	<li>Laurence K. Saul and Michael I. Jordan, "Mixed Memory Markov
+Models: Decomposing Complex Stochastic Processes as Mixtures of Simpler
+Ones", <cite>Machine Learning</cite> <strong>37</strong> (1999): 75--87
+	<li>Robert E. Schapire, Yoav Freund, Peter Bartlett and Wee Sun Lee,
+"Boosting the Margin: A New Explanation for the Effectiveness of Voting
+Methods", <cite>Annals of Statistics</cite> <strong>26</strong> (1998):
+1651--1686
+	<li>Kyupil Yeon, Moon Sup Song, Yongdai Kim, Hosik Choi, Cheolwoo
+Park, "Model averaging via penalized regression for tracking concept
+drift", <a href="http://dx.doi.org/10.1198/jcgs.2010.08104">Journal of Computational and Graphical
+Statistics</cite> <strong>online before print</strong> (2010)</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, the lectures on ensemble methods in my <a href="http://www.stat.cmu.edu/~cshalizi/dm">data mining class</a> (<a href="http://www.stat.cmu.edu/~cshalizi/dm/22/lectures/13/lecture-13.pdf">13 and 14</a> in the 2022 iteration)
+	<li>CRS, Abigail Z. Jacobs, Kristina L. Klinkner, and Aaron Clauset, "Adapting to Non-stationarity with Growing Expert Ensembles", <a href="http://arxiv.org/abs/1103.0949">arxiv:1103.0949</a>
+	</ul>
+
+<ul>To read:
+	<li>Ran Avnimelech and Nathan Intrator, "Boosted Mixture of Experts: An
+Ensemble Learning Scheme", <a
+href="http://dx.doi.org/10.1162/089976699300016737"><cite>Neural Computation</cite> <strong>11</strong>
+(1999): 483--497</a>
+	<li>Larry M. Bartels, "Specification Uncertainty and Model
+Averaging", <cite>American Journal of Political
+	<li>G&eacute;rard Biau, "Analysis of a Random Forests Model", <a href="http://jmlr.csail.mit.edu/papers/v13/biau12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 1063--1095</a>
+	<li>G&eacute;rard Biau, Luc Devroye and G&aacute;bor Lugosi,
+"Consistency of Random Forests and Other Averaging Classifiers",
+<a href="http://jmlr.csail.mit.edu/papers/v9/biau08a.html"><cite>Journal of Machine Learning Research</cite> <strong>9</strong>
+(2008): 2015--2033</a> ["In the last years of his life, Leo Breiman promoted
+random forests for use in classification. He suggested using averaging as a
+means of obtaining good discrimination rules. The base classifiers used for
+averaging are simple and randomized, often based on random samples from the
+data. He left a few questions unanswered regarding the consistency of such
+rules. In this paper, we give a number of theorems that establish the universal
+consistency of averaging rules. We also show that some popular classifiers,
+including one suggested by Breiman, are not universally consistent."]
+ 	<li>Gavin Brown, Jeremy L. Wyatt and Pter Tino, "Managing Diversity
+in Regression Ensembles", <cite>Journal of Machine Learning Research</cite>
+<strong>6</strong> (2005): 1621--1650
+	<li>Peter B&uuml;hlmann and Torsten Hothorn, "Boosting Algorithms: Regularization, Prediction and Model Fitting", <citE>Statistical Science</cite> <strong>22</strong> (2007): 477--505, <a href="http://arxiv.org/abs/0804.2752">arxiv:0804.2752</a> [with commentary following]
+	<li>Bruno Caprile, Cesare Furlanello and Stefano Merler, "The Dynamics
+of AdaBoost Weights Tells You What's Hard to Classify," <a
+href="http://arxiv.org/abs/cs.LG/0201014">cs.LG/0201014</a>
+	<li>Kamalika Chaudhuri, Yoav Freund, Daniel Hsu, "A parameter-free hedging algorithm", <a href="http://arxiv.org/abs/0903.2851">arxiv:0903.2851</a> [Doing about as well as a given fraction of the ensemble]
+	<li>Zhuo Chen and Yuhong Yan, "Time Series Models for Forecasting:
+Testing or Combining?", <cite>Studies in Nonlinear Dynamics and
+Econometrics</cite> <strong>11:1</strong> (2007): 3
+	<li>Matthieu Cornec, "Estimating Subbagging by cross-validation", <a href="http://arxiv.org/abs/1011.5142">arxiv:1011.5142</a>
+	<li>Alicia Curth, Alan Jeffares, Mihaela van der Schaar, "Why do Random Forests Work? Understanding Tree Ensembles as Self-Regularizing Adaptive Smoothers", <a href="http://arxiv.org/abs/2402.01502">arxiv:2402.01502</a>
+	<li>M. Di Marzio and C. C. Taylor, "Kernel density classification and
+boosting: an L2 analysis", <a
+href="http://dx.doi.org/10.1007/s11222-005-6203-8"><cite>Statistics and
+Computing</cite> <strong>15</strong> (2005): 113--123</a>
+	<li>Narayanan U. Edakunni, Gary Brown, Tim Kovacs, "Boosting as a Product of Experts", UAI 2011, <a href="http://arxiv.org/abs/1202.3716">arxiv:1202.3716</a>
+	<li>John Ehrlinger and Hemant Ishwaran, "Characterizing $ Boosting",
+<a href="http://dx.doi.org/10.1214/12-AOS997"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 1074--1101</a>
+	<li>Yoav Freund, "A more robust boosting algorithm", <a href="http://arxiv.org/abs/0905.2138">arxiv:0905.2138</a>
+	<li>Yoav Freund, Yishay Mansour and Robert E. Schapire, "Generalization
+bounds for averaged classifiers", <cite>Annals of
+Statistics</cite> <strong>32</strong> (2004): 1698--1722 = <a
+href="http://arxiv.org/abs/math.ST/0410092">math.ST/0410092</a>
+	<li>Yoav Freund, Robert E. Schapire, Yoram Singer and Manfred
+K. Warmuth, "Using and combining predictors that specialize" [<a
+href="http://www1.cs.columbia.edu/~freund/papers/SpecializedExperts.pdf">PDF
+preprint</a>]
+	<li>Jerome H. Friedman, Bogdan E. Popescu, "Predictive learning via rule ensembles", <a href="http://arxiv.org/abs/0811.1679">arxiv:0811.1679</a>
+	<li>G. Fumera and F. Roli, "A Theoretical and Experimental Analysis of
+Linear Combiners for Multiple Classifier Systems", <a
+href="http://dx.doi.org/10.1109/TPAMI.2005.109"><cite>IEEE Transactions on
+Pattern Analysis and Machine Intelligence</cite> <strong>27</strong> (2005):
+942--956</a>
+	<li>St&eacute;phane Ga&iuml;ffas and Guillaume Lecu&eacute;,
+"Hyper-Sparse Optimal Aggregation", <a href="http://jmlr.csail.mit.edu/papers/v12/gaiffas11a.html"><cite>Journal of Machine
+Learning Research</cite> <strong>12</strong> (2011): 1813--1833</a>
+	<li>Nicolas Garcia-Pedrajas, Cesar Garcia-Osorio and Colin Fyfe,
+"Nonlinear Boosting Projections for Ensemble Construction",
+<a
+href="http://jmlr.csail.mit.edu/papers/volume8/garcia-pedrajas07a/garcia-pedrajas07a.pdf"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 1--33</a>
+	<li>Alexander Goldenshluger, "A universal procedure for
+aggregating estimators", <a href="http://arxiv.org/abs/0704.2500">arxiv:0704.2500</a> = <citE>Annals of Statistics</cite> <strong>37</strong> (2009): 542--568
+	<li>Etienne Grossmann, "A Theory of Probabilistic Boosting, Decision
+Trees and Matryoshki", <a
+href="http://arxiv.org/abs/cs.LG/0607110">cs.LG/0607110</a>
+	<li>Bettina Gr&uuml;n, Ioannis Kosmidis, Achim Zeileis, "Extended Beta Regression in R: Shaken, Stirred, Mixed, and Partitioned", <a href="http://www.jstatsoft.org/v48/i11"><cite>Journal of Statistical Software</cite> <strong>48</strong> (2012): 11</a>
+	<li>Haijie Gu, John Lafferty, "Sequential Nonparametric Regression", <a href="http://arxiv.org/abs/1206.6408">arxiv:1206.6408</a>
+	<li>S. Gualdi, A. De Martino, "How does informational heterogeneity affect the quality of forecasts?", <a href="http://arxiv.org/abs/0906.0552">arxiv:0906.0552</a>
+	<li>Jakob Vogdrup Hansen, <cite>Combining Predictors: Meta Machine
+Learning Methods and Bias/Variance &amp; Ambiguity Decompositions</cite> [Ph.D.
+thesis, University of Aarhus, 2000;
+<a href="http://www.daimi.au.dk/~vogdrup/diss.ps">on-line</a>]
+	<li>Geoffrey E. Hinton, "Training Products of Experts by Minimizing
+Contrastive Divergence," <cite>Neural Computation</cite> <strong>14</strong>
+(2002): 1771--1800.
+	<li>Benjamin Hofner, Torsten Hothorn, Thomas Kneib, and Matthias Schmid, "A Framework for Unbiased Model Selection Based on Boosting", <a href="http://dx.doi.org/10.1198/jcgs.2011.09220"><cite>Journal of Computational and Graphical Statistics</cite>
+forthcoming (2011)</a>
+	<li>Marcus Hutter and Jan Poland, "Adaptive Online Prediction by
+Following the Perturbed Leader", <a
+href="http://arxiv.org/abs/cs.AI/0504078">cs.AI/0504078</a> = <cite>Journal of
+Machine Learning Research</cite> <strong>6</strong> (2005): 639--660
+	<li>Robert A. Jacobs, "Bias/Variance Analyses of Mixtures-of-Experts
+Architectures", <cite>Neural Computation</cite> <strong>9</strong> (1997):
+369--383
+	<li>Wenxin Jiang, "Boosting with Noisy Data: Some Views from
+Statistical
+Theory", <a
+href="http://neco.mitpress.org/cgi/content/abstract/16/4/789"><citE>Neural
+Computation</cite> <strong>16</strong> (2004): 789--810</a>
+	<li>Rie Johnson, Tong Zhang, "Learning Nonlinear Functions Using Regularized Greedy Forest", <a href="http://arxiv.org/abs/1109.0887">arxiv:1109.0887</a>
+	<Li>Nicole Kraemer, "Boosting for Functional
+Data", <a href="http://arxiv.org/abs/math.ST/0605751">math.ST/0605751</a>
+	<li>Ludmila I. Kuncheva, <cite>Combining Pattern Classifiers: Methods
+and Algorithms</cite>
+	<li>Kasper Green Larsen, "Bagging is an Optimal PAC Learner", <a href="http://arxiv.org/abs/2212.02264">arxiv:2212.02264</a>
+	<li>Tri M. Le, Bertrand S. Clarke, "Model Averaging Is Asymptotically Better Than Model Selection For Prediction", <a href="https://jmlr.org/papers/v23/20-874.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 33</a>
+	<li>Guillaume Lecu&eaucte;
+		<ul>
+		<li>"Lower Bounds and Aggregation in Density
+Estimation", <a
+href="http://jmlr.csail.mit.edu/papers/v7/lecue06a.html"><cite>Journal of
+Machine Learning Research</cite>
+<strong>7</strong> (2006): 971--981</a>
+		<li>"Empirical risk minimization is optimal for the convex aggregation problem", <a href="http://dx.doi.org/10.3150/12-BEJ447"><cite>Bernoulli</cite> <strong>19</strong> (2013): 2153--2166</a>
+		</ul>
+	<li>David Mease, Abraham J. Wyner and Andreas Buja, "Boosted
+Classification Trees and Class Probability/Quantile
+Estimation", <a href="http://jmlr.csail.mit.edu/papers/volume8/mease07a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 409--439</a>
+	<li>Nicolai Meinshausen, "Forest
+Garrote", <a href="http://arxiv.org/abs/0906.3590">arxiv:0906.3590</a>
+	<li>David J. Miller and Siddharth Pal, "Transductive Methods for the
+Distributed Ensemble Classification Problem", <a
+href="http://neco.mitpress.org/cgi/content/abstract/19/3/856"><cite>Neural
+Computation</cite> <strong>19</strong> (2007): 856--884</a>
+	<li>Andriy Norets, "Approximation of conditional densities by smooth mixtures of regressions", <cite>Annals of Statistics</citE> <strong>38</strong>
+(2010): 1733--1766</a>, <a href="http://arxiv.org/abs/1010.0581">arxiv:1010.0581</a>
+	<li>L. Nunes and E. Oliveira, "On Learning by Exchanging
+Advice," <a href="http://arxiv.org/abs/cs.LG/0203010">cs.LG/0203010</a>
+	<li>Frenando C. Pereira and Yoram Singer, "An Efficient Extension to
+Mixture Techniques for Prediction and Decision Trees", <a
+href="http://dx.doi.org/10.1023/A:1007670818503"><cite>Machine
+Learning</cite> <strong>36</strong> (1999): 183--199</a>
+	<li>Evgueni Petrov, "Constraint-based analysis of composite
+solvers," <a href="http://arxiv.org/abs/cs.AI/0302036">cs.AI/0302036</a>
+	<li>Benedikt M. P&ouml;tscher, "The distribution of model averaging
+estimators and an impossibility result regarding its estimation", <a href="http://arxiv.org/abs/math/0702781">arxiv:math/0702781</a>
+	<li>Philippe Rigollet, "Maximum likelihood aggregation and
+misspecified generalized linear models", <a href="http://dx.doi.org/10.1214/11-AOS961"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 639--665</a>, <a href="http://arxiv.org/abs/0911.2919">arxiv:0911.2919</a>
+	<li>Stephanie Sapp, Mark J. van der Laan, and John Canny, "Subsemble: An Ensemble Method for Combining Subset-Specific Algorithm Fits",
+<a href="http://biostats.bepress.com/ucbbiostat/paper313/">working paper 313, Berkeley dept. of biostatistics (2013)</a>
+	<li>Ville A. Satop&auml;&auml;, Shane T. Jensen, Robin Pemantle, Lyle H. Ungar, "Partial Information Framework: Aggregating Estimates from Diverse Information Sources", <a href="http://arxiv.org/abs/1505.06472">arxiv:1505.06472</a>
+	<li>Yoram Singer, "Adaptive Mixtures of Probabilistic Transducers", <a
+href="http://neco.mitpress.org/cgi/content/abstract/9/8/1711"><cite>Neural
+Computation</cite> <strong>9</strong> (1997): 1711--1733</a> [<a
+href="http://www.cs.huji.ac.il/~singer/papers/mmap.ps.gz">PS.gz preprint</a>]
+	<li>David S. Siroky, "Navigating Random Forests and related advances in algorithmic modeling", <a href="http://projecteuclid.org/euclid.ssu/1257431567"><cite>Statistics Surveys</citE> <strong>3</strong>
+(2009): 147--163</a>
+	<li>Eiji Takimoto and Akira Maruoka, "Top-down decision tree learning
+as information based boosting," <a
+href="http://dx.doi.org/10.1016/S0304-3975(02)00181-0"><cite>Theoretical
+Computer Science</cite> <strong>292</strong> (2002): 447-464</a>
+	<li>Brandon M. Turner, Mark Steyvers, Edgar C. Merkle, David V. Budescu, Thomas S. Wallsten, "Forecast aggregation via recalibration", <a href="http://dx.doi.org/10.1007/s10994-013-5401-4"><cite>Machine Learning</cite> <strong>95</strong> (2014): 261--289</a>
+	<li>Peter Welinder, Steve Branson, Serge Belongie and Pietro Perona,
+"The Multidimensional Wisdom of Crowds", NIPS 2011 (NIPS 23) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0577.pdf">PDF reprint</a>]
+	<li>Edwin Zhang, Vincent Zhu, Naomi Saphra, Anat Kleiman, Benjamin L. Edelman, Milind Tambe, Sham M. Kakade, Eran Malach, "Transcendence: Generative Models Can Outperform The Experts That Train Them", <a href="http://arxiv.org/abs/2406.11741">arxiv:2406.11741</a>
+	<li>H&eacute;la Zouari, Laurent Heutte and Yves Lecourtier,
+"Controlling the diversity in classifier ensembles through a measure of
+agreement", <a
+href="http://dx.doi.org/10.1016/j.patcog.2005.02.012"><cite>Pattern
+Recognition</cite> <strong>38</strong> (2005): 2195--2199</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/ensemble-ml.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/ensemble-ml.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

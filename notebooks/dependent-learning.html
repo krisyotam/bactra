@@ -1,0 +1,368 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Statistical Learning Theory with Dependent Data</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Statistical Learning Theory with Dependent Data</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 06 Feb 2026 09:41</i>
+<br><i><a href="faq.html#5.4">First version</a>: 4 February 2009</i>
+
+<hr>
+
+<P>
+
+
+<P>See <a href="learning-theory.html">learning theory</a> if that title doesn't
+make sense.  I am particularly interested in learning
+for <a href="ergodic-theory.html">ergodic</a> time series.  A lot of the work
+in this area involves strong mixing conditions, especially beta-mixing.  I
+suspect that in many cases strong mixing is <em>not</em> actually needed, but
+this is a pure hunch on my part with absolutely no evidence to back it up
+(right now).
+
+<ul>See also:
+	<li><a href="empirical-process-theory.html">Empirical Process Theory</a>
+	<li><a href="equations-of-motion-from-a-time-series.html">Equations of Motion from a Time Series</a>l
+	<li><a href="ergodic-theory.html">Ergodic Theory</a>
+	<li><a href="sde-inference.html">Inference for Stochastic Differential Equations</a>
+	<li><a href="learning-theory.html">Learning Theory</a>
+	<li><a href="optimal-linear-prediction.html">Optimal Linear Prediction and Estimation</a>
+	<li><a href="relational-learning.html">Relational Learning</a>
+	<li><a href="state-space-reconstruction.html">State-Space Reconstruction</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="time-series.html">Time Series</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Terrence M. Adams and Andrew B. Nobel, "Uniform convergence of
+Vapnik-Chervonenkis classes under ergodic
+sampling", <a href="http://projecteuclid.org/euclid.aop/1278593952"><cite>Annals
+of Probability</cite> <strong>38</strong> (2010): 1345--1367</a>, <a href="http://arxiv.org/abs/1010.3162">arxiv:1010.3162</a> [Finite VC
+dimension ensures uniform convergence for arbitrary ergodic processes &mdash;
+but perhaps arbitrarily slow uniform convergence.]
+	<li>Ron Meir, "Nonparametric Time Series Prediction Through Adaptive
+Model Selection," <cite>Machine Learning</cite> <strong>39</strong> (2000):
+5--34
+[<a href="http://www.ee.technion.ac.il/~rmeir/Publications/MeirTimeSeries00.pdf">PDF</a>.
+Extending the "structural risk minimization" framework due to Vapnik to time
+series.  Unfortunately Meir's approach demands knowledge of the mixing rate of
+the process, which we don't really know how to estimate, but this is a very
+encouraging first step. --- Edit, years later: see my papers with
+McDonald and Schervish on how to estimate the mixing rate.]
+	<li>Mehryar Mohri and Afshin Rostamizadeh
+		<ul>
+		<li>"Rademacher Complexity Bounds for Non-I.I.D. Processes",
+in <cite>Advances in Neural Information Processing</cite> vol. 21 (NIPS 2008)
+[<a href="http://books.nips.cc/papers/files/nips21/NIPS2008_0419.pdf">PDF</a>.
+Stationary beta-mixing processes.]
+		<li>"Stability Bound for Stationary Phi-mixing and Beta-mixing
+Processes", <a href="http://www.jmlr.org/papers/v11/mohri10a.html"><cite>Journal
+of Machine Learning Research</cite>
+<strong>11</strong> (2010):
+789--814</a>, <a href="http://arxiv.org/abs/0811.1629">arxiv:0811.1629</a>
+["Stability" is the property of a learning algorithm that changing a single
+observation in the training set leads to only small changes in predictions on
+the test set.  This paper shows that stable learning algorithms continue to
+perform well with dependent data, provided the dependence decays sufficiently
+quickly --- the "mixing" properties of <a href="ergodic-theory.html">ergodic
+theory</a>.]
+		</ul>
+	<li>Goran Peskir, <cite>From Uniform Laws of Large Numbers to Uniform Ergodic Theorems</cite> [<a href="http://www.maths.manchester.ac.uk/~goran/lectures.pdf">PDF reprint via Prof. Peskir</a>.   <A href="http://bactra.org/weblog/algae-2019-05.html#peskir">Mini-review</a>]
+	<li>Ramon van Handel, "The universal Glivenko-Cantelli property",
+<a href="https://doi.org/10.1007/s00440-012-0416-5"><cite>Probability Theory and Related Fields</cite>
+<strong>155</strong> (2013):
+911--934</a>, <a href="http://arxiv.org/abs/1009.4434">arxiv:1009.4434</a>
+	<li>Mathukumalli Vidyasagar, <cite>A Theory of Learning and
+Generalization: With Applications to Neural Networks and Control Systems</cite>
+[Has a very nice discussion of when the uniform laws of large numbers
+of <a href="learning-theory.html">statistical learning theory</a> transfer from
+the usual IID setting to dependent processes, becoming uniform ergodic
+theorems. (Sufficient conditions include things like beta-mixing, but necessary
+and sufficient conditions seem to still be
+unknown.)  <a href="../weblog/algae-209-01.html#vidyasagar">Mini-review</a>]
+	<li>Bin Yu, "Rates of Convergence for Empirical Processes of Stationary
+Mixing Sequences," <a href="http://projecteuclid.org/euclid.aop/1176988849"><cite>Annals of Probability</cite> <strong>22</strong>
+(1994): 94--116</a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Terrence M. Adams and Andrew B. Nobel
+		<ul>
+		<li>"The Gap Dimension and Uniform Laws of Large Numbers for
+Ergodic
+Processes", <a href="http://arxiv.org/abs/1007.2964">arxiv:1007.2964</a>
+[Extends the results in their "Uniform Convergence" paper (above) to get
+uniform convergence of real-valued functions, in terms of the gap or "fat
+shattering" dimension.  It's the same (new) technique, of explicitly
+constructing arbitrarily large shatterable sets when uniform convergence
+fails.]
+		<li>"Uniform Approximation and Bracketing Properties of VC
+classes", <a href="http://arxiv.org/abs/1007.4037">arxiv:1007.4037</a> ["We
+show that the sets in a family with finite VC dimension can be uniformly
+approximated within a given error by a finite partition. Immediate corollaries
+include the fact that VC classes have finite bracketing numbers, satisfy
+uniform laws of averages under strong dependence, and exhibit uniform mixing."]
+		</ul>
+	<li>Alekh Agarwal and John C. Duchi, "The Generalization Ability of
+Online Algorithms for Dependent
+Data", <a href="http://arxiv.org/abs/1110.2529">arxiv:1110.2529</a> [If you
+have a learning algorithm which achieves low regret against some class of
+alternatives, and the data source is suitably mixing, your algorithm will
+generalize almost as well as the best rival.]
+	<li>Pierre Alquier and Olivier Wintenberger
+		<ul>
+		<li>"Fast rates in learning with dependent observations",
+<a href="http://arxiv.org/abs/1202.4283">arxiv:1202.4283</a> [Assumes
+observations bounded in the interval [-B,B] and gets a generalization bound
+which is, if I am not mistaken, O(B<sup>3</sup>), and so not suitable for my
+purposes, but an interesting technique.]
+		<li>"Model selection and randomization for weakly dependent
+time series
+forecasting", <a href="https://doi.org/"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 883--913</a>,
+<a href="http://arxiv.org/abs/0902.2924">arxiv:0902.2924</a>
+		</ul>
+	<li>Patrizia Berti, Irene Crimaldi, Luca Pratelli, and Pietro Rigo,
+"Rate of convergence of predictive distributions for dependent data",
+<cite>Bernoulli</cite> <strong>15</strong> (2009): 1351--1367, <a href="http://arxiv.org/abs/1001.2152">arxiv:1001.2152</a>  [Only for exchangeable sequences, sadly]
+	<li>Patrizia Berti and Pietro Rigo, "A Glivenko-Cantelli theorem for
+exchangeable random variables", <cite>Statistics and Probability
+Letters</cite> <strong>32</strong> (1997): 385--391
+	<li>Wenxin Jiang, "On Uniform Deviations of General Empirical Risks
+with Unboundedness, Dependence, and High
+Dimensionality", <a href="http://jmlr.csail.mit.edu/papers/v10/jiang09a.html"><cite></cite> <strong>10</strong>
+(2009): 977--996</a> [This is a sweet result, despite the appearance of
+constants like 288 in the main theorem.  The term which measures the effect of
+dependence is one of the weak dependence coefficients of Dedecker et al. (see
+under <a href="ergodic-theory.html">ergodic theory</a>) --- I want to say it's
+their first-order gamma coefficient, but I don't have the book to hand and may
+be mis-remembering --- applied here to the loss function.]
+	<li>Aryeh Kontorovich, "Concentration in unbounded metric spaces and algorithmic stability", <a href="http://arxiv.org/abs/1309.1007">arxiv:1309.1007</a>
+	<li>Aryeh Kontorovich and Maxim Raginsky, "Concentration of measure
+without independence: a unified approach via the martingale method", <a href="http://arxiv.org/abs/1602.0072">arxiv:1602.0072</a>
+	<li>Matthew O. Jackson, Ehud Kalai and Rann Smorodinsky, "Bayesian Representation of Stochastic Processes Under Learning: De Finetti Revisited",
+<cite>Econometrica</cite> <strong>67</strong> (1999): 875--893 [<a href="http://www.jstor.org/stable/2999460">JSTOR</A>.  See under <a href="mixtures-of-processes.html">Characterizing Mixtures of Processes by Summarizing Statistics</a>]
+	<li>Ben London, Bert Huang, Ben Taskar, Lise Getoor, "Collective Stability in Structured Prediction: Generalization from One Example", <a href="http://linqs.cs.umd.edu/basilic/web/Publications/2013/london:icml13/">ICML 2013</a> [<a href="http://bactra.org/weblog/1100.html">My notes</a>]
+	<li>V. Maume-Deschamps, "Concentration Inequalities and Estimation of Conditional Probabilities" [<a href="http://kleine.mat.uniroma3.it/c/05/05-65.pdf">PDF preprint</a>; possibly the same as the author's "Exponential inequalities and estimation of conditional probabilities", <a href="https://doi.org/10.1007/0-387-36062-X_6">pp. 123--140 in Bertail, Soulier and Doukhan (eds.), <cite>Dependence in Probability and Statistics</cite></a>, but I have not verified that]
+	<li>Kevin McGoff, Andrew B. Nobel, "Empirical risk minimization and complexity of dynamical models",
+<a href="https://doi.org/10.1214/19-AOS1876"><cite>Annals of Statistics</cite> <strong>48</strong> (2020): 2031--2054</a>, 
+ <a href="http://arxiv.org/abs/1611.06173">arxiv:1611.06173</a> [Glad to see it's not just me with delays like that between the preprint and the journal version...]
+	<li>Andrew B. Nobel, "Limits to classification and regression estimation from ergodic processes",
+<a href="https://doi.org/10.1214/aos/1018031110"><cite>Annals of Statistics</cite> <strong>27</strong> (1999): 262--273</a>
+	<li>Andrew Nobel and Amir Dembo, "A Note on Uniform Laws of Averages for Dependent Processes", <cite>Statistics and Probability Letters</cite>
+<strong>17</strong> (1993): 169--172 [An extremely easy way to extend uniform
+laws of large numbers to uniform ergodic theorems for mixing processes.
+Actually I suspect that mixing is only necessary to get an explicit rate.
+(That was written in 2008; see Adams and Nobel's 2010 paper, above, for a very
+different proof that mixing is not needed for uniform ergodicity.)
+<a
+href="http://stat-or.unc.edu/webspace/public_html.stat/faculty/nobel/links/Papers/ULA-wkbern.pdf">PDF
+preprint</a> via Dr. Nobel.]
+	<li>Vladimir Pestov, "Predictive PAC learnability: a paradigm for
+learning from exchangeable input
+data", <a href="http://arxiv.org/abs/1006.1129">arxiv:1006.1129</a> [The trick
+here is basically as follows: Every exchangeable sequence is a mixture of IID
+sequences (de Finetti), and which mixture component a realization is in, is an
+invariant.  So one demands only that the function <i>f</i> be well-estimated
+according to the component the sample is in, rather than over all of the
+mixture. If one could condition on the mixture component, one would lose no
+precision/accuracy compared to the IID situation; conditioning on \( X_1, X_2,
+\ldots X_n \) leaves some uncertainty about which component we're in, hence the
+cost.  All of this should, I'd think, carry over straightforwardly to
+stationary mixing sequences, since (von Neumann) every stationary sequence is a
+mixture of ergodic sequences, and ergodic components are invariants of the
+motion. Perhaps a short paper?  &mdash; Update, 3 years later: the short paper
+is Shalizi and Kantorovich, below.]
+	<li>Maxim Raginsky, "Divergence-based characterization of fundamental limitations of adaptive dynamical systems", <a href="http://arxiv.org/abs/1010.2286">arxiv:1010.2286</a>
+	<li>Daniil Ryabko, "Pattern Recognition for Conditionally Indpendent
+Data", <a href="http://arxiv.org/abs/cs.LG/0507040">cs.LG/0507040</a> [It's a
+bit of an odd form of dependence: the sequence of labels can show essentially
+any form of dependence you like, but the features of the nth object have to be
+independent of everything else, given the label of the nth object.  (Hence
+"conditionally independent data".)  This is like some kinds of inside-out
+hidden Markov model...]
+	<li>Sara van de Geer, <cite>Empirical Processes in M-Estimation</cite>
+	<li>Alexander Zimin and Christoph H. Lampert, "Conditional Risk Minimization for Stochastic Processes", <a href="http://arxiv.org/abs/1510.02706">arxiv:1510.02706</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Daniel J. McDonald, CRS and Mark Schervish
+		<ul>
+		<li>"Estimating $\beta$-mixing coefficients",  AISTATS 2011, <a href="http://arxiv.org/abs/1103.0941">arxiv:1103.0941</a>
+		<li>"Generalization error bounds for stationary autoregressive models", <a href="http://arxiv.org/abs/1103.0942">arxiv:1103.0942</a>
+		<li>"Risk bounds for time series without strong mixing", <a href="http://arxiv.org/abs/1106.0730">arxiv:1106.0730</a> 
+		<li>"Estimating Beta-Mixing Coefficients via Histograms", <a href="http://arxiv.org/abs/1109.5998">arxiv:1109.5998</a> [The extended journal version
+of the AISTATS 2011 paper]
+		<li>"Nonparametric Risk Bounds for Time-Series Forecasting",
+<a href="http://jmlr.org/papers/v18/13-336.html"><cite>Journal of Machine
+Learning Research</cite> <strong>18:32</strong> (2017): 1--40</a>,
+<a href="http://arxiv.org/abs/1212.0463">arxiv:1212.0463</a>
+		</ul>
+	<li>CRS and Aryeh Kontorovich, "Predictive PAC Learning and Process Decompositions", NIPS 2013, <a href="http://arxiv.org/abs/1309.4859">arxiv:1309.4859</a>
+	</ul>
+
+<ul>Pride compels me to recommend:
+	<li><a href="http://mypage.iu.edu/~dajmcdon//">Daniel J. McDonald</a>, <a href="http://mypage.iu.edu/~dajmcdon//research/dissertation/thesis.pdf"><cite>Generalization Error Bounds for Time Series</cite></a> [Ph.D. thesis, Carnegie Mellon University, 2012]
+	</ul>
+
+
+<ul>To read:
+	<li>Terrence M. Adams and Andrew B. Nobel
+		<ul>
+		<li>"Uniform Approximation of
+Vapnik-Chervonenkis Classes", <cite>Bernoulli</cite> <strong>18</strong>
+(2012): 1310--1319,
+<a href="http://arxiv.org/abs/1010.4515">arxiv:1010.4515</a>
+		<li>"A counterexample concerning the extension of uniform strong laws to ergodic processes", <a href="https://doi.org/10.1214/12-IMSCOLL90">pp. 1--4 in M. Banerjee, F. Bunea, J. Huang, V. Koltchinskii and M. H. Maathuis (eds.), <cite>From Probability to Statistics and Back: High-Dimensional Models and Processes --- A Festschrift in Honor of Jon A. Wellner</cite></a>
+		</ul>
+	<li>Pierre Alquier and Xiaoyin Li, "Prediction of quantiles by statistical learning and application to GDP forecasting", <a href="http://arxiv.org/abs/1202.4294">arxiv:1202.4294</a>
+	<li>D. W. K. Andrews, "Consistency in nonlinear econometric models: A generic uniform law of large numbers", <a href="https://doi.org/10.2307/1913568"><cite>Econometrica</cite> <strong>55</strong> (1987): 1465--1471</a>
+	<li>Anuradha M. Annaswamy, Alexander L. Fradkov, "A Historical Perspective of Adaptive Control and Learning", <a href="http://arxiv.org/abs/2108.11336">arxiv:2108.11336</a>
+	<li>David Barrera, Emmanuel Gobet, "Generalization bounds for nonparametric regression with \( \beta \)−mixing samples", <a href="http://arxiv.org/abs/2108.00997">arxiv:2108.00997</a>
+	<li>Jose Bento, Morteza Ibrahimi and Andrea Montanari
+		<ul>
+		<li>"Learning Networks of Stochastic Differential
+Equations", <a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0715.pdf">NIPS
+23 (2010)</a>,
+<a href="http://arxiv.org/abs/1011.0415">arxiv:1011.0415</a>
+		<li>"Information Theoretic Limits on Learning Stochastic Differential Equations", <a href="http://arxiv.org/abs/1103.1689">arxiv:1103.1689</a>
+		</ul>
+	<li>Adam Block, Alexander Rakhlin, Abhishek Shetty, "On the Performance of Empirical Risk Minimization with Smoothed Data", <a href="http://arxiv.org/abs/2402.14987">arxiv:2402.14987</a>
+	<li>Graiela Boente and Ricardo Fraiman, "Robust Nonparametric
+Regression Estimation for Dependent Observations",
+<a href="http://projecteuclid.org/euclid.aos/1176347266"><cite>Annals of Statistics</cite> <strong>17</strong> (1989):
+1242--1256</a> [Autoregressions for phi and alpha mixing processes]
+	<li>Olivier Bousquet, Yegor Klochkov, Nikita Zhivotovskiy, "Sharper bounds for uniformly stable algorithms", <a href="http://arxiv.org/abs/1910.07833">arxiv:1910.07833</a>
+	<li>Xiaohong Chen and Xiaotong Shen, "Extremum Estimates for Weakly Dependent Data", <cite>Econometrica</cite> <strong>66</strong> (1998): 289--314
+[<a href="http://www.jstor.org/stable/2998559">JSTOR</a>]
+	<li>Xiaohong Chen and Halbert White, "Improved Rates and Asymptotic Normality for Nonparametric Neural Network Estimators", <cite>IEEE Transactions on Information Theory</cite> <strong>45</strong> (1999): 682--691
+	<li>Shay B. Cohen and Noah A. Smith, "Empirical Risk Minimization with Approximations of Probabilistic Grammars", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0803.pdf">PDF</a>]
+	<li>Toby S. Cubitt, Jens Eisert, Michael M. Wolf, "Extracting dynamical equations from experimental data is NP-hard", <cite>Physical Review Letters</cite> <strong>108</strong> (2012): 120503, <a href="http://arxiv.org/abs/1005.0005">arxiv:1005.0005</a>
+	<li>Herold Dehling (ed.), <cite>Empirical Process Techniques for
+Dependent Data</cite>
+	<li>Francois Denis, Mattias Gybels, Amaury Habrard, "Dimension-free Concentration Bounds on Hankel Matrices for Spectral Learning", <a href="http://arxiv.org/abs/1312.6282">arxiv:1312.6282</a>
+	<li>Ashwin De Silva, Rahul Ramesh, Rubing Yang, Siyu Yu, Joshua T Vogelstein, Pratik Chaudhari, "Prospective Learning: Learning for a Dynamic Future", 
+<a href="http://arxiv.org/abs/2411.00109">arxiv:2411.00109</a>
+	<li>Hanyuan Hang, Yunlong Feng, Ingo Steinwart and Johan A. K. Suykens, "Learning Theory Estimates with Observations from General Stationary Stochastic Processes", <a href="https://doi.org/10.1162/NECO_a_00870"><cite>Neural Computation</cite> <strong>28</strong> (2016): 2853--2889</a>
+	<li>H. Hang, I. Steinwart, "A Bernstein-type Inequality for Some Mixing Processes and Dynamical Systems with an Application to Learning", 
+<a href="http://arxiv.org/abs/1501.03059">arxiv:1501.03059</a>
+	<li>Peng He and Changshui Zhang, "Non-Asymptotic Analysis of Relational Learning with One Network", <a href="http://jmlr.org/proceedings/papers/v33/he14a.html">pp. 320--327 in AISTATS 2014</a>
+	<li>Purushottam Kar, Bharath K Sriperumbudur, Prateek Jain, Harish C Karnick, "On the Generalization Ability of Online Learning Algorithms for Pairwise Loss Functions", <a href="http://arxiv.org/abs/1305.2505">arxiv:1305.2505</a>
+	<li>A. C. Lozano, S. R. Kulkarni and R. E. Schapire, "Convergence and Consistency of Regularized Boosting With Weakly Dependent Observations",
+<a href="https://doi.org/10.1109/TIT.2013.2287726"><cite>IEEE Transactions on Information Theory</cite> <strong>60</strong> (2014): 651--660</a>
+	<li>V&eacute;ronique Maume-Deschamps, "Exponential inequalities and functional estimations for weak dependent datas ; applications to dynamical systems", <a href="http://arxiv.org/abs/math/0604214">arxiv:math/0604214</a>
+	<li>Kevin McGoff, Andrew B. Nobel, "Variational analysis of inference from dynamical systems", <a href="http://arxiv.org/abs/1601.05033">arxiv:1601.05033</a>
+	<li>Blakeley B. McShane, Shane T. Jensen, Allan I. Pack and Abraham J. Wyner, "Statistical Learning With Time Series Dependence: An Application to Scoring Sleep in Mice", <a href="https://doi.org/10.1080/01621459.2013.779838"><cite>Journal of the American Statistical Association</cite> <strong>108</strong> (2013): 1147--1162</a>
+	<li>Andrew B. Nobel and Terrence M. Adams, "Estimating a function from ergodic samples with additive noise", <a href="https://doi.org/10.1109/18.959268"><cite>IEEE Transactions on Information Theory</cite> <strong>47</strong> (2001): 2895--2902</a>
+	<li>Thomas Peel, Sandrine Anthoine, Liva Ralaivola,
+"Empirical Bernstein Inequalities for U-Statistics", <a href="https://papers.nips.cc/paper/4081-empirical-bernstein-inequalities-for-u-statistics">NIPS 2010</a>
+	<li>Liva Ralaivola, Marie Szafranski, Guillaume Stempfel, "Chromatic PAC-Bayes Bounds for Non-IID Data: Applications to Ranking and Stationary \beta-Mixing Processes", <a href="http://jmlr.csail.mit.edu/papers/v11/ralaivola10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 1927--1956</a>,  <a href="http://arxiv.org/abs/0909.1933">arxiv:0909.1933</a>
+	<li>Daniil Ryabko
+		<ul>
+		<li>"Characterizing predictable classes of processes",
+<a href="http://arxiv.org/abs/0905.4341">arxiv:0905.4341</a>
+		<li>"A criterion for hypothesis testing for stationary processes", <a href="http://arxiv.org/abs/0905.4937">arxiv:0905.4937</a>
+		</ul>
+	<li>Yevgeny Seldin, Fran&ccdeil;ois Laviolette, Nicol&ograve; Cesa-Bianchi, John Shawe-Taylor, Peter Auer, "PAC-Bayesian Inequalities for Martingales",
+<a href="http://arxiv.org/abs/1110.6886">arxiv:1110.6886</a>
+	<li>Ingo Steinwart, Marian Anghel, "Consistency of support vector machines for forecasting the evolution of an unknown ergodic dynamical system from observations with unknown noise", <a href="https://doi.org/10.1214/07-AOS562"><cite>Annals of Statistics</cite> <strong>37</strong> (2009): 841--875</a>, <a href="http://arxiv.org/abs/0707.0322">arxiv:0707.0322</a>
+	<li>Ingo Steinwart, Don Hush and Clint Scovel, "Learning from
+dependent observations", <a href="http://arxiv.org/abs/07078.0303">arxiv:07078.0303</a>
+	<li>Yuyi Wang, Jan Ramon, Zheng-Chu Guo, "Learning from networked examples", <a href="http://arxiv.org/abs/1405.2600">arxiv:1405.2600</a>
+	<li>Huan Xu and Shie Mannor, "Robustness and Generalization",
+<a href="http://arxiv.org/abs/1005.2243">arxiv:1005.2243</a> [Includes
+results for Doeblin Markov sources]
+	<li>Henryk Z&uuml;hle, "Qualitative robustness of statistical functionals under strong mixing", <a href="http://arxiv.org/abs/1203.5245">arxiv:1203.5245</a>
+	<li>Chao Zhang and Dacheng Tao, "Risk Bounds for Levy Processes in the PAC-Learning Framework", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v9/zhang10a.html"><cite>Journal of Machine Learning Research</cite> Proceedings <strong>9</strong> (2010): 948--955</a>
+	<li>Alexander Zimin and Christoph Lampert, "MACRO: A Meta-Algorithm for Conditional Risk Minimization", <a href="http://arxiv.org/abs/1801.00507">arxiv:1801.00507</a>
+	<li>Bin Zou, Luoqing Li and Zongben Xu, "The generalization performance
+of ERM algorithm with strongly mixing
+observations", <a href="https://doi.org/10.1007/s10994-009-5104-z"><cite>Machine
+Learning</cite> <strong>75</strong> (2009): 275--295</a>
+	</ul>
+
+<ul>To write:
+	<li>Co-conspirators + CRS, "Risk Bounds with Finite-Dimensional Dependence Coefficients"
+	<li>Co-conspirators + CRS, "Rademacher Complexity Bounds for Predictive Risk"
+	<li>Co-conspirators + CRS, "Your Favorite DSGE Sucks" [working title]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/dependent-learning.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/dependent-learning.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

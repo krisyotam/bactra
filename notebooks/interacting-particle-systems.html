@@ -1,0 +1,295 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Interacting Particle Systems</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Interacting Particle Systems</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 16 Feb 2026 10:19</i>
+<br><i><a href="faq.html#5.4">First version</a>: 16 February 2006, major expansion 29 September 2007</i>
+
+<hr>
+
+<P>
+
+
+<P>In the obvious sense, all of <a href="stat-mech.html">statistical
+mechanics</a> is about "interacting particle systems".  More technically,
+however, the name has come to refer to a class
+of <a href="spatio-temporal-statistics.html">spatio-temporal stochastic
+processes</a>, in which time is continuous, space may or may not be discrete,
+and each spatial location can be in one of a discrete number of states ---
+interpreted as the number or type of particles at that point-instant.  The
+global configuration evolves according to a <a href="markov.html">Markov
+process</a>.  These are natural generalizations
+of <a href="cellular-automata.html">cellular automata</a> to continuous time,
+which raises some interesting mathematical issues, and adds a little more
+realism.
+
+<P>Standard CA update all cells synchronously, but changing this updating
+scheme can change the qualitative behavior of a rule considerably.
+(<a href="http://arxiv.org/pdf/nlin.CG/0402016">Fates and Morvan</a> have a
+nice paper on this, with a review of the published literature on the question,
+which is a small slice of the unpublished folklore.)  <em>Query</em>: When
+synchronous and asynchronous updating in a discrete-time CA give very different
+behaviors, which one matches the continuous-time interacting particle system?
+This sounds like a question which could be resolved through
+the <a href="convergence-of-stochastic-processes.html">usual Kurtz et
+al. machinery for proving that a sequence of Markov processes converge by
+manipulating their generators</a>.
+
+<P>Particle filtering from <a href="filtering.html">state estimation</a> goes
+here.  The idea in that case is to represent possible hidden states of the
+system through a large but finite number of particles, located in the state
+space.  In between observations, particles move independently, in accordance
+with the dynamics your model assumes on the state space.  When observations are
+made, particles get re-sampled, with weights proportional to the likelihood of
+getting the current observation from the represented state.  Particles at
+different locations (states) thus interact with each other through the
+population-averaged likelihood, rather than through the local interactions
+typical of physical models.  Many people have noticed that this sounds like
+<a href="evolution.html">evolution</a>, or at least
+a <a href="evol-comp.html">genetic algorithm</a>....
+
+<ul>See also:
+	<li><a href="branching-processes.html">Branching Processes</a>
+	<li><a href="cellular-automata.html">Cellular Automata</A>
+	<li><a href="complexity.html">Comnplexity</a>
+	<li><a href="ergodic-markov.html">Ergodic Theory for Markov Processes</a>
+	<li><a href="filtering.html">Filtering and State Estimation</a>
+	<li><a href="large-deviations.html">Large Deviations Theorym</a>
+	<li><a href="markov.html">Markov Models</a>
+	<li><a href="mean-field-games-and-control.html">Mean-Field Games and Mean-Field Control</a>
+	<li><a href="noneq-sm.html">Non-Equilibrium Statistical Mechanics</a>
+	<li><a href="classical-path-integrals.html">Path Integrals and Feynman Diagrams for Classical Stochastic Processes</a>
+	<li><a href="pattern-formation.html">Pattern Formation</A>
+	</ul>
+
+
+<ul>Recommended, bigger picture:
+	<li>Rick Durrett
+		<ul>
+		<li><cite><a
+href="http://www.math.cornell.edu/~durrett/survey/survhome.html">Stochastic
+Spatial Models: A Hyper-Tutorial</a></cite>
+		<li><cite>Lectures Notes on Particle Systems and
+Percolation</cite>
+		</ul>
+	<li>Bert Fristedt and Lawrence Gray, <a href="https://doi.org/10.1007/978-1-4899-2837-5"><cite>A Modern Approach to
+Probability Theory</cite></a> [Contains a good <a href="https://doi.org/10.1007/978-1-4899-2837-5_32">one-chapter account</a> of the basics of
+interacting particle systems, but presumes knowledge of measure-theoretic
+probability and <a href="stochastic-processes.html">stochastic
+processes</a> --- such as you'd get from reading the earlier chapters!]
+	<li>David Griffeath, <a href="https://doi.org/10.1007/BFb0067306"><cite>Additive and Cancellative Interacting Particle Systems</cite></a>
+	</ul>
+
+<ul>Recommended, close-ups, applications (some very surprising to me):
+	<li>P. Del Moral and L. Miclo, "Branching and Interacting Particle
+Systems Approximations of Feynman-Kac Formulae with Applications to Nonlinear
+Filtering", <a href="https://doi.org/10.1007/BFb0103798">pp. 1-145 in Jacques Az&eacute;ma, Michel &Eacute;mery, Michel Ledoux and Marc Yor (eds)., <cite>S&eacute;minaire de
+Probabilit&eacute;s XXXIV</cite> (Springer-Verlag, 2003)</a>,
+[See also <a href="filtering.html">Filtering</a>.  <a href="https://perso.math.univ-toulouse.fr/miclo/files/2012/04/branching.pdf">PDF preprint via Dr. Miclo</a>]
+	<li>Philippe Rigollet, "The Mean-Field Dynamics of
+Transformers", <a href="http://arxiv.org/abs/2512.01868">arxiv:2512.01868</a>
+[This is <a href="nn-attention-transformers.html">not a connection that
+would ever have occurred to me</a>.  <a href="https://pinboard.in/u:cshalizi/b:ca1c65f50061">Comments</a>]
+	</ul>
+
+<ul>To read:
+	<li>David Aldous, "Interacting particle systems as stochastic social dynamics", <a href="https://doi.org/doi:10.3150/12-BEJSP04"><cite>Bernoulli</cite> <strong>19</strong> (2013): 1122--1149</a>
+	<li>E. Andjel, G. Maillard, T.S. Mountford, "A note on 'signed voter
+models'", <a href="http://arxiv.org/abs/0709.3468">arxiv:0709.3468</a>
+	<li>Alexei Andreanov, Giulio Biroli, Jean-Philippe Bouchaud, and
+Alexandre Lefevre, "Field theories and exact stochastic equations for
+interacting particle
+systems", <cite>Physical Review E</cite> <strong>74</strong> (2006): 030101, <a href="http://arxiv.org/abs/cond-mat/0602307">cond-mat/0602307</a>
+	<li>Chalee Asavathiratham, <cite><a href="http://hdl.handle.net/1721.1/33546">The influence model: a tractable representation for the dynamics of networked Markov chains</a></cite>
+	<li>Sven Banisch, Ricardo Lima, Tanya Ara&uacute;jo, "Agent Based Models and Opinion Dynamics as Markov Chains", <a href="http://arxiv.org/abs/1108.1716">arxiv:1108.1716</a>
+	<li>Lamia Belhadji, "Ergodicity and hydrodynamic limits for an epidemic model", <a href="http://arxiv.org/abs/0710.5185">arxiv:0710.5185</a>
+	<li>Vivek Borkar, Rajesh Sundaresan, "Asymptotics of the Invariant Measure in Mean Field Models with Jumps", <a href="http://arxiv.org/abs/1107.4142">arxiv:1107.4142</a>
+	<li>Anne-Severine Boudou, Pietro Caputo, Paolo Dai Pra and Gustavo
+Posta, "Spectral gap estimates for interacting particle systems via a Bakry &
+Emery-type approach", <a
+href="http://arxiv.org/abs/math.PR/0505533">math.PR/0505533</a>
+	<li>Clive G. Bowsher, "Stochastic kinetic models: Dynamic independence,
+modularity and graphs", <a href="https://doi.org/0.1214/09-AOS779"><cite>Annals of Statistics</cite> <strong>38</strong> (2010): 2242--2281</a>
+	<li>Xavier Bressaud and Nicolas Fournier, "On the invariant distribution
+of a one-dimensional avalanche
+process", <a href="http://arxiv.org/abs/math.PR/0703750">math.PR/0703750</a>
+	<li>Amarjit Budhiraja, Paul Dupuis, Markus Fischer, "Large deviation properties of weakly interacting processes via weak convergence methods", <a href="https://doi.org/10.1214/10-AOP616"><cite>Annals of Probability</cite> <strong>40</strong> (2012): 74--102</a>, <a href="http://arxiv.org/abs/1009.6030">arxiv:1009.6030</a>
+	<li>Nicoletta Cancrini, Fabio Martinelli, Cyril Roberto, Cristina
+Toninelli, "Facilitated spin models: recent and new
+results", <a href="http://arxiv.org/abs/0712.1934">arxiv:0712.1934</a>
+	<li>Sebastien Chambeu and Aline Kurtzmann, "Some particular self-interacting diffusions: Ergodic behaviour and almost sure convergence", <a href="https://doi.org/10.3150/10-BEJ310"><cite>Bernoulli</cite> <strong>17</strong> (2011): 1348--1267</a>
+	<li>Chan, <cite>From Markov Chains to Non-Equilibrium Particle
+Systems</cite>
+	<li>Leonardo Crochik and Tania Tome, "Entropy production in the
+majority-vote model", <a
+href="https://doi.org/10.1103/PhysRevE.72.057103"><cite>Physical
+Review E</cite> <strong>72</strong> (2005): 057103</a>
+	<li>D. A. Dawson (ed.), <cite><a
+href="http://www.ams.org/bookstore?fn=20&arg1=probability&item=CRMP-5">Measure-Valued Processes, Stochastic
+Partial Differential Equations, and Interacting Systems</a></cite>
+	<li>Pierre Del Moral
+		<ul>
+		<li>"Measure-Valued Processes and Interacting Particle
+Systems. Application to Nonlinear Filtering Problems", <a href="https://doi.org/10.1214/aoap/1028903535"><cite>The Annals of Applied Probability</cite> <strong>8</strong> (1998): 438--495</a>
+		<li><cite><a href="https://doi.org/10.1007/978-1-4684-9393-1">Feynman-Kac Formulae: Genealogical and Interacting Particle Systems with Applications</a></cite>
+		<li><cite>Mean Field Simulation for Monte Carlo Integration</cite>
+		</ul>
+	<li>Pierre Del Moral and Arnaud Doucet, "Interacting Markov chain Monte Carlo methods for solving nonlinear measure-valued equations", <a href="https://doi.org/10.1214/09-AAP628"><cite>Annals of Applied Probability</cite> <strong>20</strong> (2010): 593--639</a>
+	<li>Pierre Del Moral and Josselin Garnier, "Genealogical particle analysis of rare events", <a href="https://doi.org/10.1214/105051605000000566"><cite>Annals of Applied Probability</cite> <strong>15</strong> (2005): 2496--2534</a>, <a href="http://arxiv.org/abs/math/0602525">arxiv:math/0602525</a>
+	<li>Pierre Del Moral, Peng Hu and Liming Wu, "On the Concentration Properties of Interacting Particle Processes", <a href="https://doi.org/10.1561/2200000026"><cite>Foundations and Trends in Machine Learning</cite> <strong>3</strong> (2012): 225--389</a>, <a href="http://arxiv.org/abs/1107.1948">arxiv:1107.1948</a>
+	<li>Paul Doukhan, Gabriel Lang, Sana Louhichi, Bernard Ycart, "A
+functional central limit theorem for interacting particle systems on transitive
+graphs", <a href="http://arxiv.org/abs/math-ph/0509041">math-ph/0509041</a>
+	<li>Richard Durrett
+		<ul>
+		<li>"Stochastic Spatial Models", <a href="https://doi.org/10.1007/BFb0092375">pp. 39--94</a> in Vincenzo Capasso (ed.), <cite><a href="https://doi.org/10.1007/BFb0092373">Mathematics Inspired by Biology</cite> (1999)</a>
+		<li>"Ten lectures on particle systems", <a href="https://doi.org/10.1007/BFb0095747">pp. 97--201</a> in Pierre Bernard (ed.),
+<cite><a href="https://doi.org/10.1007/BFb0095745">Lectures on Probability Theory: Ecole d'Ete de Probabilites de Saint-Flour XXIII --- 1993</a></cite>
+		</ul>
+	<li>Andreas Eibeck and Wolfgang Wagner, "Stochastic Interacting
+Particle Systems and Nonlinear Kinetic
+Equations", <a href="https://doi.org/10.1214/aoap/1060202829"><cite>Annals of
+Applied Probability</cite> <strong>13</strong> (2003): 845--889</a>
+	<li>Alison M. Etheridge, <cite><a href="http://www.ams.org/bookstore?fn=20&arg1=probability&item=ULECT-20">An Introduction to Superprocesses</a></cite>
+	<li>Joaquin Fontbona, Helene Guerin, Sylvie Meleard, "Measurability of
+optimal transportation and convergence rate for Landau type interacting
+particle
+systems", <a href="http://arxiv.org/abs/math.PR/0703432">math.PR/0703432</a>
+	<li>Henryk Fuks and Nino Boccara, "Convergence to equilibrium in a
+class of interacting particle systems evolving in discrete time," <a
+href="http://arxiv.org/abs/nlin.CG/0101037">nlin.CG/0101037</a>
+	<li>A. Galves, E. L&ouml;cherbach and E. Orlandi, "Perfect Simulation of Infinite Range Gibbs Measures and Coupling with Their Finite Range Approximations", <a href="https://doi.org/10.1007/s10955-009-9881-3"><cite>Journal of Statistical Physics</cite>
+<strong>138</strong> (2010): 476--495</a>
+	<li>Maciej Gluchowski and Georg Menz, "Time-Scaling, Ergodicity, and Covariance Decay of Interacting Particle Systems", <a href="https://doi.org/10.1007/s10955-024-03387-5"><cite>Journal of Statistical Physics</cite> <strong>192</strong> (2025): 6</a>, <a href="http://arxiv.org/abs/2312.06935">arxiv:2312.06935</a>
+	<li>Thierry Gobron and Ellen Saada, "Coupling, Attractiveness and
+Hydrodynamics for Conservative Particle Systems", <a href="http://arxiv.org/abs/0903.0316">arxiv:0903.0316</a>
+	<li>A. Greven, F. den Hollander, "Phase transitions for the long-time
+behaviour of interacting
+diffusions", <a href="http://arxiv.org/abs/math.PR/0611141">math.PR/0611141</a>
+	<li>Malte Henkel, "Ageing, dynamical scaling and its extensions in
+many-particle systems without detailed
+balance", <a href="http://arxiv.org/abs/cond-mat/0609672">cond-mat/0609672</a>
+	<li>Jane Hillston, <cite>a href="http://cambridge.org/9780521571890">A Compositional Approach to Performance Modelling</a></cite>
+	<li>Jack D. Hywood, Emily J. Hackett-Jones, and Kerry A. Landman, "Modeling biological tissue growth: Discrete to continuum representations", <a href="https://doi.org/10.1103/PhysRevE.88.032704"><cite>Physical Review E</cite> <strong>88</strong> (2013): 032704</a>
+	<li>Benedikt Jahnel & Jonas K&ouml;ppl, "Trajectorial Dissipation of \( \Phi \)-Entropies for Interacting Particle Systems", <a href="https://doi.org/10.1007/s10955-023-03136-0"><cite>Journal of Statistical Physics</cite> <strong>190</strong> (2023): 119</a>
+	<li>Vassili N. Kolokoltsov, "Nonlinear Markov Semigroups and
+Interacting L&eacute;vy Type
+Processes", <a href="https://doi.org/10.1007/s10955-006-9211-y"><cite>Journal
+of Statistical Physics</cite> <strong>126</strong> (2007): 585-642</a>
+	<li>Nicholas Lanicher, "The Axelrod model for the dissemination of culture revisited", <a href="https://doi.org/10.1214/11-AAP790"><cite>Annals of Applied Probability</cite> <strong>22</strong> (2012): 860--880</a>
+	<li>Julio Largo, Piero Tartaglia, Francesco Sciortino, "Effective
+non-additive pair potential for lock-and-key interacting particles: the role of
+the limited
+valence", <a href="http://arxiv.org/abs/cond-mat/0703383">cond-mat/0703383</a>
+	<li>Alexandre Lefevre, Giulio Biroli, "Dynamics of interacting particle
+systems: stochastic process and field theory", <a href="http://arxiv.org/abs/0709.1325">arxiv:0709.1325</a>
+	<li>Thomas M. Liggett
+		<ul>
+		<li><a href="https://doi.org/10.1007/978-1-4613-8542-4"><cite>Interacting Particle Systems</cite></a> [<a href="https://doi.org/10.1007/b138374">Alternate (?) DOI</a>]
+		<li><a href="https://doi.org/10.1007/978-3-662-03990-8"><cite>Stochastic Interacting Systems: Contact, Voter, and Exclusion Processes</cite></a>
+		<li>"Stochastic models for large interacting systems and
+related correlation
+inequalities", <a href="https://doi.org/10.1073/pnas.1011270107"><cite>Proceedings
+of the National Academy of Sciences</citE> (USA) <strong>107</strong>
+(16413--16419)</a>
+		</ul>
+	<li>E. Locherbach, "Likelihood Ratio Processes for Markovian Particle
+Systems with Killing and Jumps", <cite>Statistical Inference for Stochastic
+Processes</cite> <strong>5</strong> (2002): 153--177
+	<li>Nadia Loy, Andrea Tosin, "Markov jump processes and collision-like models in the kinetic description of multi-agent systems", 
+<a href="https://dx.doi.org/10.4310/CMS.2020.v18.n6.a3"><cite>Communications in Mathematical Sciences</cite> <strong>18</strong> (2020): 1539--1568</a>, <a href="http://arxiv.org/abs/1905.11343">arxiv:1905.11343</a>
+	<li>Frank Redig, Florian V&ouml;llering, "Concentration of Additive Functionals for Markov Processes and Applications to Interacting Particle Systems", <a href="http://arxiv.org/abs/1003.0006">arxiv:1003.0006</a>
+	<li>Daniel Remenik, "Limit Theorems for Individual-Based Models in
+Economics and Finance", <a href="http://arxiv.org/abs/0810.2813">arxiv:0810.2813</a>
+	<li>David Schnoerr, Ramon Grima, Guido Sanguinetti, "Cox process representation and inference for stochastic reaction-diffusion processes", 
+<a href="https://doi.org/10.1038/ncomms11729"><cite>Nature Communications</cite> <strong>7</strong> (2016): 11729</a>, <a href="http://arxiv.org/abs/1601.01972">arxiv:1601.01972</a>
+	<li>A. V. Skorohod, <cite>Stochastic Equations for Complex
+Systems</cite> [chapter 2 being "Randomly Interacting Systems of Particles"]
+	<li>Anja Sturm and Jan Swart, "Voter models with heterozygosity
+selection", <a href="http://arxiv.org/abs/math.PR/0701555">math.PR/0701555</a>
+	<li>Denis Villemonais, "Interacting particle systems and Yaglom limit approximation of diffusions with unbounded drift", <a href="http://arxiv.org/abs/1005.1530">arxiv:1005.1530</a>
+	<li>Biao Wu, "Interacting Agent Feedback Finance Model",
+<a href="http://arxiv.org/abs/math.PR/0703827">math.PR/0703827</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/interacting-particle-systems.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/interacting-particle-systems.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

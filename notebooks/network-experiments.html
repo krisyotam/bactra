@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Experiments on Social Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Experiments on Social Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>(A placeholder, while I think things through.  Much of this would apply to
+many other networks where the <a href="homophily-vs-influence.html">homophily
+vs. influence</a> problem has parallels.)
+
+<P><em>Issues</em>: randomization of the network vs. randomization of
+treatments applied to nodes; protocols for randomizing senders vs. receivers of
+influence.
+
+<P>&mdash; I was fortunate enough to hear lots of these papers presented at the
+2013 <a href="http://www.heinz.cmu.edu/events/event-detail/index.aspx?eid=2826">LARC
+workshop on statistical and machine learning approaches to network
+experiments</a>.
+
+<P>See also:
+	<a href="causal-inference.html">Causal Inference</a>
+
+<ul>Recommended:
+	<li>Peter Aronow and Cyrus Samii, "Estimating average causal
+effects under general interference", <a href="http://arxiv.org/abs/1305.6156">arxiv:1305.6156</a>
+	<li>Eytan Bakshy, Dean Eckles, Rong Yan, Itamar Rosenn, "Social Influence in Social Advertising: Evidence from Field Experiments", <a href="http://arxiv.org/abs/1206.4327">arxiv:1206.4327</a>
+	<li>Eytan Bakshy, Itamar Rosenn, Cameron Marlow and Lada Adamic,
+"The Role of Social Networks in Information Diffusion", WWW 2012, <a href="http://arxiv.org/abs/1201.4145">arxiv:1201.4145</a>
+	<li>Jake Bowers and Mark M. Fredrickson, and Costas Panagopoulos,
+"Reasoning about Interference Between Units: A General Framework",
+<a href="http://dx.doi.org/10.1093/pan/mps038"><cite>Political Analysis</cite> <strong>21</strong> (2013): 97--124</a> [<a href="http://jakebowers.org/PAPERS/Political_Analysis-2013-Bowers-97-124.pdf">Preprint via Prof. Bowers</a>]
+	<li>David S. Choi, "Estimation of Monotone Treatment Effects in Network Experiments", <a href="http://arxiv.org/abs/1408.4102">arxiv:1408.4102</a>
+	<li>Charles F. Manski, "Identification of Treatment Response with
+Social Interactions", <a href="http://dx.doi.org/10.1111/j.1368-423X.2012.00368.x"><cite>Econometrics Journal</cite> <strong>16</strong> (2013): S1--S23</a> [Thanks to Arun Chandrasekhar  for the pointer]
+	<li>Andrew C. Thomas and Michael Finegold, "Protocols for Randomized Experiments to Identify Network Contagion" [<a href="http://www.heinz.cmu.edu/download.aspx?id=3668">PDF</a>]
+	<li>Johan Ugander, Brian Karrer, Lars Backstrom, and Jon Kleinberg, "Graph cluster randomization: network exposure to multiple universes", <a href="http://arxiv.org/abs/1305.6979">arxiv:1305.6979</a>
+	</ul>
+
+<ul>Not altogether recommended, but not dis-recommended either:
+	<li>Panos Toulis and Edward Kao, "Estimation of Causal Peer Influence
+Effects", <a href="http://jmlr.org/proceedings/papers/v28/toulis13.html">ICML
+2013</a> [The definition of causal effects under interference seems fine to me.
+But it is not clear to me that their randomization estimator is consistent, and
+I am quite sure that their Bayesian estimator is only consistent if there is no
+unmeasured homophily, and the treatment is received independently of node
+attributes.  (Also, pettily, section 1.1 contains an error about the content
+of <a href="http://arxiv.org/abs/1004.4704">my paper with Andrew Thomas</a>.)]
+	<li>Robert M. Bond, Christopher J. Fariss, Jason J. Jones, Adam
+D. I. Kramer, Cameron Marlow, Jaime E. Settle and James H. Fowler, "A
+61-million-person experiment in social influence and political
+mobilization", <a href="http://dx.doi.org/10.1038/nature11421"><cite>Nature</cite> <strong>489</strong>
+(2012): 295--298</a> [A truly massive experiment and a heroic undertaking in
+both social engineering and data analysis.  However, I believe there is a
+subtle but substantial technical flaw in the way the experiment was designed,
+which I hope to explain in a
+paper.  <a href="http://fowler.ucsd.edu/massive_turnout.pdf">PDF reprint</a>
+via Prof. Fowler.]
+	</ul>
+
+<ul>To read:
+	<li>Dean Eckles, Brian Karrer, Johan Ugander, "Design and analysis of experiments in networks: Reducing bias from interference", <a href="http://arxiv.org/abs/1404.7530">arxiv:1404.7530</a>
+	<li>Paul R. Rosenbaum, "Interference Between Units in Randomized Experiments", <a href="http://dx.doi.org/10.1198/016214506000001112"><cite>Journal of the American Statistical Association</cite> <strong>102</strong> (2007): 191--200</a>
+	</ul>
+
+<ul>To write:
+	<li>CRS, "Do Not Adjust Your Receiver: Egocentric and Altercentric Experimental Designs"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/network-experiments.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/network-experiments.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

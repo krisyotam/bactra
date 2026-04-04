@@ -1,0 +1,235 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Exchangeable Random Sequences</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Exchangeable Random Sequences</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:42</i>
+<br><i><a href="faq.html#5.4">First version</a>: 14 March 2012</i>
+
+<hr>
+
+<P>
+
+
+<P>A sequence \( X \) of random variables, \( X_1, X_2, \ldots \)
+is <strong>exchangeable</strong> if its distribution is invariant under
+permutation of the indices.  What implications does such symmetry have for
+a <a href="stochastic-processes.html">stochastic process</a>?
+
+<P>(To make this precise needs some notation.  Start with a finite vector of
+non-repeating indices \( I \), say (1, 30, 2, 47, 94980) for definiteness.
+Then the collection of the \( X_i \) at those indices, in that order, \( X_I
+\), has some distribution or other.  [Formally speaking, the distribution of \(
+X_I \) is obtained by applying a projection operator to the
+infinite-dimensional distribution of \( X \).]  Now pick some permutation \( s
+\) of <em>all</em> the indices, not necessarily just those in \( I \).  Write
+\( sX \) for the sequence we get by permuting \( X \), so \( {(sX)}_j =
+X_{s^{-1}(j)} \), and so on.  For instance, <i>s</i> might swap each
+odd-numbered index with the even-numbered index one larger, so 1 with 2, 30
+with 29, 47 with 48, 94980 with 94979.  We say that the sequence \( X \) is
+exchangeable when \( X_I \) has the same distribution as \( {(sX)}_{I} \), for
+all permutations \( s \) and all finite sets of indices \( I \).  [The
+Kolmogorov extension theorem then tells us that <i>X</i> and <i>sX</i> have the
+same infinite-dimensional distribution.]  In particular, we'd need \( X_{(1,
+30, 2, 47, 94980)} = X_{(2, 29, 1, 48, 94979)} \).  In fact, it is easy to check
+that two necessary conditions for <i>X</i> to be exchangeable are that (i) \(
+X_I \) has the same distribution as \( X_J \) whenever \( I \) and \( J \) have
+the same length; and (ii) for each \( n \), the distribution of \( X_{1:n} \)
+is invariant under permutations of the first \( n \) indices.  I leave it as an
+exercise to the reader to determine whether the combination of these necessary
+conditions is sufficient for exchangeability.)
+
+<P>It's easy to confirm that a sequence of independent, identically-distributed
+(IID) random variables is exchangeable.  This at least shows that the concept
+is not self-contradictory.  Is it, however, just another way of saying "IID"?
+The answer, interestingly enough, turns out to be "almost".  The classical
+result, generally called "de Finetti's theorem" after the person who proved the
+first version, is that every infinite-dimensional exchangeable
+distribution \( m \) is a mixture of infinite-dimensional IID distributions:
+
+\[
+m = \int_{\mathrm{IID}}{\lambda dp(\lambda)}
+\]
+
+where \( p \) is some prior distribution over IID distributions \( \lambda \).
+In terms of random variables and sequences, the way to generate an infinite
+exchangeable sequence is to first randomly chose a distribution for \( X_1 \),
+and then keep drawing all later \( X_i \), independently, from that same
+distribution.  Symbolically,
+
+\[
+\begin{eqnarray*}
+\lambda & \sim & p\\
+X_i|\lambda & \sim_{\mathrm{IID}} & \lambda
+\end{eqnarray*}
+\]
+
+(It is important that the sequences be infinite here.  A finite-dimensional
+exchangeable distribution is not necessarily a mixture of finite-dimensional
+IID distributions, though in a sense it must be close to such a mixture;
+see Diaconis and Freedman.)
+
+
+<P>A mixture of IID distributions is <em>not</em> IID.  To see this, consider a
+very simple example, where the <i>X</i><sub>i</i></sub> are binary, say
+coin-tosses, with some bias towards heads.  There is a well-defined
+distribution where all the coin-tosses are independent, and the probability of
+heads is 75% per toss.  There is another where the coin tosses are independent,
+and the probability of heads is only 25%.  If we take an equally-weighted
+mixture of these, we get an exchangeable sequence where the probability of
+heads on any given toss is 50%.  However, the coin tosses in the mixture are no
+longer independent.  If the first \( n \) tosses contain \( h \) heads and \( n
+- h \) tails, then, by Bayes's rule, the odds that we initially chose the
+head-biased distribution are not 1:1 but
+
+\[
+\frac{{n \choose h} {\left(\frac{3}{4}\right)}^h {\left(\frac{1}{4}\right)}^{n-h} }{{n \choose h} {\left(\frac{1}{4}\right)}^h {\left(\frac{3}{4}\right)}^{n-h}}
+= \frac{3^h}{3^{n-h}} = 3^{2h -n}
+\]
+
+and so the probability that the \( {n+1}^{\mathrm{st}} \) coin toss will be heads is
+
+\[
+\frac{3}{4}\frac{3^{2h -n}}{1+3^{2h -n}} + \frac{1}{4}\frac{1}{1+3^{2h -n}} = \frac{3^{2h-n+1}+1}{4(3^{2h-n}+1)}
+\]
+
+which will not be 1/2 unless <i>h</i> = <i>n</i>/2.
+
+<P>The de Finetti theorem has some important uses for Bayesian statistical
+inference &mdash; for instance, it lets <a href="../weblog/612.html">helps us
+test prior distributions</a>, i.e., <a href="../weblog/664.html">check Bayesian
+models</a> &mdash; but since I am not a Bayesian I don't find those all that
+compelling.  Rather, I am interested in the mathematical extensions.  In one
+direction, de Finetti's theorem is a special case of the decomposition of
+stationary processes into
+stationary-and-<a href="ergodic-theory.html">ergodic</a> processes.  (Or, even
+more generally, of asymptotically mean-stationary processes into
+AMS-and-ergodic processes.)  In another, exchangeability has a natural
+extension to <a href="graph-limits.html">graphs and arrays</a>, which is
+important for <a href="network-data-analysis.html">network data analysis</a>,
+and where the extremal distributions are rather more interesting than just IID
+sequences.
+
+<P>See also:
+	<a href="mixtures-of-processes.html">Characterizing Mixtures of Processes by Summarizing Statistics</a>
+
+<ul>Recommended, big picture:
+	<li>Bert Fristedt and Lawrence Gray, <cite>A Modern Approach to Probability Theory</cite> [Very good chapter on exchangeable sequences]
+	<li>Olav Kallenberg, <cite>Probabilistic Symmetries and Invariance Principles</cite> [Extensive, even exhaustive, treatment of exchangeability and
+its extensions]
+	<li>Steffen L. Lauritzen, "Exchangeability and de Finetti's Theorem"
+[<a href="http://www.stats.ox.ac.uk/~steffen/teaching/grad/definetti.pdf">PDF slides</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Patrizia Berti, Irene Crimaldi, Luca Pratelli, and Pietro Rigo,
+"Rate of convergence of predictive distributions for dependent data",
+<cite>Bernoulli</cite> <strong>15</strong> (2009): 1351--1367, <a href="http://arxiv.org/abs/1001.2152">arxiv:1001.2152</a>  
+[See comments under <a href="dependent-learning.html">Statistical Learning Theory with Dependent Data</a>]
+	<li>Patrizia Berti and Pietro Rigo, "A Glivenko-Cantelli theorem for
+exchangeable random variables", <cite>Statistics and Probability
+Letters</cite> <strong>32</strong> (1997): 385--391
+[See comments under <a href="dependent-learning.html">Statistical Learning Theory with Dependent Data</a>]
+	<li>Tamara Broderick, Jim Pitman, Michael I. Jordan, "Feature allocations, probability functions, and paintboxes", <a href="http://arxiv.org/abs/1301.6647">arxiv:1301.6647</a>
+	<li>Persi Diaconis and David Freedman, "Finite Exchangeable Sequences",
+<a href="http://projecteuclid.org/euclid.aop/1176994663"><cite>Annals of Probability</cite> (1980): 745--764</a>
+	<li>E. Hewitt and L. J. Savage, "Symmetric measures on Cartesian products", <cite>Transactions of the American Mathematical Society</cite> <strong>80</strong> (1955): 470--501</a>
+	<li>Matthew O. Jackson, Ehud Kalai and Rann Smorodinsky, "Bayesian Representation of Stochastic Processes Under Learning: De Finetti Revisited",
+<cite>Econometrica</cite> <strong>67</strong> (1999): 875--893 [<a href="http://www.jstor.org/stable/2999460">JSTOR</A>]
+	<li>J. F. C. Kingman, "Uses of Exchangeability",
+<a href="https://doi.org/10.1214/aop/1176995566"><cite>Annals of Probability</cite> <strong>6</strong>
+(1978): 183--197</a>
+	<li>Vladimir Pestov, "Predictive PAC learnability: a paradigm for
+learning from exchangeable input
+data", <a href="http://arxiv.org/abs/1006.1129">arxiv:1006.1129</a> 
+[See comments under <a href="dependent-learning.html">Statistical Learning Theory with Dependent Data</a>]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS and Aryeh Kontorovich, "Predictive PAC Learning and Process Decompositions", NIPS 2013, <a href="http://arxiv.org/abs/1309.4859">arxiv:1309.4859</a>
+	</ul>
+
+<ul>To read:
+	<li>Tim Austin, Dmitry Panchenko, "A hierarchical version of the de Finetti and Aldous-Hoover representations", <a href="http://arxiv.org/abs/1301.1259">arxiv:1301.1259</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/exchangeable.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/exchangeable.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

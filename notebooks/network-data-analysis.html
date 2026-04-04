@@ -1,0 +1,646 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Analysis of Network Data</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Analysis of Network Data</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 23 June 2006; substantial expansion, 7 October 2010; substantial contraction by spinning off more notebooks, 23 February 2011</i>
+
+<hr>
+
+<P>
+
+
+<P>That is, of data in the form of networks --- I don't (as such) care about
+packet flow or other aspects of computer networks...
+
+<P><em>Things I wish I knew how to
+do</em>: <a href="bootstrap.html">bootstrap</a> a network, non-parametrically.
+(The model with a fixed degree sequence is a start, but what's the equivalent
+of the block bootstraps used for time series, which preserve dependence?
+[Update, 2017: see my paper with Alden Green.])
+<a href="cross-validation.html">Cross-validation</a> on networks.  (You could
+say that link prediction is leave-one-out CV, but how about k-fold CV? [Update,
+2016: see the papers by Chen and Lei, and (especially) by Dabbs and Junker.])
+Estimate a distribution over networks by somehow smoothing an adjacency matrix.
+[Update, 2016: see Lawrence Wang's thesis.]  Compare networks to say if they came from the same distribution [Update, 2015:
+See my paper with Dena Asta].  --- These may or may not be aspects of a
+single problem.
+
+
+<P><a href="community-discovery.html">Community discovery</a> is an important
+sub-topic, and I like <a href="ergms.html">exponential family random graph
+models</a>, <a href="stochastic-block-models.html">stochastic block models</a>
+and <a href="graph-limits.html">graph limits</a> enough to give them their own
+notebooks.  Many of the entries under <a href="graphical-models.html">graphical
+models</a> are about figuring out the network of interaction between random
+variables from patterns of dependence across those variables.
+
+<P><em>Things where I don't understand why they are supposedly a big issue</em>
+(12 April 2025): Why are people so convinced we need new formalisms for
+hypergraphs, especially when the "arity" of the more-than-binary relationship
+is variable?  Just treat them as bipartite networks, we've known how to do that
+since time out of mind.  (See e.g. Newman, Strogatz and Watts 2001, not because
+they introduced the idea but because they took it as natural and obvious, which
+it <em>was</em>.)  I am sure that a lot of this recent literature creating
+formalisms for modeling and inference with hypergraphs is very ingenious, but I fundamentally do not get the point, and wish someone would explain it to me.
+
+<P>--- <a href="http://crookedtimber.org/2009/05/11/friends-dont-let-friends-publish-in-elsevier-journals/">Although
+many of the relevant papers appear in the journal <cite>Social Networks</cite>,
+published by Elsevier, a company known to also publish advertising disguised as
+peer-reviewed scientific journals (e.g., <cite>The Australasian Journal of Bone
+and Joint Medicine</cite>)</a>, I know of no <em>particular</em> reason to
+believe that their findings are actually meretricious propaganda on behalf of a
+paying client.  It would, however, be better if the community would shift to a
+journal whose publisher did not pollute the process of scientific communication
+whenever it was profitable to do so.
+
+<ul>See also:
+	<li><a href="biochem-network-evol.html">Biochemical Network Evolution</a>
+	<li><a href="complex-networks.html">Complex networks</a>
+	<li><a href="community-discovery.html">Community discovery</a>
+	<li><a href="hyperbolic-networks.html">Embedding Networks in Hyperbolic Spaces</a>
+	<li><a href="ergms.html">Exponential families of random graph models</a>
+	<li><a href="gene-expression-data.html">Gene Expression Data Analysis</a>
+	<li><a href="graph-limits.html">Graph Limits and Exchangeable Random Graphs</a>
+	<li><a href="graph-theory.html">Graph Theory</a>
+	<li><a href="graph-sampling.html">Graph Sampling Algorithms</a>
+	<li><a href="graph-spectra.html">Graph Spectra</a>
+	<li><a href="homophily-vs-influence.html">Homophily vs. influence</a>
+	<li><a href="inferring-networks.html">Inferring networks from non-network data</a>
+	<li><a href="text-networks.html">Joint modeling of texts and networks</a>
+	<li><a href="network-comparisons.html">Network comparison</a>
+	<li><a href="networks-of-political-actors.html">Political networks</a>
+	<li><a href="power-laws.html">Power laws</a> (for questions about "scale-free" networks)
+	<li><a href="projectivity.html">Projectivity in Statistical Models</a>
+	<li><a href="recovering-a-true-network-from-noisy-observations.html">Recovering Networks from Noisy Observations</a>
+	<li><a href="relational-learning.html">Relational learning</a>
+	<li><a href="social-networks.html">Social networks</a>
+	<li><a href="statistics.html">Statistics</a> in general
+	<li><a href="structured-data.html">Statistics of structured
+data</a>
+	<li><a href="stochastic-block-models.html">Stochastic Block Models</a>
+	<li><a href="network-visualization.html">Visualizing networks</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Stephen E. Fienberg, "A Brief History of Statistical Models for Network Analysis and Open Challenges", <a href="https://doi.org/10.1080/10618600.2012.738106"><cite>Journal of Computational and Graphical Statistics</cite> <strong>21</strong> (2012): 825--839</a>
+	<li>Anna Goldenberg, Alice X. Zheng, Stephen E. Fienberg, Edoardo M. Airoldi, "A survey of statistical network models", <cite>Foundations and Trends in Machine Learning</cite> <strong>2</strong> (2009): 1--117, <a href="http://arxiv.org/abs/0912.5410">arxiv:0912.5410</a>
+	<li>Abigail Z. Jacobs, Aaron Clauset, "A unified view of generative models for networks: models, methods, opportunities, and challenges", <a href="http://arxiv.org/abs/1411.4070">arxiv:1411.4070</a>
+	<li>Eric D. Kolaczyk, <cite>Statistical Analysis of Network Data:
+Methods and Models</cite> [Best available up-to-date textbook on the subject.
+<a href="../weblog/algae-2010-02.html#kolaczyk">Mini-review</a>.]
+	</ul>
+
+<ul>Recommended, close-ups (needs subdivision):
+	<li>Nesreen K. Ahmed, Jennifer Neville, Ramana Kompella, "Reconsidering the Foundations of Network Sampling" [<a href="http://www.cs.purdue.edu/homes/neville/papers/ahmed-win2010.pdf">PDF preprint</a>]
+	<li>Edo Airoldi, David M. Blei, Stephen E. Fienberg, Anna Goldenberg,
+Eric P. Xing and Alice X. Zheng (eds.), <cite>Statistical Network Analysis:
+Models, Issues, and New Directions</cite> [Disclaimer:
+contains <a href="http://arxiv.org/abs/q-bio.NC/0609008">one of my papers</a>.]
+	<li>Edoardo M. Airoldi, David M. Blei, Stephen E. Fienberg, Eric
+P. Xing, "Mixed Membership Stochastic
+Blockmodels", <a
+href="http://jmlr.csail.mit.edu/papers/v9/airoldi08a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>9</strong> (2008): 1981--2014</a>
+	<li>Sharmodeep Bhattacharyya, Peter J. Bickel, "Subsampling Bootstrap of Count Features of Networks", <a href="http://arxiv.org/abs/1312.2645">arxiv:1312.2645</a>
+	<li>Peter J. Bickel, Aiyou Chen, and Elizaveta Levina, "The method of moments and degree distributions for network models", <a href="http://projecteuclid.org/euclid.aos/1321020525"><cite>Annals
+of Statistics</cite> <strong>39</strong> (2011): 38--59</a>
+	<li>Stephen P. Borgatti, Kathleen M. Carley and David Krackhardt,
+"On the robustness of centrality measures under conditions of imperfect data",
+<a href="https://doi.org/10.1016/j.socnet.2005.05.001"><cite>Social
+Networks</cite> <strong>28</strong> (2006): 124--136</a>
+	<li>Peter J. Carrington, John Scott and Stanley Wasserman (eds.),
+<cite>Models and Methods in Social Network Analysis</cite> [Best thought of as
+a supplement to Wasserman and Faust, bringing it more up to
+date.  <a href="http://cambridge.org/0521600979">Blurb</a>]
+	<li>Kehui Chen, Jing Lei, "Network Cross-Validation for Determining the Number of Communities in Network Data", <a href="http://arxiv.org/abs/1411.1715">arxiv:1411.1715</a>
+	<li>Aaron Clauset and Cristopher Moore, "Accuracy and Scaling Phenomena
+in Internet
+Mapping", <cite>Physical Review Letters</cite> <strong>94</strong> (2005): 018701, <a href="http://arxiv.org/abs/cond-mat/0410059">cond-mat/0410059</a>
+	<li>Aaron Clauset, Cristopher Moore and M. E. J. Newman
+	  	<ul>
+		<li>"Structural Inference of Hierarchies in
+Networks", <a href="http://arxiv.org/abs/physics/0610051">physics/0610051</a>
+		<li>"Hierarchical Structure and the Prediction of Missing Links
+in Networks", <cite>Nature</cite> <strong>453</strong> (2008): 98--101,
+<a href="http://arxiv.org/abs/0811.0484">arxiv:0811.0484</a>
+		</ul>
+	<li>Eduardo Corona, Terran Lane, Curtis Storlie, Joshua Neil, "Using Laplacian Methods, RKHS Smoothing Splines and Bayesian Estimation as a framework for Regression on Graph and Graph Related Domains" [Technical report, University of New Mexico Computer Science, 2008-06, <a href="http://www.cs.unm.edu/~treport/tr/08-06/laplacian-rkhs.pdf">PDF</a>]
+	<li>Beau Dabbs and Brian Junker, "Comparison of Cross-Validation Methods for Stochastic Block Models", <a href="http://arxiv.org/abs/1605.03000">arxiv:1605.03000</a>
+	<li>Hoda Eldaridry and Jennifer Neville, "A Resampling Technique for
+Relational Data Graphs", SNA-KDD 2008
+[<a href="http://www.cs.purdue.edu/homes/neville/papers/eldardiry-neville-snakdd2008.pdf">PDF
+reprint via Prof. Neville</a>]
+	<li>Katherine Faust and John Skvoretz, "Comparing Networks Across Space
+and Time, Size and
+Species", <a href="https://doi.org/10.1111/1467-9531.00118"><cite>Sociological
+Methodology</cite> <strong>32</strong> (2002): 267--299</a> [Though see some remarks in my paper with Ale Rinaldo on ERGMs, linked below]
+	<li>Dennis M. Feehan, Matthew J. Salganik, "Generalizing the Network Scale-Up Method: A New Estimator for the Size of Hidden Populations", <a href="http://arxiv.org/abs/1404.4009">arxiv:1404.4009</a>
+	<li>Linton C. Freeman, <a href="http://bactra.org/weblog/algae-2020-09.html#freeman"><cite>The Development of Social Network Analysis: A Study in the Sociology of Science</cite></a>
+	<li>Linton C. Freeman and Douglas R. White (2003), "Using Galois
+Lattices to Represent Network Data", <cite>Sociological Methodology</cite> 23:
+127--146 [<a href="http://eclectic.ss.uci.edu/~drwhite/pw/Galois.pdf">PDF
+reprint</a>]
+	<li>Wenjie Fu, Le Song, Eric P. Xing, "A State-Space Mixed Membership Blockmodel for Dynamic Network Tomography", <a href="http://arxiv.org/abs/0901.0135">arxiv:0901.0135</a>
+	<li>Krista Gile and Mark S. Handcock, "Model-based Assessment of the
+Impact of Missing Data on Inference for Networks" [Working Paper 66, Center for
+Statistics and the Social Sciences, University of Washington
+(2006).  <a href="http://www.csss.washington.edu/Papers/wp66.pdf">PDF
+preprint</a>]
+	<li>Steven M. Goodreau, James A. Kitts and Martina Morris,
+"Birds of a Feather, Or Friend of a Friend?: Using Exponential Random Graph Models to Investigate Adolescent Social Networks", <a href="https://doi.org/10.1353/dem.0.0045"><cite>Demography</cite> <strong>46</strong> (2009): 103--125</a> [In addition to the
+substantive findings, this is a great introduction to the "exponential-family random graph model" (ERGM) approach to modeling complex networks.]
+	<li>Mark S. Handcock and Krista J. Gile, "Modeling social networks from
+sampled
+data", <a href="http://projecteuclid.org/euclid.aoas/1273584445"><cite>Annals
+of Applied Statistics</cite>
+<strong>4</strong> (2010): 5--25</a>, <a href="http://arxiv.org/abs/1010.0891">arxiv:1010.0891</a>
+	<li>Mark S. Handcock, David R. Hunter, Carter T. Butts,
+Steven M. Goodreau, and Martina Morris (eds.), "Statistical Modeling
+of Social Networks with 'statnet'", <a href="http://www.jstatsoft.org/v24">special volume (24)</a> of the <a href="http://www.jstatsoft.org/"><cite>Journal
+of Statistical Software</cite></a> (2008) [Introduction to a whole issue on
+the ERGM approach]
+	<li>J. A. Henderson and P. A. Robinson, "Geometric Effects on Complex Network Structure in the Cortex", <a href="https://doi.org/10.1103/PhysRevLett.107.018102"><cite>Physical
+Review Letters</cite> <strong>107</strong> (2011): 018102</a>
+	<li>Peter Hoff, "Modeling homophily and stochastic equivalence in symmetric relational data", <a href="http://papers.nips.cc/paper/3294-modeling-homophily-and-stochastic-equivalence-in-symmetric-relational-data">NIPS 2007</a>, <a href="http://arxiv.org/abs/0711.1146">arxiv:0711.1146</a>
+	<li><a href="http://www.stat.washington.edu/hoff/">Peter D. Hoff</a>,
+Adrian E. Raftery and Mark S. Handcock, "Latent Space Approaches to Social
+Network Analysis", <cite>Journal of the American Statistical
+Association</cite> <strong>97</strong> (2002): 1090--1098
+[<a
+href="http://www.stat.washington.edu/www/research/reports/2001/tr399.pdf">PDF
+preprint</a>]
+	<li>Jake Hofman, "Large-scale social media analysis with Hadoop"
+[<a href="http://jakehofman.com/icwsm2010/">Tutorial at ICWSM 2010</a>.  The content is not really specific to social media...]
+	<li><a href="http://www.stat.psu.edu/%7Edhunter/">David R. Hunter</a>,
+Steven M. Goodreau and <a href="http://www.stat.washington.edu/~handcock/">Mark
+S. Handcock</a>, "Goodness of Fit of Social Network Models", <cite>Journal of
+the American Statistical Association</cite> <strong>103</strong> (2008):
+248--258
+[<a href="http://www.stat.psu.edu/%7Edhunter/papers/tr0502.pdf">PDF</a>]
+	<li>Eric D. Kolaczyk and G&aacute;bor Cs&aacute;rdi, <a href="http://www.springer.com/book/978-1-4939-0982-7"><cite>Statistical Analysis of Network Data with R</cite></a>
+	<li>Eric D. Kolaczyk and Pavel N. Krivitsky, "On the question of effective sample size in network modeling", <a href="http://arxiv.org/abs/1112.0840">arxiv:1112.0840</a>
+	<li>Gueorgi Kossinets, "Effects of Missing Data in Social Networks",
+<cite>Social Networks</cite> <strong>28</strong> (2006):
+247--268, <a href="http://arxiv.org/abs/cond-mat/0306335">arxiv:cond-mat/0306335</a>
+	<li>Sang Hoon Lee, Pan-Jun Kim, and Hawoong Jeong, "Statistical
+properties of sampled
+networks", <a href="http://arxiv.org/abs/cond-mat/0505232">cond-mat/0505232</a>
+	<li>Youjin Lee, Elizabeth L. Ogburn, "Testing for Network and Spatial Autocorrelation", <a href="http://arxiv.org/abs/1710.03296">arxiv:1710.03296</a>
+	<li>James Robert Lloyd, Peter Orbanz, Zoubin Ghahramani and Daniel M. Roy, "Random function priors for exchangeable arrays with applications to graphs and relational data", <a href="http://books.nips.cc/papers/files/nips25/NIPS2012_0487.pdf">NIPS 2012</a>
+	<li>Mahendra Mariadassou, St&eacute;phane Robin, Corinne Vacher, "Uncovering latent structure in valued graphs: A variational approach", <cite>Annals
+of Applied Statistics</cite> <strong>4</strong> (2010): 715--742, <a href="http://arxiv.org/abs/1011.1813">arxiv:1011.1813</a>
+	<li>Manul Middendorf, Etay Ziv and Chris Wiggins, "Inferring Network
+Mechanisms: The <em>Drosophila melanogaster</em> Protein Interaction
+Network", <a href="http://arxiv.org/abs/q-bio.QM/0408010">q-bio.QM/0408010</a>
+[<a href="learning-inference-induction.html">Machine learning</a> meets complex
+networks: specifically, learning decision trees to accurately classify networks
+by the process which grew them.  Neat.]
+	<li>Sebastian Moreno, Sergey Kirshner, Jennifer Neville, S.V.N. Vishwanathan, "Tied Kronecker Product Graph Models to Capture Variance in Network Populations" [<a href="http://www.cs.purdue.edu/homes/neville/papers/moreno-allerton2010.pdf">PDF reprint</a>]
+	<li>M. E. J. Newman, "Analysis of weighted networks",
+<a href="https://doi.org/10.1103/PhysRevE.70.056131"><cite>Physical Review
+E</cite> <strong>70</strong> (2004): 056131</a>, <a href="http://arxiv.org/abs/cond-mat/0407503">arxiv:cond-mat/0407503</a>
+	<li>M. E. J. Newman, Steven H. Strogatz and Duncan J. Watts,
+"Random graphs with arbitrary degree distributions and their applications",
+<cite>Physical Review E</cite> <strong>64</strong> (2001): 026118,
+<a href="http://arxiv.org/abs/cond-mat/0007235">cond-mat/0007235</a>
+[Though they don't quite put it this way, these methods are very naturally
+employed to generate surrogate network data, which keeps the degree distribution
+of the original but is otherwise randomized.]
+	<li>Benjamin P. Olding, Patrick J. Wolfe, "Inference for graphs and networks: Extending classical tools to modern data", <a href="http://arxiv.org/abs/0906.4980">arxiv:0906.4980</a>
+	<li>Art B. Owen and Dean G. Eckles, "Bootstrapping data arrays of
+arbitrary order", <cite>Annals of Applied Statistics</cite> <strong>6</strong>
+(2012): 895--927, <a href="http://arxiv.org/abs/1106.2125">arxiv:1106.2125</a>
+	<li>Henry Pao, Glen A. Coppersmith and Carey E. Priebe, "Statistical
+Inference on Random Graphs: Comparative Power Analysis",
+<a href="htttp://dx.doi.org/10.1198/jcgs.2010.09004"><cite>Journal of Computational and Graphical Statistics</cite> <strong>20</strong>
+(2011): 395--416</a>
+	<li>Patrick O. Perry, Patrick J. Wolfe, "Null models for network data", <a href="http://arxiv.org/abs/1201.5871">arxiv:1201.5871</a>
+	<li>Gail E. Potter and Niel Hens, "A penalized likelihood approach to estimate within-household contact networks from egocentric data", <a href="https://doi.org/10.1111/rssc.12011"><cite>Journal of the Royal Statistical Society</cite> C <strong>62</strong> (2013): 629--648</a>
+	<li>J&ouml;rg Reichardt and Douglas R. White, "Role models for complex
+networks", <a href="http://arxiv.org/abs/0708.0958">arxiv:0708.0958</a>
+	<li>Martin Rosvall and Carl T. Bergstrom, "Mapping Change in Large
+Networks", <a href="https://doi.org/10.1371/journal.pone.0008694"><cite>PLoS
+One</cite> <strong>5</strong> (2010): e8694</a>
+	<li>Camille Roth, "Measuring Generalized Preferential Attachment in
+Dynamic Social Networks", <a
+href="http://arxiv.org/abs/nlin.AO/0507021">nlin.AO/0507021</a> [Applies
+more generally than to social networks]
+	<li>Purnamrita Sarkar and Andrew W. Moore, "Dynamic Social Network
+Analysis using Latent Space Models", forthcoming in <cite>Advances in Neural
+Information Processing Systems 18 (NIPS 2005)</cite>
+[<a href="http://www.autonlab.org/autonweb/papers/y2005/15970.html">Abstract,
+link to PDF</a>]
+	<li>Grant Schoenebeck, "Potential Networks, Contagious Communities, and Understanding Social Network Structure", WWW 2013, <a href="http://arxiv.org/abs/1304.1845">arxiv:1304.1845</a>
+	<li>Jesse Shore and Benjamin Lubin, "Spectral goodness of fit
+for network
+models", <a href="https://doi.org/10.1016/j.socnet.2015.04.004"><cite>Social
+Networks</cite> <strong>43</strong> (2015): 16–-27</a>, <a href="http://arxiv.org/abs/1407.7247">arxiv:1407.7247</a>
+	<li>Laura M. Smith, Kristina Lerman, Cristina Garcia-Cardona, Allon G. Percus, Rumi Ghosh, "Spectral Clustering with Epidemic Diffusion", <a href="http://arxiv.org/abs/1303.2663">arxiv:1303.2663</a>
+	<li>Michael P. H. Stumpf and Carsten Wiuf, "Sampling properties of
+random graphs: the degree
+distribution", <a href="https://doi.org/10.1103/PhysRevE.72.036118"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 036118</a>, <a
+href="http://arxiv.org/abs/cond-math/0507345">cond-math/0507345</a>
+	<li>Michael P. H. Stumpf, Carsten Wiuf and Robert M. May, "Subnets of
+scale-free networks are not scale-free: Sampling properties of networks", <a
+href="https://doi.org/10.1073/pnas.0501179102"><cite>PNAS</cite> <strong>102</strong>
+(2005): 4221--4224</a>
+	<li>Daniel L. Sussman, Minh Tang, Carey E. Priebe, "Universally Consistent Latent Position Estimation and Vertex Classification for Random Dot Product Graphs", <a href="http://arxiv.org/abs/1207.6745">arxiv:1207.6745</a>
+	<li>Andrew C. Thomas, "Censoring Out-Degree Compromises Inferences of Social Network Contagion and Autocorrelation", <a href="http://arxiv.org/abs/1008.1636">arxiv:1008.1636</a>
+	<li>Andrew C. Thomas and Joseph K. Blitzstein, "Valued Ties Tell Fewer Lies: Why Not To Dichotomize Network Edges With Thresholds", <a href="http://arxiv.org/abs/1101.0788">arxiv:1101.0788</a>
+	<li>Yu-Xiang Wang, James Sharpnack, Alex Smola, Ryan J. Tibshirani, "Trend Filtering on Graphs", <a href="http://arxiv.org/abs/1410.7690">arxiv:1410.7690</a>
+	<li>S. Wasserman and K. Faust, <cite>Social Network Analysis</cite>
+[This was, for a long time, the Bible of the field.  Like the Bible, it is not
+without value, especially if approached as a historical document, but at the
+same time, much of it is over-detailed, boring, and filled with prescriptions
+that no longer make much sense.]
+	<li>Carsten Wiuf, Markus Brameier, Oskar Hagberg and Michael P. H.
+Stumpf, "A likelihood approach to analysis of network
+data", <a href="https://doi.org/10.1073/pnas.0600061103"><cite>Proceedings of
+the National Academy of Sciences</cite> (USA) <strong>103</strong> (2006):
+7566--7570</a>  [<a href="../weblog/466.html">My comments</a>.  Shorter: A nice
+piece of work, though limited to "duplication attachment"
+models, a limitation which is not really made clear by the abstract.]
+	<li>Douglas R. White and Vincent Duquenne, eds. (1996), special issue
+on "Social Network and Discrete Structure Analysis", <cite>Social
+Networks</cite> 18: 169--318
+	<li>Rongjing Xiang and Jennifer Neville, "Relational Learning with One Network: An Asymptotic Analysis", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/xiang11a.html">AI Stats 2011</a> [<a href="http://www.cs.purdue.edu/homes/neville/papers/xiang-neville-aistat2011.pdf">PDF reprint</a>]
+	<li>Yang Yang, Ira M. Longini Jr, M. Elizabeth Halloran, "A resampling-based test to detect person-to-person transmission of infectious disease",
+<cite>Annals of Applied Statistics</cite> <strong>1</strong> (2007):
+211--228, <a href="http://arxiv.org/abs/0709.0406">arxiv:0709.0406</a> [Though
+the null they are comparing it to is one of IID disease onset times, which is,
+I think, only appropriate when there is no assortative mixing in the social
+network for traits which influence onset times for a non-contagious disease.]
+	<li>Yaonan Zhang, Eric D. Kolaczyk and Bruce D. Spencer, "Estimating
+Network Degree Distributions Under Sampling: An Inverse Problem, with
+Applications to Monitoring Social Media
+Networks", <a href="https://doi.org/10.1214/14-AOAS800"><cite>Annals of
+Applied Statistics</cite> <strong>9</strong> (2015):
+166--199</a>, <a href="http://arxiv.org/abs/1305.4977">arxiv:1305.4977</a>
+	<li>Yaojia Zhu, Xiaoran Yan, Lise Getoor, Cristopher Moore,
+"Scalable Text and Link Analysis with Mixed-Topic Link Models", <a href="http://arxiv.org/abs/1303.7264">arxiv:1303.7264</a>
+	</ul>
+
+<ul>Sort-of recommended:
+	<li>Sen Pei and Hern&aacute;n A. Makse, "Spreading dynamics in complex networks", <a href="https://doi.org/10.1088/1742-5468/2013/12/P12002"><cite>Journal of Statistical Mechanics: Theory and Experiment</cite> (2013): P12002</a> [Only half-recommended because, despite the title and abstract, the way they define "influence" is just the number of nodes reachable from a given node.  (They're using a directed graph [LiveJournal] so that's not just the size of the connected component the node is in.)  No actual spreading dynamics are analyzed.  (To be really precise, they define an edge between blogs 1 and 2 iff blog 1 has cited a specific post of blog 2 at least once.  A chain of such links does <em>not</em> necessarily indicate information spreading.)  It's interesting to see how this correlates with different centrality measures, but it's not quite what was promised.]
+	</ul>
+
+
+<ul>Pride compels me to recommend:
+	<li>Dena Marie Asta, <cite>Geometric Approaches to Inference: Non-Euclidean Data and Networks</cite> [Ph.D. thesis, CMU Departments of Statistics and of Engineering & Public Policy, 2015]
+	<li>Justin Gross, <cite>Cues and Heuristics on Capitol Hill: Relational Decision-Making in the United States Senate</cite> [Ph.D. thesis, CMU Department of Statistics, 2010]
+	<li>Neil A. Spencer, <a href="https://www.ml.cmu.edu/research/joint_phd_dissertations/thesis-spencer-neil.pdf"><cite>Networks, Point Processes, and Networks of Point Processes</cite></a> [Ph.D. thesis, CMU Departments of STatistics and of Machine Learning, 2020]
+	<li>Lawrence Wang, <a href="https://www.dropbox.com/s/czp4r8g3s89s3c8/lw_thesis.pdf?dl=0"><cite>Network Comparisons using Sample Splitting</cite></a> [Ph.D. thesis, CMU Department of Statistics, 2016]
+	</ul>
+
+
+<ul>Modesty forbids me to recommend:
+	<li>Dena Asta and CRS, "Geometric Network Comparison", UAI 2015, <a href="http://arxiv.org/abs/1411.1350">arxiv:1411.1350</a>
+	<li>Alden Green and CRS, "Bootstrapping Exchangeable Random Graphs",
+<a href="https://doi.org/10.1214/21-EJS1896"><cite>Electronic Journal of Statistics</cite> <strong>16</strong> (2022): 1058--1095</a>, <a href="https://arxiv.org/abs/1711.00813">arxiv:1711.00813</a>
+	<li>Justin H. Gross, Justin H. Kirkland and CRS, "Cosponsorship in the U.S. Senate: A Multilevel Two-Mode Approach to Detecting Subtle Social Predictors of Legislative Support" [Unpublished MS.; <a href="http://www.latinodecisions.com/files/4013/3840/2978/Gross-Kirkland-Shalizi_Multilevel-Cosponsorship_PolAnlys-submission.pdf">PDF preprint</a> via Prof. Gross]
+	<li>Edward McFowland III and CRS, 
+"Estimating Causal Peer Influence in Homophilous Social Networks by Inferring Latent Locations", <a href="https://doi.org/10.1080/01621459.2021.1953506"><cite>Journal of the American Statistical Association</cite> <strong>118</strong> (2023): 707--718</a>, <a href="http://arxiv.org/abs/1607.06565">arxiv:1607.06565</a>
+	<li> Neil A. Spencer and CRS, "Projective Sparse, and Learnable Latent Space Network Models", <a href="https://doi.org/10.1214/23-AOS2340"><cite>Annals of Statistics</cite> <strong>51</strong> (2023): 2506--2525</a>, <a href="http://arxiv.org/abs/1709.09702">arxiv:1709.09702</a>
+	<li>CRS, <a href="http://stat.cmu.edu/~cshalizi/networks/16-1/">36-720, Statistical Network Models</a>, fall 2016 [Course notes]
+	<li>CRS and Dena Asta, "Consistency of Maximum Likelihood for Continuous-Space Network Models I", <a href="https://doi.org/10.1214/23-EJS2169"><cite>Electronic Journal of Statistics</cite> <strong>18</strong> (2024): 335--354</a>, 
+<a href="http://arxiv.org/abs/1711.02123">arxiv:1711.02123</a>
+	<li>CRS and <a href="http://www.stat.cmu.edu/~arinaldo/">Alessandro
+Rinaldo</a>, "Consistency under Sampling of Exponential Random Graph
+Models", <a href="https://doi.org/10.1214/12-AOS1044"><cite>Annals of
+Statistics</cite> <strong>41</strong> (2013): 508--535</a>, <a href="http://arxiv.org/abs/1111.3054">arxiv:1111.3054</a>
+[<a href="../weblog/837.html">More</a>]
+	<li>CRS and Andrew C. Thomas, "Homophily and Contagion Are Generically
+Confounded in Observational Social Network
+Studies", <a href="https://doi.org/10.1177/0049124111404820"><cite>Sociological Methods and Research</cite> <strong>40</strong> (2011): 211--239</a>, <a href="http://arxiv.org/abs/1004.4704">arxiv:1004.4704</a> [<a href="../weblog/656.html">More</a>]
+	<li>Neil Spencer and CRS, "Projective, Sparse, and Learnable Latent Position Network Models", <a href="https:.//doi.org/10.1214/23-AOS2340"><cite>Annals of Statistics</cite> <strong>51</strong> (2023): 2506--2525</a>, <a href="http://arxiv.org/abs/1709.09702">arxiv:1709.09702</a>
+	<li>Christopher N. Warren, Daniel Shore, Jessica Otis, Lawrence Wang, Mike
+Finegold and CRS, "Six Degrees of Francis Bacon: A Statistical Method for
+Reconstructing Large Historical Social
+Networks", <a href="http://www.digitalhumanities.org/dhq/vol/10/3/000244/000244.html"><cite>Digital
+Humanities Quarterly</cite> <strong>10:3</strong> (2016)</a>
+	<li>Xiaoran Yan, Jacob E. Jensen, Florent Krzakala, Cristopher Moore, CRS, Lenka Zdeborova, Pan Zhang and Yaojia Zhu, "Model Selection for Degree-corrected Block Models", <a href="http://arxiv.org/abs/1207.3994">arxiv:1207.3994</a>
+	</ul>
+
+<ul>To read (in need of sub-division):
+	<li>Alexandre H. Abdo and A. P. S. de Moura, "Clustering as a measure
+of the local topology of
+networks", <a href="http://arxiv.org/abs/physics/0605235">physics/0605235</a>
+	<li>Aaron B. Adcock, Blair D. Sullivan, Michael W. Mahoney, "Tree decompositions and social graphs", <a href="http://arxiv.org/abs/1411.1546">arxiv:1411.1546</a>
+	<li>Nesreen K. Ahmed, Jennifer Neville, Ramana Kompella, "Network Sampling: From Static to Streaming Graphs", <a href="http://arxiv.org/abs/1211.3412">arxiv:1211.3412</a>
+	<li>Elizabeth S. Allman, Catherine Matias, John A. Rhodes, "Parameter identifiability in a class of random graph mixture models", <a href="http://arxiv.org/abs/1006.0826">arxiv:1006.0826</a>
+	<li>Gerrit Ansmann and Klaus Lehnertz, "Constrained randomization of weighted networks", <a href="https://doi.org/10.1103/PhysRevE.84.026103"><cite>Physical Review E</cite>
+<strong>84</strong> (2011): 026103</a>
+	<li>Peter M. Aronow, Forrest W. Crawford, "Nonparametric Identification for Respondent-Driven Sampling", <a href="http://arxiv.org/abs/1504.03574">arxiv:1504.03574</a>
+	<li>Tomaso Aste, Ruggero Gramatica, T. Di Matteo, "Exploring complex networks via topological embedding on surfaces", <a href="http://arxiv.org/abs/1107.3456">arxiv:1107.3456</a>
+	<li>James Atwood, Don Towsley, Krista Gile, David Jensen, "Learning to Generate Networks", <a href="http://arxiv.org/abs/1405.5868">arxiv:1405.5868</a>
+	<li>James Bagrow and Yong-Yeol Ahn, <a href="https://doi.org/10.1017/9781009212601"><cite>Working with Network Data: A Data Science Perspective</cite></a>
+	<li>Pierre Baldi et al., <cite>Modeling the Internet and the Web:
+Probabilistic Methods and Algorithms</cite>
+	<li>Anirban Banerjee, "Structural distance and evolutionary relationship of networks", <a href="http://arxiv.org/abs/0807.3185">arxiv:0807.3185</a>
+	<li>Kim Baskerville and Maya Paczuski, "Subgraph ensembles and motif
+discovery using an alternative heuristic for graph
+isomorphism", <a
+href="https://doi.org/10.1103/PhysRevE.74.051903"><cite>Physical Review
+E</cite> <strong>74</strong> (2006): 051903</a>
+	<li>Christian Bauckhage, Kristian Kersting and Fabian Hadiji,
+"Parameterizing the Distance Distribution of Undirected Networks", <a href="http://auai.org/uai2015/proceedings/papers/62.pdf">UAI 2015</a>
+	<li>Yakir Berchenko, Jonathan Rosenblatt, Simon D. W. Frost, "Modeling and Analysing Respondent Driven Sampling as a Counting Process", <a href="http://arxiv.org/abs/1304.3505">arxiv:1304.3505</a>
+	<li>Etienne Birmele
+		<ul>
+		<li>"Detection of network motifs by local concentration", <a href="http://arxiv.org/abs/0904.0365">arxiv:0904.0365</a>
+		<li>"Detecting local network
+motifs", <a href="https://doi.org/10.1214/12-EJS698"><cite>Electronic Journal
+of Statistics</cite> <strong>6</strong> (2012): 908--933</a>
+		</ul>
+	<li>Hendrik Blockeel, Robert Brijder, "Non-Confluent NLC Graph Grammar Inference by Compressing Disjoint Subgraphs", <a href="http://arxiv.org/abs/0901.4876">arxiv:0901.4876</a>
+	<li>Cristiano Bocci, Luca Chiantini, Fabio Rapallo, "Max-plus objects to study the complexity of graphs", <a href="http://arxiv.org/abs/1111.1352">arxiv:1111.1352</a>
+	<li>Barbara Brune, Jonathan Flossdorf, Carsten Jentsch, "Goodness of fit testing based on graph functionals for homogenous Erdos Renyi graphs", <a href="http://arxiv.org/abs/2305.10380">arxiv:2305.10380</a>
+	<li>Andrea Capocci, G. Caldarelli and P. De Los Rios, "Quantitative
+description and modeling of real networks,"
+<a href="http://arxiv.org/abs/cond-mat/0206336">cond-mat/0206336</a>
+	<li>Arnaud Casteigts, Paola Flocchini, Walter Quattrociocchi, Nicola Santoro, "Time-Varying Graphs and Dynamic Networks", <a href="http://arxiv.org/abs/1012.0009">arxiv:1012.0009</a>
+	<li>Yoon-Sik Cho, Aram Galstyan, Jeff Brantingham, George Tita, "Latent Point Process Models for Spatial-Temporal Networks", <a href="http://arxiv.org/abs/1302.2671">arxiv:1302.2671</a>
+	<li>Federica Cerina, Vincenzo De Leo, Marc Barthelemy, Alessandro Chessa, "Spatial correlations in attribute communities", <a href="http://arxiv.org/abs/1112.3308">arxiv:1112.3308</a>
+	<li>Ines Chami, Sami Abu-El-Haija, Bryan Perozzi, Christopher R&eacute;, Kevin Murphy, "Machine Learning on Graphs: A Model and Comprehensive Taxonomy",
+<a href="https://jmlr.org/papers/v23/20-852.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 89</a>
+	<li>Arun G. Chandrasekhar, Matthew O. Jackson, "A Network Formation Model Based on Subgraphs", <a href="http://arxiv.org/abs/1611.07658">arxiv:1611.07658</a>
+	<li>Krzysztof Choromanski, "Taming graph kernels with random features", <a href="http://arxiv.org/abs/2305.00156">arxiv:2305.00156</a>
+	<li>Munmun De Choudhury, Winter A. Mason, Jake M. Hofman and Duncan
+J. Watts, "Inferring Relevant Social Networks from Interpersonal Communication",
+<a href="https://doi.org/10.1145/1772690.1772722">WWW 2010, pp. 301--310</a>
+[On the importance of picking the right threshold to define a binary network tie]
+	<li>Vittoria Colizza, Alessandro Flammini, M. Angeles Serrano,
+Alessandro Vespignani, "Detecting rich-club ordering in complex
+network", <a href="http://arxiv.org/abs/physics/0602134">physics/0602134</a>
+	<li>Forrest W. Crawford, "The graphical structure of respondent-driven sampling", <a href="http://arxiv.org/abs/1406.0721">arxiv:1406.0721</a>
+	<li>Forrest W. Crawford, Jiacheng Wu, Robert Heimer, "Hidden population size estimation from respondent-driven sampling: a network approach", <a href="http://arxiv.org/abs/1504.08349">arxiv:1504.08349</a>
+	<li>Mihai Cucuringu, Vincent D. Blondel and Paul Van Dooren, "Extracting spatial information from networks with low-order eigenvectors",
+<a href="https://doi.org/10.1103/PhysRevE.87.032803"><cite>Physical Review E</cite> <strong>87</strong> (2013): 032803</a>
+	<li>Luciano da F. Costa, Francisco A. Rodrigues, Gonzalo Travieso and
+P. R. Villas Boas, "Characterization of complex networks: A survey of
+measurements", <a
+href="http://arxiv.org/abs/cond-mat/0505185">cond-mat/0505185</a>
+	<li>Leon Danon, Ashley P. Ford, Thomas House, Chris P. Jewell, Matt J. Keeling, Gareth O. Roberts, Joshua V. Ross, Matthew C. Vernon, "Networks and the Epidemiology of Infectious Disease", <a href="http://arxiv.org/abs/1011.5950">arxiv:1011.5950</a>
+	<li>Xiaowen Dong, Pascal Frossard, Pierre Vandergheynst, Nikolai Nefedov, "Clustering on Multi-Layer Graphs via Subspace Analysis on Grassmann Manifolds", <a href="http://arxiv.org/abs/1303.2221">arxiv:1303.2221</a>
+	<li>Anton Dries, Siegfried Nijssen, "Mining Patterns in Networks using Homomorphism", <a href="http://arxiv.org/abs/1110.3225">arxiv:1110.3225</a>
+	<li>Daniel M. Dunlavy, Tamara G. Kolda, Evrim Acar, "Temporal Link Prediction using Matrix and Tensor Factorizations", <a href="http://arxiv.org/abs/1005.4006">arxiv:1005.4006</a>
+	<li>Thibault Espinasse, Jean-Michel Loubes, "A Kriging procedure for processes indexed by graphs", <a href="http://arxiv.org/abs/1406.6592">arxiv:1406.6592</a>
+	<li>Ernesto Estrada, "Quantifying network heterogeneity", <a href="https://doi.org/10.1103/PhysRevE.82.066102"><cite>Physical
+Review E</cite> <strong>82</strong> (2010): 066102</a>
+	<li>Jacob G. Foster, David V. Foster, Peter Grassberger and Maya
+Paczuski, "Link likelihoods in random networks with fixed and partially fixed
+degree
+sequence", <a href="http://arxiv.org/abs/cond-mat/0610446">cond-mat/0610446</a>
+	<li>Francois Fouss, Marco Saerens and Masashi Shimbo, <a href="http://cambridge.org/9781107125773"><cite>Algorithms and Models for Network Data and Link Analysis</cite></a>
+	<li>Kevin Fran&ccedil;oisse, Ilkka Kivim&auml;ki, Amin Mantrach, Fabrice Rossi, Marco Saerens, "A bag-of-paths framework for network data analysis", <a href="http://arxiv.org/abs/1302.6766">arxiv:1302.6766</a>
+	<li>Birgitte Freiesleben de Blasio, Taral Guldahl Seierstad, Odd O. Aalen, "Frailty effects in networks: comparison and identification of individual heterogeneity versus preferential attachment in evolving networks", <a href="https://doi.org/10.1111/j.1467-9876.2010.00746.x"><cite>Journal of
+the Royal Statistical Society</cite> C forthcoming (2011)</a>
+	<li>Anna Gallo, Diego Garlaschelli, Renaud Lambiotte, Fabio Saracco, Tiziano Squartini, "Strong, weak or no balance? Testing structural hypotheses in real heterogeneous networks", <a href="http://arxiv.org/abs/2303.07023">arxiv:2303.07023</a>
+	<li>Rumi Ghosh and Kristina Lerman, "Parameterized centrality metric for network analysis", <a href="https://doi.org/10.1103/PhysRevE.83.066118"><cite>Physical Review E</cite> <strong>83</strong> (2011): 066118</a>
+	<li>Gourab Ghoshal, Vinko Zlatic, Guido Caldarelli, M. E. J. Newman, "Random hypergraphs and their applications", <cite>Physical Review E</cite>
+<strong>79</strong> (2009): 066118, <a href="http://arxiv.org/abs/0903.0419">arxiv:0903.0419</a>
+	<li>Krista J. Gile, Lisa G. Johnston, Matthew J. Salganik, "Diagnostics for Respondent-driven Sampling", <a href="http://arxiv.org/abs/1209.6254">arxiv:1209.6254</a>
+	<li>Reid Ginoza and Andrew Mugler, "Network motifs come in sets: Correlations in the randomization process", <a href="https://doi.org/10.1103/PhysRevE.82.011921"><cite>Physical Review E</cite> <strong>82</strong> (2010): 011921</a>
+	<li>Benjamin Golub and Matthew O. Jackson, "Using selection bias to explain the observed structure of Internet diffusions", <a href="https://doi.org/10.1073/pnas.1000814107"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>107</strong> (2010): 10833--10836</a>
+	<li>Neil Zhenqiang Gong, Ameet Talwalkar, Lester Mackey, Ling Huang, Eui Chul Richard Shin, Emil Stefanov, Elaine (Runting) Shi, Dawn Song, "Predicting Links and Inferring Attributes using a Social-Attribute Network (SAN)", <a href="http://arxiv.org/abs/1112.3265">arxiv:1112.3265</a>
+	<li>Neil Zhenqiang Gong, Wenchang Xu, Ling Huang, Prateek Mittal, Emil Stefanov, Vyas Sekar, Dawn Song, "Evolution of Social-Attribute Networks: Measurements, Modeling, and Implications using Google+", <a href="http://arxiv.org/abs/1209.0835">arxiv:1209.0835</a>
+	<li>Palash Goyal, Emilio Ferrara, "Graph Embedding Techniques, Applications, and Performance: A Survey", <a href="0.1016/j.knosys.2018.03.022"><cite>Knowledge Based Systems</cite> <strong>151</strong> (2018): 78--94</a>, <a href="http://arxiv.org/abs/1705.02801">arxiv:1705.02801</a>
+	<li>Daniel Grady, Christian Thiemann, Dirk Brockmann, "Parameter-free identification of salient features in complex networks", <a href="http://arxiv.org/abs/1110.3864">arxiv:1110.3864</a>
+	<li>Roger Guimera and Marta Sales-Pardo, "Missing and spurious
+interactions and the reconstruction of complex networks", <a href="https://doi.org/10.1073/pnas.0908366106"><cite>Proceedings of the National Academy of
+Sciences</cite> (USA) <strong>106</strong> (2009): 22073--22078</a>
+	<li>Eric C. Hall, Rebecca M. Willett, "Tracking Dynamic Point Processes on Networks", <cite>IEEE Transactions on Information Theory</cite> <strong>62</strong> (2016), <a href="http://arxiv.org/abs/1409.0031">arxiv:1409.0031</a>
+	<li>Mark S. Handcock, Krista J. Gile, "On the Concept of Snowball Sampling", <a href="http://arxiv.org/abs/1108.0301">arxiv:1108.0301</a>
+	<li>Robert A. Hanneman and Mark Riddle, <cite>Introduction to Social
+Network Methods</cite>
+[<a href="http://faculty.ucr.edu/~hanneman/nettext/">Online textbook</a>, looks
+decent.]
+	<li>Zhibing He, Yunpeng Zhao, PEter Bickel, Charles Weko, Dan Cheng and Jirui Wang, "Network Inference Using the Hub Model and Variants", <a href="https://doi.org/10.1080/01621459.2023.2183133"><cite>Journal of the American Statistical Association</cite> forthcoming (2023)</a>
+	<li>Nicholas A. Heard, David J. Weston, Kiriaki Platanioti, David J. Hand, "Bayesian anomaly detection methods for social networks", <cite>Annals
+of Applied Statistics</cite> <strong>4</strong> (2010): 645--662, <a href="http://arxiv.org/abs/1011.1788">arxiv:1011.1788</a>
+	<li>Petter Holme, "Local symmetries in complex networks", <a
+href="http://arxiv.org/abs/cond-mat/0608695">cond-mat/0608695</a>
+	<li>Petter Holme, Jari Saram&auml;ki, "Temporal Networks", <a href="http://arxiv.org/abs/1108.1780">arxiv:1108.1780</a>
+	<li>Rui Jiang, Zhidong Tu, Ting Chen and Fengzhu Sun, "Network motif identification in stochastic networks", <a href="https://doi.org/10.1073/pnas.0507841103"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>103</strong> (2006): 9404--9409</a>
+	<li>Natallia Katenka and Eric D. Kolaczyk, "Inference and characterization of multi-attribute networks with application to computational biology", <a href="https://doi.org/10.1214/12-AOAS550"><cite>Annals of Applied Statistics</cite> <strong>6</strong> (2012): 1068--1094</a>
+	<li>Eric D. Kolaczyk, David B. Chua, Marc Barthelemy, "Co-Betweenness:
+A Pairwise Notion of
+Centrality", <a href="http://arxiv.org/abs/0709.3420">arxiv:0709.3420</a>
+	<li>Gueorgi Kossinets and Duncan J. Watts
+		<ul>
+		<li>"Empirical Analysis of an
+Evolving Social Network", <a
+href="https://doi.org/10.1126/science.1116869"><cite>Science</cite> <strong>311</strong>
+(2006): 88--90</a>
+		<li>"Recovery and analysis of social networks from
+discrete interactions" [<a href="http://cdg.columbia.edu/uploads/papers/kossinets2006_recovery.pdf">PDF preprint</a>]
+		</ul>
+	<li>Vassilis Kostakos, Eamonn O'Neill, Alan Penn, "Brief encounter
+networks", <a href="http://arxiv.org/abs/0709.0223">0709.0223</a> [Networks
+defined by brief transactions, rather than persistent ties.]
+	<li>Arne Kovac, Andrew D.A.C. Smith, "Regression on a Graph", <a href="https://doi.org/10.1198/jcgs.2011.09203"><cite>Journal of Computational and Graphical Statistics</cite> <strong>20</strong> (2011): 432--447</a>, <a href="http://arxiv.org/abs/0911.1928">arxiv:0911.1928</a>
+	<li>Jerome Kunegis, Ernesto W. De Luca, Sahin Albayrak, "The Link Prediction Problem in Bipartite Networks", <a href="http://arxiv.org/abs/1006.5367">arxiv:1006.5367</a>
+	<li>Aapo Kyrola, Guy Bleloch and Carlos Guestrin, "GraphChi:
+Large-Scale Graph Computation on Just a PC" [<a href="http://select.cs.cmu.edu/publications/paperdir/osdi2012-kyrola-blelloch-guestrin.pdf"></a>]
+	<li>Jennifer M. Larson, <a href="https://doi.org/10.1017/9781009484206"><cite>Designing Empirical Social Networks Research</cite></a>
+	<li>Matthieu Latapy and Clemence Magnien, "Measuring Fundamental
+Properties of Real-World Complex Networks", <a
+href="http://arxiv.org/abs/cs.NI/0609115">cs.NI/0609115</a> [How
+asymptotic are we?]
+	<li>Claire Lemercier, "Formal network methods in history: why and how?",
+<a href="https://hal.archives-ouvertes.fr/halshs-00521527/">halshs-00521527</a>
+	<li>Jure Leskovec, Deepayan Chakrabarti, Jon Kleinberg, Christos Faloutsos, Zoubin Ghahramani, "Kronecker Graphs: An Approach to Modeling Networks", <a href="http://arxiv.org/abs/0812.4905">arxiv:0812.4905</a>
+	<li>Hairong Liu, Longin Jan Latecki, Shuicheng Yan, "Revealing Cluster Structure of Graph by Path Following Replicator Dynamic", <a href="http://arxiv.org/abs/1303.2643">arxiv:1303.2643</a>
+	<li>Han Liu, Xi Chen, John Lafferty and Larry Wasserman, "Graph-Valued
+Regression", NIPS 23 (2010) [<a href="http://books.nips.cc/papers/files/nips23/NIPS2010_0455.pdf">PDF</a>], <a href="http://arxiv.org/abs/1006.3972">arxiv:1006.3972</a>
+	<li>Linyuan Lu, Tao Zhou, "Link Prediction in Complex Networks: A Survey", <a href="http://arxiv.org/abs/1010.0725">arxiv:1010.0725</a>
+	<li>Robert Lunde, "On the Validity of Conformal Prediction for Network Data Under Non-Uniform Sampling", <a href="http://arxiv.org/abs/2306.07252">arxiv:2306.07252</a>
+	<li>Robert Lunde, Elizaveta Levina, Ji Zhu, "Conformal Prediction for Network-Assisted Regression", <a href="http://arxiv.org/abs/2302.10095">arxiv:2302.10095</a>
+	<li>David Lusseau, Hal Whitehead, Shane Gero, "Incorporating uncertainty into the study of animal social networks", <a href="http://arxiv.org/abs/0903.1519">arxiv:0903.1519</a> [From a quick look, nothing in this depends on
+<em>animals</em>]
+	<li>Sofus A. Macskassy, Foster Provost, "Classification in Networked Data: A Toolkit and a Univariate Case Study", <a href="http://jmlr.csail.mit.edu/papers/v8/macskassy07a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>8</strong> (2007): 935--983</a>
+	<li>Yoshiharu Maeno, Yukio Ohsawa, "Node discovery problem for a social
+network", <a href="http://arxiv.org/abs/0710.4975">arxiv:0710.4975</a>
+	<li>Michael W. Mahoney, Lorenzo Orecchia, Nisheeth K. Vishnoi, "A Local Spectral Method for Graphs: With Applications to Improving Graph Partitions and Exploring Data Graphs Locally", <a href="http://www.jmlr.org/papers/v13/mahoney12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 2339--2365</a>, <a href="http://arxiv.org/abs/0912.0681">arxiv:0912.0681</a>
+	<li>Arun S. Maiya, Tanya Y. Berger-Wolf, "Benefits of Bias: Towards Better Characterization of Network Sampling", <a href="http://arxiv.org/abs/1109.3911">arxiv:1109.3911</a>
+	<li>Catherine Matias and St&eacute;phane Robin, "Modeling heterogeneity in random graphs: a selective review", <a href="http://arxiv.org/abs/1402.4296">arxiv:1402.4296</a>
+	<li>Saikat Nandy, Scott H. Holan, Michael Schweinberger, "A Socio-Demographic Latent Space Approach to Spatial Data When Geography is Important but Not All-Important", <a href="http://arxiv.org/abs/2304.03331">arxiv:2304.03331</a>
+	<li>Sunil K. Narang, Akshay Gadde, Eduard Sanou, Antonio Ortega, "Localized Iterative Methods for Interpolation in Graph Structured Data", <a href="http://arxiv.org/abs/1310.2646">arxiv:1310.2646</a>
+	<li>Sergiy Nesterko, Joseph Blitzstein, "Bias-Variance and Breadth-Depth Tradeoffs in Respondent-Driven Sampling", <a href="http://arxiv.org/abs/1210.6059">arxiv:1210.6059</a>
+	<li>A. Martina Neuman, Jason J. Bramburger, "Transferability of Graph Neural Networks using Graphon and Sampling Theories", <a href="http://arxiv.org/abs/2307.13206">arxiv:2307.13206</a>
+	<li>Jennifer Neville, Brian Gallaghr, Tina Eliassi-Rad and Tao Wang,
+"Correcting evaluation bias of relational classifiers with network cross validation", <a href="https://doi.org/10.1007/s10115-010-0373-1"><cite>Knowledge and Information Systems</cite> online before print (2011)</a> [Open access]
+	<li>M. E. J. Newman, "Estimating network structure from unreliable measurements", <a href="https://doi.org/10.1103/PhysRevE.98.062321"><cite>Physical Review E</cite> <strong>98</strong> (2018): 062321</a>, <a href="http://arxiv.org/abs/1803.02427">arxiv:1803.02427</a>
+	<li>Sarah Ouadah, St&eacute;phane Robin, Pierre Latouche,
+"A degree-based goodness-of-fit test for heterogeneous random graph models",
+<a href="http://arxiv.org/abs/1507.08140">arxiv:1507.08140</a>
+	<li>Patrick O. Perry, Patrick J. Wolfe, "Point process modeling for directed interaction networks", <a href="http://arxiv.org/abs/1011.1703">arxiv:1011.1703</a>
+	<li>Leonid Peshkin, "Structure induction by lossless graph compression",
+<a href="http://arxiv.org/abs/cs.DS/0703132">cs.DS/0703132</a>
+	<li>Pedro C. Pinto, Patrick Thiran, Martin Vetterli, "Locating the Source of Diffusion in Large-Scale Networks", <a href="https://doi.org/10.1103/PhysRevLett.109.068702"><cite>Physical Review Letters</cite> <strong>109</strong> (2012): 068702</a>, <a href="http://arxiv.org/abs/1208.2534">arxiv:1208.2534</a>
+	<li>Art F. Y. Poon, Kimberly C. Brouwer, Stefannie A.  Strathdee,
+Michelle Firestone-Cruz, Remedios M. Lozada, Sergei L. Kosakovsky Pond, Douglas
+D. Heckathorn, Simon D. W. Frost, "Parsing Social Network Survey Data from
+Hidden Populations Using Stochastic Context-Free
+Grammars", <a href="https://doi.org/10.1371/journal.pone.0006777"><cite>PLoS
+One</cite> <strong>4</strong> (2009): 6777</a>
+	<li>Karthikeyan Rajendran, Ioannis G. Kevrekidis, "Analysis of data in the form of graphs", <a href="http://arxiv.org/abs/1306.3524">arxiv:1306.3524</a>
+	<li>Mathias Raschke, Markus Schlapfer and Roberto Nibali, "Measuring
+degree-degree association in networks", <a href="http://arxiv.org/abs/1003.1634">arxiv:1003.1634</a>
+	<li>Mathias Raschke, Markus Schlapfer and Konstantinous Trantopoulos,
+"Copula-based generation of degree-associated networks", <a href="http://arxiv.org/abs/1012.0201">arxiv:1012.0201</a>
+	<li>Emile Richard, Pierre-Andre Savalle, Nicolas Vayatis, "Graph Prediction in a Low-Rank and Autoregressive Setting", <a href="http://arxiv.org/abs/1205.1406">arxiv:1205.1406</a>
+	<li>Sebastien Roch and Karl Rohe, "Generalized least squares can overcome the critical threshold in respondent-driven sampling", <a href="https://doi.org/10.1073/pnas.1706699115"><cite>Proceedings of the National Academy of Sciences</cite> <strong>115</strong> (2018): 1029--10304</a>
+	<li>Daniel M. Romero, Chenhao Tan, Johan Ugander, "Social-Topical Affiliations: The Interplay between Structure and Popularity", <a href="http://arxiv.org/abs/1112.1115">arxiv:1112.1115</a>
+	<li>Mauricio Sadinle, "The Strength of Arcs and Edges in Interaction Networks: Elements of a Model-Based Approach", <a href="http://arxiv.org/abs/1211.0312">arxiv:1211.0312</a>
+	<li>Purnamrita Sarkar, Deepayan Chakrabarti, Michael Jordan
+		<ul>
+		<li>"Non-parametric Link Prediction", <a href="http://arxiv.org/abs/1109.1077">arxiv:1109.1077</a>
+		<li>"Nonparametric Link Prediction in Dynamic Networks",
+<a href="http://arxiv.org/abs/1206.6394">arxiv:1206.6394</a>
+		</ul>
+	<li>Areejit Samal, Olivier C. Martin, "Randomizing genome-scale metabolic networks", <a href="http://arxiv.org/abs/1012.1473">arxiv:1012.1473</a>
+	<li>Michael Schweinberger, "Statistical modelling of network panel data: Goodness of fit", <a href="https://doi.org/"><cite>British Journal of Mathematical and Statistical Psychology</cite> <strong>65</strong> (2012): 263--281</a>
+	<li>M. Angeles Serrano, Marian Boguna, Romualdo Pastor-Satorras,
+"Correlations in weighted
+networks", <a href="http://arxiv.org/abs/cond-mat/0609029">cond-mat/0609029</a>
+	<li>Nino Shervashidze, Pascal Schweitzer, Erik Jan van Leeuwen, Kurt Mehlhorn, Karsten M. Borgwardt, "Weisfeiler-Lehman Graph Kernels", <a href="http://jmlr.csail.mit.edu/papers/v12/shervashidze11a.html"><cite>Journal of Machine Learning Research</cite> <strong>12</strong> (2011): 2539--2561</a>
+	<li>Donghyuk Shin, Si Si, Inderjit S. Dhillon, "Multi-Scale Link Prediction", <a href="http://arxiv.org/abs/1206.1891">arxiv:1206.1891</a>
+	<li>Mile Sikic, Alen Lancic, Nino Antulov-Fantulin, Hrvoje Stefancic, "Epidemic centrality and the underestimated epidemic impact on network peripheral nodes", <a href="http://arxiv.org/abs/1110.2558">arxiv:1110.2558</a>
+	<li>Aarti Singh, Robert D. Nowak, Robert Calderbank, "Detecting Weak but Hierarchically-Structured Patterns in Networks", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v9/singh10a.html"><cite>Journal
+of Machine Learning Research</cite> proceedings <strong>9</strong> (2010): 749--756</a>,
+<a href="http://arxiv.org/abs/1003.0205">arxiv:1003.0205</a>
+	<li>Jeffrey A. Smith, "Macrostructure from Microstructure: Generating Whole Systems from Ego Networks", <a href="https://doi.org/10.1177/0081175012455628"><cite>Sociological Methodology</cite> <strong>42</strong> (2012): 155--205</a>
+	<li>Kyungchul Song, "Measuring the Graph Concordance of Locally Dependent Observations",
+<a href="https://doi.org/10.1162/rest_a_00714"><cite>Review of Economics and Statistics</cite> <strong>100</strong> (2018): 535--549</a>, 
+ <a href="http://arxiv.org/abs/1504.03712">arxiv:1504.03712</a>
+	<li>Michael P. H. Stumpf, P. J. Ingram, I. Nouvel and Carsten Wiuf,
+"Statistical model selection methods applied to biological
+networks", <cite>Transactions in Computational Systems
+Biology</cite> <strong>forthcoming</strong> (2005) = <a
+href="http://arxiv.org/abs/q-bio.MN/0506013">q-bio.MN/0506013</a>
+	<li>Andrew C. Thomas, <cite>Hierarchical Models for Relational Data</cite>
+[Ph.D. thesis, Harvard statistics dept.,
+2009; <a href="http://www.people.fas.harvard.edu/%7Eacthomas/papers/act-dissert.pdf">PDF</a>]
+	<li>Johan Ugander, Lars Backstrom, Jon Kleinberg, "Subgraph Frequencies: Mapping the Empirical and Extremal Geography of Large Graph Collections", <a href="http://arxiv.org/abs/1304.1548">arxiv:1304.1548</a>
+	<li>Mark J. van der Laan, "Causal Inference for Networks",
+<a href="http://biostats.bepress.com/cgi/viewcontent.cgi?article=1303&context=ucbbiostat">UC Berkeley Biostatistics working paper no. 300 (2012)</a>
+	<li>Ashton M. Verdery, Ted Mouw, Shawn Bauldry, Peter J. Mucha, "Network Structure and Biased Variance Estimation in Respondent Driven Sampling", <a href="http://arxiv.org/abs/1309.5109">arxiv:1309.5109</a>
+	<li>S. V. N. Vishwanathan, Nicol N. Schraudolph, Risi Kondor, Karsten
+M. Borgwardt, "Graph
+Kernels", <a href="http://jmlr.csail.mit.edu/papers/v11/vishwanathan10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 1201--1242</a>
+["Graphs become <em>ever</em> so much easier to understand when you project
+them into a Hilbert space."  (Not an actual quote.)]
+	<li>Cheng Wang, Carter T. Butts, John Hipp, and Cynthia M. Lakon,
+"Model Adequacy Checking/Goodness-of-fit Testing for Behavior in Joint Dynamic Network/Behavior Models, with an Extension to Two-mode Networks", <a href="https://doi.org/10.1177/0049124120914933"><cite>Sociological Methods and Research</cite<> <strong>51</strong> (2022): 1886--1919</a>
+	<li>Hal Whitehead, <a href="http://www.press.uchicago.edu/presssite/metadata.epl?mode=synopsis&bookkey=254497"><cite>Analyzing Animal Societies: Quantitative Methods for Vertebrate Social Analysis</cite></a>
+	<li>Yanghua Xiao, Ben D. MacArthur, Hui Wang, Momiao Xiong, and Wei Wang, "Network quotients: Structural skeletons of complex systems",
+<a href="https://doi.org/10.1103/PhysRevE.78.046102"><cite>Physical Review E</cite> <strong>78</strong>
+(2008): 046102</a>
+	<li>Ya Xu, Justin S. Dyer, Art B. Owen, "Empirical stationary correlations for semi-supervised learning on graphs", <cite>Annals of Applied Statistics</cite> <strong>4</strong> (2010): 589--614, <a href="http://arxiv.org/abs/1011.1766">arxiv:1011.1766</a>
+	<li>Hao Yan, Keith Levin, "Minimax rates for latent position estimation in the generalized random dot product graph", <a href="http://arxiv.org/abs/2307.01942">arxiv:2307.01942</a>
+	  <li>Jean-Gabriel Young, Alec Kirkley, M. E. J. Newman, "Clustering of heterogeneous populations of networks", <a href="http://arxiv.org/abs/2107.07489">arxiv:2107.07489</a>
+	<li>Hyokun Yun, S. V. N. Vishwanathan, "Quilting Stochastic Kronecker Product Graphs to Generate Multiplicative Attribute Graphs", <a href="http://arxiv.org/abs/1110.5383">arxiv:1110.5383</a>
+	<li>Hugo Zanghi, Franck Picard, Vincent Miele, and Christophe Ambroise, "Strategies for online inference of model-based clustering in large and growing networks", <a href="http://projecteuclid.org/euclid.aoas/1280842136"><cite>Annals of Applied Statistics</cite>
+<strong>4</strong> (2010): 687--714</a>
+	<li>An Zeng, Giulio Cimini, "Removing spurious interactions in complex networks", <a href="http://arxiv.org/abs/1110.5186">arxiv:1110.5186</a>
+	<li>Shuheng Zhou, John Lafferty, Larry Wasserman, "Time Varying Undirected Graphs", <a href="http://arxiv.org/abs/0802.2758">arxiv:0802.2758</a>
+	<li>Xinyi Zheng, Ryan A. Rossi, Nesreen Ahmed, Dominik Moritz, "Network Report: A Structured Description for Network Datasets", <a href="http://arxiv.org/abs/2206.03635">arxiv:2206.03635</a>
+	<li>Jun Zhu, "Max-Margin Nonparametric Latent Feature Models for Link Prediction", <a href="http://arxiv.org/abs/1206.4659">arxiv:1206.4659</a>
+	</ul>
+
+<ul>To write:
+	<li>Dena Asta and CRS, "Nonparametric Network Modeling in Hyperbolic Space"
+	<li>CRS, "<a href="indirect-inference.html">Indirect Inference</a> of Network Growth Models"
+	<li>CRS and Shawn Mankad, "Statistical Properties of Aggregated
+Random Graphs"
+	<li>Co-conspirators to be named later + CRS, "Smoothing Adjacency Matrices"
+	<li>Co-conspirators to be named later + CRS, "Network Comparisons"
+	<li>Co-conspirators to be named later + CRS, "Fractal Network Asymptotics"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/network-data-analysis.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/network-data-analysis.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

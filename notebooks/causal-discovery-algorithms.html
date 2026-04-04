@@ -1,0 +1,242 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Causal Discovery Algorithms</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Causal Discovery Algorithms</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 10 July 2021</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder, because I should really split
+<a href="graphical-causal-models.html">Graphical Causal Models</a> into (at
+least) two notebooks, this being one.
+
+<P><em>Things I need to think/learn more about</em>:
+	<ol>
+	<li> How important is faithfulness?  How unreasonable is it, and what strictly weaker assumptions will do (most of) the same work?
+	<li> Confidence sets for the causal graph.  The simplest approach is to
+go over every possible graph, test it, and return the ones which pass the test.
+But this is computationally infeasible (the number of graphs grows crazily fast
+with the number of variables) and hard to interpret.  Are there more
+comprehensible representations possible, and/or ones which would make this more
+computationally tractable?
+	</ol>
+
+<ul>Recommended, big picture:
+	<li>Peter Spirtes, Clark Glymour and Richard Scheines, <cite>Causation,
+Prediction, and Search</cite> [<a href="../weblog/algae-2009-12.html#SGS">Comments</a>]
+	</ul>
+
+
+<ul>Recommended, close-ups:
+	<li>S&eacute;verine Affeldt and Herv&eacute; Isambert, "Robust reconstruction of causal graphical models based on conditional 2-point and 3-point information", <a href="http://auai.org/uai2015/proceedings/papers/293.pdf">UAI 2015</a>
+	<li>Wenyu Chen, Mathias Drton, Ali Shojaie, "Causal Structural Learning via Local Graphs", <a href="http://arxiv.org/abs/2107.03597">arxiv:2107.03597</a>
+	<li>Tianjiao Chu and Clark Glymour, "Search for Additive Nonlinear Time Series Causal Models", <a href="http://jmlr.csail.mit.edu/papers/v9/chu08a.html"><cite>Journal of Machine Learning Research</cite> <strong>9</strong> (2008): 967--991</a>
+	<li>Diego Colombo, Marloes H. Maathuis, Markus Kalisch, and Thomas S. Richardson, "Learning High-Dimensional Directed Acyclic Graphs with Latent and Selection Variables", <a href="https://doi.org/10.1214/11-AOS940"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 294--321</a>, <a href="http://arxiv.org/abs/1104.5617">arxiv:1104.5617</a>
+	<li>Nicola Gnecco, Nicolai Meinshausen, Jonas Peters, Sebastian Engelke, "Causal discovery in heavy-tailed models", <a href="http://arxiv.org/abs/1908.05097">arxiv:1908.05097</a>
+	<li>Dominik Janzing and Daniel J. L. Herrmann, "Reliable and
+Efficient Inference of Bayesian Networks from Sparse Data by Statistical
+Learning Theory", <a
+href="http://arxiv.org/abs/cs.LG/0309015">cs.LG/0309015</a>
+	<li>Markus Kalisch and Peter B&uuml;hlmnann, "Estimating
+High-Dimensional Directed Acyclic Graphs with the
+PC-Algorithm", <a
+href="http://jmlr.csail.mit.edu/papers/v8/kalisch07a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>8</strong> (2007): 616--636</a>
+	<li>Marloes H. Maathuis, Markus Kalisch, Peter B&uuml;hlmann, "Estimating high-dimensional intervention effects from observational data", <cite>Annals
+of Statistics</cite> <strong>37</strong> (2009): 3133--31654, <a href="http://arxiv.org/abs/0810.4214">arxiv:0810.4214</a>
+	<li>Katerina Marazopoulou, Marc Maier and David Jensen, "Learning the Structure of Causal Models with Relational and Temporal Dependence", <a href="http://auai.org/uai2015/proceedings/papers/86.pdf">UAI 2015</a>
+	<li>Garvesh Raskutti, Caroline Uhler, "Learning directed acyclic graphs based on sparsest permutations", <a href="http://arxiv.org/abs/1307.0366">arxiv:1307.0366</a>
+	<li>Thomas Richardson
+		<ul>
+		<li>"A Discovery Algorithm for Directed Cyclic Graphs",
+<a href="http://uai.sis.pitt.edu/displayArticleDetails.jsp?mmnu=2&smnu=2&article_id=399&author_id=197">UAI 1996</a> [Short version without details]
+		<li>"A Discovery Algorithm for Directed Cyclic Graphs", <a href="ftp://ftp.andrew.cmu.edu/pub/phil/thomas/TR68.ps">Technical Report 68, CMU department of philosophy</a> (postscript) [Long version with details]
+		</ul>
+	<li>Arjun Sondhi, Ali Shojaie, "The Reduced PC-Algorithm: Improved Causal Structure Learning in Large Random Networks", <a href="http://arxiv.org/abs/1806.06209">arxiv:1806.06209</a>
+	<li>Eric V. Strobl, Kun Zhang, Shyam Visweswaran, "Approximate Kernel-based Conditional Independence Tests for Fast Non-Parametric Causal Discovery", 
+<a href="https://doi.org/10.1515/jci-2018-0017"><cite>Journal of Causal Inference</cite> <strong>7</strong> (2019): 20180017</a>, <a href="http://arxiv.org/abs/1702.03877">arxiv:1702.03877</a>
+	<li>Robert E. Tillman, Arthur Gretton and Peter
+Spirtes, "Nonlinear Directed Acyclic Structure Learning with Weakly
+Additive Noise Models", <a href="http://books.nips.cc/papers/files/nips22/NIPS2009_1036.pdf">NIPS 2009</a> [Thanks to Prof. Spirtes for a preprint]
+	<li>Pawel Wocjan, Dominik Janzing, and Thomas Beth, "Required
+sample size for learning sparse Bayesian networks with many variables," <a
+href="http://arxiv.org/abs/cs.LG/0204052">cs.LG/0204052</a>
+	</ul>
+
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="http://www.stat.cmu.edu/~cshalizi/uADA/"><cite>Advanced Data Analysis from an Elementary Point of View</cite></a>, Part III (chapters on causal discovery for undergraduate statistics students)
+	<li>Octavio C&eacute;sar Mesner, Alex Davis, Elizabeth Casman, Hyagriv Simhan, CRS, Lauren Keenan-Devlin, Ann Borders and Tamar Krishnamurt, "Using graph learning to understand adverse pregnancy outcomes and stress pathways", <a href="https://doi.org/10.1371/journal.pone.0223319"><cite>PLoS One</cite> <strong>14</strong> (2019): e0223319</a>
+	</ul>
+
+
+<ul>To read:
+	<li>Constantin F. Aliferis, Alexander Statnikov, Ioannis Tsamardinos, Subramani Mani, Xenofon D. Koutsoukos, "Local Causal and Markov Blanket Induction for Causal Discovery and Feature Selection for Classification"
+		<ul>
+		<li>"Part I: Algorithms and Empirical Evaluation", <a href="http://jmlr.csail.mit.edu/papers/v11/aliferis10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 171--234</a>
+		<li>"Part II: Analysis and Extensions", <a href="http://jmlr.csail.mit.edu/papers/v11/aliferis10b.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 235--284</a>
+		</ul>
+	<li>Holly Andersen, "When to expect violations of causal faithfulness and why it matters", <a href="http://philsci-archive.pitt.edu/9204/">phil-sci/9204</a>
+	<li>Mona Azadkia, Armeen Taeb, Peter Bü&uuml;lmann, "A Fast Non-parametric Approach for Local Causal Structure Learning", <a href="http://arxiv.org/abs/2111.14969">arxiv:2111.14969</a>
+	<li>Facuno Bromberg and Dimitris Margaritis, "Improving the Reliability
+of Causal Discovery from Small Data Sets Using Argumentation",
+<a href="http://jmlr.csail.mit.edu/papers/v10/bromberg09a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>10</strong> (2009): 301--340</a>
+	<li>Peter B&uuml;hlmann, Jonas Peters, Jan Ernest, "CAM: Causal additive models, high-dimensional order search and penalized regression", 
+<a href="https://doi.org/10.1214/14-AOS1260"><cite>Annals of Statistics</cite> <strong>42</strong> (2014): 2526--2556</a>, <a href="http://arxiv.org/abs/1310.1533">arxiv:1310.1533</a>
+	<li>Wenyu Chen, Mathias Drton, Y Samuel Wang, "On causal discovery with an equal-variance assumption ", <a href="https://doi.org/10.1093/biomet/asz049"><cite>Biometrika</cite> <strong>106</strong> (2019): 973--980</a>
+	<li>David Maxwell Chickering, "Optimal Structure Identification
+With Greedy Search," <cite>Journal of Machine Learning Research</cite>
+<strong>3</strong> (2002): 507--554
+	<li>Luis M. de Campos, "A Scoring Function for Learning Bayesian Networks based on Mutual Information and Conditional Independence Tests",
+<a href="http://jmlr.csail.mit.edu/papers/v7/decampos06a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>7</strong> (2006): 2149--2187</a>
+	<li>Mathias Drton and Marloes H. Maathuis, "Structure Learning in Graphical Modeling" <a href="https://doi.org/10.1146/annurev-statistics-060116-053803"><cite>Annual Review of Statistics and Its Application</cite> <strong>4</strong> (2017): 365--393</a>
+	<li>Robin J. Evans, "Model selection and local geometry", <a href="https://doi.org/10.1214/19-AOS1940"><cite>Annals of Statistics</cite> <strong>48</strong> (2020): 3513--3544</a>, <a href="http://arxiv.org/abs/1801.08364">arxiv:1801.08364</a>
+	<li>Ming Gao, Yi Ding, Bryon Aragam, "A polynomial-time algorithm for learning nonparametric causal graphs", <a href="http://arxiv.org/abs/2006.11970">arxiv:2006.11970</a>
+	<li>Enrico Giudice, Jack Kuipers, Giusi Moffa, "The Dual PC Algorithm for Structure Learning", <a href="http://arxiv.org/abs/2112.09036">arxiv:2112.09036</a>
+	<li>Glymour and Cooper (eds.), <cite>Computation, Causation and
+Discovery</cite>
+	<li>Siyuan Guo, Jonas Wildberger, Bernhard Sch&ouml;lkopf, "Out-of-Variable Generalization", <a href="http://arxiv.org/abs/2304.07896">arxiv:2304.07896</a>
+	<li>Shantanu Gupta, David Childers, Zachary C. Lipton, "Local Causal Discovery for Estimating Causal Effects", <a href="http://arxiv.org/abs/2302.08070">arxiv:2302.08070</a>
+	<li>Naftali Harris, Mathias Drton, "PC Algorithm for Nonparanormal Graphical Models", <a href="https://jmlr.org/papers/v14/harris13a.html"><cite>Journal of Machine Learning Research</cite> <strong>14</strong> (2013): 3365--3383</a>
+	<li>Alain Hauser, Peter B&uuml;hlmann, "Characterization and Greedy Learning of Interventional Markov Equivalence Classes of Directed Acyclic Graphs", 
+<a href="http://jmlr.csail.mit.edu/papers/v13/hauser12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 2409--2464</a>,
+<a href="http://arxiv.org/abs/1104.2808">arxiv:1104.2808</a>
+	<li>Yang-Bo He and Zhi Geng, "Active Learning of Causal
+Networks with Intervention Experiments and Optimal Designs",
+<a href="http://jmlr.csail.mit.edu/papers/v9/he08a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>9</strong> (2008): 2523--2547</a>
+	<li>Biwei Huang, Kun Zhang, Mingming Gong, Clark Glymour, "Causal Discovery and Forecasting in Nonstationary Environments with State-Space Models", <a href="http://arxiv.org/abs/1905.10857">arxiv:1905.10857</a>
+	<li>Biwei Huang, Kun Zhang, Jiji Zhang, Joseph Ramsey, Ruben Sanchez-Romero, Clark Glymour, Bernhard Sch&ouml;lkopf, "Causal Discovery from Heterogeneous/Nonstationary Data with Independent Changes", <a href="http://arxiv.org/abs/1903.01672">arxiv:1903.01672</a>
+	<li>Antti Hyttinen, Frederick Eberhardt, Patrik O. Hoyer, "Experiment Selection for Causal Discovery", <a href="https://jmlr.org/papers/v14/hyttinen13a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>14</strong> (2013): 3041--3071</a>
+	<li>Markus Kalisch and Peter B&uuml;hlmnann, "Robustification of the PC-Algorithm for Directed Acyclic Graphs", <a href="https://doi.org/10.1198/106186008X381927"><cite>Journal of Computational and
+Graphical Statistics</cite> <strong>17</strong> (2008): 773--789</a>
+	<li>Xiaohan Kang, Bruce Hajek, "Lower Bounds on Information Requirements for Causal Network Inference", <a href="http://arxiv.org/abs/2102.00055">arxiv:2102.00055</a>
+	<li>Grigor Keropyan, David Strieder, Mathias Drton, "Rank-Based Causal Discovery for Post-Nonlinear Models", <a href="http://arxiv.org/abs/2302.12341">arxiv:2302.12341</a>
+	<li>Thuc Duy Le, Lin Liu, Emre Kiciman, Sofia Triantafyllou and Huan Liu (eds.), <a href="https://proceedings.mlr.press/v185/">proceedings of <cite>The KDD'22 Workshop on Causal Discovery</cite></a>
+	<li>Manuele Leonelli, Gherardo Varando, "Context-Specific Causal Discovery for Categorical Data Using Staged Trees", <a href="http://arxiv.org/abs/2106.04416">arxiv:2106.04416</a>
+	<li>Junning Li, Z. Jane Wang, "Controlling the False Discovery Rate of the Association/Causality Structure Learned with the PC Algorithm", <a
+href="http://jmlr.csail.mit.edu/papers/v10/li09a.html"><cite>Journal of Machine
+Learning Research</cite> <strong>10</strong> (2009): 475--514</a>
+	<li>Svante Linusson, Petter Restadh, Liam Solus, "Greedy Causal Discovery is Geometric", <a href="http://arxiv.org/abs/2103.03771">arxiv:2103.03771</a>
+	<li>Po-Ling Loh, Peter B&uuml;hlmann, "High-dimensional learning of linear causal networks via inverse covariance estimation", <a href="http://arxiv.org/abs/1311.3492">arxiv:1311.3492</a>
+	<li>Dhafer Malouche and Sylvie Sevestre-Ghalila, "Estimating High
+dimensional faithful Gaussian graphical Models :
+uPC-algorithm", <a href="http://arxiv.org/abs/0705.1613">arxiv:0705.1613</a>
+	<li>Daniel McDuff, Yale Song, Jiyoung Lee, Vibhav Vineet, Sai Vemprala, Nicholas Gyde, Hadi Salman, Shuang Ma, Kwanghoon Sohn, Ashish Kapoor, "CausalCity: Complex Simulations with Agency for Causal Discovery and Reasoning", <a href="http://arxiv.org/abs/2106.13364">arxiv:2106.13364</a>
+	<li>Jean-Philippe Pellett and Andre Elisseeff, "Using Markov Blankets for Causal Structure Learning", <a href="https://www.jmlr.org/papers/v9/pellet08a.html"><cite>Journal of Machine Learning
+Research</cite> <strong>9</strong> (2008): 1295--1342</a>
+	<li>Ronan Perry, Julius von K&uuml;gelgen, Bernhard Sch&ouml;lkopf, "Causal Discovery in Heterogeneous Environments Under the Sparse Mechanism Shift Hypothesis", <a href="http://arxiv.org/abs/2206.02013">arxiv:2206.02013</a>
+	<li>Sergey Plis, David Danks and Jianyu Yang, "Mesochronal Structure Learning", <a href="http://auai.org/uai2015/proceedings/papers/302.pdf">UAI 2015</a>
+	<li>Anant Raj, Luigi Gresele, Michel Besserve, Bernhard Sch&ouml;lkopf, Stefan Bauer, "Orthogonal Structure Search for Efficient Causal Discovery from Observational Data", <a href="http://arxiv.org/abs/1903.02456">arxiv:1903.02456</a>
+	<li>Adam Rupe, Derek DeSantis, Craig Bakker, Parvathi Kooloth, Jian Lu, "Causal Discovery in Nonlinear Dynamical Systems using Koopman Operators", <a href="http://arxiv.org/abs/2410.10103">arxiv:2410.10103</a>
+	<li>Kayvan Sadeghi, Terry Soo, "Conditions and Assumptions for Constraint-based Causal Structure Learning", <a href="http://arxiv.org/abs/2103.13521">arxiv:2103.13521</a>
+	<li>Silva, Scheines, Glymour and Spirtes, "Learning the Structure
+of Linear Latent Variable Models", <a href="http://jmlr.csail.mit.edu/papers/v7/silva06a.html"><cite>Journal of Machine Learning Research</cite> <strong>7</strong> (2006): 191--246</a>
+	<li>L. Solus, Y. Wang and C. Uhler, "Consistency guarantees for greedy permutation-based causal inference algorithms", <a href="https://doi.org/10.1093/biomet/asaa104"><cite>Biometrika</cite> <strong>108</strong> (2021): 795--814</a>
+	<li>Peter Spirtes, Jiji Zhang, "A Uniformly Consistent Estimator of Causal Effects under the $k$-Triangle-Faithfulness Assumption", <a href="https://doi.org/10.1214/13-STS429"><cite>Statistical Science</cite> <strong>29</strong> (2014): 662--678</a>
+	<li>David Strieder, Tobias Freidling, Stefan Haffner, Mathias Drton, "Confidence in Causal Discovery with Linear Causal Models", <a href="http://arxiv.org/abs/2106.05694">arxiv:2106.05694</a>
+	<li>Sara van de Geer, Peter B&uuml;hlmann, "$\ell_0$-penalized maximum likelihood for sparse directed acyclic graphs", <a href="http://arxiv.org/abs/1205.5473">arxiv:1205.5473</a>
+	<li>David S. Watson, Ricardo Silva, "Causal discovery under a confounder blanket", <a href="http://arxiv.org/abs/2205.05715">arxiv:2205.05715</a>
+	<li>Xianchao Xie, Zhi Geng, "A Recursive Method for Structural Learning
+of Directed Acyclic Graphs", <a
+href="http://jmlr.csail.mit.edu/papers/v9/geng08a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>9</strong> (2008): 459--483</a>
+	<li>Raanan Yehezkel, Boaz Lerner, "Bayesian Network Structure Learning by Recursive Autonomy Identification", <a href="http://jmlr.csail.mit.edu/papers/v10/yehezkel09a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>10</strong> (2009): 1527--1570</a>
+	<li>Xun Zheng, Chen Dan, Bryon Aragam, Pradeep Ravikumar, Eric P. Xing, "Learning Sparse Nonparametric DAGs", <a href="http://arxiv.org/abs/1909.13189">arxiv:1909.13189</a>
+	</ul>
+
+
+
+<ul>To write:
+	<li>CRS, "An Apology for Causal Discovery", combining, and expanding on, two talks, <a href="http://www.stat.cmu.edu/~cshalizi/2018-09-22.html">"Lessons (?) for causal discovery from Markov models"</a> and <a href="http://www.stat.cmu.edu/~cshalizi/2021-03-16-causal-inference-seminar.html">"Commentary on Kun Zhang"</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/causal-discovery-algorithms.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/causal-discovery-algorithms.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

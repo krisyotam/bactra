@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>G&ouml;del's Theorem</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>G&ouml;del's Theorem</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>A much-abused result in <a href="mathematical-logic.html">mathematical
+logic</a>, supposed by many authors who don't understand it to support their
+own favored brand of rubbish, and even subjected to surprisingly rough handling
+by some who really should know better.
+
+<P>Let me start by trying to make clear just what the theorem states, before
+going on to poke at the two most common abuses.  G&ouml;del's theorem is a
+result about axiomatic systems, which is already a source of some confusion.
+In ordinary educated speech, axioms are undubitable truths; for mathematicians,
+they are propositions it is convenient or amusing to start from.  An axiomatic
+system consists of some undefined terms, a bunch of axioms referring to those
+terms and partially describing their properties, and a rule or rules for
+deriving new propositions from already existing propositions.  There are really
+two points to setting up an axiomatic system.  First, it's a very compact
+description of the whole field of propositions derivable from the axioms, so
+large bodies of math can be compressed down into a very small compass.  Second,
+because it's so abstract, the system lets us derive all and only the results
+which follow from things having the formal properties specified by the axioms.
+One can set up axiomatic systems describing, say, kinship networks, and then
+you get results which depend only on having two parents, one of each sex, and
+so are applicable to anything with that formal property; and similarly for
+axiomatic geometry, algebra, etc., etc.  An axiomatic system is said to be
+<em>consistent</em> if, given the axioms and the derivation rules, we can never
+derive two contradictory propositions; obviously, we want our axiomatic systems
+to be consistent.
+
+<P>One of the first modern axiomatic systems was a formalization of simple
+arithmetic (adding and multiplying whole numbers) by the great logician
+Giuseppe Peano, called Peano arithmetic.  What Kurt G&ouml;del did was to show
+that every syntactically correct proposition in Peano arithmetic can be
+represented by a unique integer, called its <em>G&ouml;del number.</em> (The
+trick is to replace each symbol in the proposition, <em>including
+numerals,</em> by a different string of digits.  If we represent "1" by 01,
+"2" by "02", "+" by 10 and "=" by "11", then the G&ouml;del number of
+"1+1=2" is 0110011102.  G&ouml;del numbers tend to be huge.)  This lets us
+write down, unambiguously, propositions which are about propositions.  In
+particular, we can write down self-referential propositions, ones which include
+their own G&ouml;del number.  (This usually won't work if numerals are
+represented by themselves, of course.)  From here, G&ouml;del showed that,
+<em>either</em> the system is inconsistent (horrors!), <em>or</em> there are
+true propositions which can't be reached from the axioms by applying the
+derivation rules.  The system is thus <em>incomplete,</em> and the truth of
+those propositions is <em>undecidable</em> (within that system).  Such
+undecidable propositions are known as <em>G&ouml;del propositions</em> or
+<em>G&ouml;del sentences</em>.  Nobody knows what the G&ouml;del sentences for
+Peano arithmetic are, though people have their suspicions about Goldbach's
+conjecture (every even number is the sum of two prime
+numbers). [<strong>Update, June 2005</strong>: Actually, that's wrong.
+<a href="http://yolanda3.dynalias.org/tsm/tsm.html">Wolfgang Beirl</a> has
+pointed out to me that <a
+href="http://en.wikipedia.org/wiki/Goodstein%27s_theorem">Goodstein's
+Theorem</a> is a result about natural numbers which is undecidable within Peano
+arithmetic, but provable within stronger set-theoretic systems.  And it's
+actually a neat theorem, with no self-referential weirdness!]
+
+<P>So far we've just been talking about Peano arithemtic, but now comes the
+kicker.  Results about an axiomatic system apply to any bunch of things which
+satisfy the axioms.  There are an immense number of other axiomatic systems
+which either include Peanese numbers among their basic entities, or where such
+things can be put together; they either have numbers, or can construct them.
+(These systems are said to provide <em>models</em> of Peano arithmetic.)  It
+follows that these systems, too, contain undecidable propositions, and are
+incomplete.
+
+<P>There are two very common but fallacious conclusions people make from this,
+and an immense number of uncommon but equally fallacious errors I shan't bother
+with.  The first is that G&ouml;del's theorem imposes some some of profound
+limitation on knowledge, science, mathematics.  Now, as to science, this
+ignores in the first place that G&ouml;del's theorem applies to <em>deduction
+from axioms,</em> a useful and important sort of reasoning, but one so far from
+being our only source of knowledge it's not even funny.  It's not even a very
+common mode of reasoning in the sciences, though there are axiomatic
+formulations of some parts of physics.  Even within this comparatively small
+circle, we have at most established that there are some propositions about
+numbers which we can't prove formally.  As Hintikka says, "G&ouml;del's
+incompleteness result does not touch directly on the most important sense of
+completeness and incompleteness, namely, descriptive completeness and
+incompleteness," the sense in which an axiom systems describes a given field.
+In particular, the result "casts absolutely no shadow on the notion of truth.
+All that it says is that the whole set of arithmetical truths cannot be listed,
+one by one, by a Turing machine."  Equivalently, there is no algorithm which
+can decide the truth of <em>all</em> arithmetical propositions.  And that is
+all.
+
+<P>This brings us to the other, and possibly even more common fallacy, that
+G&ouml;del's theorem says artificial intelligence is impossible, or that
+machines cannot think.  The argument, so far as there is one, usually runs as
+follows.  Axiomatic systems are equivalent to abstract computers, to Turing
+machines, of which our computers are (approximate) realizations.  (True.)
+Since there are true propositions which cannot be deduced by interesting
+axiomatic systems, there are results which cannot be obtained by computers,
+either.  (True.)  But we can obtain those results, so our thinking cannot be
+adequately represented by a computer, or an axiomatic system.  Therefore, we
+are not computational machines, and none of them could be as intelligent as we
+are; <em>quod erat demonstrandum.</em> This would actually be a valid
+demonstration, were only the pentultimate sentence true; but no one has ever
+presented any evidence that it <em>is</em> true, only vigorous hand-waving and
+the occasional heartfelt assertion.
+
+<P>G&ouml;del's result is of course quite interesting, if you're doing
+mathematical logic, and it even has some importance for that odd little
+specialization of logic, the <a href="computation.html">theory of
+computation</a>.  (It is intimately related to the halting problem, for
+instance.)  It also makes a fine piece of general mathematical culture; but it
+doesn't shake the foundations of the house of intellect, or exalt us above all
+else that greps.
+
+<P>(Thanks to Jakub Jasinski for politely pointing out an embarrassing
+error in an earlier version.)
+
+<ul>Recommended:
+	<li>Michael Arbib, <cite>Brains, Machines and Mathematics</cite> [A
+good sketch of the proof of the theorem, without vaporizing]
+	<li>George S. Boolos and Richard C. Jeffrey, <cite>Computability and
+Logic</cite> [Textbook, with a good discussion of incompleteness results, along
+with many other things.  Intended more for those interested in the logical than
+the computational aspects of the subject &mdash; they do more with model theory
+than with different notions of computation, for instance &mdash; but very
+strong all around.]
+	<li>Torkel Franzen, <a
+href="http://www.sm.luth.se/~torkel/eget/godel.html">G&ouml;del's on the
+net</a> [Gentle debunking of many of the more common fallacies and
+misunderstandings]
+	<li>Jaakko Hintikka, <cite>The Principles of Mathematics
+Revisited</cite> [Does a nice job of defusing G&ouml;del's theorem,
+independently of some interesting ideas about logical truth and the like, about
+which I remain agnostic.  My quotations above are from p. 95]
+	<li>Dale Myers, <a
+href="http://www.math.hawaii.edu/~dale/godel/godel.html">G&ouml;del's
+Incompleteness Theorem</a> [A very nice web page that builds slowly to the
+proof]
+	<li>Roger Penrose, <cite>The Emperor's New Mind</cite> [Does a
+marvelous job of explaining what goes into the proof &mdash; his presentation
+could be understood by a bright high school student, or even an <a
+href="management.html">MBA</a> &mdash; but then degenerates into an unusually
+awful specimen of the standard argument against
+<a href="ai.html">artificial intelligence</a>]
+	<li>Willard Van Orman Quine, <cite>Mathematical Logic</cite> [Proves a
+result which is actually somewhat stronger than the usual version of
+G&ouml;del's theorem in the last chapter, which however adds no philosophical
+profundity; <a href="../reviews/mathematical-logic/">review</a>]
+	<li>Raymond Smullyan, <cite>G&ouml;del's Incompleteness Theorems</cite>
+[A mathematical textbook, not for the faint at heart, though the first chapter
+isn't so bad; one of the few to notice the strength of Quine's result]
+	</ul>
+
+<ul>To read:
+	<li>John C. Collins, "On the Compatibility Between Physics and
+Intelligent Organisms," <a
+href="http://arxiv.org/abs/physics/0102024">physics/0102024</a> [Claims to have
+a truly elegant refutation of Penrose]
+	<li>Torkel Franzen, <cite><a href="https://www.taylorfrancis.com/books/9781568816449">G&ouml;del's Theorem:
+An Incomplete Guide to Its Use and Abuse</a></cite>
+	<li>Rebecca Goldstein, <cite>Incompleteness</cite> [Biography of
+G&ouml;del, which seems to actually understand the math]
+	<li>Ernest Nagel and James R. Newman, <cite>G&ouml;del's Proof</cite>
+[Thanks to S. T. Smith for the recommendation]
+	<li>Mario Rabinowitz, "Do the Laws of Nature and Physics Agree About
+What is Allowed and Forbidden?" <a
+href="http://arxiv.org/abs/physics/0104001">physics/0104001</a>
+	<li>Antonin Spacek, "Statistical Estimation of Semantic
+Provability", <a href="http://projecteuclid.org/euclid.bsmsp/1200512187"><cite>Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability</cite> (1961), vol. 1, pp. 655--668</a>
+	</ul>
+
+
+
+<i>(Apr 17 15:52 1998)</i>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/godels-theorem.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/godels-theorem.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

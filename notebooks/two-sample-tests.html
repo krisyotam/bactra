@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Two-Sample Tests</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Two-Sample Tests</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:01</i>
+<br><i><a href="faq.html#5.4">First version</a>: 3 September 2014</i>
+
+<hr>
+
+<P>
+
+
+<P>That is, <a href="statistics.html">statistical</a> tests for whether two
+samples came from the same distribution.
+
+<P>(If you came here because a search engine directed you while you were
+looking for recipes on how to do specific test, like a \( t \) test,
+Mann-Whitney, etc., sorry.)
+
+<P>See also:
+	<a href="independence-and-dependence.html">Independent Tests, Conditional Independence Tests, Measures of Dependence and Conditional Dependence</a>
+
+<ul>Recommended (totally inadequate):
+	<li>EunYi Chung, Joseph P. Romano, "Exact and asymptotically robust permutation tests", <a href="http://dx.doi.org/10.1214/13-AOS1090"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 484--507</a>, <a href="http://arxiv.org/abs/1304.5939">arxiv:1304.5939</a>
+	<li>Bharath K. Sriperumbudur, Kenji Fukumizu, Arthur Gretton, Bernhard Sch&ouml;lkopf, and Gert R. G. Lanckriet, "On the empirical estimation of integral probability metrics", <a href="http://dx.doi.org/10.1214/12-EJS722"><cite>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 1550--1599</a>
+	<li>Susan Wei, Chihoon Lee, Lindsay Wichers, Gen Li, J.S. Marron, "Direction-Projection-Permutation for High Dimensional Hypothesis Tests", <a href="http://arxiv.org/abs/1304.0796">arxiv:1304.0796</a>
+	<li>Makoto Yamada, Taiji Suzuki, Takafumi Kanamori, Hirotaka Hachiya,
+Masashi Sugiyama, "Relative Density-Ratio Estimation for Robust Distribution Comparison",
+<a href="http://dx.doi.org/10.1162/NECO_a_00442"><cite>Neural Computation</cite> <strong>25</strong> (2013): 1324--1370</a> [This is <em>not</em> the relative density between \( p \) and \( q \) in the Handcock-Morris sense, just the ratio between \( p \) and \( ap+(1-a)q \), for adjustable \( a \).  (This is to keep the density ratio from going to infinite anywhere.)  The thing seems a bit hackish, but still worth considering...]
+	</ul>
+
+<ul>To read:
+	<li>Somayeh Danafar, Paola M.V. Rancoita, Tobias Glasmachers, Kevin Whittingstall, Juergen Schmidhuber, "Testing Hypotheses by Regularized Maximum Mean Discrepancy", <a href="http://arxiv.org/abs/1305.0423">arxiv:1305.0423</a>
+	<li>Subhra Sankar Dhar, Biman Chakraborty, Probal Chaudhuri, "Comparison of multivariate distributions using quantile-quantile plots and related tests",
+<a href="http://dx.doi.org/10.3150/13-BEJ530"><cite>Bernoulli</cite> <strong>20</strong> (2014): 1484--1506</a>, <a href="http://arxiv.org/abs/1407.1212">arxiv:1407.1212</a>
+	<li>Arthur Gretton, Karsten M. Borgwardt, Malte J. Rasch, Bernhard Schölkopf, Alexander Smola, "A Kernel Two-Sample Test", <a href="http://jmlr.csail.mit.edu/papers/v13/gretton12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 723--773</a>
+	<li>Norbert Henze, "A Multivariate Two-Sample Test Based on the Number of Nearest Neighbor Type Coincidences", <a href="http://dx.doi.org/10.1214/aos/1176350835"><cite>Annals of Statistics</cite>  <strong>16</strong> (1988): 772--783</a>
+	<li>T. Kanamori, T. Suzuki and M. Sugiyama, "\( f \)-Divergence Estimation and Two-Sample Homogeneity Test Under Semiparametric Density-Ratio Models",
+<a href="http://dx.doi.org/10.1109/TIT.2011.2163380"><cite>IEEE Transactions on Information Theory</cite> <strong>58</strong> (2012): 708--720</a>
+	<li>David M. Ruth and Robert A. Koyak, "Nonparametric Tests for Homogeneity Based on Non-Bipartite Matching", <a href="http://dx.doi.org/10.1198/jasa.2011.tm10576"><cite>Journal of the American Statistical Association</cite>
+<strong>106</strong> (2011): 1615--1625</a>
+	<li>Dino Sejdinovic, Bharath Sriperumbudur, Arthur Gretton, Kenji Fukumizu, "Equivalence of distance-based and RKHS-based statistics in hypothesis testing",
+<a href="http://dx.doi.org/10.1214/13-AOS1140"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2263--2291</a>, <a href="http://arxiv.org/abs/1207.6076">arxiv:1207.6076</a>
+	<li>Nicolas St&auml;dler, Sach Mukherjee, "Two-Sample Testing in High-Dimensional Models", <a href="http://arxiv.org/abs/1210.4584">arxiv:1210.4584</a>
+	<li>Olivier Thas, <cite>Comparing Distributions</cite> [mostly
+about goodness-of-fit tests]
+	<li>Mans Thulin, "A high-dimensional two-sample test for the mean using random subspaces", <a href="http://arxiv.org/abs/1304.4564">arxiv:1304.4564</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/two-sample-tests.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/two-sample-tests.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Projection as a Defense Mechanism for Social Network Models</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 14, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/836.html">&laquo; Lab: Regular Expressions I</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/838.html">A Nudge Is As Good As a Wink to a Blind Bat &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Projection as a Defense Mechanism for Social Network Models</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Puffery about a new
+manuscript on the statistical theory of some mathematical models of networks.
+In the staggeringly unlikely event this is actually of interest to you, why
+not check back later, and see if peer review has exposed it all as a tissue
+of fallacies?</blockquote>
+
+<P>A new paper, which I flatter myself is of some interest to those who care
+about network models, or exponential families, or especially about exponential
+families of network models:
+
+
+<dl>
+<dt>CRS and <a href="http://www.stat.cmu.edu/~arinaldo/">Alessandro
+Rinaldo</a>, "Consistency under Sampling of Exponential Random Graph
+Models", <a href="http://arxiv.org/abs/1111.3054">arxiv:1111.3054</a> [As of
+2012, forthcoming in <cite>Annals of Statistics</cite>]</dt>
+<dd><em>Abstract</em>:
+The growing availability of network data and of scientific interest in distributed systems has led to the rapid development of statistical models of network structure.  Typically, however, these are models for the entire network, while the data consists only of a sampled sub-network.  Parameters for the whole network, which is what is of interest, are estimated by applying the model to the sub-network.  This assumes that the model is consistent under sampling, or, in terms of the theory of stochastic processes, that it defines a projective family.  Focusing on the popular class of exponential random graph models (ERGMs), we show that this apparently trivial condition is in fact violated by many popular and scientifically appealing models, and that satisfying it drastically limits ERGM's expressive power.  These results are actually special cases of more general ones about exponential families of dependent random variables, which we also prove.  Using such results, we offer easily checked conditions for the consistency of maximum likelihood estimation in ERGMs, and discuss some possible constructive responses.</dd>
+</dl>
+
+<P><em>Obligatory Disclaimer</em>: Ale didn't approve this post.
+
+
+<P>This started because Ale and I shared an interest in
+<a href="../notebooks/ergms.html">exponential family random graph models</a>
+(ERGMs), whose basic idea is sheer elegance in its simplicity.  You want to
+establish some distribution over graphs or networks; you decree some set of
+functions of the graph to be the sufficient statistics; and then you make the
+log probability of any given graph proportional to a weighted sum of these
+statistics.  The weights are the parameters, and this is an exponential
+family.<sup>1</sup>.  They inherit all of the wonderfully convenient
+mathematical and statistical properties of exponential families in general,
+e.g., finding the maximum likelihood estimator by <a href="361.html">equating
+expected and observed values of the sufficient statistics</a>.  (This
+is also the maximum entropy distribution, though I <a href="../notebooks/max-ent.html">set little store by that</a>.)  They are also,
+with judicious choices of the statistics, quite spiffy-looking network models.
+This <a href="http://dx.doi.org/10.1353/dem.0.0045">paper by Goodreau et
+al.</a>, for instance, is exemplary in using them to investigate teenage
+friendship networks and what they can tell us about general social mechanisms,
+and deserves a post of its own.  (Indeed, a half-written post sits in my drafts
+folder.)  This is probably the best class of statistical models of networks now
+going, which I have happily taught and recommended to students, with a special
+push for <tt><a href="http://www.jstatsoft.org/v24/i01">statnet</a></tt>.
+
+<P>What Ale and I wanted to do was to find conditions under which maximum
+likelihood estimation would be consistent --- when we saw more and more data
+from the same source, our estimates of the parameters would come closer and
+closer to each other, and to the truth.  The consistency of maximum likelihood
+estimates for <em>independent</em> observations is classical, and but networks,
+of course, are full of <em>dependent</em> data.  People have proved the
+consistency of maximum likelihood for some kinds of models of time series and
+of spatial data, but those proofs (at least the ones we know) mostly turned on
+ordering or screening-off properties of time and space, lacking in arbitrary
+graphs.  Those which didn't turned on the "blocking" trick, where one argues
+that widely-separated events are nearly independent, and so approximates the
+dependent data by independent surrogates, plus weak corrections.  This can work
+with random fields <em>on</em> networks, as
+in <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/xiang11a.html">this
+excellent paper by Xiang and Neville</a>, but it doesn't seem to work for
+models <em>of</em> networks, where distance itself is endogenous.
+
+<P>I remember very distinctly sitting in Ale's office on a sunny October
+afternoon just over a year ago<sup>2</sup>, trying to find some way of making
+the blocking trick work, when it occurred to us that maybe the reason we
+couldn't show that estimates converged as we got more and more data from the
+same ERGM was that the very idea of "more and more data from the same ERGM" did
+not, in general, make sense.  <em>What</em> exactly prompted this thought I do
+not recall, though I dare say the fact that we had both recently
+read <a href="algae-2010-09.html#lauritzen">Lauritzen's book on
+sufficiency</a>, with its emphasis on repetitive and projective structures, had
+something to do with it.
+
+<P>The basic point is this.  Suppose we observe a social network among (say) a
+sample of 500 students at a high school, but know there are 2000 students in
+all.  We might think that the whole network should be described by some ERGM or
+other.  How, however, are we to estimate it from the mere sample?  Any graph
+for the whole network implies a graph for the sampled 500 students, so the
+toilsome and infeasible, but correct, approach would be to enumerate all
+whole-network graphs compatible with the observed sample graph, and take the
+likelihood to be the sum of their probabilities in the whole-network ERGM.  (If
+you do not strictly know how large the whole network is, then I believe you are
+strictly out of luck.)  This is not, of course, what people actually do.
+Rather, guided by experience with problems of survey sampling, regression, time
+series, etc., they have assumed that the <em>same</em> ERGM, with the same
+sufficient statistics and the same parameter values, applies to both the whole
+network and to the sample.  They have assumed, in other words, that the ERGMs
+form a <bf>projective family</bf>.
+
+<P>Once you recognize this, it turns out to be straightforward to show that
+projectibility imposes very strong restrictions on the sufficient statistics
+--- they have to obey a condition about how they "add up" across sub-graphs
+which we called<sup>3</sup> "having separable increments".  This condition is
+"physically" reasonable but not automatic, and I will not attempt to write it
+out in HTML.  (Read the paper!)  Conversely, so long as the statistics have
+such "separable increments", the exponential family is projectible.  (Pinning
+down the converse was the tricky bit.)  Once we have this, conditions for
+consistency of maximum likelihood turn out to be straightforward, as all the
+stuff about projectibility implies the <em>change</em> to the statistics when
+adding new data must be unpredictable from the old data.  The sufficient
+statistics themselves form a stochastic process with independent increments,
+something for which there is a lot of convergence theory.  (This
+does <em>not</em> mean the data must be independent, as we show by example.)
+All of these results prove to be perfectly general facts about exponential
+families of dependent variables, with no special connection to networks.
+
+<P>The punch-line, though, is that the most commonly used specifications for
+ERGMs all include &mdash; for good reasons! &mdash; statistics which break
+projectibility.  Models with "dyadic independence", including the models
+implicit or explicit in a lot
+of <a href="../notebooks/community-discovery.html">community discovery</a>
+work, turn out to be spared.  Anything more sophisticated, however, has got a
+very real, though admittedly somewhat subtle, mathematical pathology.
+Consistency of estimation doesn't even make sense, because there is no
+consistency under sampling.
+
+<P>We have some thoughts on where this leaves statistical models of networks,
+and especially about how to actually move forward constructively, but I will
+let you read about them in the paper.
+
+
+<P><em>Update</em>, next day: fixed typos, clarified a sentence and added a
+reference.
+
+<P><span class="blognotes">1: Or if, like me, you were brought up in
+statistical mechanics, a Boltzmann-Gibbs ensemble, with the statistics being
+the extensive thermodynamic variables (think "volume" or "number of oxygen
+molecules"), and the parameters their conjugate intensive variables (think
+"pressure" or "chemical potential of oxygen").  If this line of thought
+intrigues you,
+read <a href="http://projecteuclid.org/euclid.aoms/1177704470">Mandelbrot</a>.</span>
+
+<P><span class="blognotes">2: With merely a year between the idea and the
+submission, this project went forward with what is, for me, unseemly
+haste.</span>
+
+<P><span class="blognotes">3: We couldn't find a name for the property the
+statistics needed to have, so we made one up. If you have encountered it
+before, please let me know.</span>
+
+<P><span class="blognotes">
+<a href="cat_selfcentered.html">Self-Centered</a>;
+<a href="cat_networks.html">Networks</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 14, 2011 22:00 | <a href="http://bactra.org/weblog/837.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

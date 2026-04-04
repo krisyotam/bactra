@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Mixture Models (in Statistics)</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Mixture Models (in Statistics)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 10 May 2012</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder, because I don't feel like re-writing
+a textbook chapter.
+
+<P>One thing I will say here, which I don't emphasize in the textbook (but
+maybe should?) is that I think mixtures of models are
+probably <em>under</em>-used in applications.  This is because there's usually
+little theoretical reason to think that there is <em>a</em> true regression
+line (or whatever) for the whole population; there will often be multiple
+sub-populations, each with its own appropriate model...
+
+
+<ul>See also:
+	<li><a href="clustering.html">Clustering</a>
+	<li><a href="density-estimation.html">Density Estimation</a>
+	<li><a href="ensemble-ml.html">Ensemble Methods in Machine Learning</a>
+	<li><a href="factor-models.html">Factor Models</a>
+	<li><a href="model-selection.html">Model Selection</a>
+	<li><a href="inference-markov.html">Statistical Inference in Markov and Hidden Markov Models</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="topic-models.html">Topic Models</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>David J. Bartholomew, <cite>Latent Variable Models and Factor Analysis</cite>
+	<li>Hastie, Tibshirani, and Friedman, <cite>The Elements of Statistical Learning</cite>
+	</ul>
+
+<uL>Recommended, close ups:
+	<li>Animashree Anandkumar, Daniel Hsu, Sham M. Kakade, "A Method of Moments for Mixture Models and Hidden Markov Models", <a href="http://arxiv.org/abs/1203.0683">arxiv:1203.0683</a>
+	<li>David M. Blei, Andrew Y. Ng and Michael I. Jordan, "Latent Dirichlet Allocation", <a href="http://jmlr.csail.mit.edu/papers/v3/blei03a.html"><cite>Journal of Machine Learning Research</cite> <strong>3</strong> (2003): 993--1022</a> [See under <a href="topic-models.html">Topic Models</a>]
+	<li>Jiahua Chen and Xianming Tan, "Inference for Multivariate Normal
+Mixtures", <a href="http://arxiv.org/abs/0805.3906">arxiv:0805.3906</a> [Little
+of the machinery looks like it depends on using mixtures of <em>normals</em>]
+	<li>Jeffrey W. Miller and Matthew T. Harrison
+		<ul>
+		<li>"A simple example of Dirichlet process mixture inconsistency for the number of components", pp. 199--206 of Burges et al. (eds), NIPS 2013, <a href="http://arxiv.org/abs/1301.2708">arxiv:1301.2708</a>
+		<li>"Inconsistency of Pitman-Yor Process Mixtures for the Number of Components", <a href= "http://jmlr.org/papers/v15/miller14a.html"><cite>Journal of Machine Learning Research</cite> <strong>15</strong> (2014): 3333--3370</a>
+		</ul>
+	<li>Babak Shahbaba, "Discovering Hidden Structure Using Mixture Models: Application to Nonlinear Time Series Processes", <a href="http://dx.doi.org/10.2202/1558-3708.1609"><cite>Studies in Nonlinear Dynamics and Econometrics</cite> <strong>13:2</strong> (2009): 5</a> [Not as groundbreaking as it makes itself sound, but still interesting]
+	<li>Christopher Tosh, Sanjoy Dasgupta, "Maximum Likelihood Estimation for Mixtures of Spherical Gaussians is NP-hard", <cite>Journal of Machine Learning Research</cite> <strong>18</strong> (2018): 175</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>The chapter on mixture models in <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite>
+	</ul>
+
+<ul>To read:
+	<li>Elizabeth S. Allman, Catherine Matias, John A. Rhodes, "Identifiability of parameters in latent structure models with many observed variables",
+<cite>Annals of Statistics</cite> <strong>37</strong> (2009): 3099--3132,
+<a href="http://arxiv.org/abs/0809.5032">arxiv:0809.5032</a>
+	<li>A. Anandkumar, D. Hsu, S. M. Kakade, "Learning High-Dimensional Mixtures of Graphical Models", <a href="http://arxiv.org/abs/1203.0697">arxiv:1203.0697</a>
+	<li>Karim Anaya-Izquierdo, Paul Marriott, "Local mixture models of exponential families", <a href="http://dx.doi.org/10.3150/07-BEJ6170"><cite>Bernoulli</cite> <strong>13</strong> (2007): 623--640</a>, <a href="http://arxiv.org/abs/0709.0447">arxiv:0709.0447</a>
+	<li>Florentina Bunea, Alexandre B. Tsybakov, Marten H. Wegkamp, Adrian Barbu, "Spades and Mixture Models", <cite>Annals of Statistics</cite> <strong>38</strong> (2010): 2525--2558, <a href="http://arxiv.org/abs/0901.2044">arxiv:0901.2044</a>
+	<li>Olivier Capp&eacute;, Eric Moulines, "On-line expectation-maximization algorithm for latent data models", <a href="http://dx.doi.org/10.1111/j.1467-9868.2009.00698.x"><cite>Journal of the Royal Statistical
+Society B</cite> <strong>71</strong> (2009): 593--613</a>, <a href="http://arxiv.org/abs/0712.4273">arxiv:0712.4273</a>
+p	<li>Gilles Celeux, St&eacute;phane Chr&eacute;tien, Florence Forbes, "A Component-wise EM Algorithm for Mixtures", <cite>Journal of Computational and Graphical Statistics</cite> <strong>10</strong> (2001): 697--712, <a href="http://arxiv.org/abs/1201.5913">arxiv:1201.5913</a>
+	<li>Natalie Doss, Yihong Wu, Pengkun Yang, Harrison H. Zhou, "Optimal estimation of high-dimensional location Gaussian mixtures", <a href="http://arxiv.org/abs/2002.05818">arxiv:2002.05818</a>
+	<li>Elisabeth Gassiat, Ramon Van Handel
+		<ul>
+		<li>"The local geometry of finite mixtures", <a href="http://arxiv.org/abs/1202.3482">arxiv:1202.3482</a>
+		<li>"Consistent order estimation and minimal penalties", <a href="http://arxiv.org/abs/1002.1280">arxiv:1002.1280</a>
+		</ul>
+	<li>Lancelot F. James, David J. Marchette and Carey Priebe, "Consistent
+estimation of mixture
+complexity", <a href="http://dx.doi.org/10.1214/aos/1013203454"><cite>Annals of
+Statistics</cite> <strong>29</strong> (2001): 1281--1296</a>
+	<li>Hiroyuki Kasahara and Katsumi Shimotsu, "Non-parametric identification and estimation of the number of components in multivariate mixtures",
+<a href="http://dx.doi.org/10.1111/rssb.12022"><cite>Journal of the Royal Statistical Society: Series B</cite> forthcoming</a>
+	<li>Mikhail Kovtun, Igor Akushevich, Kenneth G. Manton and H. Dennis
+Tolley
+		<ul>
+		<li>"Linear Latent Structure Analysis: Mixture Distribution
+Models with Linear Constraints", <a
+href="http://arxiv.org/abs/math.PR/0507025">math.PR/0507025</a>
+		<li>"A New Efficient Algorithm for Construction of LLS
+Models", <a href="http://arxiv.org/abs/math.PR/0507021">math.PR/0507021</a>
+		</ul>
+	<li>Yanyuan Ma, Jeffrey D. Hart and Raymond J. Carroll, "Density Estimation in Several Populations With Uncertain Population Membership", <a href="http://dx.doi.org/10.1198/jasa.2011.tm10798"><cite>Journal of the American Statistical Association</cite> <strong>106</strong> (2011): 1180--1192</a>
+	<li>Geoffrey J. McLachlan and David Peel, <cite>Finite Mixture
+Models</cite>
+	<li>Volodymyr Melnykov and Ranjan Maitra, "Finite mixture models and model-based clustering", <a href="http://dx.doi.org/10.1214/09-SS053"><cite>Statistics Surveys</cite> <strong>4</strong>
+(2010): 80--116</a>
+	<li>Frank Nielsen, "$k$-MLE: A fast algorithm for learning statistical mixture models", <a href="http://arxiv.org/abs/1203.5181">arxiv:1203.5181</a>
+	<li>M. Pavlic and M. J. van der Laan, "Fitting of mixtures with
+unspecified number of components using cross validation distance
+estimate", <cite>Computational Statistics and Data
+Analysis</cite> <strong>41</strong> (2003): 413--428
+	<li>Titterington
+	<li>Guenther Walther, "The Average Likelihood Ratio for Large-scale Multiple Testing and Detecting Sparse Mixtures", <a href="http://arxiv.org/abs/1111.0328">arxiv:1111.0328</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/mixture-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/mixture-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Symbolic Dynamics </title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Symbolic Dynamics </h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:03</i>
+<br><i><a href="faq.html#5.4">First version</a>: 5 July 2001, major expansion 26 October 2005</i>
+
+<hr>
+
+<P>
+
+
+<P>A useful method for studying discrete-time dynamical systems with continuous
+state spaces.  The basic idea is to take the state space and partition it into
+a finite number of regions, each of which you label with some symbol.  Each
+point in the state space then gives you an infinite sequence of symbols: the
+symbol for the cell of the partition of the original point, the symbol for the
+cell of its first iterate, its second, and so forth.  Normally this involves
+some loss of information, since you're going from continuous to discrete
+values.  The symbolic dynamics are often <a
+href="stochastic-processes.html">stochastic</a> even when the continuous
+dynamics are deterministic, for starters.  So why do this?
+
+<P>One reason is that the dynamics <em>as such</em> are drastically simplified.
+Let me introduce some notation here.  Write \( x \) for the continuous
+state, \( f \) for the map, and \( \phi \) for the function taking
+states to symbols.  Then the symbol sequence \( s = \phi(x) \phi(f(x))
+\phi(f^2(x)) \phi(f^3(x)) \ldots \) .  Now suppose I started with
+\( f(x) \) instead; my sequence would be
+\( \phi(f(x)) \phi(f^2(x)) \phi(f^3(x)) \ldots \) .  So the dynamics on
+the space of symbol sequences just consists of shifting to the right:
+\( s_0 s_1 s_2 \ldots \mapsto s_1 s_2 \ldots \) .  (This is called
+the <em>shift map</em>.)  This is completely trivial.  All of the structure in
+the problem has been shifted from the map to space of sequences.  For instance,
+certain subsequences may not occur at all, or differ in probability.  But we
+have a lot of tools for studying sets of discrete symbol sequences --- not just
+stochastic process theory, but the theory of <a href="computation.html">formal
+languages</a>, for instance, so that we can write out the abstract automata
+which <em>generate</em> the symbol sequences produced by the dynamics.
+
+<P>The other reason for using symbolic dynamics is that there are important
+cases where one can find <em>generating partitions</em> --- mappings into
+symbols where there is a one-to-one correspondence between continuous states
+and the symbol sequences they generate.  In these cases, studying the symbolic
+dynamics is completely equivalent to studying the original dynamics.
+Remarkably enough, even with a generating partition, the symbolic dynamics can
+be stochastic for an underlying deterministic system.  In this way, for
+instance, one can show that some kinds of (sufficiently chaotic) deterministic
+dynamics are in a sense completely equivalent to sources of independent,
+identically-distributed random variables.
+
+<P>To go off on a tangent, there's something of a movement in <a
+href="cognitive-science.html">cognitive science</a> which sets up an opposition
+between computation, conceived in the usual symbol-manipulation sense, and
+continuous nonlinear dynamics.  This seems to me <a
+href="dynamics-cognition.html">quite wrong-headed</a>, if only because the
+existence of generating partitions shows how symbol-manipulating computation
+can be <em>completely equivalent</em> to a dynamical system.  Computation
+is <em>intrinsic</em> to dynamics, but that's another
+<a href="computational-mechanics.html">topic</a>. 
+
+<P>The most fundamental reason I like symbolic dynamics is that I know a lot 
+of <a href="../research/">tricks for predicting discrete stochastic 
+processes</a>, and want to exploit them as widely as possible. 
+
+<ul>See also:
+	<li><a href="computation.html">Computation, Automata and Formal 
+Languages</a> 
+	<li><a href="computational-mechanics.html">Computational Mechanics</a> 
+	<li><a href="dynamics-congition.html">Dynamics in Cognitive Science</a>
+	<li><a href="ergodic-theory.html">Ergodic Theory</a> 
+	<li><a href="information-theory.html">Information Theory</a> 
+	<li><a href="chaos.html">Nonlinear Dynamics</a> 
+	<li><a href="time-series.html">Time Series</a> 
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Remo Badii and Antonio Politi, <cite>Complexity: Hierarchical 
+Structures and Scaling in Physics</cite> [<a 
+href="../reviews/badii-and-politi/">Review</a>, with some more explanation] 
+	<li>C. Beck and F. Sch&ouml;gl, <cite>Thermodynamics of Chaotic 
+Systems</cite> [Applying the thermodynamic formalism to symbolic dynamics] 
+	<li>R. L. Devaney, <cite>A First Course in Chaotic Dynamical 
+Systems</cite> 
+	<li>Bruce P. Kitchens, <cite>Symbolic Dynamics</cite> [More algebraic 
+and less dynamical or probabilistic than I'd hoped.  But useful.] 
+	<li>Douglas Lind and Brian Marcus, <cite>Introduction to Symbolic
+Dynamics and Coding</cite>
+	</ul>
+
+<ul>Recommended, close ups:
+	<li>R. L. Adler and B. Weiss, "Entropy, a Complete Metric Invariant for
+Automorphisms of the Torus", <citE>Proceedings of the National Academy of
+Sciences</cite> (USA) <strong>57</strong> (1967): 1573--1576
+[<a href="http://www.pnas.org/cgi/reprint/57/6/1573">PDf reprint</a>.  Classic
+and cute, if somewhat specialized, paper.]
+	<li>Peter beim Graben and Harald Atmanspacher, "Complementarity in
+Classical Dynamical Systems", <a
+href="http://arxiv.org/abs/nlin.CD/0407046">nlin.CD/0407046</a> [A really cool,
+if rather counter-intuitive, result about how one can get something which looks
+rather like quantum-mechanical "complementarity" (i.e., incompatible
+observables) from differing symbolic partitions of a single classical dynamical
+system.  I hasten to add that this is <em>not</em> how I think <a
+href="quantum-mechanics.html">quantum mechanics</a> works, and I'm pretty sure
+it's not how beim Graben and Atmanspacher think it works.]
+	<li>P.-M. Binder and Juan M. Pedraza, "Nonregular Languages in the
+Kicked Rotor," <cite>Physical Review E</cite> <strong>62</strong> (2000):
+R5883--R5886
+	<li>Erik Bollt, Pawel Gora, Andrzej Ostruszka, and Karol Zyczkowski,
+"Basis Markov Partitions and Transition Matrices for Stochastic Systems",
+<a href="http://arxiv.org/abs/nlin.CD/0605017">arxiv:nlin.CD/0605017</a>
+	<li>Erik M. Bollt, Theodore Stanford, Ying-Cheng Lai and Karol 
+Zyczkowski, "What Symbolic Dynamics Do We Get with a Misplaced Partition?  On 
+the Validity of Threshold Crossings Analysis of Chaotic Time-Series," 
+<cite>Physica D</cite> <strong>154</strong> (2001): 259--286 [Short answer: You
+get <em>really wrong</em> symbolic dynamics.]
+	<li>Milena C. Cuellar and P.-M. Binder, "Reducing Noise in Discretized
+Time Series", <cite>Physical Review E</cite> <strong>64</strong> (2001): 046211
+	<li>Ruslan L. Davidchack, Ying-Cheng Lai, Erik M. Bollt and Mukeshwar 
+Dhamala, "Estimating Generating Partitions of Chaotic Systems by Unstable 
+Periodic Orbits," <cite>Physical Review E</cite> <Strong>61</strong> (2000): 
+1353--1356 
+	<li>Stefano Galatolo, Mathieu Hoyrup, and Crist&oacute;bal Rojas,
+"Effective symbolic dynamics, random points, statistical behavior, complexity
+and entropy", <a href="http://arxiv.org/abs/0801.0209">arxiv:0801.0209</a>
+[<em>All</em>, not almost all, Martin-Lof points are statistically
+typical.]
+	<li>Yoshito Hirata, Kevin Judd and Kazuyuki Aihara, "Characterizing
+chaotic response of a squid axon through generating partitions", <a
+href="http://dx.doi.org/10.1016/j.physleta.2005.07.081"><cite>Physics Letters
+A</cite> <strong>346</strong> (2005): 141--147</a>
+	<li>Yoshiro Hirata, Kevin Judd and Devin Kilaminster, "Estimating a
+generating partition from observed time series: Symbolic shadowing", <a
+href="http://link.aps.org/abstract/PRE/v70/e016215"><cite>Physical Review
+E</cite> <strong>70</strong> (2004): 016215</a> [A very elegant answer to "how
+do we actually find a generating partition then?"]
+	<li>Matthew B. Kennel and Michael Buhl, "Estimating good discrete 
+partitions from observed data: symbolic false nearest neighbors", <a 
+href="http://arxiv.org/abs/nlin.CD/0304054">nlin.CD/0304054</a> = <citE> 
+Physical Review Letters</cite> <strong>91</strong> (2003): 084102 
+	<li>X. Z. Tang, E. R. Tracy, A. D. Boozer, A. deBrauw, and R. Brown, "Symbol sequence statistics in noisy chaotic signal reconstruction", <a href="https://doi.org/10.1103/PhysRevE.51.3871"><cite>Physical Review E</cite> <strong>51</strong> (1995): 3871</a>
+	</ul> 
+
+<ul>Sort-of recommended:
+	<li>Elena S. Dimitrova, John J. McGee, and Reinhard C. Laubenbacher,
+"Discretization of Time Series
+Data", <a href="http://arxiv.org/abs/q-bio.OT/0505028">q-bio.OT/0505028</a>
+[There are some interesting ideas here, and I like that they tested the ability
+of their discretization method to preserve information (in some sense) within
+and across time-series.  But they don't <em>compare</em> its ability to
+preserve information with other discretization schemes (say, applying
+randomly-chosen cut-offs), and gave me no sense of why the scheme itself should
+work.]
+	</ul>
+
+<ul>To read: 
+	<li>Jon Aaronson and Hotoshi Nakada, "Exchangeable, Gibbs and
+equilibrium measures for Markov subshifts", <a
+href="http://arxiv.org/abs/math.PR/0505011">math.PR/0505011</a>
+	<li>Fatihcan Atay, Sarika Jalan and J&uuml;rgen Jost, "Randomness,
+chaos, and
+structure", <a href="http://arxiv.org/abs/0711.4293">arxiv:0711.4293</a>
+	<li>Rajeev K. Azad, J. Subba Rao, and Ramakrishna Ramaswamy, "Symbol 
+sequence analysis of climatic time signals", 
+<a href="http://dx.doi.org/10.1016/j.nonrwa.2003.11.003"><cite>Nonlinear
+Analysis: Real-World Applications</cite> <strong>5</strong> (2004):
+487--500</a>
+	<li>Peter beim Graben, J. Douglas Saddy, Matthias Schlesewsky and 
+J&uuml;rgen Kurths, "Symbolic Dynamics of Event-Related Brain Potentials," 
+<cite>Physical Review E</cite> <strong>62</strong> (2000): 5518--5541 
+	<li>Camillo Cammarota and Enrico Rogora, "Spectral and symbolic
+analysis of heart rate data during the tilt
+test", <a href="http://dx.doi.org/10.1103/PhysRevE.74.042903"><cite>Physical
+Review E</cite> <strong>74</strong> (2006): </a>
+	<li>Julien Cervelle, Enrico Formenti, Pierre Guillon, "Sofic Trace of a
+Cellular
+Automaton", <a href="http://arxiv.org/abs/math.DS/0703241">math.DS/0703241</a>
+[When can the sequence of states at a particular site in a
+1D <a href="cellular-automata.html">cellular automaton</a> give us a sofic
+shift, in the sense?]
+	<li>J.-R. Chazottes, Z. Coelho, P. Collet
+		<ul>
+		<li>"Poisson processes for subsystems of finite type in symbolic dynamics", <a href="http://arxiv.org/abs/0804.2550">arxiv:0804.2550</a>
+		<li>"On the asymptotic measure of periodic subsystems of finite type in symbolic dynamics", <a href="http://arxiv.org/abs/0804.2551">arxiv:0804.2551</a>
+		</ul>
+	<li>J.-R. Chazottes, G. Keller, "Pressure and Equilibrium States in Ergodic Theory", <a href="http://arxiv.org/abs/0804.2562">arxiv:0804.2562</a>
+	<li>J.-R. Chazottes, L. Ramirez and E. Ugalde, "Finite type
+approximations of Gibbs measures on sofic
+subshifts", <a
+href="http://dx.doi.org/10.1088/0951-7715/18/1/023"><cite>Nonlinearity</cite> <strong>18</strong>
+(2005): 445--463</a>
+[<a href="http://www.ifisica.uaslp.mx/~ugalde/Sobretiros/2005ChRU.pdf">PDF
+reprint</a> via Dr. Ugalde]
+	<li>Jean-Rene Chazottes, Edgardo Ugalde
+		<ul>
+		<li>"Projection of Markov Measures May be Gibbsian",
+<cite>Journal of Statistical Physics</cite> <Strong>111</strong> (2003): 1245--1272
+		<li>"On the preservation of Gibbsianness under symbol amalgamation", <a href="http://arxiv.org/abs/0907.0528">arxiv:0907.0528</a>
+		</ul>
+	<li>Alex Clark and Lorenzo Sadun, "When size matters: subshifts and 
+their related tiling spaces," <a 
+href="http://arxiv.org/abs/math.DS/0201152">math.DS/0201152</a> 
+	<li>Ethan M. Coven and Zbigniew H. Nitecki, "On the genesis of symbolic
+dynamics as we know
+it", <a href="http://arxiv.org/abs/math.DS/0611322">math.DS/0611322</a>
+	<li>Jean-Charles Delvenne, Petr Kurka and Vincent Blondel, 
+"Computational Universality in Symbolic Dynamical Systems", <a 
+href="http://arxiv.org/abs/cs.CC/0404021">cs.CC/0404021</a> 
+	<li>Tomasz Downarowicz
+		<ul>
+		<li><cite>Entropy in Dynamical Systems</cite>
+		<li>"Symbolic extensions of smooth interval maps",
+<a href="http://projecteuclid.org/euclid.ps/1274198273"><cite>Probability Surveys</cite> <strong>7</strong> (2010):
+84--104</a>
+		</ul>
+	<li>J. M. Finn, J. D. Goettee, Z. Toroczkai, M. Anghel and B. P.  Wood,
+"Estimation of entropies and dimensions by nonlinear symbolic time series
+analysis", <a
+href="http://dx.doi.org/10.1063/1.1555471"><cite>Chaos</cite> <strong>13</strong>
+(2003): 444--456</a>
+	<li>Najah F. Ghalyan, David J. Miller and Asok Ray, "A Locally Optimal Algorithm for Estimating a Generating Partition from an Observed Time Series and Its Application to Anomaly Detection", <a href="https://doi.org/10.1162/neco_a_01101"><citE>Neural Computation</cite> <strong>30</strong> (2018): 2500--2529</a>
+	<li>Bai-lin Hao 
+		<ul> 
+		<li><citE>Applied Symbolic Dynamics</cite> 
+		<li>"Applied Symbolic Dynamics," <a 
+href="http://arxiv.org/abs/chao-dyn/9806025">chao-dyn/9806025</a> [Presumably a 
+resume of the book]
+		</ul> 
+	<li>Yoshito Hirata and Kevin Judd, "Constructing dynamical systems with
+specified symbolic
+dynamics", <a href="http://dx.doi.org/10.1063/1.1944467"><cite>Chaos</cite>
+<strong>15</strong> (2005): 033102</a>
+	<li>Detlef Holstein and Holger Kantz, "Optimal Markov approximations and generalized embeddings", <a href="http://dx.doi.org/10.1103/PhysRevE.79.056202"><cite>Physical Review E</cite> <strong>79</strong> (2009): 056202</a>
+	<li>Steven Huntsman, "Effective statistical physics of Anosov systems",
+<a href="http://arxiv.org/abs/1009.2127">arxiv:1009.2127</a>
+	<li>Sarika Jalan, Fatihcan M. Atay and J&uuml;rgen Jost, "Detection of
+synchronised chaos in coupled map networks using symbolic
+dynamics", <a href="http://arxiv.org/abs/nlin.CD/0510057">nlin.CD/0510057</a>
+	<li>Anders Johansson, Anders Oberg, and Mark
+Pollicott, "Countable state shifts and uniqueness of g-measures",
+<a href="http://arxiv.org/abs/math.DS/0509109">math.DS/0509109</a>
+	<li>Svetlana Katok and Ilie Ugarovici, "Symbolic Dynamics for the Modular
+Surface and Beyond", <cite>Bulletion of the American Mathematical Scoeity</cite>
+<strong>44</strong> (n.s., 2007): 87--132
+[<a
+href="http://www.ams.org/bull/2007-44-01/S0273-0979-06-01115-3/S0273-0979-06-01115-3.pdf">PDF</a>]
+	<li>Ljupco Kocarev and David M. Walker, "Compactness of Symbolic 
+Sequences from Chaotic Systems," <cite>Physics Letters 
+A</cite> <strong>274</strong> (2000): 200--205 
+	<li>Wolfgang Krieger, "On <em>g</em>-functions for subshifts",
+<a href="http://projecteuclid.org/euclid.lnms/1196285831">pp. 306--316 in  Dee Denteneer, Frank den Hollander, Evgeny Verbitskiy, eds., <cite>Dynamics and Stochastics: Festschrift in honor of M. S. Keane</cite></a>
+	<li>Christophe Letellier, "Estimating the Shannon Entropy: Recurrence
+Plots versus Symbolic Dynamics", <a
+href="http://dx.doi.org/10.1103/PhysRevLett.96.254102"><cite>Physical Review
+Letters</cite> <strong>96</strong> (2006): 254102</a>
+	<li>Kevin McGoff, "Random subshifts of finite type", <a href="http://arxiv.org/abs/1006.1325">arxiv:1006.1325</a>
+	<li>Diana A. Mendes, Vivaldo M. Mendes, J. Sousa Ramos, "Symbolic
+Dynamics in a Matching Labour Market
+Model",<a href="http://arxiv.org/abs/nlin.CD/0608002">nlin.CD/0608002</a>
+	<li>George Osipenko, <cite>Lectures on Symbolic Analysis of Dynamical
+Systems</cite> [<a href="http://www.neva.ru/journal/osipenko/sad.pdf">Online
+PDF</a>]
+	<li>Shou-Li Peng and Ke-Fei Cao, <cite>Star Products in One-Dimensional
+Symbolic Dynamics</cite>
+	<li>Simone Pigolotti, Sandeep Krishna, Mogens H. Jensen, "Symbolic dynamics of biological feedback networks", <cite>Physical Review Letters</cite>
+<strong>102</strong> (2009): 088701, <a href="http://arxiv.org/abs/0806.0276">arxiv:0806.0276</a>
+	<li>Marcus Pivato, "Cellular Automata vs. Quasistrumian
+Shifts", <cite>Ergodic Theory and Dynamical
+Systems</cite> <strong>forthcoming</strong> (2005) = <a
+href="http://arxiv.org/abs/math.DS/0503502">math.DS/0503502</a>
+	<li>David Richeson, Jim Wiseman, "Symbolic dynamics for nonhyperbolic systems", <a href="http://arxiv.org/abs/0909.0882">arxiv:0909.0882</a>
+	<li>E. Arthur Robinson and Ayse A. Sahin, "On the Existence of Markov 
+Partitions for   \( \mathbb{Z}^d \)  Actions", <cite>Journal of the 
+London Mathematical Society</cite> <strong>69</strong> (2004): 693--706 
+	<li>Ben-Zion Rubshtein, "On a class of one-sided Markov shifts", 
+<a href="http://arxiv.org/abs/math.DS/0406059">math.DS/0406059</a> 
+	<li>Peter I. Saparin, Wolfgang Gowin, J&uuml;rgen Kurths, and Dieter
+Felsenber, "Quantification of cancellous bone structure using symbolic dynamics
+and measures of complexity", <cite>Physical Review E</cite> <strong>58</strong>
+(1998): 6449--6459 [<a
+href="http://dx.doi.org/10.1103/PhysRevE.58.6449">Journal link</a>]
+	<li>Hiroki Takahasi, "Level-2 Large Deviation Principle for Countable Markov Shifts Without Gibbs States", <a href="https://doi.org/10.1007/s10955-023-03126-2"><cite>Journal of Statistical Physics</cite> <strong>190</strong> (2023): 120</a>
+	<li>Hiroshi Teramoto and Tamiki Komatsuzaki, "How does a choice of Markov partition affect the resultant symbolic dynamics?", <cite>Chaos</cite>
+<strong>20</strong> (2010): 037113 [<a href="http://hdl.handle.net/2115/44123">PDF reprint</a>]
+	<li>Roy Wilds and Leon Glass, "Contrasting methods for symbolic
+analysis of biological regulatory networks", <a href="http://dx.doi.org/10.1103/PhysRevE.80.062902"><citE>Physical Review E</cite> <strong>80</strong> (2009): 062902</a>
+	<li>H.-M. Xie, <cite>Grammatical Complexity and One-Dimensional
+Dynamical Systems</cite>
+	<li>Jisang Yoo, "On Factor Maps that Send Markov Measures to Gibbs
+Measures", <a href="http://dx.doi.org/10.1007/s10955-010-0084-8"><cite>Journal of Statistical Physics</cite>
+<strong></strong> (2010): 1055--1070</a>
+	<li>Liqiang Zhu, Ying-Cheng Lai, Frank C. Hoppensteadt and Erik M.
+Bollt, "Numerical and experimental investigation of the effect of filtering on
+chaotic symbolic dynamics", <a
+href="http://dx.doi.org/10.1063/1.1520090"><cite>Chaos</cite> <strong>13</strong>
+(2003): 410--419
+	</ul> 
+
+<em>Previous versions</em>: 2005-11-13 14:07
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/symbolic-dynamics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/symbolic-dynamics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

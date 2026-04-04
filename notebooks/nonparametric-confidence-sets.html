@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Nonparametric Confidence Sets for Functions</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Nonparametric Confidence Sets for Functions</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 30 August 2019</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet another inadequate placeholder, for an important technical topic
+in <a href="statistics.html">statistics</a>.  (I don't work on it, but I need
+to understand it better than I do.)  In particular, I cannot give you a
+good, <em>intuitive</em> explanation for why
+"just <a href="bootstrap.html">bootstrap</a>" doesn't work.
+
+<P>See also:
+	<a href="confidence-sets.html">Confidence Sets</a>
+
+<ul>Recommended:
+	<li><a href="http://www.stat.cmu.edu/~genovese/">Christopher R. Genovese</a> and <a href="https://www.stat.cmu.edu/~larry/">Larry Wasserman</a>
+		<ul>
+		<li>"Confidence sets for
+nonparametric wavelet regression", <a
+href="http://dx.doi.org/10.1214/009053605000000011"><cite>Annals of
+Statistics</cite> <strong>33</strong> (2005): 698--729</a>,  <a
+href="http://arxiv.org/abs/math.ST/0505632">math.ST/0505632</a>
+		<li>"Adaptive Confidence
+Bands", <a href="http://dx.doi.org/10.1214/07-AOS500"><cite>Annals of Statistics</cite> <strong>36</strong> (2008): 875--905</a>, <a href="http://arxiv.org/abs/math.ST/0701513">math.ST/0701513</a>
+		</ul>
+	<li>Evarist Gin&eacute; and Richard Nickl, <cite><a href="http://cambridge.org/9781107043169">Mathematical Foundations of Infinite-Dimensional Statistical Models</a></cite>
+	<li>Peter Hall, "On Bootstrap Confidence Intervals in Nonparametric
+Regression", <a href="http://projecteuclid.org/euclid.aos/1176348652"><cite>Annals of Statistics</cite> <strong>20</strong> (1992): 695--711</a>
+	<li>Peter Hall and Joel Horowitz, "A simple bootstrap method for constructing nonparametric confidence bands for functions", <a href="http://dx.doi.org/10.1214/13-AOS1137"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 1892--1921</a>, <a href="http://arxiv.org/abs/1309.4864">arxiv:1309.4864</a>
+	</ul>
+
+<ul>To read:
+	<li>Timothy B. Armstrong, Michal Koles&aacute;r, "Simple and Honest Confidence Intervals in Nonparametric Regression", <a href="http://arxiv.org/abs/1606.01200">arxiv:1606.01200</a>
+	<li>Andrii Babii, "Honest Confidence Sets in Nonparametric IV Regression and Other Ill-Posed Models", <a href="https://doi.org/10.1017/S0266466619000380"></cite>Econometric Theory</cite> <strong>36</strong> 2020: 658--706</a>, <a href="http://arxiv.org/abs/1611.03015">arxiv:1611.03015</a>
+	<li>Adam D. Bull, "Honest adaptive confidence bands and self-similar functions", <a href="http://dx.doi.org/10.1214/12-EJS720"><cite>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 1490--1516</a>,
+<a href="http://arxiv.org/abs/1110.4985">arxiv:1110.4985</a>
+	<li>Adam D. Bull, Richard Nickl, "Adaptive confidence sets in $L^2$",
+<a href="http://dx.doi.org/10.1007/s00440-012-0446-z"><cite>Probability Theory and Related Fields</cite>
+<strong>156</strong> (2013): 889--919</a>
+	<li>T. Tony Cai, "Minimax and Adaptive Inference in Nonparametric Function Estimation", <a href="http://dx.doi.org/10.1214/11-STS355"><cite>Statistical Science</cite> <Strong>27</strong> (2012): 31--50</a>
+	<li>T. Tony Cai and Mark G. Low, "An adaptation theory for
+nonparametric confidence intervals", <a
+href="http://dx.doi.org/10%2E1214/009053604000000049"><cite>Annals of
+Statistics</cite> <strong>32</strong> (2004): 1805--1840</a>, <a
+href="http://arxiv.org/abs/math.ST/0503662">math.ST/0503662</a>
+, 	<li>Victor Chernozhukov, Denis Chetverikov, and Kengo Kato, "Anti-concentration and honest, adaptive confidence bands", <a href="http://dx.doi.org/10.1214/14-AOS1235"><cite>Annals of Statistics</cite> <strong>42</strong> (2014):  1787--1818</a>, <a href="http://arxiv.org/abs/1303.7152">arxiv:1303.7152</a>
+	<li>P. L. Davies, A. Kovac and M. Meise, "Nonparametric Regression, Confidence Regions and Regularization", <a href="http://arxiv.org/abs/0711.0690">arxiv:0711.0690</a>
+	<li>Lutz Duembgen, Jon A. Wellner, "Confidence Bands for Distribution Functions: A New Look at the Law of the Iterated Logarithm", <a href="http://arxiv.org/abs/1402.2918">arxiv:1402.2918</a>
+	<li>Heng Lian, "Empirical Likelihood Confidence Intervals for Nonparametric Functional Data Analysis", <a href="http://arxiv.org/abs/0904.0843">arxiv:0904.0843</a>
+	<li>Marc Hoffmann and Richard Nickl, "On adaptive inference and confidence bands", <a href="http://projecteuclid.org/euclid.aos/1322663462"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 2383--2409</a>
+	<li>Matthieu Lerasle, "Adaptive non-asymptotic confidence balls in density estimation", <a href="http://arxiv.org/abs/1007.4528">arxiv:1007.4528</a>
+`	<li>James Robins and Aad van der Vaart, "Adaptive
+nonparametric confidence sets", <cite>Annals of Statistics</cite>
+<strong>34</strong> (2006):
+229--253, <a href="http://arxiv.org/abs/math/0605473">arxiv:math/0605473</a>
+["We construct honest confidence regions for a Hilbert space-valued parameter
+in various statistical models. The confidence sets can be centered at arbitrary
+adaptive estimators, and have diameter which adapts optimally to a given
+selection of models."]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/nonparametric-confidence-sets.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/nonparametric-confidence-sets.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

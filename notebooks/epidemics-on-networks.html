@@ -1,0 +1,265 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Epidemics (or Epidemic Models) on Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Epidemics (or Epidemic Models) on Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 06 Feb 2026 14:19</i>
+<br><i><a href="faq.html#5.4">First version</a>: 9 November 2019 (or earlier)</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder, at the intersection of
+<a href="epidemic-models.html">epidemic models</a> and
+<a href="network-data-analysis.html">network data analysis</a>.
+
+<ul>See also:
+	<li><a href="branching-processes.html">Branching Processes</a>
+	</ul>
+
+<ul>Recommended (big picture):
+	<li>Alun L. Lloyd and Robert M. May, "How Viruses Spread Among Computers and People", <a href="https://doi.org/10.1126/science.1061076"><cite>Science</cite> <strong>292</strong> (2001): 1316--1317</a>
+	<li>Istav&aacute;n Z. Kiss, Joel C. Miller and Peter L. Simon, <cite><a href="https://doi.org/10.1007/978-3-319-50806-1">Mathematics of Epidemics on Networks: From Exact to Approximate Models</a></cite> [<a href="http://bactra.org/reviews/kiss-et-al-epidemics-on-networks.html">Review</a>]
+	<li>Mark E. J. Newman, "The spread of epidemic disease on networks",
+<a href="https://doi.org/10.1103/PhysRevE.66.016128"><cite>Physical Review E</cite> <strong>66</strong> (2002): 016128</a>, <a href="http://arxiv.org/abs/cond-mat/0205009">arxiv:cond-mat/0205009</a>
+	</ul>
+
+<ul>Recommended (close-ups):
+	<li>F. Altarelli, A. Braunstein, L. Dall'Asta, and R. Zecchina, "Large deviations of cascade processes on graphs", <a href="http://dx.doi.org/10.1103/PhysRevE.87.062115"><cite>Physical Review E</cite> <strong>87</strong> (2013): 062115</a>, <a href="http://arxiv.org/abs/1305.5745">arxiv:1305.5745</a> [See
+comments under <a href="social-contagion.html">"Social Contagion, Information Cascades, Diffusion of Innovations, Etc."</a>]
+	<li>Frank Ball, Denis Millison and Gianpaolo Scalia-Tomba,
+"Epidemics with Two Levels of Mixing",
+<a href="https://doi.org/10.1214/aoap/1034625252"><cite>Annals of Applied Probability</cite> <strong>7</strong> (1997): 46--89</a>
+	<li>Tom Britton, "Epidemic models on social networks -- with inference", <a href="http://arxiv.org/abs/1908.05517">arxiv:1908.05517</a>
+	<li>Moez Draief and Laurent Massouli&eacute;, <cite><a href="http://bactra.org/weblog/algae-2010-01.html#epidemics">Epidemics and Rumors in Complex Networks</a></cite>
+	<li>Dean Eckles, Elchanan Mossel, M. Amin Rahimian, Subhabrata Sen, "Long ties accelerate noisy threshold-based contagions", 
+<a href="https://doi.org/10.1038/s41562-024-01865-0"><cite>Nature Human Behavior</cite> <strong>8</strong> (2024): 1057--1064</a>, <a href="http://arxiv.org/abs/1810.03579">arxiv:1810.03579</a>
+	<li>Y. Moreno, R. Pastor-Satorras and A. Vespignani
+		<ul>
+		<li>"Epidemic Spreading in Scale-Free Networks", <a href="https://doi.org/10.1103/PhysRevLett.86.3200"><cite>Physical Review Letters</cite> <strong>86</strong> (2001): 3200</a>
+		<li>"Epidemic dynamics and endemic states in complex networks", <a href="https://doi.org/10.1103/PhysRevE.63.066117"><cite>Physical Review E</cite> <strong>63</strong> (2001): 066117</a>
+		<li>"Epidemic outbreaks in complex heterogeneous networks", <a href="https://doi.org/10.1140/epjb/e20020122"><cite>European Physical Journal</cite> B <strong>26</strong> (2002): 521--529</a>
+		</ul>
+	<li>Hao Peng, Azadeh Nematzadeh, Daniel M. Romero, Emilio Ferrara, "Network Modularity Controls the Speed of Information Diffusion", <a href="http://arxiv.org/abs/1910.05870">arxiv:1910.05870</a>
+	<li>Thomas House, Matt J Keeling, "Epidemic prediction and control in clustered populations", <a href="https://doi.org/10.1016/j.jtbi.2010.12.009"><cite>Journal of Theoretical Biology</cite> <strong>272</strong> (2011): 1--7</a>, <a href="http://arxiv.org/abs/1012.1974">arxiv:1012.1974</a>
+	<li>Eben Kenah and James M. Robins, "Second look at the spread of epidemics on networks", <a href="https://doi.org/10.1103/PhysRevE.76.036113"><cite>Physical Review E</cite> <strong>76</strong> (2007): 036113</a>, <a href="http://arxiv.org/abs/q-bio.QM/0610057">arxiv:q-bio.QM/0610057</a>
+	<li>Seth A. Marvel, Travis Martin, Charles R. Doering, David Lusseau and M. E. J. Newman, "The small-world effect is a modern phenomenon", <a href="http://arxiv.org/abs/1310.2636">arxiv:1310.2636</a>
+	<li>R. M. May and R. M. Anderson, "The Transmission Dynamics of Human Immunodeficiency Virus (HIV)", <a href="https://doi.org/10.1098/rstb.1988.0108"><cite>Philosophical Transactions of the Royal Society of London</cite> B <strong>321</strong> (1988): 565--607</a> [This remarkable paper is the oldest one I can find which works out the consequences for an SIR model of  randomly-varying but uncorrelated node degrees (section 4.1).  Thus for instance they show that this makes the epidemic threshold \( \propto \frac{\mathrm{mean\ degree}}{\mathrm{mean\ squared\ degree}} \).  There's a chunk of work in the physics literature from the early 2000s which is just re-discovering this.  (More remarkably, May was
+of course trained as a theoretical physicist.)  <a href="https://www.jstor.org/stable/2396822">JSTOR</a>.]
+	<li>Joel C. Miller, Anja C. Slim, Erik M. Volz, "Edge-Based Compartmental Modeling for Infectious Disease Spread Part I: An Overview",
+<cite><a href="https://doi.org/10.1098/rsif.2011.0403"><cite>Journal of the
+Royal Society: Interface</cite> <strong>9</strong> (2012): 890--906</a>, <a href="http://arxiv.org/abs/1106.6320">arxiv:1106.6320</a>
+	<li>Joel C. Miller, Erik M. Volz
+		<ul>
+		<li>"Edge-based compartmental modeling for epidemic spread Part II: Model Selection and Hierarchies", 
+<a href="https://doi.org/10.1007/s00285-012-0572-3"><cite>Journal of Mathematical Biology</cite> <strong>67</strong> (2013): 869--899</a>, <a href="http://arxiv.org/abs/1106.6319">arxiv:1106.6319</a>
+		<li>"Edge-Based Compartmental Modeling for Infectious Disease Spread Part III: Disease and Population Structure", <a href="https://doi.org/10.1371/journal.pone.0069162"><cite>PLoS ONE</cite> <strong>8</strong> (2013): e69162</a>, <a href="http://arxiv.org/abs/1106.6344">arxiv:1106.6344</a>
+		</ul>
+	<li>Xiao-Long Peng, Xin-Jian Xu, Xinchu Fu, and Tao Zhou, "Vaccination intervention on epidemic dynamics in networks", <a href="http://dx.doi.org/10.1103/PhysRevE.87.022813"><cite>Physical Review E</cite> <strong>87</strong> (2013): 022813</a>, <a href="http://arxiv.org/abs/1302.5979">arxiv:1302.5979</a> ["Vaccination" here means random movement from a high-susceptibility state (the ordinary S) into a low-susceptibility state, and random movement back.]
+	<li>Guillaume St-Onge, Vincent Thibeault, Antoine Allard, Louis J. Dub&eacute;, Laurent H&eacute;bert-Dufresne, "School closures, event cancellations, and the mesoscopic localization of epidemics in networks with higher-order structure",
+<a href="http://arxiv.org/abs/2003.05924">arxiv:2003.05924</a> [Assume the
+network is bipartite, with one part being individuals and the other "sites",
+events or places, and that individuals can share the disease through, but only
+through, contact at the sites.  Further assume a heavy-tailed distribution for
+degree on both sides.  Then the prevalence at the high-degree sites can be much
+higher than the over-all prevalence, and the removing the high-degree sites can
+drastically raise the epidemic threshold.]
+	<li>Lisa Sattenspiel (with Alun Lloyd), <cite><a href="http://bactra.org/weblog/algae-2020-04.html#sattenspiel">The Geographic Spread of Infectious Diseases: Models and Applications</a></cite> [Covers network models
+as one approach to geography, among others.  <a href="https://www.jstor.org/stable/j.ctt7rxzd">JSTOR</a>]
+	<li>Laura M. Smith, Kristina Lerman, Cristina Garcia-Cardona, Allon G. Percus and Rumi Ghosh, "Spectral Clustering with Epidemic Diffusion",
+<a href="https://doi.org/10.1103/PhysRevE.88.042813"><cite>Physical Review E</cite> <strong>88</strong> (2013): 042813</a>, <a href="http://arxiv.org/abs/1303.2663">arxiv:1303.2663</a>
+	<li>Didia Vega-Oliveros, Luciano da F Costa and Francisco A. Rodrigues,
+"Rumor propagation with heterogeneous transmission in social networks",
+<a href="https://doi.org/10.1088/1742-5468/aa58ef"><cite>Journal of Statistical Mechanics: Theory and Experiment</cite> (2017): 023401</a>, <a href="http://arxiv.org/abs/1610.01012">arxiv:1610.01012</a>
+	</ul>
+
+<ul>Recommended, close-ups on "vaccination" / removal of nodes or edges to limit propagation:
+	<li>Reuven Cohen, Keren Erez, Daniel ben-Avraham, Shlomo Havlin
+		<ul>
+		<li>"Resilience of the Internet to random breakdowns",
+<a href="https://doi.org/10.1103/PhysRevLett.85.4626"><cite>Physical Review Letters</cite> <strong>85</strong> (2000): 4626--4628</a>, <a href="http://arxiv.org/abs/cond-mat/0007048">arxiv:cond-mat/0007048</a>
+		<li>"Breakdown of the Internet under intentional attack",
+<a href="https://doi.org/10.1103/PhysRevLett.86.3682"><cite>Physical Review Letters</cite> <strong>86</strong> (2001): 3682--3685</a>, <a href="http://arxiv.org/abs/cond-mat/0010251">arxiv:cond-mat/0010251</a>
+		</ul>
+	<li>Zhen Dai, Ping Li, Yan Chen, Kai Zhang, Jie Zhang, "Influential node ranking via randomized spanning trees", <a href="https://doi.org/10.1016/j.physa.2019.02.047"><cite>Physica A</cite> <strong>526</strong> (2019): 120625</a> [This is a purely numerical paper, but I find their centrality measure charmingly simple, and strongly suspect it's a Monte Carlo estimate of something more classical]
+	<li>V&iacute;ctor M. Egu&iacute;luz and Konstantin Klemm, "Epidemic Threshold in Structured Scale-Free Networks", <a href="https://doi.org/10.1103/PhysRevLett.89.108701"><cite>Physical Review Letters</cite> <strong>89</strong> (2002): 108701</a>, <a href="http://arxiv.org/abs/cond-mat/0205439">arxiv:cond-mat/0205439</a> [But graphs generated by this model are very weird, and that's really what drives the results --- see Moreno and Vazquez (2003) below]
+	<li>Petter Holme, Beom Jun Kim, Chang No Yoon, and Seung Kee Han, "Attack vulnerability of complex networks", <a href="https://doi.org/10.1103/PhysRevE.65.056109"><cite>Physical Review E</cite> <strong>65</strong> (2002): 056109</a>, <a href="http://arxiv.org/abs/cond-mat/0202410">arxiv:cond-mat/0202410</a>
+	<li>N. Madar, T. Kalisky, R. Cohen, D. ben-Avraham, S. Havlin, "Immunization and epidemic dynamics in complex networks", <a href="https://doi.org/10.1140/epjb/e2004-00119-8"><cite>European Physical Journal B</cite> <strong>38</strong> (2004): 269--276</a> [Not on arxiv?  --- Interestingly, their "acquaintance" immunization strategy, which essentially uses the friendship paradox to preferentially immunize the high-degree nodes without having to know who they are,
+is the idea I "came up with" for the still-unpublished project code-named "Do not adjust your receiver".  Since that idea came to me sometime around 2013, it's entirely possible I was guided by subconscious memories of this paper (hence my scare-quotes around "came up with").  I should finish that project.]
+	<li>Yamir Moreno, Alexei Vazquez, "Disease Spreading in Structured Scale-Free Networks", <a href="https://doi,org/10.1140/epjb/e2003-00031-9">European Physical Journal</cite> B <strong>31</strong> (2003): 265--271</a>, <a href="http://arxiv.org/abs/cond-mat/0210362">arxiv:cond-mat/0210362</a> [On Egu&iacute;luz and Klemm]
+	<li>Q. Nguyen, H. D. Pham, D. Cassi and M.Bellingeri, "Conditional attack strategy for real-world complex networks", <a href="https://doi.org/10.1016/j.physa.2019.121561"><cite>Physica A</cite> <Strong>530</strong> (2019): 121561</a>
+	<li>Romualdo Pastor-Satorras and Alessandro Vespignani, "Immunization of complex networks", <a href="https://doi.org/10.1103/PhysRevE.65.036104">Physical Review E</cite> <strong>65</strong> (2002): 036104</a>,
+<a href="http://arxiv.org/abs/cond-mat/0107066">arxiv:cond-mat/0107066</a>
+	<li>Christian M. Schneider, Tamara Mihaljev, Shlomo Havlin, and Hans J. Herrmann, "Suppressing epidemics with a limited amount of immunization units"
+<a href="https://doi.org/10.1103/PhysRevE.84.061911"><cite>Physical Review E</cite> <strong>84</strong> (2011): 061911</a>, <a href="http://arxiv.org/abs/1102.1929">arxiv:1102.1929</a> [Their method is to target the nodes (or edges) whose
+vaccination will result in the largest decrease in the number of susceptible nodes in the resulting connected component.  I believe them that this lowers the probability of infection, compared to the Holme et al. strategy of targeting nodes with high betweenness, but the differences are frankly very small for their real-world networks]
+	<li>Michael Taylor, Timothy J. Taylor, Istvan Z. Kiss, "Epidemic threshold and control in a dynamic network", <a href="http://dx.doi.org/10.1103/PhysRevE.85.016103"><cite>Physical Review E</cite> <strong>85</strong> (2012): 016103</a>, <a href="http://arxiv.org/abs/1110.4000">arxiv:1110.4000</a>
+	<li>Sebastian Wandelt, Xiaoqian Sun, Daozhong Feng, Massimiliano Zanin and Shlomo Havlin, "A comparative analysis of approaches to network-dismantling",
+<a href="https://doi.org/10.1038/s41598-018-31902-8"><cite>Scientific Reports</cite> <strong>8</strong> (2018): 13513</a>
+	</ul>
+
+<ul>Noted without recommendation (and, unfairly, no explanation):
+	<li>Giannis Moutsinas, Choudhry Shuaib, Weisi Guo, Stephen Jarvis, "Graph hierarchy and spread of infections", <a href="http://arxiv.org/abs/1908.04358">arxiv:1908.04358</a>
+	</ul>
+
+<ul>Disrecommended:
+	<li>Some future time, when I'm feeling meaner.
+	</ul>
+
+
+<ul>To read:
+	<li>Antoine Allard, Pierre-Andr&eacute; No&euml;l, Louis J. Dub&eacute;, Babak Pourbohloul, "Heterogeneous Bond Percolation on Multitype Networks with an Application to Epidemic Dynamics",
+<a href="https://doi.org/10.1103/PhysRevE.79.036113"><cite>Physical Review E</cite> <strong>79</strong> (2009): 036113</a>, <a href="http://arxiv.org/abs/0811.2349">arxiv:0811.2349</a>
+	<li>Andrea J. Allen, Mariah C. Boudreau, Nicholas J. Roberts, Antoine Allard, Laurent H&eacute;bert-Dufresne, "Predicting the diversity of early epidemic spread on networks",
+<a href="https://doi.org/10.1103/PhysRevResearch.4.013123"><cite>Physical Review Research</cite> <strong>4</strong> (2022): 013123</a>, <a href="http://arxiv.org/abs/2107.03334">arxiv:2107.03334</a>
+	<li>Nino Antulov-Fantulin, Alen Lancic, Hrvoje Stefancic, Mile Sikic, Tomislav Smuc, "Statistical inference framework for source detection of contagion processes on arbitrary network structures", <a href="http://arxiv.org/abs/1304.0018">arxiv:1304.0018</a>
+	<li>Frank Ball, Tom Britton, David Sirl, "A network with tunable clustering, degree correlation and degree distribution, and an epidemic thereon", <a href="http://arxiv.org/abs/1207.3205">arxiv:1207.3205</a>
+Probability</cite> <strong>44</strong> (2012): 63--86</a>
+	<li>Frank Ball and David Sirl, "An SIR epidemic model on a population with random network and household structure, and several types of individuals",
+<a href="http://dx.doi.org/10.1239/aap/1331216645"><citE>Advances in Applied
+Probability</cite> <strong>44</strong> (2012): 63--86</a>
+	<li>Romulus Breban, Raffaele Vardavas and Sally Blower,
+"Linking population-level models with growing networks: A class of epidemic models", <a href="http://dx.doi.org/10.1103/PhysRevE.72.046110"><cite>Physical Review E</cite> <strong>72</strong> (2005): 046110</a>
+	<li>Fan Bu, Allison E. Aiello, Jason Xu, Alexander Volfovsky, "Likelihood-based Inference for Partially Observed Epidemics on Dynamic Networks", <a href="http://arxiv.org/abs/1910.04221">arxiv:1910.04221</a>
+	<li>Guido Caldarelli, Oriol Artime, Giulia Fischetti, Stefano Guarino, Andrzej Nowak, Fabio Saracco, Petter Holme, Manlio de Domenico, "The Physics of News, Rumors, and Opinions", <a href="http://arxiv.org/abs/2510.15053">arxiv:2510.15053</a>
+	<li>J.-G. Caputo, A. Knippel, F. Mouatamide, M. Khaladi, "Analysis of an epidemic model on a network", <a href="http://arxiv.org/abs/1906.07449">arxiv:1906.07449</a>
+	<li>Kihong Chung, Yongjoo Baek, Daniel Kim, Meesoon Ha, Hawoong Jeong, "Generalized epidemic process on modular networks", <a href="http://arxiv.org/abs/1312.0573">arxiv:1312.0573</a>
+	<li>Emilie Coupechoux, Marc Lelarge, "Contagions in Random Networks with Overlapping Communities", <a href="http://arxiv.org/abs/1303.4325">arxiv:1303.4325</a>
+	<li>Leon Danon, Ashley P. Ford, Thomas House, Chris P. Jewell, Matt J. Keeling, Gareth O. Roberts, Joshua V. Ross, Matthew C. Vernon, "Networks and the Epidemiology of Infectious Disease", <a href="http://arxiv.org/abs/1011.5950">arxiv:1011.5950</a>
+	<li>Dolev Dilmoney, Bnaya Gross, Shlomo Havlin, Nadav M. Shnerb, "Dynamics of critical cascades in interdependent networks", <a href="http://arxiv.org/abs/2504.06862">arxiv:2504.06862</a>
+	<li>Irene A. Doherty, Nancy S. Padian, Cameron Marlow, Sevgi O. Aral, "Determinants and Consequences of Sexual Networks as They Affect the Spread of Sexually Transmitted Infections", <a href="https://doi.org/10.1086/425277"><cite>The Journal of Infectious Diseases</cite> <strong>191</strong> (2005): S42--S54</a>
+	<li>Xinchu Fu, Michael Small, Guanrong Chen, <cite><a href="http://dx.doi.org/10.1002/9781118762783">Propagation Dynamics on Complex Networks: Models, Methods and Stability Analysis</a></cite>
+	<li>Benjamin Golub and Matthew O. Jackson, "Using selection bias to explain the observed structure of Internet diffusions", <a href="http://dx.doi.org/10.1073/pnas.1000814107"><citE>Proceedings of the National Academy of Sciences</cite> (USA) <strong>107</strong> (2010): 10833--10836</a>
+	<li>Sergio Gomez, Jesus Gomez-Gardenes, Yamir Moreno, Alex Arenas, "Non-perturbative heterogeneous mean-field approach to epidemic spreading in complex networks", <a href="http://dx.doi.org/10.1103/PhysRevE.84.036105"><cite>Physical Review E</cite> <strong>84</strong> (2011): 036105</a>, <a href="http://arxiv.org/abs/1106.6184">arxiv:1106.6184</a>
+	<li>Alison L. Hill, David G. Rand, Martin A. Nowak, Nicholas A. Christakis, "Infectious Disease Modeling of Social Contagion in Networks",
+<a href="https://doi.org/10.1371/journal.pcbi.1000968"><cite>PLOS Computational
+Biology</cite> <strong>6</strong> (2010): e1000968</a>
+	<li>Jason Hindes, Sarabjeet Singh, Christopher R. Myers, David J. Schneider, "Epidemic fronts in complex networks with metapopulation structure", <a href="http://arxiv.org/abs/1304.4310">arxiv:1304.4310</a>
+	<li>Petter Holme, "Model versions and fast algorithms for network epidemiology", <a href="http://arxiv.org/abs/1403.1011">arxiv:1403.1011</a>
+	<li>Thomas House, "Modelling Epidemics on Networks", <a href="http://arxiv.org/abs/1111.4875">arxiv:1111.4875</a>
+	<li>Brian Karrer and M. E. J. Newman, "Message passing approach for general epidemic models", <a href="https://doi.org/10.1103/PhysRevE.82.016101"><cite>Physical Review E</cite> <strong>82</strong> (2010): 016101</a>, <a href="http://arxiv.org/abs/1003.5673">arxiv:1003.5673</a>
+	<li>Marcelo N. Kuperman, "Invited review: Epidemics on social networks", <a href="http://arxiv.org/abs/1312.3838">arxiv:1312.3838</a>
+	<li>Hsuan-Wei Lee, Nishant Malik, Feng Shi, and Peter J. Mucha, "Social clustering in epidemic spread on coevolving networks", <a href="http://dx.doi.org/10.1103/PhysRevE.99.062301"><cite>Physical Review E</cite> <strong>99</strong> (2019): 062301</a>
+	<li>Kristina Lerman, Xiaoran Yan, Xin-Zeng Wu, "The Majority Illusion in Social Networks", <a href="https://doi.org/10.1371/journal.pone.0147617"><cite>PLOS One</cite> <strong>11</strong> (2016): e0147617</a>, <a href="http://arxiv.org/abs/1506.03022">arxiv:1506.03022</a>
+	<li>Longzhao Liu, Xin Wang, Yi Zheng, Wenyi Fang, Shaoting Tang, Zhiming Zheng, "Homophily on social networks changes evolutionary advantage in competitive information diffusion", <a href="http://arxiv.org/abs/1908.05992">arxiv:1908.05992</a>
+	<li>Su-Yu Liu, Andrea Baronchelli, and Nicola Perra, "Contagion dynamics in time-varying metapopulation networks", <a href="http://dx.doi.org/10.1103/PhysRevE.87.032805"><cite>Physical Review E</cite> <strong>87</strong> (2013): 032805</a>
+	<li>Naoki Masuda, Konstantin Klemm, V&iacute;ctor M. Egu&iacute;luz, "Temporal networks: slowing down diffusion by long lasting interactions", <a href="http://arxiv.org/abs/1305.2938">arxiv:1305.2938</a>
+	<li>Alexander M. Mercier, Samuel V. Scarpino, Cristopher Moore, "Effective Resistance for Pandemics: Mobility Network Sparsification for High-Fidelity Epidemic Simulation", <a href="http://arxiv.org/abs/2111.02449">arxiv:2111.02449</a>
+	<li>Sifat Afroj Moon, Faryad Darabi Sahneh, Caterina Scoglio, "Generalized group-based epidemic model for spreading processes on networks: GgroupEM", <a href="http://arxiv.org/abs/1908.06057">arxiv:1908.06057</a>
+	<li>G&eacute;za &Oacute;dor, "Spectral analysis and slow spreading dynamics on complex networks", <a href="http://arxiv.org/abs/1306.3401">arxiv:1306.3401</a>
+	<li>Romualdo Pastor-Satorras and Alessandro Vespignani
+		<ul>
+		<li> "Epidemic Spreading in Scale-Free Networks", <a href="https://doi.org/10.1103/PhysRevLett.86.3200"><cite>Physical Review Letters</cite> <strong>86</strong> (2001): 3200--3203</a>
+		<li>"Epidemic dynamics and endemic states in complex networks",
+<a href="https://doi.org/10.1103/PhysRevE.63.066117"><cite>Physical Review E</cite> <strong>63</strong> (2001): 066117</a>
+		</ul>
+	<li>Joshua L. Payne, Kameron Decker Harris, and Peter Sheridan Dodds, "Exact solutions for social and biological contagion models on mixed directed and undirected, degree-correlated random networks", <a href="http://dx.doi.org/10.1103/PhysRevE.84.016110"><cite>Physical Review E</cite> <strong>84</strong> (2011):  016110</a>
+	<li>Ignacio A. Perez, Paul A. Trunfio, Cristian E. La Rocca, Lidia A. Braunstein, "Controlling distant contacts to reduce disease spreading on disordered complex networks", <a href="https://doi.org/10.1016/j.physa.2019.123709"><cite>Physica A</cite> <strong>545</strong> (2020): 123709</a>, <a href="http://arxiv.org/abs/1908.06147">arxiv:1908.06147</a>
+	<li>Prapanporn Rattana, Konstantin B. Blyuss, Ken T. D. Eames, Istvan Z. Kiss,
+"A Class of Pairwise Models for Epidemic Dynamics on Weighted Networks",
+<a href="https://doi.org/10.1007/s11538-013-9816-7"><cite>Bulletin of Mathematical Biology</citE> <strong>75</strong> (2013): 466--490</a>, <a href="http://arxiv.org/abs/1208.6036">arxiv:1208.6036</a>
+	<li>Martin Ritchie, Luc Berthouze, Istvan Z. Kiss, "Beyond clustering: Mean-field dynamics on networks with arbitrary subgraph composition", <a href="https://doi.org/10.1007/s00285-015-0884-1"><cite>Journal of Mathematical Biology</cite> <strong>72</strong> (2016): 255--281</a>, <a href="http://arxiv.org/abs/1405.6234">arxiv:1405.6234</a>
+	<li>Tim Rogers, "Maximum-entropy moment-closure for stochastic systems on networks", <a href="http://dx.doi.org/10.1088/1742-5468/2011/05/P05007"><cite>Journal of Statistical Mechanics</cite> (2011): P05007</a>, <a href="http://arxiv.org/abs/1103.4980">arxiv:1103.4980</a>
+	<li>Zhongyuan Ruan, Gerardo Iniguez, Marton Karsai, Janos Kertesz, "Kinetics of Social Contagion", <a href="https://doi.org/10.1103/PhysRevLett.115.218702"><cite>Physical Review Letters</cite> <strong>115</strong> (2015): 218702</a>
+	<li>Faryad Darabi Sahneh, Caterina Scoglio, Fahmida N. Chowdhury, "Effect of Coupling on the Epidemic Threshold in Interconnected Complex Networks: A Spectral Analysis", <a href="http://arxiv.org/abs/1212.4194">arxiv:1212.4194</a>
+	<li>M. &Aacute;ngeles Serrano and Mari&aacute;n Bogu&ntilde;&aacute;, "Percolation and Epidemic Thresholds in Clustered Networks", <a href="https://doi.org/10.1103/PhysRevLett.97.088701"><cite>Physical Review Letters</cite> <strong>97</strong> (2006): 088701</a>
+	<li>Mile Sikic, Alen Lancic, Nino Antulov-Fantulin, Hrvoje Stefancic, "Epidemic centrality and the underestimated epidemic impact on network peripheral nodes", <a href="http://arxiv.org/abs/1110.2558">arxiv:1110.2558</a>
+	<li>Daniel Smilkov, Ljupco Kocarev, "The influence of the network topology on epidemic spreading", <a href="http://arxiv.org/abs/1111.3176">arxiv:1111.3176</a>
+	<li>Daniel Smilkov, Cesar A. Hidalgo, Ljupco Kocarev, "Beyond network structure: How heterogenous susceptibility modulates the spread of epidemics", <a href="http://arxiv.org/abs/1403.2708">arxiv:1403.2708</a>
+	<li>Michele Starnini, Anna Machens, Ciro Cattuto, Alain Barrat, Romualdo Pastor-Satorras, "Immunization strategies for epidemic processes in time-varying contact networks", <a href="http://arxiv.org/abs/1305.2357">arxiv:1305.2357</a>
+	<li>Clara Stegehuis, Remco van der Hofstad & Johan S. H. van Leeuwaarden , "Epidemic spreading on complex networks with community structures", <a href="https://doi.org/10.1038/srep29748"><cite>Scientific Reports</cite> <strong>6</strong> (2016): 29748</a>
+	<li>Francesco Vincenzo Surano, Christian Bongiorno, Lorenzo Zino, Maurizio Porfiri, and Alessandro Rizzo, "Backbone reconstruction in temporal networks from epidemic data", <a href="https://doi.org/10.1103/PhysRevE.100.042306"><cite>Physical Review E</cite> <strong>100</strong> (2019): 042306</a>
+	<li>Ali Tavasoli, Teague Henry, Heman Shakeri, "A purely data-driven framework for prediction, optimization, and control of networked processes: application to networked SIS epidemic model", <a href="http://arxiv.org/abs/2108.02005">arxiv:2108.02005</a>
+	<li>L. D. Valdez, L. A. Braunstein, S. Havlin, "Epidemic spreading on modular networks: the fear to declare a pandemic", <a href="http://arxiv.org/abs/1909.09695">arxiv:1909.09695</a>
+	<li>Erik M. Volz, Joel C. Miller, Alison Galvani and Lauren Ancel Meyers, "Effects of Heterogeneous and Clustered Contact Patterns on Infectious Disease Dynamics", <a href="https://doi.org/10.1371/journal.pcbi.1002042"><cite>PLoS Computational Biology</cite> <strong>7</strong> (2011): e1002042</a>
+	<li>Huijuan Wang, Qian Li, Gregorio D'Agostino, Shlomo Havlin, H. Eugene Stanley, Piet Van Mieghem, "Effect of the Interconnected Network Structure on the Epidemic Threshold", <a href="http://arxiv.org/abs/1303.0781">arxiv:1303.0781</a>
+	<li>Wei Wang,, Ming Tang, H. Eugene Stanley and Lidia A. Braunstein, "Unification of theoretical approaches for epidemic spreading on complex networks",
+<a href="https://doi.org/10.1088/1361-6633/aa5398"><cite>Reports on Progress in Physics</cite> <strong>80</strong> (2017): 036603</a>
+	<li>Stefan Wieland, Tomas Aquino, Ana Nunes, "The structure of coevolving infection networks", <a href="https://doi.org/10.1209/0295-5075/97/18003"><cite>Europhysics Letters</cite> <strong>97</strong> (2012): 18003</a>, <a href="http://arxiv.org/abs/1111.7267">arxiv:1111.7267</a>
+	<li>Damian H. Zanette, Sebastian Risau Gusman, "Infection spreading in a population with evolving contacts", <a href="http://arxiv.org/abs/0711.0874">arxiv:0711.0874</a>
+	<li>Johannes Zierenberg, Jens Wilting, Viola Priesemann, Anna Levina, "Description of spreading dynamics by microscopic network models and macroscopic branching processes can differ due to coalescence",
+<a href="https://doi.org/10.1103/PhysRevE.101.022301"><cite>Physical Review E</cite> <strong>101</strong> (2020): 022301</a>, <a href="http://arxiv.org/abs/1905.10402">arxiv:1905.10402</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/epidemics-on-networks.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/epidemics-on-networks.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

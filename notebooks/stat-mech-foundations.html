@@ -1,0 +1,447 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Foundations and History of Statistical Mechanics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Foundations and History of Statistical Mechanics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 12 October 2007 (or earlier?)</i>
+
+<hr>
+
+<P>
+
+
+<P><em>Technical issues</em>: things like, what exactly is a C* algebra?
+Role of <a href="large-deviations.html">large deviations</a>.
+
+<P><em>Conceptual issues</em>: Why is it legitimate to treat deterministic
+mechanical systems with many unstable degrees of freedom
+as <a href="stochastic-processes.html">stochastic processes</a>? (My impulse is
+to appeal to <a href="ergodic-theory.html">ergodic theory</a>.)  When and why
+do we get convergence to equilibria characterized by only a few macroscopic
+degrees of freedom?  (That sounds like a <a href="clt.html">central limit theorem</a>, some
+kind of result about how the large-scale limit is insensitive to all but a few
+aspects of the small scales.)
+
+<P><em>Historical issues</em>: It's interesting to know how people have
+argued about this stuff.
+
+<ul>See also:
+	<li><a href="stat-mech.html">Statistical Mechanics</a>
+	<li><a href="noneq-sm.html">Nonequilibrium Statistical Mechanics</a>
+	<li><a href="maxent.html">Maximum Entropy</a>
+	<li><a href="tsallis.html">Tsallis Statistics</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="concentration-of-measure.html">Concentration of Measure</a>
+	<li><a href="chaos.html">Dynamical Systems (Including Chaos)</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>David Z. Albert, <cite>Time and Chance</cite>
+	<li>Patrizia Castiglione, Massimo Falcioni, Annick Lesne and Angelo
+Vulpiani,
+<cite>Chaos and Coarse Graining in Statistical Mechanics</cite>
+[<a href="../weblog/algae-2014-05.html#chaos-and-coarse">Mini-review</a>]
+	<li>A. Greven, G. Keller and G. Warnecke (eds.), <cite>Entropy</cite>
+	<li>A. I. Khinchin, <cite>Mathematical Foundations of Statistical
+Mechanics</cite>
+	<li>Joel L. Lebowitz, "Statistical mechanics: A selective Review of Two
+Central Issues", <cite>Reviews of Modern Physics</cite> <strong>71</strong>
+(1999):
+S346--S357, <a href="http://arxiv.org/abs/math-ph/0010018">math-ph/0010018</a>
+[Abstract: "I give a highly selective overview of the way statistical mechanics
+explains the microscopic origins of the time-asymmetric evolution of
+macroscopic systems towards equilibrium and of first-order phase transitions in
+equilibrium. These phenomena are emergent collective properties not discernible
+in the behavior of individual atoms. They are given precise and elegant
+mathematical formulations when the ratio between macroscopic and microscopic
+scales becomes very large."]
+	<li>Lawrence Sklar, <cite>Physics and Chance: Philosophical Issues in
+the Foundations of Statistical Mechanics</cite>
+	<li>Eric Smith, "Large-deviation principles, stochastic effective
+actions, path entropies, and the structure and meaning of thermodynamic
+descriptions", <a href="http://arxiv.org/abs/1102.3938">arxiv:1102.3938</a>
+	<li>Hugo Touchette, "The Large Deviations Approach to Statistical
+Mechanics", <a href="http://arxiv.org/abs/0804.0327">arxiv:0804.0327</a>
+	  </ul>
+
+<ul>Recommended, close-ups:
+	<li>Jean Bricmont, "Science of Chaos or Chaos in Science?", <a
+href="http://arxiv.org/abs/chao-dyn/9603009">chao-dyn/9603009</a>
+	<li>Stephen G. Brush, "Foundations of Statistical Mechanics 1845--1915",
+<cite>Archive for the History of Exact Sciences</cite> <strong>4</strong>
+(1966): 145--183
+	<li>E. G. D. Cohen, "Entropy, Probability and Dynamics", <a href="http://arxiv.org/abs/0807.1268">arxiv:0807.1268</a>
+	<li>W. De Roeck, Christian Maes and Karel Netocny, "H-Theorems from
+Autonomous Equations", <a
+href="http://arxiv.org/abs/cond-mat/0508089">cond-mat/0508089</a>
+= <a href="https://doi.org/10.1007/s10955-006-9079-x"><cite>Journal of
+Statistical Physics</cite> <strong>123</strong> (2006): 571--584</a> ["If
+for a Hamiltonian dynamics for many particles, at all times the present
+macrostate determines the future macrostate, then its entropy is non-decreasing
+as a consequence of Liouville's theorem. That observation, made since long, is
+here rigorously analyzed with special care to reconcile the application of
+Liouville's theorem (for a finite number of particles) with the condition of
+autonomous macroscopic evolution (sharp only in the limit of infinite scale
+separation); and to evaluate the presumed necessity of a Markov property for
+the macroscopic evolution."]
+	<li>Richard S. Ellis, <cite>Entropy, Large Deviations and
+Statistical Mechanics</cite>
+	<li>Sheldon Goldstein, "Boltzmann's Approach to Statistical
+Mechanics," <a
+href="http://arxiv.org/abs/cond-mat/0105242">cond-mat/0105242</a> ["most
+twentieth-century innovations are thoroughly misguided"]
+	<li>Michael C. Mackey
+		<ul>
+		<li>"The Dynamic Origin of Increasing Entropy", <a href="https://doi.org/10.1103/RevModPhys.61.981"><cite>Reviews of Modern Physics</cite> <strong>61</strong> (1989): 981--1015</a> [Basically a precis of <cite>Time's Arrow</cite>]
+		<li><cite>Time's Arrow: The Origins of Thermodynamic Behavior</cite> [This is a very valuable short introduction to the
+<a href="ergodic-markov.html">ergodic theory of Markov operators</a>, which is
+highly relevant to the origins of irreversibility, etc., but I don't think his
+favored approach here works, because he focuses on the <em>relative</em> entropy
+(Kullback-Leibler divergence from the invariant distribution), rather than the
+Boltzmann entropy or even the Gibbs entropy.]
+		</ul>
+	<li>Benoit Mandelbrot, "The Role of Sufficiency and of Estimation in
+Thermodynamics", <a href="http://projecteuclid.org/euclid.aoms/1177704470"><cite>Annals
+of Mathematical Statistics</cite> <strong>33</strong> (1962): 1021--1038</a>
+[Extensive thermodynamic variables
+as <a href="sufficient-statistics.html">sufficient statistics</a> for the
+conjugate intensive variables; Gibbs canonical form arising from natural
+requirements on finite-dimensional sufficient statistics, which can only be
+achieved for exponential families of probability distributions.  Very clever.]
+	<li>Sandu Popescu, Anthony J. Short, and Andreas Winter, "Entanglement
+and the Foundations of Statistical Mechanics", <a
+href="http://arxiv.org/abs/quant-ph/0511225">quant-ph/0511225</a> [Roughly
+speaking: due to environmental entanglement, most states of a sub-system look
+"thermalized", no matter what the real state of the whole system is]
+	<li>Hans Reichenbach, <citE>The Direction of Time</cite>
+[<a href="../weblog/algae-2009-12.html#reichenbach">Comments</a>]
+	<li>Steven Savitt (ed.), <cite>Time's Arrows Today: Recent Physical and
+Philosophical Work on the Direction of Time</cite>
+	<li>Geoffrey Sewell
+		<ul>
+		<li><cite><a href="http://press.princeton.edu/titles/7433.html">Quantum Mechanics and Its Emergent
+Macrophysics</a></cite>
+		<li>"On the Question of Temperature Transformations under
+Lorentz and Galilei
+Boosts", <a href="http://arxiv.org/abs/0808.0803">arxiv:0808.0803</a>
+[Punch-line: "there is no law of temperature transformation under either
+Lorentz or Galilei boosts, and so the concept of temperature stemming from the
+Zeroth Law is restricted to states of bodies in their rest frames."]
+		</ul>
+	<li>J. Uffink, "Bluff Your Way in the Second Law of Thermodynamics,"
+<a href="http://arxiv.org/abs/cond-mat/0005327">cond-mat/0005327</a>
+	<li>W. H. Zurek, "Algorithmic Randomness, Physical Entropy,
+Measurements, and the Demon of Choice," <a
+href="http://arxiv.org/abs/quant-ph/9807007">quant-ph/9807007</a>
+	</ul>
+
+<ul>Modesty forbids:
+	<li>CRS, "The Backwards Arrow of Time of the Consistently Bayesian
+Statistical Mechanic", <a
+href="http://arxiv.org/abs/cond-mat/0410063">cond-mat/0410063</a> [<a href="http://bactra.org/weblog/270.html">Self-exposition</a>]
+	<li>CRS and Cristopher Moore, "What Is a Macrostate?",
+ <a href="https://doi.org/10.1007/s10701-024-00814-1"><cite>Foundations of Physics</cite> <strong>55</strong> (2025): 2</a>, <a
+href="http://arxiv.org/abs/cond-mat/0303625">cond-mat/0303625</a>
+	</ul>
+
+
+<ul>To read:
+	<li>Walid K. Abou Salem and J&uuml;rg Fr&ouml;hlich, "Status of the
+Fundamental Laws of Thermodynamics", <a
+href="https://doi.org/10.1007/s10955-006-9222-8"><cite>Journal of Statistical
+Physics</cite> <strong>126</strong> (2007): 1045-1068</a> ["We describe recent
+progress towards deriving the Fundamental Laws of thermodynamics (the 0th, 1st,
+and 2nd Law) from nonequilibrium quantum statistical mechanics in simple, yet
+physically relevant models."]
+	<li>A. E. Allahverdyan and Th. M. Nieuwenhuizen, "Explanation of the
+Gibbs paradox within the framework of quantum thermodynamics", <a
+href="https://doi.org/10.1103/PhysRevE.73.066119"><cite>Physical Review
+E</cite> <strong>73</strong> (2006): 066119</a>
+= <a href="http://arxiv.org/abs/quant-ph/0507145">quant-ph/0507145</a> [The
+abstract says many things with which I am sympathetic, most notably coming out
+against "a direct association of physical irreversibility with lack of
+information", but I don't know if I'll ever find time to read this...]
+	<li>Massimiliano Badino
+		<ul>
+		<li>"The Foundational Role of Ergodic Theory",
+<a href="http://philsci-archive.pitt.edu/archive/00002277/">phil-sci/2277</a>
+		<li>"Probability and Statistics in Boltzmann's Early Papers on
+Kinetic Theory", <a
+href="http://philsci-archive.pitt.edu/archive/00002276/">phil-sci/2276</a>
+		<li>"Was there a statistical Turn? The Interaction between
+Mechanics and Probability in Boltzmann's Theory of Non Equilibrium (1872-1877)",
+<a href="http://philsci-archive.pitt.edu/archive/00002878/">phil-sci/2878</a>
+		</ul>
+	<li>Robert W. Batterman, "Why Equilibrium Statistical Mechanics Works:
+Universality and the Renormalization Group", <cite>Philosopy of
+Science</cite> <strong>65</strong> (1998): 183--208
+[<a
+href="http://links.jstor.org/sici?sici=0031-8248%28199806%2965%3A2%3C183%3AWESMWU%3E2.0.CO%3B2-%23">JSTOR</a>]
+	<li>Battimelli <em>et al.,</em> (eds.), <cite>Proceedings of the Int'l
+Symposium on Ludwig Boltzmann</cite>
+	<li>Joseph Berkovitz, Roman Frigg and Fred Kronz, "The Ergodic
+Hierarchy, Randomness and Hamiltonian Chaos", <a
+href="http://philsci-archive.pitt.edu/archive/00002927/">phil-sci/2927</a>
+	<li>Ludwig Boltzmann, <cite>Lectures on Gas Theory</cite> [Get the
+Dover reprint]
+	<li>Michele Campisi, "Mechanical Proof of the Second Law of
+Thermodynamics Based on Volume
+Entropy", <a href="http://arxiv.org/abs/0704.2567">arxiv:0704.2567</a> [i.e.,
+Boltzmann entropy]
+	<li>Michele Campisi and Donald H. Kobe, "Derivation of Boltzmann
+Principle", <a href="http://arxiv.org/abs/0911.2070">arxiv:0911.2070</a>
+	<li>Miguel Carrion-Alvarez, "Variations on a theme of Gelfand and
+Naimark", <a href="http://arxiv.org/abs/math.FA/0402150">math.FA/0402150</a>
+[Algebras of observables, including C* algebras as a special case]
+	<li>Hasok Chang, <citE>Inventing Temperature: Measurement
+and Scientific Progress</cite>
+	<li>Marius Costeniuc, Richard S. Ellis, Hugo Touchette and Bruce
+Turkington, "The Generalized Canonical Ensemble and Its Universal Equivalence
+with the Microcanonical Ensemble", <a
+href="https://doi.org/10.1007/s10955-005-4407-0"><cite>Journal of Statistical
+Physics</cite> <strong>119</strong> (2005): 1283--1329</a>
+	<li>Stefano Curtarolo and Gerbrand Ceder, "Dynamic of a non
+homogeneously coarse grained system," <a
+href="http://arxiv.org/abs/cond-mat/0106263">cond-mat/0106263</a>
+	<li>N. D. Hari Dass, S. Kalyana Rama and B. Sathiapalan, "On the
+Emergence of the Microcanonical Description from a Pure State," <a
+href="http://arxiv.org/abs/cond-mat/0112439">cond-mat/0112439</a>
+	<li>Kevin Davey, "What Is Gibbs's Canonical Distribution?", <a href="http://philsci-archive.pitt.edu/4282/">phil-sci/4282</a>
+	<li>Paul and Tatiana Ehrenfest, <cite>The Conceptual Foundations of the
+Statistical Approach in Mechanics</cite>
+	<li>Richard S. Ellis, Kyle Haven and Bruce Turkington, "The Large
+Deviation Principle for Coarse-Grained Processes," <a
+href="http://arxiv.org/abs/math-ph/0012023">math-ph/0012023</a>
+	<li>Denis J. Evans, Debra J. Searles, Stephen R. Williams, "A simple mathematical proof of Boltzmann's equal a priori probability hypothesis", <a href="http://arxiv.org/abs/0903.1480">arxiv:0903.1480</a>
+	<li>Roman Frigg, "Probability in Boltzmannian Statistical
+Mechanics", <a
+href="http://philsci-archive.pitt.edu/archive/00003489/">phil-sci/3489</a>
+	<li>Roman Frigg and Charlotte Werndl, <cite><a href="https://doi.org/10.1017/9781009022798">Foundations of Statistical Mechanics</a></cite>
+	<li>Alexandre Giraud and Julien Serreau, "Decoherence and
+Thermalization of a Pure Quantum State in Quantum Field
+Theory", <a href="http://link.aps.org/doi/10.1103/PhysRevLett.104.230405"><cite>Physical
+Review Letters</cite> <strong>104</strong> (2010): 230405</a> ["real-time
+evolution of a self-interacting O(N) scalar field initially prepared in a pure,
+coherent quantum state. ... nonequilibrium quantum dynamics from a 1/N
+expansion of the two-particle-irreducible effective action at next-to-leading
+order, which includes scattering and memory effects. ... restricting one's
+attention (or ability to measure) to a subset of the infinite hierarchy of
+correlation functions, one observes an effective loss of purity or coherence
+and, on longer time scales, thermalization. .... physics of decoherence is well
+described by classical statistical field theory."]
+	<li>Sheldon Goldstein, Joel L. Lebowitz, Roderich Tumulka, and Nino
+Zanghi, "Canonical
+Typicality", <a href="https://doi.org/10.1103/PhysRevLett.96.050403">Physical
+Review Letters</cite> <strong>96</strong> (2006): 050403</a>
+	<li>H. Grad, "The many faces of entropy", <cite>Communications on Pure
+and Applied Mathematics</cite> <strong>14</strong> (1961): 323--354 [Apparently
+makes the point that the correct entropy function is dependent on the level of
+description.  This is important for revising my paper with Cris Moore...]
+	<li>D. H. E. Gross
+		<ul>
+		<li>"Geometric Foundation of Thermo-Statistics, Phase
+Transitions, Second Law of Thermodynamics, but without Thermodynamic Limit,"
+<a href="http://arxiv.org/abs/cond-mat/0201235">cond-mat/0201235</a>
+		<li>"The microcanonical entropy is multiply differentiable. No
+dinosaurs in microcanonical gravitation: No special 'microcanonical phase
+transitions'," <a
+href="http://arxiv.org/abs/cond-mat/0403582">cond-mat/0403582</a>
+		<li>"On the Microscopic Foundation of Thermo-Statistics," <a
+href="http://arxiv.org/abs/cond-mat/0209482">cond-mat/0209482</a>
+		<li>"A New Thermodynamics,From Nuclei to Stars," <a
+href="http://arxiv.org/abs/cond-mat/0302267">cond-mat/0302267</a>
+		<li>"Second Law of Thermodynamics, Macroscopic Observables
+within Boltzmann's Principle but without Thermodynamic Limit," <a
+href="http://arxiv.org/abs/cond-mat/0101281">cond-mat/0101281</a>
+		<li>"Thermo-Statistics or Topology of the Microcanonical
+Entropy Surface," <a
+href="http://arxiv.org/abs/cond-mat/0206341">cond-mat/0206341</a>
+		</ul>
+	<li>Meir Hemmo and Orly Shenker
+		<ul>
+		<li>"Quantum Decoherence and the Approach
+to Equilibrium", <cite>Philosophy of Science</cite> <strong>70</strong> (2003):
+330--358
+		<li><cite><a href="http://cambridge.org/9781107019683">The Road
+to Maxwell's Demon: Conceptual Foundations of Statistical Mechanics</a></cite>
+[<a href="http://ndpr.nd.edu/news/39924-the-road-to-maxwell-s-demon-conceptual-foundations-of-statistical-mechanics/">Review by Charlotte Wendl in <cite>NDPR</cite></a>, suggesting a bizarre gross error about the meaning of "absolute continuity"]
+		</ul>
+	<li>Steven Huntsman, "Effective statistical physics of Anosov systems",
+<a href="http://arxiv.org/abs/1009.2127">arxiv:1009.2127</a>
+	<li>Fengping Jin, Thomas Neuhaus, Kristel Michielsen, Seiji Miyashita, Mark Novotny, Mikhail I. Katsnelson, Hans De Raedt, "Equilibration and Thermalization of Classical Systems", <a href="http://arxiv.org/abs/1209.0995">arxiv:1209.0995</a>
+	<li>Dragi Karevski, "Foundations of Statistical Mechanics: in and out
+of Equilibrium", <a
+href="http://arxiv.org/abs/cond-mat/0509595">cond-mat/0509595</a> ["The first
+part of the paper is devoted to the foundations, that is the mathematical and
+physical justification, of equilibrium statistical mechanics. It is a
+pedagogical attempt, mostly based on Khinchin's presentation, which purpose is
+to clarify some aspects of the development of statistical mechanics. In the
+second part, we discuss some recent developments that appeared out of
+equilibrium, such as fluctuation theorem and Jarzynski equality."]
+	<li>Gerhard Keller, <cite><a href="http://cambridge.org/9780521595346">Equilibrium States in Ergodic Theory</a></cite>
+	<li>Martin Krieger, <cite>Constitutions of Matter: Mathematically
+Modeling the Most Everyday of Physical Phenomena</cite>
+	<li>Juraj Kumicak, "Irreversibility in a simple reversible
+model", <a href="https://doi.org/10.1103/PhysRevE.71.016115"><cite>Physical
+Review E</cite> <strong>71</strong> (2005): 016115</a>
+= <a href="http://arxiv.org/abs/nlin.CD/0510016">nlin.CD/0510016</a>
+	<li>David A. Lavis
+		<ul>
+		<li>"The spin-echo system
+reconsidered", <a
+href="http://arxiv.org/abs/cond-mat/0311527">cond-mat/0311527</a>
+		<li>"Is Equilibrium a Useful Concept in Statistical
+Mechanics?", <a
+href="http://arxiv.org/abs/cond-mat/0401061">cond-mat/0401061</a>
+		<li>"Boltzmann, Gibbs and the Concept of Equilibrium", <a href="http://arxiv.org/abs/0710.2052">arxiv:0710.2052</a> = <a href="http://philsci-archive.pitt.edu/3595/">phil-sci/3595</a>
+		</ul>
+	<li>Chuang Liu, "Approximations, Idealizations, and Models in
+Statistical Mechanics," <a
+href="http://philsci-archive.pitt.edu/documents/disk0/00/00/03/65/index.html">PITT-PHIL-SCI00000365</a>
+	<li>A. Majda, I. Timofeyev and E. Vanden-Eijnden, "Stochastic models for selected slow variables in large deterministic systems", <a href="https://doi.org/10.1088/0951-7715/19/4/001"><cite>Nonlinearity</cite> <strong>19</strong> (2006): 769</a>
+	<li>Benoit Mandelbrot, "On the Derivation of Statistical Thermodynamics
+from Purely Phenomenological Principles", <cite>Journal of Mathematical
+Physics</cite> <strong>5</strong> (1964): 164--171 [<a href="http://math.yale.edu/mandelbrot/web_pdfs/034statisticalthermodynamics.pdf">PDF reprint</a>]
+	<li>St&eacute;phane Mischler, Cl&eacute;ment Mouhot, "Kac's Program in Kinetic Theory", <a href="http://arxiv.org/abs/1107.3251">arxiv:1107.3251</a> ["his paper is devoted to the study of propagation of chaos and mean-field limit for systems of indistinguable particles undergoing collision processes, as formulated by M. Kac (1956)..."]
+	<li>Wayne C. Myrvold, "Probabilities in Statistical Mechanics: What are they?", <a href="http://philsci-archive.pitt.edu/9236/">philsci/9236</a>
+	<li>Jill North, "An Empirical Approach to Symmetry and Probability",
+<a href="http://philsci-archive.pitt.edu/archive/00005192/">phil-sci/5192</a>
+	<li>Oliver Penrose, <cite><a href="http://store.doverpublications.com/0486438708.html">Foundations of Statistical Mechanics: A
+Deductive Treatment</a></cite>
+	<li>A. Perez-Madrid, "Gibbs Entropy and Irreversibility", <a
+href="http://arxiv.org/abs/cond-mat/0401532">cond-mat/0401532</a>
+	<li>E. A. J. F. Peters, "Projection operator formalism and entropy",
+<a href="http://arxiv.org/abs/cond-mat/0703672">cond-mat/0703672</a>
+	<li>Denes Petz, "Entropy, von Neumann and the von Neumann Entropy,"
+<a href="http://arxiv.org/abs/math-ph/0102013">math-ph/0102013</a>
+	<li>Peter Reimann
+		<ul>
+		<li>"Foundation of Statistical Mechanics under
+Experimentally Realistic
+Conditions", <a
+href="https://doi.org/10.1103/PhysRevLett.101.190403"><cite>Physical Review
+Letters</cite> <strong>101</strong> (2008): 190403</a>
+		<li>"Typicality for Generalized Microcanonical Ensembles",
+<cite>Physical Review Letters</cite> <strong>99</strong> (2007): 160404,
+<a href="http://arxiv.org/abs/0710.4214">arxiv:0710.4214</a> ["For a macroscopic, isolated quantum system in an unknown pure state, the expectation value of any given observable is shown to hardly deviate from the ensemble average with extremely high probability under generic equilibrium and nonequilibrium conditions. Special care is devoted to the uncontrollable microscopic details of the system state. For a subsystem weakly coupled to a large heat bath, the canonical ensemble is recovered under much more general and realistic assumptions than those implicit in the usual microcanonical description of the composite system at equilibrium."]
+		</ul>
+	<li>David Ruelle
+		<ul>
+		<li><cite>Statistical Mechanics: Rigorous Results</cite>
+		<li><cite>Thermodynamic Formalism</cite>
+		</ul>
+	<li>Geoffrey L. Sewell, "Statistical Thermodynamics of Moving Bodies", <a href="http://arxiv.org/abs/0902.3881">arxiv:0902.3881</a>
+	<li>David Shalloway, "Macrostates of classical stochastic
+systems", <cite>Journal of Chemical PHysics</cite> <strong>105</strong> (1996): 9986--10007
+	<li>Orly R. Shenker and Meir Hemmo
+		<ul>
+		<li>"The Von Neumann Entropy: A
+Reconsideration", <a
+href="http://philsci-archive.pitt.edu/archive/00002256/">phil-sci/2256</a>
+		<li>"Von Neumann's Entropy Does Not Correspond to Thermodynamic Entropy", <a href="http://philsci-archive.pitt.edu/archive/00003716/">phil-sci/3716</a>
+		</ul>
+	<li>Michael Strevens, <cite>Tychomancy: Inferring Probability from Causal Structure</cite> [Polite, but to my mind painful, <a href="https://ndpr.nd.edu/news/tychomancy-inferring-probability-from-causal-structure/">review
+by Colin Howson</a> in Notre Dame Philosophical Reviews]
+	<li>Hal Tasaki
+		<ul>
+		<li>"From Quantum Dynamics to the Second Law of
+Thermodynamics," <a
+href="http://arxiv.org/abs/cond-mat/0005128">cond-mat/0005128</a>
+		<li>"The second law of Thermodynamics as a theorem in quantum
+mechanics," <a
+href="http://arxiv.org/abs/cond-mat/0011321">cond-mat/0011321</a>
+		<li>"The approach to thermal equilibrium and "thermodynamic normality" --- An observation based on the works by Goldstein, Lebowitz, Mastrodonato, Tumulka, and Zanghi in 2009, and by von Neumann in 1929", <a href="http://arxiv.org/abs/1003.5424">arxiv:1003.5424</a>
+		</ul>
+	<li>Jos Uffink
+		<ul>
+		<li>"Insuperable difficulties: Einstein's statistical road to
+molecular
+physics", <a href="https://doi.org/10.1016/j.shpsb.2005.07.004"><cite>Studies
+in History and Philosophy of Modern Physics</cite> <strong>37</strong> (2006):
+36--70</a>
+		<li>"Compendium of the foundations of classical statistical physics", <a href="http://philsci-archive.pitt.edu/2691/">phil-sci/2691</a>
+		</ul>
+	<li>Charlotte Werndl, "Justifying Typicality Measures of Boltzmannian Statistical Mechanics and Dynamical Systems", <a href="http://arxiv.org/abs/1310.1573">arxiv:1310.1573</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/stat-mech-foundations.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/stat-mech-foundations.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

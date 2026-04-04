@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Clustering</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Clustering</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>A topic in <a href="data-mining.html">data mining</a> and
+<a href="statistics.html">statistics</a>: given a big bunch of data points,
+assign them to a discrete set of groups in a way which somehow reflects the
+natural divisions among them, without knowing in advance what the groups are.
+This is the unsupervised counterpart to classification.  (You see where the
+connection with <a href="learning-inference-induction.html">induction</a> comes
+in.)  This is an important subject, but one of the topics I most dislike
+teaching in data mining, because the students' natural question is always "how
+do I know when my clustering algorithm is giving me a <em>good</em> solution?",
+and it's very hard to give them a reasonable answer.  I think this is because
+most other data-mining problems are basically <em>predictive</em>, and so one
+can ask how good the prediction is; what's the best way to turn clustering into
+a prediction problem?  (Probabilistic mixture models suggest themselves, of
+course.)
+
+<P>See also:
+	<a href="mixture-models.html">Mixture Models</a>;
+	<a href="classifiers-clusters-time-series.html">Classifiers and Clustering for Time Series</a>
+
+<ul>Recommended, big picture:
+	<li>David Hand, Heikki Mannila and Padhraic
+Smyth, <cite><a href="../weblog/algae-2010-01.html#data-mining">Principles of
+Data Mining</a></cite> [The textbook I teach from; also a book I learned a lot
+from.]
+	<li>Isabelle Guyon, Ulrike von Luxburg, and Robert C. Williamson,
+"Clustering: Science or Art?" [<a href="http://clusteringtheory.org/opinions/opinion-artorscience.pdf">Online PDF</a>]
+	<li>Jacob Kogan, <cite><a href="../weblog/algae-2009-08.html#kogan">Introduction to Clustering Large and
+High-Dimensional
+Data</a></cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Margareta Ackerman and Shai Ben-David, "Measures of Clustering Quality: A Working Set of Axioms for Clustering", <a href="https://papers.nips.cc/paper/3491-measures-of-clustering-quality-a-working-set-of-axioms-for-clustering">pp. 121--128 in NIPS 2008</a> [A rebuttal
+to Kleinberg's paper on clustering.  Thanks to "arthegall" and Ed Vielmetti
+for pointers.]
+	<li>David Arthur and Sergei Vassilvitskii, "<tt>k-means++</tt>: The Advantages of Careful Seeding" [<a href="http://www.stanford.edu/~darthur/kMeansPlusPlus.pdf">PDF preprint</a> via Dr. Arthur]
+	<li>David M. Blei, Andrew Y. Ng and Michael I. Jordan, "Latent Dirichlet Allocation", <a href="http://jmlr.csail.mit.edu/papers/v3/blei03a.html"><cite>Journal of Machine Learning Research</cite> <strong>3</strong> (2003): 993--1022</a>
+	<li>S&eacute;bastien Bubeck, Ulrike von Luxburg, "Nearest Neighbor
+Clustering: A Baseline Method for Consistent Clustering with Arbitrary
+Objective
+Functions", <a
+href="http://jmlr.csail.mit.edu/papers/v10/bubeck09a.html"><cite>Journal of
+Machine Learning Research</cite> <strong>10</strong> (2009): 657--698</a>
+	<li>David S. Choi, Patrick J. Wolfe, "Co-clustering separately exchangeable network data", <a href="http://arxiv.org/abs/1212.4093">arxiv:1212.4093</a>
+	<li>Jon Kleinberg, "An Impossibility Theorem for Clustering",
+<a href="https://papers.nips.cc/paper/2340-an-impossibility-theorem-for-clustering">pp. 463--470
+in NIPS 2002</a>
+[Thanks to Aaron Clauset for pointing me to this. But see Ackerman and Ben-David, above.]
+	<li>Jeffrey W. Miller and Matthew T. Harrison [Moral: generally, the posterior distribution on the number of clusters in Bayesian clustering does not converge on the true number of clusters]
+		<ul>
+		<li>"A simple example of Dirichlet process mixture inconsistency for the number of components", pp. 199--206 of Burges et al. (eds), NIPS 2013, <a href="http://arxiv.org/abs/1301.2708">arxiv:1301.2708</a>
+		<li>"Inconsistency of Pitman-Yor Process Mixtures for the Number of Components", <a href= "http://jmlr.org/papers/v15/miller14a.html"><cite>Journal of Machine Learning Research</cite> <strong>15</strong> (2014): 3333--3370</a>
+		</ul>
+	<li>Rebecca Nugent and Werner Stuetzle, "Clustering with Confidence: A Low-Dimensional Binning Approach" [<a href="http://www.stat.cmu.edu/~rnugent/cwc-final.pdf">PDF</a>]
+	<li>Jonathan K. Pritchard, Matthew Stephens and Peter Donnelly,
+"Inference of Population Structure Using Multilocus Genotype
+Data", <a href="http://www.genetics.org/content/155/2/945.short"><cite>Genetics</cite> <strong>155</strong>
+(2000): 945--959</a>
+[As <a href="https://pinboard.in/u:arthegall/">"arthegall"</a> pointed out on
+Pinboard
+(<a href="https://pinboard.in/u:arthegall/b:03f9b3f34f58">i</a>, <a href="https://pinboard.in/u:arthegall/b:b6657fa43fce">ii</a>),
+this is the same model as in the famous Blei/Ng/Jordan paper, but applied to
+genes, rather than words.]
+	<li>Parasaran Raman, Suresh Venkatasubramanian, "Power to the Points: Validating Data Memberships in Clusterings", <a href="http://arxiv.org/abs/1305.4757">arxiv:1305.4757</a>
+	<li>Matus Telgarsky and Sanjoy Dasgupta, "Moment-based Uniform Deviation Bounds for $k$-means and Friends", <a href="http://arxiv.org/abs/1311.1903">arxiv:1311.1903</a>
+	<li>Greg Ver Steeg, Aram Galstyan, "Discovering Structure in High-Dimensional Data Through Correlation Explanation", <a href="http://arxiv.org/abs/1406.1222">arxiv:1406.1222</a>
+	<li>Greg Ver Steeg, Aram Galstyan, Fei Sha, and Simon DeDeo,
+"Demystifying Information-Theoretic Clustering", <a href="http://arxiv.org/abs/1310.4210">arxiv:1310.4210</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>My <a href="http://www.stat.cmu.edu/~cshalizi/350">lecture notes
+for my data mining class</a> [However, many of them are based on lecture notes
+originally written
+by <a href="http://research.microsoft.com/en-us/um/people/minka/">Tom
+Minka</a>, and modesty does not forbid me from recommending his work.]
+	</ul>
+
+<ul>To read:
+	<li>L. Angelini, L. Nitti, M. Pellicoro and Sebastiano Stramaglia,
+"Cost functions for pairwise data clustering," <a
+href="http://arxiv.org/abs/cond-mat/0103414">cond-mat/0103414</a>
+	<li>Arash A. Amini and Zahra S. Razaee, "Concentration of kernel matrices with application to kernel spectral clustering", <a href="https://doi.org/10.1214/20-AOS1967"><cite>Annals of Statistics</cite> <strong>49</strong> (2021): 531--556</a>
+	<li>Hendrik Blockeel, Luc De Raedt and Jan Ramon, "Top-down induction
+of clustering trees,"
+<a href="http://arxiv.org/abs/cs.LG/0011032">cs.LG/0011032</a>
+	<li>Tamara Broderick, Michael I. Jordan, Jim Pitman, "Clusters and features from combinatorial stochastic processes", <a href="http://arxiv.org/abs/1206.5862">arxiv:1206.5862</a>
+	<li>Joachim M. Buhmann, "Information theoretic model validation for clustering", <a href="http://arxiv.org/abs/1006.0375">arxiv:1006.0375</a>
+	<li>Gunnar Carlsson, Facundo M&eacute;moli, "Characterization,
+Stability and Convergence of Hierarchical Clustering
+Methods", <a href="http://jmlr.csail.mit.edu/papers/v11/carlsson10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 1425--1470</a>
+	<li>Miguel &Aacute;. Carreira-Perpi&ntilde;&aacute;n, Weiran Wang, "The K-modes algorithm for clustering", <a href="http://arxiv.org/abs/1304.6478">arxiv:1304.6478</a>
+	<li>Michael Chichignoud, S&eacute;bastien Loustau, "Adaptive Noisy Clustering", <a href="http://arxiv.org/abs/1306.2194">arxiv:1306.2194</a>
+	<li>Ricardo Fraiman, Badih Ghattas, Marcela Svarc, "Clustering using Unsupervised Binary Trees: CUBT", <a href="http://arxiv.org/abs/1011.2624">arxiv:1011.2624</a>
+	<li>Clara Granell, Sergio Gomez, Alex Arenas, "Mesoscopic analysis of networks: applications to exploratory analysis and data clustering", <a href="http://arxiv.org/abs/1101.1811">arxiv:1101.1811</a>
+	<li>Stephen Jose Hanson, Malcolm Bauer, "Machine Learning, Clustering, and Polymorphy", <a href="http://arxiv.org/abs/1304.3432">arxiv:1304.3432</a> [Also UAI 1985]
+	<li>Hanwen Huang, Yufeng Liu, Ming Yuan, J. S. Marron, "Statistical Significance of Clustering using Soft Thresholding", <a href="http://arxiv.org/abs/1305.5879">arxiv:1305.5879</a>
+	<li>Madjid Khalilian, Norwati Mustapha, "Data Stream Clustering: Challenges and Issues", <a href="http://arxiv.org/abs/1006.5261">arxiv:1006.5261</a>
+	<li>Daniel Korenblum and David Shalloway, "Macrostate Data Clustering",
+<a href="http://dx.doi.org/10.1103/PhysRevE.67.056704"><cite>Physical Review E</cite> <strong>67</strong> (2003): 056704</a>
+[This sounds a lot like spectral clustering and diffusion maps]
+	<li>Marta Luksza, Michael Lassig and Johannes Berg, "Significance Analysis and Statistical Mechanics: An Application to Clustering", <a href="http://dx.doi.org/10.1103/PhysRevLett.105.220601"><cite>Physical Review Letters</cite> <strong>105</strong> (2010): 220601</a>
+	<li>Marina
+Meila, <a href="http://dx.doi.org/10.1007/s10994-011-5267-2"><cite>Machine
+Learning</cite> <strong>86</strong> (2012): 369--389</a>
+	<li>Volodymyr Melnykov and Ranjan Maitra, "Finite mixture models and model-based clustering", <a href="http://dx.doi.org/10.1214/09-SS053"><cite>Statistics Surveys</cite> <strong>4</strong>
+(2010): 80--116</a>
+	<li>Vladimir Nikulin and Geoffrey J. McLachlan, "Strong Consistency of
+Prototype Based Clustering in Probabilistic
+Space", <a href="http://arxiv.org/abs/1004.3101">arxiv:1004.3101</a> [The
+regularization they're using isn't at all obvious on first scan of the paper]
+	<li>Alessandro Rinaldo, Aarti Singh, Rebecca Nugent, Larry Wasserman, "Stability of Density-Based Clustering", <a href="http://arxiv.org/abs/1011.2771">arxiv:1011.2771</a>
+	<li>Alessandro Rinaldo and Larry Wasserman, "Generalized Density
+Clustering", <citE>Annals of Statistics</cite> <strong>38</strong>
+(2010): 2678--2722, <a href="http://arxiv.org/abs/0907.3454">arxiv:0907.3454</a>
+	<li>Oha Shamir and Naftali Tishby, "Stability and model selection in k-means clustering", <a href="http://dx.doi.org/10.1007/s10994-010-5177-8"><cite>Machine Learning</cite>
+<strong>80</strong> (2010): 213--243</a>
+	<li>Qing Song, "A Robust Information Clustering Algorithm",
+<a href="http://neco.mitpress.org/cgi/content/abstract/17/12/2672"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 2672--2698</a> ["We focus on the
+scenario of robust information clustering (RIC) based on the minimax
+optimization of mutual information (MI). The minimization of MI leads to the
+standard mass-constrained deterministic annealing clustering, which is an
+empirical risk-minimization algorithm. The maximization of MI works out an
+upper bound of the empirical risk via the identification of outliers (noisy
+data points). Furthermore, we estimate the real risk VC-bound and determine an
+optimal cluster number of the RIC based on the structural risk-minimization
+principle. One of the main advantages of the minimax optimization of MI is that
+it is a nonparametric approach, which identifies the outliers through the
+robust density estimate and forms a simple data clustering algorithm based on
+the square error of the Euclidean distance."]
+	<li>Susanne Still and William Bialek, "How many clusters? An
+information theoretic
+perspective," <a href="http://neco.mitpress.org/cgi/content/abstract/16/12/2483"><cite>Neural
+Computation</cite> <strong>16</strong> (2004):
+2483--2506</a>, <a href="http://arxiv.org/abs/physics/0303011">physics/0303011</a>
+	<li>Wei Sun, Junhui Wang, and Yixin Fang, "Regularized k-means
+clustering of high-dimensional data and its asymptotic
+consistency", <a href="http://projecteuclid.org/euclid.ejs/1328280901"><cite>Electronic
+Journal of Statistics</cite> <strong>6</strong> (2012): 148--167</a>
+	<li>Nguyen Xuan Vinh, Julien Epps, James Bailey, "Information Theoretic Measures for Clusterings Comparison: Variants, Properties, Normalization and Correction for Chance", <a href="http://jmlr.csail.mit.edu/papers/v11/vinh10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 2837--2854</a>
+	<li>Ulrike von Luxburg, "A Tutorial on Spectral Clustering", <a href="http://arxiv.org/abs/:0711.0189">arxiv::0711.0189</a>
+	<li>Ulrike von Luxburg, Mikhail Belkin, Olivier Bousquet, "Consistency of spectral clustering", <a href="http://arxiv.org/abs/0804.0678">arxiv:0804.0678</a>
+	<li>Junhui Wang, "Consistent selection of the number of clusters via crossvalidation", <a href="http://dx.doi.org/10.1093/biomet/asq061"><cite>Biometrika</cite> <strong>97</strong> (2010): 893--904</a>
+	<li>Zhirong Yang and Erkki Oja, "Clustering by Low-Rank Doubly Stochastic Matrix Decomposition", <a href="http://arxiv.org/abs/1206.4676">arxiv:1206.4676</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/clustering.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/clustering.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

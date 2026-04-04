@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Recurrence Times of Stochastic Processes  (also Hitting, Waiting, and First-Passage Times)</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Recurrence Times of Stochastic Processes  (also Hitting, Waiting, and First-Passage Times)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 20 Feb 2026 16:19</i>
+<br><i><a href="faq.html#5.4">First version</a>: 10 June 2005</i>
+
+<hr>
+
+<P>
+
+
+<P>The recurrence time of a state or a finite trajectory is simply how long one
+must wait to revisit the state, or re-traverse that trajectory.  One can learn
+a lot about a stochastic process by understanding its recurrence times.  For
+instance, Mark Kac proved a very beautiful theorem which says that, for a
+stationary, discrete-valued stochastic process, the expected recurrence time of
+a finite trajectory is just the reciprocal of the probability of encountering
+the trajectory in the first place.  This suggests a very simple way to estimate
+the probability distribution of trajectories.  Similarly, one can use the
+recurrence times to estimate the entropy rate.
+
+<P><em>Vague, Kac-inspired question</em>: Clearly, if you had a function which
+gave you the expected recurrence time of an arbitrary finite trajectory, you'd
+have a function which also gave you all the finite-dimensional marginal
+distributions of the generating process.  But how does one express the higher
+moments of the recurrence times (the variance, for starters), and might there
+be some way of trading off knowing more about the higher moments of shorter
+trajectories for knowing more first moment of longer trajectories?  (Getting
+first moments of long trajectories from <em>first</em> moments of short ones
+would seem to imply some sort of [conditional] independence.)
+
+<ul>See also:
+	<li><a href="ergodic-theory.html">Ergodic Theory</a>
+	<li><a href="entropy-estimation.html">Estimating Entropies and Informations</a>
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="nietzsche.html">Friedrich Nietzsche</a>
+	<li><a href="point-processes.html">Point Processes</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	<li><a href="time-series.html">Time Series</a>
+	</ul>
+
+
+<ul>Recommended, bigger picture:
+	<li>G. R. Grimmett and David Stirzaker, <cite>Probability and Random Processes</cite> [The elements of this subject are standard topics in stochastic process classes, and this is my favorite intro stochastic processes text.  See particularly chapter 6, on Markov chains, and chapter 10, on renewal processes.]
+	<li>Mark Kac, "On the Notion of Recurrence in Discrete Stochastic
+Processes", <cite>Bulletin of the American Mathematical
+Society</cite> <strong>53</strong> (1947): 1002--1010 [Reprinted in
+Kac's <cite>Probability, Number Theory, and Statistical Physics: Selected
+Papers</cite>, pp. 231--239]
+	<li>Benjamin Weiss, <a href="http://bactra.org/weblog/algae-2005-10.html#single-orbit-dynamics"><cite>Single Orbit Dynamics</cite></a> [Includes a
+really excellent chapter on recurrence times, the asymptotic equipartition
+property of entropy (Shannon-MacMillan-Breiman theorem) and data compression]
+	</ul>
+
+<ul>Recommended, close-ups (among many possible...):
+	<li>"J.-R. Chazottes and E. Uglade, "Approximations and Fluctuations of Hitting and Recurrence Times for Gibbsian Measures", <cite>Discrete and Continuous Dynamical Systems B</cite> <strong>5</strong> (2005): 565--586, <a href="http://arxiv.org/abs/math.DS/0401093">arxiv:math.DS/0401093</a>
+	<li>Yuval Peres and Paul Shields, "Two New Markov Order Estimators", <a href="http://arxiv.org/abs/math.ST/0506080">arxiv:math.ST/0506080</a>
+	</ul>
+
+<ul>To read:
+	<li>Miguel Abadi, Nicolas Vergne, "Sharp error terms for return time statistics under mixing conditions", 
+<a href="http;//dx.doi.org/10.1007/s10959-008-0199-x"><cite>Journal of Theoretical Probability</cite> <strong>22</strong> (2009): 18--37</a>, <a href="http://arxiv.org/abs/0812.1016">arxiv:0812.1016</a>
+	<li>Eduardo G. Altmann and Holger Kantz, "Recurrence time analysis,
+long-term correlations, and extreme events", <a
+href="https://doi.org/10.1103/PhysRevE.71.056106"><cite>PRE</cite>
+<strong>71</strong> (2005): 056106</a>
+	<li>Roberto Artuso, Cesar Manchein, "Instability statistics and mixing rates", <a href="http://arxiv.org/abs/0906.0791">arxiv:0906.0791</a>
+	<li>Frank Aurzada, Hanna Doering, Marcel Ortgiese, Michael Scheutzow, "Moments of recurrence times for Markov chains", <a href="http://arxiv.org/abs/1104.1884">arxiv:1104.1884</a>
+	<li>Luis Baez-Duarte, "On the spatial mean of the Poincare cycle", <a
+href="http://arxiv.org/abs/math.PR/0505625">math.PR/0505625</a>
+	<li>M. S. Baptista, E. J. Ngamga, Paulo R. F. Pinto, Margarida Brito, J. Kurths, "Kolmogorov-Sinai entropy from recurrence times", <a href="http://arxiv.org/abs/0908.3401">arxiv:0908.3401</a>
+	<li>J.-R. Chazottes and F. Redig, "Testing the irreversibility of a
+Gibbsian process via hitting and return times", <a
+href="http://arxiv.org/abs/math-ph/0503071">math-ph/0503071</a>
+	<li>J.-R. Chazottes and E. Uglade, "Entropy estimation and fluctuations
+of Hitting and Recurrence Times for Gibbsian sources", <a
+href="http://arxiv.org/abs/math.DS/0401093">math.DS/0401093</a>
+	<li>Remy Chicheportiche, Anirban Chakraborti, "A model-free characterization of recurrences in stationary time series", <a href="http://arxiv.org/abs/1302.3704">arxiv:1302.3704</a>
+	<li>Victor H. De La Pena and Ming Yang, "Bounding the first passage
+time on an average", <a
+href="https://doi.org/10.1016/j.spl.2002.09.001"><cite>Statistics and
+Probability Letters</cite> <strong>67</strong> (2004): 1--7</a>
+	<li>Peter G. Doyle, Jean Steiner, "Commuting time geometry of ergodic Markov chains", <a href="http://arxiv.org/abs/1107.2612">arxiv:1107.2612</a>
+	<li>Nikos Frantzikinakis, Randall McCutcheon, "Ergodic Theoy:
+Recurrence", <a href="http://arxiv.org/abs/0705.0033">arxiv:0705.0033</a>
+	<li>Stefano Galatolo and Dong Han Kim, "The dynamical Borel-Cantelli
+lemma and the waiting time
+problems", <a href="http://arxiv.org/abs/math.DS/0610213">math.DS/0610213</a>
+	<li>N. Hadyn, J. Luevano, G. Mantica and S. Vaienti, "Multifractal
+properties of return time statistics," <a
+href="http://arxiv.org/abs/"nlin.CD/0108050>nlin.CD/0108050</a>
+	<li>Siddharth Jain, Rakesh Kumar Bansal, "On Large Deviation Property of Recurrence Times", ISIT 2013, <a href="http://arxiv.org/abs/1303.1093">arxiv:1303.1093</a>
+	<li>Oliver Johnson, "A Central Limit Theorem for non-overlapping return
+times", <a href="http://arxiv.org/abs/math.PR/0506165">math.PR/0506165</a>
+	<li>J. H. B. Kemperman, <cite>The Passage Problem for a Stationary Markov Chain</cite>
+	<li><a href="http://www.dam.brown.edu/people/yiannis/">Ioannis
+Kontoyiannis</a>
+	<li>Raphael Lefevere, Mauro Mariani, Lorenzo Zambotti, "Large deviations for renewal processes", <a href="http://arxiv.org/abs/1009.2659">arxiv:1009.2659</a>
+	<li>Paulo R. F. Pinto, M. S. Baptista, Isabel S. Labouriau, "Density of first Poincar&eacute; returns, periodic orbits, and Kolmogorov-Sinai entropy", <a href="http://arxiv.org/abs/0908.4575">arxiv:0908.4575</a>
+	<li>Amr Sadek and Nikolaos Limnios, "Nonparametric estimation of
+reliability and survival function for continuous-time finite Markov
+processes", <a
+href="https://doi.org/10.1016/j.jspi.2004.03.010"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>133</strong> (2005):
+1--21</a>
+	<li>Sidney Redner
+		<ul>
+		<li><a href="https://doi.org/10.1017/CBO9780511606014"><cite>A Guide to First-Passage Processes</cite></a> [<a
+href="http://physics.bu.edu/~redner/projects/1st-passage/">Author's
+website</a>, with full text of reviews and errata]
+		<li>"A Fresh Look at the "Hot Hand" Paradox", <a href="https://doi.org/10.1016/j.physd.2022.133551"><cite>Physica D</cite> <strong>442</strong> (2022): 133551</a>, <a href="http://arxiv.org/abs/1910.09707">arxiv:1910.09707</a>
+		</ul>
+	<li>B. Saussol, S. Troubetzkoy and S. Vaienti, "Recurrence,
+dimensions and Lyapunov exponents," <a
+href="http://arxiv.org/abs/math.DS/0109197">math.DS/0109197</a>
+	<li>David Wallace, "Recurrence Theorems: a unified account", <a href="http://arxiv.org/abs/1306.3925">arxiv:1306.3925</a>
+	<li>Abraham J. Wyner, "More on recurrence and waiting times",
+<a href="https://doi.org/10.1214/aoap/1029962813"><cite>Annals of Applied Probability</cite> <strong>9</strong> (1999): 780--796</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/recurrence-times.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/recurrence-times.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

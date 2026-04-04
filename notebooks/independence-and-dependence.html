@@ -1,0 +1,208 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Independence Tests, Conditional Independence Tests, Measures of Dependence and Conditional Dependence</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Independence Tests, Conditional Independence Tests, Measures of Dependence and Conditional Dependence</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:36</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 March 2012</i>
+
+<hr>
+
+<P>
+
+
+<P>My interest in <a href="graphical-models.html">graphical models</a>
+and <a href="markov.html">Markov models</a> make me very interested in the
+following related problems:
+<ul>
+<li> Given samples of two (possible high-dimensional) random variables \( X \)
+and \( Y \), are they independent?
+<li> Given samples of <em>three</em> random variables \( X \), \( Y \)
+and \( Z \), are \( X \) and \( Y \) conditionally independent
+given \( Z \)?
+<li> How can we reliably calculate a measure of dependence from sample
+values?
+<li> Ditto for a measure of conditional dependence.
+</ul>
+
+<P>One obvious approach to both the testing problems is to first calculate a
+good (conditional) dependence measure, and then see how unlikely that much
+apparent dependence would be if \( X \) and \( Y \) were really independent.
+Alternately, if one has a good dependence measure and can give confidence
+intervals for it (e.g., by some suitable bootstrap), see whether those
+confidence intervals include 0 (or whatever value indicates independence).
+
+<ul>See also:
+	<li><a href="density-estimation.html">Density Estimation</a>
+	<li><a href="entropy-estimation.html">Entropy Estimation</a> (mutual
+information being a fine measure of dependence)
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="two-sample-tests.html">Two Sample Tests</a> (since if \( X|Y=y_1 \) has a different distribution than \(X | Y=y_2 \), \( X \) and \( Y \) are dependent)
+	</ul>
+
+<ul>Recommended (rather miscellaneous):
+	<li>Thomas B. Berrett, Richard J. Samworth, "Nonparametric independence testing via mutual information", <a href="http://arxiv.org/abs/1711.06642">arxiv:1711.06642</a>
+	<li>Jochen Brocker, "A Lower Bound on Arbitrary \( f \)-Divergences in
+Terms of the Total Variation" <a href="http://arxiv.org/abs/0903.1765">arxiv:0903.1765</a>
+	<li>Steve Fienberg, <cite>The Analysis of Cross-Classified Categorical
+Data</cite>
+	<li>Peter Hall, Jeff Racine and Qi Li, "Cross-Validation and the Estimation of Conditional Probability Densities", <cite>Journal of the American Statistical Association</cite> <strong>99</strong> (2004): 1015--1026 [<a href="http://www.ssc.wisc.edu/~bhansen/workshop/QiLi.pdf">PDF</a>]
+	<li>Jeffrey D. Hart, <cite>Nonparametric Smoothing and Lack-of-Fit
+Tests</cite> [<a href="../weblog/algae-2009-10.html#hart-on-smoothing">comments</a>]
+	<li>Solomon W. Kullback, <cite>Information Theory and Statistics</cite>
+	<li>David Lopez-Paz, Philipp Hennig, Bernhard Sch&ouml;lkopf, "The Randomized Dependence Coefficient", <a href="http://arxiv.org/abs/1304.7717">arxiv:1304.7717</a>
+	<li>Kun Zhang, Jonas Peters, Dominik Janzing, Bernhard Sch&ouml;lkopf, "Kernel-based Conditional Independence Test and Application in Causal Discovery", <a href="http://arxiv.org/abs/1202.3775">arxiv:1202.3775</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Daniel J. McDonald, CRS and Mark Schervish
+		<ul>
+		<li>"Estimating beta-mixing coefficients", <a href="http://jmlr.csail.mit.edu/proceedings/papers/v15/mcdonald11a.html">AISTATS 2011</a>
+		<li>"Estimating Beta-Mixing Coefficients via Histograms", <a href="http://arxiv.org/abs/1109.5998">arxiv:1109.5998</a>
+		</ul>
+	<li>Octavio C&eacute;sar Mesner and CRS, "Conditional Mutual Information Estimation for Mixed Discrete and Continuous Variables with Nearest Neighbors",  <a href="https://doi.org/10.1109/TIT.2020.3024886"><cite>IEEE Transactions on Information Theory</cite> <strong>67</strong> (2021): 464--484</a>, <a href="http://arxiv.org/abs/1912.03387">arxiv:1912.03387</a>
+	</ul>
+
+
+<ul>To read, dependence measures:
+	<li>Sophie Achard, "A quadratic measure of
+dependence", <a href="http://arxiv.org/abs/math.ST/0609259">math.ST/0609259</a>
+	<li>Shotaro Akaho, "A kernel method for canonical correlation
+analysis", <a href="http://arxiv.org/abs/cs.LG/0609071">cs.LG/0609071</a>
+	<li>S&eacute;bastien Da Veiga, "Global Sensitivity Analysis with Dependence Measures", <a href="http://arxiv.org/abs/1311.2483">arxiv:1311.2483</a>
+	<li>G&aacute;bor J. Sz&eacute;kely and Maria L. Rizzo, "Brownian
+Distance
+Covariance", <a href="https://doi.org/10.1214/09-AOAS312"><cite>Annals of
+Applied Statistics</cite> <strong>3</strong> (2009): 1236--1265</a>,
+<a href="http://arxiv.org/abs/1010.0297">arxiv:1010.0297</a> [I heard the talk, but should really read this...]
+	<li>G&aacute;bor J. Sz&eacute;kely and Maria L. Rizzo and Nail K. Bakirov, "Measuring and testing dependence by correlation of distances", <cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2769--2794, <a href="http://arxiv.org/abs/0803.4101">arxiv:0803.4101</a>
+	</ul>
+
+<ul>To read, conditional dependence measures:
+	<li>Mona Azadkia and Sourav Chatterjee, "A simple measure of conditional dependence", <a href="https://doi.org/10.1214/21-AOS2073"><cite>Annals of Statistics</cite> <strong>49</strong> (2021): 3070--3102</a>, <a href="http://arxiv.org/abs/1910.12327">arxiv:1910.12327</a>
+	<li>Kenji Fukumizu, Arthur Gretton, Xiaohai Sun, Bernhard Sch&ouml;lkopf, "Kernel Measures of Conditional Dependence", <a href="http://books.nips.cc/papers/files/nips20/NIPS2007_0559.pdf">NIPS 2007</a>
+	</ul>
+
+<ul>To read, independence testing:
+	<li>Arthur Gretton, L&aacute;szl&oacute; Gy&ouml;rfi, "Consistent
+Nonparametric Tests of
+Independence", <a href="http://jmlr.csail.mit.edu/papers/v11/gretton10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 1391--1423</a>
+	<li>Zhaolu Liu, Robert L. Peach, Felix Laumann, Sara Vallejo Mengod, Mauricio Barahona, "Kernel-based Joint Independence Tests for Multivariate Stationary and Nonstationary Time-Series", <a href="http://arxiv.org/abs/2305.08529">arxiv:2305.08529</a>
+	<li>Guszt&aacute;v Morvai and Benjamin Weiss, "Testing stationary processes for independence", <a href="https://doi.org/10.1214/11-AIHP426"><cite>Annales de l'Institut Henri Poincar&eacute;, Probabilit&eacute;s et Statistiques</cite> <strong>47</strong> (2011): 1219--1225</a>
+	<li>Xiaofeng Shao, "A generalized portmanteau test of independence between two stationary time series", <a href="http://arxiv.org/abs/0810.2276">arxiv:0810.2276</a>
+	</ul>
+
+<ul>To read, conditional independence testing:
+	<li>Thomas B. Berrett, Yi Wang, Rina Foygel Barber, Richard J. Samworth, "The conditional permutation test", <a href="http://arxiv.org/abs/1807.05405">arxiv:1807.05405</a>
+	<li>Zhanrui Cai, Runze Li, Yaowu Zhang, "A Distribution Free Conditional Independence Test with Applications to Causal Discovery", <a href="https://jmlr.org/papers/v23/20-682.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 85</a>
+	<li>Tzee-Ming Huang, "Testing conditional independence using
+maximal nonlinear conditional correlation", <a href="http://projecteuclid.org/euclid.aos/1278861242"><cite>Annals of
+Statistics</cite> <strong>38</strong> (2010): 2047--2091</a>
+	<li>Shuai Li, Ziqi Chen, Hongtu Zhu, Christina Dan Wang, Wang Wen, "Nearest-Neighbor Sampling Based Conditional Independence Testing", <a href="http://arxiv.org/abs/2304.04183">arxiv:2304.04183</a>
+	<li>Xiaotong Lin, Jie Xie, Fangqiao Tian, Dongming Huang, "Testing Multivariate Conditional Independence Using Exchangeable Sampling and Sufficient Statistics", <a href="http://arxiv.org/abs/2504.06685">arxiv:2504.06685</a>
+	<li>Roman Pogodin, Antonin Schrab, Yazhe Li, Danica J. Sutherland, Arthur Gretton, "Practical Kernel Tests of Conditional Independence", <a href="http://arxiv.org/abs/2402.13196">arxiv:2402.13196</a>
+	<li>Felipe Maia Polo, Yuekai Sun, Moulinath Banerjee, "Conditional independence testing under model misspecification", <a href="http://arxiv.org/abs/2307.02520">arxiv:2307.02520</a>
+	</ul
+
+<ul>To read, not otherwise or not yet classified:
+	<li>Barry C. Arnold et al., <cite>Conditional Specification of Statistical Models</cite>
+	<li>Patrice Bertail, Paul Doukhan and Philippe Soulier
+(eds.), <a href="https://doi.org/10.1007/0-387-36062-X"><cite>Dependence in Probability and Statistics</cite></a>
+	<li>G. Biau and L. Gyorfi, "On the Asymptotic Properties of a
+Nonparametric $-Test Statistic of
+Homogeneity", <a href="https://doi.org/10.1109/TIT.2005.856979"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+3965--3973</a>
+	<li>Patric Bonnier, Harald Oberhauser, "Signature Cumulants, Ordered Partitions, and Independence of Stochastic Processes", <a href="http://arxiv.org/abs/1908.06496">arxiv:1908.06496</a>
+	<li>Cox and Wermuth, <cite>Multivariate Dependencies: Models, Analysis and Interpretation</cite>
+	<li>Kenji Fukumizu, Le Song, Arthur Gretton, "Kernel Bayes' rule",
+<a href="http://arxiv.org/abs/1009.5736">arxiv:1009.5736</a>
+	<li>Leandro Pardo, <cite>Statistical Inference Based on
+Divergence Measures</cite>
+	<li>Dino Sejdinovic, Bharath Sriperumbudur, Arthur Gretton, Kenji Fukumizu, "Equivalence of distance-based and RKHS-based statistics in hypothesis testing", 
+<a href="https://doi.org/10.1214/13-AOS1140"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 2263--2291</a>, <a href="http://arxiv.org/abs/1207.6076">arxiv:1207.6076</a>
+	<li>Olivier Thas, <cite>Comparing Distributions</cite> [mostly
+about goodness-of-fit tests]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/independence-and-dependence.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/independence-and-dependence.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

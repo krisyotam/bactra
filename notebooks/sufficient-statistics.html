@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Sufficient Statistics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Sufficient Statistics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>In statistical theory, a "statistic" is a well-behaved (i.e., "measurable")
+function of the data, which is what's actually used in calculations or
+inferences, rather than the full data set.  E.g., the sample mean, the sample
+median, the sample variance, etc.  A statistic is <em>sufficient</em> if it is
+just as informative as the full data.  The concept was introduced by
+R. A. Fisher in the 1920s, and refined by Jerzy Neyman in the 1930s.
+Parametric sufficiency means that the statistic contains just as much
+information about (some) parameter of the model as the full data.  More
+precisely: the actual data has a certain probability distribution conditional
+on the data, which in general will also involve the parameter.  The statistic
+is sufficient if this conditional distribution is the <em>same</em> for all
+parameter values.  (That's actually clearer in algebra but I don't feel up to
+writing it in HTML now.)  Once we've controlled for the sufficient statistic,
+nothing else --- not even the original data --- can tell us anything more about
+the parameter.  Predictive sufficiency is similar: given the predictively
+sufficient statistic, future observations can be predicted as well as if the
+whole past was available.  Predictive sufficiency can be expressed concisely in
+terms of <a href="information-theory.html">mutual information</a>.
+
+<P>A <em>necessary</em> statistic is one which can be computed from any
+sufficient statistic, without reference to the original data.  (It's
+"necessary" in the sense that any optimal inference implicitly involves knowing
+the necessary statistic.)  Under pretty general conditions, maximum likelihood
+estimates are necessary statistics, though they are not always sufficient.  A
+<em>minimal sufficient</em> statistic is one which is both necessary and
+sufficient --- i.e., it's just as informative as the original data, but it can
+be computed from any other sufficient statistic; no further compression of the
+data is possible, without losing some information.
+
+<P>A lot of my work has involved describing and finding predictively sufficient
+statistics for time series and spatio-temporal processes.  It turns out that
+the statistical sufficiency property gives rise to a Markov property for the
+statistics.  (Basically, <a href="computational-mechanics.html">computational
+mechanics</a> turns out to be about constructive predictively sufficient
+statistics.)  So I'm very interested in sufficiency in general, and especially
+how it relates to Markovian representations of non-Markovian processes.
+
+<P>Topics of particular interest: Necessary and sufficient conditions for the
+existence of non-trivial sufficient statistics; dimensionality of sufficient
+statistics; geometric and probabilistic characterizations; decision-theoretic
+properties; necessary statistics; minimal sufficient statistics
+for <a href="transducers.html">transducers</a>; connections
+to <a href="causality.html">causal inference</a>; relationship
+between sufficiency and <a href="ergodic-theory.html">ergodic theory</a>;
+<a href="mixtures-of-processes.html">characterization of different classes of stochastic processes in terms
+of their sufficient statistics</a>; <a href="exponential-families.html">exponential families</a>.
+
+<ul>Recommended, big picture:
+	<li>Sufficiency is a very important topic in statistical inference, and
+any good book on theoretical statistics will cover it in depth.  I like 
+<a href="http://www.stat.cmu.edu/~mark/">Mark Schervish's</a> <citE><a href="http://www.stat.cmu.edu/~mark/advt/.index.html">Theory of Statistics</a></cite>, but really any one will do.
+	<li>Persi Diaconis, "Sufficency as Statistical Symmetry", <cite>Proceedings of the AMS Centennial Symposium</cite> 15--26 [1988; <a href="http://www.ams.org/samplings/math-history/hmbrowder-diaconis.pdf">PDF</a>]
+	<li>E. B. Dynkin, "Sufficient statistics and extreme
+points", <a href="http://projecteuclid.org/euclid.aop/1176995424"><cite>Annals of Probability</cite> <strong>6</strong> (1978): 705--730</a>
+["The connection between
+<a href="ergodic-theory.html">ergodic decompositions</a> and sufficient
+statistics is explored in an elegant paper by DYNKIN" ---
+Kallenberg, <cite>Foundations of Modern Probability</cite>, p. 577.]
+	</ul>
+
+<ul>Recommended, close ups:
+	<li>R. R. Bahadur, "Sufficiency and statistical decision functions,"
+<a href="http://projecteuclid.org/euclid.aoms/1177728715"><cite>Annals of Mathematical Statistics</cite> <strong>25</strong> (1954):
+423--462</a>
+	<li>M. S. Bartlett
+		<ul>
+		<li>"Statistical Information and Properties of Sufficiency",
+<cite>Proceedings of the Royal Society of London A</cite> <strong>154</strong>
+(1936): 124--137 [<a href="http://www.jstor.org/pss/96474">JSTOR</a>]
+		<li>"Properties of Sufficiency and Statistical
+Tests", <cite>Proceedings of the Royal Society of London A</cite> <strong>160</strong> 
+(1937): 268--282 [<a href="http://www.jstor.org/pss/96803">JSTOR</a>]
+		</ul>
+	<li>David Blackwell and M. A. Girshick, <cite>Theory of Games and
+Statistical Decisions</cite> [Blackwell was a pioneer in exploring the
+decision-theoretic properties of sufficiency, and this excellent old book
+contains many deep theorems in this area]
+	<li>Ronald W. Butler, "Predictive Likelihood Inference with
+Applications", <cite>Journal of the Royal Statistical Society</cite>
+B <strong>48</strong> (1986): 1--38 ["in the predictive setting, all parameters
+are nuisance
+parameters".  <a href="http://www.jstor.org/stable/2345635">JSTOR</a>]
+	<li>John W. Fisher III, Alexander T. Ihler and Paula A. Viola,
+"Learning Informative Statistics: A Nonparametric Approach", pp. 900--906 in
+NIPS 12 (1999) [<a href="http://books.nips.cc/papers/files/nips12/0900.pdf">PDF
+reprint</a>.  I'd call this more of a semi-parametric approach than a fully
+non-parametric one; they assume a parametric form for the dependence structure,
+but are agnostic about the distributions of innovations, and so try to maximize
+non-parametrically estimated mutual informations.  In the limit, this will give
+them sufficient statistics.]
+	<li>R. A. Fisher
+		<ul>
+		<li>"A Mathematical Examination of the Methods of Determining the Accuracy of an Observation by the Mean Error, and by the Mean Square Error",
+<cite>Monthly Notices of the Royal Astronomical
+Society</cite> <strong>80</strong> (1920): 758--770 [Apparently the first time
+the sufficiency property was noted, though Fisher does not use that term
+here.  <a
+href="http://digital.library.adelaide.edu.au/coll/special/fisher/12.pdf">PDF</a>]
+		<li>"On the Mathematical Foundations of Theoretical Statistics",
+<cite>Philosophical Transactions of the Royal
+Society</cite> A <strong>222</strong> (1922): 309--368 [Formal introduction of
+the concept, and the name, of sufficiency, along with much else that has proved
+fundamental to statistics, such as the likelihood function and the method of
+maximum likelihood.  PDF in two
+parts, <a
+href="http://digital.library.adelaide.edu.au/coll/special/fisher/18pt1.pdf">1</A>, <a
+href="http://digital.library.adelaide.edu.au/coll/special/fisher/18pt2.pdf">2</a>]
+		<li>"Theory of Statistical Estimation", <cite>Proceedings of
+the Cambridge Philosophical Society</cite> <strong>22</strong> (1925): 700--725
+[Often, but mistakenly, cited in place of the 1922 paper; admittedly, clearer.
+<a href="http://digital.library.adelaide.edu.au/coll/special/fisher/42.pdf">PDF</a>]
+		</ul>
+	<li>Solomon Kullback, <cite>Information Theory and Statistics</cite>
+	<li>Solomon Kullback and R. A. Leibler, "On Information and
+Sufficiency",
+<a href="http://dx.doi.org/10.1214/aoms/1177729694"><cite>Annals of Mathematical Statistics</cite> <strong>22</strong> (1951): 79--86</a>
+	<li>Rudolf Kulhavy, <cite>Recursive Nonlinear Estimation: A Geometric
+Approach</cite>
+	<li><a href="http://www.stats.ox.ac.uk/~steffen/">Steffen L. Lauritzen</a>
+		<ul>
+		<li><cite>Extremal Families and Systems of Sufficient
+Statistics</cite> [<a href="../weblog/algae-2010-09.html#lauritzen">Mini-review</a>.]
+		<li>"Extreme Point Models in Statistics",
+<cite>Scandinavian Journal of Statistics</cite> <strong>11</strong> (1984):
+65--91 [Highlights of the book, without proofs but with decent typography.
+With useful discussion and a
+reply.  <a href="http://www.jstor.org/pss/4615945">JSTOR</a>]
+		<li>"Sufficiency, Prediction and Extreme Models",
+<cite>Scandinavian Journal of Statistics</cite> <strong>1</strong> (1974):
+128--134 [<a href="http://www.jstor.org/pss/4615564">JSTOR</a>]
+		<li>"On the Interrelationships among Sufficiency,
+Total Sufficiency, and Some Related Concepts", Preprint 8, Institute of Mathematical Statistics, University of Copenhagen (July 1974) [<a href="http://www.stats.ox.ac.uk/~steffen/papers/interrelationships.pdf">PDF scan
+via Prof. Lauritzen</a>]
+		</ul>
+	<li>Benoit Mandelbrot, "The Role of Sufficiency and of Estimation in
+Thermodynamics", <a href="http://projecteuclid.org/euclid.aoms/1177704470"><cite>Annals
+of Mathematical Statistics</cite> <strong>33</strong> (1962): 1021--1038</a>
+[Extensive thermodynamic variables as sufficient statistics for the conjugate
+intensive variables; Gibbs canonical form arising from natural requirements on
+finite-dimensional sufficient statistics, which can only be achieved for
+exponential families of probability distributions.  Very clever, and IMHO a
+real contribution to the <a href="stat-mech-foundations.html">foundations of
+statistical mechanics and thermodynamics</a>.]
+	<li>Giorgio Picci, "Some Connections Between the Theory of Sufficient Statistics and the Identifiability Problem", <cite>SIAM Journal on Applied
+Mathematics</cite> <strong>33</strong> (1977): 383--398 [Introduces the idea of
+a "maximal identifiable statistic" --- the coarsest partition of hypothesis
+space where each equivalence class/cell of the partition gives rise to
+a <em>distinct</em> distribution of observables.  (I would prefer "parameter",
+rather than "statistic", since it's a function of the distribution, not the
+observables, but that's a quibble.)  It might be interesting to try to
+define <a href="emergent-properties.html">emergence</a> in these terms ---
+perhaps as a restriction on the observable sigma-field such that the
+equivalence classes of the maximal identifiable parameter become
+infinite-dimensional, or something like
+that.  <a href="http://www.jstor.org/stable/2100699">JSTOR</a>.  Thanks to
+Rhiannon Weaver for the pointer.]
+	<li>David Pollard, "A note on insufficiency and the preservation of Fisher information", <a href="http://arxiv.org/abs/1107.3797">arxiv:1107.3797</a>
+	<li>Ge Xu, Biao Chen, "The Sufficiency Principle for Decentralized Data Reduction", <a href="http://arxiv.org/abs/1207.3265">arxiv:1207.3265</a>
+	</ul>
+
+<ul>To read:
+	<li>Nihat Ay, J&uuml;rgen Jost, H&ocirc;ng V&acirc;n L&ecirc;, Lorenz Schwachh&uuml;fer, "Information geometry and sufficient statistics", <a href="http://arxiv.org/abs/1207.6736">arxiv:1207.6736</a>
+	<li>T. Bohlin, "Information pattern for linear discrete-time models
+with stochastic coefficients," <cite>IEEE Transactions on Automatic
+Control</cite> <strong>15</strong> (1970): 104--106 [On recursively-computable
+sufficient statistics]
+	<li>R. Dennis Cook, Liliana Forzani, and Adam J. Rothman, "Estimating sufficient reductions of the predictors in abundant high-dimensional regressions", <a href="http://dx.doi.org/10.1214/11-AOS962"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 353--384</a>
+	<li>E. B. Dynkin, "Necessary and sufficient statistics for a family of
+probability distributions," <cite>Uspekhi maetm. nauk</cite>
+<strong>6</strong> (1951): 68--90 [Apparently translated
+in <cite>Select. Trans. Math. Statist. Prob.</cite> <strong>1</strong> (1951):
+23--41.  Zacks, below, is supposed to follow closely]
+	<li>David Hinkley, "Predictive Likelihood", <a href="http://dx.doi.org/10.1214/aos/1176344723"><cite>Annals of Statistics</cite> <strong>7</strong> (1979): 718--728</a>
+	<li>V. S. Huzurbazar, <cite>Sufficient Statistics: Selected
+Contributions</cite>
+	<li>Anna Jencova and Denes Petz, "Suffificiency in quantum statistical
+inference", <a href="http://arxiv.org/abs/math-ph/0412093">math-ph/0412093</a>
+	<li>Kuang-Yao Lee, Bing Li, and Francesca Chiaromonte, "A general theory for nonlinear sufficient dimension reduction: Formulation and estimation",
+<a href="http://dx.doi.org/10.1214/12-AOS1071"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 221--249</a>, <a href="http://arxiv.org/abs/1304.0580">arxiv:1304.0580</a>
+	<li>Yanyuan Ma and Liping Zhu, "Efficient estimation in sufficient dimension reduction", <a href="http://dx.doi.org/10.1214/12-AOS1072"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 250--268</a>
+	<li>W. J. Runggaldier and F. Spizzichino, "Sufficient conditions for
+finite dimensionality of filters in discrete time: A Laplace transform-based
+approach," <cite>Bernoulli</cite> <strong>7</strong> (2001): 211--221
+	<li>Morris Skibinsky, "Adequate Subfields and Sufficiency",
+<a href="http://dx.doi.org/10.1214/aoms/1177699065"><cite>Annals of Mathematical Statistics</cite> <strong>38</strong> (1967): 155--161</a>
+	<li>Taiji Suzuki and Masashi Sugiyama, "Sufficient Dimension Reduction via Squared-Loss Mutual Information Estimation", <a href="http://dx.doi.org/10.1162/NECO_a_00407"><cite>Neural Computation</cite> <strong>25</strong> (2013): 725--758</a>
+	<li>Andrew Tausz, "Properties of Conditional Expectation Operators and Sufficient Subfields", <a href="http://arxiv.org/abs/1011.5162">arxiv:1011.5162</a>
+	<li>Brendan van Rooyen, Robert C. Williamson, "Le Cam meets LeCun: Deficiency and Generic Feature Learning", <a href="http://arxiv.org/abs/1402.4884">arxiv:1402.4884</a>
+	<li>Tao Wang, Xu Guo, Peirong Xu, Lixing Zhu, "Transformed sufficient dimension reduction", <a href="http://arxiv.org/abs/1401.0267">arxiv:1401.0267</a>
+	<li>Makoto Yamada, Gang Niu, Jun Takagi, Masashi Sugiyama, "Sufficient Component Analysis for Supervised Dimension Reduction", <a href="http://arxiv.org/abs/1103.4998">arxiv:1103.4998</a>
+	<li>S. Zacks, <cite>The Theory of Statistical Inference</cite> [For
+material on necessary and sufficient statistics]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/sufficient-statistics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/sufficient-statistics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

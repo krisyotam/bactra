@@ -1,0 +1,308 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Random-Feature Matching</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 17, 2021</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Random-Feature Matching</h3>
+
+<P>
+
+
+\[
+\newcommand{\ModelDim}{d}
+\]
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> Academic self-promotion.</blockquote>
+
+<P>So I have a new preprint:
+
+<dl>
+<dt>CRS, "A Note on Simulation-Based Inference by Matching Random Features", <a href="http://arxiv.org/abs/2111.09220">arxiv:2111.09220</a>
+<dd> We can, and should, do statistical inference on simulation models by
+  adjusting the parameters in the simulation so that the values of <em>randomly chosen</em> functions of the simulation output match the values of
+  those same functions calculated on the data.  Results from the "state-space
+  reconstruction" or "geometry from a time series" literature in nonlinear
+  dynamics indicate that just \( 2\ModelDim+1 \) such functions will typically suffice to
+  identify a model with a \( \ModelDim \)-dimensional parameter space.  Results from the
+  "random features" literature in machine learning
+  suggest that using random functions of the data can be an efficient
+  replacement for using optimal functions.  In this preliminary,
+  proof-of-concept note, I sketch some of the key results, and present
+  numerical evidence about the new method's properties.  A separate,
+  forthcoming manuscript will elaborate on theoretical and numerical
+  details.
+</dl>
+
+<P>I've been interested for a long time in methods for simulation-based
+inference.  It's increasingly common to have generative models which are easy
+(or at least straightforward) to simulate, but where it's completely intractable
+to optimize the likelihood --- often it's intractable even to calculate it.
+Sometimes this is because there are lots of latent variables to be integrated
+over, sometimes due to nonlinearities in the dynamics.  The fact that it's
+easy to simulate suggests that we should be able to estimate the model
+parameters <em>somehow</em>, but how?
+
+<P>An example: My first Ph.D. student, Linqiao Zhao, wrote <a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.173.2067&rep=rep1&type=pdf">her dissertation</a> on
+a rather complicated model of one aspect of how financial markets work
+(limit-order book dynamics), and while the likelihood
+function <em>existed</em>, in some sense, the idea that it could actually
+be <em>calculated</em> was kind of absurd.  What she used to fit the model
+instead was a very ingenious method which came out of econometrics called
+"indirect inference".  (I learned about it by hearing <a href="http://www.eeb.cornell.edu/Ellner/default.html">Stephen Ellner</a> present an
+<a href="https://escholarship.org/uc/item/2tq9h5tq">ecological application</a>.)  I've expounded on this technique in detail
+<a href="http://bactra.org/notebooks/indirect-inference.html">elsewhere</a>,
+but the basic idea is to find a second model, the "auxiliary model", which is
+mis-specified but easy to estimate.  You then adjust the parameters in your
+simulation until estimates of the auxiliary from the simulation match estimates
+of the auxiliary from the data.  Under some conditions, this actually gives us
+consistent estimates of the parameters in the simulation model.  (Incidentally,
+the best version of those regularity conditions known to me are still those
+Linqiao found for her thesis.)
+
+<P>Now the drawback of indirect inference is that you need to pick
+the auxiliary model, and the quality of the model affects the quality
+of the estimates.  The auxiliary needs to have at least as many parameters
+as the generative model, the parameters of the auxiliary need to shift with
+the generative parameters, and the more sensitive the auxiliary parameters
+are to the generative parameters, the better the estimates.  There are lots of
+other techniques for simulation-based inference, but basically all of them
+turn on this same issue of needing to find <em>some</em> "features", some
+functions of the data, and tuning the generative model until those features
+agree between the simulations and the data.  This is where people spend a <em>lot</em> of human time, ingenuity and frustration, as well as relying on a lot of tradition, trial-and-error, and insight into the generative model.
+
+<P>What occurred to me in the first week of March 2020 (i.e., just before
+things got really interesting) is that there might be a short-cut which avoided
+the need for human insight and understanding.  That week I
+was <a href="http://www.stat.cmu.edu/~cshalizi/dm/20/lectures/08/lecture-08.html">teaching
+kernel methods and random features</a>
+in <a href="http://www.stat.cmu.edu/~cshalizi/dm/20/">data mining</a>, and
+starting to think about how I wanted
+to <a href="https://www.stat.cmu.edu/~cshalizi/dst/20/lectures/17/lecture-17.html">revise
+the material on simulation-based inference</a> for
+my <a href="https://www.stat.cmu.edu/~cshalizi/dst/20/">"data over space and
+time"</a> in the fall.  The two ideas collided in my head, and I realized that
+there was a lot of potential for estimating parameters in simulation models by
+matching <em>random</em> features,
+i.e., <a href="http://bactra.org/notebooks/random-features.html">random
+functions of the data</a>.  After all, if we think of an estimator as a
+function from the data to the parameter space, results in
+<a href="https://people.eecs.berkeley.edu/~brecht/papers/08.Rah.Rec.Allerton.pdf">Rahimi
+and Recht (2008)</a> imply that a linear combination of \( k \) random features
+will, with high probability, give an \( O(1/\sqrt{k}) \) approximation to the
+optimal function.
+
+<P>Having had <em>that</em> brainstorm, I then realized that there was a good
+reason to think a fairly small number of random features would be enough.  As
+we vary the parameters in the generative model, we get different distributions
+over the observables.  Actually working out that distribution is intractable,
+that's why we're doing simulation-based inference in the first place, but it'll
+usually be the case that the distribution changes <em>smoothly</em> with the
+generative parameters.  That means that if there are \( \ModelDim \) parameters,
+the space of possible distributions is also just \( \ModelDim \)-dimensional ---
+the distributions form a \( \ModelDim \)-dimensional manifold.
+
+<P>And, as someone who was raised in the nonlinear dynamics sub-tribe of
+physicists, \( \ModelDim \)-dimensional manifolds remind me
+about <a href="http://bactra.org/notebooks/state-space-reconstruction.html">state-space
+reconstruction</a>
+and <a href="https://doi.org/10.1103/PhysRevLett.45.712">geometry from a time
+series</a>
+and <a href="https://www.santafe.edu/research/results/working-papers/embedology">embedology</a>.
+Specifically, back behind
+the <a href="https://doi.org/10.1007/BFb0091924">Takens embedding theorem</a>
+used for state-space reconstruction, there lies the
+<a href="https://www.jstor.org/stable/1968482">Whitney embedding theorem</a>.
+Suppose we have a \( \ModelDim \)-dimensional manifold \( \mathcal{M} \), and we
+consider a mapping \( \phi: \mathcal{M} \mapsto \mathbb{R}^k \).  Suppose that
+each coordinate of \( \phi \) is \( C^1 \), i.e., continuously differentiable.  
+Then once \( k=2\ModelDim \), there exists at least one \( \phi \) which is
+a <a href="https://en.wikipedia.org/wiki/Diffeomorphism">diffeomorphism</a>, a
+differentiable, 1-1 mapping of \( \mathcal{M} \) to \( \mathbb{R}^k \) with a
+differentiable inverse (on the image of \( \mathcal{M} \)).  Once \( k \geq
+2\ModelDim+1 \), diffeomorphisms are "generic" or "typical", meaning that they're
+the most common sort of mapping, in a certain topological sense, and dense in
+the set of all mappings.  They're hard to avoid.
+
+<P>In time-series analysis, we use this to convince ourselves that taking
+\( 2\ModelDim+1 \) lags of some generic observable of a dynamical system will give
+us a "time-delay embedding", a manifold of vectors which is equivalent, up to a
+smooth change of coordinates, to the original, underlying state-space.  What I
+realized here is that we should be able to do something else: if we've got
+\( \ModelDim \) parameters, and distributions change smoothly with parameters, then
+the map between the parameters and the expectations of \( 2\ModelDim+1 \) functions
+of observables should, typically or generically, be smooth, invertible, and
+have a smooth inverse.  That is, the parameters should be identifiable from
+those expectations, and small errors in the expectations should track back to
+small errors in the parameters.
+
+<P>Put all this together: if you've got a \( \ModelDim \)-dimensional generative
+model, and I can pick \( 2\ModelDim+1 \) random functions of the observables which
+converge on their expectation values, I can get consistent estimates of the
+parameters by adjusting the \( \ModelDim \)-generative parameters until simulation
+averages of those features match the empirical values.
+
+<P>Such was the idea I had in March 2020.  Since things got <em>very busy</em>
+after that (as you might recall), I didn't do much about this except for
+reading and re-reading papers until the fall, when I wrote it up as grant
+proposal.  I won't say where I sent it, but I will say that I've had plenty of
+proposals rejected (those are the breaks), but <a href="http://bactra.org/weblog/practical-peer-review.html">never before have I had feedback
+from reviewers which made me go "Fools! I'll show them all!"</a>.  Suitably
+motivated, I have been working on it furiously all summer and fall, i.e.,
+wrestling with my own limits as a programmer.
+
+<P>But now I can say that it <em>works</em>.  Take the simplest thing I could
+possibly want to do, estimating the location \( \theta \) of a univariate, IID
+Gaussian, \( \mathcal{N}(\theta,1) \).  I make up three random Fourier features,
+i.e., I calculate
+\[
+F_i = \frac{1}{n}\sum_{t=1}^{n}{\cos{(\Omega_i X_t + \alpha_i)}}
+\]
+where I draw \( \Omega_i \sim \mathcal{N}(0,1) \) independently of the data, and \( \alpha_i \sim \mathrm{Unif}(-\pi, \pi) \).  I calculate \( F_1, F_2, F_3 \) on the data,
+and then use simulations to approximate their expectations  as a function of \( \theta \) for different \( \theta \).  
+I return as my estimate of \( \theta \) whatever value minimizes the squared distance from the data in these three features.  And this is what I get for the MSE:
+
+<center><a href="http://bactra.org/sloth/mse-of-3-features-for-Gaussian-location-1.pdf"><img src="http://bactra.org/sloth/mse-of-3-features-for-Gaussian-location-1.png"></a></center>
+
+<P>OK, it doesn't fail on the simplest possible problem --- in fact it's
+actually pretty close to the performance of the MLE.  Let's try something
+a bit less well-behaved, say having \( X_t \sim \theta + T_5 \), where \( T_5 \) is a \( t \)-distributed random variable with 5 degrees of freedom.  Again, it's a one-parameter location family, and  the <em>same</em> 3 features I used for the Gaussian
+family work very nicely again:
+
+<center><a href="http://bactra.org/sloth/figt_dist_location_RFM_est-1.pdf"><img src="http://bactra.org/sloth/figt_dist_location_RFM_est-1.png"></a></center>
+
+<P>OK, it can do location families.  Since I was raised in nonlinear dynamics,
+let's try a deterministic dynamical system, specifically the <a href="https://en.wikipedia.org/wiki/Logistic_map">logistic map</a>:
+\[
+S_{t+1} = 4 r S_t(1-S_t)
+\]
+Here the state variable \( S_t \in [0,1] \), and the parameter \( r \in [0,1] \) as well.  Depending on the value of \( r \), we get different invariant distributions
+over the state-space.  If I sampled \( S_1 \) from that invariant distribution,
+this'd be a stationary and ergodic stochastic process; if I just make it \( S_1 \sim \mathrm{Unif}(0,1) \), it's still ergodic but only asymptotically stationary.
+If I used the <em>same</em> 3 random Fourier features, well, this is the
+distribution of estimates from time series of length 100, when the true \( r=0.9 \), so the dynamics are chaotic:
+
+<center><a href="http://bactra.org/sloth/eval-basic_logistic_estimates-1.pdf"><img src="http://bactra.org/sloth/eval-basic_logistic_estimates-1.png"></a></center>
+
+<P>I get very similar
+results if I use random Fourier features that involve <em>two</em> time points, i.e., time-averages of \( \cos{(\Omega_{i1} X_{t} + \Omega_{i2} X_{t-1} + \alpha+i)} \), but I'll let you look at those in the paper, and also at how the
+estimates improve when I increase the sample size.
+
+<P>Now I try estimating the logistic map, only instead of observing \( S_t \) I
+observed \( Y_t = S_t + \mathcal{N}(0, \sigma^2) \).  The likelihood function is no
+longer totally pathological, but it's also completely intractable to calculate
+or optimize.  But matching 5 (\( =2\times 2 + 1 \)) random Fourier features works
+just fine:
+
+<center><a href="http://bactra.org/sloth/display_noisy_logistic_estimates_7_r-1.pdf"><img src="http://bactra.org/sloth/display_noisy_logistic_estimates_7_r-1.png"></a> &nbsp; <a href="http://bactra.org/sloth/display_noisy_logistic_estimates_7_sigma-1.pdf"><img src="http://bactra.org/sloth/display_noisy_logistic_estimates_7_sigma-1.png"></a></center>
+
+<P>At this point I think I have <em>enough</em> results to have something worth
+sharing, though there are of course about a bazillion follow-up questions to
+deal with.  (Other nonlinear features besides cosines!  Non-stationarity!
+Spatio-temporal processes!  Networks!  <a href="http://bactra.org/weblog/664.html">Goodness-of-fit testing</a>!)  I will be
+honest that I partly make this public now because I'm anxious about being
+scooped.  (I have had literal nightmares about this.)  But I also think this is
+one of the better ideas I've had in years, and I've been bursting to share.
+
+<center><a href="http://bactra.org/sloth/plot-logistic_univariate_feature_mapping-1.pdf"><img src="http://bactra.org/sloth/plot-logistic_univariate_feature_mapping-1.png"></a>
+<br><em>As \( r \) in the logistic map varies from 0 (dark blue) to 1 (light pink), time-averages of 3 random Fourier features trace out a smooth, one-dimensional manifold in three-dimensional space.  Different choices of random features would give different embeddings of the parameter space, but</em>that <em> three random features give an embedding is generic.</em></center>
+
+<P><strong>Update</strong>, 21 June 2022: <a href="1183.html">a talk on this, in two days time</a>.
+
+<P><strong>Update</strong>, 12 September 2023: <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2310834&HistoricalAwards=false">a funded grant</a>.
+
+<P><strong>Update</strong>, 14 November 2024: A <a href="post-doc-opening-2024.html">post-doctoral fellowship position</a>.
+
+<P><span class="blognotes">
+<a href="cat_selfcentered.html">Self-centered</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 17, 2021 20:30 | <a href="http://bactra.org/weblog/raffle.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

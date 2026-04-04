@@ -1,0 +1,1094 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Statistics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Statistics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 30 Mar 2026 21:52</i>
+<br><i><a href="faq.html#5.4">First version</a>: 15 February 2000; substantial edit, 5 December 2024</i>
+
+<hr>
+
+<P>
+
+
+<P>Since June 2005, I have been a
+<a href="http://www.stat.cmu.edu/~cshalizi/">professor of statistics</a>.  My
+considered view, after observing the discipline from within and without for
+some time, is that the discipline of statistics is (at least) three things at
+once.
+
+<ol>
+<li> One of the mathematical sciences, elaborating on certain applications
+of <a href="probability.html">probability</a> which are closely related to (or
+just <em>are</em>) <a href="learning-inference-induction.html">non-demonstrative
+inference and induction</a>.
+<li> A branch of engineering, concerned with systems and procedures for drawing
+reliable inferences from partial and noisy data.  Like any engineering
+discipline, it has both prescriptive and descriptive parts; embraces design,
+analysis, implementation, operation, critique and repair; has a place for
+theoretical studies of simplified model set-ups to guide practice, etc., etc.
+<li> A form of <a href="rhetoric.html">rhetoric</a> appropriate to persuading
+highly numerate audiences.  This is the least common perspective --- I learned
+it from Abelson's <cite>Statistics as Principled Argument</cite> --- but I find
+it's immediately convincing to anyone who's familiar with both statistics and
+classical rhetoric.
+</ol>
+
+<P>The first view is what you'll get from most textbooks.  The second
+perspective is an explicit part of <em>my</em> teaching, but then, my school
+did begin life as "Carnegie Tech".  I don't think the third viewpoint is taken
+in teaching anywhere, though a school where it <em>was</em> would be a very
+interesting place to teach.  (Maybe you could get away with it at St. John's, or even the University of Chicago?)
+
+
+
+<em>See
+also</em>: <a href="properties-vs-principles-for-statistics.html">Properties
+vs. principles in defining "good statistics"</a>
+
+
+<dl><em>Things I work on / am interested in / need to learn more about</em>:
+	<dt><a href="teaching-statistics.html">Teaching Statistics</a>
+	<dt>Dependent data
+	<dd><a href="time-series.html">Statistical inference for stochastic
+processes, a.k.a. time-series analysis</a>.  <a href="filtering.html">Signal
+processing and filtering</a>.
+<a href="spatial-statistics.html">Spatial statistics</a>.  <a href="spatio-temporal-statistics.html">Spatio-temporal statistics</a>.
+	<dt><a href="model-selection.html">Model selection</a>
+	<dd>Especially: adapting to unknown characteristics of the data, like
+unknown noise distributions, or unknown smoothness of
+the <a href="regression.html">regression function</a>.  <a href="post-model-selection-inference.html">Inference after model selection</a>.
+	<dt>Model discrimination
+	<dd>That is, designing experiments so as to discriminate between
+competing classes of model.  Adaptation to data issues here.
+	<dt>Rates of convergence of estimators to true values
+	<dd><a href="empirical-process-theory.html">Empirical process
+theory</a>.  (Cf. some questions in
+<a href="ergodic-theory.html">ergodic theory</a>).
+	<dt>Estimating distribution functions
+	<dd>And estimating <a href="information-theory.html">entropies</a>, or
+other functionals of distributions.
+	<dt>Non-parametric methods
+	<dd>Both those that are genuinely distribution-free, and
+those that would more accurately be mega-parametric (even
+infinitely-parametric) methods, such as <a href="neural-nets.html">neural
+networks</a>
+	<dt><a href="regression.html">Regression</a>
+	<dt><a href="bootstrap.html">Bootstrapping and other resampling methods</a>
+	<dt><A href="cross-validation.html">Cross-validation</a>
+	<dt><a href="sufficient-statistics.html">Sufficient statistics</a>
+	<dt><a href="exponential-families.html">Exponential families</a>
+	<dt><a href="info-geo.html">Information Geometry</a>
+	<dt><a href="partial-identification.htm">Partial identification
+of parametric statistical models</a>
+	<dt><a href="causality.html">Causal Inference</a>
+	<dt>Decision theory
+	<dd><a href="decision-theory.html">Conventional</a>, and the sorts with
+some connection to <a href="judgment.html">how real decisions are
+made</a>.
+	<dt><a href="graphical-models.html">Graphical models</a>
+	<dt><a href="monte-carlo.html">Monte Carlo and other simulation
+methods</a>
+	<dt>"De-Bayesing"
+	<dd>Ways of taking Bayesian procedures and eliminating dependence on
+priors, either by replacing them by initial point-estimates, or by showing the
+prior doesn't matter, asymptotically or hopefully sooner.
+See: <a href="bayesian-consistency.html">Frequentist consistency of Bayesian
+procedures</a>.
+	<dT><a href="computational-statistics.html">Computational Statistics</a>
+	<dt><a href="structured-data.html">Statistics of structured data</a>
+	<dt><a href="statistics-on-manifolds.html">Statistics on manifolds</a>
+	<dd>i.e., what to do when the data live in a continuous but
+non-Euclidean space.
+	<dt><a href="grammatical-inference.html">Grammatical Inference</a>
+	<dt><a href="factor-models.html">Factor analysis</a>
+	<dt><a href="mixture-models.html">Mixture models</a>
+	<dt><a href="multiple-testing.html">Multiple testing</a>
+	<dt>Predictive distributions
+	<dd>... especially if they have confidence/coverage properties
+	<dt><a href="density-estimation.html">Density estimation</a>
+	<dd>especially <em>conditional</em> density estimation; and
+<a href="density-estimation-on-graphs.html">density estimation on
+graphical models</a>
+	<dt><a href="indirect-inference.html">Indirect inference</a>
+	<dd>And other species of <a href="simulation-based-inference.html">simulation-based inference</a>
+	<dt>"Missing mass" and species abundance problems
+	<dd>I.e., how much of the distribution have we not yet seen?
+	<dt><a href="independence-and-dependence.html">Independence Tests, Conditional Independence Tests, Measures of Dependence and Conditional Dependence</a>
+	<dt><a href="two-sample-tests.html">Two-Sample Tests</a>
+	<dt><a href="simulation-emulators.html">Statistical Emulators for Simulation Models</a>
+	<dt><a href="hilbert-space-for-stats.html">Hilbert Space Methods for Statistics and Probability</a>
+	<dt><a href="information-theory-and-statistics.html">Large Deviations and Information Theory in the Foundations of Statistics</a>
+	<dt><a href="confidence-sets.html">Confidence Sets, Confidence Intervals</a>
+	<dt><a href="nonparametric-confidence-sets.html">Nonparametric Confidence Sets for Functions</a>
+	<dt><a href="conformal-prediction.html">Conformal prediction</a>
+	<dt><a href="optimal-linear-prediction.html">Optimal Linear Prediction and Estimation</a>
+	<dt><a href="empirical-likelihood.html">Empirical Likelihood</a>
+	<dt><a href="trees.html">(Decision, Classification, Regression, Prediction) Trees in Statistics and Machine Learning</a>
+	</dl>
+
+<ul>Recommended, non-technical, big picture:
+	<li>Larry Gonick and Woollcott Smith, <cite>The Cartoon Guide to
+Statistics</cite>
+	<li>Ian Hacking, <a href="https://doi.org/10.1017/CBO9780511819766"><cite>The Taming of Chance</cite></a>
+	<li>D. Huff, <cite>How to Lie with Statistics</cite>
+	<li>Theodore Porter, <cite>The Rise of Statistical Thinking,
+1820--1900</cite>
+	<li>Constance Reid, <cite>Neyman from Life</cite> [Biography of Jerzy
+Neyman, one of <em>the</em> makers of modern statistical theory, and, I am
+happy to say, among the brighter lights of my alma mater.  Reid does an
+excellent job of <em>explaining</em> Neyman's work in terms accessible to the
+general reader.  There is a new edition, titled simply <cite>Neyman,</cite> but
+otherwise unchanged.  <a href="http://stevereads.com/weblog/category/books/reid-constance/neyman-from-life/">Review by Steve Laniel</a>]
+	<li>Edward R. Tufte
+		<ul>
+		<li><cite>The Visual Display of Quantitative Information</cite>
+		<li><cite>Visual Explanations</cite>
+		</ul>
+	</ul>
+
+<ul>Recommended, non-technical, close-ups:
+	<li>Jordan Ellenberg, <cite><a href="../weblog/algae-2014-09.html#ellenberg">How Not to Be Wrong: The Power of Mathematical Thinking</a></cite>
+	<li>Francis Galton, "Statistical Inquiries into the Efficacy of
+Prayer," <cite>Fortnightly Review</cite> <strong>12</strong> (1872): 125--135
+[<a href="http://www.mugu.com/galton/essays/efficacy-prayer.html">online</a>]
+	</ul>
+
+<ul>Recommended, not really technical but presume familiarity with the technicalities:
+	<li>Richard A. Berk, <cite><a href="../weblog/algae-2007-11.html">Regression Analysis: A Constructive Critique</a></cite>
+	<li>Leo Breiman, "Statistical Modeling: The Two Cultures",
+<a href="http://projecteuclid.org/euclid.ss/1009213726"><cite>Statistical
+Science</cite> <strong>16</strong> (2001): 199--231</a> [very much including
+the discussion by others and the reply by Breiman.  Thanks to Chris Wiggins for
+alerting me to this.]
+	<li>Robert E. Kass, "Statistical Inference; The Big Picture",
+<cite>Statistical Science</cite> <strong>26</strong> (2011): 1--19,
+<a href="http://arxiv.org/abs/1106.2895">arxiv:1106.2895</a>
+	<li>Galit Shmueli, "To Explain or to Predict?", <a href="http://projecteuclid.org/euclid.ss/1294167961"><cite>Statistical
+Science</cite> <strong>25</strong> (2010): 289--310</a>, <a href="http://arxiv.org/abs/1101.0891">arxiv:1101.0891</a>
+	</ul>
+
+<ul>Recommended, technical, big pictures:
+	<li>Ole E. Barndorff-Nielsen and David R. Cox, <cite>Inference
+and Asymptotics</cite>
+	<li>M. S. Bartlett
+		<ul>
+		<li>"Inference and Stochastic Processes",
+<cite>Journal of the Royal Statistical Society</cite> A <strong>130</strong>
+(1967): 457--478 [<a href="http://www.jstor.org/stable/2982519">JSTOR</a>]
+		<li>"Chance or Chaos?", <cite>Journal of the Royal
+Statistical Society</cite> A <strong>153</strong> (1990): 321--347 [<a href="http://www.jstor.org/pss/2982976">JSTOR</a>]
+		</ul>
+	<li>David R. Brillinger, "The 2005 Neyman Lecture: Dynamic Indeterminism in Science", <a href="https://doi.org/10.1214/07-STS246"><cite>Statistical Science</cite>
+<strong>23</strong> (2008): 48--64</a>, <a href="http://arxiv.org/abs/0808.0620">arxiv:0808.0620</a> [With discussions and response]
+	<li>D. R. Cox and Christl A. Donnelly, <cite>Principles of Applied
+Statistics</cite>
+[Review: <a href="http://www.americanscientist.org/bookshelf/pub/turning-scientific-perplexity-into-ordinary-statistical-uncertainty">Turning
+Scientific Perplexity into Ordinary Statistical Uncertainty</a>]
+	<li>Harald Cram&eacute;r, <cite><a href="../reviews/cramer-on-math-stat/">Mathematical Methods of Statistics</a></cite>
+	<li>A. C. Davison, <cite>Statistical Models</cite>
+	<li>Peter Guttorp, <cite>Stochastic Modeling of Scientific Data</cite>
+[Good introduction to using dependent data]
+	<li>Trever Hastie, Robert Tibshirani and Jerome Friedman, <cite>The
+Elements of Statistical Learning: Data Mining, Inference, and Prediction</cite>
+[<a href="http://www-stat.stanford.edu/~tibs/ElemStatLearn/">Website</a>, with full text free in PDF]
+	<li>Tony Lin [Prof. Dr. Lin was working on his doctorate when I was an
+undergrad at Berkeley; we became friends at the <a
+href="http://www.ihouse.org/">I-House</a>, if that is the word I want for
+someone who offered to keep my brain alive in a jigger-glass and subject it to
+random electrical shocks ("Jzzt!  Jzzt!").  But despite his questionable
+tastes in acquaintances, he's a damn good statistician and a model teacher.]
+		<ul>
+		<li><a href="http://www.math.ucla.edu/~tlin/50.html">Virtual
+Statistics 50</a> [Intro. statistics]
+		<li><a href="http://www.math.ucla.edu/~tlin/154a.html">Virtual
+Statistics 154A</a> [Intro. statistics with algebra and calculus]
+		</ul>
+	<li>Deborah Mayo, <cite>Error and the Growth of Experimental
+Knowledge</cite> [Review: <a href="../reviews/error/">We Have Ways of Making
+You Talk, or, Long Live Peircism-Popperism-Neyman-Pearson Thought!</a>]
+	<li>NIST, <cite><a href="http://www.itl.nist.gov/div898/handbook/">Electronic Handbook of Statistical Methods</a></cite>
+	<li>E. J. G. Pitman, <cite><a href="../reviews/pitman-basic-theory/">Some Basic Theory for Statistical Inference</a></cite>
+	<li>Jorma Rissanen, <cite><a
+href="../reviews/stochastic-complexity-in-statistical-inquiry/">Stochastic Complexity in Statistical
+Inquiry</a></cite>
+	<li>Mark Schervish, <cite>Theory of Statistics</cite>
+	<li>Aad van der Vaart, <cite><a href="../weblog/algae-2015-03.html#van-der-vaart">Asymptotic Statistics</a></cite>
+	<li><a href="http://www.stat.cmu.edu/~larry/">Larry Wasserman</a>
+		<ul>
+		<li><cite>All of Statistics</cite>
+		<li><cite>All of Nonparametric Statistics</cite>
+		</ul>
+	</ul>
+
+<ul>Recommended, technical, close-ups (miscellaneous, not included in other notebooks):
+	<li>A. C. Atkinson and A. N. Donev, <cite><a href="../reviews/atkinson-donev/">Optimum Experimental Design</a></cite>
+	<li>F. Bacchus, H. E. Kyburg and M. Thalos, "Against
+Conditionalization," <cite>Synthese</cite> <strong>85</strong> (1990):
+475--506 [Why "Dutch book" arguments do not, in fact, mean that rational
+agents must be Bayesian reasoners]
+	<li>M. J. Bayarri and James O. Berger, "\( P \) Values for Composite
+Null Models", <cite>Journal of the American Statistical
+Association</cite> <strong>95</strong> (2000) 127--1142 [To be read in
+conjunction with Robins, van der Vaart and Ventura,
+below.  <a href="http://www.jstor.org/stable/2669749">JSTOR</a>]
+	<li>Anil K. Bera and Aurobindo Ghosh, "Neyman's Smooth Test and Its
+Applications in Econometrics", pp. 177--230 in Aman Ullah, Alan T. K. Wan and
+Anoop Chaturvedi (eds.), <cite>Handbook of Applied Econometrics and Statistical
+Inference</cite>, <a href="http://ssrn.com/abstract=272888">SSRN/272888</a>
+	<li>Julian Besag, "A Candidate's Formula: A Curious Result in
+Bayesian Prediction", <cite>Biometrika</cite> <strong>76</strong> (1989): 183
+[A wonderful and bizarre expression for the Bayesian predictive density, in
+terms of how adding a new data point would change the posterior.  <a href="http://www.jstor.org/pss/2336383">JSTOR</a>]
+	<li>P. J. Bickel, "On Adaptive Estimation", <a href="https://doi.org/10.1214/aos/1176345863"><cite>Annals of Statistics</cite> <strong>10</strong> (1982): 647--671</a>
+	<li>Pier Bissiri, Chris Holmes, Stephen Walker, "A General Framework for Updating Belief Distributions", <a href="http://arxiv.org/abs/1306.6430">arxiv:1306.6430</a>
+	<li>David Blackwell and M. A. Girshick, <cite>Theory of Games and
+Statistical Decisions</cite>
+	<li>Leo Breiman, "No Bayesians in Foxholes", <cite>IEEE Expert:
+Intelligent Systems and Their Applications</cite> <strong>12</strong> (1997):
+21--24
+[<a href="http://www.stat.columbia.edu/~gelman/stuff_for_blog/breiman.pdf">PDF
+reprint</a>; <a
+href="http://www.stat.columbia.edu/~cook/movabletype/archives/2006/12/no_bayesians_in.html">comments</a>
+by Andy Gelman]
+	<li>Peter B&uuml;hlmann and Sara van de Geer, <cite><a href="../weblog/algae-2011-12.html#buhlmann-van-de-geer">Statistics for High-Dimensional Data: Methods, Theory and Applications</a></cite>
+	<li>Ronald W. Butler, "Predictive Likelihood Inference with
+Applications", <a href="https://doi.org/10.1111/j.2517-6161.1986.tb01386.x"><cite>Journal of the Royal Statistical Society</cite>
+B <strong>48</strong> (1986): 1--38</a> ["in the predictive setting, all parameters
+are nuisance
+parameters".  <a href="http://www.jstor.org/stable/2345635">JSTOR</a>]
+	<li>Venkat Chandrasekaran and Michael I. Jordan, "Computational and Statistical Tradeoffs via Convex Relaxation", <a href="https://doi.org/10.1073/pnas.1302293110">Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): E1181--E1190</a>, <a href="http://arxiv.org/abs/1211.1073">arxiv:1211.1073</a>
+	<li>Hwan-sik Choi and Nicholas M. Kiefer, "Differential Geometry and
+Bias Correction in Nonnested Hypothesis Testing"
+[<a href="http://www.arts.cornell.edu/econ/kiefer/GeometryMS6.pdf">PDF preprint
+via Kiefer</a>]
+	<li>J. Bradford DeLong and Kevin Lang, "Are All Economic Hypotheses
+False?", <cite>Journal of Political Economy</cite> <strong>100</strong> (1992):
+1257--1272 [<a href="http://www.j-bradford-delong.net/pdf_files/False.pdf">PDF
+preprint</a>.  The point is about abuses of hypothesis testing, not economic
+hypotheses as such.]
+	<li>Amir Dembo and Yuval Peres, "A Topological Criterion for Hypothesis Testing", <a href="https://doi.org/10.1214/aos/1176325360"><cite>Annals of Statistics</cite> <strong>22</strong> (1994): 106--117</a> ["A simple topological criterion is given for the existence of a sequence of tests for composite hypothesis testing problems, such that almost surely only finitely many errors are made."]
+	<li>John Earman, <cite>Bayes or Bust? A Critical Account of Bayesian
+Confirmation Theory</cite>
+	<li>Bradley Efron
+		<ul>
+		<li>"Bootstrap Methods: Another Look at the Jackknife",
+<a href="http://projecteuclid.org/euclid.aos/1176344552"><cite>Annals of
+Statistics</cite> <strong>7</strong> (1979): 1--26</a> [The original paper;
+staggeringly understandable]
+		<li><cite>The Jackknife, the Bootstrap, and Other Resampling Plans</cite>
+		<li>"Maximum Likelihood and Decision Theory",
+<a href="http://projecteuclid.org/euclid.aos/1176345778"><cite>The Annals of Statistics</cite> <strong>10</strong> (1982): 340--356</a>
+		</ul>
+	<li>Mikhail Ermakov, "On Consistent Hypothesis Testing", <a href="http://arxiv.org/abs/1403.6296">arxiv:1403.6296</a>
+	<li>Michael Evans, "What does the proof of Birnbaum's theorem prove?",
+<a href="http://arxiv.org/abs/1302.5468">arxiv:1302.5468</a>
+	<li>S. N. Evans and P. B. Stark, "Inverse Problems as Statistics"
+[<a href="http://www.stat.berkeley.edu/tech-reports/609.abstract">Abstract</a>, <a href="http://www.stat.berkeley.edu/~stark/Preprints/609.pdf">PDF</a>]
+	<li>Steve Fienberg, <cite>The Analysis of Cross-Classified Categorical
+Data</cite>
+	<li>Andrew Gelman and Iain Pardoe, "Average predictive comparisons
+for models with nonlinearity, interactions, and variance components",
+<cite>Sociological Methodology</cite> <strong>37</strong> (2007): 23--51
+[<a
+href="http://www.stat.columbia.edu/~gelman/research/published/ape17.pdf">PDF
+preprint</a>,
+Gelman's <a
+href="http://www.stat.columbia.edu/~cook/movabletype/archives/2007/08/average_predict.html">comments</a>]
+	<li>Christopher Genovese, Peter Freeman, Larry Wasserman, Robert C. Nichol and Christopher Miller, "Inference for the Dark Energy Equation of State
+Using Type IA Supernova Data", <cite>Annals of Applied Statistics</cite>
+<strong>3</strong> (2009): 144--178, <a href="http://arxiv.org/abs/0805.4136">arxiv:0805.4136</a> [I am biased, because Genovese and Wasserman are friends, but this seems to me a model of a modern applied statistics paper: use interesting
+statistical ideas to say something helpful about an important scientific
+problem <em>on its own terms</em>, rather than distorting the problem
+until it "looks like a nail".]
+	<li>Charles J. Geyer, "Le Cam Made Simple: Asymptotics of Maximum
+Likelihood without the LLN or CLT or Sample Size Going to
+Infinity", <a href="http://arxiv.org/abs/1206.4762">arxiv:1206.4762</a> [There
+are two separable points here.  One is that much of the usual asymptotic theory
+of maximum likelihood follows from the quadratic form of the
+likelihood <em>alone</em>; whenever and however that is reached, those
+consequences follow.  Approximately quadratic likelihoods imply approximations
+to the usual asymptotics.  This is unquestionably correct.  The other is some
+bashing of results like the law of large numbers and central limit theorem,
+which seems misguided to me.]
+	<li>Tilmann Gneiting, "Making and Evaluating Point Forecasts",
+<a href="https://doi.org/10.1198/jasa.2011.r10138"><cite>Journal of the American Statistical Association</cite> <strong>106</strong> (2011): 746--762</a>, <a href="http://arxiv.org/abs/0912.0902">arxiv:0912.0902</a>
+	<li>Tilmann Gneting, Fadoua Balabdaoui and Adrian E. Raftery, "Probabilistic Forecasts, Calibration and Sharpness", <a href="10.1111/j.1467-9868.2007.00587.x"><cite>Journal of the Royal Statistical Society</cite> B <strong>69</strong> (2007): 243--268</a>
+	<li>Mark S. Handcock and Martina Morris, <cite><a href="../reviews/relative-distribution/">Relative Distribution Methods in the Social Sciences</a></cite>
+	<li>Bruce E. Hansen
+		<ul>
+		<li>"The Likelihood Ratio Test Under Nonstandard
+Conditions: Testing the Markov Switching Model of GNP", <cite>Journal of
+Applied Econometrics</cite>
+<strong>7</strong> (1992): S61--S82 [I very much like the approach of treating
+the likelihood ratio as an <a href="empirical-process-theory.html">empirical
+process</a>; why haven't I seen it before?  (Also, the state-of-the-art in
+simulating Gaussian processes must be much better now than what Hansen had in
+'92, which would make this even more
+practical. <a href="http://www.ssc.wisc.edu/~bhansen/papers/jae_92.pdf">PDF
+reprint</a>.]
+		<li>"Inference when a nuisance parameter is not identified under the null hypothesis", <a href="http://www.ssc.wisc.edu/~bhansen/papers/ecnmt_96.html"><cite>Econometrica</cite> <strong>64</strong> (1996): 413--430</a>
+		</ul>
+	<li>Jeffrey D. Hart, <cite><a href="../weblog/algae-2009-10.html#hart-on-smoothing">Nonparametric Smoothing and Lack-of-Fit
+Tests</a></cite>
+	<li>Christopher C. Heyde, <cite><a href="http://bactra.org/weblog/algae-2020-08.html#heyde">Quasi-Likelihood and Its Applications: A General Approach to Optimal Parameter Estimation</a></cite>
+	<li>Kieran Healy, <cite><a href="http://socviz.co/">Data Visualization: A Practical Introduction</a></cite>
+	<li>Nils Lid Hjort and David Pollard, "Asymptotics for minimisers of convex processes", <a href="http://arxiv.org/abs/1107.3806">arxiv:1107.3806</a> [Very elegant]
+	<li>Peter J. Huber
+		<ul>
+		<li><a href="http://projecteuclid.org/euclid.lnms/1249305323">"On the Non-Optimality of Optimal Procedures"</a>
+		<li>"The behavior of maximum likelihood estimates under nonstandard conditions", <a href="http://projecteuclid.org/euclid.bsmsp/1200512988"><cite>Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 1 (Univ. of Calif. Press, 1967), pp. 221-233</a>
+		</ul>
+	<li>Wilbert C. M. Kallenberg and Teresa Ledwina, "Data-driven
+smooth tests when the hypothesis is composite", <cite>Journal of the
+American Statistical Association</cite> <strong>92</strong> (1997): 1094--1104
+[<a href="http://purl.utwente.nl/publications/62408">Abstract, PDF reprint</a>; <a href="http://www.jstor.org/stable/2965574">JSTOR</a>]
+	<li>Gary King, <cite><a
+href="../reviews/king-on-ecological-inference/">A Solution to the Ecological Inference Problem:
+Reconstructing Individual Behavior from Aggregate Data</a></cite>
+	<li>Gary King and Margaret Roberts, "How Robust Standard Errors Expose Methodological Problems They Do Not Fix" [<a href="http://gking.harvard.edu/gking/files/robust.pdf">PDF preprint</a>]
+	<li><a href="https://www.asanet.org/sites/default/files/savvy/footnotes/nov08/obit.html#obit3">Evelyn M. Kitagawa</a>, "Components of a Difference Between Two Rates", <a href="https://doi.org/10.2307/2281213"><cite>Journal of the American Statistical Association</cite> <strong>50</strong> (1955): 1168--1194</a>
+	<li>Solomon W. Kullback, <cite>Information Theory and Statistics</cite>
+	<li>Michael Lavine and Mark J. Schervish, "Bayes Factors: What They
+Are and What They Are Not" [<a href="http://www.stat.cmu.edu/tr/tr652/tr652.html">PS preprint</a>]
+	<li>Steffen Lauritzen, <cite>Extremal Families and Systems of
+Sufficient Statistics</cite> [See comments
+under <a href="sufficient-statistics.html">sufficient statistics</a>]
+	<li>J. F. Lawless and Marc Fredette, "Frequentist prediction intervals
+and predictive distributions", <a
+href="https://doi.org/10.1093/biomet/92.3.529"><cite>Biometrika</cite>
+<strong>92</strong> (2005): 529--542</a> ["Frequentist predictive distributions
+are defined as confidence distributions .... A simple pivotal-based approach
+that produces prediction intervals and predictive distributions with
+well-calibrated frequentist probability interpretations is introduced, and
+efficient simulation methods for producing predictive distributions are
+considered. Properties related to an average Kullback-Leibler measure of
+goodness for predictive or estimated distributions are given."]
+	<li>Lucien Le Cam
+		<ul>
+		<li>"Neyman and Stochastic Models"
+[<a
+href="http://stat-www.berkeley.edu/users/rice/LeCam/papers/94ms_neyman.pdf">PDF</a>.
+Some vignettes of Neyman putting together models, and his model-building
+process.]
+		<li>"Maximum Likelihood; An Introduction"
+[<a
+href="http://stat-www.berkeley.edu/users/rice/LeCam/papers/tech168.pdf">PDF</a>.
+<em>Not</em> an introduction, but rather a collection of examples of where it
+just <em>does not work</em>, or at least doesn't work well.  That this
+is presented as "an introduction" is entirely characteristic of the author.]
+		</ul>
+	<li>Erich L. Lehmann, "On likelihood ratio tests", <a
+href="http://arxiv.org/abs/math.ST/0610835">math.ST/0610835</a>
+	<li><a href="http://www.stat.psu.edu/~bing/">Bing Li</a>, "A minimax
+approach to consistency and efficiency for estimating equations," <a href="https://doi.org/10.1214/aos/1032526969"><cite>Annals
+of Statistics</cite> <strong>24</strong> (1996): 1283--1297</a>
+	<li>Bruce Lindsay and Liawei Liu, "Model Assessment Tools for a Model
+False
+World", <a href="http://projecteuclid.org/euclid.ss/1270041257"><cite>Statistical
+Science</cite>
+<strong>24</strong> (2009):
+303--318</a>, <a href="http://arxiv.org/abs/1010.0304">arxiv:1010.0304</a>
+[Their model-adequacy index is, essentially, the number of samples needed to
+detect the falsity of the model with some reasonable, pre-set level of power,
+with fixed size/significance level.  This is a very natural quantity.  In fact,
+by results which go back to Kullback's book, the power grows exponentially,
+with a rate equal to the Kullback-Leibler divergence rate.  (More exactly, one
+minus the power goes to zero exponentially at that rate, but you know what I
+meant.)  <a href="large-deviations.html">Large deviations theory</a> includes
+generalizations of this result.  Many statisticians, I'd guess, would prefer
+the Lindsay-Liu index because will feel it more natural to them to gauge error
+in terms of a sample size rather than bits, but to each their own.]
+	<li>Brad Luen and Philip B. Stark, "Testing earthquake predictions",
+<a href="http://projecteuclid.org/euclid.imsc/1207580090">pp. 302--315 in
+Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics; Essays
+in Honor of David A. Freedman</cite></a> [The issues arise however not just for earthquakes, but for all sorts of clustered events]
+	<li>Charles Manski, <cite><a href="../reviews/manski-on-identification/">Identification for Prediction and Decision</a></cite>
+	<li>Deborah G. Mayo and D. R. Cox, "Frequentist statistics as a theory
+of inductive inference", <a href="http://arxiv.org/abs/math.ST/0610846">math.ST/0610846</a>
+	<li>Karthika Mohan, Judea Pearl and Jin Tian, "Graphical Models for Inference with Missing Data", <a href="http://papers.nips.cc/paper/4899-graphical-models-for-inference-with-missing-data">NIPS 2013</a> [There was at least one preprint version with the more pointed title "Missing Data as a Causal Inference Problem"]
+	<li>M. B. Nevel'son and R. Z. Has'minskii, <cite>Stochastic
+Approximation and Recursive Estimation</cite>
+	<li>Andrey Novikov, "Optimal sequential multiple
+hypothesis tests", <a href="http://arxiv.org/abs/0811.1297">arxiv:0811.1297</a>
+	<li>David Pollard
+		<ul>
+		<li>"Asymptotics via Empirical Processes",
+<cite>Statistical Science</cite> <strong>4</strong> (1989): 341--354
+		<li><cite>Empirical Processes: Theory and Applications</cite>
+		</ul>
+	<li>Jeffrey S. Racine, "Nonparametric Econometrics: A Primer",
+<a href="https://doi.org/10.1561/0800000009"><cite>Foundations and Trends in Econometrics</cite>
+<strong>3</strong> (2008): 1--88</a> [Good primer of nonparametric techniques
+for regression, density estimation and hypothesis testing; next to no economic
+content (except for examples).  Presumes reasonable familiarity with parametric
+statistics.  <a href="http://socserv.mcmaster.ca/racine/ECO0301.pdf">PDF
+reprint</a>]
+	<li>J. N. K. Rao, "Some recent advances in model-based small area estimation", <a href="http://www5.statcan.gc.ca/bsolc/olc-cel/olc-cel?lang=eng&catno=12-001-X19990024880"><cite>Survey Methodology</cite> <strong>25</strong> (1999): 175--186</a>
+	<li>James M. Robins and Ya'acov Ritov, "Toward a curse of Dimensionality
+Appropriate (CODA) Asymptotic Theory for Semi-Parametric Models",
+<cite>Statistics in Medicine</cite> <strong>16</strong> (1997): 285--319
+[<a href="http://www.biostat.harvard.edu/~robins/coda.pdf">PDF reprint</a> via Prof. Robins]
+	<li>James M. Robins, Aad van de Vaart and Val&eacute;rie Ventura,
+"Asymptotic Distribution of <em>P</em> Values in Composite Null Models", <cite>Journal
+of the American Statistical Association</cite> <strong>95</strong> (2000):
+1143--1156 [<a href="http://www.jstor.org/stable/2669750">JSTOR</a>.  Paired
+article with Bayarri and Berger, above.  The discussions and rejoinders
+(pp. 1157--1172) are valuable.]
+	<li>George G. Roussas, <cite><a href="../weblog/algae-2010-10.html#roussas">Contiguity of Probability Measures: Some Applications in Statistics</a></cite>
+	<li>C. Scott and R. Nowak, "A Neyman-Pearson Approach to Statistical
+Learning", <a href="https://doi.org/10.1109/TIT.2005.856955"><cite>IEEE
+Transactions on Information Theory</cite> <strong>51</strong> (2005):
+3806--3819</a> [Comments: <a href="../weblog/645.html">Learning Your Way to
+Maximum Power</a>]
+	<li>Steven G. Self and Kung-Yee Liang, "Asymptotic Properties of Maximum Likelihood Estimators and Likelihood Ratio Tests Under Nonstandard Conditions",
+<cite>Journal of the American Statistical Association</cite> <strong>82</strong> (1987): 605--610 [<a href="http://www.jstor.org/stable/2289471">JSTOR</a>]
+	<li>Tom Shively, Stephen Walker, "On the Equivalence between Bayesian and Classical Hypothesis Testing", <a href="http://arxiv.org/abs/1312.0302">arxiv:1312.0302</a>
+	<li>Jeffrey S. Simonoff, <cite>Smoothing Methods in Statistics</cite>
+	<li>Spyros Skouras, "Decisionmetrics: Towards a Decision-Based
+Approach to Econometrics," <a
+href="http://www.santafe.edu/media/workingpapers/01-11-064.pdf">SFI
+Working Paper 2001-11-064</a> [Applies far outside econometrics.  If what you
+really want to do is to minimize a <em>known</em> loss function, optimizing a
+conventional accuracy measure, e.g. least squares, can be highly
+counterproductive.]
+	<li>Aris Spanos
+		<ul>
+		<li>"The Curve-Fitting Problem, Akaike-type Model
+Selection, and the Error Statistical Approach" [Or: could <em>your</em> model
+selection tell you that Kepler is better than Ptolemy?  Technical report,
+economics dept., Virginia Tech,
+2006.  <a
+href="http://www.econ.vt.edu/Seminars/Seminarpapers/Spanos-curvefitting.pdf">PDF</a>]
+		<li>"Where do statistical models come from? Revisiting the
+problem of specification", <a
+href="http://arxiv.org/abs/math.ST/0610849">math.ST/0610849</a>
+		</ul>
+	<li>Yun Ju Sung, Charles J. Geyer, "Monte Carlo likelihood inference for missing data models", <a href="https://doi.org/10.1214/009053606000001389"><cite>Annals of Statistics</cite> <strong>35</strong> (2007): 990--1011</a>, <a href="http://arxiv.org/abs/0708.2184">arxiv:0708.2184</a>
+	<li>Alexandre B. Tsybakov, <cite><a href="../weblog/algae-2012-08.html#tsybakov">Introduction to Nonparametric Estimation</a></cite>
+	<li>Sara van de Geer, <cite>Empirical Process Theory in
+M-Estimation</cite>
+	<li>Quang H. Vuong, "Likelihood Ratio Tests for Model Selection and
+Non-Nested Hypotheses", <cite>Econometrica</cite> <strong>57</strong> (1989):
+307--333
+	<li><a href="http://www.stat.wisc.edu/~wahba/">Grace Wahba</a>,
+<cite>Spline Models for Observational Data</cite>
+	<li>Michael E. Wall, Andreas Rechtsteiner and Luis M. Rocha, "Singular
+Value Decomposition and Principal Component Analysis,"
+<a href="http://arxiv.org/abs/physics/0208101">physics/0208101</a>
+	<li>Michael D. Ward, Brian D. Greenhill and Kristin M. Bakke, "The perils of policy by p-value: Predicting civil conflicts", <a href="htp://dx.doi.org/10.1177/0022343309356491"><cite>Journal of Peace Research<cite> <strong>47</strong> (2010): 363--375</a>
+	<li>Larry Wasserman, "Low Assumptions, High Dimensions", <a href="http://www.rmm-journal.de/downloads/Article_Wasserman.pdf"><cite>RMM</cite> <strong>2</strong> (2011): 201--209</a>
+	<li>Halbert White, <cite><a href="../reviews/white-on-specification/">Estimation, Inference and Specification
+Analysis</a></cite>
+	<li>Achilleas Zapranis and Apostolos-Paul Refenes, <cite>Principles of
+Neural Model Identification, Selection and Adequacy, with Applications to
+Financial Econometrics</cite>
+	<li>Sven Zenker, Jonathan Rubin, Gilles Clermont, "From Inverse Problems in Mathematical Physiology to Quantitative Differential Diagnoses", <a href="https://doi.org/10.1371/journal.pcbi.0030204"><cite>PLoS Computational Biology</cite> <strong>3</strong> (2007): e205</a>
+	<li>Johanna F. Ziegel and Tilmann Gneiting, "Copula Calibration",
+<a href="http://arxiv.org/abs/1307.7650">arxiv:1307.7650</a>
+	</ul>
+
+<ul>Recommended, technical, historical interest:
+	<li>Trygve Haavelmo, "The Probability Approach in Econometrics",
+<cite>Econometrica</cite> <strong>12</strong> (1944, supplement): iii--115
+[<a href="http://www.jstor.org/stable/info/1906935">JSTOR</a>]
+	<li>Jerzy Neyman, "On the Two Different Aspects of the Representative
+Method: The Method of Stratified Sampling and the Method of Purposive
+Selection",
+<a href="https://doi.org/10.2307/2342192"><cite>Journal of the Royal Statistical Society</cite>
+<strong>97</strong> (1934): 558--625</a> [This is an astonishing paper on
+multiple levels.  One is the thoroughness with which it achieves its main
+objective, of demonstrating the superiority of random sampling over
+alternatives.  Another is that it seems to be the first conscious use of
+confidence intervals.  Yet another is the way it set the pattern for a huge
+fraction of all subsequent statistics down to the present.]
+	<li>Henry Scheffe, "Statistical Inference in the Non-Parametric Case", <a href="http://projecteuclid.org/euclid.aoms/1177731355"><cite>Annals of Mathematical Statistics</cite> <strong>14</strong>
+(1943): 305--332</a> [Recommended not as a historical study, but a historical
+document]
+	<li>Abraham Wald, "Estimation of a Parameter When the Number of Unknown Parameters Increases Indefinitely with the Number of Observations",
+<a href="https://doi.org/10.1214/aoms/1177730246"><cite>Annals of Mathematical Statistics</cite>
+<strong>19</strong> (1948): 220--227</a>
+	</ul>
+
+<ul>Recommended, historical studies:
+	<li>Nicola Giocoli, "From Wald to Savage: homo economicus becomes a Bayesian statistician" [<a href="http://mpra.ub.uni-muenchen.de/34117/">preprint</a>]
+	<li>Richard William Farebrother, <cite><a href="http://bactra.org/weblog/algae-2019-07.html#farebrother">Fitting Linear Relationships: A History of the Calculus of Observations 1750--1900</a></cite>
+	<li>Erich L. Lehmann, "On the history and use of some standard statistical models", <a href="http://projecteuclid.org/euclid.imsc/1207580081">pp. 114--126 in Deborah Nolan and Terry Speed (eds.), <cite>Probability and Statistics: Essays in Honor of David A. Freedman</cite></a>
+	<li>Stephen M. Stigler, "The Epic Story of Maximum Likelihood",
+<cite>Statistical Science</cite> <strong>22</strong> (2007): 598--620,
+<a href="http://arxiv.org/abs/0804.2996">arxiv:0804.2996</a>
+	<li>Aad van der Vaart, "The Statistical Work of Lucien Le Cam",
+<a href="https://doi.org/10.1214/aos/1028674836"><cite>Annals of Statistics</cite> <strong>30</strong> (2002): 631--682</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Andrew Gelman and CRS, "Philosophy and the practice of Bayesian
+statistics", submitted to the <cite>Journal of the American Statistical
+Association</cite>, <a href="http://arxiv.org/abs/1006.3868">arxiv:1006.3868</a>
+	<li>CRS
+		<ul>"The Bootstrap", <a href="http://www.americanscientist.org/issues/pub/2010/3/the-bootstrap/1"><cite>American Scientist</cite> <strong>98</strong> (2010): 186--190</a> [<a href="http://bactra.org/weblog/652.html">Further</a>]
+		<li><cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite>
+		<li><cite><a href="http://www.stat.cmu.edu/~cshalizi/TALR/">The Truth About Linear Regression</a></cite>
+		</ul>
+	</ul>
+
+<ul>Not unambiguously recommended:
+	<li>Peter J. Diggle and Amanda G. Chetwynd, <cite>Statistics and
+Scientific Method: An Introduction for Students and Researchers</cite>
+[<a href="../weblog/algae-2012-08.html#diggle-chetwynd">A missed
+opportunity</a>.]
+	<li>Peter McCullagh, "What is a statistical
+model?", <a href="http://projecteuclid.org/euclid.aos/1035844977"><cite>Annals
+of Statistics</cite> <strong>30</strong> (2002): 1225--1310</a> [I'm not sure what to think about this; some of the ideas about requiring invariance (or equivariance) under transformations make sense, but I don't know that they lead to anything positive, or need such arcane category-theoretic expression.   We should however have cited this in our paper on <a href="http://arxiv.org/abs/1111.3054">projectibility and consistency under sampling</a>. (I blame our referees for not making the connection.) ---  The discussion and rejoinder are worth reading. Kalman's contribution is very special.]
+	</ul>
+
+<ul>To read, textbooks, reviews, etc.:
+	<li>R. Harald Baayen, <cite><a href="http://cambridge.org/9780521709187">Analyzing Linguistic Data: A Practical Introduction to Statistics Using R</a></cite>
+	<li>Vic Barnett, <cite>Comparative Statistical Inference</cite>
+	<li>Anirban DasGupta, <cite><a href="http://www.springer.com/978-0-387-75970-8">Asymptotic Theory of Statistics and Probability</a></cite>
+	<li>George Estabrook, <cite><a href="http://cambridge.org/9781107004306">Computational Approach to Statistical Arguments in Ecology and Evolution</a></cite>
+	<li>William W. Hsieh, <cite><a href="http://cambridge.org/9780521791922">Machine Learning Methods in the Environmental Sciences: Neural Networks and Kernels</a></cite>
+	<li>Alan Julian Izenman, <cite>Modern Multivariate Statistical
+Techniques: Regression, Classification, and Manifold Learning</cite>
+	<li>Erich L. Lehmann,  <cite>Elements of Large-Sample Theory</cite>
+	<li>Yudi Pawitan, <cite>In All Likelihood: Statistical Modeling
+and Inference Using Likelihood</cite>
+	<li>Russell A. Poldrack, <cite><a href="https://press.princeton.edu/books/paperback/9780691218441/statistical-thinking">Statistical Thinking: Analyzing Data in an Uncertain World</a></cite>
+	<li>Aris Spanos, <cite>Probability Theory and Statistical Interference:
+Econometric Modeling with Observational Data</cite>
+	</ul>
+
+<ul>To read, history and philosophy:
+	<li>Odd O. Aalen, Per Kragh Andersen, \Ornulf Borgan, Richard D. Gill, Niels Keiding, "History of applications of martingales in survival analysis",
+<cite>Electronic Journal for History of Probability and Statistics</cite>
+<strong>5</strong> (2009), <a href="http://arxiv.org/abs/1003.0188">arxiv:1003.0188</a>
+	<li>Carolina Armenteros, "From Human Nature to Normal Humanity: Joseph de Maistre, Rousseau, and the Origins of Moral Statistics", <cite>Journal of the
+History of Ideas</cite> <strong>68</strong> (2007): 107--130 [<a href="https://doi.org/10.1353/jhi.2007.0000">Abstract, text links</a>]
+	<li>Dan Bouk, <cite><a href="">How Our Days Became Numbered:
+Risk and the Rise of the Statistical Individual</a></cite>
+	<li>Phaedra Daipha, <cite><a href="http://press.uchicago.edu/ucp/books/book/chicago/M/bo21386508">Masters of Uncertainty: Weather Forecasters and the Quest for Ground Truth</a></cite>
+	<li>Michael Friendly and Howard Wainer, <cite><a href="https://doi.org/10.4159/9780674259034">A History of Data Visualization and Graphic Communication</cite></a>
+	<li>Ian Hacking, "The Theory of Probable Inference: Neyman, Peirce and
+Braithwaite," in <cite>Science, Belief and Behavior: Essays in Honor of
+R. B. Braithwaite</cite> ed. D. H. Mellor
+	<li>Anders Hald, <cite><a href="www.springer.com/978-0-387-46408-4">A History of Parametric Statistical Inference from Bernoulli to Fisher, 1713--1935</a></cite>
+	<li>Orit Halpern, <cite>Beautiful Data: A History of Vision and Reason Since 1945</cite>
+	<li>Kendall and Plackett (eds.), <cite>Studies in the History of
+Statistics and Probability</cite>
+	<li>Kyburg, <cite>Uncertain Inference</cite>
+	<li>Erich Lehmann and Juliet Shadder, <cite><a href="http://www.springer.com/book/978-1-4419-9499-8">Fisher, Neyman, and the Creation of Classical Statistics</a></cite>
+	<li>Mayo and Hollander (eds.), <cite>Acceptable Evidence: Science and
+Values in Risk Management</cite>
+	<li>Leland Gerson Neuberg, <cite><a href="http://cambridge.org/052130444X">Conceptual Anomalies in Economics and Statistics: Lessons from the Social Experiment</a></cite>
+	<li>Theodore Porter, <cite>Trust in Numbers</cite>
+	<li>Nico Randeraad, <cite>States and Statistics in the Nineteenth Century: Europe by Numbers</cite>
+	<li>Thomas A. Stapleford, <cite><a href="http://cambridge.org/9780521719247">The Cost of Living in America: A Political History of Economic Statistics, 1880--2000</a></cite>
+	<li>Stephen M. Stigler
+		<ul>
+		<li><cite>The History of Statistics: The Measure of Uncertainty
+before 1900</cite>
+		<li><cite>Statistics on the Table: The History of Statistical
+Concepts and Methods</cite>
+		</ul>
+	<li><a href="http://engl.iastate.edu/directory/gdwilson">Gregory
+D. Wilson</a>, <cite>Articulation Theory and Disciplinary Change: Unpacking the
+Bayesian-Frequentist Paradigm Conflict in Statistical Science</cite>
+[Ph.D. thesis, New Mexico State University, 2001]
+	<li>S. L. Zabell, <cite><a href="http://cambridge.org/052144912X">Symmetry and Its Discontents: Essays on the
+History of Inductive Probability</a></cite>
+	</ul>
+
+<ul>To read, historical interest:
+	<li>W. J. Dixon and W. L. Nicholson (eds.), <cite><a href="https://doi.org/10.1525/9780520338210">Exploring Data Analysis: The Computer Revolution in Statistics</a></cite> (1974)
+	<li><cite><a href="https://doi.org/10.1525/9780520327016">A Selection of Early Statistical Papers of J. Neyman</a></cite>
+	<li>J. Neyman and E. S. Pearson, <cite><a href="https://doi.org/10.1525/9780520339897">Joint Statistical Papers</a></cite>
+	</ul>
+
+<ul>To read, not otherwise or not yet classified:
+	<li>Felix Abramovich, Yoav Benjamini, David L. Donoho and Iain
+M. Johnstone, "Adapting to Unknown Sparsity by controlling the False Discovery
+Rate", <a href="http://arxiv.org/abs/math.ST/0505374">math.ST/0505374</a> [I
+don't really care about sparsity, but they promise novel relations between the
+FDR control and asymptotic minimaxity and complexity-penalized model
+selection.]
+	<li>Elizabeth S. Allman, Catherine Matias, John A. Rhodes, "Identifiability of parameters in latent structure models with many observed variables",
+<cite>Annals of Statistics</cite> <strong>37</strong> (2009): 3099--3132,
+<a href="http://arxiv.org/abs/0809.5032">arxiv:0809.5032</a>
+	<li>Nabil I. Al-Najjar, Alvaro Sandroni, Rann Smorodinsky
+and Jonathan Weinstein, "Testing Theories with Learnable and Predictive Representations",  <a href="https://doi.org/10.1016/j.jet.2010.07.003"><cite>Journal of Economic Theory</cite> <strong>145</strong> (2010): 220-3--2217</a>
+	<li>Barry C. Arnold et al., <cite>Conditional Specification of Statistical Models</cite>
+	<li>R. A. Bailey, <cite><a href="http://cambridge.org/9780521683579">Design of Comparative Experiments</a></cite>
+	<li>Sivaraman Balakrishnan, Edward H. Kennedy, Larry Wasserman, "The Fundamental Limits of Structure-Agnostic Functional Estimation", <a href="http://arxiv.org/abs/2305.04116">arxiv:2305.04116</a>
+	<li>Sivaraman Balakrishnan, Alessandro Rinaldo, Don Sheehy, Aarti Singh, Larry Wasserman, "Minimax Rates for Homology Inference", <a href="http://arxiv.org/abs/1112.5627">arxiv:1112.5627</a>
+	<li>Roger Barlow, "Asymmetric Errors", <a
+href="http://arxiv.org/abs/physics/0401042">physics/0401042</a>
+	<li>Ole E. Barndorff-Nielsen and David R. Cox, "Prediction and
+Asymptotics", <cite>Bernoulli</cite> <strong>2</strong> (1996): 319--340
+	<li>Ole E. Barndorff-Nielsen, David R. Cox and Claudia Kl&uuml;ppelberg
+(eds.), <cite>Complex Stochastic Systems</cite>
+	<li>M. J. Bayarri and M. E. Castellanos, "Bayesian Checking of the Second
+Levels of Hierarchical Models", <a href="https://doi.org/10.1214/07-STS235"><cite>Statistical Science</cite> <strong>22</strong> (2007): 322--343</a>
+	<li>Zvika Ben-Haim and Yonina C. Eldar, "The Cramer-Rao Bound for
+Sparse Estimation", <a href="http://arxiv.org/abs/0905.4378">arxiv:0905.4378</a>
+	<li>David R. Bickel
+		<ul>
+		<li>"The Strength of Statistical Evidence for Composite Hypotheses: Inference to the Best Explanation" [<a href="http://biostats.bepress.com/cobra/ps/art71/">Preprint</a>]
+		<li>"Resolving conflicts between statistical methods by probability combination: Application to empirical Bayes analyses of genomic data", <a href="http://arxiv.org/abs/1111.6174">arxiv:1111.6174</a>
+		<li>"A prior-free framework of coherent inference and its derivation of simple shrinkage estimators" [<a href="http://biostats.bepress.com/cobra/art95">preprint</a>]
+		</ul>
+	<li>Peter J. Bickel, C. A. J. Klaassen, Y. Ritov and J. A. Wellner,
+<cite>Efficient and Adaptive Estimation for Semiparametric Models</cite>
+	<li>Peter J. Bickel and Bo Li, "Regularization in Statistics",
+<cite>Test</cite> <strong>15</strong> (2006): 271--344
+[<a href="http://www.stat.berkeley.edu/~bickel/Test_BickelLi.pdf">PDF
+reprint</a>]
+	<li>Peter J. Bickel and Y. Ritov, "Non-Parametric Estimators Which Can
+Be `Plugged-In' " UCB Stat. Tech. Rep. 602 [<a
+href="http://www.stat.berkeley.edu/tech-reports/602.abstract">abstract</a>, <a
+href="http://www.stat.berkeley.edu/~bickel/602.pdf">pdf</a>]
+	<li>Lucien Birg&eacute;, About the non-asymptotic behaviour of Bayes estimators",
+<a href="http://arxiv.org/abs/1402.3695">arxiv:1402.3695</a>
+	<li>Gilles Blanchard, Sylvain Delattre, Etienne Roquain , "Testing over a continuum of null hypotheses", <a href="http://arxiv.org/abs/1110.3599">arxiv:1110.3599</a>
+	<li>Ingwer Borg and Patrick J. F. Groenen, <cite>Modern Multidimensional Scaling: Theory and Application</cite>
+	<li>A. R. Brazzale and A. C. Davison, "Accurate Parametric Inference for Small Samples", <a href="http://projecteuclid.org/euclid.ss/1242049390"><cite>Statistical Science</cite> <strong>23</strong>
+(2008): 465--484</a> [Apparently, a preview for the book.]
+	<li>A. R. Brazzale, A. C. Davison and N. Reid, <cite><a href="http://cambridge.org/9780521847032">Applied Asymptotics: Case Studies in Small-Sample Statistics</a></cite>
+	<li>Trevor S. Breusch, "Hypothesis Testing in Unidentified Models",
+<cite>Review of Economic Studies</cite> <strong>53</strong> (1986): 635--651
+[<a href="http://www.jstor.org/pss/2297609">JSTOR</a>]
+	<li>Florentina Bunea, Alexandre B. Tsybakov, Marten H. Wegkamp, Adrian Barbu, "Spades and Mixture Models", <cite>Annals of Statistics</cite> <strong>38</strong> (2010): 2525--2558, <a href="http://arxiv.org/abs/0901.2044">arxiv:0901.2044</a>
+	<li>Dizza Bursztyn and David M. Steinberg, "Comparison of designs for
+computer experiments", <a
+href="https://doi.org/10.1016/j.jspi.2004.08.007"><cite>Journal
+of Statistical Planning and Inference</cite> <strong>136</strong> (2006):
+1103--1119</a>
+	<li>Emmanuel Candes and Terence Tao, "Near Optimal Signal Recovery from
+Random Projections and Universal Encoding Strategies", <a
+href="http://arxiv.org/abs/math.CA/0410542">math.CA/0410542</a>
+	<li>Herv&eacute; Cardot, David Degras, Etienne Josserand, "Confidence bands for Horvitz-Thompson estimators using sampled noisy functional data", <a href="https://doi.org/10.3150/12-BEJ443"><cite>Bernoulli</cite> <strong>19</strong> (2013): 2067--2097</a>, <a href="http://arxiv.org/abs/1105.2135">arxiv:1105.2135</a>
+	<li>Herv&eacute; Cardot, Andre Mas and Pascal Sarda, "CLT in Functional Linear Regression Models", <a href="http://arxiv.org/abs/math.ST/0508073">math.ST/0508073</a>
+	<li>Kamalika Chaudhuri and Daniel Hsu,
+"Convergence Rates for Differentially Private Statistical Estimation",
+<a href="http://arxiv.org/abs/1206.6395">arxiv:1206.6395</a>
+	<li>Djalil Chafai and Didier Concordet, "On the strong consistency of
+approximated M-estimators", <a
+href="http://arxiv.org/abs/math.ST/0507102">math.ST/0507102</a>
+	<li>In Hong Chang and Rahul Mukerjee, "Asymptotic results on the
+frequentist mean squared error of generalized Bayes point predictors", <a
+href="https://doi.org/10.1016/j.spl.2003.11.015"><cite>Statistics and
+Probability Letters</cite> <strong>67</strong> (2004): 65--71</a> [Note to
+self: file this one under "de-Bayesing".]
+	<li>Sandra Chapman, George Rowlands and Nicholas Watkins
+		<ul>
+		<li>"Extremum statistics: A framework for data analysis," <a
+href="http://arxiv.org/abs/cond-mat/0106015">cond-mat/0106015</a>
+		<li>"Extremum Statistics and Signatures of Long Range
+Correlations," <a
+href="http://arxiv.org/abs/cond-mat/0106015">cond-mat/0106015</a>
+		<li>"The relationship between extremum statistics and
+universal fluctuations," <a
+href="http://arxiv.org/abs/cond-mat/0007275">cond-mat/0007275</a>
+		</ul>
+	<li>Xiaohong Chen, Markus Reiss, "On rate optimality for ill-posed
+inverse problems in
+econometrics", <a href="http://arxiv.org/abs/0709.2003">arxiv:0709.2003</a>
+[Non-parametric instrumental variables?]
+	<li>Xinjia Chen, "Sequential Tests of Statistical Hypotheses with Confidence Limits", <a href="http://arxiv.org/abs/1007.4278">arxiv:1007.4278</a>
+	<li>Russell Cheng, <cite><a href="https://global.oup.com/academic/product/non-standard-parametric-statistical-inference-9780198505044?cc=us&lang=en#">Non-Standard Parametric Statistical Inference</a></cite>
+	<li>N. N. Chentsov, <cite>Statistical Decision Rules and Optimal
+Inference</cite>
+	<li>Christine Choirat and Raffaello Seri, "Estimation in Discrete Parameter Models", <a href="https://doi.org/10.1214/11-STS371"><cite>Statistical Science</cite> <strong>27</strong> (2012): 278--293</a>
+	<li>Bertrand Clarke, "Desiderata for a Predictive Theory of Statistics",
+<a href="http://ba.stat.cmu.edu/abstracts/Clarke.php"><cite>Bayesian Analysis</cite> <strong>5</strong> (2010): 1--36</a>
+	<li>Jon Cockayne, Matthew M. Graham, Chris J. Oates, T. J. Sullivan, Onur Teymur, "Testing whether a Learning Procedure is Calibrated", <a href="http://arxiv.org/abs/2012.12670">arxiv:2012.12670</a>
+	<li>John Copas and Shinto Eguchi, "Likelihood for statistically
+equivalent models", <cite>Journal of the Royal Statistical Society</cite> B MStrong>72</strong> (2010): 193--217
+	<li>Daniel Commenges, "Statistical models: Conventional, penalized and hierarchical likelihood", <a href="http://projecteuclid.org/euclid.ssu/1239113309"><cite>Statistics Surveys</cite> <strong>3</strong>
+(2009): 1--17</a>, <a href="http://arxiv.org/abs/0808.4042">arxiv:0808.4042</a>
+	<li>Daniel Commenges, Helene Jacqmin-Gadda, Cecile Proust, and Jeremie
+Guedj, "A Newton-Like Algorithm for Likelihood Maximization: The
+Robust-Variance Scoring
+Algorithm", <a href="http://arxiv.org/abs/math.ST/0610402">math.ST/0610402</a>
+	<li>D. R. Cox, "A return to an old paper: 'Tests of separate families of hypotheses'", <a href="https://doi.org/10.1111/rssb.12003"><cite>Journal of the Royal Statistical Society</cite> B <strong>75</strong> (2013): 207--215</a>
+	<li>Cox and Wermuth, <cite>Multivariate Dependencies: Models, Analysis and Interpretation</cite>
+	<li>Alexandre d'Aspremont, Onureena Banerjee, Laurent El Ghaoui,
+"First-order methods for sparse covariance
+selection", <a href="http://arxiv.org/abs/math.OC/0609812">math.OC/0609812</a>
+	<li>I. Dattner, A. Goldenshluger, A. Juditsky, "On deconvolution of distribution functions", <a href="http://arxiv.org/abs/1006.3918">arxiv:1006.3918</a> ["nonparametric estimation of a continuous distribution function from observations with measurement errors...  rate optimal estimators based on direct inversion of empirical characteristic function"]
+	<li>P. L. Davies
+		<ul>
+		<li>"Data Features", <cite>Statistica Neerlandica</cite> <strong>49</strong> (1995): 185--245
+		<li>"Approximating Data", <a href="https://doi.org/10.1016/j.jkss.2008.03.004"><cite>Journal of the Korean Statistical
+Society</cite> <strong>37</strong> (2008): 191--211</a> [With discussion
+and rejoinder.  <a href="http://ocean.kisti.re.kr/IS_mvpopo212L.do?method=list&poid=kss&kojic=GCGHB5&sVnc=v37n3&sFree=">Open access?</a>]
+		</ul>
+	<li>A. Philip Dawid, Steven de Rooij, Glenn Shafer, Alexander Shen,
+Nikolai Vereshchagin, Vladimir Vovk, "Martingales and p-values as measures of
+evidence", <a href="http://arxiv.org/abs/0912.4269">arxiv:0912.4269</a>
+	<li>Pierpaolo De Blasi and Stephen G. Walker, "Bayesian Estimation of the Discrepancy with Misspecified Parametric Models", <a href="https://doi.org/10.1214/13-BA024"><cite>Bayesian Analysis</cite> <strong>8</strong> (2013): 781--800</a>
+	<li>Aurore Delaigle, Peter Hall and Jiashun Jin, "Robustness and accuracy of methods for high dimensional data analysis based on Student's t-statistic",
+<a href="https://doi.org/10.1111/j.1467-9868.2010.00761.x"><cite>Journal of the Royal Statistical Society</cite> B <strong>forthcoming</strong> (2011)</a>
+	<li>Joshua V Dillon, Guy Lebanon, "Stochastic Composite Likelihood", <a href="http://jmlr.csail.mit.edu/papers/v11/dillon10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 2597--2633</a>, apparently the final version of <a href="http://arxiv.org/abs/1003.0691">arxiv:1003.0691</a>
+	<li>David L. Donoho, "Estimation by epsilon-nets" (Le Cam
+Lecture, 2003; find citation)
+	<li>David L. Donoho and Richard C. Liu, "The ``Automatic'' Robustness
+of Minimum Distance
+Functionals", <a href="https://doi.org/10.1214/aos/1176350820"><cite>Annals
+of Statistics</cite> <strong>16</strong> (1988): 552--586</a>
+	<li>David L. Donoho and Jared Tanner, "Observed Universality of Phase
+Transitions in High-Dimensional Geometry, with Implications for Modern Data
+Analysis and Signal
+Processing", <a href="http://arxiv.org/abs/0906.2530">arxiv:0906.2530</a>
+	<li>Mathias Drton, "Likelihood ratio tests and singularities",
+<cite>Annals of Statistics</cite> <strong>37</strong> (2009): 979--1012,
+<a href="http://arxiv.org/abs/math.ST/0703360">arxiv:math.ST/0703360</a>
+	<li>Mathias Drton and Seth Sullivant, "Algebraic statistical
+models", <a href="http://arxiv.org/abs/math.ST/0703609">math.ST/0703609</a>
+	<li>Jin-Chuan Duan and Andras Fulop, "A stable estimator of the
+information matrix under EM for dependent data", <a href="https://doi.org/10.1007/s11222-009-9149-4"><cite>Statistics and Computing</cite> <strong>21</strong> (2011): 83--91</a>
+	<li>John C. Duchi, Michael I. Jordan, Martin J. Wainwright, "Local Privacy and Statistical Minimax Rates", <a href="http://arxiv.org/abs/1302.3203">arxiv:1302.3203</a>
+	<li>Morris L. Eaton, <cite><a href="http://projecteuclid.org/euclid.lnms/1196285102">Multivariate Statistics: A Vector Space
+Approach</a></cite> ["a version of
+multivariate statistical theory in which vector space and invariance methods
+replace, to a large extent, more traditional multivariate methods"]
+	<li>Sam Efromovich
+		<ul>
+		<li>"Distribution estimation for biased data",
+<a href="https://doi.org/10.1016/S0378-3758(03)00202-7"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>124</strong> (2004):
+1--43</a>
+		<li>"Dimension Reduction and Adaptation in Conditional Density
+Estimation", <a href="https://doi.org/10.1198/jasa.2010.tm09426"><cite>Journal
+of the American Statistical Association</cite> <strong>105</strong> (2010):
+761--774</a>
+		<li><cite>Nonparametric Curve Estimation</cite>
+		</ul>
+	<li>Bradley Efron and Trevor Hastie, <cite><a href="http://cambridge.org/9781107149892">Computer Age Statistical Inference: Algorithms, Evidence, and Data Science</a></cite>
+	<li>Thibault Espinasse, Paul Rochet, "A Cram&eacute;r-Rao inequality for non differentiable models", <a href="http://arxiv.org/abs/1204.2763">arxiv:1204.2763</a>
+	<li>Michael Evans and Gun Ho Jang, "Invariant P-values for model checking", <a href="http://projecteuclid.org/euclid.aos/1262271622"><cite>Annals of Statistics</cite> <strong>38</strong>
+(2010): 512--525</a>
+	<li>Stefano Favaro, Antonio Lijoi, and Igor Pr&uuml;nster, "Asymptotics for a Bayesian nonparametric estimator of species variety", <a href="https://doi.org/10.3150/11-BEJ371"><cite>Bernoulli</cite> <strong>18</strong> (2012): 1267--1283</a>
+	<li>Thomas S. Ferguson, <cite>A Course in Large Sample Theory</cite>
+	<li>Jean-David Fermanian and Bernard Salani&eacute; "A Nonparametric
+Simulated Maximum Likelihood Estimation Method", <a
+href="https://doi.org/10.1017/S0266466604204054"><cite>Econometric
+Theory</cite> <strong>20</strong> (2004): 701--734</a>
+	<li>Ana K. Fermin and Carenne Ludena, "A Statistical view of Iterative
+Methods for Linear Inverse Problems", <a
+href="http://arxiv.org/abs/math.ST/0504064">math.ST/0504064</a>
+	<li>Luisa Turrin Fernholz, <cite>von Mises Calculus for Statistical Functionals</cite>
+	<li>S. E. Fienberg, P. Hersh, A. Rinaldo and Y. Zhou, "Maximum Likelihood Estimation in Latent Class Models For Contingency Table Data", <a href="http://arxiv.org/abs/0709.3535">arxiv:0709.3535</a>
+	<li>D. A. S. Fraser, N. Reid, E. Marras and G. Y. Yi, "Default priors for Bayesian and frequentist inference", <a href="https://doi.org/10.1111/j.1467-9868.2010.00750.x"><cite>Journal of the
+Royal Statistical Society B</cite> <strong>72</strong> (2010): 631--654</a>
+	<li>A. Fraysse, "Why minimax is not that pessimistic", <a href="http://arxiv.org/abs/0902.3311">arxiv:0902.3311</a> [Because, apparently, learning
+a generic function is just as hard as minimax leads you to think.  Bummer if
+true.]
+	<li>Magalie Fromont and B&eacute;atrice Laurent, "Adaptive
+goodness-of-fit tests in a density model", <cite>Annals of
+Statistics</cite> <strong>34</strong> (2006):
+680--720, <a href="http://arxiv.org/abs/math.ST/0607013">math.ST/0607013</a>
+	<li>Surya Ganguli and Haim Sompolinsky, "Statistical Mechanics of
+Compressed
+Sensing", <a href="https://doi.org/10.1103/PhysRevLett.104.188701"><cite>Physical
+Review Letters</cite> <strong>104</strong> (2010): 188701</a>
+	<li>Seymour Geisser, <cite>Predictive Inference</cite>
+	<li>Josep Ginebra, "On the Measure of the Information in a Statistical
+Experiment", <a
+href="http://ba.stat.cmu.edu/journal/2007/vol02/issue01/ginebra.pdf"><cite>Bayesian
+Analysis</cite> <strong>2</strong> (2007): 167--212</a>
+	<li>Tilmann Gneiting and Roopesh Ranjan, "Combining predictive distributions", <cite><a href="https://doi.org/10.1214/13-EJS823"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013): 1747--1782</a>
+	<li>Yuri Golubev, Vladimir Spokoiny, "Exponential bounds for minimum contrast estimators", <a href="http://arxiv.org/abs/0901.0655">arxiv:0901.0655</a>
+	<li>Grassberger and Nadal (eds.), <cite>From Statistical Physics to
+Statistical Inference and Back</cite>
+	<li>Ulf Grenander, <cite>Abstract Inference</cite>
+	<li>Peter Guttorp, "Statistics and Climate",
+<a href="https://doi.org/10.1146/annurev-statistics-022513-115648"><cite>Annual Review of Statistics and
+Its Applications</cite> <strong>1</strong> (2014): 87--101</a>
+	<li>Robert Hable, "Asymptotic Normality of Support Vector Machines for Classification and Regression", <a href="http://arxiv.org/abs/1010.0535">arxiv:1010.0535</a>
+	<li>Peter Hall, Hans-Georg M&uuml;ller, Fang Yao, "Estimation of functional derivatives", <cite>Annals of Statistics</cite> <strong>37</strong>
+(2009): 3307--3329, <a href="http://arxiv.org/abs/0909.1157">arxiv:0909.1157</a>
+	<li>Marc Hallin, Davy Paindaveine, and Miroslav Siman, "Multivariate
+quantiles and multiple-output regression quantiles: From L1 optimization to
+halfspace
+depth", <a href="http://projecteuclid.org/euclid.aos/1266586607"><cite>Annals
+of Statistics</cite> <strong>38</strong> (2010): 635--669</a>
+	<li>Bruce E. Hansen, "Interval Forecasts and Parameter Uncertainty",
+<cite>Journal of Econometrics</cite> <strong>135</strong> (2006): 377--398
+[<a href="http://www.ssc.wisc.edu/~bhansen/papers/joe_06.html">Preprint</a>]
+	<li>Wolfgang H&auml;rdle, Marlene M&uuml;ller, Stefan Sperlich and
+Axel Werwatz, <cite><a href="http://fedc.wiwi.hu-berlin.de/xplore/ebooks/html/spm/">Nonparametric and Semiparametric Models: An Introduction</a></cite>
+	<li>Matthew T. Harrison, "Valid p-Values using Importance Sampling", <a href="http://arxiv.org/abs/104.2910">arxiv:104.2910</a>
+	<li>David F. Hendry and Jurgen A. Doornik, <cite><a href="http://mitpress.mit.edu/9780262028356">Empirical Model Discovery and Theory Evaluation: Automatic Selection Methods in Econometrics</a></cite>
+	<li>David A. Hensher et al. <cite><a href="http://cambridge.org/0521605776">Applied Choice Analysis: A Primer</a></cite> ["Application of quantitative statistical methods to study
+choices made by individuals"]
+	<li>Tim Hesterberg, Nam Hee Choi, Lukas Meier, Chris Fraley, "Least angle and $\ell_1$ penalized regression: A review", <cite>Statistics Surveys</cite>
+<strong>2</strong> (2008): 61--93, <a href="http://arxiv.org/abs/0802.0964">arxiv:0802.0964</a>
+	<li>David Hinkley, "Predictive Likelihood", <a href="https://doi.org/10.1214/aos/1176344723"><cite>Annals of Statistics</cite> <strong>7</strong> (1979): 718--728</a>
+	<li>Peter D. Hoff, "A hierarchical eigenmodel for pooled covariance estimation", <a href="https://doi.org/10.1111/j.1467-9868.2009.00716.x"><cite>Journal of the Royal
+Statistical Society</cite> B <strong>71</strong> (2009): 971--992</a>
+	<li>Peter Hoff, Jon Wakefield, "Bayesian sandwich posteriors for pseudo-true parameters", <a href="http://arxiv.org/abs/1211.0087">arxiv:1211.0087</a>
+	<li>Torsten Hothorn, Thomas Kneib, Peter B&uuml;hlmann, "Conditional transformation models", <a href="https://doi.org/10.1111/rssb.12017"><cite>Journal of the Royal Statistical Society B</cite> <strong>forthcoming</strong></a>
+	<li>Joel L. Horowitz, <cite><a href="http://www.springer.com/978-0-387-92869-2">Semiparametric and Nonparametric Methods in Econometrics</a></cite>
+	<li>Serkan Hosten, Amit Khetan and Bernd Sturmfels, "Solving the
+Likelihood Equations", <a
+href="http://arxiv.org/abs/math.ST/0408270">math.ST/0408270</a>
+	<li>Ping-Hung Hsieh, "A nonparametric assessment of model adequacy based on Kullback-Leibler divergence", <a href="https://doi.org/"><cite>Statistics and Computing</cite> <strong>23</strong> (2013): 149--162</a>
+	<li>Mia Hubert, Peter J. Rousseeuw, Stefan Van Aelst, "High-Breakdown Robust Multivariate Methods", <cite>Statistical Science</cite> <strong>23</strong> (2008): 92--119, <a href="http://arxiv.org/abs/0808.0657">arxiv:0808.0657</a>
+	<li>Eyke H&uuml;llermeier, Willem Waegeman, "Aleatoric and Epistemic Uncertainty in Machine Learning: An Introduction to Concepts and Methods", <a href="http://arxiv.org/abs/1910.09457">arxiv:1910.09457</a>
+	<li>Alexander Ilin, Tapani Raiko, "Practical Approaches to Principal Component Analysis in the Presence of Missing Values", <a href="http://jmlr.csail.mit.edu/papers/v11/ilin10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 1957--2000</a>
+	<li>Stefano M. Iacus and Davide La Torre
+	     <ul>
+	     <li>"Approximating Distribution Functions by Iterated Function
+Systems," <a href="http://arxiv.org/abs/math.PR/0111152">math.PR/0111152</a>
+	     <li>"Nonparametric estimation of distribution and density
+functions in presence of missing data: an IFS approach,"
+<a href="http://arxiv.org/abs/math.PR/0302016">math.PR/0302016</a>
+		</ul>
+	<li>Jean Jacod and Michael Sorensen, "A review of asymptotic theory of estimating functions", <a href="https://doi.org/10.1007/s11203-018-9178-8"><cite>Statistical Inference for Stochastic Processes</cite> <strong>21</strong> (2018): 415--434</a>
+	<li>Leah Jager, Jon A. Wellner, "Goodness-of-fit tests via
+phi-divergences",
+<a href="https://doi.org/10.1214/0009053607000000244"><cite>Annals of Statistics</cite> <strong>35</strong> (2007): 2018--2053</a>, <a href="http://arxiv.org/abs/math/0603238">arxiv:math/0603238</a>
+	<li>Thomas Jaki and and R. Webster West, "Maximum Kernel Likelihood Estimation", <a href="https://doi.org/10.1198/106186008X387057"><cite>Journal of Computational and Graphical Statistics</cite> <strong>17</strong> (2008): 976--993</a>
+	<li>Michael Jansson and Demian Pouzo, "Towards a General Large Sample Theory for Regularized Estimators", <a href="http://arxiv.org/abs/1712.07248">arxiv:1712.07248</a>
+	<li>Jiantao Jiao, Kartik Venkat, Tsachy Weissman, "Maximum Likelihood Estimation of Functionals of Discrete Distributions", <a href="http://arxiv.org/abs/1406.6959">arxiv:1406.6959</a>
+	<li>Adam M. Johansen, Arnaud Doucet and Manuel Davy, "Particle methods for maximum likelihood estimation in latent variable models", <a href="https://doi.org/10.1007/s11222-007-9037-8"><cite>Statistics and Computing</cite> <strong>18</strong>
+(2008) : 47--57</a>
+	<li>Ana Justel, Daniel Pena, Ruben Zamar, "A multivariate
+Kolmogorov-Smirnov test of goodness of fit", <a href="https://doi.org/10.1016/S0167-7152(97)00020-5"><CitE>Statistics and Probability
+Letters</cite> <strong>35</strong> (1997): 251--259</a> [<a href="http://halweb.uc3m.es/esp/Personal/personas/dpena/articles/kolpl97.pdf">PDF reprint</a>
+via Prof. Pena]
+	<li>Paul Kabaila and Kreshna Syuhada, "The Asymptotic Efficiency of
+Improved Prediction Intervals", <a href="http://arxiv.org/abs/0901.1911">arxiv:0901.1911</a>
+	<li>Ata Kaban, "Non-parametric detection of meaningless distances
+in high dimensional data", <a href="https://doi.org/10.1007/s11222-011-9229-0"><cite>Statistics and Computing</cite> <strong>22</strong> (2011): 375--385</a>
+	<li>Oscar Kempthorne, "The classical problem of inference--goodness of fit", <a href="http://projecteuclid.org/euclid.bsmsp/1200512989">Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 1, 235--249</a>
+	<li>Ioannis Kontoyiannis and S. P. Meyn, "Computable exponential bounds for screened estimation and simulation", <cite>Annals of Applied Probability</cite> <strong>18</strong> (2008): 1491--1518, <a href="http://arxiv.org/abs/math/0612040">arxiv:math/0612040</a>
+	<li>Jim Kuelbs and Anand N. Vidyashankar, "Asymptotic inference for high-dimensional data", <a href="http://projecteuclid.org/euclid.aos/1266586616"><cite>Annals of Statistics</cite>
+<strong>38</strong> (2010): 836--869</a>
+	<li>Solomon Kullback, "Probability densities with given marginals,"
+<cite>Annals of Mathematical Statistics</cite> <strong>39</strong> (1968):
+1236--1243
+	<li>Masayuki Kumon and Akimichi Takemura, "On a simple strategy weakly
+forcing the strong law of large numbers in the bounded forecasting
+game", <a href="http://arxiv.org/abs/math.PR/0508190">math.PR/0508190</a> ["In
+the framework of the game-theoretic probability of Shafer and Vovk (2001) ...
+construct an explicit strategy weakly forcing the strong law of large numbers
+(SLLN) in the bounded forecasting game. ...  simple finite-memory strategy
+based on the past average of Reality's moves, which weakly forces the strong
+law of large numbers with the convergence rate of $O(\sqrt{\log n/n})$.... We
+show that if Reality violates SLLN, then the exponential growth rate of
+Skeptic's capital process is explicitly described in terms of the Kullback
+divergence between the average of Reality's moves when she violates SLLN and
+the average when she observes SLLN."]
+	<li>Mikhail Langovoy, "Data-driven goodness-of-fit tests",
+<a href="http://arxiv.org/abs/0708.0169">arxiv:0708.0169</a>
+	<li>Nicole A. Lazar, "A Review of Empirical Likelihood", <a href="https://doi.org/10.1146/annurev-statistics-040720-024710"><cite>Annual Review of Statistics and Its Application</cite> <strong>8</strong> (201): 329--344</a>
+	<li>Guy Lebanon, <cite><a href="http://theanalysisofdata.com">The Analysis of Data</a></cite>
+	<li>Youngjo Lee and John A. Nelder, "Likelihood Inference for Models with Unobservables: Another View", <a href="http://projecteuclid.org/euclid.ss/1270041252"><cite>Statistical Science</cite>
+<strong>24</strong> (2009): 255--269</a>, <a href="http://arxiv.org/abs/1010.0303">arxiv:1010.0303</a> [with discussion and replies following]
+	<li>M. Lerasle, R. I. Oliveira, "Robust Empirical Mean Estimators",
+<a href="http://arxiv.org/abs/1112.3914">arxiv:1112.3914</a>
+	<li>Bo Li and Marc G. Genton, "Nonparametric Identification of Copula Structures", <a href="https://doi.org/10.1080/01621459.2013.787083"><cite>Journal of the American Statistical Association</cite> <strong>108</strong> (2013): 666--675</a>
+	<li>Feng Liang, Sayan Mukherjee, Mike West, "The Use of Unlabeled Data
+in Predictive Modeling", <cite>Statistical Science</cite> <strong>22</strong>
+(2007): 189--205, <a href="http://arxiv.org/abs/0710.4618">arxiv:0710.4618</a>
+	<li>Perry Liang, Francis Bach, Guillaume Bouchard and Michael
+I. Jordan, "Asymptotically Optimal Regularization in Smooth Parametric
+Models" [<a href="http://www.cs.berkeley.edu/~jordan/papers/liang-etal-nips10.pdf">PDF preprint</a> via Prof. Jordan]
+	<li>Bruce G. Lindsay, Marianthi Markatou, Surajit Ray, Ke Yang, Shu-Chuan Chen, "Quadratic distances on probabilities: A unified foundation",
+<a href="https://doi.org/10.1214/009053607000000956"><cite>Annals of Statistics</cite> <strong>36</strong> (2008): 983--1006</a>, <a href="http://arxiv.org/abs/0804.0991">arxiv:0804.0991</a>
+	<li>Richard A. Lockhart, "Conditional limit laws for goodness-of-fit tests", <a href="https://doi.org/10.3150/11-BEJ366"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 857--882</a>
+	<li>Thomas Lumley, <cite><a href="http://r-survey.r-forge.r-project.org/svybook/index.html">Complex Surveys: A Guide to Analysis Using R</a></cite>
+	<li>Victor S. L'vov, Anna Pomyalov and Itamar Procaccia, "Outliers,
+Extreme Events and Multiscaling," <a
+href="http://arxiv.org/abs/nlin.CD/0009049">nlin.CD/0009049</a>
+	<li>Christian K. Machens, "Adaptive sampling by information
+maximization," <a
+href="http://arxiv.org/abs/physics/0112070">physics/0112070</a>
+	<li>Edouard Machery, "Power and Negative Results", <a href="https://doi.org/10.1086/667877"><cite>Philosophy of Science</cite> <strong>79</strong>
+(2012): 808--820</a>
+	<li>Ryan Martin, Chuanhai Liu, "Inferential models: A framework for prior-free posterior probabilistic inference", <a href="http://arxiv.org/abs/1206.4091">arxiv:1206.4091</a>
+	<li>McCabe and Tremayne, <cite>Modern Asymptotic Theory</cite>
+	<li>Peter McCullagh, <cite>Tensor Methods in Statistics</cite>
+	<li>Mead et al., <cite><a href="http://cambridge.org/9780521862141">Statistical Principles for the Design of Experiments: Applications to Real Experiments</a></cite>
+	<li>Alexander Meister, <cite><a href="http://www.springer.com/978-3-540-87556-7">Deconvolution Problems in Nonparametric
+Statistics</a></cite> ["e.g., density estimation based on contaminated data,
+errors-in-variables regression, and image reconstruction"]
+	<li>Vladimir N. Minin, John D. O'Brien, Arseni Seregin, "Empirically
+corrected estimation of complete-data population summaries under model
+misspecification", <a href="http://arxiv.org/abs/0911.0930">arxiv:0911.0930</a>
+	<li>David Mumford  and Agnes Desolneux, <cite>Pattern Theory:
+The Stochastic Analysis of Real-World Signals</cite>
+	<li>Jerzy Neyman and Elizabeth L. Scott, "Consistent Estimates Based on Partially Consistent Observations", <a href="https://doi.org/10.2307/1914288"><cite>Econometrica</cite> <strong>16</strong> (1948): 1--32</a> [What to do when some parameters only influence a finite number of observations, even as the data size grows to infinity...]
+	<li>Richard Nickl, "Donsker-type theorems for nonparametric maximum
+likelihood estimators", <a
+href="https://doi.org/10.1007/s00440-006-0031-4"><cite>Probability Theory and
+Related Fields</cite> <strong>138</strong> (2007): 411--449</a>
+	<li>Wojciech Olszewski, Alvaro Sandroni, "A nonmanipulable test",
+<cite>Annals of Statistics</cite> <strong>37</strong> (2009): 1013--1039,
+<a href="http://arxiv.org/abs/0904.0338">arxiv:0904.0338</a>
+	<li>Giulio Palombo, "Multivariate Goodness of Fit Procedures for Unbinned Data: An Annotated Bibliography", <a href="http://arxiv.org/abs/1102.2407">arxiv:1102.2407</a>
+	<li>Leandro Pardo, <cite>Statistical Inference Based on
+Divergence Measures</cite>
+	<li>William Perkins, Mark Tygert, Rachel Ward, "Significance testing without truth", <a href="http://arxiv.org/abs/1301.1208">arxiv:1301.1208</a>
+	<li>Mario Peruggia, Jason Hsu, and Yifan Huang, "Cartesian displays of many interval estimates", <a href="https://doi.org/10.1214/12-EJS761"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013): 91--104</a>
+	<li>Tomaz Podobnik and Tomi Zivko, "On Consistent and Calibrated
+Inference about the Parameters of Sampling Distributions", <a
+href="http://arxiv.org/abs/physics/0508017">physics/0508017</a>
+	<li>Thorsten Poeschel, Werner Ebeling, and Helge Rose, "Guessing
+probability distributions from small samples",
+<cite>Journal of Statistical Physics</cite> <strong>80</strong> (1995): 1443,
+<a
+href="http://arxiv.org/abs/cond-mat/0203467">cond-mat/0203467</a>
+	<li>Dimitris N. Politis, <cite><a href="http://www.springer.com/book/9783319213460">Model-Free Prediction and Regression: A Transformation-Based Approach to Inference</a></cite>
+	<li>David Pollard, "Some thoughts on Le Cam's statistical decision theory", <a href="http://arxiv.org/abs/1107.3811">arxiv:1107.3811</a>
+	<li>Ramsay and Silverman, <cite>Functional Data Analysis</cite>
+	<li>C. Radhakrishna Rao, "Diversity: Its measurement, decomposition,
+apportionment and analysis", <cite>Sankhya: The Indian Journal of
+Statistics</cite> <strong>44(A)</strong> (1982): 1--22 [<cite>Sankhya</cite> is
+not in JSTOR!  Why is <cite>Sankhya</cite> not in JSTOR?!?!]
+	<li>R.-D. Reiss and M. Thomas, <cite>Statistical Analysis of Extreme
+Values: With Applications to Insurance, Finance, Hydrology and Other
+Fields</cite>
+	<li>Irina Rish, <cite>Sparse Modeling; Theory, Algorithms, and
+Applications</cite>
+	<li>Irina Rish et al. (eds.), <cite><a href="http://mitpress.mit.edu/9780262027724">Practical Applications of Sparse Modeling</a></cite>
+	<li>James Robins, Lingling Li, Eric Tchetgen, Aad van der Vaart, "Higher order influence functions and minimax estimation of nonlinear functionals", <a href="http://arxiv.org/abs/0805.3040">arxiv:0805.3040</a>
+	<li>Sylvain Rubenthaler, Tobias Ryden and Magnus Wiktorsson, "Fast
+simulated annealing in $\R^d$ and an application to maximum likelihood
+estimation", <a href="http://arxiv.org/abs/math.PR/0609353">math.PR/0609353</a>
+	<li>Birgit Rudloff, Ioannis Karatzas, "Testing composite hypotheses via convex duality", <cite>Bernoulli</cite> <strong>16</strong> (2010): 1224--1239,
+<a href="http://arxiv.org/abs/0809.4297">arxiv:0809.4297</a>
+	<li>Emilio Seijo and Bodhisattva Sen, "A continuous mapping theorem for the smallest argmax functional", <a href="http://projecteuclid.org/euclid.ejs/1305034909"><cite>Electronic Journal of Statistics</cite>
+<strong>5</strong> (2011): 421--439</a>
+	<li>Haochang Shou, Russell T. Shinohara, Han Liu, Daniel Reich, and
+Ciprian Crainiceanu, "Soft Null Hypotheses: A Case Study of Image Enhancement Detection in Brain Lesions", <a href="http://biostats.bepress.com/jhubiostat/paper257/">Johns Hopkins University, Dept. of Biostatistics Working Paper 257</a>
+	<li>Karline Soetaert, Thomas Petzoldt, "Inverse Modelling, Sensitivity and Monte Carlo Analysis in R Using Package FME", <a href="http://www.jstatsoft.org/v33/i03"><cite>Journal of Statistical Software</cite> <strong>33</strong> (2010): 3</a>
+	<li>Jascha Sohl-Dickstein, "The Natural Gradient by Analogy to Signal Whitening, and Recipes and Tricks for its Use", <a href="http://arxiv.org/abs/1205.1828">arxiv:1205.1828</a>
+	<li>Jascha Sohl-Dickstein, Peter Battaglino, Michael R. DeWeese, "Minimum Probability Flow Learning", <a href="http://arxiv.org/abs/0906.4779">arxiv:0906.4779</a>
+	<li>Christopher G. Small, <cite>The Statistical Theory of Shape</cite>
+ 	<li>Aris Spanos
+		<ul>
+		<li>"Revisiting the Omitted Variables Argument:
+Substantive vs. Statistical Adequacy" [<a href="http://www.error06.econ.vt.edu/Spanosb.pdf">PDF preprint</a>]
+		<li>"Is Frequentist Testing Vulnerable to the Base-Rate Fallacy?", <a href="https://doi.org/10.1086/656009"><cite>Philosophy of Science</cite> <strong>77</strong>
+(2010): 565--583</a>
+		</ul>
+	<li>Vladimir Spokoiny
+		<ul>
+		<li>"A penalized exponential risk bound in parametric estimation", <a href="http://arxiv.org/abs/0903.1721">arxiv:0903.1721</a>
+		<li>"Parametric estimation. Finite sample theory", <a href="https://doi.org/10.1214/12-AOS1054"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 2877--2909</a>, <a href="http://arxiv.org/abs/1111.3029">arxiv:1111.3029</a>
+		</ul>
+	<li>Pablo Sprechmann, Ignacio Ram&iacute;rez, Guillermo Sapiro, Yonina Eldar, "C-HiLasso: A Collaborative Hierarchical Sparse Modeling Framework", <a href="http://arxiv.org/abs/1006.1346">arxiv:1006.1346</a>
+	<li>Trevor J. Sweeting, "Parameter-Based Asymptotics", <a href="https://doi.org/10.2307/2336834"><cite>Biometrika</cite> <strong>79</strong> (1992): 219--230</a> [<a href="https://www.jstor.org/stable/2336834">JSTOR</a>]
+	<li>Olivier Thas, <cite>Comparing Distributions</cite> [mostly
+about goodness-of-fit tests]
+	<li>Samuel Vaiter, Mohammad Golbabaee, Jalal Fadili, Gabriel Peyr&eacute;, "Model Selection with Piecewise Regular Gauges", <a href="http://arxiv.org/abs/1307.2342">arxiv:1307.2342</a>
+	<li>Mark J. van der Laan and Sherri Rose, <cite><a href="http://www.springer.com/book/978-1-4419-9781-4">Targeted Learning: Causal Inference for Observational and Experimental Data</a></cite>
+	<li>Aki Vehtari and Janne Ojanen, "A survey of Bayesian predictive methods for model assessment, selection and comparison", <a href="https://doi.org/10.1214/12-SS102"><cite>Statistics Surveys</cite> <strong>6</strong> (2012): 142--228</a>
+	<li>Xiaogang Wang and James V. Zidek, "Selecting likelihood weights by
+cross-validation", <a href="https://doi.org/10.1214/009053604000001309"><cite>Annals of Statistics</cite> <strong>33</strong> (2005): 463--500</a>, <a href="http://arxiv.org/abs/math.ST/0505599">math.ST/0505599</a>
+	<li>Fabian L. Wauthier, Michael I. Jordan, "Heavy-Tailed Processes for Selective Shrinkage", <a href="http://arxiv.org/abs/1006.3901">arxiv:1006.3901</a>
+	<li>Holger Wendland, <cite>Scattered Data Approximation</cite>
+	<li>Halbert White
+		<ul>
+		<li><cite>Asymptotic Theory for Econometricians</cite> [Useful
+source, it seems, for non-IID central limit theorems]
+		<li>"A Reality Check for Data Snooping",
+<cite>Econometrica</cite> <strong>68</strong> (2000): 1097--1126
+		</ul>
+	<li>Christopher K. I. Williams, "How to Pretend That Correlated
+Variables Are Independent by Using Difference
+Observations", <a
+href="http://neco.mitpress.org/cgi/content/abstract/17/1/1"><cite>Neural
+Computation</cite> <strong>17</strong> (2005): 1--6</a>
+	</ul>
+
+<ul>To write, someday:
+	<li><cite><a href="http://www.stat.cmu.edu/~cshalizi/ineq/">Statistics of Inequality and Discrimination</cite></a>
+	<li><cite>The Half-True Essentials of Asymptotic Statistics: Materials for a First-and-Last Course in Statistical Theory</cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/statistics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/statistics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

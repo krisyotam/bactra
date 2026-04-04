@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Characterizing Mixtures of Processes by Summarizing Statistics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Characterizing Mixtures of Processes by Summarizing Statistics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 06 Aug 2025 13:30</i>
+<br><i><a href="faq.html#5.4">First version</a>: 3 October 2010</i>
+
+<hr>
+
+<P>
+
+
+<P>A statistic is sometimes said to <strong>summarize</strong> a probability
+measure if the probability of a sample is a function only of the value of the
+statistic.  A statistic which summarizes all the distributions in some family
+is a <a href="sufficient-statistics.html">sufficient statistic</a> for that
+family (by the Neyman factorization criterion).  The empirical measure
+summarizes any stochastic process which consists of independent and identically
+distributed observations.  Conversely, any stochastic process summarized by the
+empirical measure is a mixture of IID processes,
+i.e., <a href="exchangeable.html">exchangeable</a>.
+Any <a href="markov.html">Markov process</a>, similarly, is summarized by the
+empirical measure of successive pairs of observations, plus the first
+observation, and any process summarized by the empirical pair measure is a
+mixture of Markov processes (thus Diaconis and Freedman).  Similarly, any
+process summarized by the empirical measure of \( k \)-tuples is a Markov
+process of order \( k-1 \).
+
+<P>In <a href="large-deviations.html">large deviations theory</a>, we use the
+summarizing properties to prove exponential convergence of empirical
+distributions to true distributions &mdash; for IID processes we start with the
+convergence of the empirical measure, but for Markov processes we start with
+the empirical pair measure (and get the convergence of the one-dimensional
+distribution by integration).  We can also extend these to higher-dimensional
+distributions, in the (projective) limit looking at the <strong>empirical path
+measure</strong> (sometimes, in
+a <a href="empirical-process-theory.html">namespace collision</a>, the
+"empirical process"), which we get by taking infinite cyclic repetitions of the
+observed sample path and all its shifts.  (That is, having observed the
+sequence \( x_1, x_2, x_3 \ldots x_{n-1}, x_n \), the empirical path measure
+puts equal probability on \( x_1, x_2, x_3, \ldots x_{n-1}, x_n \), repeated
+forever; on \( x_2, x_3, \ldots x_{n-1}, x_n, x_1 \) repeated forever; and so
+on to repeating \( x_n, x_1, x_2, x_3, \ldots x_{n-1} \) forever.)
+
+<P><em>Query</em>: For what class of processes is the empirical path measure
+summarizing?  <em>Query</em>: Is this class also a convex set?  If so, what are
+the extremal points?  <em>Conjecture</em>: The class is the class of stationary processes, in which case the extremal points are the stationary and <a href="ergodic-theory.html">ergodic
+measures</a>.
+
+<P>If you would like to collaborate on this, get in touch.  If you would like
+to work on it on your own, please be so good as to give me credit.  If you
+know where this problem is already solved, please let me know.
+
+<P>See also:
+	<a href="ergodic-theory.html">Ergodic Theory</a>;
+	<a href="exchangeable.html">Exchangeable Random Sequences</a>;
+	<a href="graph-limits.html">Graph Limits and Infinite Exchangeable arrays</a>
+
+<ul>Recommended, big picture:
+	<li>Steffen Lauritzen, "Sufficiency, Partial Exchangeability,
+and Exponential Families" [<a href="http://www.stats.ox.ac.uk/~steffen/teaching/grad/partial.pdf">PDF</a>]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Persi Diaconis and David Freedman, "De Finetti's Theorem for Markov Chains", <a href="https://doi.org/10.1214/aop/1176994828"><cite>Annals of Probability</cite> <strong>8</strong> (1980): 115--130</a>
+	<li>Matthew O. Jackson, Ehud Kalai and Rann Smorodinsky, "Bayesian Representation of Stochastic Processes Under Learning: De Finetti Revisited",
+<cite>Econometrica</cite> <strong>67</strong> (1999): 875--893 [<a href="http://www.jstor.org/stable/2999460">JSTOR</A>]
+	<li>Steffen Lauritzen, "Harmonic Analysis of Symmetric Random Graphs", <a href="http://arxiv.org/abs/1908.06456">arxiv:1908.06456</a>
+	</ul>
+
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS and Aryeh Kontorovich, "Predictive PAC Learning and Process Decompositions", NIPS 2013, <a href="http://arxiv.org/abs/1309.4859">arxiv:1309.4859</a>
+	</ul>
+
+<ul>To read:
+	<li>Hugo Harari-Kermadec, "Regenerative block empirical likelihood for Markov chains", <a href="http://arxiv.org/abs/1102.3107">arxiv:1102.3107</a>
+[I can't tell from the abstract if this belongs here or not]
+	<li>Paul Ressel
+		<ul>
+		<li>"De Finetti-type theorems: An analytical approach",
+<a href="http://projecteuclid.org/euclid.aop/1176992913"><cite>Annals of Probability</cite> <strong>13</strong> (1985): 898--922</a>
+		<li>"Integral Representations for Distributions of
+Symmetric Stochastic Processes", <a href="https://doi.org/10.1007/BF00342235"><cite>Probability
+Theory and Related Fields</cite> <strong>79</strong> (1988): 451--467</a>
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/mixtures-of-processes.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/mixtures-of-processes.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

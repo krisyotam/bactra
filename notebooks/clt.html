@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Central Limit Theorem(s)</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Central Limit Theorem(s)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:49</i>
+<br><i><a href="faq.html#5.4">First version</a>: 21 October 2024</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\]
+
+<P>At some point, I want to collect all the ways of saying why we should
+expect Gaussian fluctuations in the large-$n$ limit when everything is nice,
+and why we should expect <em>other</em> limiting distributions in other cases...
+A partial, off-the-top-of-my-head list:
+	<ol>
+	<li>The <a href="cumulants.html">cumulant-generating-function</a> argument: cumulant generating functions add for independent random variables, so the CGF of an (appropriately scaled and centered) average approaches the CGF of a standard Gaussian.  (<a href="#cgf">See below</a>.)  There are variants of this argument for moment generating functions and for "characteristic functions" [i.e. Fourier transforms].  (True, and can be made rigorous in the characteristic-function version, but I find it unilluminating somehow.)
+	<li>The <a href="max-ent.html">maximum entropy</a> argument: The Gaussian is the <a href="information-theory.html">maximum-Shannon-entropy</a> distribution with given mean and variance.  (So what?)
+	<li>Decompose an arbitrary distribution into a part that's invariant under averaging and a part that isn't.  The latter component goes away under repeated averaging, so we need to converge to a distribution that's invariant under averaging, such as the Gaussian...  (Arguably the same as the generating-function argument, at least in the characteristic-function/Fourier-transform version?)
+	<li>The renormalization group, somehow; I understood that argument in the 2000s.  (Maybe identical to some or all of the above?)
+	<li>The <a href="large-deviations.html">large-deviations</a> argument: Suppose \( X_n \) obeys a large deviations principle,
+so \( \lim_{n\rightarrow\infty}{n^{-1} \log{\Prob{X_n = x}} = -J(x)} \) for some non-negative rate function $J$.  (That's an inexact statement of the LDP, and you can follow the link for more precise ones.)  Turned around, \( \Prob{X_n = x} \approx e^{-n J(x) } \).  Now suppose/hope that the rate function has a very nice minimum at $x^*$, where $J(x^*) = 0$ and the first derivatives are zero but the second derivatives aren't.  Taylor-expand around $x^*$ to get  \( \Prob{X_n=x} \approx e^{-\frac{n}{2}(x-x^*)^2 J^{\prime\prime}(x^*)} \), which is the form of a Gaussian centered at $x^*$ and with variance proportional to the inverse of the second derivative.  (When $x$ is a vector rather than a scalar, you can make the appropriate modifications yourself.)  So <em>if</em> there's an LDP, <em>and</em> it has a nice minimum, we should expect locally-Gaussian fluctuations.  (Here "locally" means "where <a href="laplace-approximation.html">doing a Taylor expansion inside an exponent is only sloppy and not positively criminal</a>.")
+	<li>In <a href="stat-mech.html">equilibrium statistical mechanics</a>, apply <a href="https://einsteinpapers.press.princeton.edu/vol2-trans/371">Einstein's</a> fluctuation relation, that the probability of a macrostate $m$ is $\propto e^{S(m)}$, $S$ being the (unitless) Boltzmann entropy.  Now Taylor-expand around the maximum-entropy macrostate, i.e., the equilibrium macrostate.  (<a href="max-ent.html">Cf.</a>)  This is basically the same as the large deviations argument, but tells us we <em>shouldn't</em> expected Gaussian fluctuations if the entropy is discontinuous or not differentiable (i.e., at a <a href="phase-transition.html">phase transition</a>).
+	<li>Le Cam's "local asymptotic normality" (which I don't understand well enough to caricature, so I need to study more).
+	</ol>
+
+<P>Things I need to think about:
+	<ul>
+	<li>Which variants most easily allow for non-identically-distributed terms?
+	<li>Which variants most easily allow for non-independent terms?
+	<li>Which variants are clearest about the non-Gaussian limits?
+	<li>What're the trade-offs here across ease of teaching for me, ease of understanding for my (undergrad stats. major <em>or</em> stats. Ph.D.) students, and density of lies-told-to-children?
+	</ul>
+
+<h4><a name="cgf">The cumulant-generating-function argument (15 October 2024)</a></h4>
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Var}[1]{\mathbb{V}\left[ #1 \right]}
+\]
+
+<P>Write the CGF of the random variable $X$ as \( C_{X}(t) \equiv \log{\Expect{e^{t X}}} \).  (All logarithms are natural logs.)
+<ol>
+<li> \( C_{a+X}(t) = at + C_{X}(t) \) for any constant $a$.
+<li> \( C_{bX}(t) = C_{X}(bt) \) for any constant $b$.
+<li> \( C_{X+Y}(t) = C_{X}(t) + C_{Y}(t) \) if $X$ and $Y$ are independent.
+<li> \( C_{X}(t) = t\Expect{X} + \frac{t^2}{2}\Var{X} + O(t^3) \) for small $t$.  
+</ol>
+
+Properties (1)--(3) are <a href="cumulants.html">easy algebra from the
+definition</a>; property (4) follows from the fact that the CGF is, indeed,
+a <a href="cumulants.html">generating function</a>, and the expected value and
+the variance being the first two cumulants.
+
+<P>Now consider IID random variables \( X_{1}, X_{2}, \ldots \), with common mean $\mu = \Expect{X}$, and common variance $\sigma^2=\Var{X}$.  Define the sum, the average, and the rescaled-and-centered average of the first $n$ variables:
+\[
+\begin{eqnarray}
+S_n & \equiv & \sum_{i=1}^{n}{X_i}\\
+A_n & \equiv & \frac{1}{n}S_n\\
+Z_n & \equiv & \sqrt{n}\frac{A_n - \mu}{\sigma}
+\end{eqnarray}
+\]
+
+
+<P>Using property (3), we have
+\[
+C_{S_n}(t) = n C_{X}(t)
+\]
+Using property (2), we have
+\[
+C_{A_n}(t) = C_{S_n}(t/n) = n C_{X}(t/n)
+\]
+Using property (4),
+\[
+C_{A_n}(t) = \mu t + \frac{\sigma^2}{2n}t^2 + O(t^3 n^{-2})
+\]
+Now using properties (1) and (2),
+\[
+C_{Z_{n}}(t) = \frac{1}{2}t^2 + O(t^3 \sigma^3 n^{-1/2})
+\]
+so in the limit $n\rightarrow \infty$,
+\[
+C_{Z_{n}}(t) \approx \frac{1}{2}t^2
+\]
+We have now shown that (suitably-massaged) sample averages of IID converge on the <em>same</em> limiting CGF, regardless of the distribution we start with, provided only that the initial CGF is well-defined (and so all moments exist).
+
+<P>Finally, some character-building integrals will confirm that the CGF of the
+standard Gaussian distribution is precisely $t^2/2$.  Now, it is not quite true that a distribution is uniquely determined by its cumulants, but if we ignore that little complication, we have shown that
+\[ 
+\sqrt{n}\frac{A_n - \mu}{\sigma} \rightsquigarrow \mathcal{N}(0,1) ~.
+\]
+
+<P>One of the nice things about this argument is that it suggests ways things
+can be modified for non-IID summands.  Suppose we can say that
+\[
+C_{S_n}(t) =  r_n \Gamma(t) + g_n(t)
+\]
+for some sequence \( r_n \rightarrow \infty \) as \( n \rightarrow \infty \), where the remainder 
+\( g_n(t) \) is \( o(r_n) \) and \( o(t^2) \).  (In the IID case, \( r_n=n \) and the remainder \( g_n=0 \).)  Now modify the definition of \( A_n \) to be \( A_n = S_n/r_n \).  We get
+\[
+C_{A_n}(t) = r_n \Gamma(t/r_n) + g_n(t/r_n) = \mu t + \frac{\sigma^2}{2 r_n}t^2 + O(t^3 r_n^{-2})
+\]
+<em>definining</em> the asymptotic mean and variance by \( \mu = \Gamma^{\prime}(0) \) and  \( \sigma^2 = \Gamma^{\prime\prime}(0) \).  (The big-$O$ term includes both the higher-order contributions from $\Gamma$, and the remainder \( g_n \).)  Finally, set \( Z_n = \sqrt{r_n}\frac{A_n - \mu}{\sigma} \) to get
+\[
+C_{Z_n}(t) = \frac{t^2}{2} + O(t^3 r_n^{-1/2})
+\]
+Since \( r_n \rightarrow \infty \), the last term goes to zero, and \( Z_n \rightsquigarrow \mathcal{N}(0,1) \) once again, at least up to the caveats in the previous paragraph.
+(This form of argument is <a href="http://arxiv.org/abs/1111.3054">occasionally
+useful when dealing with network dependence</a>.  I will leave the situation
+where <a href="http://arxiv.org/abs/2203.09085">expectation values change non-stationarily</a>, so we define \( \mu_n =
+r_n^{-1} \sum_{i=1}^{n}{\Expect{X_i}} \), as an exercise in elaborating the
+notation.)  The factor  \( r_n \) then is basically the effective sample size, and saying \( r_n \rightarrow \infty \) is saying "there has to be a growing number of effectively independent random contributions to the average, so no one term can be so large compared to the others that it dominates, and correlations cannot be so strong that fluctuations in one term shift everything forever".
+
+
+
+
+<ul>See also:
+	<li><a href="cumulants.html">Cumulants, and Cumulant Generating Functions</a>
+	<li><a href="max-ent.html">Maximum Entropy Methods</a>
+	<li><a href="mixing-and-weak-dependence.html">Mixing and Weak Dependence of Stochastic Processes</a>
+	<li><a href="phase-transitions.html">Phase Transitions and Critical Phenomena</a>
+	<li><a href="power-laws.html">Power Laws, and Other Heavy-Tailed Distributions</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	</ul>
+
+<ul>To re-read, because I've completely forgotten how they go:
+	<li>Iv&aacute;n Calvo, Juan C. Cuch&iacute;, Jos&eacute; G. Esteve,
+Fernando Falceto, "Generalized Central Limit Theorem and Renormalization
+Group", <a href="http://dx.doi.org/10.1007/s10955-010-0065-y"><cite>Journal of
+Statistical Physics</cite> <strong>141</strong> (2010):
+409--421</a>, <a href="http://arxiv.org/abs/1009.2899">arxiv:1009.2899</a>
+	<li>Giovanni Jona-Lasinio, "Renormalization Group and Probability Theory", <cite>Physics Reports</cite> <strong>352</strong> (2001): 439--458, 
+<a href="http://arxiv.org/abs/cond-mat/0009219">arxiv:cond-mat/0009219</a>
+	</ul>
+
+
+<ul>To read, historical:
+	<li>William J. Adams, <cite><a href="https://bookstore.ams.org/view?ProductCode=HMATH/35">The Life and Times of the Central
+Limit Theorem</a></cite>
+	<li>Hans Fischer, <cite><a href="https://doi.org/10.1007/978-0-387-87857-7">History of the Central Limit Theorem: From Laplace to Donsker</a></cite>
+	<li>Francesco Mainardi, Sergei Rogosin, "The origin of infinitely divisible distributions: from de Finetti's problem to Levy-Khintchine formula", <a href="http://arxiv.org/abs/0801.1910">arxiv:0801.1910</a>
+	<li>Jan von Plato, <cite>Creating Modern Probability</cite> [I need to finish this, one of these years...]
+	</ul>
+
+<ul>To read:
+	<li>Fulvio Baldovin, Attilio L. Stella, "Central limit theorem for
+anomalous scaling induced by correlations", <a
+href="http://arxiv.org/abs/cond-mat/0510225">cond-mat/0510225</a>
+	<li>I. Calvo, J. C. Cuch&iacute;, J. G. Esteve, F. Falceto,
+"Generalized Central Limit Theorem and Renormalization Group", <a href="http://arxiv.org/abs/1009.2899">arxiv:1009.2899</a>
+	<li>Oliver Johnson and Andrew Barron, "Fisher Information inequalities
+and the Central Limit Theorem,"
+<a href="http://arxiv.org/abs/math.PR/0111020">math.PR/0111020</a>
+	<li>Oliver Johnson and Richard Samworth, "Central Limit Theorem and
+convergence to stable laws in Mallows distance", <a
+href="http://arxiv.org/abs/math.PR/0406218">math.PR/0406218</a>
+	<li>Mohamed El Machkouri and Lahcen Ouchti, "Exact convergence rates
+in the central limit theorem for a class of martingales", <a
+href="http://arxiv.org/abs/math.PR/0403385">math.PR/0403385</a>
+	<li>Magda Peligrad and Sergey Utev, "Central limit theorem for stationary linear
+processes", <a href="http://arxiv.org/abs/math.PR/0509682">math.PR/0509682</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/clt.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/clt.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

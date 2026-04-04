@@ -1,0 +1,207 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Manifold Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Manifold Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 September 2014</i>
+
+<hr>
+
+<P>
+
+
+<P>Suppose that we observe random vectors $X$ in some $p$-dimensional space,
+most of ordinary Euclidean space $\mathbb{R}^p$.  Sometimes, the probability
+distribution of $X$ is supported on a big volume in $\mathbb{R}^p$, maybe even
+the whole space; this is the classical situation considered by multivariate
+statistics.  Sometimes, however, the support is concentrated on, or at least
+near, some geometric structure with a dimension $q < p$.  If the
+low-dimensional structure is a finite set of 0-dimensional points, we have
+clutsering.  If the low-dimensional structure is a linear subspace, we have the
+situation dealt with by factor analysis.  More interesting to me is the more
+general situation where the low-dimensional structure is a smooth but curved
+manifold.  Then the goal of manifold learning is to try to reconstruct the
+underlying manifold from observations of $X$.  We might also be content with
+knowing some geometric or topological properties of the manifold, like its
+dimension.
+
+<ul>See also:
+	<li><a href="factor-models.html">Factor Models</a>
+	<li><a href="learning-inference-induction.html">Machine Learning, Statistical Inference, and Induction</a>
+	<li><a href="state-space-reconstruction.html">State-Space Reconstruction</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="statistics-on-manifolds.html">Statistics on Manifolds</a>
+	</ul>
+
+
+<ul>Recommended:
+	<li>Mikhail Belkin and Partha Niyogi, "Laplacian Eigenmaps for Dimensionality Reduction and Data Representation", <a href="https://doi.org/10.1162/08997660332178031"><citE>Neural Computation</cite> <strong>15</strong> (2003): 1373--1396</a>
+	<li>Ann B. Lee and Larry Wasserman, "Spectral Connectivity Analysis",
+<a href="https://doi.org/10.1198/jasa.2010.tm09754"><cite>Journal of the American Statistical Association</cite> <strong>105</strong> (2010): 1241--1255</a>,
+<a href="http://arxiv.org/abs/0811.0121">arxiv:0811.0121</a>
+	<li>Elizaveta Levina and Peter J. Bickel, "Maximum Likelihood Estimation of Intrinsic Dimension", <a href="http://books.nips.cc/papers/files/nips17/NIPS2004_0094.pdf">NIPS 2004</a>
+	<li>Sam T. Roweis and Laurence K. Saul, "Nonlinear Dimensionality Reduction by Locally Linear Embedding", <a href="https://doi.org/10.1126/science.290.5500.2323"><cite>Science</cite> <strong>290</strong>
+(2000): 2323--2326</a>
+	<li>Lawrence K. Saul and Sam T. Roweis, "Think Globally, Fit Locally: Supervised Learning of Low Dimensional Manifolds", <a href="http://jmlr.csail.mit.edu/papers/v4/saul03a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>4</strong> (2003): 119--155</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>My <a href="http://www.stat.cmu.edu/~cshalizi/350">lectures 10--15
+in my data mining class</a>
+	</ul>
+
+
+
+<ul>To read:
+	<li>Mridul Aanjaneya, Fr&eacute;d&eacute;ric Chazal, Daniel Chen, Marc Glisse, Leonidas J. Guibas, Dmitriy Morozov, "Metric graph reconstruction from noisy data",
+<a href="http://hal.inria.fr/inria-00630774">inria-00630774</a>
+	<li>Evgeni Begelfor and Michael Werman, "The World is not Always Flat, or, Learning Curved Manifolds" [<a href="http://www.cs.huji.ac.il/~werman/Papers/cmds.pdf">PDF</a>]
+	<li>Alexander V. Bernstein, Alexander P. Kuleshov, "Tangent Bundle Manifold Learning via Grassmann&Stiefel Eigenmaps", <a href="http://arxiv.org/abs/1212.6031">arxiv:1212.6031</a>
+	<li>Christopher J. C. Burges, "Dimension Reduction: A Guided Tour",
+<a href="https://doi.org/10.1561/2200000002"><cite>Foundations and Trends in Machine Learning</cite> <strong>2:4</strong> (2010)</a> [<a href="http://research.microsoft.com/apps/pubs/default.aspx?id=80833">Preprint version</a>]
+	<li>Kevin M. Carter, Raviv Raich, William G. Finn, Alfred O. Hero, "FINE: Fisher Information Non-parametric Embedding", <a href="http://arxiv.org/abs/0802.2050">arxiv:0802.2050</a>
+	<li>Claudio Ceruti, Simone Bassis, Alessandro Rozza, Gabriele Lombardi, Elena Casiraghi, Paola Campadelli, "DANCo: Dimensionality from Angle and Norm Concentration", <a href="http://arxiv.org/abs/1206.3881">arxiv:1206.3881</a>
+	<li>Dong Chen, Hans-Georg M&uuml;ller, "Nonlinear manifold representations for functional data", <a href="https://doi.org/"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 1--29</a>, <a href="http://arxiv.org/abs/1205.6040">arxiv:1205.6040</a>
+	<li>Lisha Chen, Andreas Buja, "Stress Functions for Nonlinear Dimension Reduction, Proximity Analysis, and Graph Drawing", <a href="http://jmlr.org/papers/v14/chen13a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>14</strong> (201): 1145--1173</a>
+	<li>Ming-yen Cheng and Hau-tieng Wu, "Local Linear Regression on Manifolds and Its Geometric Interpretation", <a href="https://doi.org/10.1080/01621459.2013.827984"><cite>Journal of the American Statistical Association</cite> <strong>108</strong> (2013): 1421--1434</a>, <a href="http://arxiv.org/abs/1201.0327">arxiv:1201.0327</a>
+	<li>Andreas Damianou, Carl Ek, Michalis Titsias, Neil Lawrence,
+"Manifold Relevance Determination", ICML 2012, <a href="http://arxiv.org/abs/1206.4610">arxiv:1206.4610</a>
+	<li>Charles Fefferman, Sanjoy Mitter, Hariharan Narayanan, "Testing the Manifold Hypothesis", <a href="http://arxiv.org/abs/1310.0425">arxiv:1310.0425</a>
+	<li>Christopher Genovese, Marco Perone-Pacifico, Isabella Verdinelli, Larry Wasserman
+		<ul>
+		<li>"Minimax Manifold Estimation", <a href="http://jmlr.csail.mit.edu/papers/v13/genovese12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 1263--1291</a>, <a href="http://arxiv.org/abs/1007.0549">arxiv:1007.0549</a>
+		<li>"Manifold estimation and singular deconvolution under Hausdorff loss", <a href="https://doi.org/10.1214/12-AOS994"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 941--963</a>, <a href="http://arxiv.org/abs/1109.4540">arxiv:1109.4540</a>
+		</ul>
+	<li>Samuel Gerber and Ross Whitaker, "Regularization-Free Principal Curve Estimation", <a href="http://jmlr.org/papers/v14/gerber13a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>14</strong> (2013): 1285--1302</a>
+	<li>Evarist Gin&eacute; and Vladimir Koltchinskii, "Empirical graph Laplacian approximation of Laplace--Beltrami operators: Large sample results",
+in <cite>High Dimensional Probability : Proceedings of the Fourth International Conference</cite> (Gin&eacute; Koltchinskii, Li and Zinn, eds.), <a href="http://arxiv.org/abs/math/0612777">arxiv:math/0612777</a>
+	<li>Yair Goldberg, Alon Zakai, Dan Kushnir, Ya'acov Ritov, "Manifold Learning: The Price of Normalization",
+<a href="http://jmlr.csail.mit.edu/papers/v9/goldberg08a.html"><cite>Journal of Machine Learning Research</cite> <strong>9</strong> (2008): 1909--1939</a>
+	<li>Dian Gong, Xuemei Zhao, Gerard Medioni, "Robust Multiple Manifolds Structure Learning", <a href="http://arxiv.org/abs/1206.4624">arxiv:1206.4624</a>
+	<li>John C. Gower and J&ouml;rg Blasius, "Multivariate Prediction with
+Nonlinear Principal Components Analysis"
+		<ul>
+		<li>"Theory", <a
+href="https://doi.org/10.1007/s11135-005-3005-1"><cite>Quality and
+Quantity</cite> <strong>39</strong> (2005): 359--372</a>
+		<li>"Application", <a
+href="https://doi.org/10.1007/s11135-005-3006-0"><cite>Quality and
+Quantity</cite> <strong>39</strong> (2005): 373--390</a>
+		</ul>
+	<li>Reinhard Heckel, Helmut B&ouml;lcskei, "Robust Subspace Clustering via Thresholding", <a href="http://arxiv.org/abs/1307.4891">arxiv:1307.4891</a>
+	<li>Alan Julian Izenman, <citE>Modern Multivariate Statistical
+Techniques: Regression, Classification, and Manifold Learning</cite>
+	<li>Daniel N. Kaslovsky, Francois G. Meyer, "Non-Asymptotic Analysis of Tangent Space Perturbation", <a href="http://arxiv.org/abs/1111.4601">arxiv:1111.4601</a>
+	<li>Brian Kulis, "Metric Learning: A Survey",
+<a href="https://doi.org/10.1561/2200000019"><cite>Foundations and Trends in Machine Learning</cite> <strong>5</strong> (2013): 287--364</a>
+	<li>Neil D. Lawrence, "A Unifying Probabilistic Perspective for Spectral Dimensionality Reduction: Insights and New Models", <a href="http://jmlr.org/papers/v13/lawrence12a.html"><cite>Journal of Machine Learning Research</cite> <strong>13</strong> (2012): 1609--1638</a>
+	<li>Sayan Mukherjee, Qiang Wu, Ding-Xuan Zhou, "Learning gradients on manifolds", <a href="https://doi.org/10.3150/09-BEJ206"><cite>Bernoulli</cite> <strong>16</strong> (2010): 181--207</a>, <a href="http://arxiv.org/abs/1002.4283">arxiv:1002.4283</a>
+	<li>Partha Niyogi, "Manifold Regularization and Semi-supervised Learning: Some Theoretical Analyses", <a href="http://jmlr.org/papers/v14/niyogi13a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>14</strong> (2013): 1229--1250</a>
+	<li>Partha Niyogi, Stephen Smale, and Shmuel Weinberger, "Finding the Homology of Submanifolds with High Confidence from Random Samples",
+<a href="https://doi.org/10.1007/s00454-006-1250-7"><cite>Discrete and Computational Geometry</citE> OF1--OF23 (2006)</a> [<a href="http://math.uchicago.edu/~shmuel/NSW1.pdf">PDF reprint</a>]
+	<li>Dominique Perraul-Joncas, Marina Meila, "Non-linear dimensionality reduction: Riemannian metric estimation and the problem of geometric discovery", <a href="http://arxiv.org/abs/1305.7255">arxiv:1305.7255</a>
+	<li>Salah Rifai, Yoshua Bengio, Yann Dauphin, Pascal Vincent, "A Generative Process for Sampling Contractive Auto-Encoders", ICML 2012, <a href="http://arxiv.org/abs/1206.6434">arxiv:1206.6434</a>
+	<li>A. Rozza, G. Lombardi, C. Ceruti, E. Casiraghi, P. Campadelli,
+"Novel high intrinsic dimensionality estimators", <a href="https://doi.org/10.1007/s10994-012-5294-7"><cite>Machine Learning</cite> <strong>89</strong> (2012): 37--65</a>
+	<li>Patrick T. Sadtler,	Kristin M. Quick, Matthew D. Golub, Steven M. Chase, Stephen I. Ryu, Elizabeth C. Tyler-Kabara, Byron M. Yu and Aaron P. Batista, "Neural constraints on learning", <a href="https://doi.org/10.1038/nature13665"><cite>Nature</cite> <strong>512</strong> (2014): 423--426</a>
+	<li>Amit Singer, Hau-tieng Wu, "Spectral Convergence of the Connection Laplacian from random samples", <a href="http://arxiv.org/abs/1306.1587">arxiv:1306.1587</a>
+	<li>Hiromichi Suetani, Karin Soejima, Rei Matsuoka, Ulrich Parlitz, and Hiroki Hata, "Manifold learning approach for chaos in the dripping faucet",
+<a href="https://doi.org/10.1103/PhysRevE.86.036209"><cite>Physical Review E</cite> <strong>86</strong> (2013): 036209</a>
+	<li>Ronen Talmon and Ronald R. Coifman, "Empirical intrinsic geometry for nonlinear modeling and time series filtering", <a href="https://doi.org/10.1073/pnas.1307298110"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): 12535--12540</a>
+	<li>Laurens van der Maaten, "Barnes-Hut-SNE", <a href="http://arxiv.org/abs/1301.3342">arxiv:1301.3342</a>
+	<li>Laurens van der Maaten and Geoffrey Hinton, "Visualizing Data using
+t-SNE", <a
+href="http://jmlr.csail.mit.edu/papers/v9/vandermaaten08a.html"><cite>Journal
+of Machine Learning Research</citE>
+<strong>9</strong> (2008): 2579--2605</a> [SNE = "stochastic neighbor
+embedding", a manifold-learning technique]
+	<li>Max Vladymyrov and Miguel Carreira-Perpinan, "Partial-Hessian Strategies for Fast Learning of Nonlinear Embeddings", <a href="http://arxiv.org/abs/1206.4646">arxiv:1206.4646</a>
+	<li>Xiaohui Wang, J. S. Marron, "A scale-based approach to finding effective dimensionality in manifold learning", <a href="http://projecteuclid.org/euclid.ejs/1205761031"><cite>Electronic Journal of Statistics</cite> <strong>2</strong> (2008): 127--148</a>, <a href="http://arxiv.org/abs/0710.5349">arxiv:0710.5349</a>
+	<li>Zhenyue Zhang and Jing Wang, "MLLE: Modified Locally Linear Embedding Using Multiple Weights", <a href="http://books.nips.cc/papers/files/nips19/NIPS2006_0065.pdf">NIPS 2006</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/manifold-learning.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/manifold-learning.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

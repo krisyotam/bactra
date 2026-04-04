@@ -1,0 +1,341 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Random Boolean Networks, Nk Networks</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Random Boolean Networks, Nk Networks</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:20</i>
+<br><i><a href="faq.html#5.4">First version</a>: 21 June 2006; major expansion 25 November 2024</i>
+
+<hr>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> Anything useful I know about this I learned from
+Bill Tozier, many years ago now, but he's not to blame for my misapprehensions
+and bad judgment calls.</blockquote>
+
+<P>Somewhat confusingly, Stuart Kauffman invented <em>two</em> models
+which are both called "the Kauffman's \( Nk \) model", because in both, there are $N$
+genes, each of which interacts, somehow, with $k$ others.
+
+<P>In the older model, which is also referred to as "random Boolean networks",
+goes as follows.  Time is discrete, and at each time $t$, each of the $N$ genes
+is either active/expressed (1) or inactive/un-expressed (0).  The state of each
+gene at time $t+1$ is a function of the state of $k$ genes at time $t$, and
+those $k$ genes are <em>chosen at random</em>.  This randomness is however
+"quenched", i.e., the random partners are chosen once and for all at time $t=0$
+and then don't change.  In symbols: \( X_i(t) \) is the state of gene $i$ at time $t$, and \( \mathbf{A} \) is an $N \times N$ matrix, where \( A_{ij} = 1 \) if gene $j$ is an input into the state of gene $i$.  The matrix is random, subject
+only to the constraint that, for each $i$,
+\[
+\sum_{j}{A_{ij}} = k
+\]
+Define $P(i)$ as the set of all $j$ where \( A_{ij} = 1 \), and \( X_{P(i)}(t)\) as the vector of their states at time $t$.  Then the dynamics are given by
+\[
+X_i(t+1) = F_i(X_{P(i)}(t))
+\]
+where \( F_i \) is a binary-valued function of $k$ binary arguments, and the
+capital letter is an indication that this, too, is chosen randomly at the
+beginning of time.
+
+<P>To appreciate what's going on here, a little history may help.  Kauffman
+first published this model in 1969.  Just a few years before, the Nobel Prize in
+physiology had gone
+to <a href="https://www.nobelprize.org/prizes/medicine/1965/summary/">Jacob,
+Lwoff and Monod</a> for (basically) establishing how gene expression is
+regulated --- how some genes work to inhibit or allow the expression of other
+genes.  In the <a href="https://en.wikipedia.org/wiki/Lac_operon">specific model system Jacob and Monod worked with</a>, expression
+was indeed pretty much binary, and the expression of one gene was controlled by
+that of a few other genes, and by environmental conditions; you could write it
+as a small Boolean expression.  (The point of the circuit is to make the enzyme
+for eating lactose only when lactose is present, <em>and</em> no better food is
+available.)
+
+<P>Kauffman's model kept the binary states, and the small Boolean expressions,
+but dropped the adaptation-to-the-environment part.  <a href="#nstructuralism"
+name="bstructuralism">*</a> The model then asks what happens when you have
+a <em>lot</em> of such overlapping and interacting circuits --- what patterns
+do they produce?  (For instance, it's easy to see that any state must either be
+part of a periodic cycle, or be a transient, never-revisited state which
+eventually feeds into a cycle.  [The cycle might have period 1, i.e., be a
+fixed point.]  How many cycles are there?  What's the distribution of
+periodicities? How stable are they under small perturbations?)  Phenomena which
+appear with high probability in these random Boolean networks are in some
+sense <em>easy</em> for Boolean networks to exhibit.  Said differently, if your
+favorite Boolean network <em>doesn't</em> display those phenomena, it is weird
+and rare and probably more or less <a href="bio-computers.html">engineered</a>
+/ <a href="evolution.html">selected</a> to avoid them.
+
+<P>(You can at this point begin introducing all sorts of variations: is \(
+X_i(t) \) always an input into \( X_{i}(t+1) \), or never, or only with
+probability $1/N$?  [Jacob and Monod's circuit wasn't self-referential this
+way, but other ] Is updating synchronous, as I've implicitly assumed, or
+asynchronous, and what kind of asynchrony? Is the updating deterministic, as
+I've assumed above, or just probabilistic, and if so with what probabilities?
+Etc., etc.)
+
+<P>The <em>other</em> Kauffman \( Nk \) model, more properly the Kauffman-Levin
+model, is about fitness landscapes, in the sense
+of <a href="population-genetics.html">evolutionary genetics</a>.  Again, each
+gene is one of two states, say \( g_i \) for gene $i$, but now those are two
+genetic variants, two "alleles".  Each gene interacts with $k$ other genes to
+make an additive contribution to the fitness of that genotype: \[ \Phi(g) =
+\sum_{i}{\phi_i(g_i, g_{P(i)})} \] where the values of the functions $\phi_i$
+are drawn iidly from some fixed distribution.  The questions now concern stuff
+like "how many local maxima are there?", "how easy is it to escape a local
+maximum under different sorts of search/evolution?", "are the local maxima
+clustered in any interesting way in the search space?", etc., etc.  But
+this is not a model of <em>dynamics</em> at all.  (Though trying to
+optimize on one of these landscapes can introduce lots of complicated
+dynamics...)
+
+<P><font size="-1"><a name="nstructuralism">*</a>: The original
+paper presents this as temporary but harmless simplification:
+<blockquote>
+Since the autonomous, undriven behavior of a system must be elucidated before the effect of exogeneous [<i>sic</i>] inputs can be understood, I have studied the behavior of switching nets free of external inputs.  A bacterium in a constant environment undergoes autonomous changes in the concentrations of molecular species, and the sea urchin, in a similarly homogeneous surrounding, develops in an orderly sequence of states from its zygote.  Since constant external input to a net is equivalent to a similar net held free of external input, stable oscillations of chemical species and
+cell differentiation seem to be largely autonomous behaviors of metabolic nets."  [p. 440]
+</blockquote>
+I do wonder if this <em>was</em> every really intended as a mere preliminary , for two reasons.  One is that Kauffman's later thought amplified themes of second part of my quotation, very much emphasizing the internal dynamics of living things, to the point of neglecting adaptation to the environment.  (Or so it seems to me; but he's a great biologist and I very much am not.)  Second,
+it <em>was</em> the 1960s, <a href="structuralism.html">structuralism</a> was in the air, and
+self-referential dynamics of binary signs is about as structuralist as you can get.  <a href="#bstructuralism">^</a></font>
+
+
+
+
+
+<ul>See also:
+	<li><a href="adaptation.html">Adaptation</a>
+	<li><a href="alife.html">Artificial Life</a>
+	<li><a href="ashby.html">Ashby</a> [An inspiration for the 1969 Nk model]
+	<li><a href="biological-order.html">Biological Order and Levels of
+Organization</a>
+	<li><a href="cellular-automata.html">Cellular Automata</a>
+	<li><a href="chaos.html">Chaos and Non-linear Dynamics</a>
+	<li><a href="development-bio.html">Developmental Biology</a>
+	<li><a href="dissipative-structures.html">Dissipative Structures</a>
+	<li><a href="edge-of-chaos.html">Edge of Chaos</a>
+	<li><a href="physical-biology.html">Physical Principles in Biology</a>
+	<li><a href="self-organization.html">Self-organization</a>
+	<li><a href="signal-transduction.html">Signal Transduction, Control of Metabolism, and Gene Regulation</a>
+	<li><a href="spin-glasses.html">Spin Glasses</a>
+	<li><a href="stat-mech.html">Statistical Mechanics</a>
+	</ul>
+
+<ul>Recommended, essential:
+	<li>Stuart Kauffman, <cite><a href="https://doi.org/10.1093/oso/9780195079517.001.0001">The Origins of Order: Self-Organization and Selection in Evolution</a></cite> [<a href="complexity.html#ooo">Brief comments</a>]
+	</ul>
+
+<ul>Recommended, background:
+	<li>Larry Gonick, <cite>The Cartoon Guide to Genetics</cite> [This contains, in all seriousness, the clearest explanation of Jacob and Monod's work on the <a href="https://en.wikipedia.org/wiki/Lac_operon">"<i>lac</i> operon"</a>.  That work is, however, one of the classics of <a href="molecular-biology.html">molecular biology</a>, so if you want something more boring with uglier pictures, any textbook will give you the gory details.]
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Carlos Gershenson, "Introduction to Random Boolean Networks", <a
+href="http://arxiv.org/abs/nlin.AO/0408006">nlin.AO/0408006</a>
+	</ul>
+
+<ul>Recommended, close ups, random Boolean network dynamics:
+	<li>Barbara Drossel, "On the number of attractors in random Boolean
+networks", <a href="https://doi.org/10.1103/PhysRevE.72.016110"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 016110</a>, <a href="http://arxiv.org/abs/cond-mat/0503526">cond-mat/0503526</a>
+	<li>Carlos Gershenson, "Phase Transitions in Random Boolean Networks
+with Different Updating Schemes", <a
+href="http://arxiv.org/abs/nlin/0311008">nlin/0311008</a>
+	<li>Carlos Gershenson, Stuart A. Kauffman, and Ilya Shmulevich, "The
+Role of Redundancy in the Robustness of Random Boolean
+Networks", <a href="http://arxiv.org/abs/nlin.AO/0511018">nlin.AO/0511018</a>
+	</ul>
+
+<ul>Recommended, close-ups, fitness landscapes:
+	<li>Richard Durrett and Vlada Limic, "Rigorous Results for the NK
+Model", <a href="https://doi.org/10.1214/aop/1068646364"><cite>Annals of Probability</cite> <strong>31</strong> (2003): 1713--1753</a>
+	</ul>
+
+<ul>Recommended, close-ups, origins:
+	<li>S. A. Kauffman, "Metabolic stability and epigenesis in randomly
+constructed genetic
+nets", <a href="https://doi.org/10.1016/0022-5193(69)90015-0"><cite>Journal of
+Theoretical Biology</cite> <strong>22</strong> (1969): 437--467</a> [Legend has
+it that Kauffman did the randomization for this paper by shuffling punch cards
+in the computer lab: <em>se non &egrave; vero, &egrave; ben trovato</em>.  (I
+never had the gumption to ask him if the story was true when we overlapped at
+Santa Fe.)]
+	<li>Stuart Kauffman and Simon Levin, "Toward a general theory of adaptive walks on rugged landscapes", <a href="https://doi.org/10.1016/S0022-5193(87)80029-2"><cite>Journal of Theoretical Biology</cite> <strong>128</strong> (1987): 11--45</a>
+	</ul>
+
+<ul>To read, fitness landscapes:
+	<li>Sourav Chatterjee, "Chaos, concentration, and multiple valleys",
+<a href="http://arxiv.org/abs/0810.4221">arxiv:0810.4221</a> ["Disordered systems are an important class of models in statistical mechanics, having the defining characteristic that the energy landscape is a fixed realization of a random field. Examples include various models of glasses and polymers. They also arise in other areas, like fitness models in evolutionary biology. The ground state of a disordered system is the state with minimum energy. The system is said to be chaotic if a small perturbation of the energy landscape causes a drastic shift of the ground state. We present a rigorous theory of chaos in disordered systems that confirms long-standing physics intuition about connections between chaos, anomalous fluctuations of the ground state energy, and the existence of multiple valleys in the energy landscape."]
+	<li>Vlada Limic and Robin Pemantle, "More rigorous results on the
+Kauffman-Levin model of evolution", <a
+href="https://doi.org/10%2E1214/009117904000000081"><cite>Annals of
+Probability</cite>
+<strong>32</strong> (2004): 2149--2178</a>, <a
+href="http://arxiv.org/abs/math.PR/0308282">math.PR/0308282</a>
+	</ul>
+
+<ul>To read, random Boolean network dynamics:
+	<li>Andrew Berdahl, Amer Shreim, Vishal Sood, Maya Paczuski, Joern Davidsen, "Random sampling vs. exact enumeration of attractors in random Boolean networks", <a href="http://arxiv.org/abs/0904.3948">arxiv:0904.3948</a>
+	<li>Madalena Chaves, Reka Albert and Eduardo D. Sontag, "Robustness and
+fragility of Boolean models for genetic regulatory networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0401037">q-bio.MN/0401037</a>
+	<li>S. N. Coppersmith, "The computational complexity of Kauffman nets
+and the P versus NP
+problem", <a href="http://arxiv.org/abs/cond-mat/0510840">cond-mat/0510840</a>
+	<li>L. Correale, M. Leone, A. Pagnani, M. Weigt, R. Zecchina,
+"Computational core and fixed-point organisation in Boolean networks",
+<a href="http://arxiv.org/abs/cond-mat/0512089">cond-mat/0512089</a>
+	<li>Florian Greil and Barbara Drossel, "The dynamics of critical
+Kauffman networks under asynchronous stochastic update", <a
+href="http://arxiv.org/abs/cond-mat/0501081">cond-mat/0501081</a> = <a
+href="https://doi.org/10.1103/PhysRevLett.95.048701"><citE>Physical Review
+Letters</cite> <strong>95</strong> (2005): 048701</a>
+	<li>Leo Kadanoff, Susan Coppersmith and Maximino Aldana, "Boolean
+Dynamics with Random Couplings," <a
+href="http://arxiv.org/abs/nlin.AO/0204062">nlin.AO/0204062</a>
+	<li>Viktor Kaufman and Barbara Drossel, "Relevant components in
+critical random Boolean
+networks", <a href="http://arxiv.org/abs/cond-mat/0606507">cond-mat/0606507</a>
+	<li>Viktor Kaufman, Tamara Mihaljev and Barbara Drossel, "Scaling in
+critical random Boolean networks", <a
+href="http://arxiv.org/abs/cond-mat/0506807">cond-mat/0506807</a>
+	<li>Juha Kesseli, Pauli R&auml;m&ouml;, and Olli Yli-Harja, "Tracking
+perturbations in Boolean networks with spectral methods", <a
+href="https://doi.org/10.1103/PhysRevE.72.026137"><cite>Physical Review
+E</cite> <strong>72</strong> (2005):026137</a>
+	<li>Constantin Klemm and Stefan Bornholdt, "Stable and unstable
+attractors in Boolean networks", <a
+href="http://arxiv.org/abs/cond-mat/0411102">cond-mat/0411102</a>
+	<li>Michele Leone, Andrea Pagnani, Giorgio Parisi and Osvaldo Zagordi,
+"Finite size corrections to random Boolean networks", <a
+href="https://doi.org/10.1088/1742-5468/2006/12/P12012"><citE>Journal of
+Statistical Mechanics: Theory and Experiment</cite> <strong>2006</strong>:
+P12012</a>
+	<li>Bartolo Luque, Fernando J. Ballesteros and Manuel Fern&aacute;ndez,
+"Variances as order paramaeter and complexity measure for random Boolean
+networks", <a href="https://doi.org/10.1088/0305-4470/38/5/005"><citE>Journal
+of Physics A: Mathematical and General</cite>
+<strong>38</strong> (2005): 1031--1038</a>
+	<li>James F. Lynch, "Critical Points for Random Boolean Networks,"
+<a href="http://arxiv.org/abs/nlin.AO/0110036">nlin.AO/0110036</a>
+	<li>H. Mahmoudi, A. Pagnani, M. Weigt and R. Zecchina, "Propagation of
+external regulation and asynchronous dynamics in random Boolean networks", <a
+href="https://doi.org/10.1063/1.2742931"><cite>Chaos</cite>
+<strong>17</strong> (2007): 026109</a>
+	<li>Christophe Malaterre, "Are self-organizing biochemical networks emergent?", <a href="http://philsci-archive.pitt.edu/archive/00005413/">phil-sci/5413</a>
+	<li>Tamara Mihaljev, Barbara Drossel, "Scaling in a general class of
+critical random Boolean
+networks", <a href="http://arxiv.org/abs/cond-mat/0606612">cond-mat/0606612</a>
+= <a href="https://doi.org/10.1103/PhysRevE.74.046101"><cite>Physical
+Review E</cite> <strong>74</strong> (2006): 046101</a>
+	<li>Andre A. Moreira and Luis A. N. Amaral, "Canalizing Kauffman
+networks: non-ergodicity and its effect on their critical behavior", <a
+href="http://arxiv.org/abs/cond-mat/0504722">cond-mat/0504722</a> = <a
+href="https://doi.org/10.1103/PhysRevLett.94.218702"><cite>PRL</cite> <strong>94</strong>
+(2005): 218702</a>
+	<li>U. Paul, V. Kaufman, B. Drossel, "The properties of attractors of
+canalyzing random Boolean
+networks", <a href="http://arxiv.org/abs/cond-mat/0511049">cond-mat/0511049</a>
+	<li>Pauli R&auml;m&ouml;, Juha Kesseli, and Olli Yli-Harja, "Stability
+of functions in Boolean models of gene regulatory networks", <a
+href="https://doi.org/10.1063/1.1996927"><cite>Chaos</cite>
+<strong>15</strong> (2005): 034101</a>
+	<li>Cynthia J. Olson Reichhardt and Kevin E. Bassler, "Canalization and
+Symmetry in Boolean Models for Genetic Regulatory
+Networks", <a href="http://arxiv.org/abs/q-bio.QM/0610011">q-bio.QM/0610011</a>
+	<li>Chikoo Oosawa, Kazuhiro Takemoto, Shogo Matsumoto, Michael
+A. Savageau, "Local cause of coherence in Boolean
+networks", <a href="http://arxiv.org/abs/nlin.CG/0611049">nlin.CG/0611049</a>
+	<li>Bjoorn Samuelsson and Carl Troein, "Random maps and attractors in
+random Boolean networks", <a
+href="http://arxiv.org/abs/cond-mat/0505481">cond-mat/0505481</a>
+	<li>Steffen Schober and Martin Bossert, "Analysis of random Boolean
+networks using the average
+sensitivity", <a href="http://arxiv.org/abs/0704.0197">arxiv:0704.0197</a>
+	<li>C. Seshadhri, Yevgeniy Vorobeychik, Jackson R. Mayo, Robert C. Armstrong, and Joseph R. Ruthruff, "Influence and Dynamic Behavior in Random Boolean Networks", <a href="https://doi.org/10.1103/PhysRevLett.107.108701">Physical Review Letters</cite>
+<strong>107</strong> (2011): 108701</a>
+	<li>Agnes Szejka and Barbara Drossel, "Evolution of Canalizing Boolean
+Networks", <a href="http://arxiv.org/abs/q-bio.PE/0701025">q-bio.PE/0701025</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/nk-networks.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/nk-networks.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

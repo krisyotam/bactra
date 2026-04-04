@@ -1,0 +1,699 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Signal Transduction, Control of Metabolism, and Gene Regulation</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Signal Transduction, Control of Metabolism, and Gene Regulation</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: Before 20 January 2003</i>
+
+<hr>
+
+<P>
+
+
+<P>Things happen to cells: they run into various chemicals, they get heated and
+cooled, they get hit by photons of various frequencies, they get stretched and
+sheared and electrified.  Cells are also sensitive to some of these events;
+they respond to them in characteristic, and generally adaptive, ways.  The
+process linking the detection of certain kinds of external events to
+biochemical responses on the part of the cell is called signal transduction,
+even when the events aren't what one might plausibly think of as signals.
+
+<P>Two very important kinds of responses cells can make to signals are to
+change what and how they metabolize things, and how much of which of their
+genes they are expressing.  Of course, since genes are expressed as proteins,
+and many (I think most) proteins are enzymes, i.e., metabolically active,
+control of metabolism and the regulation of gene expression are intimately
+linked, though you can alter one without (immediate) affect on the other.
+Sometimes metabolic control aims at homeostasis --- at maintaining constant
+levels of some variables, or constant rates of some processes --- but not
+always; sometimes adaptation demands change.
+
+<P>The metabolic network of even a simple cell is huge and convoluted; gene
+regulation is also huge and convoluted, and the only reason diagrams of
+signal transduction pathways aren't as bad is that their study is much
+younger.
+
+<P>There is no possible way I can master the literature on these subjects.  I
+don't think even the experts can.  (Certainly the larval experts, like my
+little brother, don't even bother --- i.e., everyone specializes.)  It's said
+that the number of published papers on signal transduction alone doubles every
+year, though I can't remember where I read that.
+
+<h4>Questions</h4>
+
+<P>Why do so many different signal transduction pathways share common
+chemicals?  How does the cell keep its messages from getting crossed?  Are the
+different pathways spatially segregated, or do they use the same chemicals in
+different ways, or perhaps just to different amounts?
+
+<P>How far can one go in inferring regulatory networks and connections from
+"black box", input-output data, e.g., gene expression data obtained from
+microarrays?  What such things give one, directly, is a very abstract model of
+the dynamics of metabolism and gene expression; how can this be connected with
+chemical kinetics?  Can kinetics be used to constrain and improve the inference
+of the dynamics? What can we say about functional architecture (wiring
+diagrams), as opposed to kinetic mechanisms, from black box data?  --- This
+subject now has a <a href="gene-expression-data.html">notebook of its
+own</a>.
+
+<P>What are the common kinetic mechanisms, and why?
+
+<P>What are the common functional architectures, and why?
+
+<P>What do people mean by "robustness" here?  What should they mean?
+
+<P>For a cell to respond adaptively to changes in its environment, it must be
+able to sense that environment, distinguish different kinds of environmental
+signals (including those produced by other cells), and determine and execute an
+appropriate reaction.  At each step, but especially the last, it faces
+a <em>computational</em> task.  So: What kind of computation is this?  What
+kinds of <a href="computation.html">formal models of computation</a> are
+appropriate to it?  How can one combine computational information with
+black-boxs transduction and kinetics?
+
+<ul>See also:
+	<li><a href="biochem-network-evol.html">Biochemical Network Evolution</a>
+	<li><a href="bioinformatics.html">Bioinformatics</a>
+	<li><a href="bio-computers.html">Biological Computers</a>
+	<li><a href="biotechnology.html">Biotechnology</a>
+	<li><a href="claude-bernard.html">Claude Bernard</a>
+	<li><a href="complex-networks.html">Complex Networks</a>
+	<li><a href="development-bio.html">Developmental Biology</a>
+	<li><a href="gene-expression-data.html">Gene Expression Data Analysis</a>
+	<li><a href="molecular-biology.html">Molecular Biology</a>
+	<li><a href="nk-networks.html">Random Boolean Networks</a>
+	<li><a href="transducers.html">Transducers</a>
+	</ul>
+
+<ul>Recommended, big-picture:
+	<li>David Fell, <cite>Understanding the Control of Metabolism</cite>
+[An experimentally-informed <em>quantitative</em> book on signal transduction
+and metabolic control.]
+	<li>John Gerhart and Marc Kirschner, <cite>Cells, Embryos, and
+Evolution: Toward a Cellular and Developmental Understanding of Phenotypic
+Variation and Evolutionary Adaptability</cite> [<a
+href="http://dannyreviews.com/h/Cells_Embryos.html">Review by Danny Yee</a>]
+	<li>Ursula Goodenough, <cite>The Sacred Depths of Nature</cite> [Don't
+boggle so.  Goodenough is an eminent cell biologist, and her chapters 3, 4 and
+7 are an excellent summary of these matters, adapted to the meanest
+understanding.]
+	<li>John T. Hancock, <cite>Cell Signalling</cite> [Good overview
+of signal transduction and processing at the cellular level; noticeable MEGO
+due to an excess of chemical names, but less than other books I've looked at.
+Knew there was I reason I'm not a biologist]
+	<li>Stuart Kauffman, <a href="https://doi.org/10.1093/oso/9780195079517.001.0001"><cite>The Origins of Order: Self-Organization and Selection in Evolution</cite></a>  [In this
+context, for the bits about the self-organizing properties of <a href="nk-networks.html">highly simplified
+models of gene regulation</a>.  N.B., I think it's fair to entertain serious
+doubts about whether those properties are as robust as Kauffman says.  <a href="complexity.html#ooo">Further brief general comments on this important book.</a>]
+	<li>Gerhard Krauss, <cite>Biochemistry of Signal Transduction and
+Regulation</cite>
+	<li>Jacques Monod, <cite>Chance and Necessity: An Essay on the
+Natural Philosophy of Modern Biology</cite> [With lots of good stuff on Monod's
+pioneering work on gene regulation.  <a href="https://dannyreviews.com/h/Chance_and_Necessity.html">Review by Danny Yee</a>]
+	<li>Mark Ptashne, <cite>A Genetic Switch: Phage Lambda and Higher
+Organisms</cite> [A very well-written guide to one of the only cases where
+the signal transduction process and gene regulation are understood in deep
+molecular detail; highly accessible to non-biologists]
+	</ul>
+
+<ul>Recommended, close-ups (PNAS = <cite>Proceedings of the National Academy of
+Sciences USA</cite>):
+	<li>Attila Becskei and Luis Serrano, "Engineering Stability in Gene
+Networks by Autoregulation," <cite>Nature</cite> <strong>405</strong> (2000):
+590--593
+	<li>William Bialek, "Stability and Noise in Biochemical Switches,"
+<a href="http://arxiv.org/abs/cond-mat/0005235">cond-mat/0005235</a>
+	<li>James M. Bower and Hamid Bolouri (eds.), <cite>Computational
+Modeling of Genetic and Biochemical Networks</cite>
+	<li>Pau Fernandez and Ricard V. Sol&eacute;, "The Role of Computation
+in Complex Regulatory Networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0311012">q-bio.MN/0311012</a> [There's
+a lot to like in this paper, but I do have some reservations about the use they
+make of computational irreducibility.  In particular I'm afraid they're
+equivocating between the computational universality of the <em>class</em> of
+genetic regulatory networks, and the universality of any <em>particular</em>
+network.  But Ricard is much smarter than I am, so I hesitate to say he'd make
+much a mistake, and need to re-read the paper.]
+	<li>Hunter B. Fraser, Aaron E. Hirsh, Dennis P. Wall and Michael
+B. Eisen, "Coevolution of gene expression among interaction
+proteins", <a href="https://doi.org/10.1073/pnas.0402591101"><cite>PNAS</cite> <strong>101</strong> (2004): 9033--9038</a>
+	<li>Timothy S. Gardner and James J. Collins, "Neutralizing Noise in
+Gene Networks," <cite>Nature</cite> <strong>405</strong> (2000): 520--521
+[Commentary on Becksei and Serrano]
+	<li>Roger Guimera and Luis A. Nunes Amaral, "Functional cartography of
+complex metabolic networks", <cite>Nature</cite> <strong>433</strong> (2005):
+895--900, <a href="http://arxiv.org/abs/q-bio.MN/0502035">q-bio.MN/0502035</a>
+	<li>Adri&aacute;n L&oacute;pez Garc&iacute;a de Lomana, Qasim K. Beg,
+G. de Fabritiis and Jordi Vill&agrave;-Freixa, "Statistical Analysis of Global Connectivity and Activity Distributions in Cellular Networks", <a href="http://arxiv.org/abs/1004.3138">arxiv:1004.3138</a>
+	<li>Douglas A. Lauffenburger, "Cell Signalling Pathways as Control
+Modules: Complexity for Simplicity?," <cite>PNAS</cite> <strong>97</strong>
+(2000): 5031--5033 [Commentary on Yi et al.]
+	<li>Arnon Levy and William Bechtel, "Abstract and the Organization of Mechanisms", <a href="https://doi.org/10.1086/670300"><cite>Philosophy of Science</cite> <strong>80</strong> (2013): 241--261</a>
+	<li>Chris J. Oates and Sach Mukherjee, "Network Inference and Biological Dynamics", <a href="https://doi.org/10.1214/11-AOAS532"><cite>Annals of Applied Statistics</cite> <strong>6</strong> (2012): 1209--1235</a>, <a href="http://arxiv.org/abs/1112.1047">arxiv:1112.1047</a>
+	<li>Thino Rohlf and Stefan Bornholdt, "Morphogenesis by coupled
+regulatory networks", <a href="http://arxiv.org/abs/q-bio.MN/0401024">q-bio.MN/0401024</a>
+	<li>Satoshi Sawai, Peter A. Thomason and Edward C. Cox, "An
+autoregulatory circuit for long-range self-organization
+in <em>Dictyostelium</em> cell populations", <a href="https://doi.org/10.1038/nature03228"><cite>Nature</cite> <strong>433</strong> (2005): 323--326</a>
+	<li>Tau-Mu Yi, Yun Huang, Melvin I. Simon and John Doyle, "Robust
+Perfect Adaptation in Bacterial Chemotaxis through Integral Feedback Control,"
+<a href="https://doi.org/10.1073/pnas.97.9.464"><cite>PNAS</cite> <strong>97</strong> (2000): 4649--4653</a>
+	<li>Ali Zarrinpar, Sang-Hyun Park and Wendell A. Lim, "Optimization of
+Specificity in a Cellular Protein Interaction Network by Negative Selection",
+<a href="https://doi.org/10.1038/nature02178"><cite>Nature</cite> <strong>426</strong> (2003): 676--680</a> [A partial answer to the question of how cells avoid
+cross-talk in their signalling networks.]
+	</ul>
+
+<ul>To read:
+	<li>Rivka Adar, Yaakov Benenson, Gregory Linshiz, Amit Rosner, Naftali
+Tishby and Ehud Shapiro, "Stochastic Computing with Biomolecular Automata", [<a
+href="https://doi.org/10.1073/pnas.0400731101"><cite>PNAS</cite> <strong>101</strong>
+(2004): 9960--9965</a>
+	<li>Himanshu Agrawal, "Extreme self-organization in networks
+constructed from gene expression data," <a
+href="http://arxiv.org/abs/cond-mat/0207409">cond-mat/0207409</a>
+	<li>Baltazar Aguda, Avner Friedman, <a href="https://doi.org/10.1093/acprof:oso/9780198570912.001.0001"><cite>Models of Cellular Regulation</cite></a>
+	<li>Istvan Albert and Reka Albert, "Conserved network motifs allow
+protein-protein interaction prediction", <a
+href="http://arxiv.org/abs/q-bio.MN/0406042">q-bio.MN/0406042</a>
+	<li>Rosalind J. Allen, Patrick B. Warren and Pieter Rein ten Wolde,
+"Sampling Rare Switching Events in Biochemical Networks", <a
+href="https://doi.org/10.1103/PhysRevLett.94.018104"><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 018104</a>, <a
+href="http://arxiv.org/abs/q-bio.MN/0406006">q-bio.MN/0406006</a>
+	<li>Luis A. N. Amaral, Albert Diaz-Guilera, Andre A. Moreira, Ary
+L. Goldberger and Lewis A. Lipsitz, "Emergence of complex dynamics in a simple
+model of signalling networks", <cite>PNAS</cite> <strong>101</strong> (2004): 15551--15555, <a href="http://arxiv.org/abs/q-bio.OT/0411039">q-bio.OT/0411039</a>
+	<li>P. Ao, "Metabolic Network Modelling: Including Stochastic
+Effects", <a href="http://arxiv.org/abs/q-bio.MN/0504003">q-bio.MN/0504003</a>
+	<li>Miguel A. Aon, Sonia Cortassa and Brian O'Rourke, "Percolation and
+criticality in a mitochondrial network", <a
+href="https://doi.org/10.1073/pnas.0307156101"><cite>PNAS</cite> <strong>101</strong> (2004): 4447--4452</a>
+	<li>Eivind Almaas, B. Kovacs, T. Vicsek, Z. N. Oltvai and
+A.-L. Barabasi, "Global organization of metabolic fluxes in the
+bacterium <em>Escherichia coli</em>", <cite>Nature</cite> 427</strong> (2004):
+839--843, <a href="http://arxiv.org/abs/q-bio.MN/0403001">q-bio.MN/0403001</a>
+	<li>Michael Assaf and Baruch Meerson, "Noise enhanced persistence in a biochemical regulatory network with feedback control", <a href="http://arxiv.org/abs/0709.3606">arxiv:0709.3606</a>
+	<li>Jacob Bock Axelsen, Sandeep Krishna, Kim Sneppen, "Cost and Capacity of Signaling in the Escherichia coli Protein Reaction Network", <a href="https://doi.org/10.1088/1742-5468/2008/01/P01018"><cite>Journal of Statistical Mechanics: Theory and Experiment</cite> (2008): P01018</a>, <a href="http://arxiv.org/abs/0711.0455">arxiv:0711.0455</a>
+	<li>Sandro Azaele, Jayanth R. Banavar, Amos Maritan, "Probing Noise in Gene Expression and Protein Production", <a href="http://arxiv.org/abs/0902.0941">arxiv:0902.0941</a>
+	<li>Homayoun Bagheri-Chaichian, Joachim Hermisson, Juozas R. Vaisnys
+and Gunter P. Wagner, "The control of phenotype: connecting enzyme variation
+to physiology," <a
+href="http://arxiv.org/abs/physics/0202026">physics/0202026</a>
+	<li>Karen Ball, Tom Kurtz, Lea Popovic and Greg Rempala, "Asymptotic
+analysis of multiscale approximations to reaction networks", <a
+href="http://arxiv.org/abs/math.PR/0508015">math.PR/0508015</a>
+	<li>Martin Beckerman, <a href="https://doi.org/10.1007/b136493"><cite>Molecular and Cellular Signaling</cite></a>
+	<li>Golan Bel, Brian Munsky, Ilya Nemenman, "Common complex biochemical processes exhibit simple completion time distributions", <a href="http://arxiv.org/abs/0904.1587">arxiv:0904.1587</a>
+	<li>Yaakov Benenson, Binyamin Gil, Uri Ben-Dor, Rivka Adar and Ehud
+Shapiro, "An autonomous molecular computer for logical control of gene
+expression", <a
+href="https://doi.org/10.1038/nature02551"><cite>Nature</cite> <strong>429</strong>
+(2004): 423--429</a>
+	<li>Matthew R. Bennett, Wyming Lee Pang, Natalie A. Ostroff, Bridget
+L. Baumgartner, Sujata Nayak, Lev S. Tsimring and Jeff Hasty, "Metabolic gene
+regulation in a dynamically changing
+environment", <a
+href="https://doi.org/10.1038/nature07211"><cite>Nature</cite> <strong>454</strong>
+(2008): 1119--1122</a>
+	<li>Christoph Best, Ralf Zimmer and Joannis Apostolakis, "Probabilistic
+methods for predicting protein functions in protein-protein interaction
+networks", <a href="http://arxiv.org/abs/q-bio.MN/0503018">q-bio.MN/0503018</a>
+	<li>William Bialek and Sima Setayeshgar
+		<ul>
+		<li>"Physical limits to
+biochemical signaling," <a
+href="http://arxiv.org/abs/physics/0301001">physics/0301001</a> = <a
+href="https://doi.org/10.1073/pnas.0504321102"><cite>PNAS</cite> <strong>102</strong>
+(2005): 10040--10045</a>
+		<li>"Cooperativity, Sensitivity, and Noise in Biochemical Signaling", <a href="https://doi.org/10.1103/PhysRevLett.100.258101"><cite>Physical Review Letters</cite> <strong>100</strong>
+(2008): 258101</a>
+		</ul>
+	<li>Hamid Bolouri, <cite>Computational Modelling Of Gene Regulatory Networks: A Primer</cite>
+	<li>Riccardo Boscolo, Behnam A. Rezaei, Patrick O. Boykin, and Vwani P.
+Roychowdhury, "Functionality Encoded In Topology? Discovering Macroscopic
+Regulatory Modules from Large-Scale Protein-DNA Interaction Networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0501039">q-bio.MN/0501039</a>x
+	<li>Clive G. Bowsher, "Stochastic kinetic models: Dynamic independence,
+modularity and
+graphs", <a href="http://projecteuclid.org/euclid.aos/1278861248"><cite>Annals
+of Statistics</cite>
+<strong>38</strong> (2010): 2242--2281</a>
+	<li>Dennis Bray
+		<ul>
+		<li>"Protein molecules as computational elements in
+living cells", <cite>Nature</cite> <strong>376</strong> (1995): 307--312
+[<a href="http://www.pdn.cam.ac.uk/groups/comp-cell/Papers/Bray95a.pdf">PDF scan</a>]
+
+		<li><a href="https://www.jstor.org/stable/j.ctt1np9f2"><cite>Wetware: A Computer in Every Living Cell</cite></a>
+		</ul>
+	<li>Kevin S. Brown, Colin C. Hill, Guillermo A. Calero, Kelvin H. Lee,
+James P. Sethna and Richard A. Cerione, "The statistical mechanics of complex
+signaling networks: nerve growth factor signaling", <a
+href="http://arxiv.org/abs/q-bio.MN/0406043">q-bio.MN/0406043</a>
+	<li>Nicolas E. Buchler, Ulrich Gerland, and Terence Hwa
+		<ul>
+		<li>"The style of
+genetic computing,"
+<a href="http://arxiv.org/abs/cond-mat/0301312">cond-mat/0301312</a>
+		<li>"Nonlinear Protein Degradation and the Function of Genetic
+Circuits", <a href="http://arxiv.org/abs/q-bio.MN/0401002">q-bio.MN/0401002</a>
+= <a
+href="https://doi.org/10.1073/pnas.0409553102"><cite>PNAS</cite> <strong>102</strong>
+(2005): 9559-9564</a>
+		</ul>
+	<li>Fergal P. Casey, Dan Baird, Qiyu Feng, Ryan N. Gutenkunst, Joshua
+J. Waterfall, Christopher R. Myers, Kevin S. Brown, Richard A. Cerione, James
+P. Sethna, "Optimal experimental design in an EGFR signaling and
+down-regulation
+model", <a href="http://arxiv.org/abs/q-bio.MN/0610024">q-bio.MN/0610024</a>
+	<li>Madalena Chave, Eduardo D. Sontag, Anirvan M. Sengupta, "Shape, size and robustness: feasible regions in the parameter space of biochemical networks", <a href="http://arxiv.org/abs/0710.4269">arxiv:0710.4269</a>
+	<li>William W. Chen, Jeremy L. England and Eugene I. Shakhnovich, "An
+Exact Model of Fluctuations in Gene Expression", <a
+href="http://arxiv.org/abs/q-bio.MN/0402021">q-bio.MN/0402021</a>
+	<li>Olivier Cinquin and Jacques Demongeot, "High-dimensional switches
+and the modeling of cellular differentiation", <a
+href="http://arxiv.org/abs/q-bio.MN/0410017">q-bio.MN/0410017</a>
+	<li>Julio Collado-Vides and Ralf Hofestadt (eds.), <cite>Gene
+Regulation and Metabolism: Postgenomic Computational Approaches</cite>
+	<li>Robert G. Endres and Ned S. Wingreen, "Maximum Likelihood and the
+Single
+Receptor", <a href="https://doi.org/10.1103/PhysRevLett.103.158101"><cite>Physical
+Review Letters</cite>
+<strong>103</strong> (2009): 158101</a>, <a href="http://arxiv.org/abs/0909.4710">arxiv:0909.4710</a>
+	<li>Sean Escola, Michael Eisele,  Kenneth Miller and Liam
+Paninski, "Maximally Reliable Markov Chains Under Energy Constraints",
+<a href="https://doi.org/10.1162/neco.2009.08-08-843"><cite>Neural Computation</cite>
+<strong>21</strong> (2009): 1863--1912</a>
+	<li>James R. Faeder, Michael L. Blinov, Byron Goldstein and William
+S. Hlavacek, "Combinatorial complexity and dynamical restriction of network
+flows in signal transduction", <a
+href="http://arxiv.org/abs/q-bio.MN/0411021">q-bio.MN/0411021</a>
+	<li>Christopher Fall et al., <cite>Computational Cell Biology</cite>
+	<li>Iles Farkas, I. Derenyi, H. Jeong, Z. Neda, Z. N. Oltvai, E.
+Ravasz, A. Schubert, Albert-Laszlo Barabasi and Tamas Vicsek, "Networks in
+life: Scaling properties and eigenvalue spectra,"
+<a href="http://arxiv.org/abs/cond-mat/0303106">cond-mat/0303106</a>
+	<li>Iles J. Farkas, H. Jeong, Tamas Vicsek, Albert-Laszlo Barabasi and
+Z. N. Oltvai, "The topology of the transcription regulatory network in the
+yeast, <em>S. cerevisiae</em>," <a
+href="http://arxiv.org/abs/cond-mat/0205181">cond-mat/0205181</a>
+	<li>Paul Francois and Vincent Hakim
+		<ul>
+		<li>"Design of genetic networks with specified functions by
+evolution <em>in silico</em>", <a
+href="https://doi.org/10.1073/pnas.0304532101"><cite>PNAS</cite>
+<strong>101</strong> (2004): 580--585</a>
+		<li>"A core genetic module : the Mixed Feedback Loop", <a
+href="http://arxiv.org/abs/q-bio.MN/0507044">q-bio.MN/0507044</a>
+		</ul>
+	<li>Ulrich Gerland and Terence Hwa, "On the Selection and Evolution of
+Regulatory DNA Motifs," <a
+href="http://arxiv.org/abs/physics/0112039">physics/0112039</a>
+	<li>Bhaswar Ghosh, Rajesh Karmakar and Indrani Bose, "Noise
+Characteristics of Feed-Forward Loops", <a
+href="http://arxiv.org/abs/q-bio.MN/0411013">q-bio.MN/0411013</a>
+	<li>Alessandro Giuliani, Joseph P. Zbilut, Filippo Conti, Cesare
+Manetti and Alfredo Miccheli, "Invariant features of metabolic networks: a
+data analysis application on scaling properties of biochemical pathways",
+<a href="https://doi.org/10.1016/j.physa.2004.01.053"><cite>Physica
+A</cite> <strong>337</strong> (2004): 157--170</a>
+	<li>Jesus Gomez-Gardenes, Yamir Moreno and Luis M. Floria, "Modeling
+complex gene expression networks: steady, periodic and chaotic states", <a
+href="http://arxiv.org/abs/q-bio.MN/0406040">q-bio.MN/0406040</a>
+	<li>Sidhartha Goyal and Ned S. Wingreen, "Growth-Induced Instability in
+Metabolic Networks", <a
+href="https://doi.org/10.1103/PhysRevLett.98.138105"><cite>Physical Review
+Letters</cite> <strong>98</strong> (2007): 138105</a>
+	<li>Andreas Gr&ouml;nlund, "The difference in directed structure of
+Neural and Transcriptional Regulation Networks", <a
+href="http://arxiv.org/abs/cond-mat/0406268">cond-mat/0406268</a>
+	<li>Jeff Hasty, Farren Isaacs, Milos Dolnik, David McMillen, and
+J. J. Collins, "Designer Gene Networks: Towards Fundamental Cellular
+Control," <a href="http://arxiv.org/abs/physics/0103034">physics/0103034</a>
+	<li>David A. Hodgson and Christopher M. Thomas (eds.), <a href="http://www.cambridge.org/0521813883"><cite>Signals, Switches, Regulons, and Cascades: Control of Bacterial Gene Expression</cite></a>
+	<li>Mike Holcombe and Ray Paton (eds.), <a href="https://doi.org/10.1007/978-1-4615-5345-8"><cite>Information Processing in Cells and Tissues</cite></a>
+	<li>Petter Holme, Mikael Huss, and Hawoong Jeong, "Subnetwork
+hierarchies of biochemical pathways," <a
+href="http://arxiv.org/abs/cond-mat/0206292">cond-mat/0206292</a>
+	<li>Sui Huang, Gabriel Eichler, Yaneer Bar-Yam, and Donald E. Ingber,
+"Cell Fates as High-Dimensional Attractor States of a Complex Gene Regulatory
+Network", <a
+href="https://doi.org/10.1103/PhysRevLett.94.128701"><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 128701</a>
+	<li>V. Ibarra-Junquera, L. A. Torres, H. C. Rosu and J. Collado-Vides,
+"Monitoring the genetic regulation process with a nonlinear software
+sensor", <a href="http://arxiv.org/abs/q-bio.QM/0409036">q-bio.QM/0409036</a>
+	<li>Pablo A. Iglesias and Brian P. Ingalls (eds.), <a href="http://mitpress.mit.edu/978-0-262-01334-5"><cite>Control Theory and Systems Biology</cite></a>
+	<li>Brian P. Ingalls and Herbert M. Sauro, "Sensitivity Analysis of
+Stoichiometric Networks: An Extension of Metabolic Control Analysis to
+Non-equilibrium Trajectories," <a
+href="http://arxiv.org/abs/physics/0206075">physics/0206075</a>
+	<li>Mark Isalan, Caroline Lemerle, Konstantinos Michalodimitrakis,
+Carsten Horn, Pedro Beltrao, Emanuele Raineri, Mireia Garriga-Canut and Luis
+Serrano, "Evolvability and hierarchy in rewired bacterial gene
+networks", <a
+href="https://doi.org/10.1038/nature06847">Nature<.cite> <strong>452</strong>
+(2008): 840--845</a>
+	<li>Rui Jiang, Zhidong Tu, Ting Chen and Fengzhu Sun, "Network motif identification in stochastic networks", <a href="https://doi.org/10.1073/pnas.0507841103"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>103</strong> (2006): 9404--9409</a>
+	<li>David Juan, Florencio Pazos, and Alfonso Valenci, "High-confidence
+prediction of global interactomes based on genome-wide coevolutionary
+networks",
+<a href="https://doi.org/10.1073/pnas.0709671105"><cite>Proceedings of
+the National Academy of Sciences</cite> (USA) <strong>105</strong> (2008):
+934--939</a>
+	<li>Christel Kamp and Kim Christensen, "Spectral analysis of
+protein-protein interactions in Drosophila melanogaster", <a
+href="https://doi.org/10.1103/PhysRevE.71.041911"><cite>PRE</cite> <strong>71</strong>
+(2005): 041911</a>
+	<li>N. Kashtan, S. Itzkovitz, R. Milo and U. Alon, "Network motifs in
+biological networks: Roles and Generalizations", <a
+href="http://arxiv.org/abs/q-bio.MN/0312019">q-bio.MN/0312019</a>
+	<li>Thomas B. Kepler and Timothy C. Elston, "Stochasticity in
+Transcriptional Regulation: Origins, Consequences and Mathematical
+Representations," SFI Working Paper 01-06-033
+	<li>Susan Khor, "Concurrency and Network Disassortativity",
+<a href="https://doi.org/10.1162/artl_a_00001"><cite>Artificial Life</cite> <strong>16</strong> (2010): 225--232</a>
+	<li>Hideki Kobayashi, Mads Kaern, Michihiro Araki, Kristy Chung,
+Timothy S. Gardner, Charles R. Cantor and James J. Collins, "Programmable
+cells: Interfacing natural and engineered gene networks", <a
+href="https://doi.org/10.1073/pnas.0402940101"><cite>PNAS</cite> (2004)</a>
+	<li>Markus Kollmann, Linda Lovdok, Kilian Bartholome, Jens Timmer
+and Victor Sourjik, "Design principles of a bacterial signalling network", <a
+href="https://doi.org/10.1038/nature04228"><cite>Nature</cite> <strong>438</strong>
+(2005): 504--507</a>
+	<li>Edward M. Kosower, <a href="https://www.jstor.org/stable/j.ctt1m3nwpr"><cite>Molecular Mechanisms for Sensory Signals: Recognition and Transformation</cite></a> (1991)
+	<li>Supriya Krishnamurthy, Eric Smith, David Krakauer and Walter
+Fontana, "The stochastic behavior of a molecular switching circuit with
+feedback", <a href="http://arxiv.org/abs/q-bio.MN/0312020">q-bio.MN/0312020</a>
+	<li>T. E. Kuhlman, Z. Zhang, M. H. Saier Jr., T. Hwa, "Quantitative
+Characterization of Combinatorial Transcriptional Control of the Lactose Operon
+of
+E. coli", <cite>Proceedings of the National Academy of Sciences</cite>
+(USA) <strong>104</strong> (2007): 6043--6048, <a href="http://arxiv.org/abs/q-bio.MN/0703056">q-bio.MN/0703056</a>
+	<li>M. Cosentino Lagomarsino, P. Jona, B. Bassetti, and H. Isambert,
+"Hierarchy and feedback in the evolution of the <em>Escherichia coli</em>
+transcription
+network", <a href="https://doi.org/10.1073/pnas.0609023104"><cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>104</strong> (2007):
+5516-5520</a>
+	<li>Yueheng Lan, Peter G. Wolynes, and Garegin A. Papoian, "A
+variational approach to the stochastic aspects of cellular signal
+transduction", <a
+href="http://arxiv.org/abs/q-bio.QM/0607025">q-bio.QM/0607025</a>
+	<li>Kai-Yeung Lau, Surya Ganguli, and Chao Tang, "Function Constrains
+Network Architecture and Dynamics: A Case Study on the Yeast Cell Cycle
+Network", <a href="http://arxiv.org/abs/q-bio.MN/0610025">q-bio.MN/0610025</a>
+	<li>Michael Levine and Robert Tjian, "Transcription regulation and
+animal diversity", <cite>Nature</cite> <strong>424</strong> (2003): 147--151
+	<li>Julian Lewis, "Autoinhibition with Transcriptional Delay: A Simple
+Mechanism for the Zebrafish Somitogenesis Oscillator", <a
+href="https://doi.org/10.1016/S0960-9822(03)00534-7"><cite>Current
+Biology</cite> <strong>13</strong> (2003): 1398--1408</a>
+	<li>Fangting Li, Tao Long, Ying Lu, Qi Ouyang and Chao Tang, "The yeast
+cell-cycle network is robustly designed", <a
+href="https://doi.org/10.1073/pnas.0305937101"><cite>PNAS</cite> <strong>101</strong> (2004): 4781--4786</a>
+	<li>Song Li, Sarah M. Assmann, and Reka Albert, "Predicting essential
+components of signal transduction networks: a dynamic model of guard cell
+abscisic acid signaling", <a
+href="http://arxiv.org/abs/q-bio.MN/0610012">q-bio.MN/0610012</a>
+	<li>Ricardo Lima and Edgardo Ugalde, "Dynamical complexity of discrete
+time regulatory networks", <a
+href="http://arxiv.org/abs/math.DS/0509141">math.DS/0509141</a>
+	<li>Wenzhe Ma, Luhua Lai, Qi Ouyang, and Chao Tang, "Robustness and
+modular design of the Drosophila segment polarity
+network", <a href="http://arxiv.org/abs/q-bio.MN/0610028">q-bio.MN/0610028</a>
+	<li>Ron Maimon, "Computational Theory of Biological Function I: The
+Kinematics of Molecular Trees",
+<a href="http://arxiv.org/abs/q-bio.MN/0503028">q-bio.MN/0503028</a> ["The full
+formalism allows us to investigate the properties of protein interaction
+models, ultimately yielding an estimate of the random-access memory of the
+proteins, a measure of their capacity for computation."]
+	<li>Carsten Marr, Marcel Geertz, Marc-Thorsten Huett, Georgi
+Muskhelishvili, "Two distinct logical types of network control in gene
+expression profiles",
+<a href="http://arxiv.org/abs/0709.3156">arxiv:0709.3156</a>
+	<li>Sergei Maslov and Kim Sneppen, "Specificity and stability in
+topology of protein networks," <a
+href="http://arxiv.org/abs/cond-mat/0205380">cond-mat/0205380</a>
+	<li>Ralf Metzler, "The future is noisy: on the role of spatial
+fluctuations in genetic switching," <a
+href="http://arxiv.org/abs/cond-mat/0107499">cond-mat/0107499</a>
+	<li>Kathryn Miller-Jensen, Kevin A. Janes, Joan S. Brugge and Douglas
+A. Lauffenburger, "Common effector processing mediates cell-specific responses
+to stimuli", <a
+href="https://doi.org/10.1038/nature06001"><cite>Nature</cite> <strong>448</strong>
+(2007): 604--608</a>
+	<li>Tadashi Nakano, Andrew Eckford and Tokuko Haraguchi, <a href="https://doi.org/10.1017/9781108963961"><cite>Molecular Communication</cite></a>
+	<li>T. Ochiai, J. C. Nacher and T. Akutsu, "A Constructive Approach to
+Gene Expression Dynamics", <cite>Physics Letters A</cite> <strong>330</strong>
+(2004): 313--321, <a
+href="http://arxiv.org/abs/q-bio.BM/0406052">q-bio.BM/0406052</a>
+	<li>Hakan &Ouml;ktem, Ronald Pearson and Karen Egiazarian, "An
+adjustable aperiodic model class of genomic interactions using continuous time
+Boolean networks (Boolean delay equations)", <a
+href="https://doi.org/10.1063/1.1608671"><cite>Chaos</cite> <strong>13</strong>
+(2003): 1167--1174</a>
+	<li>Simone Pigolotti, Sandeep Krishna, Mogens H. Jensen, "Symbolic dynamics of biological feedback networks", <cite>Physical Review Letters</cite>
+<strong>102</strong> (2009): 088701, <a href="http://arxiv.org/abs/0806.0276">arxiv:0806.0276</a>
+	<li>Stefan Pinkert, Joerg Schultz, Joerg Reichardt, "Protein-Interaction-Networks: More than mere modules", <a href="http://arxiv.org/abs/0812.2184">arxiv:0812.2184</a>
+	<li>Paolo Provero, "Gene networks from DNA microarray data: centrality
+and lethality," <a
+href="http://arxiv.org/abs/cond-mat/0207345">cond-mat/0207345</a>
+	<li>K. Prank, F. Gabbiani and G. Brabant, "Coding efficiency and
+information rates in transmembrane signaling"
+[<a href="http://glab.bcm.tmc.edu/cgi-bin/gReprints/reprint-view.pl?reprint_id=7">Abstract</a>]
+	<li>Peter M. Pryclak, "Customized Signaling Circuits", <a href="https://doi.org/10.1126/science.1156414"><cite>Science</cite> <strong>319</strong> (2008): 1489--1490</a>
+	<li>Natasa Przulj, Derek G. Corneil and Igor Jurisica, "Modeling
+Interactome: Scale-free or Geometric", <a
+href="http://arxiv.org/abs/q-bio.MN/0404017">q-bio.MN/0404017</a>
+	<li>Hong Qian, "Thermodynamic and Kinetic Analysis of Sensitivity
+Amplification in Biological Signal Transduction," <a
+href="http://arxiv.org/abs/physics/0207049">physics/0207049</a>
+	<li>Jonathan M. Raser and Erin K. O'Shea, "Control of Stochasticity in
+Eukaryotic Gene Expression", <a
+href="https://doi.org/10.1126/science.1098641"><cite>Science</cite> <strong>304</strong>
+(2004): 1811--1814</a>
+	<li>John M. Reiner, <cite>The Organism as an Adaptive Control
+System</cite>
+	<li>David Marin Roma, Ruadhan A. O'Flanagan, Andrei E. Ruckenstein,
+Anirvan M. Sengupta and Ranjan Mukhopadhyay, "Optimal Path to Epigenetic
+Switching", <a
+href="http://arxiv.org/abs/q-bio.MN/0406008">q-bio.MN/0406008</a> = <a
+href="https://doi.org/10.1103/PhysRevE.71.011902"><cite>Physical Review
+E</cite> <strong>71</strong> (2005): 011902</a>
+	<li>Simon Rosenfeld, "Pseudo-Random Fluctuations, Stochastic Cooperativity and Burstiness in Dynamically Unstable High-Dimensional Biochemical Networks",
+<a href="http://arxiv.org/abs/0709.2824">arxiv:0709.2824</a>
+	<li>Siddhartha Roy, Indrani Bose and Subhrangshu Sekhar Mann, "A
+Cooperative Stochastic Model of Gene Expression," <a
+href="http://arxiv.org/abs/cond-mat/0105226">cond-mat/0105226</a>
+	<li>Manoj Pratim Samanta and Shoudan Liang, "Redundancies in
+Large-scale Protein Interaction Networks,"
+<a href="http://arxiv.org/abs/physics/0303027">physics/0303027</a>
+	<li>Mark Ptashne and Alexander Gann, <cite>Genes and Signals</cite>
+	<li>Hong Qian and Timothy C. Reluga, "Nonequilibrium Thermodynamics and
+Nonlinear Kinetics in a Cellular Signaling Switch", <a
+href="https://doi.org/10.1103/PhysRevLett.94.028101"><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 028101</a>
+	<li>Leonor Saiz and Jose M. G. Vilar, "Stochastic dynamics of
+macromolecular-assembly networks", <a
+href="https://doi.org/10%2E1038/msb4100061"><cite>Molecular Systems
+Biology</cite> <strong>2</strong> (2006)</a>
+= <a href="http://arxiv.org/abs/q-bio.MN/0609044">q-bio.MN/0609044</a>
+	<li>Areejit Samal, Olivier C. Martin, "Randomizing genome-scale metabolic networks", <a href="http://arxiv.org/abs/1012.1473">arxiv:1012.1473</a>
+	<li>Roger Sansom <a href="http://mitpress.mit.edu/9780262195812"><cite>
+Ingenious Genes: How Gene Regulation Networks Evolve to Control Ontogeny</cite></a>
+	<li>Masaki Sasai and Peter G. Wolynes, "Stochastic gene expression as
+a many body problem,"
+<a href="http://arxiv.org/abs/cond-mat/0301365">cond-mat/0301365</a>
+	<li>Herbert M Sauro, Brian Ingalls, "MAPK Cascades as Feedback Amplifiers", <a href="http://arxiv.org/abs/0710.5195">arxiv:0710.5195</a>
+	<li>Szabolcs Semsey, Anna M. C. Andersson, Sandeep Krishna, Mogens H
+Jensen, Eric Masse, Kim Sneppen, "Genetic Regulation of Fluxes: Iron
+Homeostasis of Escherichia
+coli", <a href="http://arxiv.org/abs/q-bio.MN/0609042">q-bio.MN/0609042</a>
+	<li>David Sprinzak and Michael B. Elowitz, "Reconstruction of genetic
+circuits", <a
+href="https://doi.org/10.1038/nature04335"><cite>Nature</cite> <strong>438</strong>
+(2005): 443--448</a> ["one can construct and analyse synthetic genetic circuits
+based on their natural counterparts. Such synthetic circuits can be used as
+simple in vivo models to explore the relation between the structure and
+function of a genetic circuit."]
+	<li>Franck Stauffer and Johannes Berg, "Adaptive gene regulatory
+networks", <a href="http://arxiv.org/abs/0902.2918">arxiv:0902.2918</a>
+["Regulatory interactions between genes show a large amount of cross-species variability, even when the underlying functions are conserved ... investigate the ability of regulatory networks to reproduce given expression levels within a simple model of gene regulation ... find an exponentially large space of regulatory networks compatible with a given set of expression level"]
+	<li>Michael P. H. Stumpf, P. J. Ingram, I. Nouvel and Carsten Wiuf,
+"Statistical model selection methods applied to biological
+networks", <cite>Transactions in Computational Systems
+Biology</cite> <strong>forthcoming</strong> (2005) = <a
+href="http://arxiv.org/abs/q-bio.MN/0506013">q-bio.MN/0506013</a>
+	<li>Kai Tan, Tomer Shlomi, Hoda Feizi, Trey Ideker and Roded Sharan,
+"Transcriptional regulation of protein complexes within and across
+species", <a href="https://doi.org/10.1073/pnas.0606914104"><cite>Proceedings
+of the National Academy of Sciences</cite> (USA) <strong>104</strong> (2007):
+1283--1288</a>
+	<li>Sorin Tanase-Nicola, Patrick B. Warren and Pieter Rein ten Wolde,
+"Signal detection and the correlation between extrinsic and intrinsic noise",
+<a href="http://arxiv.org/abs/q-bio.MN/0508027">q-bio.MN/0508027</a> [" The
+noise in the output signal of a biochemical network depends on the noise in the
+input signal (the extrinsic noise) and the noise in the chemical reactions that
+form the biochemical network (the intrinsic noise). We present an analytical
+result for the power spectrum of the output signal that takes into account the
+correlations between the noise in the input signal and the intrinsic noise of
+the network. These correlations arise from the fact that the reactions by which
+biochemical signals are detected necessarily affect the signaling molecules and
+the detection components of the network simultaneously. ... Our analysis of a
+regulatory gene circuit shows that correlations between the extrinsic and
+intrinsic noise can drastically increase the noise in the output signal. Our
+results imply that the incoming signal and the processing device have to be
+analyzed together."]
+	<li>Gasper Tkacik, "From statistical mechanics to information theory: understanding biophysical information-processing systems", <a href="http://arxiv.org/abs/1006.4291">arxiv:1006.4291</a>
+	<li>Gasper Tkacik, Curtis G. Callan Jr. and William Bialek,
+"Information capacity of genetic regulatory
+elements", <a href="http://arxiv.org/abs/0709.4209">arxiv:0709.4209</a>
+= <a href="https://doi.org/10.1103/PhysRevE.78.011910"><cite>Physical Review
+E</cite> <strong>78</strong> (2008): 011910</a>
+	<li>Gasper Tkacik and William Bialek, "Cell biology: Networks,
+regulation,
+pathways", <a href="http://arxiv.org/abs/0712.4385">arxiv:0712.4385</a>
+["Although largely a dispassionate review, we do draw attention to areas where
+there seems to be general consensus on ideas that have not been tested very
+thoroughly and, more optimistically, to areas where we feel promising ideas
+deserve to be more fully explored."]
+	<li>Tina Toni and Michael P. H. Stumpf, "Parameter Inference and
+Model Selection in Signaling Pathway Models", <a href="http://arxiv.org/abs/0905.4468">arxiv:0905.4468</a>
+	<li>Filipe Tostevin, Pieter Rein ten Wolde, "Mutual information between in- and output trajectories of biochemical networks", <cite>Physical Review
+Letters</cite> <strong>102</strong> (2009): 218101, <a href="http://arxiv.org/abs/0901.0280">arxiv:0901.0280</a>
+	<li>Panagiotis A. Tsonis, <a href="https://doi.org/10.1017/CBO9780511606403"><cite>Anatomy of Gene Regulation: A Three-Dimensional Structural Analysis</cite></a>
+	<li>Andre X. C. N. Valente, Michael E. Cusick, Richard M. Fagerstrom,
+David E. Hill and Marc Vidal, "Yeast Protein Interactome Topology Provides
+Framework for Coordinated-Functionality", <a
+href="http://arxiv.org/abs/q-bio.MN/0505006">q-bio.MN/0505006</a>
+	<li>Jeroen S. van Zon and Pieter Rein ten Wolde
+		<ul>
+		<li>"Green's Function
+Brownian Dynamics: A new approach to simulate biochemical networks at the
+particle level and in time and space", <a
+href="http://arxiv.org/abs/q-bio.MN/0404002">q-bio.MN/0404002</a>
+		<li>"simulating biochemical networks at the particle level and
+in time and space: Green's Function Reaction Dynamics", <a
+href="https://doi.org/10.1103/PhysRevLett.94.128103"><cite>Physical Review
+Letters</cite> <strong>94</strong> (2005): 128103</a> [Same paper as the arxiv
+preprint?]
+		</ul>
+	<li>J. M. G. Vilar, C. C. Guet and S. Leibler, "Modeling network
+dynamics: the lac operon, a case study", <a
+href="http://arxiv.org/abs/q-bio.MN/0411036">q-bio.MN/0411036</a>
+= <cite>Journal of Cell Biology</cite> <strong>161</strong> (2003): 471--476
+	<li>Eberhard O. Voit, <cite>Computational Analysis of Biochemical
+Systems: A Practical Guide for Biochemists and Molecular Biologists</cite>
+	<li>Andreas Wagner and Jeremiah Wright, "Compactness and Cycles in
+Signal Transduction and Transcriptional Regulation Networks: A Signature of
+Natural Selection?", <a
+href="https://doi.org/10.1142/S0219525904000251"><cite>Advances in Complex
+Systems</cite> <strong>7</strong> (2004): 419--432</a>
+	<li>Aleksandra M. Walczak, Andrew Mugler, Chris H. Wiggins, "Analytic methods for modeling stochastic regulatory networks", <a href="http://arxiv.org/abs/1005.2648">arxiv:1005.2648</a>
+	<li>Aleksandra M Walczak, Gasper Tkacik, "Information transmission in genetic regulatory networks: a review", <a href="http://arxiv.org/abs/1101.4240">arxiv:1101.4240</a>
+	<li>Patrick B. Warren and Janette L. Jones, "Duality, Thermodynamics,
+and the Linear Programming Problem in Constraint-Based Models of
+Metabolism", <a
+href="https://doi.org/10.1103/PhysRevLett.99.108101"><cite>Physical Review
+Letters</cite> <strong>99</strong> (2007): 108101</a>
+	<li>Patrick B. Warren and Pieter Rein ten Wolde, "Enhancement of the
+Stability of Genetic Switches by Overlapping Upstream Regulatory Domains",
+<a href=" http://link.aps.org/abstract/PRL/v92/e128101"><cite>Physical Review
+Letters</cite> <strong>92</strong> (2004): 128101</a>
+	<li>Steven D. Webb and Markus R. Own, "Oscillations and patterns in
+spatially discrete models for developmental intercellular signalling",
+<a href="https://doi.org/doi:10.1007/s00285-003-0247-1"><cite>Mathematical
+Biology</cite> <strong>48</strong> (2004): 444--476</a>
+	<li>Yu Shi
+		<ul>
+		<li>"Clustering and Signalling of Cell Receptors," <a
+href="http://arxiv.org/abs/physics/0007050">physics/0007050</a>
+		<li>"Effects of thermal fluctuation and receptor-receptor
+interaction in bacterial chemotactic signalling and adaptation," <a
+href="http://arxiv.org/abs/physics/0103033">physics/0103033</a>
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/signal-transduction.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/signal-transduction.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

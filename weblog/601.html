@@ -1,0 +1,526 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Bayes < Darwin-Wallace</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">January 30, 2009</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/600.html">&laquo; Deep Thought (On the Ethical Relevance of Economic Analysis)</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/algae-2009-01.html">Books to Read While the Algae Grow in Your Fur &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Bayes < Darwin-Wallace</h3>
+
+<P>
+
+
+
+<table align="right" valign="top" border=1>
+<tr><td><a href="http://commons.wikimedia.org/wiki/File:Charles_Darwin.jpg"><img src="http://upload.wikimedia.org/wikipedia/commons/5/59/Charles_Darwin.jpg" height=225></a>
+<a href="http://en.wikipedia.org/wiki/File:Alfred_Russel_Wallace_1862_-_Project_Gutenberg_eText_15997.png"><img src="http://upload.wikimedia.org/wikipedia/commons/b/b2/Alfred_Russel_Wallace_1862_-_Project_Gutenberg_eText_15997.png" height=225></a></td></tr>
+<tr><td align="center"><font size=+1>ALL YOUR BAYES ARE BELONG TO US</font></td></tr>
+<tr><td align="center"><a href="http://www.lecun.org/gallery/libpro/20011121-allyourbayes/index.html">we share with him</a></td></tr>
+</table>
+
+<blockquote><span class="blognote"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em>
+jargony, self-promotional ramblings about a new paper on the frequentist
+properties of non-parametric Bayesian procedures, which is exactly as
+statistics-geeky as it sounds.  Plus a weird analogy to mathematical models of
+evolution.  Even if this sounds vaguely interesting, you could always check
+back later and see if peer review exposed it as a tissue of
+fallacies.  [It didn't.]</blockquote>
+
+<P>Here's the new preprint:
+
+<dl>
+<dt>CRS, "Dynamics of Bayesian Updating with Dependent Data and Misspecified Models", <a href="http://arxiv.org/abs/0901.1342">arxiv:0901.1342</a> [now also <a href="http://dx.doi.org/10.1214/09-EJS485"><cite>Electronic Journal of
+Statistics</cite> <strong>3</strong> (2009): 1039--1074</a>]</dt>
+<dd><em>Abstract</em>: Recent work on the convergence of posterior
+distributions under Bayesian updating has established conditions under which
+the posterior will concentrate on the truth, if the latter has a perfect
+representation within the support of the prior, and under various dynamical
+assumptions, such as the data being independent and identically distributed or
+Markovian. Here I establish sufficient conditions for the convergence of the
+posterior distribution in non-parametric problems even when <em>all</em> of the
+hypotheses are wrong, and the data-generating process has a complicated
+dependence structure. The main dynamical assumption is the generalized
+asymptotic equipartition (or "Shannon-McMillan-Breiman") property of
+information theory. I derive a kind of large deviations principle for the
+posterior measure, and discuss the advantages of predicting using a combination
+of models known to be wrong. An appendix sketches connections between the
+present results and the "replicator dynamics" of evolutionary theory.</dd>
+</dl>
+
+
+<P>There are people out there who see Bayes's Rule as the key to all
+methodologies, something essential to rationality.  I find this view
+<a href="http://bactra.org//reviews/error/">thoroughly misguided</a> and
+not even a
+<a href="http://bactra.org/weblog/569.html">regulative ideal</a>.  But I've
+written about that at great length elsewhere and won't repeat myself here.
+
+<P>While there are certainly plenty of statisticians who embrace the Bayesian
+way in all
+its <a
+href="http://www.powells.com/partner/27627/biblio/9780486623498">Savagery</a>
+(some of them will be on my tenure committee), I think it's fair to say that
+most of the time, Bayesian methods are <em>not</em> used in contemporary
+statistics and machine learning to impose coherence on statisticians', or
+computers', personal beliefs.  When people
+like <a href="http://www.stat.columbia.edu/~gelman/blog/">Andy Gelman</a>,
+Aleks Jakulin
+&amp;c. estimate <a
+href="http://www.stat.columbia.edu/~gelman/research/published/priors11.pdf">logistic
+regressions with a particular default prior</a>, what they are doing is
+really <em>regularization</em>, which is something that a frequentist like me
+can understand.
+
+<P>Actually, Bayesian inference is a regularization-by-smoothing technique,
+only in the space of probability distributions instead of the sample space.  In
+ordinary least-squares regression, one asks "what straight line comes closest
+(in the Euclidean sense) to all the data points?"  In subtler methods, one has
+a whole menagerie of possible curves, and asks which <em>superposition</em> of
+curves comes closest to the data points.  To avoid over-fitting, one needs to
+keep the weight given to very wiggly basis curves under control, e.g., by
+simply ignoring possible terms which are not sufficiently smooth.  (Through the
+magic
+of <a
+href="http://dbpubs.stanford.edu:8091/~klein/lagrange-multipliers.pdf">Lagrange
+multipliers</a>, this is equivalent to penalizing wiggliness.)  As one gets
+more and more data, finer and finer features of the regression curve can be
+reliably discerned, so the amount of imposed smoothing should be relaxed.  For
+estimating regression curves, this is
+all <a
+href="http://www.powells.com/partner/27627/biblio/0387251456">thoroughly</a> <a
+href="http://www.powells.com/partner/27627/biblio/0691121613">understood</a>
+and <a href="http://www.jstatsoft.org/v27/i05">even automated</a> (making the
+persistence of linear regression a mystery; but another time).
+
+<P>All of this carries over to estimating entire distributions rather than just
+curves.  In the space of probability distributions, the entire sample is a
+single point,
+the <a href="http://en.wikipedia.org/wiki/Empirical_measure">empirical
+distribution</a>.  (I'm ignoring some subtleties about time series here.)  The
+family of models we're willing to consider forms a manifold (or set of
+manifolds; more details) in the space of probability measures.  In this space,
+the right way to measure distance isn't the Euclidean metric, but rather the
+<a href="http://en.wikipedia.org/wiki/Relative_entropy">relative entropy,
+a.k.a. the Kullback-Leibler divergence</a>, which generates
+the <a href="http://bactra.org//notebooks/info-geo.html">information
+geometry</a>.  The maximum likelihood estimate is simply the geometric
+projection of the empirical distribution on to the manifold of models.  In
+other words, the most likely predictive distribution comes from
+this <em>single</em> point on the manifold.  (There
+are <a href="http://dx.doi.org/10.1093/biomet/92.3.529">cleverer ways to get
+frequentist predictive distributions</a>, though.)  The Bayesian posterior
+predictive distribution gives some weight to <em>all</em> points on the
+manifold; this is the smoothing.  The weights are proportional to the prior,
+and also decline exponentially with the product of sample size and relative
+entropy.  The effect of the prior is to blunt the impact of what we actually
+see, keeping us from simply trying to match it &mdash; exactly like the effect of
+smoothing.  The amount of smoothing done by the prior declines as the sample
+size grows.
+
+<P>Why smooth or regularize in the first place?
+As <a href="http://www.stat.cmu.edu/~cshalizi/350">every school-child
+knows</a>, the answer lies in the bias-variance trade-off.  (Pedantically,
+bias-variance is for mean-squared error, but other loss functions have similar
+decompositions.)  Regularized estimates are less responsive to differences
+between data sets, which means that they have less variance.  No matter what
+the data look like, the regularized estimates all have the same shape, so to
+speak.  But unless reality <em>also</em> has that shape, this creates a
+systematic error, i.e., bias.  So the more aggressively we smooth, the more we
+decrease variance, but the more we increase bias.  If some degree of smoothing
+removes more variance than it adds bias, we come out ahead.  Of course, the
+variance should fall automatically as we get more data, but the bias depends on
+the strength of smoothing, so the latter should shrink as the sample grows.
+The important thing in analyzing this type of estimation or prediction scheme
+is to check whether they relax their regularization at the right rate, so that
+they don't get killed by either bias or variance, but rather consistently
+converge on the truth, or at least the best approximation to the truth among
+the available models.
+
+<P>All of this applies to Bayesian learning.  Like any other regularization
+scheme, it is a way of deliberately introducing bias into our inferences, not
+so much on <a href="http://www.bartleby.com/24/3/6.html">Burkean</a>/Quinean
+grounds that <em>our</em> prejudices providentially point to the truth, but
+simply to reduce variance, the extent to which our inferences are at the mercy
+of <a href="http://www.youtube.com/watch?v=v4cNSC8x0Og">Fortune</a> (in her
+role as the goddess of sampling fluctuations).  The question about it then
+becomes whether it gets the trade-off right, and manages to converge despite
+its bias.  In other
+words, <a href="http://bactra.org/notebooks/bayesian-consistency.html">when
+does Bayesian inference possess frequentist consistency</a>?
+
+<P>A surprisingly large number of people have been satisfied with a result
+given by the great probabilist J. L. Doob, which essentially says that under
+some reasonable-looking conditions, the Bayesian learner's
+<em>prior</em> probability of being inconsistent is zero.  (More exactly, the
+posterior probability of any set of models containing the truth goes to 1,
+except on a set of sample paths whose prior probability is zero.)  Even taken
+at face value, this just says that each Bayesian is convinced a priori that
+they'll converge on the truth, not that they actually <em>are</em> almost sure
+to find the truth.
+
+<P>Examining the reasonable-looking conditions of Doob's result, it turns out
+that they entail the existence of a consistent <em>non-Bayesian</em> estimator.
+(Doob's original assumptions can actually be weakened to just the existence of
+such an estimator;
+see <a
+href="http://www.stat.cmu.edu/~mark/">Schervish</a>'s <cite><a
+href="http://www.powells.com/partner/27627/biblio/9780387945460">Theory of
+Statistics</a></cite>, ch. 7.)  It is a curious fact that <em>every</em> proof
+of the consistency of Bayesian learning I know of requires the existence of a
+consistent non-Bayesian estimator. (Though it need not be the maximum
+likelihood estimator.)  There don't seem to be any situations where Bayesian
+updating is the <em>only</em> convergent route to the truth.
+
+<P>It turns out that Bayesian inference is <em>not</em> consistent in general.
+The late <a href="http://www.stat.berkeley.edu/~freedman/">David Freedman</a>
+and the very-much-alive <a href="http://bactra.org/weblog/000075.html">Persi Diaconis</a>
+<a href="http://projecteuclid.org/euclid.aos/1176349830">showed</a> that if you
+choose a prior distribution which is badly adapted to the actual
+data-generating process, your posterior distribution will happily converge on
+the <em>wrong</em> model, even though the rest of the set-up is very tame
+&mdash; independent and identically distributed data in a boringly well-behaved
+sample space, etc.
+
+<P>Still, there are many situations where Bayesian learning does seem to work
+reasonably effectively, which in light of the Freedman-Diaconis results needs
+explaining, ideally in a way which gives some guidance as to when we can expect
+it to work.  This is the origin of the micro-field
+of <a href="http://bactra.org/notebooks/bayesian-consistency.html">Bayesian
+consistency or Bayesian nonparametrics</a>, and it's here that I find I've
+written a paper, rather to my surprise.
+
+<P>I never intended to work on this.  In the spring of 2003, I was going to the
+statistics seminar in Ann Arbor, and one week the speaker happened to
+be <a href="http://www.cse.ucsd.edu/~yfreund/">Yoav Freund</a>, talking
+about <a
+href="http://projecteuclid.org/DPubS?service=UI&version=1.0&verb=Display&handle=euclid.aos/1091626184">this
+paper</a> (I think) on model averaging for classifiers.  I got hung up
+on <em>why</em> the weights of different models went down exponentially with
+the number of errors they'd made.  It occurred to me that this was what would
+happen in a very
+large <a href="http://bactra.org/notebooks/evol-comp.html">genetic
+algorithm</a>, if a solution's fitness was inversely proportional to the number
+of errors it made, and there was no mutation or cross-over.  The model-averaged
+prediction would just be voting over the population.  This made me feel better
+about why model averaging was working, because using a genetic algorithm to
+evolve classifier rules was something I was
+already <a href="http://www.santafe.edu/~evca/">pretty familiar with</a>.
+
+<P>The next day it struck me that this story would work just as well for
+Bayesian model averaging, with weights depending on the likelihood rather than
+the number of errors.  In fact, I realized, Bayes's rule just <em>is</em> the
+discrete-time <a
+href="http://en.wikipedia.org/wiki/Replicator_dynamics">replicator
+equation</a>, with different hypotheses being so many different replicators,
+and the fitness function being the conditional likelihood.
+
+<P>As you know, Bob, the replicator dynamic is a mathematical representation of
+the basic idea of natural selection.  There are different kinds of things, the
+kinds being called "replicators", because things of one kind cause more things
+of that same kind to come into being.  The average number of descendants per
+individual is the replicator's fitness; this can depend not only on the
+properties of the replicator and on time and chance, but also on the
+distribution of replicators in the population; in that case the fitness is
+"frequency dependent".  In its basic form, fitness-proportional selection is
+the only evolutionary mechanism: no sampling, no mutation, no cross-over, and
+of course no sex.  The result is that replicators with above-average fitness
+increase their share of the population, while replicators with below-average
+fitness dwindle.
+
+<P>This is a pretty natural way of modeling half of the
+mechanism <a href="http://onlinebooks.library.upenn.edu/webbin/gutbook/lookup?num=1228">Darwin</a>
+and <a href="http://www.zoo.uib.no/classics/varieties.html">Wallace</a>
+realized was behind evolution, the "selective retention" part &mdash; what it
+leaves out is "blind variation".  Even with this omission, the replicator
+equation is a surprisingly interesting kind of dynamical system, especially
+when fitness is frequency-dependent, which opens up deep connections to
+evolutionary game theory.  (<a href="http://www.powells.com/partner/27627/biblio/9780521625708">ObBook</a>.)  Interestingly, however, Bayes is a very
+limited special case of the replicator equation, since fitness is
+frequency <em>in</em>dependent.
+
+<P>"Selective retention" is also the idea that lies
+behind <a
+href="http://www.cs.ualberta.ca/~sutton/book/the-book.html">reinforcement
+learning</a>
+and <a
+href="http://www.indiana.edu/~intell/ethorndike.shtml">Thorndike's</a> <a
+href="http://psychclassics.yorku.ca/Thorndike/Animal/chap5.htm">law of
+effect</a>.  Crudely, these are all variations on the theme of "do more of what
+worked, and less of what didn't".  Less crudely, there are at least
+<a href="http://dx.doi.org/10.1006/jeth.1997.2319">three</a> <a
+href="http://dx.doi.org/10.1142/S0219525902000535">independent</a> <a
+href="http://arxiv.org/abs/nlin.AO/0204057">discoveries</a> of how reinforcement
+learning, itself, leads to the replicator equation in the appropriate limit.
+So Bayesian updating isn't just a special case of evolutionary optimization;
+it's also something like habit formation.
+
+<P>Initially, I wrote this all up in the spring of 2003 and then set it aside,
+because, after making the formal connections, I didn't see what it
+was <em>good</em> for.  Then, that summer, I went to
+the <a href="http://bactra.org/weblog/000071.html">first "Science et Gastronomie"</a> <a href="http://bactra.org/weblog/000074.html">workshop</a>, talked
+about this idea, and realized, from the conversations, that I
+actually <em>could</em> do something with it.  The fitness function was going
+to end up being the relative entropy rate, and this would control where the
+posterior distribution concentrated in the long run.  This would let me say
+something about the convergence of Bayesian learning with non-independent and
+even non-Markovian data, but also about what happens when the true distribution
+is not "in the support of the prior", i.e., when all the models
+really <em>are</em> wrong.
+
+<P>So I spent a lot of time in Lyon sweating over the asymptotic behavior of
+the integrated likelihood and so forth (literally, given the great heat-wave).
+By the end of the summer, I had versions of what are now Theorems 2, 3 and 4 in
+the paper.  These say, respectively, that the posterior density goes to zero
+everywhere where fitness isn't maximized, and the rate is the fitness
+difference; that eventually the posterior distribution concentrates on the
+global peaks of the fitness landscape; and that the posterior distribution in a
+subset of model space not including those peaks is driven by the highest
+fitness in the subset.  All of this was pretty nice and I was fairly pleased
+with myself.
+
+<P>Then I saw that if my results were correct, Bayesian updating
+should <em>always</em> be consistent.  So I put the thing aside for a while....
+
+<P>Eventually I figured out what I was doing wrong; I was presuming that all
+the points in model-space were equally well-behaved.  I was explicitly assuming
+that the (log) likelihood would eventually converge to the relative entropy
+for <em>each</em> hypothesis.  This is on the one hand mathematically harmless
+(it's <a href="http://projecteuclid.org/euclid.aop/1176991794">asymptotic
+equipartition</a>), and on the other hand statistically I can't see how any
+likelihood-based method can hope to converge unless performance over a
+sufficiently long past is indicative of future results.  (This is why such
+methods do not solve the problem of induction.)  But I was further assuming,
+implicitly, that there was no way for the likelihood of a hypothesis with very
+high relative entropy to also converge very slowly. That is, I was assuming the
+Bayesian learner could not acquire bad habits.  But of course it can; the bad
+habits just need to seem like good ideas <em>at first</em>.
+In <a href="http://nielsenhayden.com/makinglight/archives/005157.html">human
+terms</a>:
+<blockquote>
+No one ever forgets how to do something that's worked for them in the past. Just replacing it with another behavior can be hard enough, and the old behavior is still going to be lurking there underneath it. Thieves keep stealing. Liars keep lying. Drunks never forget about chemically modifying their nervous systems.
+</blockquote>
+Similarly, the Bayesian learner never forgets about the model which matches the
+data <em>perfectly</em> &mdash; until it turns out that the model had just
+memorized the first 13,127 observations, and then repeats them forever.
+When <em>that</em> model crashes, however, there is always <em>another</em> one
+which memorized the first 26,254 observations...
+
+<P>What's needed is some restrictions on the prior distribution which keep it
+from putting too much weight on these bad hypotheses, though actually in
+non-parametric problems one doesn't want to give them strictly zero weight,
+because, hey, maybe a particular sequence of 13,127 observations really will
+repeat forever.  (Metaphorically: a <em>little</em> lying, stealing and
+drinking is part of a complete life.)  We are back to regularization, which has
+the duty of promoting virtue and suppressing vice.
+
+<P>The most common ways of doing this divide the space of models into distinct
+classes, and then
+use <a href="http://bactra.org/notebooks/learning-theory.html">statistical
+learning theory</a>
+or <a href="algae-2008-07.html#pollard">empirical
+process theory</a> to gauge the risk of over-fitting within these constrained
+subspace.  Typical arguments involve things like showing that every hypothesis
+in the constrained set is close to one of a finite number of hypotheses which
+"cover" or "bracket" the space, which gives <em>uniform</em> convergence.  Then
+one relaxes the constraint as more data arrives, according to some
+deterministic schedule
+(<a href="http://projecteuclid.org/euclid.aos/1176345782">"the method of
+sieves"</a>) or to optimize the trade-off between actual performance and a
+bound on over-fitting
+(<a href="http://bactra.org/reviews/vapnik-nature/">"structural risk
+minimization"</a>), etc.
+
+<P>Existing proofs of Bayesian consistency in non-parametric problems basically
+work similarly.  To simplify just a bit, the trick has two parts.  The first is
+to find constraints on the hypotheses which are strong enough to ensure uniform
+convergence, but can be relaxed to include everything; this is what you'd do
+anyway if you wanted a consistent non-parametric procedure.  (Some people don't
+explicitly posit constraint sets, but do other things with much the same
+effect.)  The second is to construct a prior whose bias towards the
+most-constrained sets is strong enough to keep the wild, high-capacity parts of
+the hypothesis space from dominating the posterior distribution, but
+isn't <em>so</em> biased that the constraint can't be overcome with enough
+data.
+
+<P>This is what I ended up having to do.  (There was a gap of several years
+between seeing that <em>some</em> constraint was needed, and
+seeing <em>what</em> constraint would work.  I am, in fact, a sloth.)  My
+constraint was, roughly, "the log likelihood converges at least <em>this</em>
+fast".  Unfortunately, I wasn't able to express it in relatively nice terms,
+like covering numbers, though I suspect someone cleverer could replace it with
+something along those lines.  (It's about one-sided deviations of time-averages
+from their limiting values, so it <em>feels</em> empirical-process-y.)  Anyone
+who actually cares will actually be better served by reading the paper than by
+my trying to re-express it verbally.
+
+<P>I didn't figure out the right constraint to impose, and the right way to
+relax it, until the summer of 2008.  (This was what was on my mind when I read
+<a href="http://bactra.org/weblog/581.html">Chris Anderson's ode to
+overfitting</a>.)  Once I did, everything else was pretty direct, especially
+since it turned out I could salvage most (but definitely not all) of what I'd
+done in Lyon.  One of the bigger efforts in actually writing the paper was
+uniformly eliminating talk of replicators and fitness, except for a small
+appendix, in favor of more statistical jargon.  (I hope I succeeded.)  Adding
+an example, namely trying to use Markov chains to predict
+a <a
+href="http://www.scholarpedia.org/article/Symbolic_dynamics#Shifts_of_finite_type_and_sofic_shifts">sofic
+system</a>, took about a day.  This is an amusing case, because the posterior
+distribution <em>never</em> converges &mdash; you can always do strictly better
+by moving to Markov chains of higher order.  Nonetheless, the (Hellinger)
+distance between the posterior predictive distribution and the actual
+predictive distribution goes to zero.
+
+<P>Having submitted this, I'm going to put it aside again until I hear from the
+referees, because there's a lot of other work which needs finishing.  (When I
+do hear from the referees, I anticipate a certain amount of gnashing of teeth.)
+But in the meanwhile, I'll use this space to jot down some ideas.
+<ul>
+<li> How can my Assumption 6 be replaced by a more sane-looking condition on,
+say, the capacity of the log-likelihood functions?
+<li> Reinforcement learning converges to the <em>continuous-time</em>
+replicator dynamics &mdash; imagine that the learner makes more and more trials
+per unit time, but dials down its learning rate per trial.  For Bayesian
+learning, this would be something like make more and more observations per unit
+time, but with a proportionately shrinking amount of (Fisher) information per
+observation.  What's a natural example of this situation, and does it work?
+<li> Can we say anything more about the paths followed by the Bayesian learner
+by using
+the <a href="http://www.numdam.org/item?id=SPS_1999__33__1_0">averaging
+techniques developed for stochastic approximation</a>?
+<li> What can be said intelligently about the next-to-leading-order terms in
+the posterior weights?  That is, my results cover the part of the weights which
+goes to zero like <em>e</em><sup>-<em>an</em></sup> for some
+deterministic <em>a</em>, but presumably there are, e.g., correction factors
+that go like <em>e</em><sup>-<em>Bn</em><sup>1/2</sup></sup> for
+random <em>B</em>.  (In fact, I know there are, from <a href="606.html">one of
+the examples I left on the cutting-room floor</a>.)  These can't involve the
+relative entropy rate (can they?), so what do they depend on?
+<li> Hand-wavingly, what Bayes's rule is doing is like Fisher's fundamental
+theorem of natural selection &mdash; the population-average fitness increases,
+at the expense of the diversity of the population.  Presumably this is related
+to <a href="http://octavia.zoology.washington.edu/">Carl Bergstrom</a>
+and <a href="http://www.santafe.edu/~dirk/">Michael Lachmann</a>'s work on
+the <a href="http://bactra.org/weblog/383.html">fitness value of
+information</a> (which I first heard about in Lyon); someone should make this
+precise.
+<li>Related to the last, a point I touched on at the end of the paper is that
+the accuracy of the <em>population-averaged prediction</em> depends equally on
+the average accuracy <em>and</em> the diversity.  (This is <a href="http://bactra.org/bulletin/logic-of-diversity.html">pure</a> <a href="http://www.powells.com/partner/27627/biblio/9780691138541">Scott</a>
+<a href="http://www.cscs.umich.edu/~spage/">Page</a>, and makes me feel less
+guilty about the time I spent on this stuff while funded by his grants.)  There
+is, in general, no reason that the gains from selection must exceed the loss of
+diversity, and I have examples (<a href="606.html">cut from the paper</a>)
+where they don't, when Bayesian updating is overly-selective.  When, in
+general, does this happen?  How could it be detected?
+<li> Bayesian updating <em>really is</em> just a special case of evolutionary
+search.  What can we do with the more general case?  What sort of model
+averaging procedures can we get by adding random variation (mutation, sex,
+etc.)?  Ones which could come up with new models?  Ones which avoid
+over-concentration and loss of diversity?  What would a frequency-dependent
+fitness function mean, statistically?  &mdash; At the suggestion of a (noble!)
+Savage Bayesian of my acquaintance, I tried to work out what decision problem
+is being solved by the population in
+the <a href="http://en.wikipedia.org/wiki/Chicken_(game)#Hawk-Dove">Hawk-Dove
+game</a>, only to conclude that the population is not solving any decision
+problem.  But I could be wrong, or Hawk-Dove could be anomalous.
+</ul>
+
+<p><em>Manual Trackback</em>: <a href="http://www.3quarksdaily.com/3quarksdaily/2009/02/bayesian-updating-and-evolutionary-search-on-bayes-darwin-and-wallace.html">3 Quarks Daily</a>;
+<a href="http://dynamicecology.wordpress.com/2013/02/01/friday-links-7/">Dynamic Ecology</a>
+
+<P><span class="blognotes">Thanks to Nicolas Della Penna, Shiva Kaul and Chris Wiggins
+for typo-spotting.</span>
+
+<P><span class="blognotes">
+<A href="http://bactra.org/weblog/cat_bayes.html">Bayes, anti-Bayes</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_selfcentered.html">Self-Centered</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at January 30, 2009 22:47 | <a href="http://bactra.org/weblog/601.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

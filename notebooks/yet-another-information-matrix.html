@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Yet Another Information Matrix</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Yet Another Information Matrix</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 11:58</i>
+<br><i><a href="faq.html#5.4">First version</a>: 12 February 2024</i>
+
+<hr>
+
+<P>
+
+
+
+<P>Suppose I have a <a href="stochastic-processes.html">stochastic process</a>,
+\( \{X_t\} \) whose measure is (let's be imaginative) \( \mu \).  Suppose
+further that I consider various models of this process, with measures \(
+p_{\theta} \), where \( \theta \in \Theta \), some nice index set.  I am
+interested in the
+<a href="information-theory.html">relative entropy rate</a>, which is defined
+as
+
+\[
+d(\theta,\mu) \equiv \lim_{n\rightarrow\infty}{\mathbf{E}_{\mu}\left[\log{\frac{p_{\theta}(X_n|X^{n-1}_1)}{\mu(X_n|X^{n-1}_1)}}\right]}
+\]
+
+I can assume this exists; what I'm interested in, for my purposes, the
+relative entropy rate's matrix of second partial derivatives, with respect to
+\( \theta \):
+
+\[
+\frac{\partial^2}{\partial \theta_i \partial \theta_j} d(\theta,\mu) = \frac{\partial^2}{\partial \theta_i \partial \theta_j}\lim_{n\rightarrow\infty}{\mathbf{E}_{\mu}\left[\log{p_{\theta}(X_n|X^{n-1}_{1})}\right]}
+\]
+
+<P>If the expectation was taken with respect to \( p_{\theta} \), and not \(
+\mu \), then this would just be the Fisher information matrix, or rather the
+asymptotic increment to the Fisher information matrix with each new
+observation, which I've heard called the "Fisher information rate".  (Well, I'd
+also have to be willing to move the differentiation within the limit and the
+expectation; I could assume that things are regular enough for that to work.)
+But, as you can see, it is not the Fisher information rate, because I'm
+evaluating the likelihood with respect to one one measure, but taking
+expectations with respect to another.  So, what's this called?  I can't have
+invented it!  --- Halbert
+White's <cite><a href="../reviews/white-on-specification/">Estimation,
+Inference and Specification Analysis</a></cite>, while it fills me with
+interesting ideas on mis-specified models, is not illuminating on this matter.
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/yet-another-information-matrix.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/yet-another-information-matrix.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

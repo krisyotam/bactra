@@ -1,0 +1,215 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Directed Information and Transfer Entropy</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Directed Information and Transfer Entropy</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:47</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+meta_create_date: 13 August 2021
+
+<P>These are closely related concepts, so much so that they're easily run
+together.  (One reason I wrote this notebook was to force myself to straighten
+out the definitions in my head.)
+
+<P>Start with two random sequences
+\( X_t \) and \( Y_t \).  The <strong>directed information</strong> from
+\( X_{1:n} \) to \( Y_{1:n} \) is the sum, over time, of how much information
+\( X_{1:t} \) gives about \( Y_t \) conditional on the history \( Y_{1:t-1} \),
+\[
+\begin{eqnarray}
+I[X_{1:n} \rightarrow Y_{1:n}] & = & \sum_{t=1}^{n}{I[X_{1:t}; Y_{t}|Y_{1:t-1}]}\\
+& = & \sum_{t=1}^{n}{H[Y_{t}|Y_{1:t-1}] - H[Y_{t}|X_{1:t}, Y_{1:t-1}]}
+\end{eqnarray}
+\]
+writing \( I[] \) for (conditional) mutual information mutual information,
+and \( H[] \) for (conditional) entropy as usual.
+
+<P>This definition comes from Massey (1990), eq. 7, and he's usually given
+credit for it.  This is right, so far as I can tell, but in the text of his
+paper he calls it a "slight modification of [a definition] introduce by Marko
+... seventeen years ago".  Having tracked down Marko (1973) in the course of
+writing this notebook, it appears that what Massey had in mind is Marko's
+"directed transinformation", eq. 9 (and the parallel eq. 12 for the
+"transinformation" in the other direction).  In the present notation this
+would read
+
+\[
+\lim_{t\rightarrow\infty}{H[Y_{t}|Y_{1:t-1}] - H[Y_{t}|Y_{1:t-1}, X_{1:t-1}]} = \lim_{t\rightarrow\infty}{I[Y_{t};X_{1:t-1}|Y_{1:t-1}]}
+\]
+
+This is <em>almost</em> the same as the summands in Massey's definition, but
+Marko was taking the limit as \( n\rightarrow\infty \), and looking at the
+information in about \( Y_t \) in <em>strictly</em> earlier random variables,
+whereas Massey considers also the extra information \( X_t \) gives about \(
+Y_t \) (in the context of all the earlier \( X \)s and \( Y \)s).
+
+
+<P>By contrast, the <strong>transfer entropy</strong> (after Schreiber [2000], eq. 4) with lag \( l \) is
+
+\[
+T(X \rightarrow Y) = H[Y_{t}|Y_{t-l:t-1}] - H[Y_{t}|X_{t-l:t-1}, X_{t-l:t-1}] = I(Y_t; X_{t-l:t-1}| Y_{t-l:t-1})
+\]
+
+The biggest difference between this expression and directed information is that
+directed information is a sum of transfer-entropy-like terms over time.  The
+summands are non-negative, so the directed information grows with \( n \), even
+for a stationary process.  On the other hand, the definition of transfer
+entropy has a finite order or lag \( l \) built in; if we hold that fixed it'll
+be constant for a stationary process, but the summands in directed information
+correspond to letting the lag grow over time.  There is a final subtle
+difference, which is whether we're looking at conditional information on \( Y_t
+\) in \( X_{1:t-1} \) (transfer entropy) or in \( X_{1:t} \) (directed
+information).  In this respect, though, the transfer entropy looks much more
+like Marko's directed transinformation.  In fact, if the process is a Markov
+chain of order \( \leq l \), then Marko's directed transinformation will
+coincide with Schreiber's lag-\( l \) transfer entropy.
+
+<P>(Before moving on, I cannot help protesting that the "transfer entropy" is not an entropy but an information.)
+
+<P>These concepts, or something in their neighborhood, are basically what
+Granger <em>should</em> have meant when he defined what's come to be called
+"Granger causality"; defining that in terms of linear predictors confused the
+idea with what you could practically calculate in the 1960s.  (Of course
+Granger was a much better statistician than I will ever be.)  My impulse is to
+not find any of these notions especially compelling formalizations
+of <em>causality</em>, because they seem to ignore all the issues about
+confounding and inference-vs-influence that are really essential, though I get
+that they're <em>trying</em>.
+
+<P>However, Maxim Raginsky's paper on connections between directed information
+(specifically) and graphical causal models shakes my confidence in this last
+opinion.  In fact, if I were smarter, I would put a <em>lot</em> of effort into
+mastering Raginsky's paper and seeing how far all of causal inference can be
+reformulated information-theoretically.  In particular, it should be possible
+to say something enlightening about "when would controlling for an imperfect
+proxy help?" and "when does the <a href="https://arxiv.org/abs/1805.06826">Wang-Blei deconfounder</a> work anyway?"
+
+
+<P>(Thanks to Giles Harper-Donnelly for helpfully point out some LaTeX typos.)
+
+
+
+<ul>See also:
+	<li><a href="information-flow.html">Information Flow</a>
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="graphical-causal-models.html">Graphical Causal Models</a>
+	</ul>
+
+
+<ul>Recommended (grossly inadequate to the literature):
+	<li>Ioannis Kontoyiannis, Maria Skoularidou, "Estimating the Directed
+Information and Testing for Causality",
+<a href="https://doi.org/10.1109/TIT.2016.2604842"><cite>IEEE Transactions on
+Information Theory</cite> <strong>62</strong> (2016): 6053--6067</a>, <a href="http://arxiv.org/abs/1507.01234">arxiv:1507.01234</a>
+	<li>Hans Marko, "The Birdirectional Communication Theory: A Generalization of Information Theory", <a href="https://doi.org/10.1109/TCOM.1973.1091610"><cite>IEEE Transactions on Communications</cite> <strong>21</strong> (1973): 1345--1351</a>
+	<li>James L. Massey, "Causality, Feedback and Directed Information", <cite>Proceedings of the 1990 International Symposium on Information Theory and Its Applictations</cite> [<a href="http://www.isiweb.ee.ethz.ch/papers/arch/mass-1990-1.pdf">PDF</a>]
+	<li>Maxim Raginsky, "Directed information and Pearl's causal calculus",
+<a href="https://doi.org/10.1109/Allerton.2011.6120270">pp. 958--965 in S. Meyn and B. Hajek (eds.), <cite>Proceedings of the 49th Annual Allerton Conference on Communication, Control and Computing</cite></a> (IEEE, 2011), <a href="http://arxiv.org/abs/1110.0718">arxiv:1110.0718</a>
+	<li>Thomas Schreiber, "Measuring Information Transfer", 
+<a href="https://doi.org/10.1103/PhysRevLett.85.461"><cite>Physical Review Letters <strong>85</strong> (2000): 461--464</a>, <a href="http://arxiv.org/abs/nlin/0001042">arxiv:nlin/0001042</a> 
+	</ul>
+
+
+<ul>To read:
+	<li>P. O. Amblard and O. J. J. Michel, "On directed information theory and Granger causality graphs",
+<a href="http://arxiv.org/abs/1002.1446">arxiv:1002.1446</a>
+	<li>L. Barnett and A. K. Seth, "Dynamical independence: Discovering emergent macroscopic processes in complex dynamical systems", <a href="https://doi.org/10.1103/PhysRevE.108.014304"><cite>Physical Review E</cite> <strong>108</strong> (2023): 014304</a> [<a href="https://pinboard.in/u:cshalizi/b:ebde8153c608">Preliminary comments after a first reading</a>.  This is close enough to my interests that I need to re-read it carefully.]
+	<li>Terry Bossomaier, Lionel Barnett, Michael Harr&eacute, Joseph T. Lizier, <a href="https://doi.org/10.1007/978-3-319-43222-9"><cite>An Introduction to Transfer Entropy: Information Flow in Complex Systems</cite></a>
+	<li>Charalambos D. Charalambous, Photios A. Stavrou, "Directed Information on Abstract Spaces: Properties and Variational Equalities", <a href="http://arxiv.org/abs/1302.3971">arxiv:1302.3971</a>
+	<li>Jalal Etesami , Negar Kiyavash , Todd Coleman, "Learning Minimal Latent Directed Information Polytrees ", <a href="https://doi.org/10.1162/NECO_a_00874"><cite>Neural Computation</cite> <strong>28</strong> (2016): 1723--1768</a>
+	<li>Jiantao Jiao, Haim H. Permuter, Lei Zhao, Young-Han Kim, Tsachy Weissman, "Universal Estimation of Directed Information",
+<a href="https://doi.org/10.1109/TIT.2013.2267934"><cite>IEEE Transactions on
+Information Theory</cite> <strong>59</strong> (2013): 6220--6242</a>,
+<a href="http://arxiv.org/abs/1201.2334">arxiv:1201.2334</a>
+	<li>Haim H. Permuter, Young-Han Kim and Tschay Weissman, "Interpretations of Directed Information in Portfolio Theory, Data Compression,
+and Hypothesis Testing", <a href="https://doi.org/10.1109/TIT.2011.2136270"><cite>IEEE Transactions on Information Theory</cite> <strong>57</strong> (2011): 3248--3259</a>, <a href="http://arxiv.org/abs/0912.4872">arxiv:0912.4872</a>
+	<li>Christopher J. Quinn, Negar Kiyavash, Todd P. Coleman, "Directed Information Graphs", <a href="http://arxiv.org/abs/1204.2003">arxiv:1204.2003</a>
+	<li>T. Weissman, Young-Han Kim and H. H. Permuter, "Directed Information, Causal Estimation, and Communication in Continuous Time", <a href="https://doi.org/10.1109/TIT.2012.2227677"><cite>IEEE Transactions on Information Theory</cite> <strong>59</strong> (2013): 1271--1287</a>
+	<li>Bertrand Wechsler, Dan Eilat, Nicolas Limal, "Information Flow Decomposition in Feedback Systems: General Case Study", <a href="http://arxiv.org/abs/1404.0760">arxiv:1404.0760</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/directed-information-and-transfer-entropy.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/directed-information-and-transfer-entropy.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

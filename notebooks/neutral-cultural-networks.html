@@ -1,0 +1,341 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Assortative Social Networks and Neutral Cultural Evolution</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Assortative Social Networks and Neutral Cultural Evolution</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<i>(Most of this was written in late 2004 or early 2005, but I don't have any
+record of the exact date.)</i>
+
+<P>It is a common-place observation that there are strong relationships between
+cultural traits and social attributes; that different social groups accept and
+transmit different bits of culture.  Most attempts to explain this from within
+the social sciences (emphatically including <a
+href="historical-materialism.html">historical materialism</a> and its variants)
+argue that this is due to some causal influence of social organization on
+culture.  ("Social being determines consciousness" --- or, once the Hegelian
+gas has been released, <a href="thought-and-society.html">social life shapes
+thought</a>.)  In these views, culture varies with social
+position <em>because</em> it's an adaptation to social position, or a
+reflection thereof, or an expression thereof.  However, it is not clear to me
+that this can only be explained by a causal linkage.
+
+<P>A simple model to test this would be as follows.  Imagine a population where
+each individual has a couple of social traits, which can take discrete values,
+and a cultural trait, which can likewise take a number of discrete values.
+Social traits are fixed.  Now form a <a href="social-networks.html">social
+network</a> that's
+<a href="http://arxiv.org/abs/cond-mat/0209450/">assortative</a>, i.e., two
+individuals are more likely to be directly linked the more social traits they
+have in common.  The cultural trait is variable over time.  We start with some
+initial random distribution, but then, at each point in time, randomly pick one
+individual, who randomly copies one of their neighbors.  Thus, culture is
+completely socially-neutral, and every cultural trait is just as well adapted
+as every other.  My prediction is that, for reasonable-looking assortative
+networks, we'll see a good degree of correlation between social and cultural
+traits, <em>just because</em> people will be mostly learning from those close
+to them socially.
+
+<P>A slight refinement would be to make people <em>uniformly</em> more likely
+to adopt certain values of the cultural trait than others, independently of
+their social position.  Then I predict that the less-popular cultural values
+will be concentrated in the smaller sub-networks.
+
+<P>(One could argue that this is still "social position" shaping thought,
+namely one's position in the social network.  But now network structure
+screens-off and renders <a href="graphical-models.html">causally irrelevant</a>
+the <em>content</em> of that social position.)
+
+<P>I hasten to add that such a model would be perfectly compatible with the
+pious hope that people have <em>good reasons</em> for their actions and
+beliefs; all that's really assumed is that there is no <em>systematic</em>
+relation between those reasons and social position.  (So I'm not denying
+agency, rationality, etc.)
+
+<P>Needless to say, this would massively complicate the interpretation of
+opinion surveys.  The typical practice
+of <a href="regression.html">regressing</a> responses on attributes of the
+responders will give you results which are weird hybrids of actual links
+between social status and beliefs, and the residue of diffusion.
+
+<P>The day after writing this, I found Hidalgo, Claro and Marquet's "Simple
+Dynamics on Complex Networks" (<a
+href="http://arxiv.org/abs/cond-mat/0411295">cond-mat/0411295</a>).  This looks
+at exactly the kind of random copying dynamic I have in mind, but divides the
+network into "guilds", in which all members have the same in-degree.  Their
+surprising (to me) result is that, in equilibrium, the distribution of states
+(i.e., cultural traits) has to be same for all guilds.  However, their guilds
+do not, in general, correspond to socially-defined groups, so I still have some
+hope my intuition is not totally and completely wrong.
+
+<P><strong>Update, 21 March 2005</strong>: I should also mention (now that I've
+read it) V. Sood and S. Redner, "Voter Model on Heterogeneous Graphs", <a
+href="http://arxiv.org/abs/cond-mat/0412599">cond-mat/0412599</a> (= <a
+href="http://dx.doi.org/10.1103/PhysRevLett.94.178701"><cite>PRL</cite> <strong>94</strong>
+(2005): 178701</a>).  This paper's starting point is the easily-seen fact that,
+under the pure case of the copy-a-random-neighbor dynamics I'm considering (and
+which is one of several different things called "the voter model"),
+everyone must come to share the same opinion.  That is, the consensus states
+are absorbing states.  Sood and Redner try to calculate the mean time to
+consensus as a function of properties of the social network.  This is going to
+be useful to me, but it's not quite the same thing.
+
+<P>While I'm updating this, I should maybe say expand on what I hinted at
+above, about network structure "screening off" social status from cultural
+traits.  There are several ways of expressing this formally, but the one I have
+in mind relies on our ability to decompose networks into "communities",
+sub-networks whose members are more closely tied to one another than to
+outsiders.  (There are <a href="community-discovery.html">many ways</a> of
+doing that, too, but I like the
+<a href="http://arxiv.org/abs/cond-mat/0308217">Newman-Girvan</a> approach, not
+just because Mark is a good friend whom I can persuade to share code, but also
+because their algorithms make sense.)  So, formally, what I'm proposing is that
+the dynamics I'm considering will (1) lead to strong statistical dependence
+between social position and cultural traits, but (2) social position and
+cultural traits will be (nearly) <em>independent</em>, conditional on community
+membership.  (These statistical dependencies can be measured in any convenient
+way, e.g. through mutual information, or perhaps chi-squared to get p-values.)
+Of course, in the pure-copying case, this will be a transient effect, since
+ultimately everyone will share the same opinion.  One thing I'm not sure of yet
+is whether it's better to just look at the transients (which Sood and Redner
+indicate might be very long), or to introduce some amount of perturbation
+(e.g., through copying errors) which will lead to a non-trivial statistical
+equilibrium.  Maybe I should just try both and see.
+
+<P>22 April 2005: In conversation, Eric Smith suggests that Bill Labov's work
+on phonological changes in American English might have enough data to actually
+<em>test</em> such a neutral model.
+
+<P><strong>Update</strong>, 16 October 2007: It works.  Two social types
+(equiprobably), binary cultural trait (initially equiprobable).  Nodes form
+ties with probability p if they are of the same type and probability q if they
+are of different types.  Cultural traits change by random copying, as outlined
+above.  I've plotted the chi-squared statistic for the association between
+social type and cultural trait as a function of time.  The black line is a run
+where p=0.09, q=0.01, and the assortativity coefficient of the resulting
+network was r = 0.80.  The grey line is a run where p=q=0.05, giving a graph
+with r = 0.045.
+
+<center>
+<a href="neutral-cultural-networks.chisq-time-series.pdf"><img src="neutral-cultural-networks.chisq-time-series.jpg"></a>
+</center>
+
+
+<ul>Useful references (mostly useful for me):
+	<li>Aris Anagnostopoulos, Ravi Kumar and Mohammad Mahdian, "Influence
+and Correlation in Social Networks", in <cite>KDD 2008</cite> [<a href="http://mahdian.org/influence.pdf">PDF reprint</a>]
+	<li>Jason Kaufman, "Endogenous explanation in the sociology of
+culture", <a href="http://dx.doi.org/10.1146/annurev.soc.30.012703.110608"><cite>Annal
+Review of Sociology</cite> <strong>30</strong> (2004): 335--357</a> [With the
+caveat that only the third of his three sets of approaches actually sound like
+"explanations" to
+me.  <a href="http://www.wjh.harvard.edu/~jkaufman/Endogexpl.AnnReview.pdf">PDF
+reprint</a> via Prof. Kaufman.]
+	<li>V. Sood and S. Redner, "Voter Model on Heterogeneous Graphs", <a
+href="http://arxiv.org/abs/cond-mat/0412599">cond-mat/0412599</a> (= <a
+href="http://dx.doi.org/10.1103/PhysRevLett.94.178701"><cite>PRL</cite> <strong>94</strong>
+(2005): 178701</a>
+	<li>Scott E. Page, Leonard M. Sander and Casey M. Schneider-Mizell,
+"Conformity and Dissonance in Generalized Voter Models", <a href="http://dx.doi.org/10.1007/s10955-007-9369-y"><cite>Journal of Statistical Physics</cite> <strong>128</strong> (2007): 1279--1287</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "Social Media as Windows on the Social Life of the
+Mind", <a href="http://arxiv.org/abs/0710.4911">arxiv:0710.4911</a>, for the
+2008 AAAI symposium on "Social Information Processing" [The relevant parts
+are however mostly superseded by the next paper]
+	<li>CRS and Andrew C. Thomas, "Homophily and Contagion Are Generically
+Confounded in Observational Social Network
+Studies", <a href="http://arxiv.org/abs/1004.4704">arxiv:1004.4704</a>
+[<a href="http://bactra.org/weblog/656.html">Self-promoting weblog post</a>]
+	</ul>
+
+<ul>To read:
+	<li>Daron Acemoglu, Giacomo Como, Fabio Fagnani, Asuman Ozdaglar, "Opinion fluctuations and disagreement in social networks", <a href="http://arxiv.org/abs/1009.2653">arxiv:1009.2653</a>
+	<li>Elena Agliari, Raffaella Burioni and Pierluigi Contucci, "A diffusive
+strategic dynamics for social systems", <a href="http://dx.doi.org/10.1007/s10955-010-9948-1"><cite>Journal of Statistical Physics</cite> <strong>139</strong> (2010): 478--491</a>
+	<li>T. Antal, S. Redner and V. Sood, "Evolutionary Dynamics on
+Degree-Heterogeneous Graphs", <citE>Physical Review Letters</cite> <strong>96</strong> (2006): 188104
+	<li>G. J. Baxter, R. A. Blythe and A. J. McKane, "Fixation and
+Consensus Times on a Network: A Unified
+Approach", <a
+href="http://dx.doi.org/10.1103/PhysRevLett.101.258701"><citE>Physical Review
+Letters</cite>
+<strong>101</strong> (2008): 258701</a>, <a href="http://arxiv.org/abs/0801.3083">arxiv:0801.3083</a>
+	<li>I. J. Benczik, S. Z. Benczik, B. Schmittmann, R. K. P. Zia, "Lack
+of consensus in social
+systems", <a href="http://arxiv.org/abs/0709.4042">arxiv:0709.4042</a>
+	<li>R. A. Blythe, "Ordering in voter models on networks: Exact reduction to a single-coordinate diffusion", <a href="http://arxiv.org/abs/1006.1557">arxiv:1006.1557</a> [Wow: "We study the voter model and related random-copying procvesses on arbitrarily complex network structures. Through a representation of the dynamics as a particle reaction process, we show that a quantity measuring the degree of order in a finite system is, under certain conditions, exactly governed by a universal diffusion equation. Whenever this reduction occurs, the details of the network structure and random-copying process affect only a single parameter in the diffusion equation. The validity of the reduction can be established with considerably less information than one might expect: it suffices to know just two characteristic timescales within the dynamics of a single pair of reacting particles. We develop methods to identify these timescales, and apply them to deterministic and random network structures. We focus in particular on how the ordering time is affected by degree correlations, since such effects are hard to access by existing theoretical approaches."]
+	<li>Claudio Castellano, "Effect of network topology on the ordering
+dynamics of voter models", <a
+href="http://arxiv.org/abs/cond-mat/0504522">cond-mat/0504522</a>
+	<li>Claudio Castellano, Vittorio Loreto, Alain Barrat, Federico Cecconi
+and Domenico Parisi, "Comparison of voter and Glauber oridering dynamics on
+networks", <a
+href="http://dx.doi.org/10.1103/PhysRevE.71.066107"><cite>Physical Review
+E</citE> <strong>71</strong> (2005): 066107</a>
+	<li>Damon Centola, Juan Carlos Gonzalez-Avella, Victor M. Eguiluz and
+Maxi San Miguel, "Homophily, Cultural Drift and the Co-Evolution of Cultural
+Groups", <a href="http://arxiv.org/abs/physics/0609213">physics/0609213</a>
+	<li>Munmun De Choudhury, Hari Sundaram, Ajita John, Doree Duncan Seligmann, Aisling Kelliher, "``Birds of a Feather'': Does User Homophily Impact Information Diffusion in Social Media?", <a href="http://arxiv.org/abs/1006.1702">arxiv:1006.1702</a>
+	<li>Andreas Flache and Michael W. Macy
+		<ul>
+		<li>"Local Convergence and Global Diversity: From Interpersonal to Social Influence", <a href="http://arxiv.org/abs/0808.2710">arxiv:0808.2710</a>
+		<li>"Local Convergence and Global Diversity: The Robustness of Cultural Homophily", <a href="http://arxiv.org/abs/physics/0701333">arxiv:physics/0701333</a>
+		</ul>
+	<li>Noah E. Friedkin, <cite><a href="http://cambridge.org/0521454824">A Structural Theory of Social
+Influence</a></cite>
+	<li>Aram Galstyan and Paul Cohen, "Cascading dynamics in modular
+networks", <a
+href="http://dx.doi.org/10.1103/PhysRevE.75.036109"><cite>Physical Review
+E</cite> <strong>75</strong> (2007): 036109</a>
+	<li>Aram Galstyan, Vahe Musoyan and Paul Cohen, "Maximizing Influence
+Propagation in Networks with Community Structure", <cite>Physical
+Review E</cite> <strong>79</strong> (2009): 056102, <a href="http://arxiv.org/abs/0905.1108">arxiv:0905.1108</a>
+	<li>Benjamin Golub, Matthew O. Jackson, "How Homophily Affects Diffusion and Learning in Networks", <a href="http://arxiv.org/abs/0811.4013">arxiv:0811.4013</a>
+	<li>Laszlo Gulyas and Elenna R. Dugundji, "Emergent Opinion Dynamics on
+Endogeneous
+Networks", <a href="http://arxiv.org/abs/physics/0610125">physics/0610125</a>
+	<li>Petter Holme and Andreas Gronlund, "Modelling the dynamics of youth
+subcultures", <a
+href="http://arxiv.org/abs/physics/0504181">physics/0504181</a>
+	<li>Petter Holme and M. E. J. Newman, "Nonequilibrium phase transition in the coevolution of networks and opinions", <a href="http://dx.doi.org/10.1103/PhysRevE.74.056108">Physical Review E</cite> <strong>74</strong> (2006): 056108</a>
+	<li>Robert Huckfeldt, Paul E. Johnson and John Sprague, <cite><a href="http://cambridge.org/0521542235">Political
+Disagreement: The Survival of Diverse Opinions Within Communication
+Networks</a></cite>
+	<li>Elihu Katz and Paul Lazarsfeld, <citE>Personal Influence: The Part
+Played by People in the Flow of Mass Communications</cite>
+	<li>Marcelo N. Kuperman, "Cultural propagation on social networks",
+<a href="http://arxiv.org/abs/nlin.AO/0509004">nlin.AO/0509004</a> [The
+Axelrod model]
+	<li>R. Lambiotte and M. Ausloos, "Coexistence of opposite opinions in a
+network with communities", <a
+href="http://arxiv.org/abs/physics/0703266">physics/0703266</a> =
+<a href="http://dx.doi.org/10.1088/1742-5468/2007/08/P08026"><cite>Journal of
+Statistical Mechanics</cite> (2007) P08026</a>
+	<li>R. Lambiotte, M. Ausloos, and J. A. Hoyst, "Majority model on a
+network with communities", <a
+href="http://dx.doi.org/10.1103/PhysRevE.75.030101"><cite>Physical Review
+E</cite> <strong>75</strong> (2007): 030101</a>
+	<li>Youjin Lee and Elizabeth L. Ogburn, "Testing for Network and Spatial Autocorrelation", <a href="http://arxiv.org/abs/1710.03296">arxiv:1710.03296</a> [I'm updating this notebook because I just (29 April 2019) heard Betsy give
+a fabulous talk about this paper]
+	<li>Naoki Masuda, N. Gilbert and S. Redner, "Heterogeneous voter
+models", <a href="http://dx.doi.org/10.1103/PhysRevE.82.010103"><cite>Physical Review E</cite> <strong>82</strong> (2010): 010103</a>, <a href="http://arxiv.org/abs/1003.0768">arxiv:1003.0768</a>
+	<li>Cecilia Nardini, Balazs Kozma, Alain Barrat, "Who's talking first? Consensus or lack thereof in coevolving opinion formation models", <citE>Physical Review Letters</cite> <strong>100</strong> (2008): 158701, <a href="http://arxiv.org/abs/0711.1261">arxiv:0711.1261</a>
+	<li>Emanuele Pugliese and Claudio Castellano, "Heterogeneous pair approximation for voter models on networks", <a href="http://arxiv.org/abs/0903.5489">arxiv:0903.5489</a>
+	<li>Usha Nandini Raghavan, Reka Albert, Soundar Kumara, "Near linear
+time algorithm to detect community structures in large-scale
+networks", <a href="http://arxiv.org/abs/0709.2938">arxiv:0709.2938</a> ["every
+node is initialized with a unique label and at every step each node adopts the
+label that most of its neighbors currently have".  I suspect using this
+definition of "community" would make it a tautology that community membership
+makes social position irrelevant for culture.]
+	<li><a href="http://mypage.iu.edu/~frojas/research.html">Fabio
+Rojas</a> and Tom Howe, "Contact Patterns and Aggregate Opinion Levels: Results
+from a Simulation Study"
+[<a href="http://mypage.iu.edu/~frojas/pdf-contactpattern.pdf">PDF
+preprint</a>]
+	<li>Casey M. Schneider-Mizell and Leonard M. Sander, "A generalized
+voter model on complex networks", <a href="http://dx.doi.org/10.1007/s10955-009-9757-6"><cite>Journal of Statistical Physics</cite> <strong>136</strong> (2009): 59--71</a>
+	<li>M. Angeles Serrano, Konstantin Klemm, Federico Vazquez, Victor M. Eguiluz, Maxi San Miguel, "Conservation laws for voter-like models on directed networks", <a href="http://arxiv.org/abs/0902.1769">arxiv:0902.1769</a>
+	<li>Anja Sturm and Jan Swart, "Voter models with heterozygosity
+selection", <a href="http://arxiv.org/abs/math.PR/0701555">math.PR/0701555</a>
+	<li>Krzysztof Suchecki, V&iacute;ctor M. Egu&iacute;luz, and Maxi San
+Miguel, "Voter model dynamics in complex networks: Role of dimensionality,
+disorder, and degree distribution", <a
+href="http://dx.doi.org/10.1103/PhysRevE.72.036132"><cite>Physical Review
+E</cite> <strong>72</strong> (2005): 036132</a>
+	<li>F. Vazquez, V.M. Eguiluz, M. San Miguel, "Generic absorbing transition in coevolution dynamics", <a href="http://arxiv.org/abs/0710.4910">arxiv:0710.4910</a> ["We study a coevolution voter model on a network that evolves according to the state of the nodes. In a single update, a link between opposite-state nodes is rewired with probability $p$, while with probability $1-p$ one of the nodes takes its neighbor's state."  In what sense is this generic, however?]
+	<li>John R. Zaller, <cite><a href="http://cambridge.org/0521407869">The Nature and Origins of Mass Opinion</a></cite>
+	<li>Alan S. Zuckerman, Josip Dasovic, Jennifer Fitzgerald,
+<citE><a href="http://cambridge.org/9780521874403">Partisan Families: The Social Logic of Bounded Partisanship in Germany
+and Britain</a></cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/neutral-cultural-networks.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/neutral-cultural-networks.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

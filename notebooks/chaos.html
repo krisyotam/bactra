@@ -1,0 +1,708 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Dynamical Systems (Including Chaos)</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Dynamical Systems (Including Chaos)</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+
+
+
+
+<blockquote><em>And the future is certain
+	<br>Give us time to work it out
+	</em></blockquote>
+
+<P>Take your favorite mathematical space.  It might represent physical
+variables, or biological ones, or social, or simply be some abstract
+mathematical object, whatever those are; in general each variable will be a
+different coordinate in the space. Come up with a rule (function) which, given
+any point in the space, comes up with another point in the space.  It's OK if
+the rule comes up with the same result for two input points, but it must
+deliver some result for every point (can be many-one but must be defined at
+every point).  The combination is a <em>discrete-time dynamical system,</em> or
+a <em>map.</em> The space of points is the <em>state space,</em> the function
+the <em>mapping</em> or the
+<em>evolution operator</em> or the <em>update rule,</em> or any of a number of
+obviously synonymous phrases.
+
+<P>The time-evolution, the <em>dynamics,</em> work like this: start with your
+favorite point in the state space, and find the point the update rule
+specifies.  Then go to that point --- the <em>image</em> of the first --- and
+apply the rule again.  Repeat forever, to get the <em>orbit</em> or
+<em>trajectory</em> of the point.  If you have a favorite set of points, you
+can follow their dynamics by applying the mapping to each point separately.  If
+your rule is well-chosen, then the way the points in state space move around
+matches the way the values of measured variables change over time, each update
+or time-step representing, generally, a fixed amount of real time.  Then the
+dynamical system models some piece of the world.  Of course it may not model it
+very well, or may even completely fail in what it set out to do, but let's not
+dwell on such unpleasant topics, or the way some people seem not to
+<em>care</em> whether the rules they propose really model what they claim they
+model.
+
+<P>This is all for discrete-time dynamics, as I said.  But real time is
+continuous.  (Actually, it might not be.  If it isn't continuous, though, the
+divisions are so tiny that for practical purposes it might as well be.)  So it
+would be nice to be able to model things which change in continuous time.  This
+is done by devising a rule which says, not what the new point in state space
+is, not how much all the variables change, but the <em>rates of change</em> of
+all the variables, as functions of the point in state space.  This is calculus,
+or more specifically differential equations: the rule gives us the
+time-derivatives of the variables, and to find out what happens at any later
+time we integrate.  (The rule which says what the rates of change are is the
+<em>vector field</em> --- think of it as showing the direction in which a
+state-space point will move.)  A continuous-time dynamical system is called a
+<em>flow.</em>
+
+<P>In either maps or flows, there can be (and generally are) sets of points
+which are left unchanged by the dynamics.  (More exactly, for any point in the
+set, there is always some point in the set which maps (or flows) into its
+place, so the <em>set</em> doesn't change.  The set is its own image.)  These
+sets are called <em>invariant.</em> Now, we say that a point is attracted to an
+invariant set if, when we follow its trajectory for long enough, it always gets
+closer to the set.  If all points sufficiently close to the invariant set are
+attracted to it, then the set is an <em>attractor.</em> (Technically: there is
+some neighborhood of the invariant set whose image is contained in itself.
+Since the invariant set is, after all, invariant, the shrinkage has to come
+from non-invariant points moving closer to the invariant set.)  An attractor's
+<em>basin of attraction</em> is all the points which are attracted to it.
+
+<P>The reasons for thinking about attractors, basins of attraction, and the
+like, are that, first, they control (or even <em>are</em>) the long-run
+behavior of the system, and, second, they let us think about dynamics, about
+change over time, <em>geometrically,</em> in terms of objects in (state) space,
+like attractors, and the vector field around attractors.
+
+<P>Imagine you have a one-dimensional state space, and pick any two points near
+each other and follow their trajectories.  Calculate the percentage by which
+the distance between them grows or shrinks; this is the <em>Lyapunov
+exponent</em> of the system.  (If the points are chosen in a
+technically-reasonable manner, it doesn't matter which pair you use, you get
+the same number for the Lyapunov exponent.)  If it is negative, then nearby
+points move together exponentially quickly; if it is positive, they separate
+exponentially; if it is zero, either they don't move relative to one another,
+or they do so at some sub-exponential rate.  If you have <em>n</em> dimensions,
+there is a <em>spectrum</em> of <em>n</em> Lyapunov exponents, which say how
+nearby points move together or apart along different axes (not necessarily the
+coordinate axes).  So a multi-dimensional system can have some negative
+Lyapunov exponents (directions where the state space contracts), some positive
+ones (expanding directions) and some zero ones (directions of no or slow
+relative change).  At least one of a flow's Lyapunov exponents is always zero.
+(Exercise: why?)  The sum of all the Lyapunov exponents says whether the state
+space as a whole expands (positive sum) or contracts (negative sum) or is
+invariant (zero sum).
+
+<P>If there is a positive Lyapunov exponent, then the system has <em>sensitive
+dependence on initial conditions.</em> We can start with two points --- two
+initial conditions --- which are arbitrarily close, and if we wait only a very
+short time, they will be separated by some respectable, macroscopic distance.
+More exactly, suppose we want to know how close we need to make two initial
+conditions so that they'll stay within some threshold distance of each other
+for a given length of time.  A positive Lyapunov exponent says that, to
+increase that length of time by a fixed amount, we need to reduce the initial
+separation by a fixed <em>factor</em> (the time is logarithmic in the initial
+separation).  Now think of trying to predict the behavior of the dynamical
+system.  We can never measure the initial condition <em>exactly,</em> but only
+to within some finite error.  So the relationship between our <em>guess</em>
+about where the system is, and where it really is, is that of two nearby
+initial conditions, and our prediction is off by more than an acceptable amount
+when the two trajectories diverge by more than that amount.  Call the time when
+this happens the <em>prediction horizon.</em> Sensitive dependence says that
+adding a fixed amount of time to the prediction horizon means reducing the
+initial measurement error by a fixed factor, which quickly becomes hopeless.
+More optimistically, if we re-measure where the system is after some amount of
+time, we can work back to say more exactly where the initial condition was.  To
+reduce the (retrospective) uncertainty about the initial condition by a fixed
+factor, wait a fixed amount of time before re-measuring...
+
+<P>Sensitive dependence is not, by itself, dynamically interesting; very
+trivial, linear dynamical systems have it.  (Exponential growth, for instance!)
+Something like it has been appreciated from very early times in dynamics.
+Laplace, for instance, so often held up to ridicule or insult as a believer in
+determinism <em>and predictability</em> fully recognized that (to use the
+modern jargon) very small differences in initial conditions can have very large
+effects, and that our predictions are correspondingly inexact and uncertain.
+That's why he wrote books on probability theory!  And as a proverb, the
+butterfly effect ("The way a butterfly flaps its wings over X today can change
+whether or not there's a hurricane over Y in a month") isn't really much of an
+improvement over "For want of a nail, a horse was lost".  (It did, however,
+inspire Terry Pratchett's fine comic invention, the Quantum Chaos Butterfly,
+which causes small hurricanes to appear when it flaps its wings.)  No, what's
+dynamically interesting is the combination of sensitive dependence <em>and</em>
+some kind of limit on exponential spreading.  This could be because the state
+space as a whole is bounded, or because the <em>sum</em> of the Lyapunov
+exponents is negative or zero.  That, roughly speaking, is <em>chaos</em>.
+(There are much more precise definitions!)  In particular, if the sum of the
+Lyapunov exponents is negative, but some are positive, then there is an
+attractor, with exponential separation of points on the attractor --- called,
+for historical reasons, a <em>strange attractor.</em>
+
+<P>Chaotic systems have many fascinating properties, and there is a good deal
+of evidence that much of nature is chaotic; the solar system, for instance.
+(This is actually, by a long and devious story, where dynamical systems theory
+comes from.)  It raises a lot of neat and nasty problems about how to
+understand dynamics from observations, and about what it means to make a good
+mathematical model of something.  But it's not the whole of dynamics, and in
+some ways not even the most interesting part, and it's <em>certainly</em> not
+the end of "linear western rationalism" or anything like that.
+
+<P><em>Things I ought to talk about here</em>: <a href="time-series.html">Time
+series</a>.  <a href="state-space-reconstruction.html">Geometry from a time series/attractor reconstruction</a>.    <a href="symbolic-dynamics.html">Symbolic dynamics</a>.
+Structural stability.  Bifurcations.  The connection to fractals.
+Spatiotemporal chaos.
+
+<P><em>Uses and abuses</em>: <a href="war.html">Military uses</a>.  Popular and
+semi-popular views.  Metaphorical uses.  <a
+href="new-physics.html">Appropriation by non-scientists</a>.
+
+<P>See also:
+	<a href="algorithmic-information-theory.html">Algorithmic Information Theory</a>;
+	<a href="cellular-automata.html">Cellular Automata</a>;
+	<a href="complexity.html">Complexity</a>;
+	<a href="complexity-measures.html">Complexity Measures</a>;
+	<a href="computational-mechanics.html">Computational Mechanics</a>;
+	<a href="ergodic-theory.html">Ergodic Theory</a>;
+	<a href="evolution.html">Evolution</a>;
+	<a href="stat-mech-foundations.html">Foundations and History of Statistical Mechanics</a>;
+	<a href="information-theory.html">Information Theory</a> [the sum of
+the positive Lyapunov exponents is the rate of information production];
+	<a href="koopman-operator-modeling.html">Koopman Operators for Modeling Dynamical Systems and Time Series</a>;
+	<a href="learning-inference-induction.html">Machine Learning,
+Statistical Inference and Induction</a>;
+	<a href="math.html">Math I Ought to Learn</a>;
+	<a href="neuroscience.html">Neuroscience</a>;
+	<a href="pattern-formation.html">Pattern Formation</a>;
+	<a href="scientific-method.html">Philosophy of Science</a>;
+	<a href="probability.html">Probability</a>;
+	<a href="self-organization.html">Self-Organization</a>;
+	<a href="simulations.html">Simulation</a>;
+	<a href="state-space-reconstruction.html">State-Space Reconstruction</a>;
+	<a href="statistics.html">Statistics</a>;
+	<a href="stat-mech.html">Statistical Mechanics</a>;
+	<a href="synchronization.html">Synchronization</a>;
+	<a href="time-series.html">Time Series, or Statistics for Stochastic
+Processes and Dynamical Systems</a>;
+	<a href="turbulence.html">Turbulence</a>
+
+<ul>Recommended, non-technical:
+	<li>Stephen Kellert
+		<ul>
+		<li><cite>In the Wake of Chaos</cite> [Discusses the (modest)
+philosophical import of chaos.  Great opening: "Chaos theory is not as
+interesting as it sounds.  How could it be?"]
+		<li>"Science and Literature and Philosophy: The Case of Chaos
+Theory and Deconstruction", <cite><a
+href="http://128.220.50.88/journals/configur">Configurations</a></cite> 1996
+2:215 [tho' he's not nearly as harsh on Hayles or Arygros as they deserve, and
+he really ought to read Gross and Levitt more carefully]
+		</ul>
+	<li>Pierre-Simon Laplace, <cite>Philosophical Essay on
+Probabilities,</cite> Part I
+	<li>Henri Poincar&eacute; <cite>Science and Method,</cite> ch. 4,
+"Chance" [Soon, with a bit of luck, to be on-line]
+	<li>David Ruelle, <cite>Chance and Chaos</cite> [An account of chaos
+from one of those "present at the creation"; a jewel]
+	<li>Ian Stewart, <cite>Does God Play Dice?</cite> [Probably the best
+popular book, certainly the one which tells you the most about what the field
+is actually about.]
+	</ul>
+
+<ul>Recommended, technical but introductory-level:
+	<li>Abraham and Shaw, <cite>Dynamics: The Geometry of Behavior</cite>
+[An entirely visual approach to teaching dynamics; all the equations live in a
+ghetto-appendix, if you really want to see them.  Abraham, sad to say, seems to
+have flipped his lid, and published a book called <cite>Chaos Gaia Eros,</cite>
+tracing chaos theory back through "25,000 years of Orphic tradition" on the
+basis of cranks of the sort satirized by Umberto Eco, to say nothing of
+revelations in the Himalayas.  Remember, children, drugs are your friends:
+always treat them with respect, and they make life better; abuse them, and they
+will let you make an ass of yourself in public.]
+	<li>Baker and Gollub, <cite>Chaotic Dynamics</cite>
+	<li>M. S. Bartlett, "Chance or Chaos?", <cite>Journal of the Royal
+Statistical Society</cite> A <strong>153</strong> (1990): 321--347 [<a href="http://www.jstor.org/pss/2982976">JSTOR</a>]
+	<li>Pierre Berge <em>et al.,</em> <cite>Order within Chaos</cite>
+	<li>Robert Devaney
+		<ul>
+		<li><cite>A First Course in Chaotic Dynamical Systems</cite>
+[Less advanced]
+		<li><cite>Introduction to Chaotic Dynamical Systems</cite>
+[More advanced]
+		</ul>
+	<li>Gary William Flake, <cite>The Computational Beauty of Nature:
+Computer Explorations of Fractals, Chaos, Complex Systems and Adaptation</cite>
+[<a href="../reviews/computational-beauty-of-nature/">Review: A Garden of
+Bright Images</a>]
+	<li>Andrew M. Fraser, <cite>Hidden Markov Models and Dynamical
+Systems</cite>
+	<li>David Ruelle, "Determinstic Chaos: The Science and the
+Fiction", <cite>Proceedings of the Royal Society of London</cite>
+A <strong>427</strong> (1990): 241--248 [<a
+href="http://links.jstor.org/sici?sici=0080-4630(19900208)427%3A1873%3C241%3ATCBL1D%3E2.0.CO%3B2-V">JSTOR</a>]
+	<li>Peter Smith, <cite>Explaining Chaos</cite> [Nice presentation of
+the basics of chaos, plus discussion of why their philosophical import is even
+smaller than Kellert allows]
+	<li>Thomas Weissert, <cite>The Genesis of Simulation in Dynamics:
+Pursuing the Fermi-Pasta-Ulam Problem.</cite> [Detailed technical history of
+the interaction of analytical math and simulation in the FPU problem, the first
+important problem in dynamics to be attacked by simulation; and fairly
+unhelpful and obvious philosophical ruminations on the <a
+href="scientific-method.html">methodological</a> role and status of simulation]
+	<li>Charlotte Werndl, "Deterministic versus indeterministic descriptions: not that different after all?", pp. 63--78 in A. Hieke and H. Leitgeb (eds.), <cite>Reduction, Abstraction, Analysis: Proceedings of the 31st International Ludwig Wittgenstein-Symposium</cite> = <a href="http://philsci-archive.pitt.edu/archive/00004775/">phil-sci/4775</a>
+	</ul>
+
+<ul>Recommended, technical and advanced:
+	<li>On-line archives:
+		<ul>
+		<li><a href="http://arxiv.org/archive/nlin.CD">nlin.CD</a>,
+formerly chao-dyn, for chaotic dynamics
+		<li><a href="http://arxiv.org/archive/math.DS">math.DS</a>, for
+dynamical systems
+		</ul>
+	<li>D. J. Albers, Fatihcan M. Atay, "Entropy, dimension, and state mixing in a class of time-delayed dynamical systems", <a href="http://arxiv.org/abs/0710.2626">arxiv:0710.2626</a>
+	<li>D. J. Albers, J. C. Sprott and J. P. Crutchfield, "Persistent Chaos
+in High Dimensions", <a
+href="http://arxiv.org/abs/nlin.CD/0504040">nlin.CD/0504040</a>
+	<li>H. D. I. Abrabanel, <cite>Analysis of Observed Chaotic Data</cite>
+	<li>V. I. Arnol'd
+		<ul>
+		<li><cite>Catastrophe Theory</cite> [Warning: this book is very
+light on equations, but very heavy on the mathematical knowledge it demands.]
+		<li><cite>Mathematical Methods of Classical Mechanics</cite>
+		<li><cite>Ordinary Differential Equations</cite> [Introductory
+book on ODEs which presents them the right way, as dynamical systems.]
+		</ul>
+	<li>June Barrow-Green, <cite>Poincar&eacute; and the Three Body
+Problem</cite> [Historical]
+	<li>Beck and Schl&ouml;gl, <cite>Themodynamics of Chaotic
+Systems</cite>.  [Formal analogies between chaos and statistical mechanics,
+which give you ways of calculating dimensions, Lyapunov exponents, entropies,
+etc., and showing connections between them.  (There's no known link between
+chaos in general and <em>physical</em> thermodynamics.)  I got my copy when
+visiting my brother at his summer internship in Pittsburgh in '95.  We'd gone
+to the science museum (which like everything else is in the city is named after
+Carnegie) to see an Imax movie about sharks, and play hob with my inner ears.
+In the giftshop, cheek-by-jowl with pocket guides to astronomy and one of
+Gonick's <cite>Cartoon Guides,</cite> was this book, which is vol. 4 in
+Cambridge's Nonlinear Science Series, and a graduate-level physics text which
+assumes at least some familiarity with thermodynamics, statistical mechanics,
+fractals, chaotic dynamics and measure theory.  Now it's a very good textbook,
+but I think we have to conclude that either (i) the inhabitants of Pittsburgh
+are so well-educated it's not even funny or (ii) this whole chaotophilia
+business has gone altogether too far.  N.B. the museum was not also selling,
+say, Griffiths' <cite>Introduction to Electrodynamics.</cite>]
+	<li>P.-M. Binder and Milena C. Cu&eacute;llar, "Chaos and
+Experimental Resolution," <cite>Physical Review E</cite>
+<strong>61</strong> (2000): 3685--3688
+	<li>G. Boffetta, M. Cencini, M. Falcioni and A. Vulpiani,
+"Predictability: a way to characterize Complexity," <a
+href="http://arxiv.org/abs/nlin.CD/0101029">nlin.CD/0101029</a>
+	<li>William A. Brock and Cars H. Hommes, "A Rational Route to Randomness", <a href="https://doi.org/10.2307/2171879"><cite>Econometrica</cite> <strong>65</strong> (1997): 1059--1095</a>
+	<li>P. Castiglione, M. Falcioni, A. Lesne and A. Vulpiani,
+<cite><a href="http://bactra.org/weblog/algae-2014-05.html#chaos-and-coarse">Chaos and Coarse Graining in Statistical Mechanics</a></cite>
+	<li>M. Cencini, M. Falconi, Holger Kantz, E. Olbrich and Angelo
+Vulpiani, "Chaos or Noise: Difficulties of a Distinction,"
+<cite>Physical Review E</cite> <strong>62</strong> (2000): 427--437, <a
+href="http://arxiv.org/abs/nlin.CD/0002018">nlin.CD/0002018</a>
+	<li>J.-R. Chazottes and F. Redig, "Testing the irreversibility of a
+Gibbsian process via hitting and return times", <a
+href="http://arxiv.org/abs/math-ph/0503071">math-ph/0503071</a>
+	<li>J.-R. Chazottes and E. Uglade, "Entropy estimation and fluctuations
+of Hitting and Recurrence Times for Gibbsian sources", <a
+href="http://arxiv.org/abs/math.DS/0401093">math.DS/0401093</a>
+	<li>F. K. Diakonos, D. Pingel and P. Schmelcher, "A Stochastic
+Approach to the Construction of One-Dimensional Chaotic Maps with Prescribed
+Statistical Properties," <a
+href="http://arxiv.org/abs/chao-dyn/9910020">chao-dyn/9910020</a>
+	<li>J. R. Dorfman, <cite>Introduction to Chaos in Nonequilibrium
+Statistical Mechanics</cite> [A dual to Beck and Schl&ouml;gl --- how chaos is
+useful in giving us statistical mechanics.  New and elegant approaches to the
+old problem of why it should be valid to treat a large, deterministic
+mechanical system statistically.]
+	<li>Freidlin and Wentzell, <cite>Random Perturbations of Dynamical
+Systems</cite> [See under <a href="large-deviations.html">large deviations</a>]
+	<li>Guckenheimer and Holmes, <cite>Nonlinear Oscillations, Dynamical
+Systems, and Bifurcations of Vector Fields</cite>
+	<li>Holger Kantz and Thomas Schreiber, <cite>Nonlinear Time Series
+Analysis</cite>
+	<li>Andrzej Lasota and Michael C. Mackey, <cite><a href="https://doi.org/10.1007/978-1-4612-4286-4">Chaos, Fractals, and Noise: Stochastic Aspects of Dynamics</a></cite> [The first edition was titled <cite>Probabilistic Properties of Deterministic Systems</cite>, which is less eye-catching but a bit more descriptive]
+	<li>Vivien Lecomte, Cecile Appert-Rolland and Frederic van Wijland,
+"Chaotic properties of systems with Markov dynamics", <a
+href="http://arxiv.org/abs/cond-mat/0505483">cond-mat/0505483</a> = <a
+href="http://dx.doi.org/10.1103/PhysRevLett.95.010601"><cite>Physical Review
+Letters</cite> <strong>95</strong> (2005): 010601</a> [Showing that the
+thermodynamic formalism can work for continuous-time Markov processes, which is
+very nice]
+	<li>Kevin McGoff, Sayan Mukherjee, Natesh S. Pillai, "Statistical inference for dynamical systems: a review", 
+<a href="https://doi.org/10.1214/15-SS111"><cite>Statistics Surveys</cite> <strong>9</strong> (2015): 209--252</a>, <a href="http://arxiv.org/abs/1204.6265">arxiv:1204.6265</a>
+	<li>James Ramsay, Giles Hooker, David Campbell and Jiguo Cao,
+"Parameter Estimation for Differential Equations: A Generalized Smoothing
+Approach", <cite>Journal of the Royal Statistical Society</cite> forthcoming
+(2007) [<a href="http://www.bscb.cornell.edu/~hooker/ODE_Estimation.pdf">PDF
+preprint</a>]
+	<li>David Ruelle, <cite>Chaotic Evolution and Time-Series</cite>
+	<li>O. Shenker, "Fractal geometry is not the geometry of nature,"
+<cite>Studies in the History and Philosophy of Science</cite>
+<strong>25</strong> (1994): 967--981
+	<li>Benjamin Weiss, <cite>Single Orbit Dynamics</cite>
+	</ul>
+
+<ul>Dis-recommended:
+	<li>James Gleick, <cite>Chaos: The Making of a New Science</cite> [Yes,
+I'm completely serious about dis-recommending this.  Get hold of Ian Stewart's
+book above, instead.]
+	<li>N. Katherine Hayles, <cite>Chaos Bound</cite> [Many years after
+recording this dis-recommendation, I actually found myself on a Ph.D.  thesis
+committee with Prof. Hayles --- the student was doing a digital humanities
+project and so this was, while odd, entirely appropriate.  In that context,
+I found her comments, even on the more technical parts of the dissertation,
+pertinent and insightful; and I became ashamed of some of the snarky things
+I wrote here as a graduate student.  I continue to think that this book is
+not very good <em>about chaos theory</em>, but I mostly leave this bit
+here, rather than consigning it to oblivion, to goad myself into trying to
+be less of a twerp.]
+	</ul>
+
+<ul>To read, popularization, history, philosophy:
+	<li>Depew and Weber, <cite>Darwinism Evolving</cite> [<a
+href="http://www.nybooks.com/articles/article-preview?article_id=1982">Review
+by John Maynard Smith</a>]
+	<li>Florin Diacu and Philip Holmes, <cite>Celestial Encounters: The
+Origins of Chaos and Stability</cite>
+	<li>Laurent Mazliak, "Poincar&eacute;s Odds", <a href="http://arxiv.org/abs/1211.5737">arxiv:1211.5737</a>
+	<li>Zel'dovich <em>et al.,</em> <cite>Almighty Chance</cite>
+	</ul>
+
+<ul>To read, appropriations:
+	<li>Argyros, <cite>A Blessed Rage for Order: Deconstruction,
+Evolution, and Chaos</cite>
+	<li>Baker, <cite>Centring the Periphery: Chaos, Order, and the
+Ethnohistory of Dominica</cite> [McGill University Press.  These people may be
+kooks, but they're not crackpots.]
+	<li>Eugene Eoyang, "Chaos Misread", <cite>Comparative
+Literature Studies,</cite> 1989 26:271
+	<li>Angus Fletcher, <cite>A New Theory of American Poetry: Democracy,
+the Environment, and the Future of Imagination</citE> [Recommended, in this
+connection, by a correspondent who prefers to remain nameless]
+	<li>Freund, <cite>Broken Symmetries: a Study of Agency in Shakespeare's
+Plays</cite> [Am I alone in thinking that this book --- which is listed under
+"Chaotic behavior in systems" in the library catalog --- is going to
+prove to be really horrible?]
+	<li>Gordon E. Slethaug, <cite>Beautiful Chaos: Chaos Theory and
+Metachaotics in Recent American Fiction</cite>
+	</ul>
+
+<ul>To read, technical:
+	<li>M. Abel, L. Biferale, M. Cencini, M. Falconi, D. Vergni and A.
+Vulpiani
+		<ul>
+		<li>"An Exit-Time Approach to \epsilon-Entropy," <a
+href="http://arxiv.org/abs/chao-dyn/9912007">chao-dyn/9912007</a>
+		<li>"Exit-Times and \epsilon-Entropy for Dynamical
+Systems, Stochastic Processes, and Turbulence," <a
+href="http://arxiv.org/abs/nlin.CD/0003043">nlin.CD/0003043</a>
+		</ul>
+	<li>P. Allegrini, V. Benci, P. Grigolini, P. Hamilton, M. Ignaccolo,
+G. Menconi, L. Palatella, G. Raffaelli, N. Scafetta, M. Virgilio and J. Jang,
+"Compression and diffusion: a joint approach to detect complexity,"
+<a href="http://arxiv.org/abs/cond-mat/0202123">cond-mat/0202123</a>
+	<li>Vitor Araujo, "Random Dynamical
+Systems", <a href="http://arxiv.org/abs/math.DS/0608162">math.DS/0608162</a> =
+pp. 330--385 in J.-P. Francoise, G. L. Naber and Tsou
+S. T. (eds.), <cite>Encyclopedia of Mathematical Physics</cite>, vol. 3
+	<li>Arnol'd and Avez, <cite>Ergodic Problems of Classical
+Mechanics</cite>
+	<li>Roberto Artuso, Cesar Manchein, "Instability statistics and mixing rates", <a href="http://arxiv.org/abs/0906.0791">arxiv:0906.0791</a>
+	<li>Bidhan Chandra Bag, Jyotipratim Ray Chaudhuri and Deb Shankar Ray,
+"Chaos and Information Entropy Production," <a
+href="http://arxiv.org/abs/chao-dyn/9908020">chao-dyn/9908020</a>
+	<li>Baptista, Rosa and Greborgi, "Communication through Chaotic
+Modeling of Languages," <cite>Physical Review E</cite> <strong>61</strong>
+(2000): 3590--3600
+	<li>V. I. Bakhtin, "Positive Processes", <a
+href="http://arxiv.org/abs/math.DS/0505446">math.DS/0505446</a> ["we introduce
+positive flows and processes, which generalize the ordinary dynamical systems
+and stochastic processes", with promises of laws of large numbers, large
+deviation properties and action functionals]
+	<li>M. S. Baptista, R. M. Rubinger, E. R. V. Junior, J. C. Sartorelli, U. Parlitz, C. Grebogi, "Upper and lower bounds for the mutual information in dynamical networks", <a href="http://arxiv.org/abs/1104.3498">arxiv:1104.3498</a>
+	<li>Barnsley, <cite>Fractals Everywhere</cite> 2nd ed. [Yes, yes, I
+know, it's not <em>really</em> chaos.]
+	<li>Jacopo Bellazzini, "Holder regularity and chaotic
+attractors," <a
+href="http://arxiv.org/abs/nlin.CD/0104013">nlin.CD/0104013</a>
+	<li>Nils Berglund
+		<ul>
+		<li>"Geometrical theory of dynamical systems," <a
+href="http://arxiv.org/abs/math.HO/0111177">math.HO/0111177</a>
+		<li>"Perturbation theory of dynamical systems," <a
+href="http://arxiv.org/abs/math.HO/0111178">math.HO/0111178</a>
+		</ul>
+	<li>George D. Birkhoff, <cite>Dynamical Systems</cite> [1927; <a
+href="http://www.ams.org/online_bks/coll9/">online</a>]
+	<li>Claudio Bonanno, "The Manneville map: topological, metric and
+algorithmic entropy," <a
+href="http://arxiv.org/abs/math.DS/0107195">math.DS/0107195</a>
+	<li>Claudio Bonnano and Pierre Collet, "Complexity for Extended
+Dynamical Systems", <a href="http://dx.doi.org/10.1007/s00220-007-0313-4"><citE>Communications
+in Mathematical Physics</cite> <strong>275</strong> (2007): 721--748</a>
+	<li>Benoit Cadre and Pierre Jacob, "On Symmetric Sensitivity", <a
+href="http://arxiv.org/abs/math.DS/0501222">math.DS/0501222</a>
+	<li>Jean-Ren&eacute; Chazottes and Bastien Fernandez (eds.),
+<cite>Dynamics of Coupled Map Lattices and Related Spatially Extended
+Systems</cite> [<a
+href="http://www.springer.com/sgw/cda/frontpage/0,11855,4-0-22-45851643-0,00.html">Blurb</a>; <a
+href="http://cpht.polytechnique.fr/cpth/chazottes/newproofs_lnp671.pdf">9Mb PDF
+preprint</a>]
+	<li>Piero Cipriani and Antonio Politi, "An open-system approach
+for the characterization of spatio-temporal chaos," <a
+href="http://arxiv.org/abs/nlin.CD/0301003">nlin.CD/0301003</a>
+	<li>Nguyen Dinh Cong, <cite>Topological Dynamics of Random Dynamical
+Systems</cite>
+	<li>Pedrag Cvitanovic
+		<ul>
+		<li>"Chaotic Field Theory: A Sketch," <a
+href="http://arxiv.org/abs/nlin.CD/0001034">nlin.CD/0001034</a>
+		<li>(ed.) <cite>Universality in Chaos</cite>
+		</ul>
+	<li>Tomasz Downarowicz, <cite>Entropy in Dynamical Systems</cite>
+	<li>David P. Feldman, <Cite>Chaos and Fractals: An Elementary
+Introduction</cite>
+[<a href="http://www.powells.com/biblio?isbn=978-0199566440">Blurb</a>.  Dave
+is an old friend who taught me much when we were both graduate students at
+SFI.]
+	<li>Shmuel Fishman and Saar Rahav, "Relaxation and Noise in
+Chaotic Systems," <a
+href="http://arxiv.org/abs/nlin.CD/0204068">nlin.CD/0204068</a>
+	<li>Sara Franceschelli [History of experimental application of
+nonlinear dynamics ideas; thesis on the development and implementation of the
+idea of intermittency.  All publications may be in French, though]
+	<li>Roman Frigg, "In What Sense is the Kolmogorov-Sinai Entropy a
+Measure for Chaotic Behaviour? Bridging the Gap Between Dynamical Systems
+Theory and Communication Theory", <a
+href="http://philsci-archive.pitt.edu/archive/00002929/">phil-sci/2929</a> =
+<citE>British Journal for the Philosophy of Science</cite> <strong>55</strong>
+(2004): 411--434 [It seems to me that not only is it pretty much <em>obvious by
+definition</em> that the Kolmogorov-Sinai entropy is a (supremum over) Shannon
+entropy rates, but that various textbooks (e.g., Keane's or Sinai's) prove the
+supremum is actually attained for generating partitions, so presumably there is
+more going on here than is shown by the abstract]
+	<li>Gary Froyland, "Statistical optimal almost-invariant sets",
+<a href="http://dx.doi.org/10.1016/j.physd.2004.11.008"><cite>Physica
+D</cite> <strong>200</strong> (2005): 205--219</a> [Partitioning state space
+into <em>nearly</em> separated components.]
+	<li>Stefano Galatolo, "Information, initial condition sensitivity
+and dimension in weakly chaotic dynamical systems," <a
+href="http://arxiv.org/abs/math.DS/0108209">math.DS/0108209</a>
+	<li>Stefano Galatolo, Mathieu Hoyrup, Crist&oacute;bal Rojas, "Dynamical systems, simulation, abstract computation", <a href="http://arxiv.org/abs/1101.0833">arxiv:1101.0833</a>
+	<li>F. Ginelli, R. Livi and A. Politi, "Emergence of chaotic
+behaviour in linearly stable systems," <a
+href="http://arxiv.org/abs/nlin.CD/0102005">nlin.CD/0102005</a>
+	<li>F. Ginelli, P. Poggi, A. Turchi, H. Chate, R. Livi, and A. Politi,
+"Characterizing Dynamics with Covariant Lyapunov Vectors",
+<a href="http://dx.doi.org/10.1103/PhysRevLett.99.130601"><cite>Physical Review
+Letters</cite> <strong>99</strong> (2007): 130601</a>
+	<li>Leon Glass and Michael C. Mackey, <cite><a href="http://press.princeton.edu/titles/4308.html">From Clocks to Chaos</a></cite>
+	<li>Tilmann Gneiting, Hana &#x160;ev&#x10D;&iacute;kov&aacute;, and Donald B. Percival, "Estimators of Fractal Dimension: Assessing the Roughness of Time Series and Spatial Data", <a href="http://dx.doi.org/10.1214/11-STS370"><cite>Statistical Science</cite> <strong>27</strong> (2012): 247--277</a>
+	<li>Tilmann Gneiting and Martin Schlather, "Stochastic Models
+Which Separate Fractal Dimension and Hurst Effect," <a
+href="http://arXiv.org/abs/physics/0109031">physics/0109031</a>
+	<li>Tilmann Gneiting, Hana Sevcikova, Donald B. Percival, "Estimators of Fractal Dimension: Assessing the Roughness of Time Series and Spatial Data", <a href="http://arxiv.org/abs/1101.1444">arxiv:1101.1444</a>
+	<li>Gilad Goren, Jean-Pierre Eckmann, and Itamar Procaccia,
+"Scenario for the Onset of Space-Time Chaos," <cite>Physical Review
+E</cite> <strong>57</strong> (1998): 4106--4134
+	<li>Sebastian Gouzel, "Decay of correlations for nonuniformly expanding
+systems", <a href="http://arxiv.org/abs/math.DS/0401184">math.DS/0401184</a>
+	<li>A. Greven, G. Keller and G. Warnecke (eds.), <cite>Entropy</cite>
+	<li>Emilio Hernandez-Garcia, Cristina Masoller, and Claudio R. Mirasso,
+"Anticipating the Dynamics of Chaotic Maps," <a
+href="http://arxiv.org/abs/nlin.CD/0111014">nlin.CD/0111014</a>
+	<li>Steven Huntsman, "Effective statistical physics of Anosov systems",
+<a href="http://arxiv.org/abs/1009.2127">arxiv:1009.2127</a>
+	<li>Kevin Judd, "Failure of maximum likelihood methods for chaotic
+dynamical
+systems", <a href="http://dx.doi.org/10.1103/PhysRevE.75.036210"><cite>Physical
+Review E</cite>
+<strong>75</strong> (2007): 036210</a> [He means failure for state estimation,
+not parameter estimation.  I wonder if this isn't linked to the old Fox &
+Keizer papers about amplifying fluctuations in macroscopic chaos?]
+	<li>Kunihiko Kaneko and Ichiro Tsuda, "Chaotic Itinerancy", <a
+href="http://dx.doi.org/10.1063/1.1607783"><cite>Chaos</cite> <strong>13:3</strong>
+(2003): 926--936</a> [Introduction to a special issue on the subject.  "Chaotic
+itinerancy is ... itinerant motion among varieties of low-dimensional ordered
+states through high-dimensional chaos."]
+	<li>Holger Kantz and Thomas Schuermann, "Enlarged scaling ranges
+for the KS-entropy and the information dimension," <cite>Chaos</cite>
+<strong>6</strong> (1996): 167--171 = <a
+href="http://arxiv.org/abs/cond-mat/0203439">cond-mat/0203439</a>
+	<li>Hans G. Kaper and Tasso J. Kaper, "Asymptotic Analysis of Two
+Reduction Methods for Systems of Chemical Reactions," <a
+href="http://arxiv.org/abs/math.DS/0110159">math.DS/0110159</a> [Reduction in
+the mathematical, not the chemical, sense!]
+	<li>Katok and Hasselblatt, <cite>Modern Dynamical Systems Theory</cite>
+	<li>Clemens Kreutz, Andreas Raue, Jens Timmer, "Likelihood based observability analysis and confidence intervals for predictions of dynamic models", <a href="http://arxiv.org/abs/1107.0013">arxiv:1107.0013</a>
+	<li>S. Kriso, R. Friedrich, J. Peinke and P. Wagner,
+"Reconstruction of dynamical equations for traffic flow," <a
+href="http://arxiv.org/abs/physics/0110084">physics/0110084</a>
+	<li>Vito Latora and Michel Baranger, "Kolmogorov-Sinai
+Entropy-Rate vs. Physical Entropy," <a
+href="http://arxiv.org/abs/chao-dyn/9806006">chao-dyn/9806006</a>
+	<li>Y. Charles Li, "Chaos in Partial Differential Equations, Navier-Stokes Equations and Turbulence", <a href="http://arxiv.org/abs/0712.4026">arxiv:0712.4026</a>
+	<li>Stefano Luzzatto, "Mixing and decay of correlations in
+non-uniformly expanding maps: a survey of recent results," <a
+href="http://arxiv.org/abs/math.DS/0301319">math.DS/0301319</a>
+	<li>Cesar Maldonado, "Fluctuation Bounds for Chaos Plus Noise in Dynamical Systems", <a href="http://dx.doi.org/10.1007/s10955-012-0553-3"><cite>Journal of Statistical Physics</cite> <strong>148</strong> (2012): 548--564</a>
+	<li>Anil Maybhate, R. E. Amritkar and D. R. Kulkarni, "Estimation
+of Initial Conditions and Secure Communication," <a
+href="http://arxiv.org/abs/nlin.CD/011003">nlin.CD/011003</a>
+	<li>Sonnet Q. H. Nguyen and Lukasz A. Turski, "On the Dirac
+Approach to Constrained Dissipative Dynamics," <a
+href="http://arxiv.org/abs/physics/0110065">physics/0110065</a>
+	<li>D. S. Ornstein and B. Weiss, "Statistical Properties of Chaotic
+Systems," <cite>Bulletin of the American Mathematical
+Society</cite> <strong>24</strong> (1991): 11--116
+	<li>Guillermo Ortega, Cristian Degli Esposti Boschi and Enrique Louis,
+"Detecting Determinism in High Dimensional Chaotic Systems," <a
+href="http://arXiv.org/abs/nlin/0109017">nlin.CD/0109017</a>
+	<li>P. Palaniyandi and M. Lakshmanan, "Estimation of System Parameters
+and Predicting the Flow Function from Time Series of Continuous Dynamical
+Systems", <a href="http://arxiv.org/abs/nlin.CD/0406027">nlin.CD/0406027</a>
+	<li>Nita Parekh and Somdatta Sinha, "Controlling Spatiotemporal
+Dynamics in Excitable Systems," SFI Working Paper 00-06-031
+	<li>Luc Pronzato et al., <cite>Dynamical Search: Applications of
+Dynamical Systems in Search and Optimization</cite>
+	<li>Ramiro Rico-Martinez, K. Krischer, G. Flaetgen, J.S. Anderson and
+I.G. Kevrekidis, "Adaptive Detection of Instabilities: An Experimental
+Feasibility Study," <a
+href="http://arxiv.org/abs/nlin.CD/0202057">nlin.CD/0202057</a>
+	<li>James C. Robinson, <cite>Infinite-Dimensional Dynamical Systems: An
+Introduction to Dissipative Parabolic PDEs and the Theory of Global
+Attractors</cite>
+	<li>Jacek Serafin, "Finitary Codes, a short survey",
+<a href="http://arxiv.org/abs/math.DS/0608252">math.DS/0608252</a>
+	<li>Eduardo D. Sontag, "For differential equations with r
+parameters, 2r+1 experiments are enough for identification," <a
+href="http://arxiv.org/abs/math.DS/0111135">math.DS/0111135</a>
+	<li>Strogatz, <cite>Nonlinear Dynamics and Chaos</cite> [Good
+undergraduate textbook for applications; not finished with it yet]
+	<li>Kazumasa A. Takeuchi, Francesco Ginelli and Hugues Chat&eacute;,
+"Lyapunov Analysis Captures the Collective Dynamics of Large Chaotic
+Systems", <a href="http://dx.doi.org/10.1103/PhysRevLett.103.154103"><cite>Physical
+Review Letters</cite> <strong>103</strong> (2009): 154103</a>
+= <a href="http://arxiv.org/abs/0907.4298">arxiv:0907.4298</a>
+	<li>Julien Tailleur and Jorge Kurchan,
+"Probing rare physical trajectories with Lyapunov weighted dynamics",
+<a href="http://arxiv.org/abs/cond-mat/0611672">cond-mat/0611672</a> ["we
+implement an efficient method that allows one to work in higher dimensions by
+selecting trajectories with unusual chaoticity"]
+	<li>Naoki Tanaka, Hiroshi Okamoto and Masayoshi Naito, "Estimating
+the active dimension of the dynamics in a time series based on an information
+criterion," <cite>Physica D</cite> <strong>158</strong> (2001): 19--31
+	<li>Sorin Tanase-Nicola and Jorge Kurchan, "Statistical-mechanical
+formulation of Lyapunov exponents," <a
+href="http://arxiv.org/abs/cond-mat/0210380">cond-mat/0210380</a>
+	<li>Ioana Triandaf, Erik M. Bollt and Ira B. Schwartz, "Approximating
+stable and unstable manifolds in experiments,"
+<cite>Physical Review E</cite> <strong>67</strong> (2003): 037201
+	<li>Divakar Viswanath, Xuan Liang, Kirill Serkh, "Metric Entropy and the Optimal Prediction of Chaotic Signals", <a href="http://arxiv.org/abs/1102.3202">arxiv:1102.3202</a>
+	<li>H. White, "Algorithmic Complexity of Points in a Dynamical
+System", <cite>Ergodic Theory and Dynamical Systems</citE> <strong>13</strong>
+(1993): 807
+	<li>B. D. Wissman, L. C. McKay-Jones, and P.-M. Binder, "Entropy rate estimates from mutual information", <a href="http://dx.doi.org/10.1103/PhysRevE.84.046204"><cite>Physical Review E</cite> <strong>84</strong> (2011): 046204</a>
+	<li>Damian H. Zanette and Alexander S. Mikhailov, "Dynamical systems
+with time-dependent coupling: clustering and critical behavior", <cite>Physica
+D</cite> <strong>194</strong> (2004): 203--218
+	</ul>
+
+<ul>To write, someday, maybe:
+	<li>CRS, "Complexity and Entropy on Routes to Chaos" [Basically,
+this was going to be running <a href="http://bactra.org/CSSR/">CSSR</a> against observations from dynamical
+systems with different routes to chaos (period-doubling etc.), to see if any
+patterns popped up.]
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/chaos.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/chaos.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

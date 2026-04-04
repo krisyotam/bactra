@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Empirical Likelihood</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Empirical Likelihood</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:46</i>
+<br><i><a href="faq.html#5.4">First version</a>: 4 December 2024</i>
+
+<hr>
+
+<P>
+
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\]
+
+<P>Yet Another Inadequate Placeholder
+
+<P>This is an extremely clever idea for retaining many of the conveniences of
+ordinary likelihood-based statistical methods, when the assumptions behind
+those methods are just too much to swallow.  Embarrassingly, however, I can
+never <em>remember</em> the tricks,  so I break this out as a notebook
+in large part to force myself to re-re-re-learn it, in the hope that
+it will stick this time.
+
+<h4>Inference for the expected value of a function</h4>
+
+<P>Say we have data points \( Z_1, Z_2, \ldots Z_n \), iidly distributed
+with common distribution $\mu$.  As every schoolchild knows, the nonparametric
+maximum likelihood distribution here is the empirical distribution,
+\[
+\hat{\mu}_n(z) \equiv \frac{1}{n}\sum_{i=1}^{n}{\delta_{Z_i}(z)}
+\]
+(If you're a physicist you'd rather write the summands as \( \delta(z-Z_i) \),
+big deal.)  This is because any other distribution either puts probability mass
+on points which <em>aren't</em> observed (hence lowering the likelihood), or
+mis-allocates probability among the observed points (hence lowering the
+likelihood).
+
+<P>Now suppose we think there ought to be some restriction on the distribution,
+and that this takes the form of some aspect of the distribution matching
+some function of a parameter:
+
+
+\[
+\Expect{g(Z;\theta)} = 0
+\]
+
+<P>(In many cases, \( g(Z;\theta) = f(Z) - h(\theta) \), but some flexibility to
+allow for more complicated forms is harmless at this point.)  How do we maximize
+likelihood, non-parametrically, while respecting this constraint?
+
+<P>First, we need to recognize that it's still the case that putting any
+probability on un-observed values of $z$ just lowers the likelihood.  So we are
+only interested in distributions which re-allocate probability among the $n$
+data points.  These can of course be given by $n$ numbers \( p_1, \ldots p_n \), with \( p_i \geq 0 \), \( \sum_{i=1}^{n}{p_i} = 1 \).  Using Lagrange
+multipliers to turn the constrained problem into an unconstrained one,
+we get
+\[
+\max_{p_1, \ldots p_n, \theta}{\sum_{i=1}^{n}{\log{p_i}}} - \lambda \left( \sum_{i=1}^{n}{p_i} - 1 \right) - \gamma \sum_{i=1}^{n}{p_i g(Z_i;\theta)}
+\]
+Let's pretend that <a href="http://bactra.org/weblog/694.html">the angels</a> have told us $\theta$ so we only need to maximize over the weights.  Take derivatives and set them to zero at the optimum:
+\[
+\frac{1}{\hat{p}_i} - \hat{\lambda} - \hat{\gamma} g(Z_i;\theta) = 0
+\]
+
+<P>(Here ends the nap-time during which I am writing this; updates to follow,
+inshallah.)
+
+<P>(Resuming during a different nap-time.)
+
+\[
+\hat{p}_i = \frac{1}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}
+\]
+
+Plugging these back into the constraint equations gives us two equations in
+our two unknown Lagrange multipliers $\hat{\lambda}$ and $\hat{\gamma}$,
+so those are pinned down:
+
+\begin{eqnarray}
+\sum_{i=1}^{n}{\frac{1}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}} & = & 1\\
+\sum_{i=1}^{n}{\frac{g(Z_i;\theta)}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}} & = & 0
+\end{eqnarray}
+Now the second equation is equivalent to
+\[
+\sum_{i=1}^{n}{\frac{\hat{\gamma} g(Z_i;\theta)}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}}  =  0
+\]
+but
+\[
+\frac{\hat{\lambda}}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)} = 1 - \frac{\hat{\gamma} g(Z_i;\theta)}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}
+\]
+and so
+\[
+\frac{1}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)} = \frac{1}{\hat{\lambda}\left( 1 - \frac{\hat{\gamma} g(Z_i;\theta)}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}\right)
+\]
+After this long excursion, go back to the first, probabilities-add-up-to-one constraint equation:
+\begin{equation}
+1 & = & \sum_{i=1}^{n}{\frac{1}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}}\\
+& = & \frac{1}{\hat{\lambda}}\sum_{i=1}^{n}{1 - \frac{\hat{\gamma} g(Z_i;\theta)}{\hat{\lambda} + \hat{\gamma} g(Z_i;\theta)}}\\
+& = & \frac{1}{\hat{\lambda}}(n - 0)\\
+n & = & \hat{\lambda}
+\end{equation}
+(There's probably an easier way to get this but I'm trying to do everything from
+memory.)  So we have
+\begin{eqnarray}
+\hat{p}_i & = & \frac{1}{n + \hat{\gamma} g(Z_i;\theta)}\\
+\sum_{i=1}^{n}{\frac{g(Z_i;\theta)}{n + \hat{\gamma} g(Z_i;\theta)}} & = & 0
+\end{eqnarray}
+The second equation there won't generally simplify, but it does give us one
+equation for our one unknown $\hat{\gamma}$, as a function of $\theta$.
+
+<P>The value of the log empirical likelihood, at this optimum, is
+\[
+L(\theta) = -\sum_{i=1}^{n}{\log{\left(n + \hat{\gamma}(\theta)g(Z_i;\theta)\right)}
+\]
+which we can maximize numerically.
+
+
+<ul>See also:
+	<li><a href="large-deviation.html">Large Deviations</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+<ul>Recommended:
+	<li>Yuichi Kitamura, "Empirical Likelihood Methods in Econometrics: Theory and Practice", <a href="https://www.cambridge.org/core/books/abs/advances-in-economics-and-econometrics/empirical-likelihood-methods-in-econometrics-theory-and-practice/C16A384CE19EFDA027D45FC4BFB470A3">pp. 174--237</a> in Richard Blundell, Whitney Newey and Torsten Persson (eds.), <a href="https://doi.org/10.1017/CBO9780511607547"><cite>Advances in Economics and Econometrics: Theory and Applications, Ninth World Congress</cite></a>, <a href="https://ssrn.com/abstract=917901">ssrn/917901</a> (2006)
+	</ul>
+
+<ul>To read:
+	<li>Gianfranco Adimari and Annamaria Guolo, "A note on the asymptotic behaviour of empirical likelihood statistics", <a href="https://doi.org/10.1007/s10260-010-0137-9"><cite>Statistical Methods and Applications</cite> <strong>19</strong> (2010): 463--476</a>
+	<li>Jianqing Fan and Jian Zhang, "Sieve empirical likelihood ratio
+tests for nonparametric functions", <a
+href="https://doi.org/10%2E1214/009053604000000210"><cite>Annals of
+Statistics</cite>
+<strong>32</strong> (2004): 1858--1907</a>, <a
+href="http://arxiv.org/abs/math.ST/0503667">math.ST/0503667</a>
+	<li>Nils Lid Hjort, Ian W. McKeague, Ingrid Van Keilegom, "Extending
+the scope of empirical likelihood", <cite>Annals of
+Statistics</cite> <strong>37</strong> (2009):
+1079--1111, <a href="http://arxiv.org/abs/0904.2949">arxiv:0904.2949</a>
+	<li>K. L. Mengersen, P. Pudlo, C. P. Robert, "Bayesian computation via empirical likelihood", <a href="http://arxiv.org/abs/1205.5658">arxiv:1205.5658</a>
+	<li>Ursula U. M&uuml;ller, Anton Schick, Wolfgang Wefelmeyer, "Blockwise Empirical Likelihood and Efficiency for Markov Chains", <a href="https://doi.org/10.1111/jtsa.12825"><cite>Journal of Time Series Analysis</cite> forthcoming (2025+)</a>
+	<li>Art Owen, <citE>Empirical Likelihood</cite>
+	<li>Hanxiang Peng and Anton Schick, "Empirical likelihood approach to goodness of fit testing", <a href="https://doi.org/10.3150/12-BEJ440"><cite>Bernoulli</cite>
+<strong>19</strong> (2013): 954--981</a>
+	<li>Susanne M. Schennach, "Point estimation with exponentially tilted empirical likelihood", <a href="https://doi.org/10.1214/009053606000001208"><cite>Annals of Statistics</cite> <strong>35</strong> (2007): 634--672</a>, <a href="http://arxiv.org/abs/0708.1874">arxiv:0708.1874</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/empirical-likelihood.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/empirical-likelihood.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

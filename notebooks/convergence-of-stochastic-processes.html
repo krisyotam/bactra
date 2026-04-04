@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Convergence of Stochastic Processes</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Convergence of Stochastic Processes</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>By which I mean the convergence of sequences of <em>whole processes</em>,
+i.e., random functions &mdash; not the convergence of averages <em>along</em> a
+process, which is the subject of <a href="ergodic-theory.html">ergodic
+theory</a>, and something I understand better.  (Of course these two subjects
+are connected, the bridge being empirical process theory.)  I am especially
+interested in convergence in distribution, a.k.a. weak convergence, though
+certainly not averse to stronger modes of convergence.
+
+<P>A particularly important class of results are what are called "functional
+central limit theorems", or "Donsker theorems", or even just "invariance
+principles".  (I hate the last name, but we seem to be stuck with it.)  These
+are all assertions that the processes, appropriately re-scaled, are converging
+on a fixed limiting Gaussian process, such as the Wiener process or the
+Brownian bridge.  And just as sometimes the central limit theorem for sample
+averages gives you a Levy distribution rather than a Gaussian, sometimes you
+get convergence to a Levy process rather than a Gaussian process...
+
+<P>A second important class of results has to do with the convergence of
+discrete-time, and often discrete-valued, <a href="markov.html">Markov</a>
+chains to continuous-time Markov processes, either diffusions (which
+solve <a href="stoch-diff-eqs.html">stochastic differential equations</a>) or
+flows (which solve ordinary different equations,
+i.e., <a href="chaos.html">deterministic dynamical systems</a>).
+
+<ul>See also:
+	<li><a href="micro-macro.html">Calculating Macroscopic Consequences of Microscopic Interactions</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="mean-field-games-and-control.html">Mean-Field Games and Mean-Field Control</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	</ul>
+
+<ul>Recommended:
+	<li>Patrick Billingsley, <cite>Weak Convergence of Measures: Applications in Probability</cite>
+	<li>Stewart N. Ethier and Thomas G. Kurtz, <citE>Markov Processes: Characterization and Convergence</cite> [<a href="../weblog/algae-2006-02.html#ethier-and-kurtz">comments</a>]
+	<li>Thomas G. Kurtz
+		<ul>
+		<li><cite>Approximation of Population Processes</cite>
+[<a href="../weblog/algae-2009-05.html#kurtz">comments</a>.  Like a baby version of Ethier and Kurtz; much easier to read]
+		<li>"Solutions of Ordinary Differential Equations as Limits of Pure
+Jump Markov Processes", <cite>Journal of Applied Probability</cite> <strong>7</strong> (1970): 49--58 [<a href="http://www.jstor.org/pss/3212147">JSTOR</a>]
+		<li>"Limit Theorems for Sequences of Jump Markov Processes
+Approximating Ordinary Differential Processes", <cite>Journal of Applied Probability</cite> <strong>8</strong> (1971): 344--356 [<a href="http://www.jstor.org/pss/3211904">JSTOR</a>]
+		<li>"Semigroups of Conditioned Shifts and Approximation of Markov Processes", <a href="http://projecteuclid.org/euclid.aop/1176996305"><cite>Annals of Probability</cite> <strong>3</strong> (1975): 618--642</a>
+		</ul>
+	<li>I. I. Gikhman and A. V. Skorokhod, <cite><a href="../weblog/algae-2006-02.html#gikhman-and-skorokhod">Introduction to the Theory
+of Random Processes</a></cite>
+	<li>Olav Kallenberg, <cite><a href="../weblog/algae-2006-02.html#kallenberg">Foundations of Modern Probability</a></cite>
+	<li>David Pollard, <cite>Convergence of Stochastic Processes</cite>
+[<a href="http://www.stat.yale.edu/~pollard/1984book/">Full text free
+online</a>]
+	<li>George G. Roussas, <cite><a href="../weblog/algae-2010-10.html#roussas">Contiguity of Probability Measures: Some Applications in Statistics</a></cite>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS with
+A. Kontorovich, <cite><a
+href="http://www.stat.cmu.edu/~cshalizi/almost-none">Almost None of the Theory
+of Stochastic Processes</a></cite>
+	</ul>
+
+
+<ul>To read:
+	<li>Patrick Billingsley, <cite>Convergence of Probability
+Measures</cite>
+	<li>R. W. R. Darling, J. R. Norris, "Differential equation approximations for Markov chains", <a href="http://dx.doi.org/10.1214/07-PS121"><cite>Probability Surveys</cite> <strong>5</strong> (2008): 37--79</a>, <a href="http://arxiv.org/abs/0710.3269">arxiv:0710.3269</a>
+	<li>J&eacute;r&ocirc;me Dedecker and Sana Louhichi, "Conditional
+convergence to infinitely divisible distributions with finite variance",
+<a href="http://dx.doi.org/10.1016/j.spa.2004.12.006"><cite>Stochastic
+Processes and Their Applications</cite> <strong>115</strong> (2005): 737--768</a>
+	<li>Serguei Foss, Takis Konstantopoulos, "A note on the convergence of
+renewal and regenerative processes to a Brownian
+bridge", <a href="http://arxiv.org/abs/0708.3667">arxiv:0708.3667</a>
+	<li>P. E. Greenwood and A. N. Shiryaev, <cite>Contiguity and the
+Statistical Invariance Principle</cite>
+	<li>J. Jacod and A. N. Shiryaev, <cite>Limit Theorems for Stochastic
+Processes</cite>
+	<li>Hye-Won Kang, Thomas G. Kurtz, Lea Popovic, "Central limit theorems and diffusion approximations for multiscale Markov chain models", <a href="http://arxiv.org/abs/1208.3783">arxiv:1208.3783</a>
+	<li>Valentin Konakov, Enno Mammen, Jeannette Woerner, "Statistical convergence of Markov experiments to diffusion limits", <a href="http://arxiv.org/abs/1201.6307">arxiv:1201.6307</a>
+	<li>Ioannis Kontoyiannis, Sean P. Meyn, "Approximating a Diffusion by a Hidden Markov Model", <a href="http://arxiv.org/abs/0906.0259">arxiv:0906.0259</a>
+	<li>Peter M. Kotelenez and Thomas G. Kurtz, "Macroscopic limits for stochastic partial differential equations of McKean-Vlasov type", <a href="http://dx.doi.org/10.1007/s00440-008-0188-0"><cite>Probability Theory and Related Fields</cite> <strong>146</strong>
+ (2010): 189--222</a>
+	<li>Magda Peligrad and Sergey Utev, "A new maximal inequality and
+invariance principle for stationary
+sequences", <a href="http://dx.doi.org/10%2E1214/009117904000001035"><cite>Annals
+of Probability</cite> <strong>33</strong> (2005):
+798--815</a>, <a href="http://arxiv.org/abs/math.PR/0406606">math.PR/0406606</a>
+	<li>Ardjen Pengel, Joris Bierkens, "Strong Invariance Principles for Ergodic Markov Processes", <a href="http://arxiv.org/abs/2111.12603">arxiv:2111.12603</a>
+	<li>Anatoly V. Swishchuk
+		<ul>
+		<li><cite>Random Evolutions and Their Applications: New
+Trends</cite>
+		<li><cite>Evolution of Biological Systems in Random Media:
+Limit Theorems and Stability</cite>
+		</ul>
+	<li>Marta Tyran-Kaminska, "Convergence to L&eacute;vy stable processes under strong mixing conditions", <a href="http://arxiv.org/abs/0907.1185">arxiv:0907.1185</a>
+	<li>Ward Whitt
+		<ul>
+		<li><cite>Stochastic-Process Limits: An Introduction to
+Stochastic-Process Limits and Their Application to Queues</cite>
+[<a href="http://www.columbia.edu/~ww2040/book.html">Ward's site on the
+book</a>; includes links to PDFs of selected chapters, plus supplements with
+proofs and errata]
+		<li>"Proofs of the martingale
+FCLT", <a href="http://arxiv.org/abs/0712.1929">arxiv:0712.1929</a> =
+<cite>Probability Surveys</cite> <strong>4</strong> (2007): 268--302
+		</ul>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/convergence-of-stochastic-processes.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/convergence-of-stochastic-processes.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

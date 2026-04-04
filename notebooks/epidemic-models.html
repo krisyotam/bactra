@@ -1,0 +1,200 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Epidemic Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Epidemic Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:46</i>
+<br><i><a href="faq.html#5.4">First version</a>: 31 May 2018</i>
+
+<hr>
+
+<P>
+
+
+
+
+<P>These are a specialized class
+of <a href="stochastic-process.html">stochastic process</a>, originally
+inspired by <a href="epidemiology.html">epidemiology</a>, but widely applied in
+the social sciences, e.g., to model the spread of information through
+<a href="social-contagion.html">social contagion</a> ("going viral", as we
+say).  The most basic form divides the members of the population into two
+classes, the "susceptible" and the "infected"; contact between a susceptible
+person and an infected one can, with some probability, make the susceptible
+person infected.  This is called an "SI" model.  A natural refinement is to
+make the period of infectiousness finite, with a distinction between a formerly
+infectious person becoming susceptible again ("SIS"), or recovered or otherwise
+removed from the population ("SIR"); a delayed period between being exposed and becoming infectious (SEIR); whether the probability of transmission depends on the
+total number of infected individuals or depends on details of geography and
+social networks; etc., etc.
+
+<P>(In fact, <a href="epidemics-on-networks.html">epidemic models on networks</a> get their own
+notebook...)
+
+<ul>See also:
+	<li><a href="agent-based-modeling.html">Agent-based Modeling</a>
+	<li><a href="complex-networks.html">Complex Networks</a>
+	<li><a href="chaos.html">Dynamics</a>
+	<li><a href="ecology.html">Ecology</a>
+	<li><a href="evolution.html">Evolution</a>
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	<li><a href="memes.html">Memes and the "epidemiology of beliefs"</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+
+
+<ul>Recommended, big picture:
+	<li>M. S. Bartlett
+		<ul>
+		<li><a href="http://bactra.org/weblog/algae-2012-08.html#bartlett"><cite>Stochastic Population Models in Ecology and Epidemiology</cite></a>
+		<li>"The Relevance of Stochastic Models for Large-Scale Epidemiological Phenomena", <a href="https://doi.org/10.2307/2985217"><cite>Journal of the Royal Statistical Society</cite> C <strong>13</strong> (1964): 2--8</a>
+		</ul>
+	<li>D. J. Daley and J. Gani, <a href="http://bactra.org/weblog/algae-2020-04.html#daley-gani"><cite>Epidemic Modelling: An Introduction</cite></a>
+	<li>Lisa Sattenspiel (with Alun Lloyd), <a href="http://bactra.org/weblog/sattenspiel"><cite>The Geographic Spread of Infectious Diseases: Models and Applications</cite></a> [While obviously focused
+on the spatial aspects, this actually presumes no particular background in
+epidemic models, and so can serve as a good introduction.  <a href="https://www.jstor.org/stable/j.ctt7rxzd">JSTOR</a>]
+	</ul>
+
+<ul>Recommended, good treatments in broader textbooks:
+	<li>Nino Boccara, <cite>Modeling Complex Systems</cite> [ <a href="../reviews/boccara/">Review</a>]
+	<li>Stephen P. Ellner and John Guckenheimer, <cite>Dynamic Models in Biology</cite>
+	</ul>
+
+<ul>Recommended (historical):
+	<li>A. J. Lotka, <cite>Elements of Mathematical Biology</cite>, ch. VIII [It's become conventional to attribute epidemic models of this sort to Ross's work on malaria, and while that was certainly very important, Lotka's contemporary review of the literature, originally published in 1924, makes it clear that this was much more of a collective effort (as one might expect)]
+	</ul>
+
+
+<ul>Recommended, close-ups:
+	<li>Roy M. Anderson and Robert M. May, "Population biology of infectious diseases"
+		<ul>
+		<li>"Part I", <a href="https://doi.org/10.1038/280361a0"><cite>Natur</cite> <strong>280</strong> (1979): 361--367</a>
+		<li>"Part II", <a href="https://doi.org/10.1038/280455a0"><cite>Nature</cite> <strong>280</strong> (1979): 455--461</a>
+		</ul>
+	<li>D. J. Daley, D. G. Kendall, "Stochastic Rumours",
+<a href="https://doi.org/10.1093/imamat/1.1.42"><cite>IMA Journal of Applied Mathematics</cite> <strong>1</strong> (1965): 42--55</a> [The interesting twist here on a standard SIR model is that they assume you stop spreading the rumor on encountering someone who's already heard it, so \( I + I \rightarrow 2R \) and \( I+R \rightarrow 2R \).  This, naturally, makes it very hard for the rumor to reach everyone...]
+	<li>Peter Sheridan Dodds, Duncan J. Watts, "A generalized model of social and biological contagion", <a href="https://doi.org/	10.1016/j.jtbi.2004.09.006">Journal of Theoretical
+Biology</cite> <strong>232</strong> (2005): 587--604</a>, <a href="http://arxiv.org/abs/1705.10783">arxiv:1705.10783</a>
+	<li>Jonas L. Juul, Kaare Gr&aelig;sb&oslash;ll, Lasse Engbo Christiansen, Sune Lehmann, "Fixed-time descriptive statistics underestimate extremes of epidemic curve ensembles", <a href="https://doi.org/10.1038/s41567-020-01121-y"><cite>Nature Physics</cite> <strong>17</strong> (2021): 5--8</a>, <a href="http://arxiv.org/abs/2007.05035">arxiv:2007.05035</a>
+	<li>R. M. May and R. M. Anderson, "The Transmission Dynamics of Human Immunodeficiency Virus (HIV)", <a href="https://doi.org/10.1098/rstb.1988.0108"><cite>Philosophical Transactions of the Royal Society of London</cite> B <strong>321</strong> (1988): 565--607</a> [This remarkable paper is the oldest one I can find which works out the consequences for an SIR model of  randomly-varying but uncorrelated node degrees (section 4.1).  Further commentary under
+<a href="epidemics-on-networks.html">epidemics on networks</a>.  <a href="https://www.jstor.org/stable/2396822">JSTOR</a>.]
+	<li>Robert M. May, Sunetra Gupta, Angela R. McLean, "Infectious Disease Dynamics: What Characterizes a Successful Invader?", <a href="https://www.jstor.org/stable/3067042"><cite>Philosophical Transactions: Biological Sciences</cite> <strong>356</strong> (2001): 899+901--910</a>
+	<li>Omar Melikechi, Alexander L. Young, Tao Tang, Trevor Bowman, David Dunson, James Johndrow, "Limits of epidemic prediction using SIR models", <a href="http://arxiv.org/abs/2112.07039">arxiv:2112.07039</a> [<a href="https://pinboard.in/u:cshalizi/b:74293ce53c25">My comments</a>]
+	<li>Joel C. Miller, "A note on the derivation of epidemic final sizes",
+<a href="https://doi.org/10.1007/s11538-012-9749-6"><cite>Bulletin of Mathematical Biology</cite> <strong>74</strong> (2012): 2125--2141</a> [<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3506030/">PubMed</a>.  Thanks to Carl
+Bergstrom, somewhere or other, for the pointer.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="http://www.stat.cmu.edu/~cshalizi/dm/20/special/epidemics.html">Lecture slides on epidemic models, 16 April 2020</a>
+	</ul>
+
+<ul>To read:
+	<li>N. T. Bailey, <cite>The Mathematical Theory of Epidemics</cite>
+	<li>Lamia Belhadji, "Ergodicity and hydrodynamic limits for an epidemic model", <a href="http://arxiv.org/abs/0710.5185">arxiv:0710.5185</a>
+	<li>Tom Britton and Etienne Pardoux (eds.), <a href="https://doi.org/10.1007/978-3-030-30900-8"><cite>Stochastic Epidemic Models with Inference</cite></a>
+	<li>Odo Diekmann, Hans Heesterbeek and Tom Britton, <a href="https://www.jstor.org/stable/j.cttq9530"><cite>Mathematical Tools for Understanding Infectious Disease Dynamics</cite></a>
+	<li>Peter Sheridan Dodds, "Slightly generalized Generalized Contagion: Unifying simple models of biological and social spreading", <a href="http://arxiv.org/abs/1708.09697">arxiv:1708.09697</a>
+	<li>Romain Guy, Catherine Lar&eacute;do, Elisabeta Vergu, "Approximation of epidemic models by diffusion processes and their statistical inference", <a href="http://arxiv.org/abs/1305.3492">arxiv:1305.3492</a>
+	<li>Stefan Hohenegger, Francesco Sannino, "Renormalisation Group Methods for Effective Epidemiological Models", <a href="http://arxiv.org/abs/2402.16409">arxiv:2402.16409</a>
+	<li>Valerie Isham and Graham Medley (eds.), <a href="http://cambridge.org/9780521059961"><cite>Models for
+Infectious Human Diseases: Their Structure and Relation to Data</a><cite>
+	<li>Matt J. Keeling and Pejman Rohani, <a href="https://www.jstor.org/stable/j.ctvcm4gk0"><cite>Modeling Infectious Diseases in Humans and Animals</cite></a>
+	<li>Amanda A. Koepke, Ira M. Longini, Jr., M. Elizabeth Halloran, Jon Wakefield, Vladimir N. Minin, "Predictive Modeling of Cholera Outbreaks in Bangladesh", <a href="http://arxiv.org/abs/1402.0536">arxiv:1402.0536</a>
+	<li>Maia Martcheva, <a href="http://www.springer.com/gp/book/9781489976116"><cite>An Introduction to Mathematical Epidemiology</cite></a>
+	<li>Ning Ning and Edward Ionides, "Systemic infinitesimal over-dispersion on graphical dynamic models", <a href="https://doi.org/10.1007/s11222-024-10443-3"><cite>Statistics and Computing</cite> <strong>34</strong> (2024): 147</a>
+	<li>Victor M. Panaretos, "Partially observed branching processes for
+stochastic
+epidemics", <a href="https://doi.org/10.1007/s00285-006-0062-6"><cite>Journal
+of Mathematical Biology</cite> <strong>54</strong> (2007): 645--668</a>
+	<li>Ana Pastore y Piontti, Nicola Perra, Luca Rossi, Nicole Samay and Alessandro Vespignani, <a href="https://doi.org/10.1007/978-3-319-93290-3"><cite>Charting the Next Pandemic: Modeling Infectious Disease Spreading in the Data Science Age</cite></a>
+	<li>Steffen Unkel, C. Paddy Farrington, Paul H. Garthwaite, Chris Robertson, Nick Andrews, "Statistical methods for the prospective detection of infectious disease outbreaks: a review", <a href="https://doi.org/ 10.1111/j.1467-985X.2011.00714.x"><cite>Journal
+of the Royal Statistical Society</cite> A forthcoming (2011)</a>
+	<li>Emilia Vynnycky  and Richard G. White, <cite>An Introduction to Infectious Disease Modelling</cite>
+	</ul>
+
+<ul>To write (maybe):
+	<li>CRS, "Fisher Information and (Near) Partial Identification for SIR Models and Logistic Growth Curves"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/epidemic-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/epidemic-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

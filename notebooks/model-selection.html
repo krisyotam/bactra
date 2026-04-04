@@ -1,0 +1,547 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Model Selection</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Model Selection</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 10 Feb 2026 21:39</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>(Reader, please make your own suitably awful pun about the different senses
+of "model selection" here, as a discouragement to those finding this page
+through prurient searching.  Thank you.)
+
+<P>In <a href="statistics.html">statistics</a>
+and <a href="learning-inference-induction.html">machine learning</a>, "model
+selection" is the problem of picking among different mathematical models which
+all purport to describe the same data set.  This notebook will not (for now)
+give advice on it; as usual, it's more of a place to organize my thoughts and
+references...
+
+<P>Classification of approaches to model selection (probably not really
+exhaustive but I can't think of others, right now):
+<dl>
+<dt>Direct optimization of some measure of goodness of fit or risk on training
+data.</dt>
+<dd>Seems implicit in a lot of work which points to marginal improvements in
+<a href="../weblog/874.html">"the proportion of variance explained"</a>,
+mis-classification rates, "perplexity", etc.  Often, also, a recipe for
+over-fitting and chasing snarks.  What's wanted is (almost always) some way of
+measuring the ability to generalize to new data, and in-sample performance is a
+biased estimate of this.  Still, with <em>enough</em> data, if the gods
+of <a href="ergodic-theory.html">ergodicity</a> are kind, in-sample performance
+is representative of generalization performance, so perhaps this will work
+asymptotically, though in many cases the researcher will never even glimpse
+Asymptopia across the Jordan.</dd>
+
+<dt>Optimize fit with model-dependent penalty</dt>
+<dd>Add on a term to each model which supposed indicates its ability to
+over-fit.  (Adjusted R^2, AIC, BIC, ..., all do this in terms of the number of
+parameters.)  Sounds reasonable, but I wonder how many actually work better, in
+practice, than direct optimization.  (See Domingos for some depressing evidence
+on this score.)</dd>
+<dd>Classical two-part <a href="mdl.html">minimum description length</a>
+methods were penalties; I don't yet understand one-part MDL.</dd>
+
+<dt>Penalties which depend on the model <em>class</em></dt>
+<dd>Measure the capacity of a class of models to over-fit;
+penalize <em>all</em> models in that class accordingly, regardless of their
+individual properties.  Outstanding example: Vapnik's "structural risk
+minimization" (provably consistent under some circumstances).  Only
+sporadically coincides with *IC-type penalties based on the number of
+parameters.</dd>
+
+<dt><a href="cross-validation.html">Cross-validation</a></dt>
+<dd>Estimate the ability to generalize to different data by, in fact, using
+different data. Maybe the "industry standard" of machine learning.  Query, how
+are we to know how much different data to use?</dd>
+
+<dd>Query, how are we to cross-validate when we have complex, relational data?
+That is, I understand how to do it for independent samples, and I even
+understand how to do it for <a href="time-series.html">time series</a>, but I
+do not understand how to do it
+for <a href="network-data-analysis.html">networks</a>, and I don't think I am
+alone in this.  (Well, I understand how to do it for Erdos-Renyi networks,
+because that's back to independent samples...) [Update, August 2019: If you
+follow that last link, you will now see a bunch of references about
+CV for networks; I am happy that a lot of this work was done here in the CMU Statistics Department, and even happier that I didn't have to do it.]</dd>
+
+<dt>The method of sieves</dt>
+<dd>Directly optimize the fit, but within a constrained
+class of models; relax the constraint as the amount of data grows.  If the
+constraint is relaxed slowly enough, should converge on the truth.  (Ordinary
+parametric inference, within a single model class, is a limiting case where the
+constraint is relaxed infinitely slowly, and we converge on the pseudo-truth
+within that class [provided we have a consistent estimator].)</dd>
+
+<dt>Encompassing models</dt>
+<dd>The sampling distribution of any estimator of any model class is a function
+of the true distribution.  If the true model class has been well-estimated, it
+should be able to predict what other, <em>wrong</em> model classes will
+estimate, but not vice versa.  In this sense the true model class "encompasses
+the predictions" of the wrong ones.  ("Truth is the criterion both of itself
+and of error.")</dd>
+
+<dt>General or covering models</dt>
+<dd>Come up with a single model class which includes all the interesting model
+classes as special cases; do ordinary estimation within it.  Getting a
+consistent estimator of the additional parameters this introduces is often
+non-trivial, and interpretability can be a problem.</dd>
+
+<dt>Model averaging</dt>
+<dd>Don't try to pick the best or correct model; use them all with different
+weights.  Chose the weighting scheme so that if one is best, it will tend to be
+more and more influential.  Often I think the improvement is not so much from
+using multiple models as from smoothing, since estimates of
+<em>the single best model</em> are going to be more noisy than estimates
+of <em>a bunch of models which are all pretty good</em>.  (This leads
+to <a href="ensemble-ml.html">ensemble methods</a>.)
+
+<dt>Adequacy testing</dt>
+<dd>The correct model should be able to encode the data as uniform IID noise.
+Test whether "residuals", in the appropriate sense, are IID uniform.  Reject
+models which can't hack it.  Possibly none of the models on offer is adequate;
+this, too, is informative.  Or: models make specific probabilistic assumptions
+(IID Gaussian noise, for example); test those.  Mis-specification testing.</dd>
+</dl>
+
+<P>The machine-learning-ish literature on model selection doesn't seem to ever
+talk about setting up experiments to select among models; or do I just not read
+the right papers there?  (The statistical literature on experimental design
+seems to tend to talk about "model discrimination" rather than "model
+selection".)  --- <strong>Update, 2023-05-04</strong>: That statement is now,
+thankfully, obsolete; there's definitely "active learning" work which does
+this, though how well it works is a different question.
+
+<P>Two technical issues spun off from here:
+<ol>
+<li> <a href="variable-selection.html">Variable selection</a> for <a href="regression.html">regression</a> models (and classifiers), i.e., picking which variables should go in to the model as regressors.
+<li> <a href="post-model-selection-inference.html">Post-model-selection
+inference</a>, i.e., how having picked a model by model selection (rather than
+receiving the model <a href="http://bactra.org/weblog/694.html">directly from
+the angels</a>) alters inferential statistics like hypothesis tests and
+confidence sets, and how to compensate.
+</ol>
+
+<ul>See also:
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="mdl.html">The Minimum Description Length Principle</a>
+	<li><a href="occams-razor.html">Occam's Razor</a>
+	<li><a href="random-time-changes.html">Random Time Changes for Stochastic Processes</a>
+	</ul>
+
+
+<ul>Recommended, big-picture:
+	<li>Gerda Claeskens and Nils Lid Hjort, <cite>Model Selection
+and Model Averaging</cite> [Review: <a href="../reviews/claeskens-hjort.html">How Can You Choose Just One?</a>]
+	<li>Bruce E. Hansen, "Challenges for Econometric Model
+Selection", <cite>Econometric Theory</cite> <strong>21</strong> (2005): 60--68
+["Standard econometric model selection methods are based on four fundamental
+errors in approach: parametric vision, the assumption of a true
+[data-generating process], evaluation based on fit, and ignoring the impact of
+model uncertainty on inference. Instead, econometric model selection methods
+should be based on a semiparametric vision, models should be viewed as
+approximations, models should be evaluated based on their purpose, and model
+uncertainty should be incorporated into inference
+methods."  <a href="http://www.ssc.wisc.edu/~bhansen/papers/et_05.html">PDF</a>]
+	<li>Trevor Hastie, Robert Tibshirani and Jerome Friedman, <cite>The
+Elements of Statistical Learning: Data Mining, Inference, and Prediction</cite>
+	<li>C. R. Rao and Y. Wu, with discussion by Sadanori Konishi and Rahul
+Mukerjee, <a href="http://dx.doi.org/10.1214/lnms/1215540960">"On Model
+Selection", in P. Lahiri (ed.), <cite>Model Selection</cite>, pp. 1--64</a>
+[Thorough review paper, if from a rather old-school statistical-theory
+perspective.  The rest of the volume is too Bayesian to be of interest to me.]
+	<li>Brian Ripley, "Selecting Amongst Large Classes of Models"
+[Talk slides (<a href="http://www.stats.ox.ac.uk/~ripley/Nelder80.pdf">PDF</a>), but informative, chatty, and approvable]
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Alekh Agarwal, John C. Duchi, Peter L. Bartlett, Clement Levrard, "Oracle inequalities for computationally budgeted model selection" [<a href="http://colt2011.sztaki.hu/colt2011_submission_82.pdf">COLT 2011</a>]
+	<li>Sylvain Arlot
+		<ul>
+		<li>"V-fold cross-validation improved: V-fold
+penalization",
+<a href="http://arxiv.org/abs/0802.0566">arxiv:0802.0566</a> [Seeing
+cross-validation as a penalization method, and improving it accordingly by
+strengthening the penalty term]
+		<li>"Model selection by resampling penalization",
+<cite>Electronic Journal of Statistics</cite> <strong>3</strong> (2009):
+557--624, <a href="http://arxiv.org/abs/0906.3124">arxiv:0906.3124</a>
+		</ul>
+	<li>Pierre Alquier and Olivier Wintenberger, "Model selection and
+randomization for weakly dependent time series
+forecasting", <a href="http://dx.doi.org/"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 883--913</a>,
+<a href="http://arxiv.org/abs/0902.2924">arxiv:0902.2924</a>
+	<li>A. C. Atkinson and A. N. Donev, <cite><a href="../reviews/atkinson-donev/">Optimum Experimental
+Design</a></cite>
+	<li>Leo Breiman, "Heuristics of Instability and Stabilization in Model
+Selection," <a href="http://dx.doi.org/10.1214/aos/1032181158"><cite>Annals of Statistics</cite> <strong>24</strong> (1996):
+2350--2383</a>
+	<li>Peter B&uuml;hlmann and Sara van de Geer, <cite>Statistics for
+High-Dimensional Data: Methods, Theory and Applications</a></cite>
+[State-of-the art (2011) compendium of what's known about using the Lasso, and
+related methods, for model
+selection.  <a href="../weblog/algae-2011-12.html#buhlmann-van-de-geer">Mini-review</a>]
+	<li>Nicolo Cesa-Bianchi and Gabor Lugosi, <citE>Prediction, Learning,
+and Games</cite>
+[<a href="../weblog/algae-2008-07.html#prediction">Mini-review</a>.  For
+avoiding model selection in favor of adaptively-weighted combinations of
+models.]
+	<li>Snigdhansu Chatterjee, Nitai D. Mukhopadhyay, "Risk and resampling
+under model
+uncertainty", <a href="http://arxiv.org/abs/0805.3244">arxiv:0805.3244</a> [an
+interesting approach to model averaging with provably good frequentist
+properties, via bootstrapping --- for a trivial linear-Gaussian problem; not
+clear to me how to generalize]
+	<li>D. R. Cox, "Tests of Separate Families of
+Hypotheses", <a href="http://projecteuclid.org/euclid.bsmsp/1200512162"><cite>Proceedings of the Fourth
+Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 1 (Univ. of Calif. Press,
+1961), 105-123</a> [The origins of Cox's test for non-nested hypotheses]
+	<li><a href="http://www.cs.washington.edu/homes/pedrod/">Pedro
+Domingos</a>
+		<ul>
+		<li>"The Role of Occam's Razor in Knowledge Discovery," <cite>Data
+Mining and Knowledge Discovery,</cite> <strong>3</strong> (1999) [<a
+href="http://www.cs.washington.edu/homes/pedrod/papers/dmkd99.pdf">PDF</a>]
+		<li>"Process-Oriented Estimation of Generalization Error" [<a href="http://www.cs.washington.edu/homes/pedrod/papers/ijcai99.pdf">PDF</a>]
+		<li>"A Process-Oriented Heuristic for Model Selection"
+[<a
+href="http://www.cs.washington.edu/homes/pedrod/papers/mlc98.pdf">PDF</a>]
+		</ul>
+	<li>Marcus Hutter, "The Loss Rank Principle for Model Selection",
+<a href="http://arxiv.org/abs/math.ST/0702804">math.ST/0702804</a> [This is a
+simplified form of <a href="../reviews/mayo-error/">Deborah Mayo's
+"severity"</a>.]
+	<li><a href="http://web.me.com/pascal.massart/Site/Home.html">Pascal Massart</a>, <cite>Concentration Inequalities and Model
+Selection</cite> [Using <a href="empirical-process-theory.html">empirical process theory</a> to get finite-sample, i.e.,
+non-asymptotic, risk bounds for various forms
+of model selection.  Available for free as
+a <a href="http://eprints.pascal-network.org/archive/00002827/">large PDF
+preprint</a>.  <a href="../weblog/algae-2010-01.html#massart">Mini-review</a>]
+	<li>Charles Mitchell and Sara van de Geer, "General Oracle Inequalities
+for Model
+Selection", <a href="http://dx.doi.org/10.1214/08-EJS254"><cite>Electronic
+Journal of Statistics</cite> <strong>3</strong> (2009): 176--204</a> [Analyzes
+a data-set splitting scheme (like cross-validation with only one "fold")]
+	<li>Douglas Rivers and Quang H. Vuong, "Model selection tests for
+nonlinear dynamic
+models", <a href="htttp://dx.doi.org/10.1111/1368-423X.t01-1-00071">The
+Econometrics Journal</cite> <strong>5</strong> (2002): 1--39</a>
+	<li>Aris Spanos, "Curve-Fitting, the Reliability of Inductive
+Inference and the Error-Statistical Approach", <a href="http://dx.doi.org/10.1086/525643"><cite>Philosophy of Science</cite> <strong>74</strong> (2007): 1046--1066</a> [<a
+href="http://www.econ.vt.edu/seminars/seminarpapers/2006/spanos-curvefitting.pdf">PDF preprint</a>]
+	<li>T. P. Speed and Bin Yu, "Model selection and prediction: Normal regression", <a href="https://doi.org/10.1007/BF00773667"><cite>Annals of
+the Institute of Statistical Mathematics</cite> <strong>45</strong> (1993):
+35--54</a>
+	<li>David J. Spiegelhalter, Nicola G. Best, Bradley P. Carlin and
+Angelika van der Linde, "Bayesian Measures of Model Complexity and
+Fit", <cite>Journal of the Royal Statistical Society
+B</cite> <strong>64</strong> (2002): 583--639
+[<a href="http://www.soe.ucsc.edu/~draper/DIC.pdf">PDF reprint</a>.  However,
+see Claeskens and Hjort, especially p. 92, for a discussion of how this just
+turns into the Takeuchi (= "model-robust" Akaike) IC in the large-sample
+limit.]
+	<li>Ryan J. Tibshirani, "Degrees of Freedom and Model Search", <a href="http://arxiv.org/abs/1402.1920">arxiv:1402.1920</a>
+	<li>Sara van de Geer, <cite>Empirical Process Theory in
+</cite>M<cite>-Estimation</cite>
+	<li>V. N. (=Vladimir Naumovich) Vapnik, <cite>The Nature of Statistical
+Learning Theory</cite> [Review: <a href="../reviews/vapnik-nature/">A Useful
+Biased Estimator</a>]
+	<li>Quang H. Vuong, "Likelihood Ratio Tests for Model Selection and
+Non-Nested Hypotheses", <cite>Econometrica</cite> <strong>57</strong> (1989):
+307--333
+	<li>Jianming Ye, "On Measuring and Correcting the Effects of Data Mining and Model Selection", <a href="http://dx.doi.org/10.1080/01621459.1998.10474094"><cite>Journal of the American Statistical Association</cite> <strong>93</strong> (1998): 120--131</a>
+	</ul>
+
+<ul>Recommendation in limbo:
+	<li>George Casella and Guido Consonni, "Reconciling Model Selection and
+Prediction", <a href="http://arxiv.org/abs/0903.3620">arxiv:0903.3620</a> [This
+is about the issue of whether it is possible for one and the same model
+selection procedure to both be consistent and to have the (asymptotic) minimax
+rate for prediction error.  The original demonstration that this is not
+possible is in the 2005 paper by Prof. Yuhong Yang (referenced below).  Casella
+and Consonni try to characterize the set of counter-examples.  They argue that
+this set, as they work it out, is "pathological".  However, Prof. Yang informs
+me that their characterization rests on something of a mis-apprehension of the
+results in question, which can create a set of counter-examples
+for <em>any</em> procedure.  This brings home to me that I do not yet know
+enough about this corner of the literature to have an opinion.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>Xiaoran Yan, Jacob E. Jensen, Florent Krzakala, Cristopher Moore, CRS, Lenka Zdeborova, Pan Zhang and Yaojia Zhu, "Model Selection for Degree-corrected Block Models", <a href="http://arxiv.org/abs/1207.3994">arxiv:1207.3994</a>
+	</ul>
+
+<ul>To read:
+	<li>Animashree Anandkumar, Vincent Y.F. Tan, Alan. S. Willsky, "High-Dimensional Gaussian Graphical Model Selection: Tractable Graph Families", <a href="http://arxiv.org/abs/1107.1270">arxiv:1107.1270</a>
+	<li>Sylvain Arlot, "Choosing a penalty for model selection in heteroscedastic regression", <a href="http://arxiv.org/abs/0812.3141">arxiv:0812.3141</a>
+	<li>Sylvain Arlot and Alain Celisse, "A survey of cross-validation
+procedures for model
+selection", <a href="http://projecteuclid.org/euclid.ssu/1268143839"><cite>Statistics
+Surveys</cite>
+<strong>4</strong> (2010): 40--79</a>
+	<li>Sylvain Arlot and Pascal Massart, "Data-driven Calibration of
+Penalties for Least-Squares
+Regression", <a href="http://jmlr.csail.mit.edu/papers/v10/arlot09a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>10</strong> (2009): 245--279</a>
+	<li>Florent Autin, Erwan Le Pennec, Jean-Michel Loubes, Vincent Rivoirard, "Maxisets for Model Selection", <a href="http://arxiv.org/abs/0802.4192">arxiv:0802.4192</a> ["the maximal spaces (maxisets) where model selection procedures attain a given rate of convergence"]
+	<li>A. R. Baigorri, C. R. Goncalves, P. A. A. Resende, "Markov Chain Order Estimation and Relative Entropy", <a href="http://arxiv.org/abs/0910.0264">arxiv:0910.0264</a>
+	<li>Maria Maddalena Barbieri and James O. Berger, "Optimal Predictive
+Model Selection", <citE>Annals
+of Statistics</cite> <strong>32</strong> (2004): 870--897, <a
+href="http://arxiv.org/abs/math.ST/0406464">math.ST/0406464</a> [Unfortunately,
+Bayesian]
+	<li>Andrew Barron, Lucien Birg&eacute;, and Pascal Massart, "Risk
+bounds for model selection via penalization", <citE>Probability Theory and
+Related Fields</cite> <strong>113</strong> (1999): 301--413
+	<li>Lucien Birg&eacute;
+		<ul>
+		<li>"The Brouwer Lecture 2005: Statistical estimation with
+model
+selection", <a href="http://arxiv.org/abs/math.ST/0605187">math.ST/0605187</a>
+		<li>"Model selection for Poisson processes",
+<a href="http://arxiv.org/abs/math/0609549">math/0609549</a>
+		</ul>
+	<li>Lucien Birg&racute; and Pascal Massart
+		<ul>"Minimal Penalties for Gaussian
+Model Selection", <a
+href="http://dx.doi.org/10.1007/s00440-006-0011-8"><cite>Probability Theory and
+Related Fields</cite> <strong>138</strong> (2007): 33--73</a>
+		<li>"From model selection to adaptive estimation", pp. 55--87
+in Pollard, Torgersen and Yang (eds.), <cite>Fetschrift for Lucien Le Cam:
+Research Papers in Probability and Statistics</cite> (1997)
+		</ul>
+	<li>Gilles Blanchard, Olivier Bousquet, Pascal Massart, "Statistical performance of support vector machines", <cite>Annals of Statistics</cite> <strong>36</strong> (2008): 489--531, <a href="http://arxiv.org/abs/0804.0551">arxiv:0804.0551</a>
+	<li>Borowiak, <cite>Model Discrimination for Nonlinear Regression
+Models</cite>
+	<li>Kenneth P. Burnham and David R. Anderson, <cite>Model Selection and
+Inference: A Practical Information-Theoretic Approach</cite> [Here, "information-theoretic" just seems to mean "AIC"]
+	<li>Daniel R. Cavagnaro, Jay I. Myung, Mark A. Pitt and Janne V. Kujala,
+"Adaptive Design Optimization: A Mutual Information-Based Approach to Model Discrimination in Cognitive Science", <a href="http://dx.doi.org/"><cite>Neural
+Computation</cite> <Strong>22</strong> (2010): 887--905</a>
+	<li>Gavin C. Cawley, Nicola L. C. Talbot, "On Over-fitting in Model
+Selection and Subsequent Selection Bias in Performance
+Evaluation", <a href="http://jmlr.csail.mit.edu/papers/v11/cawley10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 2079--2107</a>
+	<li>A. E. Clark and C. G. Troskie, "Time Series and Model Selection",
+<a href="http://dx.doi.org/10.1080/03610910701884153"><cite>Communications in Statistics: Simulation and computing</citE>
+<strong>37</strong> (2008): 766--771</a> [Simulation study of the accuracy of
+different information criteria]
+	<li>Kevin A. Clarke, "A Simple Distribution-Free
+Test for Nonnested Hypotheses" [<a href="http://www.rochester.edu/college/psc/clarke/ClarkePA.pdf">PDF preprint</a>]
+	<li>Guilhem Coq, Olivier Alata, Marc Arnaudon and Christian Olivier,
+"An improved method for model selection based on Information Criteria",
+<a href="http://arxiv.org/abs/math.ST/0702540">math.ST/0702540</a>
+	<li>Michiel Debruyne, Mia Hubert, Johan A.K. Suykens, "Model Selection in Kernel Based Regression using the Influence Function", <a href=""><cite>Journal of Machine Learning Research</cite> <strong>9</strong> (2008): 2377--2400</a>
+	<li>Charanpal Dhanjal, Nicolas Baskiotis, St&eacute;phan Cl&eacute;men&ccdeil;on and Nicolas Usunier, "An Empirical Comparison of V-fold Penalisation and Cross Validation for Model Selection in Distribution-Free Regression", <a href="http://arxiv.org/abs/1212.1780">arxiv:1212.1780</a>
+	<li>Hugo Jair Escalante, Manuel Montes, Luis Enrique Sucar, "Particle
+Swarm Model Selection",
+<a href="http://jmlr.csail.mit.edu/papers/v10/escalante09a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>10</strong> (2009): 405--440</a>
+	<li>Robin J. Evans, "Model selection and local geometry", <a href="https://doi.org/10.1214/19-AOS1940"><cite>Annals of Statistics</cite> <strong>48</strong> (2020): 3513--3544</a>, <a href="http://arxiv.org/abs/1801.08364">arxiv:1801.08364</a>
+	<li>Fr&eacute;d&eacute;ric Ferraty, Peter Hall, "An Algorithm for Nonlinear, Nonparametric Model Choice and Prediction", <a href="http://arxiv.org/abs/1401.8097">arxiv:1401.8097</a>
+	<li>Magalie Fromont, "Model selection by bootstrap penalization for
+classification", <a
+href="http://dx.doi.org/10.1007/s10994-006-7679-y"><cite>Machine
+Learning</cite>
+<strong>66</strong> (2007): 165--207</a>
+	<li>Elisabeth Gassiat, Ramon Van Handel, "Consistent order estimation and minimal penalties", <a href="http://arxiv.org/abs/1002.1280">arxiv:1002.1280</a>
+	<li>Christophe Giraud, "Estimation of Gaussian graphs by model
+selection", <a href="http://arxiv.org/abs/0710.2044">arxiv:0710.2044</a>
+	<li>Alexander Goldenshluger and Eitan Greenshtein, "Asymptotically
+minimax regret procedures in regression model selection and the magnitude of
+the dimension
+penalty", <a href="http://dx.doi.org/10.1214/aos/1015957473"><cite>Annals of
+Statistics</cite> <strong>28</strong> (2000): 1620--1637</a> [Via Kevin Kelly.]
+	<li>Christian Gourieroux and Alain Monfort, "Testing, Encompassing, and
+Simulating Dynamic Econometric Models", <cite>Econometric Theory</cite>
+<strong>11</strong> (1995): 195--228 [<a href="http://www.jstor.org/pss/3532571">JSTOR</a>]
+	<li>Sonja Greven and Thomas Kneib, "On the behaviour of marginal and
+conditional AIC in linear mixed models", <a href="http://dx.doi.org/10.1093/biomet/asq042"><Cite>Biometrika</cite> <strong>97</strong> (2010): 773--789</a>
+	<li>Jenny H&auml;ggstr&ouml;m and Xavier de Luna, "Estimating
+Prediction Error: Cross-Validation vs. accumulated Prediction Error",
+<a href="http://dx.doi.org/10.1080/03610911003650409"><cite>Communications in Statistics: Simulation
+and Computation</citE> <strong>39</strong> (2010): 880--898<a>
+	<li>David F. Hendry and Jurgen A. Doornik, <cite><a href="http://mitpress.mit.edu/9780262028356">Empirical Model Discovery and Theory Evaluation: Automatic Selection Methods in Econometrics</a></cite>
+	<li>Benjamin Hofner, Torsten Hothorn, Thomas Kneib, and Matthias Schmid, "A Framework for Unbiased Model Selection Based on Boosting", <a href="http://dx.doi.org/10.1198/jcgs.2011.09220"><cite>Journal of Computational and Graphical Statistics</cite>
+forthcoming (2011)</a>
+	<li>Xiaoming Huo, Xuelei (Sherry) Ni, "When do stepwise algorithms meet subset selection criteria?", <a href="https://doi.org/10.1214/009053606000001334"><cite>Annals of Statistics</cite> <strong>35</strong> (2007): 870--887</a>, 
+<a href="http://arxiv.org/abs/0708.2149">arxiv:0708.2149</a>
+	<li>Ching-Kang Ing, "Accumulated prediction errors, information criteria and optimal forecasting for autoregressive time series", <citE>Annals of
+Statistics</cite> <strong>35</strong> (2007): 1238--1277, <a href="http://arxiv.org/abs/0708.2373">arxiv:0708.2373</a>
+	<li>Nicholas M. Kiefer and Hwan-Sik Choi, "Robust Model Selection in
+Dynamic Models with an Application to Comparing Predictive Accuracy"
+[<A href="http://papers.ssrn.com/sol3/papers.cfm?abstract_id=945144">SSRN</a>]
+	<li>Sadanori Konishi and Genshiro Kitagawa, "Asymptotic theory for
+information crteria in model selection --- functional approach," <a
+href="http://dx.doi.org/10.1016/S0378-3758(02)00462-7"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>114</strong> (2003):
+45--61</a>
+	<li>Tri M. Le, Bertrand S. Clarke, "Model Averaging Is Asymptotically Better Than Model Selection For Prediction", <a href="https://jmlr.org/papers/v23/20-874.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 33</a>
+	<li>Matthieu Lerasle, "Optimal model selection for density estimation of stationary data under various mixing conditions", <a href="http://projecteuclid.org/euclid.aos/1311688538"><cite>Annals of Statistics</cite> <strong>39</strong> (2011): 1852--1877</a>, <a href="http://arxiv.org/abs/0911.1497">arxiv:0911.1497</a>
+	<li>Chenlei Leng, "The Residual Information Criterion, Corrected",
+<a href="http://arxiv.org/abs/0711.1918">arxiv:0711.1918</a>
+	<li>F. Liang and A. Barron, "Exact Minimax Strategies for Predictive
+Density Estimation, Data Compression, and Model Selection", <a
+href="http://dx.doi.org/0.1109/TIT.2004.836922"><cite>IEEE Transactions on
+Information Theory</cite> <strong>50</strong> (2004): 2708--2726</a>
+	<li>Wei Liu and Yuhong Yang, "Parametric or nonparametric? A parametricness index for model selection", <a href="https://doi.org/10.1214/11-AOS899"><cite>Annals of
+Statistics</cite> <strong>39</strong> (2011): 2074--2102</a>
+	<li>Han Liu, Kathryn Roeder, Larry Wasserman, "Stability Approach to Regularization Selection (StARS) for High Dimensional Graphical Models", <a href="http://arxiv.org/abs/1006.3316">arxiv:1006.3316</a>
+	<li>Andrea Mariani, Andrea Giorgetti, Marco Chiani, "Model Order Selection Based on Information Theoretic Criteria: Design of the Penalty", <a href="https://doi.org/	10.1109/TSP.2015.2414900">IEEE Transactions on Signal Processing</cite> <strong>63</strong> (2015): 2779--2789</a>, <a href="http://arxiv.org/abs/1910.03980">arxiv:1910.03980</a>
+	<li>Abraham Meidan and Boris Levin, "Choosing from Competing Theories
+in Computerised Learning", <cite>Minds and Machines</citE> <strong>12</strong>
+(2002): 119--129
+	<li>Grayham E. Mizon and Massimiliano Marcellino (eds.),
+<cite><a href="http://www.oup.com/us/catalog/general/subject/Economics/Econometrics/?view=usa&ci=9780199257324">Progressive Modelling:  Non-nested Testing and Encompassing</a></cite>
+	<li>Ali Mohammad-Djafari, "Model selection for inverse problems: Best
+choice of basis functions and model order selection," <a
+href="http://arxiv.org/abs/physics/0111020">physics/0111020</a>
+	<li>Jose Luis Montiel Olea, Pietro Ortoleva, Mallesh M Pai, Andrea Prat, "Competing Models", <a href="http://arxiv.org/abs/1907.03809">arxiv:1907.03809</a> [I'm a bit puzzled by the abstract, since it's trivial that for any Bayesian agent, $\Pr_{me}(My model is correct|Data)=1$, regardless of the data. Every Bayesian agent begins and remains 100% confident that the truth is in the support of their prior.]
+	<li>Samuel Mueller and A. H. Welsh, "Robust model selection
+in generalized linear models", <a href="http://arxiv.org/abs/0711.2349">arxiv:0711.2349</a>
+	<li>Danielle J. Navarro, "Between the Devil and the Deep Blue Sea: Tensions Between Scientific Judgement and Statistical Model Selection",
+<a href="https://doi.org/10.1007/s42113-018-0019-z"><cite>Computational Brain and Behavior</cite> <strong>2</strong> (2019): 28--34</a>
+	<li>Zacharias Psaradakis, Martin Sola, Fabio Spagnolo and Nicola Spagnolo, "Selecting nonlinear time series models using information criteria",
+<a href="http://dx.doi.org/10.1111/j.1467-9892.2009.00614.x"><cite>Journal of
+Time Series Analysis</cite>
+<strong>30</strong> (2009): 369--394</a>
+	<li>Pradeep Ravikumar, Martin J. Wainwright, and John D. Lafferty,
+"High-dimensional Ising model selection using $\ell_1$-regularized logistic
+regression", <a href="http://projecteuclid.org/euclid.aos/1268056617"><cite>Annals
+of Statistics</cite> <strong>38</strong> (2010):
+1287--1319</a>, <a href="http://arxiv.org/abs/0804.4202">arxiv:0804.4202</a>
+	<li>Jean-Francois Richard, Robert C. Marshall, and Chaohai Shen, <a href="https://doi.org/10.7551/mitpress/15636.001.0001"><cite>Encompassing: Practical Applications Through Simulation</cite></a>
+	<li>Jeremy Sabourin, William Valdar, Andrew Nobel, "A Permutation Approach for Selecting the Penalty Parameter in Penalized Model Selection", <a href="http://arxiv.org/abs/1404.2007">arxiv:1404.2007</a>
+	<li>Aris Spanos
+		<ul>
+		<li>"Statistical Induction, Severe Testing, and Model
+Validation" [<a href="http://www.error06.econ.vt.edu/spanos.pdf">Preprint</a>]
+		<li>"Statistical Model Specification vs. Model Selection: Akaike-type Criteria and the Reliability of Inference" [preprint kindly
+provided by Prof. Spanos]
+		</ul>
+	<li>Tina Toni and Michael P. H. Stumpf
+		<ul>
+		<li>"Parameter Inference and
+Model Selection in Signaling Pathway Models", <a href="http://arxiv.org/abs/0905.4468">arxiv:0905.4468</a>
+		<li>"Simulation-based model selection for dynamical systems in systems and population biology", <a href="http://arxiv.org/abs/0911.1705">arxiv:0911.1705</a>
+		</ul>
+	<li>Masayuki Uchida and Nakahiro Yoshida, "Information Criteria in
+Model Selection for Mixing Processes", <cite>Statistical Inference for
+Stochastic Processes</cite> <strong>4</strong> (2001): 73--98
+	<li>Samuel Vaiter, Mohammad Golbabaee, Jalal Fadili, Gabriel Peyr&eacute;, "Model Selection with Piecewise Regular Gauges", <a href="http://arxiv.org/abs/1307.2342">arxiv:1307.2342</a>
+	<li>Tim van Erven, Peter Grunwald and Steven de Rooij, "Catching Up Faster by Switching Sooner: A Prequential Solution to the AIC-BIC Dilemma", <a href="http://arxiv.org/abs/0807.1005">arxiv:0807.1005</a>
+	<li>Ramon van Hanel, "On the minimal penalty for Markov order estimation", <a href="http://dx.doi.org/10.1007/s00440-010-0290-y"><cite>Probability Theory and Related Fields</cite> <strong>150</strong> (2011): 709--738</a>, <a href="http://arxiv.org/abs/0908.3666">arxiv:0908.3666</a>
+	<li>Geert Verbeke, Geert Molenberghs, Caroline Beunckens, "Formal and
+Informal Model Selection with Incomplete Data", <cite>Statistical
+Science</citE> <strong>23</strong> (2008): 201--218,
+<a href="http://arxiv.org/abs/0808.3587">arxiv:0808.3587</a>
+	<li>Junhui Wang, "Consistent selection of the number of clusters via crossvalidation", <a href="http://dx.doi.org/10.1093/biomet/asq061"><cite>Biometrika</cite> <strong>97</strong> (2010): 893--904</a>
+	<li>Zijun Wang, "Finite Sample Performances of the Model Selection Approach in Nonparametric Model Specification for Time Series", <a href="http://dx.doi.org/10.1080/03610920802531314"><cite>Communications in Statistics: Theory and Methods</cite> <strong>38</strong>
+(2009): 2302--2330</a>
+	<li>ChangJiang Xu and A. Ian McLeod, "Further asymptotic properties of the generalized information criterion", <a href="http://dx.doi.org/10.1214/12-EJS685"><cite>Electronic Journal of Statistics</cite> <strong>6</strong> (2012): 656--663</a>
+	<li>Lan Xue, annie Qu, Jianhui Zhou, "Consistent Model Selection for Marginal Generalized Additive Model for Correlated Data", <a href="http://dx.doi.org/10.1198/jasa.2010.tm10128"><cite>Journal of the American Statistical Association</cite> forthcoming</a>
+	<li>Yuhong Yang
+		<ul>
+		<li>"Can the strengths of AIC and BIC be shared? A conflict
+between model identification and regression estimation", <a href="https://doi.org/10.1093/biomet/92.4.937'><cite>Biometrika</cite>
+<Strong>92</strong> (2005): 937--950</a>
+		<li>"Prediction/Estimation with Simple Linear
+Models: Is It Really That Simple?", <a href="http://dx.doi.org/10.10170/S0266466607070016"><cite>Econometric Theory</cite>
+<strong>23</strong> (2007): 1--36</a>
+		</ul>
+	<li>Yi Yu, Yang Feng, "Modified Cross-Validation for Penalized High-Dimensional Linear Regression Models", <a href="http://arxiv.org/abs/1309.2068">arxiv:1309.2068</a>
+	<li>Yiyun Zhang, Runze Li and Chih-Ling Tsai, "Regularization Parameter
+Selections via Generalized Information
+Criterion", <a href="http://dx.doi.org/10.1198/jasa.2009.tm08013"><cite>Journal
+of the American Statistical Association</cite> <strong>105</strong> (2010):
+312--323</a>
+	<li>Piotr Zwiernik, "An Asymptotic Behaviour of the Marginal Likelihood for General Markov Models", <a href="http://jmlr.csail.mit.edu/papers/v12/zwiernik11a.html"><cite>Journal of Machine Learning Research</cite> <strong>12</strong> (2011): 3283--3310</a> [where "general Markov models" == binary graphical tree models where all the inner nodes of a tree represent binary hidden variables]
+	<li>Piotr Zwiernik, Jim Q. Smith, "The Dependence of Routine Bayesian Model Selection Methods on Irrelevant Alternatives", <a href="http://arxiv.org/abs/1208.3553">arxiv:1208.3553</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/model-selection.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/model-selection.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

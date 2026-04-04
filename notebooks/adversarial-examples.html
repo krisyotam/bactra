@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Adversarial Examples in Machine Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Adversarial Examples in Machine Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:53</i>
+<br><i><a href="faq.html#5.4">First version</a>: 19 October 2018</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet another inadequate place-holder.  I will however point to
+my <a href="http://bactra.org/weblog/2014-11-13-intriguing-properties.html">talk notes</a> on the
+first paper on the subject...
+
+<P>This phenomenon is, to my mind, the most interesting thing to have come out
+of the recent revival of <a href="neural-nets.html">multi-layer connectionist
+models</a>, a.k.a. "deep learning".
+
+<ul>Recommended, most important:
+	<li>Christian Szegedy, Wojciech Zaremba, Ilya Sutskever, Joan Bruna, Dumitru Erhan, Ian Goodfellow, Rob Fergus, "Intriguing properties of neural networks", <a href="http://arxiv.org/abs/1312.6199">arxiv:1312.6199</a>
+	<li>Anh Nguyen, Jason Yosinski, Jeff Clune, "Deep Neural Networks are Easily Fooled: High Confidence Predictions for Unrecognizable Images", <a href="http://arxiv.org/abs/1412.1897">arxiv:1412.1897</a>
+	</ul>
+
+<ul>Recommended (unprioritized):
+	<li>Tom B. Brown, Dandelion Man&eacute;, Aurko Roy, Mart&iacute;n Abadi, Justin Gilmer, "Adversarial Patch", <a href="http://arxiv.org/abs/1712.09665">arxiv:1712.09665</a>
+	<li>S&eacute;bastien Bubeck, Eric Price, Ilya Razenshteyn, "Adversarial examples from computational constraints",<a href="http://arxiv.org/abs/1805.10204">arxiv:1805.10204</a>
+	<li>Brandon Carter, Siddhartha Jain, Jonas Mueller, David Gifford, "Overinterpretation reveals image classification model pathologies", <a href="http://arxiv.org/abs/2003.08907">arxiv:2003.08907</a> [These aren't, strictly speaking, adversarial examples, but a different pathology, showing how to mask over 90% of standard training set images, resulting in completely uninterpretable scatterings of pixels, which standard neural nets still classify with high confidence]
+	<li>Krzysztof Chalupka, Pietro Perona, Frederick Eberhardt, "Visual Causal Feature Learning", <a href="http://arxiv.org/abs/1412.2309">arxiv:1412.2309</a>
+	<li>Hang Gao, Tim Oates, "Universal Adversarial Perturbation for Text Classification", <a href="http://arxiv.org/abs/1910.04618">arxiv:1910.04618</a>
+	<li>Adam Gleave, Michael Dennis, Neel Kant, Cody Wild, Sergey Levine, Stuart Russell, "Adversarial Policies: Attacking Deep Reinforcement Learning", <a href="http://arxiv.org/abs/1905.10615">arxiv:1905.10615</a>
+	<li>Ian J. Goodfellow, Jonathon Shlens, Christian Szegedy, "Explaining and Harnessing Adversarial Examples", <a href="http://arxiv.org/abs/1412.6572">arxiv:1412.6572</a>
+	<li>Andrew Ilyas, Shibani Santurkar, Dimitris Tsipras, Logan Engstrom, Brandon Tran, Aleksander Madry, "Adversarial Examples Are Not Bugs, They Are Features", <a href="http://arxiv.org/abs/1905.02175">arxiv:1905.02175</a> [I'm not as convinced as they are that they've managed to create networks using only "robust" features that aren't vulnerable to new adversarial attacks. But I <em>am</em> convinced that they're able to identify non-robust features and show they generalize to the original data set. --- Immediately after reading the paper, I discovered an extensive <a href="https://distill.pub/2019/advex-bugs-discussion/">multi-author discussion, with reply</a>, which I have not had a chance to examine, but link here.]
+	<li>J&ouml;rn-Henrik Jacobsen, Jens Behrmann, Richard Zemel and Matthias Bethge, "Excessive Invariance Causes Adversarial Vulnerability", <a href="https://openreview.net/forum?id=BkfbpsAcF7"><cite>International Conference on Learning Representations 2019</cite></a> [This is a good paper, but somewhat astonishingly does not cite Nguyen et al. 2014]
+	<li>Juncheng Li, Frank R. Schmidt, J. Zico Kolter, "Adversarial camera stickers: A physical camera-based attack on deep learning systems", <a href="http://arxiv.org/abs/1904.00759">arxiv:1904.00759</a>
+	<li>Saeed Mahloujifar, Xiao Zhang, Mohammad Mahmoody, David Evans, "Empirically Measuring Concentration: Fundamental Limits on Intrinsic Robustness", <a href="http://arxiv.org/abs/1905.12202">arxiv:1905.12202</a>
+	<li>Seyed-Mohsen Moosavi-Dezfooli, Alhussein Fawzi, Omar Fawzi, Pascal Frossard, "Universal adversarial perturbations", <a href="http://arxiv.org/abs/1610.08401">arxiv:1610.08401</a>
+	<li>Hadi Salman, Mingjie Sun, Greg Yang, Ashish Kapoor, J. Zico Kolter, "Denoised Smoothing: A Provable Defense for Pretrained Classifiers", <a href="http://arxiv.org/abs/2003.01908">arxiv:2003.01908</a> [Here's the idea, roughly:  Start with a correctly classified image \( x \), so \( m(x) = c(x) \) where \( m(\cdot) \) is the classifier function and \( c(\cdot) \) is the true class. (Let's assume true class <em>is</em> a function of the image.)  An adversarial example would be a <em>small</em> perturbation a such that \( m(x+a) = d \neq c(x) \). But the adversarial perturbations aren't just small, they're a very particular set, so if we add random noise \( R \) we typically get kicked back out of the adversarial set and back in to the pre-image of \( c(x) \), thus \( m(x+a+R) = c(x) \) with high probability. So it's somehow relying on adversarial perturbations being atypical; maybe not topological "meagre" in the strict sense, but presumably also not a generic set. When this works, it must tell us something about the geometry of the decision boundaries, but I'm not smart enough to say what.  I should study this very carefully.]
+	<li>Adi Shamir, Itay Safran, Eyal Ronen and Orr Dunkelman, "A Simple Explanation for the Existence of Adversarial Examples with Small Hamming Distance",
+<a href="http://arxiv.org/abs/1901.1086">arxiv:1901.1086</a> [As they are
+careful to point out, they explain the existence of adversarial examples where
+a small <em>number</em> of pixels (or other basic features) are perturbed, but
+perhaps by arbitrarily large amounts.  Also, their explanation relies on the
+over-all network being piecewise linear.]
+	<li>Rohan Taori, Amog Kamsetty, Brenton Chu, Nikita Vemuri, "Targeted Adversarial Examples for Black Box Audio Systems", <a href="http://arxiv.org/abs/1805.07820">arxiv:1805.07820</a>
+	<li>Andy Zou, Zifan Wang, J. Zico Kolter, Matt Fredrikson, "Universal and Transferable Adversarial Attacks on Aligned Language Models", <a href="http://arxiv.org/abs/2307.15043">arxiv:2307.15043</a> [<a href="https://llm-attacks.org/">Demos, etc.</a>]
+	</ul>
+
+
+
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="http://bactra.org/weblog/2014-11-13-intriguing-properties.html">"Notes on 'Intriguing Properties of Neural Networks', and two other papers (2014)"</a> [On Szegedy et al., Nguyen et al., and Chalupka et al.]
+	</ul>
+
+
+
+<ul>To read (a rather promiscuous mix of examples and stabs at general explanations):
+	<li>Nilesh A. Ahuja, Ibrahima Ndiour, Trushant Kalyanpur, Omesh Tickoo, "Probabilistic Modeling of Deep Features for Out-of-Distribution and Adversarial Detection", <a href="http://arxiv.org/abs/1909.11786">arxiv:1909.11786</a>
+	<li>Ulrich A&iuml;vodji, S&eacute;bastien Gambs, Timon Ther, "GAMIN: An Adversarial Approach to Black-Box Model Inversion", <a href="http://arxiv.org/abs/1909.11835">arxiv:1909.11835</a>
+	<li>Devansh Arpit, Caiming Xiong, Richard Socher, "Entropy Penalty: Towards Generalization Beyond the IID Assumption", <a href="http://arxiv.org/abs/1910.00164">arxiv:1910.00164</a>
+	<li>Anish Athalye, Logan Engstrom, Andrew Ilyas, Kevin Kwok, "Synthesizing Robust Adversarial Examples", <a href="http://arxiv.org/abs/1707.07397">arxiv:1707.07397</a>
+	<li>Mikhail Belkin, Daniel Hsu, Partha Mitra, "Overfitting or perfect fitting? Risk bounds for classification and regression rules that interpolate", <a href="http://arxiv.org/abs/1806.05161">arxiv:1806.05161</a>
+	<li>Aleksandar Bojchevski, Stephan G&uuml;nnemann, "Adversarial Attacks on Node Embeddings via Graph Poisoning", <a href="http://arxiv.org/abs/1809.01093">arxiv:1809.01093</a>
+	<li>Avishek Joey Bose, Andre Cianflone, William L. Hamilton, "Generalizable Adversarial Attacks Using Generative Models", <a href="http://arxiv.org/abs/1905.10864">arxiv:1905.10864</a>
+	<li>Nicholas Carlini, Ulfar Erlingsson, Nicolas Papernot, "Distribution Density, Tails, and Outliers in Machine Learning: Metrics and Applications", 
+<a href="http://arxiv.org/abs/1910.13427">arxiv:1910.13427</a>
+	<li>Heng Chang, Yu Rong, Tingyang Xu, Wenbing Huang, Honglei Zhang, Peng Cui, Wenwu Zhu, Junzhou Huang, "A Restricted Black-box Adversarial Framework Towards Attacking Graph Embedding Models", <a href="http://arxiv.org/abs/1908.01297">arxiv:1908.01297</a>
+	<li>Gilad Cohen, Guillermo Sapiro, Raja Giryes, "Detecting Adversarial Samples Using Influence Functions and Nearest Neighbors", <a href="http://arxiv.org/abs/1909.06872">arxiv:1909.06872</a>
+	<li>Dimitrios I. Diochnos, Saeed Mahloujifar, Mohammad Mahmoody, "Lower Bounds for Adversarially Robust PAC Learning", <a href="http://arxiv.org/abs/1906.05815">arxiv:1906.05815</a>
+	<li>Ann-Kathrin Dombrowski, Maximilian Alber, Christopher J. Anders, Marcel Ackermann, Klaus-Robert M&uuml;ller, Pan Kessel, "Explanations can be manipulated and geometry is to blame", <a href="http://arxiv.org/abs/1906.07983">arxiv:1906.07983</a>
+	<li>Gamaleldin F. Elsayed, Ian Goodfellow, Jascha Sohl-Dickstein, "Adversarial Reprogramming of Neural Networks", <a href="http://arxiv.org/abs/1806.11146">arxiv:1806.11146</a>
+	<li>Gamaleldin F. Elsayed, Shreya Shankar, Brian Cheung, Nicolas Papernot, Alex Kurakin, Ian Goodfellow, Jascha Sohl-Dickstein, "Adversarial Examples that Fool both Computer Vision and Time-Limited Humans", <a href="http://arxiv.org/abs/1802.08195">arxiv:1802.08195</a>
+	<li>Logan Engstrom, Andrew Ilyas, Shibani Santurkar, Dimitris Tsipras, Brandon Tran, Aleksander Madry, "Adversarial Robustness as a Prior for Learned Representations", <a href="http://arxiv.org/abs/1906.00945">arxiv:1906.00945</a>
+	<li>Samuel G. Finlayson, Hyung Won Chung, Isaac S. Kohane,
+Andrew L. Beam, "Adversarial Attacks Against Medical Deep
+Learning Systems", <a href="https://arxiv.org/abs/1804.05296">arxiv:1804.05296</a>
+	<li>Matthias Freiberger, Peter Kun, Anders Sundnes Lovlie, Sebastian Risi, "CLIPMasterPrints: Fooling Contrastive Language-Image Pre-training Using Latent Variable Evolution", <a href="http://arxiv.org/abs/2307.03798">arxiv:2307.03798</a>
+	<li>Justin Gilmer, Ryan P. Adams, Ian Goodfellow, David Andersen, George E. Dahl, "Motivating the Rules of the Game for Adversarial Example Research", <a href="http://arxiv.org/abs/1807.06732">arxiv:1807.06732</a> [Not sure how much this matters to me, since I'm not interested in these as security holes so much as windows on to what the networks are doing]
+	<li>Justin Gilmer, Luke Metz, Fartash Faghri, Samuel S. Schoenholz, Maithra Raghu, Martin Wattenberg, Ian Goodfellow, "Adversarial Spheres", <a href="http://arxiv.org/abs/1801.02774">arxiv:1801.02774</a>
+	<li>Jan Philip G&ouml;pfert, André Artelt, Heiko Wersing, Barbara Hammer, "Adversarial attacks hidden in plain sight", <a href="http://arxiv.org/abs/1902.09286">arxiv:1902.09286</a>
+	<li>Melody Y. Guan, Gregory Valiant, "A Surprising Density of Illusionable Natural Speech", <a href="http://arxiv.org/abs/1906.01040">arxiv:1906.01040</a>
+	<li>Chuan Guo, Jacob R. Gardner, Yurong You, Andrew Gordon Wilson, Kilian Q. Weinberger, "Simple Black-box Adversarial Attacks", <a href="http://arxiv.org/abs/1905.07121">arxiv:1905.07121</a>
+	<li>Jiangfan Han, Xiaoyi Dong, Ruimao Zhang, Dongdong Chen, Weiming Zhang, Nenghai Yu, Ping Luo, Xiaogang Wang, "Once a MAN: Towards Multi-Target Attack via Learning Multi-Target Adversarial Network Once", <a href="http://arxiv.org/abs/1908.05185">arxiv:1908.05185</a>
+	<li>Xintian Han, Yuxuan Hu, Luca Foschini, Larry Chinitz, Lior Jankelson, Rajesh Ranganath, "Adversarial Examples for Electrocardiograms", <a href="http://arxiv.org/abs/1905.05163">arxiv:1905.05163</a>
+	<li>Hangfeng He, Weijie J. Su, "The Local Elasticity of Neural Networks", <a href="http://arxiv.org/abs/1910.06943">arxiv:1910.06943</a>
+	<li>Yu-Lun Hsieh, Minhao Cheng, Da-Cheng Juan, Wei Wei, Wen-Lian Hsu, Cho-Jui Hsieh, "Natural Adversarial Sentence Generation with Gradient-based Perturbation", <a href="http://arxiv.org/abs/1909.04495">arxiv:1909.04495</a>
+	<li>Linxi Jiang, Xingjun Ma, Shaoxiang Chen, James Bailey, Yu-Gang Jiang, "Black-box Adversarial Attacks on Video Recognition Models", <a href="http://arxiv.org/abs/1904.05181">arxiv:1904.05181</a>
+	<li>Di Jin, Zhijing Jin, Joey Tianyi Zhou, Peter Szolovits, "Is BERT Really Robust? A Strong Baseline for Natural Language Attack on Text Classification and Entailment", <a href="http://arxiv.org/abs/1907.11932">arxiv:1907.11932</a>
+	<li>Jason Jo, Yoshua Bengio, "Measuring the tendency of CNNs to Learn Surface Statistical Regularities", <a href="http://arxiv.org/abs/1711.11561">arxiv:1711.11561</a>
+	<li>Anthony D. Joseph, Blaine Nelson, Benjamin I. P. Rubinstein and
+J. D. Tygar, <cite><a href="http://cambridge.org/9781107043466">Adversarial
+Machine Learning</a></cite>
+[My judgment is that no book on ML has a more visually-apt cover than this one]
+	<li>Ameya Joshi, Amitangshu Mukherjee, Soumik Sarkar, Chinmay Hegde, "Semantic Adversarial Attacks: Parametric Transformations That Fool Deep Classifiers", <a href="http://arxiv.org/abs/1904.08489">arxiv:1904.08489</a>
+	<li>Karl M. Koerich, Mohammad Esmailpour, Sajjad Abdoli, Alceu S. Britto Jr., Alessandro L. Koerich, "Cross-Representation Transferability of Adversarial Perturbations: From Spectrograms to Audio Waveforms", <a href="http://arxiv.org/abs/1910.10106">arxiv:1910.10106</a>
+	<li>Cassidy Laidlaw, Soheil Feizi, "Functional Adversarial Attacks", <a href="http://arxiv.org/abs/1906.00001">arxiv:1906.00001</a>
+	<li>Alfred Laugros, Alice Caplier, Matthieu Ospici, "Are Adversarial Robustness and Common Perturbation Robustness Independent Attributes?", <a href="http://arxiv.org/abs/1909.02436">arxiv:1909.02436</a>
+	<li>Bai Li, Changyou Chen, Wenlin Wang, Lawrence Carin, "Certified Adversarial Robustness with Additive Gaussian Noise", <a href="http://arxiv.org/abs/1809.03113">arxiv:1809.03113</a> [I'm skeptical, but I haven't read it]
+	<li>Daniel Liu, Ronald Yu, Hao Su, "Adversarial point perturbations on 3D objects", <a href="http://arxiv.org/abs/1908.06062">arxiv:1908.06062</a>
+	<li>Wenjian Luo, Chenwang Wu, Nan Zhou, Li Ni, "Random Directional Attack for Fooling Deep Neural Networks", <a href="http://arxiv.org/abs/1908.02658">arxiv:1908.02658</a>
+	<li>Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt, Dimitris Tsipras, Adrian Vladu, "Towards Deep Learning Models Resistant to Adversarial Attacks", <a href="http://arxiv.org/abs/1706.06083">arxiv:1706.06083</a>
+	<li>Apostolos Modas, Seyed-Mohsen Moosavi-Dezfooli, Pascal Frossard, "SparseFool: a few pixels make a big difference", <a href="http://arxiv.org/abs/1811.02248">arxiv:1811.02248</a>
+	<li>Paarth Neekhara, Shehzeen Hussain, Shlomo Dubnov, Farinaz Koushanfar, "Adversarial Reprogramming of Text Classification Neural Networks", <a href="http://arxiv.org/abs/1809.01829">arxiv:1809.01829</a>
+	<li>Paarth Neekhara, Shehzeen Hussain, Prakhar Pandey, Shlomo Dubnov, Julian McAuley, Farinaz Koushanfar, "Universal Adversarial Perturbations for Speech Recognition Systems", <a href="http://arxiv.org/abs/1905.03828">arxiv:1905.03828</a>
+	<li>Utku Ozbulak, Arnout Van Messem, Wesley De Neve, "Impact of Adversarial Examples on Deep Learning Models for Biomedical Image Segmentation", <a href="http://arxiv.org/abs/1907.13124">arxiv:1907.13124</a>
+	<li>Daniel Park, Haidar Khan, Bülent Yener, "Generation & Evaluation of Adversarial Examples for Malware Obfuscation", <a href="http://arxiv.org/abs/1904.04802">arxiv:1904.04802</a>
+	<li>Mikhail Pautov, Grigorii Melnikov, Edgar Kaziakhmedov, Klim Kireev, Aleksandr Petiushko, "On adversarial patches: real-world attack on ArcFace-100 face recognition system", <a href="http://arxiv.org/abs/1910.07067">arxiv:1910.07067</a>
+	<li>Dan Peng, Zizhan Zheng, Linhao Luo, Xiaofeng Zhang, "Structure Matters: Towards Generating Transferable Adversarial Images", <a href="http://arxiv.org/abs/1910.09821">arxiv:1910.09821</a>
+	<li>Aram-Alexandre Pooladian, Chris Finlay, Tim Hoheisel, Adam Oberman, "A principled approach for generating adversarial images under non-smooth dissimilarity metrics", <a href="http://arxiv.org/abs/190801667">arxiv:190801667</a>
+	<li>Shahbaz Rezaei, Xin Liu, "A Target-Agnostic Attack on Deep Models: Exploiting Security Vulnerabilities of Transfer Learning", <a href="http://arxiv.org/abs/1904.04334">arxiv:1904.04334</a>
+	<li>Yaniv Romano, Aviad Aberdam, Jeremias Sulam, Michael Elad, "Adversarial Noise Attacks of Deep Learning Architectures -- Stability Analysis via Sparse Modeled Signals", <a href="http://arxiv.org/abs/1805.11596">arxiv:1805.11596</a>
+	<li>Andras Rozsa, Terrance E. Boult, "Improved Adversarial Robustness by Reducing Open Space Risk via Tent Activations", <a href="http://arxiv.org/abs/1908.02435">arxiv:1908.02435</a>
+	<li>Lea Sch&ouml;nherr, Steffen Zeiler, Thorsten Holz, Dorothea Kolossa, "Robust Over-the-Air Adversarial Examples Against Automatic Speech Recognition Systems", <a href="http://arxiv.org/abs/1908.01551">arxiv:1908.01551</a>
+	<li>Ali Shahin Shamsabadi, Changjae Oh, Andrea Cavallaro, "EdgeFool: An Adversarial Image Enhancement Filter", <a href="http://arxiv.org/abs/1910.12227">arxiv:1910.12227</a>
+	<li>Shawn Shan, Emily Wenger, Bolun Wang, Bo Li, Haitao Zheng, Ben Y. Zhao, "Using Honeypots to Catch Adversarial Attacks on Neural Networks", <a href="http://arxiv.org/abs/1904.08554">arxiv:1904.08554</a>
+	<li>Chaomin Shen, Yaxin Peng, Guixu Zhang, Jinsong Fan, "Defending Against Adversarial Attacks by Suppressing the Largest Eigenvalue of Fisher Information Matrix", <a href="http://arxiv.org/abs/1909.06137">arxiv:1909.06137</a>
+	<li>Xupeng Shi, A. Adam Ding, "Understanding and Quantifying Adversarial Examples Existence in Linear Classification", <a href="http://arxiv.org/abs/1910.12163">arxiv:1910.12163</a>
+	<li>Jacob M. Springer, Melanie Mitchell, Garrett T. Kenyon, "Adversarial Perturbations Are Not So Weird: Entanglement of Robust and Non-Robust Features in Neural Network Classifiers", <a href="http://arxiv.org/abs/2102.05110">arxiv:2102.05110</a>
+	<li>Vinod Subramanian, Emmanouil Benetos, Ning Xu, SKoT McDonald, Mark Sandler, "Adversarial Attacks in Sound Event Classification", <a href="http://arxiv.org/abs/1907.02477">arxiv:1907.02477</a>
+	<li>Finbarr Timbers, Nolan Bard, Edward Lockhart, Marc Lanctot, Martin Schmid, Neil Burch, Julian Schrittwieser, Thomas Hubert, Michael Bowling, "Approximate exploitability: Learning a best response in large games", <a href="http://arxiv.org/abs/2004.09677">arxiv:2004.09677</a>
+	<li>Eric Wallace, Shi Feng, Nikhil Kandpal, Matt Gardner, Sameer Singh, "Universal Adversarial Triggers for Attacking and Analyzing NLP", <a href="http://arxiv.org/abs/1908.07125">arxiv:1908.07125</a>
+	<li>Walt Woods, Jack Chen, Christof Teuscher, "Adversarial Explanations for Understanding Image Classification Decisions and Improved Neural Network Robustness", <a href="http://arxiv.org/abs/1906.02896">arxiv:1906.02896</a>
+	<li>Chang Xiao, Peilin Zhong, Changxi Zheng, "Resisting Adversarial Attacks by k-Winners-Take-All", <a href="http://arxiv.org/abs/1905.10510">arxiv:1905.10510</a>
+	<li>Qi Xuan, Jun Zheng, Lihong Chen, Shanqing Yu, Jinyin Chen, Dan Zhang, Qingpeng Zhang Member, "Unsupervised Euclidean Distance Attack on Network Embedding", <a href="http://arxiv.org/abs/1905.11015">arxiv:1905.11015</a>
+	<li>Jirong Yi, Hui Xie, Leixin Zhou, Xiaodong Wu, Weiyu Xu, Raghuraman Mudumbai, "Trust but Verify: An Information-Theoretic Explanation for the Adversarial Fragility of Machine Learning Systems, and a General Defense against Adversarial Attacks", <a href="http://arxiv.org/abs/1905.11381">arxiv:1905.11381</a>
+	<li>Xuwang Yin, Soheil Kolouri, Gustavo K. Rohde, "Divide-and-Conquer Adversarial Detection", <a href="http://arxiv.org/abs/1905.11475">arxiv:1905.11475</a>
+	<li>Tao Yu, Shengyuan Hu, Chuan Guo, Wei-Lun Chao, Kilian Q. Weinberger, "A New Defense Against Adversarial Images: Turning a Weakness into a Strength", <a href="http://arxiv.org/abs/1910.07629">arxiv:1910.07629</a>
+	<li>Yuan Zang, Chenghao Yang, Fanchao Qi, Zhiyuan Liu, Meng Zhang, Qun Liu, Maosong Sun, "Open the Boxes of Words: Incorporating Sememes into Textual Adversarial Attack", <a href="http://arxiv.org/abs/1910.12196">arxiv:1910.12196</a>
+	<li>Runtian Zhai, Tianle Cai, Di He, Chen Dan, Kun He, John Hopcroft, Liwei Wang, "Adversarially Robust Generalization Just Requires More Unlabeled Data", <a href="http://arxiv.org/abs/1906.00555">arxiv:1906.00555</a>
+	<li>Jiliang Zhang, Chen Li, "Adversarial Examples: Opportunities and Challenges", <a href="http://arxiv.org/abs/1809.04790">arxiv:1809.04790</a> [Review paper]
+	<li>Pu Zhao, Sijia Liu, Pin-Yu Chen, Nghia Hoang, Kaidi Xu, Bhavya Kailkhura, Xue Lin, "On the Design of Black-box Adversarial Examples by Leveraging Gradient-free Optimization and Operator Splitting Method", <a href="http://arxiv.org/abs/1907.11684">arxiv:1907.11684</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/adversarial-examples.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/adversarial-examples.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

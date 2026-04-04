@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Mean Field Games and Mean Field Control</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Mean Field Games and Mean Field Control</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 31 Jan 2026 16:12</i>
+<br><i><a href="faq.html#5.4">First version</a>: 21 July 2022</i>
+
+<hr>
+
+<P>
+
+
+<P>In physics, a "mean field" approximation is one where one imagines the
+state of a single particle interacting with the average (mean) state of all
+other particles, or, by a slight extension, the distribution of states over all
+other particles.  It's often a useful first cut at understanding what's going
+on in a complex system, and it can become a very good approximation when there
+are, in fact, all-to-all interactions of about equal strength, or nearly
+enough,  such as interactions structured according to a dense
+random graph.
+
+<P>A mean field <em>game</em> is one where each agent's pay-off depends on
+their own action, and on the distribution of actions made by all the other
+agent.  (That is, Irene doesn't care whether Joey defects and Karl cooperates
+or vice versa, but just that there's one defector and one cooperator.)
+The <em>economic</em> motivation is that this is a way of thinking about the
+situation where there are multiple participants in a single centralized market,
+e.g., something <a href="http://bactra.org/weblog/518.html">Walrasian</a>.
+
+<P>In the most widely-considered mathematical models, actions are continuous,
+and each agent also has a state, also continuous, and states evolve according
+to some stochastic differential equation that involves the current state, the
+current action, the population distribution over states, and an independent
+white noise driver for each agent.  Introducing some notation (mostly following
+the Bensoussan, Frehse and Yam review), the state of agent \( i \) at time \( t
+\) is \( X^{i}(t) \), and the action taken is \( u^i(t) \).  (These both live
+in some finite-dimensional Euclidean vector space.)  The distribution of the
+states of other agents is \( M^i(t) = \frac{1}{n-1}\sum_{j\neq
+i}{\delta_{X^i(t)}} \).  Now \( X^i \) evolves according to
+the <a href="stoch-diff-eqs.html">stochastic differential equation</a>
+
+\[
+dX^i
+= g(X^{i}(t), M^{i}(t), u^i(t)) dt + \sigma(X^{i}(t)) dW^i
+\]
+
+where \( W^i \)
+is a standard <a href="wiener.html">Wiener</a> process, IID across the agents.
+The expected pay-off to agent \( i \) is given by
+
+\[
+
+p^i = \mathbb{E}\left[
+\int_{0}^{T}{f(X^i(t), M^i(t), u^i(t)) dt} + h(X(T), M^{i}(T)) \right]
+\]
+
+A
+choice of strategy here amounts to a feedback control rule, i.e., \( u^{i}(t) =
+v(X^i(t), t) \).  (Strategies with, e.g., memory, are certainly possible but
+complicate notation.)  So the reward to the agent depends on its state and the
+distribution of what other agents are doing, and the dynamics of each agent
+depend on its state, the distribution of what other agents do, its action, and
+noise.  Agents interact with the distribution of other agents, not any
+particular set of agents.  Now notice that when the number of agents \( n
+\rightarrow\infty \), \( M^i(t) \) and \( M^j(t) \) will become increasingly
+similar, with common limit \( m(t) \), and will amount every agent interacting with the distribution of all
+agents as a whole.  (Everyone
+<a href="https://youtu.be/5IsSpAOD6K8?t=147">confronts the results of their joint actions</a> as an <a href="http://bactra.org/weblog/918.html">alien force</a>.)  In another Walrasian touch, no one agent's actions matter to the distribution
+\( m(t) \), i.e., everyone's "market impact" is zero.
+
+<P>One interesting question is to find a strategy which will be a Nash
+equilibrium, so that if every agent uses that strategy, the population
+distribution will evolve in such a way that nobody has any incentive to use a
+different strategy.  In symbols, \( \hat{v} \) and \( m \) together form an equilibrium when
+
+\begin{eqnarray}
+dX & = & g(X(t), m(t), \hat{v}(X(t), t)) + \sigma(X(t))dW\\
+m(t) & = & \mathcal{D}(X(t))
+\end{eqnarray}
+
+and finally
+
+\[
+v \neq \hat{v} \Rightarrow p(\hat{v}, m) \geq p(v, m) 
+\]
+
+That is, if <em>infinitely many</em> others acted like you did, none of you
+would have any reason to want to change.
+
+<P>When this holds, we'll get a rather complicated set of coupled
+partial differential equations, combining a <a href="half-truths-calc-var-opt-ctrl.html">Hamilton-Jacobi-Bellman equation
+for optimality</a> and a Fokker-Planck (or "master") equation for the evolution of the state
+distribution \( m(t) \).  In this limit of infinitely many agents, \( m(t) \) should actually evolve deterministically (so I write it in lower case).
+
+
+<P>The convergence from large-but-finite numbers of agents to the
+infinite-population limit presents some subtle mathematical issues.  Those are
+actually what <em>may</em> be relevant to a long-simmering project, and why
+I've been trying to educate myself on this topic.
+
+<P><em>Economic-theory speculation by someone who has never even taken an
+econ. class</em>: It feels like this might be relevant to the issue of
+"representative agents" in macro. Say the state space for a single agent is \(
+\mathbb{R}^m \) and the action space is \( \mathbb{R}^d \).  The single agent
+interacts with the mean field, but that mean field is a probability measure on
+\( \mathbb{R}^m \), not a <em>point</em> in \( \mathbb{R}^m \), and of course
+measures are a much richer space.  There will not, <em>in general</em>, be any
+way to replace, or approximate, the mean field game by an agent interacting
+with another finite-dimensional agent.  The question would be to find
+conditions under which we <em>could</em> do this, so that we can replace the
+mean field game by one where individuals play against a finite-dimensional
+agent which represents the population as a whole (and, e.g., Nash equilibrium
+strategies for individual agents in the one model remain Nash equilibria in the
+other model).  If the conditions prove not too onerous, this would be a step
+towards, e.g., giving <a href="http://bactra.org/notebooks/dsges.html">DSGE
+models</a> actual, and not merely
+cargo-cultic, <a href="http://bactra.org/weblog/711.html">microfoundations</a>.
+Now my suspicion, based on
+e.g. <a href="https://doi.org/10.2139/ssrn.2684776">Jackson and Yariv 2017</a>,
+is that those conditions will be exceedingly onerous, but wouldn't it be nice
+to know?
+
+<ul>See also:
+	<li><a href="micro-macro.html">Calculating Macroscopic Consequences of Microscopic Interactions</a>
+	<li><a href="compartment-models.html">Compartment Models</a>
+	<li><a href="control.html">Control Theory</a>
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	<li><a href="large-deviations.html">Large Deviations</a>
+	<li><a href="learning-in-games.html">Learning in Games</a>
+	</ul>
+
+<ul>Recommended:
+	<li>Alain Bensoussan, Jens Frehse and Phillip Yam, <cite><a href="http://bactra.org/weblog/algae-2022-07.html#mean-field-games">Mean Field Games and Mean Field Type Control Theory</cite></a>
+	</ul>
+
+<ul>Can't recommend because I bounced off it so hard:
+ 	<li>Pierre Cardaliaguet, Fran&ccedil;ois Delarue. Jean-Michel Lasry, and Pierre-Louis Lions, <cite><a href="https://doi.org/10.2307/j.ctvckq7qf">The Master Equation and the Convergence Problem in Mean Field Games</a></cite> [No doubt the math is correct, but I found the presentation nigh-impenetrable.  I am sure this is my problem and not the distinguished authors'.]
+	</ul>
+
+<ul>To read:
+	<li>Alain Bensoussan, Sheung Chi Phillip Yam, "Mean Field approach to stochastic control with partial information", <a href="http://arxiv.org/abs/1909.10287">arxiv:1909.10287</a>
+	<li>Luciano Campi, Markus Fischer, "Correlated equilibria and mean field games: a simple model", <a href="http://arxiv.org/abs/2004.06185">arxiv:2004.06185</a>
+	<li>Rene Carmona, "Applications of Mean Field Games in Financial Engineering and Economic Theory", <a href="http://arxiv.org/abs/2012.05237">arxiv:2012.05237</a>
+	<li>Rene Carmona and Francois Delarue, <cite>Probabilistic Theory of Mean Field Games with Applications</cite>, volumes <a href="https://doi.org/10.1007/978-3-319-58920-6">I</a> and <a href="https://doi.org/10.1007/978-3-319-56436-4">II</a>
+	<li>Francois Delarue, Daniel Lacker, Kavita Ramanan, "From the master equation to mean field game limit theory: Large deviations and concentration of measure", <a href="https://doi.org/10.1214/19-AOP1359"><cite>Annals of Probability</cite> <strong>48</strong> (2020): 211--263</a>
+	<li>Mathieu Lauri&egrave;re, Ludovic Tangpi, "Convergence of large population games to mean field games with interaction through the controls", <a href="http://arxiv.org/abs/2004.08351">arxiv:2004.08351</a>
+	<li>Peng Luo, Ludovic Tangpi, "Laplace principle for large population games with control interaction", <a href="http://arxiv.org/abs/2102.04489">arxiv:2102.04489</a>
+	<li>Washim Uddin Mondal, Mridul Agarwal, Vaneet Aggarwal, Satish V. Ukkusuri, "On the Approximation of Cooperative Heterogeneous Multi-Agent Reinforcement Learning (MARL) using Mean Field Control (MFC)", <a href="https://jmlr.org/papers/v23/21-1312.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 129</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/mean-field-games-and-control.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/mean-field-games-and-control.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,851 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Cellular Automata</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Cellular Automata</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 24 Sep 2025 12:42</i>
+<br><i><a href="faq.html#5.4">First version</a>: Sometime in the 1990s (no earlier than 1995, maybe 1996?); last major revision 14 May 2002; tried to organize some links and clean up some link rot, 1 June 2025</i>
+
+<hr>
+
+<P>
+
+
+<blockquote>The chess-board is the world; the pieces are the phenomena of the
+universe; the rules of the game are what we call the laws of Nature.
+	<br>---T. H. Huxley</blockquote>
+
+<P>Take a board, and divide it up into squares, like a chess-board or
+checker-board.  These are the cells.  Each cell has one of a finite number of
+distinct colors --- red and black, say, or (to be patriotic) red, white and
+blue.  (We don't allow continuous shading, and every cell has just one color.)
+Now we come to the "automaton" part.  Sitting somewhere to one side of the
+board is a clock, and every time the clock ticks the colors of the cells
+change.  Each cell looks at the colors of the nearby cells, and its own color,
+and then applies a definite rule, the <em>transition rule,</em> specified in
+advance, to decide its color in the next clock-tick; and all the cells change
+at the same time.  (The rule can say "Stay the same.")  Each cell is a sort of
+very stupid computer --- in the jargon, a <em>finite-state automaton</em>
+--- and so the whole board is called a <em>cellular automaton,</em> or CA.  To
+run it, you colors the cells in your favorite pattern, start the clock, and
+stand back.
+
+<P>Now that (I hope) you have a concrete picture, I can get a bit more
+technical, and more abstract.  The cells don't have to be colored, of course;
+all that's important is that each cell is in one of a finite number of states
+at any given time.  By custom they're written as the integers, starting from 0,
+but any "finite alphabet" will do.  Usually the number of states is small,
+under ten, but in principle any finite number is OK.  What counts as the
+"nearby cells", the <em>neighborhood,</em> varies from automaton to automaton;
+sometimes just the four cells on the principle directions, sometimes the corner
+cells, sometimes a block or diamond of larger size; in principle any arbitrary
+shape.  You don't need to stick to a chess-board; you can use <a
+href="http://psoup.math.wisc.edu/archive/recipe39.html">any pattern of cells
+which will fill the plane</a> (or "tessellate" it; an old name for cellular
+automata is "tessellation structures").  And you don't have to stick to the
+plane; any number of dimensions is allowed.  (Well, any integer number of
+dimensions.  I doubt a fractal CA makes sense.)  You do need to stick to
+discrete time, to clock-ticks; but CA have cousins in which time is
+continuous.  There are various tricks for handling the edges of the board; the
+one which has "all the advantages of theft over honest toil" is to assume an
+infinite board.
+
+<P>One important use of CA is to mimic bits and pieces of the real world, or,
+as they say in the trade, to <a href="simulations.html">model</a> it.  You'd
+expect this to work well for things with lots of discrete little parts, and in
+fact there are CA models for crystals and percolation and such forth.  But
+there are also CA for fluid flow (called <em>lattice gasses</em>), for
+"reaction-diffusion" systems in chemistry and other sorts of <a
+href="pattern-formation.html">pattern formation</a>, for insect colonies, for
+<a href="ecology.html">ecosystems</a>, for the <a
+href="development-bio.html">development of organisms</a>, for traffic (some
+even vaguely convincing), even for urban growth.  There's a modest industry of
+seeing which types of CA have various properties of interest to theoretical
+physicists --- time-reversibility, various sorts of symmetry, etc.  There's
+even a current of thought pushing the idea that CA capture something really
+fundamental about physics, that they are more physical than the differential
+equations we have come to know and love these last three hundred years.  I
+can't say I buy this myself, but I also haven't examined it very deeply.
+
+<P>CA were not invented, however, to be realistic models of Nature.  They
+started with <a href="von-neumann.html">John von Neumann</a>, who wanted to
+study self-reproduction, and decided that the first thing to do was ignore
+everything biologists had learned about the way actually existing organisms
+reproduce themselves.  This is known as <em>hubris,</em> and is especially
+galling when it works.  Von Neumann was able to prove that a certain CA can
+have a "general constructive automaton," a configuration of states which can
+construct almost any configuration of states.  (Like most CA-wallahs, I used to
+think that it was a "universal constructor" which could build absolutely
+anything, but since writing the first version of this notebook I've been
+privileged to hear Barry McMullin discourse on von Neumann's work to the SFI
+journal club, and been set straight.)  This was in the computational dark ages
+--- see below --- so he did all this work with pencil and paper.  He didn't
+label his states with colors, but with little wiring-diagram-like icons, to
+help show the function of each cell.  The constructor is told what to build by
+a "tape," a string of cells whose states the constructor read as instructions.
+(Back in the dark ages, computers really were programmed by punched or magnetic
+tape, and programming was called "taping.")  If your initial set-up is a
+constructor, and a tape which reads
+	<ol>
+	<li> Build a general constructive automaton, according <em>this</em>
+plan;
+	<li> Copy this tape into the new constructor,
+	</ol> then <em>voil&agrave;,</em> you have an automaton (constructor +
+tape) which will reproduce itself.
+
+<P>Von Neumann's design works, but it's <em>ugly.</em> You need twenty-nine
+different states, a very complicated transition rule, and a huge constructor.
+(Also time and patience; Dr. McMullin estimates six centuries, if each cycle of
+the constructor can be run in only one second, which is a bit optimistic.)
+Moreover the process doesn't look much like biological reproduction at all; to
+begin with, DNA is (as <a href="dawkins.html">Dawkins</a> says) a recipe, not a
+blue-print, and von Neumann definitely calls for blue-prints.  And I don't have
+to tell you that, in the physical world, general constructive automata are thin
+on the ground --- <a href="nanotech.html">for the moment, anyway.</a>
+
+<P>Anyway, from von Neumann the torch was passed to his partner-in-crime,
+Stanislaw Ulam, and Arthur Burks and his "Logic of Computers" group at Michigan
+(Burks edited von Neumann's posthumous <cite>Theory of Self-Reproducing
+Automata,</cite> and one of the students in his group, E. F. Codd, was able to
+come up with a CA with universal construction using only eight states, and got
+a thesis out of it), and John Horton Conway, who devised the most notorious CA
+of all, the Game of Life.
+
+<P>Life has only two states, 1 and 0, standing for "living" and "dead",
+respectively.  The transition rule is also simple.  You look at all eight cells
+immediately around you.  If less than two of your neighbors are alive, you die.
+If exactly two of your neighbors are live, you don't change.  If exactly three
+of your neighbors are alive, you will be alive next turn, regardless of your
+current state.  If four or more of your neighbors are alive, you are
+over-crowded and you die. --- Conway was thinking about colonial organisms, but
+it has to be one of the least convincing biological models ever.  [Obviously, I
+wrote that before visiting the Santa Fe Institute.]  It turns out that the
+number of interesting configurations you can make from these elements is
+immense: things which blink and oscillate; things which glide across the plane;
+things which eat the gliders; things which throw off the gliders like waste.
+(Enthusiasts have named all of these, and many more.)  You can even prove that
+you can build a pukka universal computer out of these smaller configurations,
+and a self-reproducer, though I don't think anyone's had the patience to do it.
+
+<P>The growing interest in CA is, incidentally, a good example of what the late
+Heinz Pagels meant when he talked about "the computer and the rise of the
+sciences of complexity."  It is extraordinarily difficult to predict, a priori,
+how a CA will evolve from an arbitrary starting-point; usually the only way to
+do it is to work the calculation through explicitly.  You can try doing this by
+hand --- Conway used to use Go boards, and Ulam something which, from the
+photographs, resembled Jenga sticks, but the really interesting examples can
+have more than a million cells, and even if they made boards that large, it
+would take much too long.  (Of course, if you can find <a
+href="http://bactra.org/weblog/375.html">more-or-less autonomous features</a>,
+like the blinkers and gliders in Life, that'd speed things up; this leads into
+fascinating issues about <a href="causality.html">causality</a> and hierarchy
+and <a href="emergent-properties.html">emergence</a> and epistemology, which I
+may be rash enough to elaborate on another time.  Onwards.)  Clearly, if you
+want to study these things, you need something which will do lots of
+calculations very rapidly, and will not get bored, i.e. a computer.  Von
+Neumann recognized this from the first, and predicted (correctly) that computer
+simulations would come to be used in much the same way as experiments in
+natural science: simulations suggest theories, which in turn suggest new
+simulations to check them.  (Since you can also produce actual
+mathematical <em>proofs</em> about CA, but not,
+<em>pace</em> Spinoza, about Nature, the analogy is not perfect.)
+
+<P>This sounds very well, but the reality was that in the '50s and '60s,
+computers were rare, slow, expensive, and visually incompetent.  To judge from
+the early papers, finding a machine you could <em>interact</em> with was a
+religious experience, and one didn't object to seeing merely the hinder parts
+of Jehovah.  (One of the first visual displays was a spare oscilloscope Ulam
+attached to a machine named JOHNIAC.  I've seen screen photos, and they're
+appalling.)  Even puny and blinkered boxes at the level of an Apple II were
+immense steps forward, since they can evolve a decent-sized Game of Life at a
+speed which does not require the patience of a Benedictine copyist, and in fact
+ever since Martin Gardner publicized Life in <cite>Scientific American,</cite>
+a significant fraction of the world's computing power has been devoted to the
+game.  --- Of course, you get even better results if you build your computer
+with running CA in mind; and there are people at MIT, who seem to have the
+patience of Benedictine copyists, who have been devoting the last few decades
+to such "cellular automata machines."
+
+<P>I'm interested in them for two big reasons:
+	<ol>
+	<li>My <a href="http://psoup.math.wisc.edu/">graduate</a> <a
+href="http://www.santafe.edu/~chaos/">advisers</a> studied them.</a> (See, I
+conceal nothing from you.)
+	<li> They're a good place to study <a
+href="self-organization.html">self-organization</a>.  They are simple, the
+mechanisms at work are completely known, and they can do just about anything,
+without any over-all guidance or intelligence.
+	</ol>
+
+As the poet says,
+
+<blockquote><em>Miraculous results have been achieved<br>
+	through the simplest means:<br>
+	a bottle, a prism, a lens, a fragment of paper, an apple,<br>
+	and the august, etiolate skull of a sheep<br>
+	high on a summer hill.</em></blockquote>
+
+<P>Still, I wouldn't turn up my nose at building a better screen-saver (or a
+better <a href="parallel.html">parallel computer</a>).
+
+<ul>See also:
+	<li><a href="complexity.html">Complexity</a>
+	<li><a href="chaos.html">Dynamics</a>
+	<li><a href="math.html">Math I ought to learn</a>
+	<li><a href="pattern-formation.html">Pattern formation</a>
+	<li><a href="random-fields.html">Random fields</a>
+	<li><a href="self-organization.html">Self-organization</a>
+	<li><a href="stat-mech.html">Statistical mechanics</a>
+	<li><a href="turbulence.html">Turbulence</a>
+	</ul>
+
+<ul>Recommended, less technical, big picture:
+	<li>Greg Egan, <a
+href="../reviews/permutation-city/"><cite>Permutation City</cite></a> [This is the only science
+fiction I've read featuring cellular automata in any serious way.  (Peter da
+Silva tells me that an early Piers Anthony novel makes heavy use of Life.)
+Recommending it on such grounds is a bit like recommending <cite>The Heart of
+Darkness</cite> just because it has Belgian characters, but this treatment of
+CA in fiction isn't likely to be surpassed any time soon.]
+	<li><a href="http://users.aol.com/bigsecrets/">William Poundstone</a>,
+<cite>Recursive Universe: Cosmic Complexity and the Limits of Scientific
+Knowledge,</cite> [An excellent popular book, partly about CA, partly about <a
+href="physics.html">physics</a> and <a href="complexity.html">complexity</a>
+and <a href="scientific-method.html">philosophy of science</a> in general; I
+first read it when I was twelve, and on re-reading find my memory has not
+improved it.]
+	</ul>
+
+
+<ul>Recommended, less technical, close-ups:
+	<li><a href="dennett.html">Daniel Dennett</a>, "Real Patterns" in
+<cite>Brainchildren: Essays on Designing Minds</cite> [Using cellular automata
+to explicate the nature of patterns, <a
+href="emergent-properties.html">emergent properties</a>, and a great deal else
+besides.  See my <a href="../reviews/brainchildren/">review</a> of the book]
+	<li>David Griffeath, <a href="http://psoup.math.wisc.edu/">Primordial
+Soup Kitchen</a> [Intuitive explanations of the math, and <a
+href="http://psoup.math.wisc.edu/archive/soup43b.gif">really pretty
+pictures.</a>]
+	</ul>
+
+<ul>Recommended, more technical, big picture:
+	<li>Nino Boccara, <a
+href="../reviews/boccara/"><cite>Modeling Complex Systems</cite></a>
+	<li><a href="https://cafaq.com/">Cellular Automata FAQ</a> [ed. Tim Tyler, created by Howard Gutowitz]
+	<li>J. Doyne Farmer, Tommasso Toffoli and Stephen Wolfram
+(eds.), <cite>Cellular Automata</cite> = <a href="https://www.sciencedirect.com/journal/physica-d-nonlinear-phenomena/vol/10/issue/1"><cite>Physica D</cite> <strong>10</strong> (1984): 1--247</a> [1983 conference at Los Alamos,
+published as a book by Elsevier, and as a special issue of <cite>Physica
+D</cite>, vol. 10, nos. 1--2]
+	<li>Howard A. Gutowitz (ed.), <cite>Cellular Automata: Theory and Experiment</cite> = <a href="https://www.sciencedirect.com/journal/physica-d-nonlinear-phenomena/vol/45/issue/1"><cite>Physica D</cite> <strong>45</strong> (1990): 1--483</a>
+	<li>Andrew Ilachinski, <cite>Cellular Automata: A Discrete
+Universe</cite> [<a href="../reviews/discrete-universe/">Review</a> by yours
+truly and <a href="http://www.santafe.edu/~moore/">Cris Moore</a>]
+	<li>Paul Manneville, Nino Boccara, G&eacute;rard Y. Vichniac and
+Roger Bidaux (eds.), <a href="https://doi.org/10.1007/978-3-642-75259-9"><cite>Cellular Automata and Modeling of Complex
+Systems: Proceedings of the Winter School, Les Houches, France, February 21--28, 1989</cite></a>
+	</ul>
+
+<ul>Recommended, historical interest:
+	<li>Arthur W. Burks (ed.), <cite>Essays on Cellular Automata</cite> [Contributors
+include Ulam and <a href="john-holland.html">John Holland</a>.  One of my more
+prized possessions.]
+	<li>John von Neumann, <cite>Theory of Self-Reproducing
+Automata</cite> [edited, from a manuscript left not-quite complete when von Neumann died, by Burks]
+	</ul>
+
+<ul>Recommended, more technical, general:
+	<li>Arxiv.org: <a href="http://arxiv.org/archive/nlin.CG/">nlin.CG</a>
+[Online archive for papers on cellular automata and lattice gases; see also <a
+href="http://arxiv.org/archive/cond-mat/">cond-mat</a> and <a
+href="http://arxiv.org/archive/math.DS">math.DS</a> (dynamical systems).]
+	<li><a href="http://www.ai.mit.edu/people/nhm/">Norman Margolus</a> and
+the <a href="http://www.ai.mit.edu/projects/im/">Information Mechanics</a>
+group at MIT (the aforementioned Benedictines). [Norm is probably one of only
+two persons in the world who fully understand the CAM, and was kind enough to
+teach me a bit about how to use it (also kind enough to pay for my dinner a few
+nights, at Santa Fe prices, when I was a penniless graduate student).  The book
+he wrote with <a href="http://pm1.bu.edu/~tt/">Tommaso Toffoli</a> (the other
+person to full understand the CAM), <cite>Cellular Automata Machines,</cite> is
+quite good, especially on CA as physical modeling tools, something I've not
+really talked about, but the machine it describes is the CAM 6, and the current
+model, the <a href="http://www.im.lcs.mit.edu/cam8/">CAM 8</a>, has a horribly
+different and really very bizarre architecture, and, like its predecessor, is
+programmed in Forth. (Norm tells me that the next CAM, now being designed, will
+programmed in that best of all languages, Lisp.)  The latest version of the
+Gospel according to Norm, to which I subscribe on alternate days, is <a
+href="http://arxiv.org/abs/comp-gas/9811002">Crystalline Computation</a>, in
+A. J. G. Hey (ed.), <cite>Feynman and Computation.</cite>]
+	<li><a href="http://www.santafe.edu/">The Santa Fe
+Institute</a>'s <a href="http://www.santafe.edu/~evca/">Evolving Cellular
+Automata Project</a> and <a href="http://www.santafe.edu/~cmg/">Computational
+Mechanics Group</a> do some fascinating work on CA.  It's OK for me to say that
+since I no longer work with them.
+	</ul>
+
+<ul>Recommended, more technical, applications to modeling real stuff:
+	<li><a href="http://physics.bu.edu/~bruceb/">Bruce Boghosian</a>'s
+homepage will do as a proxy for his group at Boston University, which does
+excellent work using CA as models for pattern formation in fluids.
+		<ul>
+		<li>Maziar Nekovee, Peter V. Coveney, Hudong Chen and Bruce
+M. Boghosian, "A Lattice-Boltzmann Model for Interacting Amphiphilic Fluids,"
+<a href="http://arxiv.org/abs/cond-mat/0006319">cond-mat/0006319</a>
+		<li>B. M. Boghosian, J. Yepez, Peter V. Coveney and
+A. J. Wagner, "Entropic Lattice Boltzmann Methods," <a
+href="http://arxiv.org/abs/cond-mat/0005260">cond-mat/0005260</a>
+		<li>Peter V. Coveney, Andrew N. Emerton and Bruce M. Boghosian,
+"Simulation of Self-Reproducing Micelles using a Lattice-Gas Automaton," <a
+href="http://arxiv.org/abs/cond-mat/9709183">cond-mat/9709183</a>
+		</ul>
+	<li>Gary D. Doolen (ed.), <cite>Lattice Gas Methods: Theory, Applications, and Hardware</cite> = <a href="https://www.sciencedirect.com/journal/physica-d-nonlinear-phenomena/vol/47/issue/1"><cite>Physica D</cite> <strong>47</strong> (1991): 1--339</a>
+	<li>Gary Doolen, Uriel Frisch, Brosl Hasslacher, Steven Orszag and
+Stephen Wolfram (eds.), <cite><a href="https://doi.org/10.1201/9780429032738">Lattice Gas Methods for Partial Differential
+Equations: A Volume of Lattice Gas Reprints and Articles, Including Selected
+Papers from the Workshop on Large Nonlinear Systems, Held August, 1987, in Los
+Alamos, New Mexico</a></cite> [SFI Proceedings Vol. IV, 1990]
+	<li><a href="http://cm.bell-labs.com/cm/ms/who/raissa/">Raissa
+M. D'Souza</a> and Norman H. Margolus, "A Thermodynamically Reversible
+Generalization of Diffusion Limited Aggregation," <a
+href="http://arxiv.org/abs/cond-mat/9810258">cond-mat/9810258</a> =
+<cite>Physical Review E</cite> <strong>60</strong> (1999): 264--274
+	<li><a href="http://www.math.cornell.edu/~durrett/">Rick Durrett</a>
+[Durrett also does some quite theoretical probabilistic math, but most of his
+on-line papers here are related to using stochastic spatial systems, including
+cellulat automata, as ecological or evolutionary models]
+	<li>Martin Nilsson and Steen Rasmussen, "Cellular Automata for
+Simulating Molecular Self-Assembly," <cite>Discrete Mathematics and Theoretical
+Computer Science</cite> <strong>AB(DMCS)</strong> (2003): 31--42 [Should be
+online at the <a href="http://dmtcs.loria.fr/">journal web-site</a>]
+	<li>Janko Gravner and David Griffeath, <a href="http://psoup.math.wisc.edu/Snowfakes.htm">Snowfakes</a>
+[Models of snow-crystal formation]
+	<li>Daniel H. Rothman and St&eacute;phane Zaleski, <a href="../reviews/rothman-zaleski-on-lga/"><cite>Lattice-Gas
+Cellular Automata: Simple Models of Complex Hydrodynamics</cite></a>
+	<li>Thimo Rohlf and Stefan Bornholdt
+		<ul>
+		<li>"Self-organized pattern formation and noise-induced control
+from particle computation",
+<a href="http://arxiv.org/abs/cond-mat/0312366">cond-mat/0312366</a> [Short
+version]
+		<li>"Morphogenesis by coupled regulatory networks", <a
+href="http://arxiv.org/abs/q-bio.MN/0401024">q-bio.MN/0401024</a> [Long
+version]
+		</ul>
+	<li>Mark Smith, <cite>Cellular Automata Methods in Mathematical
+Physics</cite> [MIT Laboratory for Computer Science <a
+href="http://www.lcs.mit.edu/publications/specpub.php?id=1173">Technical Report
+615</a>]
+	</ul>
+
+<ul>Recommended, more technical, close-ups on pure theory, abstract models, etc.:
+	<li>Remo Badii and Antonio Politi
+		<ul>
+		<li><a
+href="../reviews/badii-and-politi/"><cite>Complexity: Hierarchical Structures and Scaling in
+Physics</cite></a>
+		<li>"Thermodynamics and Complexity of Cellular Automata", <cite>Physical Review Letters</cite> <strong>78</strong> (1997): 444--447
+		</ul>
+	<li><a href="http://math.ucr.edu/home/baez/">John Baez</a> and James
+Gilliam, "An Algebraic Approach to Discrete Mechanics," <cite>Letters in
+Mathematical Physics</cite> <strong>31</strong> (1994), 205--212
+[<a href="http://math.ucr.edu/home/baez/ca.ps">Online in Postscript</a>.  To
+quote from <a href="http://www.math.ucr.edu/home/baez/week107.html"><cite>This
+Week's Finds in Mathematical Physics</cite> <strong>107</strong></a>: "Here the
+idea was to set up as much as possible of the machinery of classical mechanics
+in a purely discrete context, where time proceeds in integer steps and the
+space of states is also discrete.  The most famous examples of this `discrete
+mechanics' are cellular automata, which are the discrete analogs of classical
+field theories, but there are also simpler systems more reminiscent of
+elementary classical mechanics, like a particle moving on a line --- where in
+this case the 'line' is the integers rather than the real numbers.  It turns
+out that with a little skullduggery one can apply the techniques of calculus to
+some of these situations, and do all sorts of stuff like prove a discrete
+version of Noether's theorem --- the famous theorem which gives conserved
+quantities from symmetries."  This is impressive and interesting, but not, yet,
+of much practical use.  In particular, they can only get conserved quantities
+from symmetries of a Lagrangian, but many CA don't have one...]
+	<li>F. Bagnoli, R. Recthman and S. Ruffo, "Damage Spreading and
+Lyapunov Exponents in Cellular Automata", <cite>Physics Letters
+A</cite> <strong>172</strong> (1992): 34--38, <a
+href="http://arxiv.org/abs/cond-mat/9811159">cond-mat/9811159</a>
+	<li>Kellie Michele Evans, "Larger than Life: threshold-range scaling of
+Life's coherent structures," <a
+href="https://doi.org/doi:10.1016/S0167-2789(03)00155-6"><cite>Physica
+D</cite> <strong>183</strong> (2003): 45--67</a>
+	<li>Nazim A. Fates and Michel Morvan, "An Experimental Study of
+Robustness to Asynchronism for Elementary Cellular Automata", <a
+href="http://arxiv.org/abs/nlin.CG/0402016">nlin.CG/0402016</a>
+	<li>Robert Fisch, Janko Gravner and David Griffeath
+		<ul>
+		<li>"Threshold-Range Scaling of Excitable Cellular Automata,"
+<cite>Statistics and Computing</cite> <strong>1</strong> (1991): 23--39 [<a
+href="http://psoup.math.wisc.edu/papers/tr.zip">Online</a>]
+		<li>"Cyclic Cellular Automata in Two Dimensions," in Kenneth
+Alexander and Joseph Watkins (eds.), <cite>Spatial Stochastic Processes</cite>
+(Boston: Birkhauser, 1991), pp. 171--188 [<a
+href="http://psoup.math.wisc.edu/papers/cca.zip">Online</a>]
+		</ul>
+	<li>Lawrence Gray and David Griffeath, "The Ergodic Theory of
+Traffic Jams", <cite>Journal of Statistical Physics</cite> <strong>105</strong>
+(2001): 413--452 [<a href="http://psoup.math.wisc.edu/traffic/index.html">paper + simulations</a>]
+	<li>J. Greenberg and S. Hastings, "Spatial Patterns for Discrete Models
+of Diffusion in Excitable Media", <cite>SIAM Journal on Applied
+Mathematics</cite> <strong>34</strong> (1978): 515--523
+[<a href="http://www.jstor.org/pss/2100950">JSTOR</a>]
+	<li>David Griffeath and Cristopher Moore (eds.), <cite>New
+Constructions in Cellular Automata</cite>
+	<li>Geoffrey Grimmett, <a href="http://bactra.org/weblog/algae-2015-08.html#grimmett"><cite>Probability on Graphs: Random Processes on Graphs and Lattices</cite></a>
+	<li>Torbjorn Helvik, Kristian Lindgren and Mats G. Nordahl, "Continity
+of Information Transport in Surjective Cellular Automata",
+<a href="https://doi.org/10.1007/s00220-007-0192-8"><cite>Communications in
+Mathematical Physics</cite> <strong>272</strong> (2007): 53-74</a> [thanks to
+Mats for a preprint]
+	<li>Navot Israeli and Nigel Goldenfeld, "On computational
+irreducibility and the predictability of complex physical systems", <a
+href="http://arxiv.org/abs/nlin.CG/0309047">nlin.CG/0309047</a> [Establishing
+that many putatively complex and computationally irreducible CA can nonetheless
+be efficiently predicted, provided one merely asks for predictions of
+coarse-grained, large-scale properties.  In particular, while Rule 110 is
+computationally universal, it can be so predicted.  This ought to be obvious
+(as a general point, not about 110 in particular), but it's nice to have it
+demonstrated conclusively.]
+	<li><a href="http://www.santafe.edu/~moore/">Cris Moore</a>
+	<li>M. A. Shereshevsky, "Lyapunov Exponents for One-Dimensional
+Cellular Automata", <cite>Journal of Nonlinear Science</cite> <strong>2</strong> (1992): 1--8
+	<li>Pierre Tissuer, "Cellular Automata and Lyapunov Exponents",
+<cite>Nonlinearity</cite> <strong>13</strong> (2000): 1547--1560, <a
+href="http://arxiv.org/abs/math.DS/0312136">math.DS/0312136</a>
+	<li>Stephen Wolfram, <cite>Cellular Automata and Complexity</cite>
+[Useful collection of Wolfram's papers on CA.  (Co-authors are listed in the
+smallest typeface legible without a magnifying glass.)  He couldn't sell it,
+but he could give it away
+via <a href="news:comp.theory.cell-automata">comp.theory.cell-automata</a>,
+which is where I got my copy.  In fact, as of April 1997, the papers
+are <a href="http://www.wolfram.com/s.wolfram/books/ca-reprint/">available
+on-line.</a> This does not mention
+Wolfram's <a
+href="http://patft.uspto.gov/netacgi/nph-Parser?Sect1=PTO1&Sect2=HITOFF&d=PALL&p=1&u=/netahtml/srchnum.htm&r=1&f=G&l=50&s1=4809202.WKU.&OS=PN/4809202&RS=PN/4809202">patent
+on lattice gases</a>.]
+	<li><a href="http://www.santafe.edu/~wuensch/">Andrew Wuensche</a> and
+Mike Lesser, <cite>The Global Dynamics of Cellular Automata: An Atlas of Basin
+of Attraction Fields of One-Dimensional Cellular Automata</cite>
+[Cf. Wuensche's <a href="http://www.santafe.edu/~wuensch/ddlab.html">Discrete
+Dynamics Lab</a> program]
+	</ul>
+
+<ul>Recommended, close-ups, not otherwise categorized:
+	<li>Henryk Fuk&sacute;, "Remembering Nino Boccara (1931--2018)", <cite>Journal of Cellular Automata</cite> <strong>17</strong> (2023): 461--477, <a href="http://arxiv.org/abs/2312.14959">arxiv:2312.14959</a>
+	</ul>
+
+<ul>Not altogether recommended, less technical:
+	<li><a href="http://www.echonyc.com/~steven/">Steven Levy</a>,
+<cite>Artificial Life</cite> [Some interesting material on the history of CA.
+Unreliable on subjects like <a href="information-theory">entropy</a> and
+<a href="dissipative-structures.html">dissipative structures</a>.]
+	</ul>
+
+<ul>Actively dis-recommended:
+	<li>Stephen Wolfram, <cite>A New Kind of Science</cite>
+[<a href="../reviews/wolfram/">Review: A Rare Blend of Monster Raving Egomania
+and Utter Batshit Insanity</a>]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li><a href="http://www.santafe.edu/~wim/">Wim Hordijk</a>, CRS, and
+<a href="http://www.santafe.edu/~jpc/">James P. Crutchfield</a>, "Upper Bound
+on the Products of Particle Interactions in Cellular Automata," <a
+href="http://arxiv.org/abs/nlin.CG/0008038">nlin.CG/0008038</a> [This should be
+called Hordijk's Rule.]
+	<li>CRS, <a href="http://bactra.org/thesis/"><cite>Causal Architecture, Complexity and Self-Organization in Time Series, Transducers and Cellular Automata</cite></a> [Ph.D. thesis, UW-Madison, 2001.]
+	<li>CRS, "Optimal Nonlinear Prediction of Random Fields on Networks,"
+<a href="http://arxiv.org/abs/math.PR/0305160">math.PR/0305160</a> [Including
+CA as a special case]
+	<li>CRS, Robert Haslinger, <a
+href="http://perso.ens-lyon.fr/jean-baptiste.rouquier/">Jean-Baptiste
+Rouquier</a>, Kristina Lisa
+Klinkner and <a href="http://www.santafe.edu/~moore/">Cristopher Moore</a>,
+"Automatic Filters for the Detection of Coherent Structure in Spatiotemporal
+Systems", <cite>Physical Review E</cite> <strong>73</strong> (2006): 036104 =
+<a href="http://arxiv.org/abs/nlin.CG/0508001">nlin.CG/0508001</a>
+	<li>CRS, Kristina Lisa
+Klinkner and Robert Haslinger, "Quantifying Self-Organization with Optimal
+Predictors", <cite>Physical Review Letters</cite>
+<strong>93</strong> (2004): 118701 = <a
+href="http://arxiv.org/abs/nlin.AO/0409024">nlin.AO/0409024</a>
+	</ul>
+
+<ul>To read, big picture:
+	<li>Franco Bagnoli, "Cellular Automata",
+<a href="http://arxiv.org/abs/cond-mat/9810012">cond-mat/9810012</a>
+[introductory lecture notes]
+	<li>Bastien Chopard and Michel Droz, <a href="https://doi.org/10.1017/CBO9780511549755"><cite>Cellular Automata Modeling
+of Physical Systems</cite></a>
+	<li>Jarkko Kari, "Theory of cellular automata: A survey", <a
+href="https://doi.org/10.1016/j.tcs.2004.11.021"><cite>Theoretical Computer
+Science</cite> <strong>334</strong> (2005): 3--33</a> ["This article surveys
+some theoretical aspects of cellular automata .... We discuss classical and new
+results on reversibility, conservation laws, limit sets, decidability
+questions, universality and topological dynamics of CA. The selection of topics
+is by no means comprehensive and reflects the research interests of the
+author. The main goal is to provide a tutorial of CA theory to researchers in
+other branches of natural computing, to give a compact collection of known
+results with references to their proofs, and to suggest some open problems."]
+	<li>Angela B. Shiflet and George W. Shiflet, <cite>Introduction to
+Computational Science: Modeling and Simulation for the Sciences</cite>
+[Sounds like it includes a lot on cellular automata, not sure how advanced.  <a
+href="http://pup.princeton.edu/titles/8215.html">Blurb, sample
+text</a>]
+	<li>Voorhees, <cite>One-Dimensional Cellular Automata</cite>
+	</ul>
+
+<ul>To read, modeling applications:
+	<li>Mark S. Alber, Yi Jiang and Maria A. Kiskowski, "Lattice gas
+cellular automata model for rippling and aggregation in myxobacteria", <a
+href="http://arxiv.org/abs/q-bio/0401014">q-bio/0401014</a>
+	<li>Debashish Chowdhury and G. Vishwesha, "Cellular-automata models of
+ant-trail and vehicular traffic: similarities and differences,"
+<a href="http://arxiv.org/abs/cond-mat/0201207">cond-mat/0201207</a>
+	<li>Mauro Copelli and Osame Kinouchi, "Intensity Coding in
+Two-Dimensional Excitable Neural Networks", <a
+href="http://arxiv.org/abs/q-bio.NC/0409032">q-bio.NC/0409032</a>
+[Greenberg-Hastings cellular automata as a toy model of visual perception!]
+	<li>J. O. Indekeu and C. V. Giuraniuc, "Cellular automaton for
+bacterial towers", <a
+href="https://doi.org/10.1016/j.physa.2004.01.006"><cite>Physica
+A</cite> <strong>336</strong> (2004): 14--26</a>
+	</ul>
+
+<ul>To read, lattice gas/lattice Boltzmann [with thanks to Luke Wagner for many recommendations]:
+	<li>Franco Bagnoli and Raul Rechtman, "Thermodynamic
+entropy and chaos in a discrete hydrodynamical
+system", <a href="https://doi.org/10.1103/PhysRevE.79.041115"><cite>Physical Review E</cite>
+<strong>79</strong> (2009): 041115</a> ["thermodynamic entropy density is
+proportional to the largest Lyapunov exponent of a discrete hydrodynamical
+systems, a deterministic two-dimensional lattice gas automaton"]
+	<li>O. Baran, C. C. Wan and R. Harris, "Generalized Thermal Lattice
+Gases," <a href="http://arxiv.org/abs/comp-gas/9805001">comp-gas/9805001</a>
+	<li>L. Bertini, A. De Sole, D. Gabrielli, G. Jona-Lasinio, C. Landim, "Large deviation approach to non equilibrium processes in stochastic lattice gases", <a href="http://arxiv.org/abs/math/0602557">arxiv:math/0602557</a>
+	<li>Bruce M. Boghosian and Washington Taylor, "Correlations and
+Renormalization in Lattice Gases,"
+<a href="http://arxiv.org/abs/nlin.CG/9403003">nlin.CG/9403003</a>
+	<li>U. Frisch, D. d'Humi&eacute;res, B. Hasslacher, P. Lallemand,
+Y. Pomeau, J.-P. Rivet, <cite>Complex Systems</cite> <strong>1</strong> (1987):
+649
+	<li>L. Kadanoff, G. McNamara, and G. Zanetti, <cite>Physical Review
+A</cite> <strong>40</strong> 4527 (1989)
+	<li>Jean-Pierre Rivet and Jean-Pierre Boon, <cite>Lattice Gas Hydrodynamics</cite>
+	<li>Sauro Succi, Iliya V. Karlin and Hudong Chen, "Role of the H
+theorem in lattice Boltzmann hydrodynamic simulations,"
+<a href="http://arxiv.org/abs/cond-mat/0205639">cond-mat/0205639</a>
+	<li>Alexander J. Wagner, "An H-Theorem for the Lattice Boltzmann
+Approach to Hydrodynamics,"
+<a href="http://arxiv.org/abs/cond-mat/9808052">cond-mat/9808052</a>
+	<li>L. Wagner, "Dependence of drag on a Galilean invariance-breaking
+parameter in lattice-Boltzmann flow simulations," <cite>Physical Review
+E</cite> <strong>49</strong> 2115 (1994)
+	<li>Wen-an Yong and Li-Shi Luo, "Nonexistence of H Theorem for Some
+Lattice Boltzmann
+Models", <a href="https://doi.org/10.1007/s10955-005-5958-9"><cite>Journal of
+Statistical Physics</cite> <strong>121</strong> (2005): 91--103</a>
+	<li>Huidan Yu, Sharath S. Girimaji and Li-Shi Luo, "Lattice Boltzmann
+simulations of decaying homogeneous isotropic turbulence", <a
+href="https://doi.org/10.1103/PhysRevE.71.016708"><cite>Physical Review
+E</cite> <strong>71</strong> (2005): 016708</a>
+	</ul>
+
+<ul>To read, least-action principles and H-theorems (see also under lattice gases and large deviations):
+	<li>Gianluca Caterina and Bruce Boghosian, "A "No-Go" Theorem for the
+Existence of an Action Principle for Discrete Invertible Dynamical Systems",
+<a href="http://arxiv.org/abs/nlin.CG/0611058">nlin.CG/0611058</a>
+	</ul>
+
+<ul>To read, statistics/system identification:
+	<li>Andrew Adamatzky, <cite>Identification of Cellular Automata</cite>
+	<li>Y. Zhao, S. A. Billings
+and <a href="http://www.cheng.cam.ac.uk/people/routh.html">Alexander
+F. Routh</a>, "Identification of Excitable Media Using Cellular Automata
+Models", <a
+href="https://doi.org/10.1142/S0218127407017239"><cite>International Journal
+of Bifurcation and Chaos</cite> <strong>17</strong> (2007): 153--168</a>
+	</ul>
+
+<ul>To read, <a href="large-deviations.html">large deviations principles</a> and <a href="ergodic-theory.html">ergodic theory</a>:
+	<li>Philippe Chassaing, Jean Mairesse, "A non-ergodic PCA with a unique invariant measure", <a href="http://arxiv.org/abs/1009.0143">arxiv:1009.0143</a>
+[Here "PCA"="probabilistic cellular automaton"]
+	<li>A. Eizenberg and Y. Kifer
+		<ul>
+		<li>"Large Deviations for Probabilistic Cellular
+Automata", <a href="https://doi.org/10.1023/A:1019708001944"><cite>Journal of Statistical Physics</cite> <strong>108</strong>
+(2002): 1255--1280</a>
+		<li>"Large Deviations for Probabilistic Cellular Automata
+II", <a href="https://doi.org/10.1007/s10955-004-5708-4"><cite>Journal of
+Statistical Physics</cite> <strong>117</strong> (2004): 845--889</a>
+		</ul>
+	<li>Marcus Pivato and Reem Yassawi
+		   <ul>
+		   <li>"Limit Measures for Affine
+Cellular Automata," parts I,
+<a href="http://arxiv.org/abs/math.DS/0108082">math.DS/0108082</a>, and II,
+<a href="http://arxiv.org/abs/math.DS/0108083">math.DS/0108083</a>
+		   <li>"Asymptotic behaviour of measures with long range
+correlations under the action of cellular automata,"
+<a href="http://arxiv.org/abs/math.DS/0210232">math.DS/0210232</a>
+		</ul>
+	<li>Andre Toom, "Law of Large Numbers for Non-Local
+Functions of Probabilistic Cellular Automata", <a href="https://doi.org/10.1007/s10955-008-9643-7"><cite>Journal of Statistical Physics</cite> <strong>133</strong> (2008): 883--897</a>
+	</ul>
+
+<ul>To read, applications to information-processing tasks:
+	<li>Franco Bagnoli, Andrea Guazzini, Emanuele Massaro, "Community-detection cellular automata with local and long-range connectivity", <a href="http://arxiv.org/abs/1206.2262">arxiv:1206.2262</a>
+	<li>Olu Lafe, <a href="https://doi.org/10.1007/978-1-4615-4365-7"><cite>Cellular Automata Transforms: Theory and Applications in Multimedia Compression, Encryption, and Modeling</cite></a>
+	<li>Tomohiro Miura, Tai Tanaka, Yoshikazu Suemitsu and Shigetoshi Nara,
+"Complete and compressive description of motion pictures by means of
+two-dimensional cellular automata", <a
+href="https://doi.org/10.1016/j.physleta.2005.08.016"><cite>Physics Letters
+A</cite> <strong>346</strong> (2005): 296--304</a> [this sounds interesting,
+based on the abstract, but (a) have they accounted for the cost of encoding
+their spatially-varying ruleset? and (b) why not publish in
+an <a href="information-theory.html">information theory</a> journal?]
+	<li>Quentin F. Stout, "Using Clerks in Parallel Processing",
+pp. 272--279 in <cite>Proceedings of the 23rd IEEE Symposium on Foundations of
+Computer Science</cite> (1982) [<em>Abstract</em>: "Some models of parallel
+computers consist of copies of a single finite state automaton connected
+together in a regular fashion. In such computers a self-organizing structure
+called <em>clerks</em> can be useful, enabling one to simulate a more powerful
+computer for which optimal algorithms are easier to design. The computation
+proceeds by having the cellular automata organize themselves into clerks, and
+then a stepwise simulation of the more powerful computer is performed. For a
+system of n automata, each clerk contains \Theta(log n) automata, so first they
+need to determine log(n), despite the fact that no single automata can count
+higher than a fixed
+number."  <a href="http://www.eecs.umich.edu/~qstout/abs/FOCS82.html">Link</a>]
+	</ul>
+
+<ul>To read, coarse graining / renormalization / <a href="emergent-properties.html">emergence</a>:
+	<li>E. Edlund and Martin Nilsson Jacobi, "Renormalization of cellular
+automata and
+self-similarity", <a href="https://doi.org/10.1007/s10955-010-9974-z"><cite>Journal
+of Statistical Physics</cite> <strong>139</strong> (2010): 972--984</a>, <a href="http://arxiv.org/abs/1108.3982">arxiv:1108.3982</a>
+	<li>Navot Israeli and Nigel Goldenfeld, "Coarse-graining of cellular
+automata, emergence, and the predictability of complex systems", <a
+href="http://arxiv.org/abs/nlin.CG/0508033">nlin.CG/0508033</a>
+	</ul>
+
+<ul>To read, self-organization:
+	<li>Peter G&aacute;cs
+		<ul>
+		<li>"Reliable Cellular Automata with Self-Organization,"
+<a href="http://arxiv.org/abs/math.PR/0003117">math.PR/0003117</a>
+		<li>"A Toom rule that increases the thickness of sets,"
+<a href="http://arxiv.org/abs/math-ph/0102009">math-ph/0102009</a>
+		</ul>
+	<li>Jason A. C. Gallas and Hans J. Errmann, "Spontaneous Emergence of
+Spatio-Temporal Order in Class 4 Automata", <a
+href="http://arxiv.org/abs/cond-mat/0505011">cond-mat/0505011</a>
+	<li>Dejan Vinkovic and Alan Kirman, "A Physical Analogue of the
+Schelling Model", <a
+href="https://doi.org/10.1073/pnas.0609371103"><cite>Proceedings
+of the National Academy of Sciences</cite> <strong>103</strong> (2006):
+19261--19265</a>
+	<li>Bo Yang, "Self-Replicating Hierarchical Structures Emerge in a Binary Cellular Automaton", <a href="http://arxiv.org/abs/2305.19504">arxiv:2305.19504</a>
+	</ul>
+
+<ul>To read, not otherwise, or not yet, classified:
+	<li>Andrew Adamatzky and Genaro J. Martinez (eds.), <cite>Designing Beauty: The Art of Cellular Automata</cite>
+	<li>A. P. F. Atman, R. Dickman, J. G. Moreira, "Phase diagram of a
+probabilistic cellular automaton with three-site interactions,"
+<a href="http://arxiv.org/abs/cond-mat/0210036">cond-mat/0210036</a>
+	<li>F. Barra and P. Gaspard, "Classical Dynamics on Graphs,"
+<a href="http://arxiv.org/abs/nlin.CD/0011045">nlin.CD/0011045</a>
+	<li>Laurent Boyer, Guillaume Theyssier, "On Local Symmetries and Universality In Cellular Automata", <cite>26th International Symposium on Theoretical Aspects of Computer Science</cite> [STACS 2009], pp. 195--206, <a href="http://arxiv.org/abs/0902.1253">arxiv:0902.1253</a>
+	<li>Julien Cervelle, Enrico Formenti, Pierre Guillon, "Sofic Trace of a
+Cellular
+Automaton", <a href="http://arxiv.org/abs/math.DS/0703241">math.DS/0703241</a>
+[When can the sequence of states at a particular site in a 1D cellular
+automaton give us a sofic shift, in the sense
+of <a href="symbolic-dynamics.html">symbolic dynamics</a>?]
+	<li>Nazim Fates, "Directed percolation in asynchronous elementary
+cellular automata: a detailed
+study", <a href="http://arxiv.org/abs/nlin.CG/0703044">nlin.CG/0703044</a>
+	<li>Henryk Fuks, "Probabilistic cellular automata with conserved
+quantities," <a href="http://arxiv.org/abs/nlin/0305051">nlin/0305051</a>
+	<li>Henryk Fuks and Nino Boccara, "Convergence to equilibrium in a
+class of interacting particle systems evolving in discrete time," <a
+href="http://arxiv.org/abs/nlin.CG/0101037">nlin.CG/0101037</a>
+	<li>Eric Goles Servet Martinez, <cite>Neural and Automata Networks:
+Dynamical Behavior and Applications</cite>
+	<li>Janko Gravner, Craig A. Tracy and Harold Widom, "A growth model in
+a random environment,"
+<a href="http://arxiv.org/abs/math.PR/0011150">math.PR/0011150</a>
+	<li>Karl-Peter Hadeler and Johannes M&uuml;ller, <a href="https://doi.org/10.1007/978-3-319-53043-7"><cite>Cellular Automata: Analysis and Applications</cite></a>
+	<li>Brian P. Hoke,
+<a href="http://psoup.math.wisc.edu/extras/hoke/hoke.html">Cellular Automata
+and Art</a>
+	<li>Wolfram Just, "Phase transitions in coupled map lattices and
+in associated probabilistic cellular automata",
+<a href="https://doi.org/10.1103/PhysRevE.74.046209"><cite>Physical Review
+E</cite> <strong>74</strong> (2006): 046209</a>
+	<li>P.-Y. Louis, "Increasing coupling of probabilistic cellular
+automata", <a
+href="https://doi.org/10.1016/j.spl.2005.04.021"><cite>Statistics and
+Probability Letters</cite> <strong>74</strong> (2005): 1--13</a>
+	<li>Carsten Marr, Marc-Thorsten Huett, "Outer-totalistic cellular automata on graphs", <cite>Physics Letters A</cite> <strong>373</strong> (2008):
+546--549, <a href="http://arxiv.org/abs/0812.2408">arxiv:0812.2408</a>
+	<li><a href="http://www.brunomartin.org/">Bruno Martin</a>
+		<ul>
+		<li>"Damage spreading and $\mu$-sensitivity on cellular
+automata", <a href="https://doi.org/10.1017/S0143385706000782"><cite>Ergodic
+Theory and Dynamical Systems</cite>
+<strong>27</strong> (2007): 545--565</a> ["We show relations between new notions on cellular automata based on
+probabilistic dynamics: almost everywhere sensitivity to initial conditions for
+Besicovitch pseudo-distance, damage spreading (which measures the information
+(or damage) propagation) and the destruction of the initial configuration
+information.  Through natural examples, we illustrated the relations between
+these formal definitions"]
+		<li>"Apparent entropy of cellular automata", <cite>Complex
+Systems</cite> <strong>11</strong> (1997) [Abstract: "We introduce the notion
+of apparent entropy on cellular automata that points out how complex some
+configurations of the space-time diagram may appear to the human eye.  We then
+study, theoretically if possibly, but mainly experimntally through natural
+examples, the relations between this notion, Wolfram's intuition, and
+almost-everywhere sensitivity to initial conditions"]
+		</ul>
+	<li>David Meyers
+		<ul>
+		<li>"From Quantum Cellular Automata to Quantum Lattice
+Gases," <a href="http://arxiv.org/abs/quant-ph/9604003">quant-ph/9604003</a>
+		<li>"Unitarity in One Dimensional Nonlinear Quantum Cellular
+Automata,"
+<a href="http://arxiv.org/abs/quant-ph/9605023">quant-ph/9605023</a>
+		</ul>
+	<li>Marcus Pivato
+		<ul>
+		<li>"Algebraic invariants for crystallographic defects in
+cellular automata", <a
+href="http://arxiv.org/abs/math.DS/0507167">math.DS/0507167</a>
+		<li>"Cellular Automata vs. Quasistrumian Shifts", <cite>Ergodic
+Theory and Dynamical Systems</cite> <strong>forthcoming</strong> (2005) = <a
+href="http://arxiv.org/abs/math.DS/0503502">math.DS/0503502</a>
+		<li>"Conservation Laws in Cellular Automata,"
+<a href="http://arxiv.org/abs/math.DS/0111014">math.DS/0111014</a>
+		<li>"Defect Particle Kinematics in One-Dimensional Cellular
+Automata", <a href="http://arxiv.org/abs/math.DS/0506417">math.DS/0506417</a>
+		<li>"Linear cellular automata, asymptotic randomization, and
+entropy," <a href="http://arxiv.org/abs/math.DS/0210241">math.DS/0210241</a>
+		<li>"Nonabelian Multiplicative Cellular Automata,"
+<a href="http://arxiv.org/abs/math.DS/0108084">math.DS/0108084</a>
+		<li>"RealLife: the continuum limit of Larger Than Life cellular
+automata", <a href="http://arxiv.org/abs/math.DS/0503504">math.DS/0503504</a>
+		<li>"Spectral domain boundaries in cellular automata", <a
+href="http://arxiv.org/abs/math.DS/0507091">math.DS/0507091</a>
+		</ul>
+	<li>Wolfgang Radax, Bernhard Rengs, "Timing matters: Lessons From The CA Literature On Updating", <a href="http://arxiv.org/abs/1008.0941">arxiv:1008.0941</a>
+	<li>Jean-Baptiste Rouquier and Michel Morvan, "Coalescing Cellular
+Automata", <a href="http://arxiv.org/abs/nlin.CG/0610009">nlin.CG/0610009</a>
+	<li>Andreas Schadschneider and Michael Schreckenberg, "Comment on
+`Garden of Eden states in traffic model revisited',"
+<a href="http://arxiv.org/abs/cond-mat/0201214">cond-mat/0201214</a>
+	<li>Frank Schweitzer, Laxmidhar Behera, "Nonlinear Voter Models: The Transition from Invasion to Coexistence", <cite>European Physical Journal B</cite> <strong>67</strong> (2009): 301--318, <a href="http://arxiv.org/abs/0307742">arxiv:0307742</a>
+	<li>Amer Shreim, Peter Grassberger, Walter Nadler, Bj&ouml;rn
+Samuelsson, and Joshua E. S. Socolar, "Network Analysis of the State Space of
+Discrete Dynamical
+Systems", <a href="http://arxiv.org/abs/cond-mat/0610447">cond-mat/0610447</a>
+	<li>Matthew J. Simpson, Alistair Merrifield, Kerry A. Landman, and
+Barry D. Hughes, "Simulating invasion with cellular automata: Connecting
+cell-scale and population-scale
+properties", <a
+href="https://doi.org/10.1103/PhysRevE.76.021918"><cite>Physical Review
+E</cite> <strong>76</strong> (2007): 021918</a>
+	<li>Veronique Terrier, "Two-dimensional cellular automata and their
+neighborhoods", <a
+href="https://doi.org/10.1016/j.tcs.2003.08.011"><cite>Theoretical Computer
+Science</cite> <strong>312</strong> (2004): 203--222</a> ["We investigate how
+the choice of the neighborhood can influence the computation ability of
+two-dimensional cellular automata. We present also a strict inclusion between
+low and high complexity classes of two-dimensional cellular automata."]
+	<li>Tommaso Toffoli, Silvio Capobianco, Patrizia Mentrasti,
+"When--and how--can a cellular automaton be rewritten as a lattice gas?",
+<a href="http://arxiv.org/abs/0709.1173">0709.1173</a>
+	<li>Stanislaw Ulam, <cite>Adventures of a Mathematician</cite>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/cellular-automata.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/cellular-automata.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

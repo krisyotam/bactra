@@ -1,0 +1,385 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Frequentist Consistency of Bayesian Procedures</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Frequentist Consistency of Bayesian Procedures</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 June 2008</i>
+
+<hr>
+
+<P>
+
+
+<P>"Bayesian consistency" is usually taken to mean showing that, under Bayesian
+updating, the posterior probability concentrates on the true model.  That is,
+for every (measurable) set of hypotheses containing the truth, the posterior
+probability goes to 1.  (In practice one shows that the posterior probability
+of any set not containing the truth goes to zero.)  There is a basic result
+here, due to Doob, which essentially says that the Bayesian learner is
+consistent, except on a set of data of <em>prior</em> probability zero.  That
+is, the Bayesian is <em>subjectively</em> certain they will converge on the
+truth.  This is not as reassuring as one might wish, and showing Bayesian
+consistency <em>under the true distribution</em> is harder.  In fact, it
+usually involves assumptions under which <em>non-Bayes</em> procedures will
+also converge.  These are things like the existence of very powerful consistent
+hypothesis tests (an approach favored by Ghosal, van der Vaart, et al.,
+supposedly going back to Le Cam), or, inspired
+by <a href="learning-theory.html">learning theory</a>, constraints on the
+effective size of the hypothesis space which are gradually relaxed as the
+sample size grows (as in Barron et al.).  If these assumptions do not hold, one
+can construct situations in which Bayesian procedures are inconsistent.
+
+<P>Concentration of the posterior around the truth is only a preliminary.  One
+would also want to know that, say, the posterior mean converges, or even better
+that the predictive distribution converges.  For many finite-dimensional
+problems, what's called the "Bernstein-von Mises theorem" basically says that
+the posterior mean and the maximum likelihood estimate converge, so if one
+works the other will too.  This breaks down for infinite-dimensional problems.
+
+<P>(PAC-Bayesian results don't fit into this picture particularly neatly.
+Essentially, they say that if you find a set of classifiers which all classify
+correctly in-sample, and ask about the average out-of-sample performance, the
+bounds on the latter are tighter for big sets than for small ones.  This is for
+the unmysterious reason that it takes a bigger coincidence for <em>many</em>
+bad classification rules to happen to <em>all</em> work on the training data
+than for a <em>few</em> bad rules to get lucky.  The actual Bayesian machinery
+of posterior updating doesn't really come into play, at least not in the papers
+I've seen.)
+
+<P>I believe I have contributed a Result to this area, on what happens when the
+data are dependent and all the models are mis-specified, but some are more
+mis-specified than others.  This turns on realizing that Bayesian updating is
+just a special case of <a href="evol-comp.html">evolutionary search</a>, i.e.,
+an <a href="infinite-stochastic-dyn-sys.html">infinite-dimensional stochastic
+replicator equation</a>.
+
+<P><em>Query</em>: are there any situations where Bayesian methods are
+consistent but no non-Bayesian method is?  (My recollection is that John
+Earman, in <cite>Bayes or Bust</citE>, provides a negative answer, but I forget
+how.)
+
+<ul>Recommended:
+	<li>Andrew Barron, Mark J. Schervish and Larry Wasserman, "The
+Consistency of Posterior Distributions in Nonparametric Problems", <a href="http://projecteuclid.org/euclid.aos/1018031206"><cite>Annals
+of Statistics</cite> <strong>27</strong> (1999): 536--561</a> [While I am biased
+&mdash; Mark and Larry are senior faculty here &mdash; I think this is
+definitely one of the best-written papers on the topic.]
+	<li>Gordon Belot
+		<ul>
+		<li>"Failure of Calibration is Typical", <a href="http://arxiv.org/abs/1306.4943">arxiv:1306.4943</a>
+		<li>"Bayesian
+Orgulity", <a href="https://doi.org/10.1086/673249"><cite>Philosophy of
+Science</cite> <strong>80</strong> (2013): 483--503</a> [An exposition of the
+limitations of Bayesian consistency for philosophers, and reflections on its
+implications]
+		</ul>
+	<li>Robert H. Berk [Old but quite nice papers on the
+effect of mis-specification, though with IID data assumed, and stronger
+assumptions about the models than modern writers are comfortable with.]
+		<ul>
+		<li>"Limiting Behavior of Posterior Distributions when the Model is Incorrect", <a href="http://projecteuclid.org/euclid.aoms/1177699597"><cite>Annals of Mathematical Statistics</cite> <strong>37</strong> (1966):
+51--58</a> [see also the <a href="http://projecteuclid.org/euclid.aoms/1177699477">correction</a>]
+		<li>"Consistency a Posteriori", <a href="http://projecteuclid.org/euclid.aoms/1177696967"><cite>Annals of Mathematical Statistics</cite> <strong>41</strong> (1970): 894--906</a>
+		</ul>
+	<li>David Blackwell and Lester Dubins, "Merging of Opinions with Increasing Information", <a href="http://projecteuclid.org/euclid.aoms/1177704456"><cite>Annals of Mathematical Statistics</cite> <Strong>33</strong> (1962): 882--886</a>
+	<li>Taeryon Choi, R. V. Ramamoorthi, "Remarks on consistency of posterior distributions", <a href="http://arxiv.org/abs/0805.3248">arxiv:0805.3248</a>
+	<li>Ronald Christensen, "Inconsistent Bayesian Estimation",
+<a href="http://ba.stat.cmu.edu/abstracts/Christensen.php"><cite>Bayesian Analysis</cite> <strong>4</strong> (2009): 413--416</a> [An extremely simple example of how inconsistency can be generated]
+	<li>Dennis D. Cox, "An Analysis of Bayesian Inference for Nonparametric
+Regression", <a href="http://projecteuclid.org/euclid.aos/1176349157"><cite>Annals
+of Statistics</cite> <strong>21</strong> (1993): 903--923</a>
+	<li>Persi Diaconis and David
+Freedman, <a href="https://doi.org/10.1214/aos/1176349830">"On the
+Consistency of Bayes Estimates", <cite>The Annals of
+Statistics</cite> <strong>14</strong> (1986): 1--26</a> [With accompanying
+discussion; the latter is worth reading if only to fully savor the academic
+snark in Diaconis and Freedman's reply.]
+	<li>Ignacio Esponda, Demian Pouzo, Yuichi Yamamoto, "Asymptotic Behavior of Bayesian Learners with Misspecified Models", <a href="http://arxiv.org/abs/1904.08551">arxiv:1904.08551</a>
+	<li>David Freedman, "On the Bernstein-von Mises Theorem with
+Infinite-Dimensional
+Parameters", <a href="http://projecteuclid.org/euclid.aos/1017938917"><cite>Annals
+of Statistics</cite> <strong>27</strong> (1999): 1119--1140</a> [As you know,
+Bob, the Bernstein-von Mises theorem asserts that, "under the usual
+conditions", in the large sample limit the distribution of the maximum
+likelihood estimate is basically the same as the Bayesian posterior
+distribution, so you can take credible intervals as approximate confidence
+intervals and vice versa.  It turns out that the usual conditions can fail
+drastically even for very simple infinite-dimensional problems.]
+	<li>Subhashis Ghosal, "A review of consistency and convergence rates of
+posterior distribution"
+[<a href="http://www4.stat.ncsu.edu/~sghosal/papers/bhurev.pdf">PDF</a>]
+	<li>Subhashis Ghosal, Jayanta K. Ghosh and R. V. Ramamoorthi,
+"Consistency Issues in Bayesian Nonparametrics" [Review of the IID case, on
+Ghosal's website someplace]
+	<li>Subhashis Ghosal, Jayanta K. Ghosh and Aad W. van der Vaart,
+"Convergence Rates of Posterior
+Distributions", <a href="https://doi.org/10.1214/aos/1016218228"><citE>Annals
+of Statistics</cite> <strong>28</strong> (2000): 500--531</a>
+	<li>Subhashis Ghosal and Yongqiang Tang, "Bayesian Consistency for
+Markov Processes", <cite>Sankhya</cite> <strong>68</strong> (2006): 227--239
+[This is slick, but I think the cuteness of the proof of the main theorem is
+achieved at the cost of the ugliness of verifying the main conditions, as in
+their example.  (That may just be jealousy
+speaking.)  <a
+href="http://www4.stat.ncsu.edu/~sghosal/papers/Markov_consistency.pdf">PDF</a>]
+	<li>Subhashis Ghosal and Aad van der Vaart, "Convergence Rates of
+Posterior Distributions for Non-IID
+Observations", <a
+href="https://doi.org/10.1214/009053606000001172"><cite>Annals of
+Statistics</cite> <strong>35</strong> (2007): 192--223</a>
+	<li>J. K. Ghosh and R. V. Ramamoorthi, <cite>Bayesian
+Nonparametrics</cite> [<a href="../weblog/algae-2009-10.html#ghosh-ramamoorthi">Mini-review</a>]
+	<li>Peter Gr&uuml;nwald, "Bayesian Inconsistency under
+Misspecification" [<a href="http://www.cwi.nl/~pdg/ftp/valenciapost.pdf">PDF
+preprint</a> of talk given at the Valencia 8 meeting in 2006]
+	<li>Peter Gr&uuml;nwald and John Langford, "Suboptimal behavior of
+ Bayes and MDL in classification under
+ misspecification", <a href="https://doi.org/10.1007/s10994-007-0716-7"><cite>Machine
+ Learning</cite> <strong>66</strong> (2007): 119--149</a>
+ [<a href="http://homepages.cwi.nl/~pdg/ftp/inconsistency.pdf/">PDF reprint</a>
+ via Prof. Gr&uuml;nwald]
+	<li>B. J. K. Kleijn and A. W. van der Vaart, "Misspecification in
+infinite-dimensional Bayesian
+statistics", <a
+href="https://doi.org/10.1214/009053606000000029"><cite>Annals of
+Statistics</cite> <strong>34</strong> (2006): 837--877</a>
+	<li>Antonio Lijoi, Igor Prunster and Stephen G. Walker, "Bayesian
+Consistency for Stationary
+Models", <a
+href="https://doi.org/10.1017/S0266466607070314"><cite>Econometric
+Theory</cite> <strong>23</strong> (2007): 749--759</a> [Gives a Doob-style
+result, that the <em>prior</em> probability of failing to converge is zero.]
+	<li>David A. McAllester, "Some PAC-Bayesian
+Theorems", <a href="https://doi.org/10.1023/A:1007618624809"><cite>Machine
+Learning</cite> <strong>37</strong> (1999): 355--363</a>
+	<li>Jeffrey W. Miller and Matthew T. Harrison [Moral: generally, the posterior distribution on the number of clusters in Bayesian clustering does not converge on the true number of clusters]
+		<ul>
+		<li>"A simple example of Dirichlet process mixture inconsistency for the number of components", pp. 199--206 of Burges et al. (eds), NIPS 2013, <a href="http://arxiv.org/abs/1301.2708">arxiv:1301.2708</a>
+		<li>"Inconsistency of Pitman-Yor Process Mixtures for the Number of Components", <a href= "http://jmlr.org/papers/v15/miller14a.html"><cite>Journal of Machine Learning Research</cite> <strong>15</strong> (2014): 3333--3370</a>
+		</ul>
+	<li>Richard Nickl, "Discussion of 'Frequentist coverage of adaptive nonparametric Bayesian credible sets'", <a href="https://doi.org/10.1214/14-AOS1270A"><cite>Annals of Statistics</cite>
+<strong>43</strong> (2015): 1429--1436</a>, <a href="http://arxiv.org/abs/1410.7600">arxiv:1410.7600</a>
+	<li>Lorraine Schwartz, "On Bayes
+Procedures", <a
+href="https://doi.org/10.1007/BF00535479"><cite>Z. Wahrsch. Verw. Gebiete</cite> <strong>4</strong>
+(1965): 10--26</a> [The journal now known as <cite>Probability Theory and Related
+Fields</cite>]
+	<li>X. Shen and Larry Wasserman, "Rates of convergence of posterior
+distributions", <a href="https://doi.org/10.1214/aos/1009210686"><cite>Annals of Statistics</cite> <strong>29</strong> (2001): 687--714</a>
+	<li>Vladimir Spokoiny, "Bernstein - von Mises Theorem for growing parameter dimension", <a href="http://arxiv.org/abs/1302.3430">arxiv:1302.3430</a>
+	<li>Tom F. Sterkenburg, "Solomonoff Prediction and Occam's Razor",
+<a href="https://doi.org/10.1086/687257"><cite>Philosophy of Science</cite> <strong>83</strong> (2016): 459--479</a>, <a href="http://philsci-archive.pitt.edu/12429/">phil-sci/12429</a>
+	<li>Stephen Walker, "New Approaches to Bayesian Consistency",
+<a href="https://doi.org/10.1214/009053604000000409"><cite>Annals of Statistics</cite> <strong>32</strong> (2004): 2028--2043</a> = <a
+href="http://arxiv.org/abs/math.ST/0503672">math.ST/0503672</a> [Clever
+martingale tricks.]
+	<li>Yang Xing, "Convergence rates of posterior distributions for
+observations without the iid
+structure", <a href="http://arxiv.org/abs/0811.4677">arxiv:0811.4677</a>
+	<li>Yang Xing and Bo Ranneby, "Both necessary and sufficient conditions
+for Bayesian exponential
+consistency", <a href="http://arxiv.org/abs/0812.1084">arxiv:0812.1084</a>
+[Essentially, a unifying presentation of several existing conditions for IID
+samples.]
+	<li><a href="http://stat.rutgers.edu/~tzhang/">Tong Zhang</a>,
+"From $\epsilon$-entropy to KL-entropy: Analysis of minimum information complexity density estimation", <cite>Annals of Statistics</cite> <strong>34</strong> (2006): 2180--2210 = <a href="http://arxiv.org/abs/math.ST/0702653">arxiv:math.ST/0702653</a>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "Dynamics of Bayesian Updating with Dependent Data and
+Mis-specified
+Models", <a href="http://arxiv.org/abs/0901.1342">arxiv:0901.1342</a>
+= <a href="https://doi.org/10.1214/09-EJS485"><cite>Electronic Journal of
+Statistics</cite> <strong>3</strong> (2009): 1039--1074</a> [<a href="http://bactra.org/weblog/601.html">Less-technical explanation of the paper</a>]
+	<li>Sabina J. Sloman, Daniel M. Oppenheimer, Stephen B. Broomell, and CRS, "Characterizing the robustness of Bayesian adaptive experimental designs to active learning bias", <a href="http://arxiv.org/abs/2205.13698">arxiv:2205.13698</a>
+	</ul>
+
+<ul>To read:
+	<li>Arash A. Amini, XuanLong Nguyen, "Bayesian inference as iterated random functions with applications to sequential inference in graphical models", <a href="http://arxiv.org/abs/1311.0072">arxiv:1311.0072</a>
+	<li>Julyan Arbel, Ghislaine Gayraud, Judith Rousseau, "Bayesian Optimal Adaptive Estimation Using a Sieve Prior", <a href="https://doi.org/10.1002/sjos.12002"><cite>Scandinavian Journal of Statistics</cite> <strong>40</strong> (2013): 549--570</a>
+	<li>P. J. Bickel and B. J. K. Kleijn, "The semiparametric Bernstein-von Mises theorem", <a href="https://doi.org/10.1214/11-AOS9211203.5471"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 206--237</a>
+	<li>Francesca Zaffora Blando, "Pride and Probability", <a href="https://doi.org/10.1017/psa.2023.177"><cite>Philosophy of Science</cite> <strong>91</strong> (2024): 634--660</a>
+	<li>Natalia A. Bochkina, Peter J. Green
+		<ul>"Consistency and efficiency of Bayesian estimators in generalised linear inverse problems", <a href="http://arxiv.org/abs/1110.3015">arxiv:1110.3015</a>
+		<li>"The Bernstein-von Mises theorem for non-regular generalised linear inverse problems", <a href="http://arxiv.org/abs/1211.3434">arxiv:1211.3434</a>
+		<li>"The Bernstein–von Mises theorem and nonregular models", <a href="https://doi.org/10.1214/14-AOS1239"><cite>Annals of Statistics</cite> <strong>42</strong> (2014): 1850--1878</a> (the same as the above?)
+		</ul>
+	<li>Antonio Canale, Pierpaolo De Blasi, "Posterior consistency of nonparametric location-scale mixtures for multivariate density estimation", <a href="http://arxiv.org/abs/1306.2671">arxiv:1306.2671</a>
+	<li>Isma&euml;l Castillo, "On Bayesian supremum norm contraction rates", <a href="https://doi.org/10.1214/14-AOS1253"><cite>Annals of Statistics</cite> <strong>42</strong> (2014): 2058--2091</a>, <a href="http://arxiv.org/abs/1304.1761">arxiv:1304.1761</a>
+	<li>Isma&euml;l Castillo, Gerard Kerkyacharian, Dominique Picard, "Thomas Bayes' walk on manifolds", <a href="http://arxiv.org/abs/1206.0459">arxiv:1206.0459</a>
+	<li>Isma&euml;l Castillo and Richard Nickl
+		<ul>
+		<li>"Nonparametric Bernstein-von Mises Theorems in Gaussian White Noise", <a href="https://doi.org/10.1214/13-AOS1133"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 1999--2028</a>, <a href="http://arxiv.org/abs/1208.3862">arxiv:1208.3862</a>
+		<li>"On the Bernstein-von Mises phenomenon for nonparametric Bayes procedures", <a href="https://doi.org/10.1214/14-AOS1246"><cite>Annals of Statistics</cite> <strong>42</strong> (2014): 1941--1969</a>,
+<a href="http://arxiv.org/abs/1310.2484">arxiv:1310.2484</a>
+		</ul>
+	<li>Isma&euml;l Castillo and Judith Rousseau, "A General Bernstein--von Mises Theorem in semiparametric models", <a href="http://arxiv.org/abs/1305.4482">arxiv:1305.4482</a>
+	<li>Isma&euml;l Castillo and Aad van der Vaart, "Needles and Straw in a Haystack: Posterior concentration for possibly sparse sequences",
+<a href="https://doi.org/10.1214/12-AOS1029"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 2069--2101</a>
+	<li>Marta Catalano, Pierpaolo De Blasi, Antonio Lijoi, Igor Pruenster, "Posterior Asymptotics for Boosted Hierarchical Dirichlet Process Mixtures", <a href="https://jmlr.org/papers/v23/20-1474.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 80</a>
+	<li>Masoumeh Dashti, Kody J. H. Law, Andrew M. Stuart, Jochen Voss, "MAP Estimators and Their Consistency in Bayesian Nonparametric Inverse Problems", <a href="http://arxiv.org/abs/1303.4795">arxiv:1303.4795</a>
+	<li>Ren&eacute; de Jonge and Harry van Zanten, "Semiparametric Bernstein-von Mises for the error standard deviation", <a href="https://doi.org/10.1214/13-EJS768"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013): 217--243</a>
+	<li>Pierpaolo De Blasi and Stephen G. Walker, "Bayesian Estimation of the Discrepancy with Misspecified Parametric Models", <a href="https://doi.org/10.1214/13-BA024"><cite>Bayesian Analysis</cite> <strong>8</strong> (2013): 781--800</a>
+	<li>J. L. Doob, "Application of the theory of martingales", pp. 23--27
+in <cite>Colloques Internationaux du Centre National de la Recherche
+Scientifique<cite>, no. 13, Centre National de la Recherche Scientifique,
+Paris, 1949 [Summary
+in <a href="http://www.ams.org/mathscinet-getitem?mr=33460"><cite>Mathematical
+Reviews</cite></a> by William Feller]
+	<li>Bradley Efron, "Bayesian inference and the parametric bootstrap", <a href="https://doi.org/10.1214/12-AOAS571"><cite>Annals of Applied Statistics</cite> <strong>6</strong> (2012): 1971--1997</a>
+	<li>Stefano Favaro, Alessandra Guglielmi, and Stephen G. Walker, "A class of measure-valued Markov chains and Bayesian nonparametrics",
+<a href="https://doi.org/10.3150/11-BEJ356"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 1002--1030</a>
+	<li>Subhashis Ghosal, J&uuml;ri Lember and Aad van der Vaart, "Nonparametric Bayesian model selection and averaging", <a href="https://doi.org/10/1214/07-EJS090"><cite>Electronic Journal of Statistics</cite> <strong>2</strong> (2008): 63--89</a>
+	<li>Evarist Gin&eacute; and Richard Nickl, "Rates of contraction for posterior distributions in $L^r$-metrics, $1 \leq r \leq \infty$",
+<a href="http://projecteuclid.org/euclid.aos/1327413772"><cite>Annals of Statistics</cite> <strong>39</strong>
+(2011): 2883--2911</a>
+	<li>Peter Gr&uuml;nwald, "The Safe Bayesian: Learning the Learning Rate
+via the Mixability Gap" [<a href="http://homepages.cwi.nl/~pdg/ftp/alt12longer.pdf">PDF preprint</a>]
+	<li>Peter Gr&uuml;nwald, Thijs van Ommen, "Inconsistency of Bayesian Inference for Misspecified Linear Models, and a Proposal for Repairing It",
+<a href="http://arxiv.org/abs/1412.3730">arxiv:1412.3730</a>
+	<li>Shota Gugushvili, Peter Spreij, "A note on non-parametric Bayesian estimation for Poisson point processes", <a href="http://arxiv.org/abs/1304.7353">arxiv:1304.7353</a>
+	<li>Marc Hoffmann, Judith Rousseau, Johannes Schmidt-Hieber, "On adaptive posterior concentration rates", <a href="http://arxiv.org/abs/1305.5270">arxiv:1305.5270</a>
+	<li>Marcus Hutter, "Exact Non-Parametric Bayesian Inference on Infinite Trees", <a href="http://arxiv.org/abs/0903.5342">arxiv:0903.5342</a>
+	<li>Bas Kleijn, Bartek Knapik, "Semiparametric posterior limits under local asymptotic exponentiality", <a href="http://arxiv.org/abs/1210.6204">arxiv:1210.6204</a>
+	<li>B. J. K. Kleijn and A. W. van der Vaart, "The Bernstein-Von-Mises
+theorem under
+misspecification", <a href="https://doi.org/10.1214/12-EJS675"><cite>Electronic
+Journal of Statistics</cite> <strong>6</strong> (2012): 354--381</a>
+	<li>Willem Kruijer, Aad van der Vaart, "Analyzing posteriors by the information inequality", <a href="https://doi.org/10.1214/12-IMSCOLL916">pp. 227--240 in Banerjee et al., <cite>From Probability to Statistics and Back: High-Dimensional Models and Processes</cite></a>
+	<li>John Langford, "Tutorial on Practical Prediction Theory for
+Classification", <a href="http://jmlr.csail.mit.edu/papers/v6/langford05a.html"><cite>Journal of Machine Learning Research</cite>
+<strong>6</strong> (2005): 273--306</a> [For the PAC-Bayesian result]
+	<li>Lucien LeCam, "On the Speed of Convergence of Posterior
+Distributions"
+[<a
+href="http://stat-www.berkeley.edu/users/rice/LeCam/papers/posterior.pdf">PDF</a>]
+	<li>Claudio Macci, Mauro Piccioni, "An inverse Sanov theorem for exponential families", <a href="http://arxiv.org/abs/2111.14152">arxiv:2111.14152</a>
+	<li>Ryan Martin, "A martingale law of large numbers and convergence rates of Bayesian posterior distributions", <a href="http://arxiv.org/abs/1201.3102">arxiv:1201.3102</a>
+	<li>Ryan Martin, Liang Hong, "On convergence rates of Bayesian predictive densities and posterior distributions", <a href="http://arxiv.org/abs/1210.0103">arxiv:1210.0103</a>
+	<li>David A. McAllester, "PAC-Bayesian Stochastic Model
+Selection", <a href="https://doi.org/10.1023/A:1021840411064"><cite>Machine
+Learning</cite> <strong>51</strong> (2003): 5--21</a>
+	<li>Kevin McGoff, Sayan Mukherjee, Andrew Nobel, "Gibbs posterior convergence and the thermodynamic formalism", <a href="http://arxiv.org/abs/1901.08641">arxiv:1901.08641</a>
+	<li>XuanLong Nguyen
+		<ul>
+		<li>"Borrowing strength in hierarchical Bayes: convergence of the Dirichlet base measure", <a href="http://arxiv.org/abs/1301.0802">arxiv:1301.0802</a>
+		<li>"Convergence of latent mixing measures in finite and infinite mixture models", <a href="https://doi.org/10.1214/12-AOS1065"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 370--400</a>, <a href="http://arxiv.org/abs/1109.3250">arxiv:1109.3250</a>
+		</ul>
+	<li>Houman Owhadi, Clint Scovel
+		<ul>
+		<li>"Brittleness of Bayesian inference and new Selberg formulas", <a href="http://arxiv.org/abs/1304.7046">arxiv:1304.7046</a>
+		<li>"Qualitative Robustness in Bayesian Inference",
+<a href="http://arxiv.org/abs/1411.3984">arxiv:1411.3984</a>
+		</ul>
+	<li>Houman Owhadi, Clint Scovel, Tim Sullivan, "Bayesian Brittleness: Why no Bayesian model is "good enough"", <a href="http://arxiv.org/abs/1304.6772">arxiv:1304.6772</a>
+	<li>Debdeep Pati, Anirban Bhattacharya, Natesh S. Pillai, David B. Dunson, "Posterior contraction in sparse Bayesian factor models for massive covariance matrices", <a href="http://arxiv.org/abs/1206.3627">arxiv:1206.3627</a>
+	<li>R. V. Ramamoorthi, Karthik Sriram, Ryan Martin, "On posterior concentration in misspecified models", <a href="http://arxiv.org/abs/1312.4620">arxiv:1312.4620</a>
+	<li>Y. Ritov, P. J. Bickel, A. Gamst, B. J. K. Kleijn, "The Bayesian Analysis of Complex, High-Dimensional Models: Can it be CODA?", <a href="http://arxiv.org/abs/1203.5471">arxiv:1203.5471</a>
+	<li>Vincent Rivoirard, Judith Rousseau
+		<ul>
+		<li>"Bernstein Von Mises Theorem for linear functionals of the density", <a href="http://arxiv.org/abs/0908.4167">arxiv:0908.4167</a>
+		<li>"Posterior Concentration Rates for Infinite
+Dimensional Exponential Families", <a href="http://ba.stat.cmu.edu/journal/2012/vol07/issue02/rousseau.pdf"><cite>Bayesian Analysis</cite> <strong>7</strong> (2012): 311--334</a>
+		</ul>
+	<li>Jean-Bernard Salomond, "Concentration rate and consistency of the posterior under monotonicity constraints", <a href="http://arxiv.org/abs/1301.1898">arxiv:1301.1898</a>
+	<li>Alessio Sancetta, "Universality of Bayesian Predictions",
+<a href="http://ba.stat.cmu.edu/journal/2012/vol07/issue01/sancetta.pdf"><cite>Bayesian Analysis</cite> <strong>7</strong> (2012): 1--36</a>
+	<li>Karthik Sriram, R.V. Ramamoorthi, "Posterior consistency in misspecified models for i.n.i.d response", <a href="http://arxiv.org/abs/1408.6015">arxiv:1408.6015</a>
+	<li>Karthik Sriram, R.V. Ramamoorthi, and Pulak Ghosh, "Posterior Consistency of Bayesian Quantile Regression Based on the Misspecified Asymmetric Laplace Density", <a href="https://doi.org/10.1214/13-BA817"><cite>Bayesian Analysis</cite> <strong>8</strong> (2013): 479--504</a>
+	<li>Yan Sun, Qifan Song and Faming Liang, "Consistent Sparse Deep Learning: Theory and Computation", <a href="https://doi.org/10.1080/01621459.2021.1895175"><cite>Journal of the American Statistical Association</cite> <strong>117</strong> (2022): 1981--1995</a>
+	<li>Botond Szabo, Aad van der Vaart, Harry van Zanten, "Frequentist coverage of adaptive nonparametric Bayesian credible sets", <a href="http://arxiv.org/abs/1310.4489">arxiv:1310.4489</a>
+	<li>Frank van der Meulen and Harry van Zanten, "Consistent nonparametric Bayesian inference for discretely observed scalar diffusions", <a href="https://doi.org/10.3150/11-BEJ385"><cite>Bernoulli</cite> <strong>19</strong> (2103): 44--63</a>
+	<li>A. W. van der Vaart, J. H. van Zanten, "Rates of contraction of posterior distributions based on Gaussian process priors", <cite>Annals of
+Statistics</cite> <strong>36</strong> (2008): 1435--1463, <a href="http://arxiv.org/abs/0806.3024">arxiv:0806.3024</a>
+	<li>Elodie Vernet, "Posterior consistency for nonparametric Hidden Markov Models with finite state space", <a href="http://arxiv.org/abs/1311.3092">arxiv:1311.3092</a>
+	<li>Yuefeng Wu, Subhashis Ghosal, "Kullback Leibler property of kernel mixture priors in Bayesian density estimation", <a href="https://doi.org/10.1214/07-EJS130"><cite>Electronic Journal
+of Statistics</cite> <strong>2</strong> (2008): 298--331</a>, <a href="http://arxiv.org/abs/0710.2746">arxiv:0710.2746</a>
+	</ul>
+
+<ul>To write:
+	<li>CRS, "Bayesian Learning, Information Theory, and Evolutionary
+Search"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/bayesian-consistency.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/bayesian-consistency.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>A very naive approach to held-out likelihood for topic models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>A very naive approach to held-out likelihood for topic models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 12:20</i>
+<br><i><a href="faq.html#5.4">First version</a>: 19 January 2024</i>
+
+<hr>
+
+<P>
+
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> Assumes you know what
+a <a href="topic-models.html">topic model</a> is, and care.  This arose from
+trying to help undergrads come up with a quick-and-dirty hack for a
+data-analysis project, that they could implement with minimal coding.  I
+haven't checked it against the literature, and, to the extent it has any value,
+it's probably due to half-digested memories of actual papers.</blockquote>
+
+\[
+\newcommand{\DocumentIndex}{d}
+\newcommand{\TopicIndex}{t}
+\newcommand{\WordIndex}{w}
+\newcommand{\NumTopics}{k}
+\newcommand{\TopicDist}{\phi}
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\newcommand{\TopicSharesInDoc}{\theta}
+\newcommand{\TopicSharesInCorpus}{\alpha}
+\]
+
+
+
+<P>Say we have a fitted topic model, in the form of a set of topic distributions
+\( \TopicDist_1, \TopicDist_2, \ldots \TopicDist_\NumTopics \), a base measure
+\( \TopicSharesInCorpus \) on \( 1:k \), and a concentration parameter \( \alpha_0 \).  We
+also have a new document which we've reduced to a bag of words.  Specifically,
+\( x_\WordIndex \) is the number of times word \( \WordIndex \) appears in the new
+document, and \( \sum_{\WordIndex}{x_\WordIndex} = n \).
+
+<P>We want to evaluate the probability of this document, according to this model:
+\begin{equation}
+p(x; \TopicDist, \alpha, \alpha_0) = \int{p(x|\TopicSharesInDoc; \TopicDist, \alpha, \alpha_0) p(\TopicSharesInDoc; \TopicDist, \alpha, \alpha_0) d\TopicSharesInDoc} ~ (1) \label{eqn:integrated-likelihood}
+\end{equation}
+This is a notoriously intractable integral, even though the first part is an easy multinomial,
+\begin{equation}
+p(x|\TopicSharesInDoc; \TopicDist, \alpha, \alpha_0) = \prod_{\WordIndex}{\left(\sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\TopicIndex} \TopicDist_{\TopicIndex}(\WordIndex)}\right)^{x_{\WordIndex}}} ~ (2) \label{eqn:conditional-likelihood}
+\end{equation}
+and the second part is just a Dirichlet.
+
+<P>Now here is a <em>very</em> naive approach.
+Define \( y_{\WordIndex} = x_{\WordIndex}/n \), the empirical frequency of the
+word \( \WordIndex \) in the document.  Successive words are conditionally IID, so 
+\( y_{\WordIndex} \) should, in a large document, approach the probability of
+\( \WordIndex \) used to generate the document.  In fact, for large \( n \),
+\begin{equation}
+y \approx \sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\TopicIndex} \TopicDist_{\TopicIndex}}
+\end{equation}
+i.e., for all \( \WordIndex \),
+\begin{equation}
+y_\WordIndex \approx \sum_{\TopicIndex=1}^{\NumTopics}{\TopicSharesInDoc_{\TopicIndex} \TopicDist_{\TopicIndex}(\WordIndex)}
+\end{equation}
+This last equation suggests a simple way to estimate \( \TopicSharesInDoc \): run a linear regression of \( y_\WordIndex \) (the dependent variable) on \( \TopicDist_{\TopicIndex}(\WordIndex) \) (the independent variables).
+
+<P>Having obtained an estimate \( \widehat{\TopicSharesInDoc} \), I propose we evaluate
+the likelihood conditional on that estimation:
+\begin{equation}
+p(x; \TopicDist, \alpha, \alpha_0)  \approx p(x|\widehat{\TopicSharesInDoc}; \TopicDist) p(\widehat{\TopicSharesInDoc}; \TopicDist, \alpha, \alpha_0)
+\end{equation}
+using Eq. 2, and the corresponding Dirichlet
+factor.
+
+<P>The rationale for doing so is that multinomial distributions enjoy
+nice <a href="large-deviations.html">large-deviations properties</a>, meaning
+that for large samples, the probability of the empirical distribution being
+even \( h \) away in KL divergence from the true distribution is exponentially
+small in \( nh \).  So the integral in Eq. 1
+has the form \( \int{e^{-nf(b)} \pi(b) db} \), and I am proposing to just replace
+it with evaluation at the minimizing \( b^* \).  One could of course do a fuller <a href="laplace-approximation.html">Laplace approximation</a>, perhaps justified by
+the fact that an \( \epsilon \) change to a parametric distribution typically
+generates only an order \( \epsilon^2 \) KL divergence.  (That is, \( h \simeq \epsilon^2 \).)  
+
+<P>(I have <a href="laplace-approximation.html">written out some notes
+explaining Laplace approximation</a>.  The essence is to Taylor-expand
+\( f \) around its minimum \( b^* \) to second order, so one picks up contributions not just from the minimum, but from a region around the minimum whose
+size depends on how sharp the minimum is, via the Hessian matrix of
+second partial derivatives.  Again, see that notebook.)
+
+<P>Applied here, Laplace's method says
+\begin{equation}
+p(x; \TopicDist, \alpha, \alpha_0) \approx  p(x|\widehat{\TopicSharesInDoc}; \TopicDist) p(\widehat{\TopicSharesInDoc}; \TopicDist, \alpha, \alpha_0) \sqrt{\frac{(2\pi)^{\NumTopics}}{n |\nabla \nabla f(\widehat{\TopicSharesInDoc})|}}
+\end{equation}
+Here the Hessian \( \nabla\nabla f^{\prime\prime} \) is basically the Fisher information of the conditional likelihood, Eq. (2), with respect to the within-document topic shares.  On a log-likelihood scale, the whole factor in the square root will be \( O(\log{n}) \), and so the contribution to the log-likelihood per observation will be vanishing, \( O(\frac{\log{n}}{n}) \), compared to just using the maximand.
+
+<hr>
+
+First draft, 28 November 2023.  Corrected some obvious typos and worked in a paragraph from <a href="topic-models.html">other notes</a> explaining Laplace approximation, 5 March 2024.
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/naive-approximation-to-held-out-likelihood-for-topic-models.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/naive-approximation-to-held-out-likelihood-for-topic-models.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,730 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Ergodic Theory</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Ergodic Theory</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:45</i>
+<br><i><a href="faq.html#5.4">First version</a>: 17 September 1999</i>
+
+<hr>
+
+<P>
+
+
+
+
+<P>A measure on a mathematical space is a way of assigning weights to different
+parts of the space; volume is a measure on ordinary three-dimensional Euclidean
+space.  Probability distributions are measures, such that the largest measure
+of any set is 1 (and some other restrictions).  Suppose we're interested in a
+dynamical system --- a transformation that maps a space into itself.  The set
+of points we get from applying the transformation repeatedly to a point is
+called its trajectory or orbit.  Some dynamical systems are "measure
+preserving", meaning that the measure of a set is always the same as the
+measure of the set of points which map to it.  (In symbols, using \( T \) for
+the map and \( P \) for the probability measure, \( P(T^{-1}(A)) = P(A) \) for
+any measureable set \( A \).)  Some sets may be invariant: they are the same
+as their images.  An ergodic dynamical system is one in which, with respect to
+some probability distribution, all invariant sets either have measure 0 or
+measure 1.  (Sometimes non-ergodic systems can be decomposed into a number of
+components, each of which is separately ergodic.)  The dynamics need not be
+deterministic; in particular, irreducible Markov chains with finite state
+spaces are ergodic processes, since they have a unique invariant distribution
+over the states.  (In the Markov chain case, each of the ergodic components
+corresponds to an irreducible sub-space.)
+
+<P>Ergodicity is important because of the following theorem (due to von
+Neumann, and then improved substantially by Birkhoff, in the 1930s).  If we
+take any well-behaved (integrable) function of our space, pick a point in the
+space at random (according to the ergodic distribution) and calculate the
+average of the function along the point's orbit, the time-average.  Then, with
+probability 1, in the limit as the time goes to infinity, (1) the time-average
+converges to a limit and (2) that limit is equal to the weighted average of the
+value of the function at all points in the space (with the weights given by the
+same distribution), the space-average.  The orbit of almost any point you
+please will in some sense look like the whole of the state space.
+
+<P>(Symbolically, write \( x \) for a point in the state
+space, \( f \) for the function we're averaging, and \( T \) and
+\( P \) for the map and the probability measure as before.  The
+space-average, \( \overline{f} = \int{f(x)P(dx)} \).  The time-average
+starting from \( x \), \( {\langle f\rangle}_x =
+\lim_{n\rightarrow\infty}{(1/n) \sum_{i=0}^{n}{f(T^i(x))}} \).  The ergodic
+theorem asserts that if \( f \) is integrable and \( T \) is ergodic
+with respect to \( P \), then \( {\langle f \rangle}_x \) exists,
+and \( P\left\{x : {\langle f \rangle}_x = \overline{f} \right\} =
+1 \).  --- A similar result holds for continuous-time dynamical systems,
+where we replace the summation in the time average with an integral.)
+
+<P>This is an extremely important property for statistical mechanics.  In fact,
+the founder of statistical mechanics, Ludwig Boltzmann, coined "ergodic" as the
+name for a stronger but related property: starting from a random point in state
+space, orbits will typically pass through every point in state space.  It is
+easy to show (with set theory) that this isn't doable, so people appealled to a
+weaker property which was for a time known as "quasi-ergodicity": a typical
+trajectory will pass <em>arbitrarily close</em> to every point in phase space.
+Finally it became clear that only the modern ergodic property is needed.  To
+see the relation, consider the function, call it \( I_A \), which is 1 on a
+certain set \( A \), and 0 elsewhere.  (This is the "indicator function" of \( A \).)  The time-average
+of \( I_A \) is the fraction of time that the orbit spends in \( A \).  The
+space-average of \( I_A \) is the probability that a randomly picked point is
+in \( A \).  Since the two averages are almost always equal, almost all
+trajectories end up covering the state space in the same way.
+
+<P>One way of thinking about the classical ergodic theorem is that it's a
+version of the law of large numbers --- it tells us that a sufficiently large
+sample (i.e., an average over a long time) is representative of the whole
+population (i.e., the space average).  One thing I'd like to know more about
+than I do is ergodic equivalents of the central limit theorem, which say how
+big the sampling fluctuations are, and how they're distributed.  The other
+thing I want to know about is the rate of convergence in the ergodic theorem
+--- how long must I wait before my time average is within a certain margin of
+probable error of the state average.  Here I do know a bit more of the relevant
+literature, from <a href="large-deviations.html">large deviations theory</a>.
+
+<P>Again in symbols: Let's write \( {\langle f\rangle}_{x,n} \) for the
+time-average of \( f \), starting from \( x \), taken over \( n \)
+steps.  Then a central-limit theorem result would say that (for example)
+\( \frac{{\langle f\rangle}_{X,n} - \overline{f}}{\sigma^{2}r(n)} \)
+converges in distribution to a Gaussian with mean zero and variance one, where
+\( \sigma^2 \) is the (space-averaged) variance of \( f \) and
+\( r(n) \) is some positive, increasing function of \( n \).  This
+would be weak convergence of the time averages to the space averages, and
+\( r(n) \) would give the rate.  (In the usual IID case, \( r(n) =
+\sqrt{n} \).)  Somewhat stronger would be a convegence in probability
+result, giving us a function \( N(\varepsilon,\delta) \) such that
+\( P\left\{x : \left|{\langle f\rangle}_{x,n} - \overline{f}\right| \geq
+\varepsilon \right\} \leq \delta \) if \( n \geq
+N(\varepsilon,\delta) \).  Proving many of these results requires stronger
+assumptions than proving ergodicity does --- for instance, <a href="mixing-and-weak-dependence.htmll">mixing properties</a>.
+
+<P>These issues are part of a more general question about how to do statistical
+inference for stochastic processes, a.k.a. time-series analysis.  I am
+especially interested in <a href="dependent-learning.html">statistical learning
+theory</a> in this setting, which is in part about ensuring that the
+ergodic theorem holds <em>uniformly</em> across classes of functions.  Very
+strong results have recently been achieved on that front by Adams and Nobel
+(links below).
+
+<P>Another thing I'd like to understand, but don't have time to explain here,
+are Pinsker sigma-algebras.
+
+<ul>See also:
+	<li><a href="deviation-inequalities.html">Deviation Inequalities</a>
+	<li><a href="chaos.html">Dynamical Systems and Chaos</a>
+	<li><a href="empirical-process-theory.html">Empirical Process Theory</a>
+	<li><a href="information-theory.html">Information Theory</a>
+	<li><a href="mixing-and-weak-dependence.html">Mixing and Weak Dependence of Stochastic Processes</a>
+	<li><a href="noneq-sm.html">Nonequilibrium Statistical Mechanics</a>
+	<li><a href="probability.html">Probability Theory</a>
+	<li><a href="recurrence-times.html">Recurrence Times of Stochastic
+Processes</a>
+	<li><a href="stochastic-processes.html">Stochastic Processes</a>
+	<li><a href="symbolic-dynamics.html">Symbolic Dynamics</a>
+	<li><a href="time-series.html">Time Series</a>
+	<li><a href="universal-prediction.html">Universal Prediction Algorithms</a>
+	</ul>
+
+<ul>Recommended, synoptic:
+	<li>Peter Billingsley, <cite>Ergodic Theory and Information</cite>
+	<li>Robert M. Gray, <cite>Probability, Random Processes, and Ergodic
+Properties</cite>
+[<a href="http://ee.stanford.edu/~gray/arp.html">Full-text online</a>]
+	<li>A. I. Khinchin, <cite>Mathematical Foundations of Statistical
+Mechanics</cite> [Proves the von Neumann-Birkhoff ergodic theorem in detail]
+	<li>Mark Kac, <cite>Probability and Related Topics in Physical
+Science</cite>
+	<li>Andrzej Lasota and Michael C. Mackey, <cite>Chaos, Fractals and
+Noise: Stochastic Aspects of Dynamics</cite>
+	<li><a href="wiener.html">Norbert Wiener</a>, <cite>Cybernetics: Or
+Control and Communication in the Animal and the Machine</cite>
+	</ul>
+
+<ul>Recommended, close-up:
+	<li>Terrence M. Adams and Andrew B. Nobel   [See comments under <a href="dependent-learning.html">Statistical Learning with Dependent Data</a>]
+		<ul>"Uniform convergence of
+Vapnik-Chervonenkis classes under ergodic
+sampling", <a href="http://projecteuclid.org/euclid.aop/1278593952"><cite>Annals
+of Probability</cite> <strong>38</strong> (2010): 1345--1367</a>, <a href="http://arxiv.org/abs/1010.3162">arxiv:1010.3162</a>
+		<li>"The Gap Dimension and Uniform Laws of Large Numbers for
+Ergodic
+Processes", <a href="http://arxiv.org/abs/1007.2964">arxiv:1007.2964</a>
+		</ul>
+	<li>Itai Benjamini, Nicolas Curien, "Ergodic Theory on Stationary Random Graphs", <a href="http://arxiv.org/abs/1011.2526">arxiv:1011.2526</a>
+	<li>Leo Breiman
+		<ul>
+		<li>"The Individual Ergodic Theorem of Information Theory",
+<a href="https://doi.org/10.1214/aoms/1177706899"><cite>Annals of Mathematical Statistics</cite>
+<strong>28</strong> (1957): 809--811</a> [This includes a proof of an interesting and useful result about ergodic convergence of sequences of functions]
+		<li>"An Elementary Theorem Concerning Stationary Ergodic Processes", <a href="https://doi.org/10.1214/aoms/1177706638"><cite>Annals of Mathematical Statistics</cite> <strong>29</strong> (1958): 592--595</a> ["Let $\phi_n$ be a sequence of measurable functions, \( \phi_n \) being a measurable function of \( n+1 \) variables.  Then if the sequence \( \phi_n(x_0, \ldots x_n) \) and the sequence \( \phi_n(x_{-n}, \ldots x_0) \) both converge in probability, their limits are almost surely constant and equal"]
+		</ul>
+	<li>Richard C. Bradley, "Basic Properties of Strong Mixing Conditions. A Survey and Some Open Questions", <cite>Probability Surveys</cite>
+<strong>2</strong> (2005): 107--144, <a href="http://arxiv.org/abs/math/0511078">arxiv:math/0511078</a>
+	<li>J.-R. Chazottes and R. Leplaideur, "Birkhoff averages of Poincare
+cycles for Axiom-A diffeomorphisms," <a
+href="http://arxiv.org/abs/math.DS/0312291">math.DS/0312291</a>
+	<li>J&eacute;r&ocirc;me Dedecker, Paul Doukhan, Gabriel Lang,
+Jos&eacute; Rafael Le&oacute;n R., Sana Louhichi and Cl&eacute;mentine
+Prieur, <cite>Weak Dependence: With Examples and Applications</cite> [<a href="../weblog/algae-2009-04.html#weak">Mini-review</a>]
+	<li>Paul Doukhan, <cite>Mixing: Properties and Examples</cite>
+	<li>E. B. Dynkin, "Sufficient statistics and extreme
+points", <cite>Annals of Probability</cite> <strong>6</strong> (1978): 705--730
+["The connection between ergodic decompositions
+and <a href="sufficient-statistics.html">sufficient statistics</a> is explored
+in an elegant paper by DYNKIN" --- Kallenberg, <cite>Foundations of Modern
+Probability</cite>, p. 577]
+	<li>Jean-Pierre Eckmann and David Ruelle, "Ergodic Theory of
+Chaos and Strange Attractors," <cite>Reviews of Modern Physics</cite>
+<strong>57</strong> (1985): 617--656
+	<li>Roberto Fern&aacute;ndez and Gr&eacute;gory Maillard, "Chains with
+Complete Connections: General Theory, Uniqueness, Loss of Memory and Mixing
+Properties", <a
+href="https://doi.org/10.1007/s10955-004-8821-5"><cite>Journal of Statistical
+Physics</cite> <strong>118</strong> (2005): 555--588</a>
+	<li>Harry Furstenberg, <a href="http://bactra.org/weblog/algae-2014-10.html#furstenberg"><cite>Stationary Processes and Prediction Theory</cite></a>
+	<li>Stefano Galatolo, Mathieu Hoyrup, and Crist&oacute;bal Rojas,
+"Effective symbolic dynamics, random points, statistical behavior, complexity
+and entropy", <a href="http://arxiv.org/abs/0801.0209">arxiv:0801.0209</a>
+[<em>All</em>, not almost all, Martin-L&ouml;f points are statistically
+typical.]
+	<li>Weihong Huang, "On the long-run average growth rate of chaotic
+systems", <cite>Chaos</cite> <strong>14</strong> (2004): 38--47 [An amusing
+demonstration that positive-valued ergodic processes will seem to always have a
+positive long-run growth rate, even though they're stationary!]
+	<li>Michael Keane and Karl Petersen, "Easy and nearly simultaneous
+proofs of the Ergodic Theorem and Maximal Ergodic
+Theorem", <a href="http://arxiv.org/abs/math.DS/0608251">math.DS/0608251</a>
+[This is a <em>lovely</em> little four-page paper, and the simplest proof by
+far that I've seen, but they do rely rather heavily on the reader being
+familiar with facts about time averages, invariant functions, etc.  Still, I
+should definitely teach this
+in <a href="http://www.stat.cmu.edu/~cshalizi/almost-none/">my class</a>.]
+	<li>J. F. C. Kingman, "Subadditive Ergodic Theory", <a href="https://doi.org/10.1214/aop/1176996798"><cite>Annals of Probability</cite> <strong>1</strong> (1973): 883--909</a> [with <a href="https://doi.org/10.1214/aop/1176996799">discussion and reply</a>]
+	<li>Aryeh (Leo) Kontorovich, "Metric and Mixing Sufficient Conditions
+for Concentration of
+Measure", <a href="http://arxiv.org/abs/math.PR/0610427">math.PR/0610427</a>
+[See <a href="http://bactra.org/weblog/464.html">weblog comments</a>]
+	<li>Aryeh Kontorovich and Anthony Brockwell, "A Strong Law of Large Numbers for Strongly Mixing Processes", <a href="http://arxiv.org/abs/0807.4665">arxiv:0807.4665</a>
+	<li>Michael C. Mackey, <cite>Time's Arrow: The Origins of Thermodynamic
+Behavior</cite>
+	<li>Florence Merlev&egrave;de, Magda Peligrad, Sergey Utev, "Recent
+advances in invariance principles for stationary
+sequences", <a href="http://arxiv.org/abs/math.PR/0601315">math.PR/0601315</a>
+= <a href="https://doi.org/10%2E1214/154957806100000202"><cite>Probability
+Surveys</cite> <strong>3</strong> (2006): 1--36</a> [Can I just say how much I
+hate calling the functional central limit theorem "<em>the</em> invariance
+principle"?]
+	<li>Mehryar Mohri and Afshin Rostamizadeh, "Stability Bound for
+Stationary Phi-mixing and Beta-mixing
+Processes", <a href="http://arxiv.org/abs/0811.1629">arxiv:0811.1629</a>
+["Stability" is the property of a learning algorithm that changing a single
+observation in the training set leads to only small changes in predictions on
+the test set.  This paper shows that stable learning algorithms continue to
+perform well with dependent data, provided the data are either phi mixing
+or beta mixing.]
+	<li>Andrew Nobel and Amir Dembo, "A Note on Uniform Laws of Averages for Dependent Processes", <cite>Statistics and Probability Letters</cite>
+<strong>17</strong> (1993): 169--172 [<a
+href="http://stat-or.unc.edu/webspace/public_html.stat/faculty/nobel/links/Papers/ULA-wkbern.pdf">PDF
+preprint</a> via Prof. Nobel.  See comments under <a href="dependent-learning.html">Statistical Learning with Dependent Data</a>]
+	<li>Donald Ornstein and Benjamin Weiss, "How Sampling Reveals a
+Process", <a href="https://doi.org/10.1214/aop/1176990729"><cite>Annals of
+Probability</cite> <strong>18</strong> (1990): 905--930</a> [Some
+comments under <a href="universal-prediction.html">Universal Prediction</a>.]
+	<li>Goran Peskir, <cite>From Uniform Laws of Large Numbers to
+Uniform Ergodic Theorems</cite> [<a href="http://www.maths.manchester.ac.uk/~goran/lectures.pdf">PDF reprint via Prof. Peskir</a>]
+	<li>Murray Rosenblatt, "A Central Limit Theorem and a Strong Mixing
+Condition", <cite>Proceedings of the National Academy of Sciences</cite>
+(USA) <strong>42</strong> (1956): 43--47 [The root from which much subsequent
+ergodic theory has
+sprung.  <a href="http://www.pnas.org/cgi/reprint/42/1/43">PDF reprint</a>]
+	<li>Daniil Ryabko and Boris Ryabko, "Testing Statistical Hypotheses
+About Ergodic
+Processes", <a href="http://arxiv.org/abs/0804.0510">arxiv:0804.0510</a>
+	<li>Nobusumi Sagara, "Nonparametric maximum-likelihood estimation of
+probability measures: existence and consistency", <a
+href="https://doi.org/10.1016/j.jspi.2004.03.017"><cite>Journal of
+Statistical Planning and Inference</cite> <strong>133</strong> (2005):
+249--271</a> ["This paper formulates the nonparametric maximum-likelihood
+estimation of probability measures and generalizes the consistency result on
+the maximum-likelihood estimator (MLE). We drop the independent assumption on
+the underlying stochastic process and replace it with the assumption that the
+stochastic process is stationary and ergodic. The present proof employs
+Birkhoff's ergodic theorem and the martingale convergence theorem. The main
+result is applied to the parametric and nonparametric maximum-likelihood
+estimation of density functions."  <em>Very</em> cool.]
+	<li>Yi Shen and Tony S. Wirjanto, "Stationarity Tests for Time Series -- What Are We Really Testing?", <a href="http://arxiv.org/abs/1505.01163">arxiv:1505.01163</a>
+	<li>Paul
+C. Shields, <cite> <a href="http://www.math.utoledo.edu/~pshields/ergodic.html">The
+Ergodic Theory of Discrete Sample Paths</cite></a> [Well-written modern text,
+extremely strong on connections
+to <a href="information-theory.html">information theory and coding</a>.  I
+haven't gotten through the last chapter, however.]
+	<li>Leslie Sklar, <cite>Physics and Chance: Philosophical Issues in the
+Foundations of Statistical Mechanics</cite> [Good discussion of ergodic results
+in several places]
+	<li>J. Michael Steele, "Kingman's subadditive ergodic theorem",
+<a href="http://www.numdam/org/item?id=AIHPB_1989_25_1_93_0"><cite>Annales de L'Institut Henri Poincare</cite> B <strong>25</strong> (1989): 93--98</a>
+	<li>Marta Tyran-Kaminska, "An Invariance Principle for Maps with
+Polynomial Decay of Correlations", <a
+href="http://arxiv.org/abs/math.DS/0408185">math.DS/0408185</a> =
+<a href="https://doi.org/10.1007/s00220-005-1400-z"><cite>Communications in
+Mathematical Physics</cite> <strong>260</strong> (2005): 1--15</a> ["We give a
+general method of deriving statistical limit theorems, such as the central
+limit theorem and its functional version, in the setting of ergodic measure
+preserving transformations. This method is applicable in situations where the
+iterates of discrete time maps display a polynomial decay of correlations."]
+	<li>Mathukumalli Vidyasagar, <cite>A Theory of Learning and
+Generalization: With Applications to Neural Networks and Control Systems</cite>
+[Has a very nice discussion of when the uniform laws of large numbers
+of <a href="learning-theory.html">statistical learning theory</a> transfer from
+the usual IID setting to dependent processes, becoming uniform ergodic
+theorems. (Sufficient conditions include things like beta-mixing, but necessary
+and sufficient conditions seem to still be
+unknown.)  <a href="../weblog/algae-209-01.html#vidyasagar">Mini-review</a>]
+	<li>Benjamin Weiss, <cite>Single Orbit Dynamics</cite>
+	<li>Wei Biao Wu, "Nonlinear system theory: Another look at
+dependence", <a
+href="https://doi.org/10.1073/pnas.0506715102"><cite>Proceedings of the
+National Academy of Sciences</cite> <strong>102</strong> (2005):
+14150--14154</a> ["we introduce [new] dependence measures for stationary causal
+processes. Our physical and predictive dependence measures quantify the degree
+of dependence of outputs on inputs in physical systems. The proposed dependence
+measures provide a natural framework for a limit theory for stationary
+processes. In particular, under conditions with quite simple forms, we present
+limit theorems for partial sums, empirical processes, and kernel density
+estimates. The conditions are mild and easily verifiable because they are
+directly related to the data-generating mechanisms."]
+	</ul>
+
+<ul>Recommended, historical:
+	<li>G. I. Taylor, "Diffusion by Continuous
+Movements", <a href="https://doi.org/10.1112/plms/s2-20.1.196"><cite>Proceedings
+of the London Mathematical Society</cite>, series 2, volume 20 (1922),
+pp. 196--212</a>
+[This seems to be the ultimate source for the very easy, but very practical, mean-square ergodic theorem that I've sometimes called the "world's simplest ergodic theorem" (link below)]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>chs. 5 and 22--27 of <a href="http://www.stat.cmu.edu/~cshalizi/almost-none"><cite>Almost None of the Theory of Stochastic Processes</cite></a>
+	<li><a href="http://bactra.org/weblog/668.html">"The World's Simplest Ergodic Theorem"</a>
+	<li>CRS, "A Simple Non-Stationary Mean Ergodic Theorem, with Bonus Weak Law of Large Numbers", <a href="http://arxiv.org/abs/2203.09085">arxiv:2203.09085</a>
+	</ul>
+
+<ul>To read:
+	<li>Jon Aaronson, <a href="http://www.oup.co.uk/isbn/0-8218-0494-4"><cite>An Introduction to Infinite Ergodic Theory</cite></a>
+	<li>Jon Aaronson and Tom Meyerovitch, "Absolutely continuous, invariant
+measures for dissipative, ergodic transformations", <a
+href="http://arxiv.org/abs/math.DS/0509093">math.DS/0509093</a>
+	<li>Nabil Al-Najjar, Eran Shmaya, "Learning the ergodic decomposition",
+<a href="http://arxiv.org/abs/1406.6670">arxiv:1406.6670</a>
+	<li>Jose M. Amigo, Matthew B. Kennel and Ljupco Kocarev, "The
+permutation entropy rate equals the metric entropy rate for ergodic information
+sources and ergodic dynamical systems", <a
+href="http://arxiv.org/abs/nlin.CD/0503044">nlin.CD/0503044</a>
+	<li>Abdelhamid Amroun, "Equilibrium states for smooth maps", <a href="http://arxiv.org/abs/1004.2577">arxiv:1004.2577</a>
+	<li>Ari Arapostathis, Vivek S. Borkar, Mrinal K. Ghosh,
+<a href="http://cambridge.org/9780521768405"><cite>Ergodic Control of Diffusion Processes</cite></a>
+	<li>Vitor Araujo, "Semicontinuity of entropy, existence of equilibrium
+states and of physical measures", <a
+href="http://arxiv.org/abs/math.DS/0410099">math.DS/0410099</a>
+	<li>L. Arnold, <cite>Random Dynamical Systems</cite>
+	<li>V. I. Arnol'd and A. Avez, <cite>Ergodic Problems of Classical
+Mechanics</cite>
+	<li>Jeremy Avigad, Philipp Gerhardy and Henry Towsner, "Local stability
+of ergodic
+averages", <a href="http://arxiv.org/abs/0706.1512">arxiv:0706.1512</a>
+[Computing bounds on the rate of convergence in the ergodic theorems; sounds
+cool.  Thanks to <a href="http://www.optimizelife.com">Gustavo Lacerda</a> for
+the pointer.]
+	<li>Jeremy Avigad, Jason Rute, "Oscillation and the mean ergodic theorem for uniformly convex Banach spaces", <a href="https://doi.org/10.1017/etds.2013.90"><cite>Ergodic Theory and Dynamical Systems</cite> <strong>35</strong> (2014): 1009--1027</a>, <a href="http://arxiv.org/abs/1203.4124">arxiv:1203.4124</a>
+	<li>Massimiliano Badino, "The Foundational Role of Ergodic Theory",
+<a href="http://philsci-archive.pitt.edu/archive/00002277/">phil-sci/2277</a>
+	<li>Dominique Bakry, Patrick Cattiaux, Arnaud Guillin, "Rate of
+Convergence for ergodic continuous Markov processes: Lyapunov versus
+Poincare",
+<a href="http://arxiv.org/abs/math.PR/0703355">math.PR/0703355</a>
+	<li>Viviane Baladi, <cite>Positive Transfer Operators and Decay of
+Correlations</cite>
+	<li>Joseph Berkovitz, Roman Frigg and Fred Kronz, "The Ergodic
+Hierarchy, Randomness and Hamiltonian Chaos", <a
+href="http://philsci-archive.pitt.edu/archive/00002927/">phil-sci/2927</a>
+	<li>A. A. Borovkov, <cite>Ergodicity and Stability of Stochastic
+Processes</cite>
+	<li>Philippe Chassaing, Jean Mairesse, "A non-ergodic PCA with a unique invariant measure", <a href="http://arxiv.org/abs/1009.0143">arxiv:1009.0143</a>
+[Here "PCA"="probabilistic cellular automaton"]
+	<li>J.-R. Chazottes and P. Collet, "Almost-sure central limit theorems
+and the Erd&ouml;s-R&eacute;nyi law for expanding maps of the interval", <a
+href="https://doi.org/10.1017/S0143385704000550"><cite>Ergodic Theory and
+Dynamical Systems</cite> <strong>25</strong> (2005): 419--41</a>
+	<li>J.-R. Chazottes, P. Collet and B. Schmitt, "Devroye Inequality for
+a Class of Non-Uniformly Hyperbolic Dynamical Systems",
+<a
+href="https://doi.org/10.1088/0951-7715/18/5/023"><cite>Nonlinearity</cite> <strong>18</strong>
+(2005): 2323--2340</a>,  <a
+href="http://arxiv.org/abs/math.DS/0412166">math.DS/0412166</a>
+	<li>J.-R. Chazottes, P. Collet and B. Schmitt, "Statistical
+Consequences of Devroye Inequality for Processes.  Applications to a Class of
+Non-Uniformly Hyperbolic Dynamical Systems",  <a
+href="https://doi.org/10.1088/0951-7715/18/5/024"><cite>Nonlinearity</cite> <strong>18</strong>
+(2005): 2341--2364</a>, <a
+href="http://arxiv.org/abs/math.DS/0412167">math.DS/0412167</a>
+	<li>J.-R. Chazottes and G. Gouezel, "On almost-sure versions of
+classical limit theorems for dynamical
+systems", <a href="http://arxiv.org/abs/math.DS/0601388">math.DS/0601388</a>
+[arguing in support of the idea that "whenever we can prove a limit theorem in
+the classical sense for a dynamical system, we can prove a suitable almost-sure
+version based on an empirical measure with log-average".]
+	<li>J.-R. Chazottes, G. Keller, "Pressure and Equilibrium States in Ergodic Theory", <a href="http://arxiv.org/abs/0804.2562">arxiv:0804.2562</a>
+	<li>J.-R. Chazottes and F. Redig, "Testing the irreversibility of a
+Gibbsian process via hitting and return
+times", <a href="http://arxiv.org/abs/math-ph/0503071">math-ph/0503071</a>
+= <a
+href="https://doi.org/10.1088/0951-7715/18/6/004"><cite>Nonlinearity</cite> <strong>18</strong>
+(2005): 2477--2489</a>
+	<li>Mu-Fa Chen
+		<ul>
+		<li><cite><a
+href="http://www.springeronline.com/sgw/cda/frontpage/0,11855,5-0-22-30265375-0,00.html">Eigenvalues, Inequalities, and Ergodic
+Theory</cite></a>
+		<li>"Ergodic convergence rates of Markov
+processes--eigenvalues, inequalities and ergodic
+theory", <a href="http://arxiv.org/abs/math.PR/0304367">math.PR/0304367</a>
+		</ul>
+	<li>Xia Chen, <cite>Limit Theorems for Functionals of Ergodic Markov
+Chains with General State Space</cite>
+	<li>Geon Ho Choe, <cite>Computational Ergodic Theory</cite>
+	<li>Christophe Cuny, "Pointwise ergodic theorems with rate and
+application to limit theorems for stationary processes", <a href="http://arxiv.org/abs/0904.0185">arxiv:0904.0185</a>
+	<li>Christophe Cuny, Dalibor Volny, "A quenched invariance principle for stationary processes", <a href="http://arxiv.org/abs/1202.4875">arxiv:1202.4875</a>
+	<li>Lukasz Debowski, "Variable-Length Coding of Two-sided
+Asymptotically Mean Stationary Measures", <a href="https://doi.org/10.1007/s10959-009-0264-0"><cite>Journal of Theoretical Probability</cite> <strong>23</strong> (2009): 237--256</a>
+	<li>J. Dedecker, F. Merlev&egrave;de, M. Peligrad, "Invariance
+principles for linear processes. Application to isotonic
+regression", <a href="http://arxiv.org/abs/0903.1951">arxiv:0903.1951</a>
+["maximal inequalities and study the functional central limit theorem for the
+partial sums of linear processes generated by dependent innovations. Due to the
+general weights these processes can exhibit long range dependence and the
+limiting distribution is a fractional Brownian motion"]
+	<li>Thierry De La Rue, "An introduction to joinings in ergodic theory",
+<a href="http://arxiv.org/abs/math.DS/0507429">math.DS/0507429</a>
+= <cite>Discrete and Continuous Dynamical Systems</cite> <strong>15</strong>
+(2006): 121--142
+	<li>Manfred Denker, Mikhail Gordin, "On conditional central limit theorems for stationary processes", pp. 133--151 in Krishna Athreya, Mukul Majumdar, Madan Puri, and Edward Waymire (eds.), <cite>Probability, statistics and their applications: papers in honor of Rabi Bhattacharya</cite> [<a href="http://projecteuclid.org/euclid.lnms/1215091662">Free online</a>]
+	<li>G. B. DiMasi and L. Stettner, "Ergodicity of hidden Markov models",
+<a href="https://doi.org/10.1007/s00498-005-0153-8"><cite>Mathematics of
+Control, Signals, and Systems</cite> <strong>17</strong> (2005): 269--296</a>
+	<li>Ian Domowitz and Mahmoud El-Gamal, "A Consistent Nonparametric Test
+of Ergodicity for Time Series with
+Applications", <a href="https://doi.org/10.1016/S0304-4076(01)00058-6"><cite>Journal
+of Econometrics</cite> <strong>102</strong> (2001): 365--398</a>
+[<a href="http://papers.ssrn.com/sol3/papers.cfm?abstract_id=179912">SSRN</a>.
+Having read about 2/3 of this, I completely fail to see how they actually
+overcome the problem that any one sample path is always confined to a single
+ergodic component.]
+	<li>Tomasz Downarowicz, <cite>Entropy in Dynamical Systems</cite>
+	<li>Aryeh Dvoretzky, "Asymptotic normality for sums of dependent random variables", <a href="http://projecteuclid.org/euclid.bsmsp/1200514235"><cite>Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 2, 513--535</a>
+	<li>Martin Dyer, Leslie Ann Goldberg, Mark Jerrum, Russell Martin,
+"Markov chain comparison", <a
+href="http://arxiv.org/abs/math.PR/0410331">math.PR/0410331</a> [i.e.,
+comparison theorems for mixing times]
+	<li>Jean-Pierre Eckmann and Itamar Procaccia, "Invariant Measures in
+Generic Dynamical Systems", <a
+href="http://arxiv.org/abs/chao-dyn/9708021">chao-dyn/9708021</a> [Abstract:
+"Irreversible thermodynamics of simple fluids have been connected recently to
+the theory of dynamical systems and some interesting assumptions have been made
+about the nature of the associated invariant measures.  We show that the tests
+of the validity of these assumptions are insufficient by exhibiting observables
+that are incorrectly sampled with the proposed invariant measures.  Only
+observables belonging to the 'high temperature phase' of the thermodynamic
+formalism are insensitive to the sampling methods.  We outline methods that are
+free of these deficiencies."  I read this when it came out, but I don't think
+I understood it then.]
+	<li>T. Eisner, B. Farkas, M. Haase and R. Nagel, 
+<a href="http://www.springer.com/book/9783319168975"><cite>Operator Theoretic Aspects of Ergodic Theory</cite></a>
+	<li>Mohamed El Machkouri, Dalibor Volny, Wei Biao Wu, 
+"A central limit theorem for stationary random fields", <a href="http://arxiv.org/abs/1109.0838">arxiv:1109.0838</a>
+	<li>Bernhold Fiedler (ed.), <cite>Ergodic Theory, Analysis, and
+Efficient Simulation of Dynamical Systems</cite>
+	<li>Nikos Frantzikinakis, Randall McCutcheon, "Ergodic Theoy:
+Recurrence", <a href="http://arxiv.org/abs/0705.0033">arxiv:0705.0033</a>
+	<li>Gary Froyland, "Statistical optimal almost-invariant sets",
+<a href="https://doi.org/10.1016/j.physd.2004.11.008"><cite>Physica
+D</cite> <strong>200</strong> (2005): 205--219</a> [Partitioning state space
+into <em>nearly</em> separated components.]
+	<li>Harry Furstenberg, <a href="http://press.princeton.edu/titles/992.html"><cite>Recurrence in Ergodic Theory and Combinatorial Number Theory</cite></a>
+	<li>Stefano Galatolo, Mathieu Hoyrup, Crist&oacute;bal Rojas
+		<ul>
+		<li>"Dynamics and abstract computability: computing invariant measures", <a href="http://arxiv.org/abs/0903.2385">arxiv:0903.2385</a>
+		<li>"Dynamical systems, simulation, abstract computation", <a href="http://arxiv.org/abs/1101.0833">arxiv:1101.0833</a>
+		<li>"A constructive Borel-Cantelli Lemma. Constructing orbits with required statistical properties", <a href="http://arxiv.org/abs/0711.1478">arxiv:0711.1478</a>
+		</ul>
+	<li>Gan Shixin, "Almost sure convergence
+for \( \tilde{\rho} \)-mixing random variable sequences", <cite>Statistics
+and Probability Letters</cite>
+<strong>67</strong> (2004): 289--298
+	<li>E. Glasner and B. Weiss, "On the interplay between measurable and
+topological dynamics", <a
+href="http://arxiv.org/abs/math.DS/0408328">math.DS/0408328</a>
+	<li>Anton Gorodetski, Victor Kleptsyn, "Non-stationary version of Ergodic Theorem for random dynamical systems", <a href="http://arxiv.org/abs/2305.05028">arxiv:2305.05028</a>
+	<li>Beniamin Goldys and Bohdan Maslowski, "Uniform exponential
+ergodicity of stochastic dissipative systems," <a
+href="http://arxiv.org/abs/math.PR/0111143">math.PR/0111143</a>
+	<li>Alexander Gorodnik and Amos Nevo, <cite><A href="https://www.jstor.org/stable/j.ctt7rwxj">Ergodic Theory of Lattice Subgroups</cite></a>
+	<li>Sebastien Gouezel, "Almost sure invariance principle for dynamical systems by spectral methods", <a href="http://projecteuclid.org/euclid.aop/1278593963"><cite>Annals of Probability</cite>
+<strong>38</strong> (2010): 1639--1671</a>
+	<li>M. Hairer, "Ergodic properties of a class of non-Markovian
+processes", <a href="http://arxiv.org/abs/0708.3338">arxiv:0708.3338</a>
+	<li>P. Halmos, <cite>Ergodic Theory</cite>
+	<li>Bruce E. Hansen, "Strong Laws for Dependent Heterogeneous
+Processes", <cite>Econometric Theory</cite> <strong>7</strong>
+(1991): 213--221 [<a href="http://www.ssc.wisc.edu/~bhansen/papers/et_91.html">PDF reprint via Prof. Hansen</a>]
+	<li>Nicolai T. A. Haydn, "The Central Limit Theorem for uniformly strong mixing measures", <a href="http://arxiv.org/abs/0903.1325">arxiv:0903.1325</a>
+	<li>Nicolai Haydn, Y. Lacroix and Sandro Vaienti, "Hitting and return
+times in ergodic dynamical
+systems", <a href="http://arxiv.org/abs/math.DS/0410384">math.DS/0410384</a>
+= <a href="https://doi.org/10.1214/009117905000000242"><cite>Annals of
+Probability</cite> <strong>33</strong> (2005): 2043--2050</a>
+	<li>Nicolai Haydn and Sandro Vaienti, "Fluctuations of the Metric
+Entropy for Mixing Measures", <a
+href="https://doi.org/10.1142/S021949370400119X"><cite>Stochastics and
+Dynamics</cite> <strong>4</strong> (2004): 595--627</a>
+	<li>Michael Hochman, "Upcrossing Inequalities for Stationary Sequences and Applications to Entropy and Complexity", <a href="http://arxiv.org/abs/math.DS/0608311">arxiv:math.DS/0608311</a> [where "complexity" = algorithmic
+information content]
+	<li>K. Horbacz, M. Ślęczka, "Law Of Large Numbers For Random Dynamical Systems", <a href="http://arxiv.org/abs/1304.6863">arxiv:1304.6863</a>
+	<li>Bernard Host, "Convergence of multiple ergodic averages",
+<a href="http://arxiv.org/abs/math.DS/0606362">math.DS/0606362</a> ["We study
+the mean convergence of multiple ergodic averages, that is, averages of a
+product of functions taken at different times."]
+	<li>Steven Kalikow and Randall McCutcheon, <a href="http://cambridge.org/9780521194402"><cite>An Outline of Ergodic
+Theory</cite></a>
+	<li>Gerhard Keller, <a href="http://cambridge.org/9780521595346"><cite>Equilibrium States in Ergodic Theory</cite></a>
+	<li>Gerhard Keller and Carlangelo Liverani, "Uniqueness of the SRB
+Measure for Piecewise Expanding Weakly Coupled Map Lattices in Any Dimension",
+<a href="https://doi.org/10.1007/s00220-005-1474-7"><cite>Communications in
+Mathematical Physics</cite> <strong>262</strong> (2006): 33--50</a>
+	<li>Yuri Kifer, "From Pet to Split", <a href="http://arxiv.org/abs/0809.4106">arxiv:0809.4106</a>
+	<li>U. Kregnel, <cite>Ergodic Theorems</cite>
+	<li>Anna Kuczmaszewska, "The strong law of large numbers for dependent
+random variables", <a
+href="https://doi.org/10.1016/j.spl.2005.04.005"><cite>Statistics and
+Probability Letters</cite> <strong>73</strong> (2005): 305--314</a>
+	<li>S. N. Lahiri, "Asymptotic expansions for sums of block-variables under weak dependence", <a href="http://arxiv.org/abs/math/0606739">arxiv:math/0606739</a>
+	<li>Lin Zhengyan and Lu Chuanrong, <cite>Limit Theory for Mixing
+Dependent Random Variables</cite>
+	<li>Pei-Dong Liu and Min Qian, <cite>Smooth Ergodic Theory of Random
+Dynamical Systems</cite>
+	<li>Martial Longla, Magda Peligrad, "Some Aspects of Modeling Dependence in Copula-based Markov chains", <a href="http://arxiv.org/abs/1107.1794">arxiv:1107.1794</a>
+	<li>Dasha Loukianova, Oleg Loukianov, Eva Loecherbach, "Polynomial
+bounds in the Ergodic Theorem for positive recurrent one-dimensional diffusions
+and integrability of hitting
+times", <a href="http://arxiv.org/abs/0903.2405">arxiv:0903.2405</a>
+[<em>non-asymptotic</em> deviation bounds from bounds on moments of
+recurrence times]
+	<li>Stefano Luzzatto
+		<ul>
+		<li>"Mixing and decay of correlations in
+non-uniformly expanding maps: a survey of recent results,"
+<a href="http://arxiv.org/abs/math.DS/0301319">math.DS/0301319</a>
+		<li>"Stochastic-like behaviour in nonuniformly expanding maps",
+<a href="http://arxiv.org/abs/math.DS/0409085">math.DS/0409085</a>
+		</ul>
+	<li>Stefano Luzzatto, Ian Melbourne and Frederic Paccaut, "The Lorenz
+Attractor is Mixing", <a
+href="https://doi.org/10.1007/s00220-005-1411-9"><cite>Communications in
+Mathematical Physics</cite> <strong>260</strong> (2005): 393--401</a>
+	<li>Vincent Lynch, "Decay of correlations for non-Holder
+observables", <a
+href="http://arxiv.org/abs/math.DS/0401432">math.DS/0401432</a>
+	<li>Michael C. Mackey and Marta Tyran-Kaminska
+		<ul>
+		<li>"Deterministic Brownian Motion: The Effects of Perturbing a
+Dynamical System by a Chaotic Semi-Dynamical
+System", <a href="http://arxiv.org/abs/cond-mat/0408330">cond-mat/0408330</a>
+		<li>"Effects of Noise on Entropy Evolution", <a
+href="http://arxiv.org/abs/cond-mat/0501092">cond-mat/0501092</a>
+		<li>"Central Limit Theorems
+for Non-Invertible Measure Preserving
+Maps", <a href="http://arxiv.org/abs/math.PR/0608637">math.PR/0608637</a> ["a
+new functional central limit theorem result for non-invertible measure
+preserving maps that are not necessarily ergodic, using the Perron-Frobenius
+operator"]
+		</ul>
+	<li>P. T. Maker, "The ergodic theorem for a sequence of functions",
+<a href="https://doi.org/10.1215/S0012-7094-40-00602-0"><cite>Duke Mathematical Journal</cite> <strong>6</strong> (1940): 27--30</a>
+	<li>Katalin Marton and Paul C. Shields, "How many future measures can
+there be?", <a href="https://doi.org/10.1017/S0143385702000123"><cite>Ergodic
+Theory and Dynamical Systems</cite> <strong>22</strong> (2002): 257--280</a>
+	<li>Jonathan C. Mattingly, "On Recent Progress for the Stochastic
+Navier Stokes Equations", <a
+href="http://arxiv.org/abs/math.PR/0409194">math.PR/0409194</a> ["We give an
+overview of the ideas central to some recent developments in the ergodic theory
+of the stochastically forced Navier Stokes equations and other dissipative
+stochastic partial differential equations."]
+	<li>Kevin McGoff, Andrew B. Nobel, "Variational analysis of inference from dynamical systems", <a href="http://arxiv.org/abs/1601.05033">arxiv:1601.05033</a>
+	<li>Ian Melbourne and Matthew Nicol
+		<ul>
+		<li>"Almost Sure Invariance Principle for Nonuniformly
+Hyperbolic Systems", <a
+href="https://doi.org/0.1007/s00220-005-1407-5"><cite>Communications in
+Mathematical Physics</cite> <strong>260</strong> (2005): 131--146</a>
+= <a href="http://arxiv.org/abs/math.DS/0503693">math.DS/0503693</a> ["We prove
+an almost sure invariance principle that is valid for general classes of
+nonuniformly expanding and nonuniformly hyperbolic dynamical systems. Discrete
+time systems and flows are covered by this result. ... Statistical limit laws
+such as the central limit theorem, the law of the iterated logarithm, and their
+functional versions, are immediate consequences."]
+		<li>"A Vector-Valued Almost Sure Invariance Principle for
+Hyperbolic Dynamical
+Systems", <a href="http://arxiv.org/abs/math.DS/0606535">math.DS/0606535</a>
+		</ul>
+	<li>D. S. Ornstein and B. Weiss, "Statistical Properties of Chaotic Systems," <cite>Bulletin
+of the American Mathematical Society</cite> <strong>24</strong> (1991): 11--116
+	<li>Karl E. Petersen, <cite>Ergodic Theory</cite>
+	<li>Charles Pugh and Michael Shub, with an appendix by Alexander
+Starkov, "Stable Ergodicity", <cite>Bulletin of the American Mathematical
+Society</cite> (new series) <strong>41</strong> (2003): 1--41</a>
+[<a
+href="http://www.ams.org/bull/2004-41-01/S0273-0979-03-00998-4/S0273-0979-03-00998-4.pdf">Link</a>]
+	<li>Maxim Raginsky, "Joint universal lossy coding and identification of stationary mixing sources with general alphabets", <a href="http://arxiv.org/abs/0901.1904">arxiv:0901.1904</a>
+	<li>M. Rosenblatt, "Central limit theorem for stationary processes",
+<a href="http://projecteuclid.org/euclid.bsmsp/1200514237"><cite>Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 2, pp. 551--561</a>
+	<li>Gennady Samorodnitsky, "Extreme value theory, ergodic theory and
+the boundary between short memory and long memory for stationary stable
+processes", <cite>Annals of Probability</cite> <strong>32</strong> (2004):
+1438--1468 = <a href="http://arxiv.org/abs/math.PR/0410149">math.PR/0410149</a>
+	<li>Alexander Schoenhuth, "The ergodic decomposition of asymptotically mean stationary random sources", <a href="http://arxiv.org/abs/0804.2487">arxiv:0804.2487</a>
+	<li>C. E. Silva, <a href="http://www.oup.com/uk/catalogue/?ci=9780821844205"><cite>Invitation to Ergodic Theory</cite></a>
+	<li>Ya. G. Sinai
+		<ul>
+		<li><cite>Introduction to Ergodic Theory</cite>
+		<li><cite>Topics in Ergodic Theory</cite>
+		</ul>
+	<li>Charles Stein, "A bound for the error in the normal approximation to the distribution of a sum of dependent random variables", <a href="http://projecteuclid.org/euclid.bsmsp/1200514239"><cite>Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 2, pp. 583--602</a>
+	<li>Andre Toom
+		<ul>
+		<li>"Law of Large Numbers for Non-Local
+Functions of Probabilistic Cellular Automata", <a href="https://doi.org/10.1007/s10955-008-9643-7"><cite>Journal of Statistical Physics</cite> <strong>133</strong> (2008): 883--897</a>
+		<li>"Every Continuous Operator Has an Invariant
+Measure", <a href="https://doi.org/10.1007/s10955-007-9407-9"><cite>Journal of Statistical
+Physics</cite> <strong>129</strong> (2007): 555--566</a>
+		</ul>
+	<li>Cristina Tone, "Central limit theorems for Hilbert-space valued random fields satisfying a strong mixing condition", <a href="http://arxiv.org/abs/1012.1842">arxiv:1012.1842</a>
+	<li>Marta Tyran-Kaminska, "Convergence to L&eacute;vy stable processes under strong mixing conditions", <a href="http://arxiv.org/abs/0907.1185">arxiv:0907.1185</a>
+	<li>Marcelo Viana and Kreley Oliveira, <a href="http://cambridge.org/9781107126961"><cite>Foundations of Ergodic Theory</cite></a>
+	<li>R. Vilela Mendes, "Beyond Lyapunov", <a href="http://arxiv.org/abs/1008.2664">arxiv:1008.2664</a> ["Ergodic parameters like the Lyapunov and the conditional exponents are global functions of the invariant measure, but the invariant measure itself contains more information. A more complete characterization of the dynamics by new families of ergodic parameters is discussed, as well as their relation to the dynamical R\'{e}nyi entropies and measures of self-organization"]
+	<li>Vladimir V'yugin, "On Instability of the Ergodic Limit Theorems with Respect to Small Violations of Algorithmic Randomness", <a href="http://arxiv.org/abs/1105.4274">arxiv:1105.4274</a>
+	<li>Peter Walters, <cite>An Introduction to Ergodic Theory</cite>
+	<li><a href="http://galton.uchicago.edu/faculty/wu.html">Wei Biao
+Wu</a>, Xiaofeng Shao, "Invariance principles for fractionally integrated
+nonlinear
+processes", <a href="http://arxiv.org/abs/math.PR/0608223">math.PR/0608223</a>
+	<li><a href="http://galton.uchicago.edu/faculty/wu.html">Wei Biao
+Wu</a> and Michael Woodroofe, "Martingale Approximations for Sums of Stationary
+Processes", <cite>Annals of Probability</cite> <strong>32</strong> (2004):
+1674--1690 = <a href="http://arxiv.org/abs/math.PR/0410160">math.PR/0410160</a>
+	<li>Ivan Werner
+		<ul>
+		<li>"Ergodic theorem for contractive Markov systems",
+<a
+href="https://doi.org/10.1088/0951-7715/17/6/016"><cite>Nonlinearity</cite>
+<strong>17</strong> (2303--2313)</a> [<a
+href="http://www.mcs.st-and.ac.uk/~iw11/cmsERGODn2.ps">PS</a> preprint]
+		<li>"Equilibrium states and invariant measures for random dynamical systems", <a href="http://arxiv.org/abs/1203.6432">arxiv:1203.6432</a>
+		</ul>
+	<li>Guangyu Yang, Yu Miao, "An invariance principle for the law of the
+iterated logarithm for additive functionals of Markov
+chains", <a href="http://arxiv.org/abs/math.PR/0609593">math.PR/0609593</a>
+	<li>Radu Zaharopol, <cite>Invariant Probabilities of Markov-Feller
+Operators and Their Supports</cite>
+	<li>Steve Zelditch, "Quantum ergodicity and mixing", <a
+href="http://arxiv.org/abs/quant-ph/0503026">quant-ph/0503026</a> ["an
+expository article for the Encyclopedia of Mathematical Physics"]
+	</ul>
+
+<hr>
+
+<P>Updated 29 October 2007; thanks to "tushar" for pointing out an embarrassing
+think-o in the first paragraph.
+
+<P><em>Previous versions</em>: 2007-10-29 9:40; 2005-11-15 16:18
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/ergodic-theory.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/ergodic-theory.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

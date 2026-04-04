@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Random Feature Methods in Machine Learning</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Random Feature Methods in Machine Learning</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 06 Feb 2026 14:25</i>
+<br><i><a href="faq.html#5.4">First version</a>: 13 May 2021</i>
+
+<hr>
+
+<P>
+
+
+<P>(and other parts of statistics and/or computational mathematics...)
+
+
+
+<ul>Recommended, big picture:
+	<li>Ali Rahimi and Benjamin Recht
+		<ul>
+		<li>"Random Features for Large-Scale Kernel Machines", <a href="http://papers.nips.cc/paper/3182-random-features-for-large-scale-kernel-machines">pp. 1177--1184 in John C. Platt, Daphne Koller, Yoram Singer and Samuel T. Roweis (eds.), <cite>Advances in Neural Information Processing Systems 20</cite> [NIPS 2007]</a>
+		  <li>"Weighted Sums of Random Kitchen Sinks: Replacing Minimization with Randomization in Learning", <a href="https://papers.nips.cc/paper/2008/hash/0efe32849d230d7f53049ddc4a4b0c60-Abstract.html">pp. 1313--1320 in Daphne Koller, D. Schuurmans, Y. Bengio and L. Bottou (eds.), <cite>Advances in Neural Information Processing Systems 21</cite> [NIPS 2008]</a>
+		<li>"Uniform Approximation of Functions with Random Bases", pp.
+<a href="https://doi.org/10.1109/ALLERTON.2008.4797607">555--561 in P. Moulin and C. Beck (eds.), <cite>46th Annual Allerton Conference on Communication, Control, and Computing</cite></a> (Urbana-Champaign, Illinois: IEEE, 2008) [<a href="https://people.eecs.berkeley.edu/~brecht/papers/08.Rah.Rec.Allerton.pdf">PDF reprprint via Prof. Recht</a>]
+		<li>"Reflections on Random Kitchen Sinks", <a href="http://www.argmin.net/2017/12/05/kitchen-sinks/">argmin blog, 5 December 2017</a>
+		</ul>
+	</ul>
+
+<ul>Recommended, close ups:
+	<li>Jonathan H. Huggins, Lester Mackey, "Random Feature Stein Discrepancies", NeurIPS 2018, <a href="http://arxiv.org/abs/1806.07788">arxiv:1806.07788</a>
+	<li>Quoc Le, Tamas Sarlos, Alexander Smola, "Fastfood --- Computing Hilbert Space Expansions in loglinear time", <a href="https://proceedings.mlr.press/v28/le13.html">ICML 2013</a>
+	<li>Nicholas H. Nelsen, Andrew M. Stuart, "The Random Feature Model for Input-Output Maps between Banach Spaces", <a href="http://arxiv.org/abs/2005.10224">arxiv:2005.10224</a> [This looks almost like magic]
+	<li>Hiteshi Sharma, Rahul Jain
+		<ul>
+		<li>"Finite Time Guarantees for Continuous State MDPs with Generative Model", <a href="https://doi.org/10.1109/CDC42340.2020.9303840">pp. 3617--4622 in <cite>59th IEEE Conference on Decision and Control (CDC)</cite> (2020)</a>
+		<li>"Randomized Policy Learning for Continuous State and Action MDPs", <a href="http://arxiv.org/abs/2006.04331">arxiv:2006.04331</a>
+		</ul>
+	<li>Eric V. Strobl, Kun Zhang, Shyam Visweswaran, "Approximate Kernel-based Conditional Independence Tests for Fast Non-Parametric Causal Discovery", 
+<a href="https://doi.org/10.1515/jci-2018-0017"><cite>Journal of Causal Inference</cite> <strong>7</strong> (2019): 20180017</a>, <a href="http://arxiv.org/abs/1702.03877">arxiv:1702.03877</a>
+	<li>Danica J. Sutherland and Jeff Schneider, "On the Error of Random Fourier Features", pp. 862--871 in UAI-2015, <a href="http://arxiv.org/abs/1506.02785">arxiv:1506.02785</a>
+	<li>Qinyi Zhang, Sarah Filippi, Arthur Gretton and Dino Sejdinovic , "Large-scale kernel methods for independence testing",
+<a href="https://doi.org/10.1007/s11222-016-9721-7"><cite>Statistics and Computing</cite> <strong>28</strong> (2018): 113--130</a>, <a href="http://arxiv.org/abs/1606.07892">arxiv:1606.07892</a>
+	</ul>
+
+<ul>Recommended, close-ups, historical:
+	<li>Yoh-Han Pao, Gwang-Hoon Park and Dejan J. Sobajic, "Learning and Generalization Characteristics of the Random Vector Functional-Link Net", <a href="https://doi.org/10.1016/0925-2312(94)90053-1"><cite>Neurocomputing</cite> <strong>6</strong> (1994): 163--180</a> [This is at the least a <em>highly</em> similar idea, if not in fact formally identical.  See the references here for earlier publications by these authors giving earlier versions of the idea, and a post-script giving citations to some follow-up papers which I honestly have not read.]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>The <a href="http://www.stat.cmu.edu/~cshalizi/sml/21/lectures/22/lecture-22.html#(1)">lecture on random features</a> in my <a href="http://www.stat.cmu.edu/~cshalizi/sml/">undergrad course on statistical learning theory</a>
+	<li>CRS, "A Note on Simulation-Based Inference by Matching Random Features", <a href="http://arxiv.org/abs/2111.09220">arxiv:2111.09220</a> [<a href="http://bactra.org/weblog/raffle.html">auto-vulgarization</a>]
+	</ul>
+
+
+
+
+<ul>To read:
+	<li>Danil Akhtiamov, Reza Ghane, Babak Hassibi, "One-Bit Quantization for Random Features Models", <a href="http://arxiv.org/abs/2510.16250">arxiv:2510.16250</a>
+	<li>David Bosch, Ashkan Panahi, Ayca Ozcelikkale, Devdatt Dubhashi, "Random Features Model with General Convex Regularization: A Fine Grained Analysis with Precise Asymptotic Learning Curves", <a href="https://proceedings.mlr.press/v206/bosch23a">pp. 11371--11414 in <cite>Proceedings of The 26th International Conference on Artificial Intelligence and Statistics</cite> (2023)</a>
+	<li>Krzysztof Choromanski, "Taming graph kernels with random features", <a href="http://arxiv.org/abs/2305.00156">arxiv:2305.00156</a>
+	<li>Hengyu Fu, Tianyu Guo, Yu Bai, Song Mei, "What can a Single Attention Layer Learn? A Study Through the Random Features Lens", <a href="http://arxiv.org/abs/2307.11353">arxiv:2307.11353</a>
+	<li>Abolfazl Hashemi, Hayden Schaeffer, Robert Shi, Ufuk Topcu, Giang Tran, Rachel Ward, "Generalization Bounds for Sparse Random Feature Expansions", <a href="http://arxiv.org/abs/2103.03191">arxiv:2103.03191</a>
+	<li>Samuel Lanthaler, Nicholas H. Nelsen, "Error Bounds for Learning with Vector-Valued Random Features", <a href="http://arxiv.org/abs/2305.17170">arxiv:2305.17170</a>
+	<li>Song Mei, Theodor Misiakiewicz, Andrea Montanari, "Learning with invariances in random features and kernel models", <a href="http://arxiv.org/abs/2102.13219">arxiv:2102.13219</a>
+	<li>Mateus P. Otto, Rafael Izbicki, "RFFNet: Scalable and interpretable kernel methods via Random Fourier Features", <a href="http://arxiv.org/abs/2211.06410">arxiv:2211.06410</a>
+	<li>Isaac Reid, Krzysztof Choromanski, Adrian Weller, "Quasi-Monte Carlo Graph Random Features", <a href="http://arxiv.org/abs/2305.12470">arxiv:2305.12470</a>
+	<li>Bharath Sriperumbudur, Nicholas Sterge, "Approximate Kernel PCA Using Random Features: Computational vs. Statistical Trade-off", <a href="http://arxiv.org/abs/1706.06296">arxiv:1706.06296</a>
+	<li>Zitong Yang, Yu Bai, Song Mei, "Exact Gap between Generalization Error and Uniform Convergence in Random Feature Models", <a href="http://arxiv.org/abs/2103.04554">arxiv:2103.04554</a>
+	<li>Michael Minyi Zhang, Gregory W. Gundersen, Barbara E. Engelhardt, "Bayesian Non-linear Latent Variable Modeling via Random Fourier Features", <a href="http://arxiv.org/abs/2306.08352">arxiv:2306.08352</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/random-features.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/random-features.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

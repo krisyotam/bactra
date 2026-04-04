@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Why Think, When You Can Do the Experiment?</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 15, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/838.html">&laquo; A Nudge Is as Good as a Wink to a Blind Bat</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/840.html">"What Do We Want?" "Quantitative Data!" " When Do We Want It?"  "Soon Would Be Good!" &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Why Think, When You Can Do the Experiment?</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Puffery about a paper in
+statistical learning theory.  Again, if you care, why not let the referees sort
+it out, and check back later?</blockquote>
+
+<P>Now this one I <em>really</em> do not have time to expound on (see:
+<a href="824.html">talk in Chicago on Thursday</a>), but since it is related to
+the subject of that talk, I tell myself that doing so will help me with my
+patter.
+
+<dl>
+<dt><a href="http://www.stat.cmu.edu/~danielmc/">Daniel J. McDonald</a>, CRS,
+and <a href="http://www.stat.cmu.edu/~mark/">Mark Schervish</a>, "Estimated VC
+dimension for risk
+bounds", <a href="http://arxiv.org/abs/1111.3404">arxiv:1111.3404</a></dt>
+<dd><em>Abstract:</em> Vapnik-Chervonenkis (VC) dimension is a fundamental
+measure of the generalization capacity of learning algorithms.  However, apart
+from a few special cases, it is hard or impossible to calculate
+analytically.  <a href="http://dx.doi.org/10.1162/neco.1994.6.5.851">Vapnik et
+al. [10]</a> proposed a technique for estimating the VC dimension empirically.
+While their approach behaves well in simulations, it could not be used to bound
+the generalization risk of classifiers, because there were no bounds for the
+estimation error of the VC dimension itself.  We rectify this omission,
+providing high probability concentration results for the proposed estimator and
+deriving corresponding generalization bounds.</dd>
+</dl>
+
+<P>VC dimension is one of the many ways of measuring how flexible a class of
+models are, or their capacity to match data.  Specifically, it is the largest
+number of data-points which the class can always (seem to) match perfectly, no
+matter how the observations turn out, by judiciously picking one model or
+another from the class.  It is called a "dimension" because, through some
+clever combinatorics, this turns out to control the rate at which the number
+of <em>distinguishable</em> models grows with the number of observations, just
+as Euclidean dimension governs the rate at which the measure of a geometrical
+body grows as its length expands.  Knowing the number of effectively-distinct
+models, in turn, tells us about over-fitting.  The true risk of a fitted model
+will generally be higher than its in-sample risk, precisely because it was
+fitted to the data and so tuned to take advantage of noise.  High-capacity
+model classes can do more such tuning.  One can actually bound the true risk in
+terms of the in-sample risk and the effective number of models, and so in terms
+of the VC dimension.
+
+<P>How then does one find the VC dimension?  Well, the traditional route was
+through yet more clever combinatorics.  As someone who has never quite gotten
+the point of the birthday problem, I find this unappealing, especially when the
+models are awkward and fractious, as the interesting ones generally are.
+
+<P>An alternative, due
+to <a href="http://dx.doi.org/10.1162/neco.1994.6.5.851">Vapnik, Levin and
+LeCun</a>, is to replace math with experiment.  Roughly, the idea is this: make
+up simulated data, fit the model class to it, see how variable the fit is from
+run to run, and then plug this average discrepancy into a formula relating it
+to the VC dimension and the simulated sample size.  Simulating at a couple of
+sample sizes and doing some nonlinear least squares then yields an estimate of
+the VC dimension, which is consistent in the right limits.  (If you really want
+details, see the papers.)
+
+<P>The problem with the experimental approach is that it doesn't tell you how
+to <em>use</em> the estimated VC dimension in a risk bound, which is after all
+what you want it for.  The estimate, after all, is not perfectly precise, and
+how is one to account for that imprecision in the bound?
+
+<P>This turns out to be an eminently solvable problem.  One can use the
+estimated VC dimension, plus a comparatively-small-and-shrinking safety margin,
+and plug it into the usual risk bound, with just a small hit to the confidence
+level.  Showing this qualitatively relies on the results in <a href="http://stat.ethz.ch/~geer/">van de Geer's</a>
+<cite><a href="http://www.powells.com/partner/27627/biblio/9780521123259">Empirical
+Processes in M-Estimation</a></cite>, which, pleasingly, was one of the first
+books I read on statistical learning theory lo these many years ago.  Less
+pleasingly, getting everything needed for a bound we can <em>calculate</em>
+(and weakening some assumptions) meant re-proving many of those results,
+excavating awkward constants previously buried in big <i>C</i>'s and <i>K</i>'s
+and little <i>o<sub>P</sub></i>'s.
+
+<P>In the end, however, all is as one would hope: estimated VC dimension
+concentrates (at a calculable rate) around the true VC dimension, and the
+ultimate risk bound is very close to the standard one.  As someone who likes
+learning theory and experimental mathematics, I find this pleasing.  It is also
+a step in Cunning Plan, which I will not belabor, as it will be obvious to
+readers who go all the way through the paper.
+
+
+<P><strong>Update</strong>, 22 November: The title is a catch-phrase of my
+mother's; I believe she got it from one of her biochemistry teachers.
+
+<P><span class="blognotes">
+<a href="cat_selfcentered.html">Self-Centered</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 15, 2011 21:25 | <a href="http://bactra.org/weblog/839.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

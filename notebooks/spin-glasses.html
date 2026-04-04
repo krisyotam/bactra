@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Spin Glasses</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Spin Glasses</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 23 Sep 2025 22:40</i>
+<br><i><a href="faq.html#5.4">First version</a>: 6 May 2023</i>
+
+<hr>
+
+<P>
+
+
+Yet Another Inadequate Placeholder
+
+<P>I am only being a <em>little</em> sarcastic when I say that a physicist
+interested in complex systems and trained in the 1990s (like me) was raised to
+look for spin glasses everywhere.  There are times when I regard this as
+<a href="https://pinboard.in/u:cshalizi/t:of_course_its_really_a_spin_glass/">a
+childish thing I'm glad I put away</a>, and times when it seems like
+a <a href="https://pinboard.in/u:cshalizi/t:of_course_its_really_a_spin_glass/">deep
+truth that the rest of the world would do well to appreciate...</a>
+
+<P><em>Things I should already know the answer to:</em> How does the Parisi et al.'s replica symmetry breaking relate to probabilists' ideas about <a href="graph-limits.html">graph limits</a>?  We've got this sequence of increasingly refined block-diagonal matrices, only every permutation of rows and columns is actually equally good, tending towards some sort of continuous limit function on the unit interval, so it seems like it ought to be a graphon, but maybe I'm missing something.  For that matter, now that I start thinking about things in these terms, I am very puzzled about how overlap can be a <em>physical</em> order parameter...  (Basically: any one sample from a <a href="mixtures-of-processes.html">mixture</a>, no matter how large, can only tell you about <em>that</em> mixture component, not the distribution over mixtures.)  --- I suspect that reading Talagrand would clear all this up for me, so I need to get around to doing so one of these decades.
+
+<ul>See also:
+	<li><a href="complexity.html">Complexity</a>
+	<li><a href="neural-nets.html">Neural Networks</a>
+	<li><a href="nk-networks.html">Random Boolean Networks, Nk Networks</a>
+	<li><a href="stat-mech.html">Statistical Mechanics</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>K. H. Fischer and J. A. Hertz, <a href="https://doi.org/10.1017/CBO9780511628771"><cite>Spin Glasses</cite></a>
+	<li>D. L. Stein, "Spin Glasses: Still Complex After All These
+Years?" <a
+href="http://arxiv.org/abs/cond-mat/0301104">cond-mat/0301104</a>
+	<li>Daniel L. Stein and Charles M. Newman, <a href="https://www.jstor.org/stable/j.ctt12f4hf"><cite>Spin Glasses and Complexity</cite></a>
+	</ul>
+
+
+<ul>Recommended, close-ups (very inadequate just now):
+	<li>Alia Abbara, Benjamin Aubin, Florent Krzakala, Lenka Zdeborov&aacute;, "Rademacher complexity and spin glasses: A link between the replica and statistical theories of learning", <a href="http://arxiv.org/abs/1912.02729">arxiv:1912.02729</a>
+	<li>Giulio Biroli, Marc M&eacute;zard, "Kernel Density Estimators in Large Dimensions", <a href="http://arxiv.org/abs/2408.05807">arxiv:2408.05807</a> [<a href="density-estimation.html#biroli-mezard-2024">comments</a>]
+	<li>Viktor Dotsenko, <a href="https://doi.org/10.1142/2460"><cite>Introduction to the Theory of Spin Glasses and Neural Networks</cite></a>
+	</ul>
+
+<ul>To read, over-views:
+	<li>Anton Bovier, <a href="https://doi.org/10.1017/CBO9780511616808"><cite>Statistical Mechanics of Disordered Systems</cite></a> [<a href="https://doi.org/10.1007/s10955-008-9581-4">enthusiastic review</a>
+in <cite>J. Stat. Phys.</cite>]
+	<li>Tommaso Castellani and Andrea Cavagna, "Spin-Glass Theory for
+Pedestrians", <a
+href="http://arxiv.org/abs/cond-mat/0505032">cond-mat/0505032</a>
+	<li>Andrea Montanari and Subhabrata Sen, "A Short Tutorial on Mean-Field Spin Glass Techniques for Non-Physicists", <a href="http://arxiv.org/abs/2204.02909">arxiv:2204.02909</a> ["short" = 108 pages!]
+	<li>Michel Talagrand, <cite>Mean Field Models for Spin Glasses</cite>
+		<ol>
+		<li> <a href="http://michel.talagrand.net/challenge/volume1.pdf"><cite>Basic Examples</cite></a>
+		<li> <cite><a href="https://doi.org/10.1007/978-3-642-22253-5"><cite>Advanced Replica-Symmetry and Low Temperature</cite></a>
+		</ol>
+	</ul>
+
+<ul>To read, making sense of the replica trick (which I have <em>used</em>, but don't <em>grasp</em>):
+	<li>Christopher L. Baldwin and Brian Swingle, "Revisiting the Replica Trick: Competition Between Spin Glass and Conventional Order", <a href="https://doi.org/10.1007/s10955-023-03135-1"><cite>Journal of Statistical Physics</cite> <strong>190</strong> (2023): 125</a>
+	<li>Viktor Dotsenko, <a href="https://doi.org/10.1017/CBO9780511524592"><cite>Introduction to the Replica Theory of Disordered Statistical Systems</cite></a>
+	</ul>
+
+<ul>To read, applications to <a href="optimization.html">optimization</a>, <a href="neural-nets.html">neural networks</a>, and <a href="computational-complexity.html">computational complexity</a>:
+	<li>M. Baity-Jesi, L. Sagun, M. Geiger, S. Spigler, G. Ben Arous, C. Cammarota, Y. LeCun, M. Wyart, G. Biroli, "Comparing Dynamics: Deep Neural Networks versus Glassy Systems", <a href="http://arxiv.org/abs/1803.06969">arxiv:1803.06969</a>
+	<li>Nicholas P Baskerville, Jonathan P Keating, Francesco Mezzadri, Joseph Najnudel, "A spin-glass model for the loss surfaces of generative adversarial networks", <a href="http://arxiv.org/abs/2101.02524">arxiv:2101.02524</a>
+	<li>Sourav Chatterjee, "Chaos, concentration, and multiple valleys", <a href="http://arxiv.org/abs/0810.4221">arxiv:0810.4221</a>
+	<li>David Gamarnik, Cristopher Moore, Lenka Zdeborov&aacute;, "Disordered Systems Insights on Computational Hardness", <a href="http://arxiv.org/abs/2210.08312">arxiv:2210.08312</a>
+	<li>Levent Sagun, V. Ugur Guney, Gerard Ben Arous, Yann LeCun, "Explorations on high dimensional landscapes", <a href="http://arxiv.org/abs/1412.6615">arxiv:1412.6615</a>
+	</ul>
+
+<ul>To read, not otherwise or not yet classified:
+	<li>Elena Agliari, Raffaella Burioni, Pierluigi Contucci, "A Diffusive Strategic Dynamics for Social Systems", <a href="http://arxiv.org/abs/0812.1435">arxiv:0812.1435</a>
+	<li>Jorge Fernandez-de-Cossio-Diaz, Roberto Mulet, "Spin Glass Theory of Interacting Metabolic Networks", <a href="http://arxiv.org/abs/1909.11070">arxiv:1909.11070</a>
+	<li>Matthew Garrod, Nick S. Jones, "Influencing dynamics on social networks without knowledge of network microstructure", <a href="http://arxiv.org/abs/2011.05774">arxiv:2011.05774</a>
+	<li>Steffen Lauritzen, Caroline Uhler, Piotr Zwiernik, "Total positivity in exponential families with application to binary variables", <a href="https://doi.org/10.1214/20-AOS2007"><cite>Annals of Statistics</cite> <strong>49</strong> (2021): 1436--1459</a>
+	<li>Andrew Lucas, Ching Hua Lee, "Multistable binary decision making on networks", <a href="https://doi.org/10.1103/PhysRevE.87.032806"><cite>Physical Review E</cite> <strong>87</strong> (2013): 032806</a>, <a href="http://arxiv.org/abs/1210.6044">arxiv:1210.6044</a>
+	<li>Stein (ed.), <cite>Spin Glasses and Biology</cite>
+	<li>Shubham Tripathi, David A. Kessler, Herbert Levine, "Biological Regulatory Networks are Minimally Frustrated", <a href="https://doi.org/10.1103/PhysRevLett.125.088101"><cite>Physical Review Letters</cite> <strong>125</strong> (2020): 088101</a>, <a href="http://arxiv.org/abs/1911.10252">arxiv:1911.10252</a>
+	<li>David Wales, <a href="https://doi.org/10.1017/CBO9780511721724"><cite>Energy Landscapes: Applications to Clusters, Biomolecules and Glasses</cite></a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/spin-glasses.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/spin-glasses.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

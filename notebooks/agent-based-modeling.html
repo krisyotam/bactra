@@ -1,0 +1,399 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Agent-Based Modeling</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Agent-Based Modeling</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<h4>Draft from circa 2004</h4>
+
+<P>Fundamentally, I'm not sure that agent-based modeling amounts to anything
+other than object-oriented programming for disaggregated simulations --- which
+is a very useful thing, of course.  (I've expanded on this point in my review
+chapter on <a href="http://arxiv.org/abs/nlin.AO/0307015">methods and
+techniques</a> of complex systems theory.)  I don't do much in this line, but
+it's important enough in the general area I work in that I feel like I ought to
+keep track of developments.  This notebook is for methodology, not for
+particular substantive studies which happen to use agent-based models, unless
+they're exemplary in some way.
+
+<P>Has any work at all been done on statistical inference for agent-based
+models?
+
+<h4>Update, 18 March 2007</h4>
+
+A propos of the "agent-based == object-oriented" question, Peter McBurney writes:
+<blockquote>While object-oriented programming techniques can be used to design
+and build sofware agent systems, the technologies are fundamentally
+different. Software objects are encapsulated (and usually named) pieces of
+software code.  Software agents are software objects with, additionally, some
+degree of control over their own state and their own execution.  Thus, software
+objects are fixed, always execute when invoked, always execute as predicted,
+and have static relationships with one another.  Software agents are dynamic,
+are requested (not invoked), may not necessarily execute when requested, may
+not execute as predicted, and may not have fixed relationships with one
+another.</blockquote>
+
+
+<h4>Update, 13 April 2022</h4>
+
+There is still not a huge amount on statistical inference for agent-based
+models, but see references below.  In particular, <em>I</em> now have an idea
+which I'm very excited to try to get working here, namely 
+<a href="http://bactra.org/weblog/raffle.html">random feature matching</a>.
+
+
+<ul>See also:
+	<li><a href="micro-macro.html">Calculating Macroscopic Consequences of Microscopic Interactions</a>
+	<li><a href="compartment-models.html">Compartment Models</a>
+	<li><a href="complexity.html">Complexity</a>
+	<li><a href="linguistic-evolution-models.html">Computational Models
+of Linguistic Evolution</a>
+	<li><a href="ecology.html">Ecology</a>
+	<li><a href="economics.html">Economics</a>
+	<li><a href="evolving-local-rules.html">Evolving Local Rules to Perform Global Computations</a>
+	<li><a href="evol-econ.html">Evolutionary Economics</a>
+	<li><a href="flocking-and-swarms.html">Flocking and Swarms</a>
+	<li><a href="indirect-inference.html">Indirect Inference</a>
+	<li><a href="interacting-particle-systems.html">Interacting Particle Systems</a>
+	<li><a href="learning-games.html">Learning in Games</a>
+	<li><a href="micro-macro.html">Macroscopic Consequences of Microscopic
+Interactions</a>
+	<li><a href="multi-agent-systems.html">Multi-Agent Systems</a>
+	<li><a href="schelling-model.html">Schelling model</a>
+	<li><a href="sociology.html">Sociology</a>
+	<li><a href="simulation-emulators.html">Statistical Emulators for Simulation Models</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Joshua M. Epstein, "Agent-based Computational Models and Generative
+Social Science", <cite>Complexity</cite> <strong>4:5</strong> (1999): 41--60 [Reprinted as <a href="https://doi.org/10.1515/9781400842872.4">chapter 1 of his <cite>Generative Social Science</cite></a>, not recommended simply because I haven't read all of it]
+	<li>Joshua M. Epstein and Robert Axtell, <cite><a href="https://doi.org/10.7551/mitpress/3374.001.0001">Growing Artificial
+Societies: Social Science from the Bottom Up</a></cite>
+	<li>Volker Grimm, Eloy Revilla, Uta Berger, Florian Jeltsch, Wolf
+M. Mooij, Steven F. Railsback, Hans-Hermann Thulke, Jacob Weiner, Thorsten
+Wiegand, and Donald L. DeAngelis, "Pattern-Oriented Modeling of Agent-Based
+Complex Systems: Lessons from Ecology", <a
+href="http://dx.doi.org/10.1126/science.1116681"><cite>Science</cite>
+<strong>310</strong> (2005): 987--991</a>
+	<li>Michael W. Macy and Robert Willer, "From Factors to Actors:
+Computational Sociology and Agent-Based Modeling," <a
+href="http://dx.doi.org/10.1146/annurev.soc.28.110601.141117"><cite>Annual
+Review of Sociology</cite> 2002</a>
+	<li>John H. Miller and Scott
+E. Page, <cite><a href="https://doi.org/10.1515/9781400835522" name="cas">Complex Adaptive
+Systems: An Introduction to Computational Models of Social Life</a></cite>
+[Disclaimer: John is a friend and Scott is a former boss; both have been
+mentors.  As a trivial show of independence, let me just say that
+I <em>hate</em> the phrase "complex adaptive systems".]
+	<li>Mitchel Resnick, <cite><a href="../reviews/turtles-termites-traffic-jams/">Turtles, Termites and Traffic Jams:
+Explorations in Massively Parallel Microworlds</a></cite>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Eric Bonabeau, "From Classical Models of Morphogenesis to Agent-Based Models of Pattern Formation", <cite>Artificial Life</cite> <strong>3</strong> (1997): 191--211
+	<li>Giovanni Luca Ciampaglia, "A framework for the calibration of social simulation models", <a href="https://doi.org/10.1142/S0219525913500306"><cite>Advances in Complex Systems</cite> <strong>16</strong> (2013): 1350030</a>, <a href="http://arxiv.org/abs/1305.3842">arxiv:1305.3842</a> 
+	<li>Martin Clarke and Einar Holm, "Microsimulation Methods in Spatial An
+alysis and Planning", <cite>Geografiska Annaler. Series B, Human Geography</cite> <strong>69</strong> (1987): 145--164 [<a href="http://www.jstor.org/stable/490448">JSTOR</a>.  A largely independent tradition from the one I was taught.]
+	<li>Steven N. Durlauf and H. Peyton Young (eds.), <cite><a href="../weblog/algae-2009-02.html#durlauf-young">Social
+Dynamics</a></cite>
+	<li>H. Randy Gimblett (ed.), <cite><a href="https://doi.org/10.1093/oso/9780195143362.001.0001">Integrating Geographic Information
+Systems and Agent-Based Modeling Techniques for Understanding Social and
+Ecological Processes</a></cite>
+	<li>Robert L. Goldstone and Marco A. Janssen, "Computational models of
+collective
+behavior", <a href="http://dx.doi.org/10.1016/j.tics.2005.07.009"><cite>Trends
+in Cognitive Sciences</cite> <strong>9</strong> (2005): 424--430</a> [Brief
+review on agent-based models]
+	<li>Christian Gouri&eacute;roux and Alain Monfort,
+<cite>Simulation-Based Econometric Methods</cite> [Doesn't mention agent-based
+models at all, but the principles it describes for doing statistical
+inference on complicated simulation models would certainly apply.  Review: <a href="../reviews/simulation-based-econometric-methods/">By Indirection Find Direction Out</a>.]
+	<li>Peter Hedstrom, <cite>Dissecting the Social: On the Principles of
+Analytical Sociology</cite> [See especially chapter 6, co-written with Yvonne
+Aberg.  <a href="http://www.stat.cmu.edu/~cshalizi/462/lectures/28/28.pdf">Some notes on that chapter</a>, for an <a href="http://www.stat.cmu.edu/~cshalizi/462/">old class</a>]
+	<li>Mevin B. Hooten and Christopher K. Wikle, "Statistical Agent-Based
+Models for Discrete Spatio-Temporal
+Systems", <a href="http://dx.doi.org/10.1198/jasa.2009.tm09036"><cite>Journal
+of the American Statistical Association</cite> <strong>105</strong> (2010):
+236--248</a>
+	<li>Aki Lehtinen and Jaakko Kuorikoski, "Computing the Perfect Model:
+Why Do Economists Shun
+Simulation", <a href="http://www.journals.uchicago.edu/doi/abs/10.1086/522359"><cite>Philosophy
+of Science</cite> <strong>74</strong> (2007): 304--329</a> [What they have to
+say sounds right, but more like a reason for economists to change their ideals
+than anything else.]
+	<li>Kristina Lerman, "Design and Mathematical Analysis of Agent-based Systems" [<a href="http://www.isi.edu/~lerman/papers/fmw00_abstract.html">Preprint</a>]
+	<li>Kristina Lerman, Aram Galstyan, Tad Hogg, "Mathematical Analysis of Multi-Agent Systems", <a href="http://arxiv.org/abs/cs.MA/0404002">arxiv:cs.MA/0404002</a>
+	<li>John H. Miller, "Active Nonlinear Tests (ANTs) of Complex
+Simulation Models", <cite>Management Science</cite> <strong>44</strong> (1998):
+820--830 [<a href="http://zia.hss.cmu.edu/miller/papers/antabst.html">PDF
+reprint</a>; thanks to Will Tracy for letting me know about this paper]
+	<li>Scott Moss and Bruce Edmonds, "Sociology and Simulation:
+Statistical and Qualitative
+Cross‐Validation", <a href="https://doi.org/10.1086/427320"
+name="moss-edmonds"><cite>American Journal of
+Sociology</cite> <strong>110</strong> (2005): 1095--1131</a> [This is an
+interesting but uneven paper.  The strong points are hammering home the
+possibility, and utility, of employing agent-based models of social situations
+which start from qualitative ideas about individual-level behavior and
+interactions, and checking the simulation output against aggregated real data.
+They're also quite right that strong interactions and meta-stability are apt to
+generate clustered volatility and (therefore) heavy tails in aggregate time
+series.  There are also some fair strictures against <em>just</em> doing
+regressions, or <em>just</em> employing clustered volatility models that don't
+actually <em>explain</em> anything.  There is an implication (not fully
+explicit) that ideally social-science models should be generative, which I
+endorse.  <em>But</em>: like many sociological papers, it's got lots of little
+digs against economists, which are not always fair or accurate, and it's got
+some weird ideas about statistics.  Thus, in contradiction to the authors:
+Agents not altering their behavior in response to small stimuli (like a penny
+change in the price of a can of tuna) is fully compatible with agents being
+utility maximizing (<a href="control.html">control theory</a> teaches us that
+maximizing continuous objectives in continuous time can sometimes best be done
+by "stop-go"
+action); <a href="http://www.stat.cmu.edu/~cshalizi/TALR/">ordinary least
+squares linear regression is fully compatible with <em>very</em> heavy tails in
+the noise terms</a>, though that screws up the conventional formulas for
+confidence intervals and hypothesis tests (but you should be using
+the <a href="bootstrap.html">bootstrap</a> for small samples <em>anyway</em>);
+saying that <a href="power-laws.html">Pareto distributions</a> don't have a
+well-defined mean over half their parameter space is just weird (I can come up
+with a parameterization where it's true, but it's weird and non-standard, in
+the usual one they have well-defined variance for most exponents!); chi-squared
+tests are <em>asymptotically</em> valid for lots of non-Gaussian situations
+(e.g., when using maximum likelihood estimates); their agent-based
+model <em>is</em> a parametric statistical model; most annoyingly,
+<a href="cross-validation.html">"cross-validation" had been an established
+statistical term since the 1970s</a>, in a very different sense than the
+authors use it.  (Roughly speaking, M&amp;E call a model "cross-validated" when
+there are distinct sources of evidence which all support it, whereas
+statistical cross-validation is seeing how well the model can predict data it
+wasn't estimated on.  Their "cross-validation" is actually pretty close to
+E. O. Wilson's "consilience".)  I'd be happy to teach this paper in a class on
+the statistics of ABMs, but I'd have to give my students a very carefully
+annotated copy.]
+	<li>Karl Naumann-Woleske, Max Sina Knicker, Michael Benzaquen, Jean-Philippe Bouchaud, "Exploration of the Parameter Space in Macroeconomic Agent-Based Models", <a href="http://arxiv.org/abs/2111.08654">arxiv:2111.08654</a> [Thanks to Dr. Bouchaud for alerting me to this paper]
+	<li>J.-H. Niemann, S. Winkelmann, S. Wolf,  C. Sch&uuml;tte, "Agent-based modeling: Population limits and large timescales", <a href="https://doi.org/10.1063/5.0031373"><cite>Chaos</cite> <strong>31</strong> (2021): 033140</a>
+	<li>Paul Windrum, Giorgio Fagiolo and Alessio Moneta, "Empirical Validation of Agent-Based Models: Alternatives and Prospects", <a href="http://jasss.soc.surrey.ac.uk/10/2/8.html"><cite>Journal of Artificial Societies and Social Simulation</cite> <strong>10:2</strong> (2007): 8</a>
+	</ul>
+
+<ul>Recommended, inspirations:
+	<li>Robert Axelrod, <cite>The Evolution of Cooperation</cite> [A
+major inspiration, especially for people working in the social sciences]
+	<li>Christopher Langton (ed.), <cite>Artificial Life</cite> [Along with
+subsequent volumes in the series; many of the papers here and later are not
+however particularly relevant to this theme]
+	<li>Francisco J. Varela and Paul Bourgine (eds.), <cite>Toward a
+Practice of Autonomous Systems: Proceedings of the First European Conference on
+Artificial Life</cite>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "Methods and Techniques of Complex Systems Science: An Overview", pp. 33--114 in Thomas S. Deisboeck and J. Yasha Kresh (eds.), <citE>Complex Systems Science in Biomedicine</cite>, <a href="http://arxiv.org/abs/nlin.AO/0307015">arxiv:nlin.AO/0307015</a>, especially section 5
+	<li>CRS, "A Note on Simulation-Based Inference by Matching Random Features", <a href="http://arxiv.org/abs/2111.09220">arxiv:2111.09220</a> [<a href="http://bactra.org/weblog/raffle.html">auto-vulgarization</a>]
+	</ul>
+
+<ul>To read:
+	<li>Alberto Acerbi, Alex Mesoudi, Marco Smolla, <cite><a href="https://acerbialberto.com/publication/preprint_ibmcultevo/">Individual-based models of cultural evolution: A step-by-step guide using R</a></cite>
+	<li>Christoph Adami, Jory Schossau, Arend Hintze, "Evolutionary game theory using agent-based methods", <a href="http://arxiv.org/abs/1404.0994">arxiv:1404.0994</a>
+	<li>Masanao Aoki
+		<ul>
+		<li><cite><a href="http://cambridge.org/0521637694">New Approaches to Macroeconomic Modeling:
+Evolutionary Stochastic Dynamics, Multiple Equilibria, and Externalities as
+Field Effect</a></cite>
+		<li><cite><a href="http://cambridge.org/0521606195">Modeling Aggregate Behavior and Fluctuations in
+Economics: Stochastic Views of Interacting Agents</a></cite>
+		</ul>
+	<li>Sven Banisch, Ricardo Lima, Tanya Ara&uacute;jo
+		<ul>
+		<li>"Agent Based Models and Opinion Dynamics as Markov Chains", <a href="http://arxiv.org/abs/1108.1716">arxiv:1108.1716</a>
+		<li>"Aggregation and Emergence in Agent-Based Models: A Markov Chain Approach", <a href="http://arxiv.org/abs/1207.2255">arxiv:1207.2255</a>
+		</ul>
+	<li>Jason Barr, Troy Tassier and Leanne Ussher (eds.), <cite>Symposium on Agent-Based Computational Economics</cite>, special issue (<a href="http://dx.doi.org/10.1057/eej.2010.65"><strong>37:1</strong> [Winter 2011]</a>) of <cite>Eastern economic Journal</cite>
+	<li>Garrett Bernstein, Kyle O'Brien, "Stochastic Agent-Based Simulations of Social Networks", <a href="http://arxiv.org/abs/1309.1747">arxiv:1309.1747</a>
+	<li>Elizabeth Bruch and Jon Atwell, "Agent-Based Models in Empirical Social Research", <a href="https://doi.org/10.1177/0049124113506405"><cite>Sociological Methods & Research</cite> <strong>44</strong> (2015): 186--221</a>
+	<li>Ernesto Carrella, "No Free Lunch when Estimating Simulation Parameters", <a href="https://doi.org/10.18564/jasss.4572"><cite>Journal of Artificial Societies and Social Simulation</cite> <strong>24:2</strong> (2021): 7</a>
+	<li>Anirban Chakraborti, Damien Challet, Arnab Chatterjee, Matteo Marsili, Yi-Cheng Zhang, Bikas K. Chakrabarti, "Statistical Mechanics of Competitive Resource Allocation using Agent-based Models", <a href="http://arxiv.org/abs/1305.2121">arxiv:1305.2121</a>
+	<li>Alan Dorin and Nicholas Geard, "The Practice of Agent-Based Model Visualization", <a href="http://dx.doi.org/10.1162/ARTL_a_00129"><cite>Artificial Life</cite> <strong>20</strong> (2014): 271--289</a>
+	<li>Igor Douven, "Social Learning in Neural Agent-Based Models", <a href="https://doi.org/10.1017/psa.2024.33"><cite>Philosophy of Science</cite> fortchoming</a>
+	<li>Joel Dyer, Patrick Cannon, J. Doyne Farmer, Sebastian M. Schmon, "Calibrating Agent-based Models to Microdata with Graph Neural Networks", <a href="http://arxiv.org/abs/2206.07570">arxiv:2206.07570</a>
+	<li>Joshua M. Epstein
+		<ul>
+		<li><cite><a href="https:/doi.org/10.1515/9781400842872">Generative Social Science: Studies in Agent-Based Computational Modeling</a></cite>
+		<li><cite><a href="https://doi.org/10.1515/9781400848256">Agent_zero: Toward Neurocognitive Foundations for Generative Social Science</a></cite>
+		</ul>
+	<li>Radek Erban, Ioannis G. Kevrekidis and Hans G. Othmer, "An
+equation-free computational approach for extracting population-level behavior
+from individual-based models of biological dispersal", <a
+href="http://arxiv.org/abs/physics/0505179">physics/0505179</a>
+	<li>Daniel Frey and Dunja Seselja, "Robustness and Idealizations in Agent-Based Models of Scientific Interaction", <a href="https://doi.org/10.1093/bjps/axy039"><cite>The British Journal for the Philosophy of Science</cite> <strong>71</strong> (2020): 1411--1437</a>
+	<li>Heather J. Goldsby, Anna Dornhaus, Benjamin Kerr, and Charles Ofria, "Task-switching costs promote the evolution of division of labor and shifts in individuality", <a href="http://dx.doi.org/10.1073/pnas.1202233109"><cite>Proceedings of the National Academy of Sciences</cite> (USA) <strong>109</strong> (2012): 13686--13691</a>
+	<li>Miguel Gonzalez, Richard Watson, Seth Bullock, "Minimally Sufficient Conditions for the Evolution of Social Learning and the Emergence of Non-Genetic Evolutionary Systems", <a href="https://doi.org/10.1162/ARTL_a_00244">
+<cite>Artificial Life</cite> <strong>23</strong> (2017): 493--517</a>
+	<li>Volker Grimm and Steven F. Railsback, <cite><a href="http://pup.princeton.edu/titles/8108.html">Individual-based Modeling and Ecology</a></cite>
+	<li>Till Gruene-Yanoff, "Agent-Based Simulation, Generative Science,
+and Its Explanatory Claims", <a
+href="http://philsci-archive.pitt.edu/archive/00002784">phil-sci/2784</a>
+	<li>Daniel Heard, Gelonia Dent, Tracy Schifeling, and David Banks, "Agent-Based Models and Microsimulation", <a href="https://doi.org/10.1146/annurev-statistics-010814-020218"><cite>Annual Review of Statistics and Its Application</cite> <strong>2</strong> (2015): 259--272</a>
+	<li>Peter Hedstr&ouml;m and Gianluca Manzo (eds.), <cite>Agent-Based Modeling: Advances and Challenges</cite>, special issue of <cite>Sociological Methods and Research</cite> <strong>44:2</strong> (2015) [<a href="https://doi.org/10.1177/00491241155811">editors' introduction</a>]
+	<li>Franziska Hinkelmann, David Murrugarra, Abdul Salam Jarrah, Reinhard Laubenbacher, "A Mathematical Framework for Agent Based Models of Complex Biological Networks", <a href="http://arxiv.org/abs/1006.0408">arxiv:1006.0408</a>
+	<li>Jack D. Hywood, Emily J. Hackett-Jones, and Kerry A. Landman, "Modeling biological tissue growth: Discrete to continuum representations", <a href="https://doi.org/10.1103/PhysRevE.88.032704"><cite>Physical Review E</cite> <strong>88</strong> (2013): 032704</a>
+	<li>Bjorn Erik Juel, Renzo Comolatti, Giulio Tononi, Larissa Albantakis, "When is an action caused from within? Quantifying the causal chain leading to actions in simulated agents", <a href="http://arxiv.org/abs/1904.02995">arxiv:1904.02995</a>
+	<li>Nicholas Lanicher, "The Axelrod model for the dissemination of culture revisited", <a href="http://dx.doi.org/10.1214/11-AAP790"><cite>Annals of Applied Probability</cite> <strong>22</strong> (2012): 860--880</a>
+	<li>Roberto Leombruni and Matteo Richiardi, "Why are economists
+sceptical about agent-based simulations?", <a
+href="http://dx.doi.org/10.1016/j.physa.2005.02.072"><cite>Physica A</cite>
+<strong>355</strong> (2005): 103--109</a> ["We look at the following
+problematic areas: (i) interpretation of the simulation dynamics and
+generalization of the results, and (ii) estimation of the simulation model. We
+show that there exist solutions for both these issues."]
+	<li>Laura Liu, Mikkel Plagborg-Møller, "Full-Information Estimation of Heterogeneous Agent Models Using Macro and Micro Data", <a href="http://arxiv.org/abs/2101.04771">arxiv:2101.04771</a>
+	<li>Nadia Loy, Andrea Tosin, "Markov jump processes and collision-like models in the kinetic description of multi-agent systems", 
+<a href="https://dx.doi.org/10.4310/CMS.2020.v18.n6.a3"><cite>Communications in Mathematical Sciences</cite> <strong>18</strong> (2020): 1539--1568</a>, <a href="http://arxiv.org/abs/1905.11343">arxiv:1905.11343</a>
+	<li><a href="http://www.dcs.kcl.ac.uk/staff/mml/">Michael
+Luck</a>, <a href="http://www.csc.liv.ac.uk/%7Epeter/">Peter
+McBurney</a>, <a href="http://www.cs.biu.ac.il/%7Eshechory/">Onn
+Shehory</a>, <a href="http://www.lsi.upc.es/%7Esteve/index.php">Steve
+Willmott</a>, <cite>Agent Technology: Computing as Interaction (A Road-Map for
+Agent Based Computing)</cite> [Available as
+a <a href="http://www.agentlink.org/roadmap/">PDF</a>
+from <a href="http://www.agentlink.org/">AgentLink</a>.  Thanks to Prof.
+McBurney for letting me know about this]
+	<li>Daniel McDuff, Yale Song, Jiyoung Lee, Vibhav Vineet, Sai Vemprala, Nicholas Gyde, Hadi Salman, Shuang Ma, Kwanghoon Sohn, Ashish Kapoor, "CausalCity: Complex Simulations with Agency for Causal Discovery and Reasoning", <a href="http://arxiv.org/abs/2106.13364">arxiv:2106.13364</a>
+	<li>Ruben Mercado, <cite><a href="https://doi.org/10.1017/9781009036719">Artificial Economics: Methods, Models, and Interdisciplinary Links</a></cite>
+	<li>Corrado Monti, Marco Pangallo, Gianmarco De Francisci Morales and Francesco Bonchi, "On learning agent-based models from data", <a href="https://doi.org/10.1038/s41598-023-35536-3"><cite>Scientific Reports</cite> <strong>13</strong> (2023): 9268</a>
+	<li>Akira Namatame, Shu-Heng Chen, <cite><a href="https://doi.org/10.1093/acprof:oso/9780198708285.001.0001">Agent-Based Modeling and Network Dynamics</a></cite>
+	<li>Michael J. North and Charles M. Macal, <cite>Managing Business
+Complexity: Discovering Strategic Solutions with Agent-Based Modeling and
+Simulation</cite>
+	<li>Cathal O'Donoghue, <cite><a href="https://doi.org/10.1093/oso/9780198852872.001.0001">Practical Microsimulation Modelling</a></cite>
+	<li>Catherine J. Penington, Barry D. Hughes, and Kerry A. Landman, "Building macroscale models from microscale probabilistic models: A general probabilistic approach for nonlinear diffusion and multispecies phenomena", <a href="http://dx.doi.org/10.1103/PhysRevE.84.041120"><cite>Physical Review E</cite> <strong>84</strong> (2011): 041120</a>
+	<li>Sebastian Poledna, Michael Gregor Miess and Cars Hommes, "Economic Forecasting with an Agent-based Model" [<a href="https://www.rebuildingmacroeconomics.ac.uk/research-prize-complexity-macro">Preprint</a>]
+	<li>Wolfgang Radax, Bernhard Rengs, "Timing matters: Lessons From The CA Literature On Updating", <a href="http://arxiv.org/abs/1008.0941">arxiv:1008.0941</a>
+	<li>Steven Railsback and Volker Grimm, <cite><a href="http://press.princeton.edu/titles/9639.html">Agent-Based and Individual-Based Modeling: A Practical Introduction</a></cite>
+	<li>Steven F. Railsback and Bret C. Harvey, <cite><a href="https://doi.org/10.2307/j.ctvs32sp3">Modeling Populations of Adaptive Individuals</a></cite>
+	<li>Steven F. Railsback, Steven L. Lytinen and Stephen K. Jackson,
+"Agent-based Simulation Platforms: Review and Development Recommendations",
+<a href="http://dx.doi.org/10.1177/0037549706073695"><cite>Simulation</cite>
+<strong>82</strong> (2006): 609--623</a>
+	<li>Daniel Remenik, "Limit Theorems for Individual-Based Models in
+Economics and
+Finance", <a href="http://dx.doi.org/10.1016/j.spa.2008.12.001"><cite>Stochastic Processes and their Applications</cite> <strong>119</strong> (2009): 2401--2435</a>, <a href="http://arxiv.org/abs/0810.2813">arxiv:0810.2813</a>
+	<li>Tomas
+Salamon, <cite><a href="http://www.designofagentbasedmodels.info">Design of
+Agent-Based Models: Developing Computer Simulations for a Better Understanding
+of Social Processes</a></cite>
+	<li>Javier Segovia, "Statistical Thermodynamics Concepts and Mathematical Tools for a Multi-Agent Ecosystem", <a href="http://dx.doi.org/10.1162/ARTL_a_00128"><cite>Artificial Life</cite> <strong>20</strong> (2014): 237--270</a>
+	<li>Karandeep Singh, Chang-Won Ahn, Euihyun Paik, Jang Won Bae, Chun-Hee Lee, "A Micro-Level Data-Calibrated Agent-Based Model: The Synergy between Microsimulation and Agent-Based Modeling", <a href="https://doi.org/10.1162/ARTL_a_00260"><cite>Artificial Life</cite> <strong>24</strong> (2018): 128--148</a>
+	<li>Alexander Smajgl and Olivier Barreteau (eds.), <cite>Empirical Agent-Based Modelling --- Challenges and Solutions</cite>, <cite><a href="http://www.springer.com/book/978-1-4614-6133-3">Volume 1, The Characterisation and Parameterisation of Empirical Agent-Based Models</a></cite>
+	<li>Paul E. Smaldino, <cite><a href="https://press.princeton.edu/books/paperback/9780691224145/modeling-social-behavior">Modeling Social Behavior: Mathematical and Agent-Based Models of Social Dynamics and Cultural Evolution</a></cite>
+	<li>Leon Sterling and Kuldar Taveter, <cite><a href="http://mitpress.mit.edu/978-0-262-01311-6">The Art of Agent-Oriented Modeling</a></cite> [Software engineering]
+	<li>Leigh Tesfatsion and Kenneth L. Judd (eds.), <cite>Agent-Based
+Computational Economics</cite>, vol. 2 of the <cite>Handbook of Computational Economics</cite>
+	<li>Thomas Thelen, Gerardo Aldana, Marcus Thomson, Toni Gonzalez, "villager: A Framework for Designing and Running Agent Based Models", <a href="https://cran.r-project.org/web/packages/villager/index.html">CRAN</a>
+	<li>Jan C. Thiele and Volker Grimm, "NetLogo meets R: Linking agent-based models with a toolbox for their analysis", <a href="http://dx.doi.org/10.1016/j.envsoft.2010.02.008"><cite>Environmental Modelling and Software</cite> <strong>25</strong> (2010): 972--974</a>
+	<li>Jan C. Thiele, Winfried Kurth and Volker Grimm, "Agent-Based Modelling: Tools for Linking NetLogo and R", <a href="http://jasss.soc.surrey.ac.uk/15/3/8.html"><cite>Journal of Artificial Societies and Social Simulation <strong>15:3</strong> (2012): 8</a>
+	<li>Thomas N. Thiem, Felix P. Kemeth, Tom Bertalan, Carlo R. Laing and Ioannis G. Kevrekidis, "Global and Local Reduced Models for Interacting, Heterogeneous Agents", <a href="https://doi.org/10.1063/5.0055840"><cite>Chaos</cite> <strong>31</strong> (2021): 073139</a>, <a href="http://arxiv.org/abs/2105.09398">arxiv:2105.09398</a>
+	<li>D. Townsend, "Validation and Inference of Agent Based Models", <a href="http://arxiv.org/abs/2107.03619">arxiv:2107.03619</a>
+	<li>M. Utku Unver, "Backward unraveling over time: The evolution of
+strategic behaivor in the entry-level British medical labor markets",
+<Cite>Journal of Economic Dynamics and Control</cite> <strong>25</strong>
+(2001): 1039--1080 [Thanks to Will Tracy for a copy]
+	<li>Konstantina Valogianni and Balaji Padmanabhan, "Causal ABMs: Learning Plausible Causal Models using Agent-based Modeling", <a href="https://proceedings.mlr.press/v185/valogianni22a.html">pp. 3--29 in 
+Thuc Duy Le, Lin Liu, Emre Kiciman, Sofia Triantafyllou and Huan Liu (eds.), proceedings of <cite>The KDD'22 Workshop on Causal Discovery</cite></a>
+	<li>Michael P. Wellman, "Putting the agent in agent-based modeling",
+<a href="https://doi.org/10.1007/s10458-016-9336-6"><cite>Autonomous Agents and Mutli-Agent Systems</cite> <strong>30</strong> (2016): 1175--1189</a>
+	<li>Uri Wilensky and William Rand, <cite><a href="http://mitpress.mit.edu/9780262731898">An Introduction to Agent-Based Modeling:
+Modeling Natural, Social, and Engineered Complex Systems with NetLogo</a></cite>
+	<li>Biao Wu, "Interacting Agent Feedback Finance Model",
+<a href="http://arxiv.org/abs/math.PR/0703827">math.PR/0703827</a>
+	<li>Petri Ylikoski, "Agent-Based Simulation and Sociological Understanding", <a href="http://dx.doi.org/10.1162/POSC_a_00136"><cite>Perspectives on Science</cite> <strong>22</strong> (2014): 318--335</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/agent-based-modeling.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/agent-based-modeling.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

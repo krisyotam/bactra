@@ -1,0 +1,266 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>On the Asymptotics of an Infinite-Dimensional Stochastic Dynamical System</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>On the Asymptotics of an Infinite-Dimensional Stochastic Dynamical System</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
+<br><i><a href="faq.html#5.4">First version</a>: 15 June 2006</i>
+
+<hr>
+
+<P>
+
+
+<P>I am working on an idea where I need to show that, in the long run, a
+certain infinite-dimensional discrete-time stochastic dynamical system has a
+stable limiting distribution, and calculate certain properties of that
+distribution.  This notebook is for storing related references.
+
+<P>I'm a little paranoid about being scooped, so I won't say much more, only
+that there are certain connections with <a href="evol-comp.html">genetic
+algorithms</a>, and that the finite-dimensional analog is related to the
+replicator equation of <a href="evolution.html">evolutionary biology</a>.  In
+that representation, the fitness function would show a particular kind of
+frequency-dependence, with random fluctuations which are <em>not</em>
+necessarily independent over time, though I'd be willing to ignore serial
+dependence if the alternatives were simply intractable. Now, the replicator
+equation can be re-written as a linear system (or so Nihat tells me), which may
+be helpful...
+
+<P><strong>Update</strong>, 4 May 2010: Actually, the project
+was <a href="http://dx.doi.org/10.1214/09-EJS485">this paper</a>, and I ended
+up being able to solve the problem <em>without</em> gong through the more
+direct route I had in mind here.  Which I still think is interesting!
+
+
+<P>See also:
+	<a href="ergodic-theory.html">Ergodic Theory</a>;
+	<a href="filtering.html">Filtering</a> (since related equations occur
+in nonlinear filtering);
+	<a href="stochastic-processes.html">Stochastic Processes</a>
+
+<ul>Definitely useful for this project:
+	<li>Nihat Ay and Ionas Erb, "On the Linearity of Replicator Equations",
+<a href="http://www.santafe.edu/research/publications/wpabstract/200310053">SFI
+Working Paper 2003-10-053</a> [I <em>think</em> this is applicable to my
+problem, but I need to carefully re-read it to make sure.  Of course, I have a
+stochastic fitness function, whereas this is all about deterministic ones, but
+an averaging argument should take care of that.]
+	<li>Michel Bena&iuml;m, "Dynamics of stochastic approximation
+algorithms", <cite>S&eacute;minaire de probabilit&eacute;s (Strasbourg)</cite> 
+<strong>33</strong> (1999): 1--68
+[<a href="http://www.numdam.org/item?id=SPS_1999__33__1_0">Link to full text,
+bibliography, etc.</a>]
+	<li>Nicolas Champagnat, "Large Deviations for Singular and Degenerate Diffusion
+Models in Adaptive Evolution", <a href="http://arxiv.org/abs/0903.2345">arxiv:0903.2345</a>
+	<li>Robin Pemantle, "A Survey of Random Processes with Reinforcement",
+<a href="http://arxiv.org/abs/math/0610076">arxiv:math/0610076</a>
+	</ul>
+
+<ul>To read:
+	<li>Arash A. Amini, XuanLong Nguyen, "Bayesian inference as iterated random functions with applications to sequential inference in graphical models", <a href="http://arxiv.org/abs/1311.0072">arxiv:1311.0072</a>
+	<li>Siva R. Athreya, Richard F. Bass, Maria Gordina, and Edwin
+A. Perkins, "Infinite dimensional stochastic differential equations of
+Ornstein-Uhlenbeck type", <a
+href="http://arxiv.org/abs/math.PR/0503165">math.PR/0503165</a>
+	<li>Yuri Bakhtin and Jonathan C. Mattingly, "Malliavin Calculus for
+Infinite-Dimensional Systems with Additive Noise",
+<a href="http://arxiv.org/abs/math.PR/0610754">math.PR/0610754</a>
+	<li>J. B&eacute;rard and A. Bienven&uuml;e, "Sharp asymptotic results
+for simplified mutation-selection algorithms", <cite>The Annals of Applied
+Probability</cite> <strong>13</strong> (2003): 1534--1568
+	<li>&Agrave;ngel Calsina and S&iacute;lvia Cuadrado, "Small mutation
+rate and evolutionarily stable strategies in infinite-dimensional adaptive
+dynamics",
+<a href="http://dx.doi.org/10.1007/s00285-003-0226-6"><cite>Mathematical
+Biology</cite> <strong>48</strong> (2004): 135--159</a>
+	<li>Alain Cercuiel and Olivier Fran&ccedil;ois, "Sharp Asymptotics for
+Fixation Times in Stochastic Population Genetics Models at Low Mutation
+Probabilities", <cite>Journal of Statistical
+Physics</cite> <strong>110</strong> (2003): 311--332
+	<li>Fabio A. C. C. Chalub and Max O. Souza, "The continuous limit of
+the Moran process and the diffusion of mutant genes in infinite
+populations", <a
+href="http://arxiv.org/abs/math.AP/0602530">math.AP/0602530</a>
+	<li>Igor Chueshov, Jinqiao Duan and Bj&ouml;rn Schmalfuss, "Determining
+functionals for random partial differential equations", <cite>Nonlinear
+Differential Equations and Applications</cite> <strong>10</strong> (2003):
+431--454 = <a href="http://arxiv.org/abs/math.DS/0409481">math.DS/0409481</a>
+	<li>Giuseppe Da Prato and Jerzy Zabczyk [apparently mostly
+continuous time, which is more complicated than I need]
+		<ul>
+		<li><cite>Ergodicity for Infinite Dimensional Systems</cite>
+		<li><cite>Stochastic Equations in Infinite
+Dimensions</cite>
+		</ul>
+	<li>P. Del Moral, "Measure-Valued Processes and Interacting Particle
+Systems. Application to Nonlinear Filtering Problems", <cite>The Annals of
+Applied Probability</cite> <strong>8</strong> (1998): 438--495
+[<a
+href="http://links.jstor.org/sici?sici=1050-5164%28199805%298%3A2%3C438%3AMPAIPS%3E2.0.CO%3B2-4">JSTOR</a>]
+	<li>Pierre Del Moral and Arnaud Doucet, "Interacting Markov chain Monte Carlo methods for solving nonlinear measure-valued equations", <a href="http://projecteuclid.org/euclid.aoap/1268143434"><cite>Annals of Applied Probability</cite> <strong>20</strong> (2010): 593--639</a>
+	<li>Iva Dos&aacute;lkov&aacute; and Pavel Kindlmann, "Evolutionarily
+stable strategies for stochastic processes", <a
+href="http://dx.doi.org/10.1016/j.tpb.2004.01.001"><cite>Theoretical Population
+Biology</cite> <strong>65</strong> (2004): 205--210</a>
+	<li>Jinqiao Duan, Kening Lu and Bjorn Schmalfuss, "Smooth stable and
+unstable manifolds for stochastic partial differential equations", <a
+href="http://arxiv.org/abs/math.DS/0409483">math.DS/0409483</a>
+	<li>Stefano Favaro, Alessandra Guglielmi, and Stephen G. Walker, "A class of measure-valued Markov chains and Bayesian nonparametrics", 
+<a href="http://dx.doi.org/10.3150/11-BEJ356"><cite>Bernoulli</cite> <strong>18</strong>
+(2012): 1002--1030</a>
+	<li>Wendell H. Fleming and Michel Viot, "Some Measure-Valued Markov Processes in Population Genetics Theory", <cite>Indiana University Mathematics Journal</cite> <strong>28</strong> (1979): 817--843 [<a href="http://www.jstor.org/stable/24892583">JSTOR</a>]
+	<li>Tobias Galla
+		<ul>
+		<li>"Dynamics of random replicators with Hebbian
+interactions", <a href="http://dx.doi.org/10.1088/1742-5468/2005/11/P11005"><citE>Journal of Statistical Mechanics: Theory and Experiment</cite> (2005) P11005</a>, <a
+href="http://arxiv.org/abs/cond-mat/0507473">cond-mat/0507473</a>
+		<li>"Random replicators with asymmetric couplings", <a
+href="http://arxiv.org/abs/cond-mat/0508174">cond-mat/0508174</a> ["The
+dynamics of random replicators is studied using generating functional
+techniques... We first discuss in detail how dynamical theories can be
+formulated for general replicator models in terms of an effective
+single-species process, and how persistent order parameters of the ergodic
+stationary states can be extracted from this process. We then detail how
+different types of dynamical phase transitions can be identified and related to
+each other. As an application of the general theory we address replicator
+models with Gaussian couplings of arbitrary symmetry between pairs and triples
+of species, respectively. Numerical simulations verify our theory, and also
+indicate regimes in which only a finite number of species survives, even when
+the thermodynamic limit is considered."]
+		</ul>
+	<li>Mats Gyllenberg and G&eacute;za Mesz&eacute;na, "On the
+impossibility of coexistence of infinitely many strategies", <a
+href="http://dx.doi.org/10.1007/s00285-004-0283-5"><cite>Journal of
+Mathematical Biology</cite> <strong>50</strong> (2005): 133--160</a> [This
+would be <em>very</em> useful to me, if the result generalizes to my setting.]
+	<li>Dirk Helbing and Nicole J. Saam, "Analytical Investigation of
+Innovation Dynamics Considering Stochasticity in the Evaluation of Fitness", <a
+href="http://arxiv.org/abs/cond-mat/051217">cond-mat/051217</a>
+	<li>David Hochberg, M.-P. Zorzano, Federico Moran, "Complex noise in
+diffusion-limited reactions of replicating and competing
+species", <a href="http://arxiv.org/abs/cond-mat/0606378">cond-mat/0606378</a>
+= <a href="http://dx.doi.org/10%2E1103/PhysRevE%2E73%2E066109"><cite>Physical
+Review E</cite> <strong>73</strong> (2006): 066109</a>
+	<li>Lorens A. Imhof, "The long-run behavior of the stochastic
+replicator dynamics", <a
+href="http://dx.doi.org/10%2E1214/105051604000000837"><cite>Annals of Applied
+Probability</cite> <strong>15</strong> (2005): 1019--1045</a> = <a
+href="http://arxiv.org/abs/math.PR/0503529">math.PR/0503529</a>
+	<li>Vassili N. Kolokoltsov, "Nonlinear Markov Semigroups and
+Interacting L&eacute;vy Type
+Processes", <a href="http://dx.doi.org/10.1007/s10955-006-9211-y"><cite>Journal
+of Statistical Physics</cite> <strong>126</strong> (2007): 585-642</a>
+	<li>Kai Liu, "Uniform stability of autonomous linear stochastic
+functional differential equations in infinite dimensions", <a
+href="http://dx.doi.org/10.1016/j.spa.2005.02.006"><cite>Stochastic Processes
+and Their Applications</cite> <strong>115</strong> (2005): 1131--1165</a>
+	<li>A.G. Munoz, J. Ojeda, D. Sierra and T. Soldovieri, "Variational and
+Potential Formulation for Stochastic Partial Differential Equations", <a
+href="http://arxiv.org/abs/nlin.SI/0502010">nlin.SI/0502010</a>
+	<li>Marcello Pelillo, "Replicator Equations, Maximal Cliques, and Graph
+Isomorphism", <citE>Neural Computation</cite> <strong>11</strong> (1999):
+1933--1955
+	<li>A. J. Roberts, "Resolve the multitude of microscale interactions to
+model stochastic partial differential equations", <a
+href="http://arxiv.org/abs/math.DS/0506533">math.DS/0506533</a>
+	<li>Wilhelm Stannat, "On the convergence of genetic algorithms --- a
+variational approach", <a
+href="http://dx.doi.org/10.1007/s00440-003-0330-y"><cite>Probability Theory and
+Related Fields</cite>
+<strong>129</strong> (2004): 113--132</a>
+	<li>Mark Stegeman and Paul Rhode, "Stochastic Darwinian equilibria
+in small and large populations", <cite>Games and Economic Behavior</cite>
+<strong>49</strong> (2004): 171--214
+	<li>Joe Suzuki, "A Markov chain analysis of genetic algorithms: large deviation principle approach", <a href="http://projecteuclid.org/euclid.jap/1294170512"><cite>Journal of Applied
+Probability</cite> <strong>47</strong> (2010): 967--975</a>
+	<li>Anatoly V. Swishchuk and Jianhong Wu, <citE>Evolution of Biological
+Systems in Random Media: Limit Theorems and Stability</cite>
+	<li>Marcel O. Vlad, Stefan E. Szedlacsek, Nader Pourmand, L. Luca
+Cavalli-Sforza, Peter Oefner and John Ross, "Fisher's theorems for
+multivariable, time- and space-dependent systems, with applications in
+population genetics and chemical kinetics", <a
+href="http://dx.doi.org/10.1073/pnas.0504073102"><cite>PNAS</cite> <strong>102</strong>
+(2005): 9848--9853</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/infinite-stochastic-dyn-sys.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/infinite-stochastic-dyn-sys.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>
