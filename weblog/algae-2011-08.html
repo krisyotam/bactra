@@ -1,0 +1,434 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, August 2011</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 31, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/787.html">&laquo; Rainfall and Data Structures</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/788.html">Next Week at the Statistics Seminar &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, August 2011</h3>
+
+<P>
+
+
+<em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: I have no taste.
+
+<dl>
+<dt><a href="http://www.vovk.net/">Vladimir
+Vovk</a>, <a href="http://www.clrc.rhul.ac.uk/people/alex/">Alex Gammerman</a>
+and <a href="http://www.glennshafer.com/">Glenn
+Shafer</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/0387001522"
+name="conformal-prediction">Algorithmic Learning in a Random World</a></cite></dt>
+<dd>This is a badly-written book full of interesting results and ideas.  The
+basic goal is simple: rather than making point forecasts, make predictions in
+the form of confidence sets, in such a way that the stated confidence level
+really does correspond to the actual probability of being right.  An obvious
+approach would be to use Bayesian updating to form posterior-predictive sets,
+but those come with no guarantees of correct coverage, unless the prior is
+right, and
+indeed <a href="http://ba.stat.cmu.edu/journal/2006/vol01/issue03/wasserman.pdf">the
+Bayesian posterior probabilities can be arbitrarily bad</a> (which is one
+reason why <a href="664.html">Bayesians need to test their models</a>).
+Another tack would be to form a frequentist predictive distribution, but, while
+these exist, they're finicky and delicate.</dd>
+<dd>The trick used in this book is wonderfully simple.  Suppose data points are
+exchangeable (i.e., come from a "random world"), and we have a goodness-of-fit
+test which gives us a sensible (uniformly distributed) <i>p</i>-value.  After
+observing a sequence of <i>n</i> data-points, consider all possible values for
+data-point <i>n</i>+1, and calculate their <i>p</i>-values.  The ones which
+cannot be rejected at level <i>a</i> form the prediction set, with confidence
+level 1-<i>a</i>.  All that is really needed for this to work is that we have
+some way of measuring the discrepancy or "conformity" of one data point with
+the others which gives uniformly-distributed ranks under the null hypothesis*.
+(This is why the authors call their scheme "conformal prediction"; it has
+nothing to do with
+<a href="http://en.wikipedia.org/wiki/Conformal_map">conformal mappings</a> in
+geometry, much
+less <a href="http://en.wikipedia.org/wiki/Conformal_field_theory">conformal
+field theory</a>.)  Actually calculating the prediction set in a reasonable way
+depends on the details of the conformity measure; they show that
+nearest-neighbor prediction, ridge regression, and some sorts of support vector
+machines are fairly easily handled.</dd>
+<dd>The basic idea can be elaborated into predicting distributions ("Venn
+predictors"), into conditional confidence levels, into rescuing Bayesian
+prediction intervals, and in some situations into handling dependent data.  For
+the last, they consider a set-up they call "on-line compression modeling",
+which amounts to postulating
+what <a href="algae-2010-09.html#lauritzen">Lauritzen</a> calls
+a <A href="http://www.stats.ox.ac.uk/~steffen/papers/interrelationships.pdf">"totally
+sufficient" statistic</a>, i.e., one which not only is sufficient in the
+ordinary sense, but which can be updated recursively, and screens off past and
+future observations.  (Actually, I think that all they really need is a
+predictive Markovian representation, which can be constructed
+in <a href="http://arxiv.org/abs/cond-mat/9907176">great generality</a>;
+in <a href="http://projecteuclid.org/euclid.aop/1176996302">continuous time and for non-stationary processes</a>, even.)</dd>
+<dd>The book is, as I said, badly written.  Formally, it only requires
+knowledge of stochastic processes to the point of understanding exchangeability
+(and de Finetti's theorem), martingales and Markov processes (and there are
+appendices to refresh the reader on measure-theoretic probability), and of
+statistics as far as regression, goodness-of-fit testing and confidence
+intervals.  In practice, readers will find acquaintance with standard machine
+learning ideas, as found in
+e.g. <a href="http://www-stat.stanford.edu/~tibs/ElemStatLearn/">Hastie,
+Tibshirani and Friedman</a>, essential.  Even with this background, the
+brilliant clarity of the main ideas is obscured by a large mass of unnecessary
+detail, non-standard notation and terminology (e.g., refusing to consider
+sequences of observations in favor of multisets, a.k.a. "bags", indicated by
+extra symbols; or eschewing the idea of sufficiency in the chapters on "on-line
+compression modeling"), and some rather dubious philosophy.  (The distinction
+between "inductive" and "transductive" learning is neither defensible** nor
+even fruitful, and I say this with very deep respect
+for <a href="../reviews/vapnik-nature/">Vladimir Naumovich</A>.)  The obvious
+connections to <a href="http://dx.doi.org/10.1093/biomet/92.3.529">frequentist
+prediction intervals</a>, and
+to <a href="http://www.jstor.org/stable/2345635">Butler's predictive
+likelihood</a>, go unexplored.  This is all unfortunate, but until someone
+writes a cleaner and clearer account of the theory, I have little choice but to
+recommend this to anyone with a serious interest in machine learning or
+statistical prediction.</dd>
+<dd><span class="blognotes">*: I am indebted to <a href="http://www.stat.cmu.edu/~larry/">Larry
+Wasserman</a> for pointing out the importance of uniform ranking, and for
+discussing his work on extending these results, which he really ought to
+publish.</span></dd>
+<dd><span class="blognotes">**: Supposedly, "transduction" is reasoning
+directly from the properties of individual observed cases to those of
+individual unobserved cases, without first inducing a general rule, and then
+deducing specific instances from it.  Clearly, any inductive procedure can be
+turned into a transductive one simply by composition of functions.  Conversely,
+any transductive procedure can be turned into an inductive one, by considering
+hypothetical new unobserved cases so as to map out the general rule.  This is
+thus a distinction without a difference in terms of capacities.  <em>At
+most</em> there might be a difference in terms of algorithmic representations
+(and computational complexity), but that's not relevant to the probabilistic or
+statistical theory undertaken here.</span></dd>
+<dd><em>Update</em>, 1 September: Shiva Kaul writes me to remonstrate with me
+about transduction. I quote his letter (with permission):
+<blockquote>
+I think transduction (in the modern sense of the word, perhaps not
+what Vovk et al discuss) is statistically distinct from induction. I'm
+not aware of any transductive sample complexity upper bounds that beat
+corresponding lower bounds for inductive sample complexity. However,
+transductive upper bounds often beat inductive ones, e.g., <a href="http://www.cs.huji.ac.il/~shais/papers/ShamirShalevCOLT11.pdf">"Collaborative Filtering with the Trace Norm: Learning, Bounding, and Transducing"</a>.
+<br>The reduction you posted doesn't work for matrix completion. By considering
+a hypothetical new missing entry, one eliminates a present entry, which could
+change the predicted values for the other missing entries.</blockquote>  My
+superficial impression from the paper Shiva points me to is that it deals with
+a finite set of objects (entries in a matrix), and the difference between the
+"inductive" and "transductive" set-ups comes from the former sampling entries
+with replacement, which is kind of silly in this context, while the latter does
+not.  But clearly I need to read and think more deeply before being entitled to
+an opinion.  (This concludes this edition of Shalizi Smackdown Watch.)</dd>
+
+<dt>Tony Judt, <cite><a href="http://www.powells.com/partner/27627/biblio/9780143037750" name="postwar">Postwar: A History of Europe Since 1945</a></cite></dt>
+<dd>A massive, but utterly satisfying, total history of the European
+subcontinent since the close of the Second World War &mdash; which, of
+necessity, involves going back before the war for many things.  Judt makes no secret of the fact that his sympathies lie with
+anti-Communist liberal social democracy.  (He strives very hard to be fair,
+&mdash; his portrait of Thatcher, for instance, shows real respect, though no
+admiration &mdash; but I am clearly not best-placed to say if he succeeded.)
+Accordingly, to his mind the great and incredible accomplishment of western
+Europe is not just its recovery, but the construction, in the democratic
+welfare states, of one of the most free and most just forms of life humanity
+has yet known, intertwined with a new and uniquely peaceful form of
+international relations through the European Union.  (He is very sound on the
+role the United States played in encouraging these developments, which we
+should be proud of.)  That all these institutions were created with mixed
+motives, and are more or less flawed and corrupt, goes with their being human
+creations, and does not reduce their accomplishments.  This story is
+contrasted, intelligently, with that of eastern Europe under Communist rule,
+ending with its startlingly peaceful dissolution, with due attention paid to
+Gorbachev's remarkable, if entirely un-intentional, achievements.  (The one
+place where I find myself seriously questioning Judt's interpretations is his
+insistence that the Soviet economy could not be reformed without undermining
+Communist rule.  Here he draws on local economists
+like <a href="http://www.economics.harvard.edu/faculty/kornai">J&aacute;nos
+Kornai</a>, and the argument even makes some sense, but how does it explain
+China and Vietnam?)</dd>
+<dd>Judt does an outstanding and remarkable job of giving even coverage across
+space, across time, and across domestic and international politics, the
+economy, social life, popular and high culture, intellectual affairs, and
+connections and contrasts among all of these.  (The only major area of endeavor
+he slights is the history of science and technology, for understandable
+reasons.)  He moves seamlessly <em>and illuminatingly</em> from the economics
+of post-war reconstruction to criticism of films of the 1940s, and then to a
+[very characteristic] consideration of the content of collective memories of
+the war.  Remarkably, he accomplishes all of this while not presuming that his
+readers know the story already.  I recommend it most highly.</dd>
+<dd>&mdash; Some of the passages here are recycled from essays collected
+in <cite><a href="algae-2011-04.html#reappraisals">Reappraisals</a></cite> (or
+perhaps vice versa, considering how long he was working on this book).</dd>
+
+<dt><a href="http://www.antipope.org/charlie/">Charlie Stross</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/9780441018673" name="stross">The Fuller Memorandum</a></cite></dt>
+<dd>Mind-candy.  <a href="algae-2008-04.html#stross">Continuing</a> Lovecraftian
+spy-fiction, with office comedy.  These have never been quite as light-hearted
+as they first seem, but this one has some genuinely creepy and disturbing
+scenes and images.  Enjoyable independently of previous books in the series,
+for certain values of "enjoyment".</dd>
+<dd>(But it seems to me that Bob is unduly shaken in his atheism.  [Since this
+all comes up in the first few pages, I don't count it as spoilers.]  Yes, his
+universe has immensely powerful and ancient alien intelligences, some of whom
+take an interest in humanity.  But that no more makes it a genuinely theistic
+universe than that of a <em>Helicobacter</em> living in a human gut.  Ancient,
+powerful entities operating under weird-seeming rules of physics are not
+eternal, omnipotent supernatural beings.  This is another expression of
+MacLeod's <a href="http://kenmacleod.blogspot.com/2010/04/apophatic-atheology-april-apologetic.html">apophatic atheology</a>.)</dd>
+
+<dt><a href="http://www.margaretmaron.com/" name="maron">Margaret Maron</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/9780446609395">Storm Track</a></cite>; <cite><a href="http://www.powells.com/partner/27627/biblio/9780446612975">Slow Dollar</a></cite>; <cite><a href="http://www.powells.com/partner/27627/biblio/9780446615907">High Country Fall</a></cite>;
+<cite><a href="http://www.powells.com/partner/27627/biblio/9780446617659">Rituals of the Season</a></cite>; <cite><a href="http://www.powells.com/partner/27627/biblio/9780446617598">Winter's Child</a></cite>; <cite><a href="http://www.powells.com/partner/27627/biblio/9780446582438">Hard Row</a></cite>; <cite><a href="http://www.powells.com/partner/27627/biblio/9780446196109">Death's Half Acre</a></cite></dt>
+<dd>Why yes, I did basically spend a week in bed trying to distract myself from
+dental pain, how could you tell?  These books go down like small, pleasant bits
+of candy, but like a lot of mystery stories they are also social fiction, the
+on-going theme here being the transformation of rural society in the
+South.</dd>
+
+<dt><a href="http://www.idih.org/wiki/Benjamin_Isadore_Schwartz">Benjamin
+I. Schwartz</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/9780674961913" name="schwartz">The World of Thought in Ancient China</a></cite></dt>
+<dd>Fairly standard exposition of Chinese philosophy and some of its background
+through, roughly, the beginning of
+the <a href="http://en.wikipedia.org/wiki/Qin_Dynasty">Qin dynasty</a> and
+the <a href="http://en.wikipedia.org/wiki/Qin_Shi_Huangdi">First Emperor</a>,
+i.e., mostly
+the <a href="http://en.wikipedia.org/wiki/Hundred_Schools_of_Thought">Hundred
+Schools</a> of
+the <a href="http://en.wikipedia.org/wiki/Warring_states_period">Warring States
+period</a>.  I did not actually find it any more enlightening than, say, Fung
+Yu-lan's <a href="http://www.powells.com/partner/27627/biblio/9780684836348">old
+book</a>, let alone something like
+Graham's <cite><a href="http://www.powells.com/partner/27627/biblio/9780812690880">Disputers
+of the Tao</a></citE>.  The main distinguishing features of Schwartz's book
+seem to be as follows. (1) Presuming the reader is already familiar with the
+broad outlines of the history, both political and intellectual.  (2) Spending a
+lot of time disputing modern writers without bothering to fully expound their
+views (e.g., the argument
+with <a href="http://www.waveland.com/Titles/Fingarette.htm">Fingarette</a> in
+the chapter on Confucius, or with <a href="http://cambridge.org/9780521058001">Needham</a> in the chapter on cosmology*, both of
+which would have been impenetrable had I not read the other authors first), or
+even contrasting with more-or-less fashionable thinkers of the early 1980s
+(<a href="http://en.wikipedia.org/wiki/Clifford_Geertz">Geertz?!</a>).  The
+occasional stabs at, say, contrasting Confucius's ideas about ethics in public
+and private life with those of Plato and Aristotle are not sustained enough to
+really count as comparative history.  Finally, (3) many very vague causal
+speculations, e.g., that the prevalence of ancestor worship made Chinese
+civilization more receptive to "universal monarchy" than other parts of the
+world.  (I don't suppose that's impossible, but how on Earth could we tell?)
+In the end, I got a bit bored, and wouldn't really recommend this for
+non-specialists; try <cite>Disputers</cite> instead, or even Waley's vintage
+but
+engaging <cite><a href="http://www.powells.com/partner/27627/biblio/9780804711692">Three
+Ways of Thought in Ancient China</a></cite>.  I am not, of course, qualified to
+say if it has any value for specialists in Chinese intellectual history.</dd>
+<dd><em>Update</em>: I am told, by someone who took Schwartz's classes at
+Harvard, that he was an inspiring teacher; I can well believe it.  It's
+striking, and from my point of view a bit sad, how often great teaching fails
+to translate to the printed page, or for that matter vice versa.</dd>
+<dd>*: <span class="blognotes">To be clear, I think that Schwartz
+is <em>right</em> in his criticisms of Fingarette and Needham.  The former's
+book on Confucius is a mere period piece from a now-abandoned phase of
+analytical philosophy; the latter engaged in a lot of speculation, wishful
+thinking, and sheer projection when writing about the "five elements" school.
+(This does not invalidate the scholarly value of <cite>Science and Civilisation
+in China.</cite>) But these hardly seems like one of the most important things
+to say about either school.</span>
+
+<dt><a href="http://www.meganlindholm.com/">Megan Lindholm</a>, <cite><a href="http://www.meganlindholm.com/novels/luck-of-the-wheels/" name="wheels">Luck of the Wheels</a></cite></dt>
+<dd>Mind-candy fantasy novel; the fourth book in a series I haven't read, which
+I picked up because
+Lindholm's <cite><a href="http://meganlindholm.com/novels/wizard-of-the-pigeons/">The
+Wizard of the Pigeons</a></cite> is a neglected classic of urban fantasy (from
+before that sub-genre got locked into its current formula), and I was curious
+about her other books.  The first two-thirds or so of <cite>Luck of the
+Wheels</cite> is an amusing picaresque with some truly dreadful adolescents,
+followed by a blood-soaked revenge drama, finishing with what under the
+circumstances has to count as a happy ending, though from the viewpoint of the
+start of the novel it's an utter disaster.  I am especially intrigued by the
+fact that every step in this transformation follows plausibly from the previous
+one.  I will keep an eye peeled for the other books in this series.</dd>
+<dd>&mdash; Incidentally, until looking up her website just now, I had no idea
+that Lindholm also writes lap-breaker fantasy epics
+as <a href="http://www.meganlindholm.com/faq/">"Robin Hobb"</a>; that answers
+my question about whatever happened to her...</dd>
+
+<dt><a href="http://dendarii.org/">Lois McMaster Bujold</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/9780671653989" name="falling-free">Falling Free</a></cite></dt>
+<dd>Early and comparatively unpolished Bujold, which I had somehow never read
+before.  It's not as masterful as her later works &mdash; in particular, the
+characters are not as richly developed. But even early, lesser Bujold is deeply
+entertaining.  (The cover art of my old paperback copy is, as usual with this
+publisher, needlessly horrid; I am tempted to buy
+the <a href="http://www.nesfa.org/press/Books/Bujold-5.html">NESFA Press
+edition</a> simply to replace it with
+<A href="http://www.nesfa.org/press/Books/images/Bujold-5-600.jpg">something
+bearable</a>.)</dd>
+
+<dt><a href="http://www.mythicisland.com/the_dread_hammer.php">Trey Shiels</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/978-1-937197-00-1" name="shiels">The Dread Hammer</a></cite></dt>
+<dd>Mind-candy; fantasy full of the sort of no-good-can-come-of-this behavior
+you find in so many fairy tales, and for that matter epics.  I will be reading
+the sequel.  &mdash; "Shiels" is the open pen-name of Linda Nagata, who wrote
+some excellent hard science fiction novels in the 1990s and early 2000s, and
+then, well, <a href="http://hahvi.net/?p=865">went away for a while</a>.  This
+is not very much like her earlier books in theme or even style, but still
+good.</dd>
+
+<dt><a href="http://www.psychology.illinois.edu/people/plaughli">Patrick R. Laughlin</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/978-0-691-14791-8" name="laughlin">Group Problem Solving</a></cite></dt>
+<dd>A summary of research by experimental social psychologists on problem
+solving by groups of American college students, with special reference (not
+unreasonably!) to the contributions of one P. R. Laughlin and collaborators.
+These experiments are done
+on <a href="http://www2.psych.ubc.ca/~henrich/pdfs/Weird_People_BBS_final02.pdf">WEIRD</a>
+subjects, and the problems are deliberately artificial, so there are the usual
+worries about generalizing to other contexts.  (Is problem solving by, say,
+engineering designers really very much
+like <a href="http://en.wikipedia.org/wiki/Verbal_arithmetic">cryptarithmetic</a>?)
+But the experiments do nonetheless show some extremely interesting phenomena,
+and a general pattern of minimally-organized groups doing as well or better
+than the best individuals, under fairly careful controls.  This book should
+really be taken more as an extended (158 pp.) review paper than a comprehensive
+treatise, and you have to brace yourself for a psychologist's idea of prose
+(and indeed a psychologist's idea of what constitutes a "theoretical model";
+the online <a href="http://press.princeton.edu/chapters/s9339.pdf">first
+chapter</a> is representative in both respects), but it's a fast read, and full
+of useful information for anyone concerned
+with <a href="../notebooks/collective-cognition.html">collective cognition</a>.
+(The price for the hard-back edition is, however, outrageous.)</dd>
+
+<dt><a href="http://research.yahoo.com/Duncan_Watts">Duncan J. Watts</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/978-0-385-53168-9" name="obvious">Everything Is Obvious, Once You Know the Answer</a></cite></dt>
+<dd>I'll actually try to give this a full write-up later, but in the meanwhile
+I will say: (1) this is great and recommended unreservedly; if you like this
+weblog at all you should definitely read it;
+(2) <a href="http://whimsley.typepad.com/whimsley/">Tom
+Slee</a>'s <a href="http://whimsley.typepad.com/whimsley/2011/07/an-uncertain-world-iii-everything-is-obvious-by-duncan-j-watts.html">review</a>
+is very good; and (3) Duncan's been a friend
+since <a href="http://www.santafe.edu/">Santa Fe</a> days, so feel free to
+discount my praise, but if I thought this was bad I'd just stay decently quiet
+about it.</dd>
+
+<dt><a href="http://www.temeraire.org/">Naomi Novik</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/9780345496874" name="novik">Empire of Ivory</a></cite></dt>
+<dd>Mind-candy; enjoyable continuation of
+the <a href="algae-2006-07.html#novik">series</a> about dragons in the
+Napoleonic wars, in which Our Heroes venture to Africa, and the forces of
+European imperialism and the slave trade are righteously repelled.  Of course,
+given the situation Novik has set up in her version of Africa, there is no way
+in Hell the trans-Atlantic slave trade could have begun in the first place; and
+no slave trade means astoundingly different European colonies in the Americas,
+if any at all, hence no French Revolution and no Napoleon.  In short, the usual
+problem with alternate histories.  (On examination, as so
+often, <a href="http://blogs.swarthmore.edu/burke/2007/11/03/in-which-i-pick-some-nits/">Timothy
+Burke said it first, and better</a>.)  But I will still get the sequel, because
+I want to know how she'll get her heroes out of the soup she lands them in at
+the end.  &mdash; It's been long enough since I read the earlier installments
+that I found the catch-up parts welcome, and you could probably read this
+without the previous books, but I'd recommend starting the series at
+the <a href="algae-2006-04.html#novik">beginning</a>.</dd>
+
+<dt><a href="http://www.karinslaughter.com/">Karin Slaughter</a>, <cite><a href="http://www.powells.com/partner/27627/biblio/9780345528209" name="fallen">Fallen</a></cite></dt>
+<dd>Absorbing, gruesome and wrenching as usual.  I am not <em>quite</em> sure
+that it matches the past laid out in earlier books in the series, but this
+merely makes me want to go back and re-read them.  (The coincidence of this
+book's title with <a href="algae-2011-07.html#george">one of Kathleen
+George's</a> is I think due to the English language's sheer poverty of short,
+vaguely ominous phrases.  But by this point, Slaughter could call a
+book <cite>Kittens and Flowers</cite> and it would fill me with apprehension.)
+&mdash; <a href="algae-2010-09.html#slaughter">Previously</a>.</dd>
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_detection.html">Pleasures of Detection, Portraits of Crime</a>;
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>;
+<a href="cat_writing_for_antiquity.html">Writing for Antiquity</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_cthulhiana.html">Cthulhiana</a>;
+<a href="cat_the_collective_use_and_evolution_of_concepts.html">The Collective Use and Evolution of Concepts</a>;
+<a href="cat_cognition.html">Minds, Brains, and Neurons</a>;
+<a href="cat_complexity.html">Complexity</a>;
+<a href="cat_social_science.html">Commit a Social Science</a>;
+<a href="cat_incestuous_amplification.html">Kith and Kin</a>;
+<a href="cat_philosophy.html">Philosophy</a>;
+<a href="cat_networks.html">Networks</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 31, 2011 23:59 | <a href="http://bactra.org/weblog/algae-2011-08.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

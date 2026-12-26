@@ -1,0 +1,293 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Critical Sensation</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 24, 2006</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/429.html">&laquo; A Confession of Defeat</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/431.html">Chronicle on Cole &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Critical Sensation</h3>
+
+<P>
+
+
+<blockquote><font size="-1"><em><a href="http://www.viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 1500 words
+on psychophysics and the statistical mechanics of disordered excitable media.
+Also, it
+was <a
+href="http://crookedtimber.org/2006/07/24/critical-sensation/">cross-posted</a>
+to <a href="http://crookedtimber.org/">Crooked Timber</a>, where I
+am <a
+href="http://crookedtimber.org/2006/07/24/guestblogger-cosma-shalizi/">guest-blogging</a>
+this week, so you've seen it already.</font></blockquote>
+
+<P>First off, I should thank Henry and the rest of the Timberites for the kind
+invitation to guest-post, and that very warm introduction.  In exchange, I'm
+going to blog more or less as I usually would, only here.  This means some big
+bricks of posts about "complex systems", so called, which is or was my
+scientific field, more or less; and also any miscellaneous outrages which
+catch my eye this week.  Mounting my usual hobby-horses on this stage is a poor
+exchange for their generosity, but mounting hobby-horses is why I started
+blogging in the first place, and anyway I'm big
+on <a
+href="http://www.mindhacks.com/blog/2006/07/the_mask_of_sanity.html">conscienceless</a> <a
+href="http://www.bbsonline.org/documents/a/00/00/05/20/">exploitation</a> of
+cooperators.
+
+<P>Today I want to talk (below the line) about some recent work in the
+statistical mechanics of disordered systems, which might help explain how our
+sense organs work, and actually involves some good uses of the self-organized
+criticality and power laws; tomorrow or the day after I'll get to the
+smoldering question of "Why Oh Why Can't We Have Better Econophysics?"
+
+
+
+<hr>
+
+<P>Folklore says that the dark-adapted human eye can detect a single photon;
+this isn't quite true, but we can consciously detect a few tens of photons, and
+some species are that sensitive.  Of course, we can see not only in the dark
+but also during broad daylight, but then the number of photons falling on every
+part of the retina is huge; the eye isn't overwhelmed and saturated, though now
+one or ten photons more or less makes no discernible difference.  In the
+jargon, the eye, and the other sensory organs, have both a large "dynamic
+range" (we can see in the dark and in the daylight), and "nonlinear response"
+(changes which are noticeable in the dark aren't against a high-intensity
+background).  Some version of these facts, including the basic (power-law) form
+of the relationship between physical stimulus intensity and perceived sensory
+magnitude, have been known since the nineteenth century.  This makes it all the
+more puzzling that sensory neurons show a linear response over a narrow dynamic
+range, beyond which they saturate.
+
+<P>You could evade this difficulty by having lots of neurons with different
+operating ranges, so that raising stimulus intensity saturated some but
+activated others.  The problem is that there don't seem be that wide a spectrum
+of operating ranges for individual neurons.  In a recent
+paper, <a
+href="http://www.ffclrp.usp.br/docentes/fisicaematematica/osamekinouchifilho.html">Osame
+Kinouchi</a> and <a hrref="http://www.df.ufpe.br/~mcopelli/">Mauro Copelli</a>
+(who blog together
+at <a href="http://comciencias.blogspot.com/">Semci&ecirc;ncia</a>) offer
+another way, which has to do with the way sensory neurons interact with each
+other in a network.
+
+<dl>
+<dt>Osame Kinouchi and Mauro Copelli, "Optimal dynamical range of excitable
+networks at
+criticality", <a href="http://dx.doi.org/10.1038/nphys289"><cite>Nature
+Physics</cite> <strong>2</strong> (2006): 348--351</a>; free preprint version
+at
+<a href="http://arxiv.org/abs/q-bio.NC/0601037">q-bio.NC/0601037</a> <a href="#publishing-note">*</a>
+<dd><em>Abstract</em>: A recurrent idea in the study of complex systems is that
+optimal information processing is to be found near phase transitions.  However,
+this heuristic hypothesis has few (if any) concrete realizations where a
+standard and biologically relevant quantity is optimized at criticality.  Here
+we give a clear example of such a phenomenon: a network of excitable elements
+has its sensitivity and dynamic range maximized at the critical point of a
+non-equilibrium phase transition.  Our results are compatible with the
+essential role of gap junctions in olfactory glomeruli and retinal ganglionar
+cell output.  Synchronization and global oscillations also emerge from the
+network dynamics.  We propose that the main functional role of electrical
+coupling is to provide an enhancement of dynamic range, therefore allowing the
+coding of information spanning several orders of magnitude.  The mechanism
+could provide a microscopic neural basis for psychophysical laws.</dd>
+</dl>
+
+<P>Neurons, like muscle cells, are "excitable", in that the right stimulus will
+get them to suddenly expend a lot of energy in a characteristic way &mdash;
+muscle cells twitch, and neurons produce an electrical current called an action
+potential or spike.  Kinouchi and Copelli use
+a <a href="http://psoup.math.wisc.edu/java/jgh.html">standard sort of model of
+an excitable medium of such cells</a>, which distinguish between the excited
+state, a sequence of "refractory" states where the neuron can't spike again
+after it's been excited, and a resting or quiescent state when the right input
+could get it to fire.  (These models have a long history in
+neurodynamics, <a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0691024022">the
+study of heart
+failure</a>, <a
+href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=PubMed&list_uids=15662425&dopt=Citation">cellular
+slime molds</a>, etc.)  Normally, in these models the cells are arrayed in some
+regular grid, and the probability that a resting cell becomes excited goes up
+as it has more excited neighbors.  This is still true in Kinouchi and Copelli's
+model, only the arrangement of cells is now a simple random graph.  Resting
+cells also get excited at a steady random rate, representing the physical
+stimulus.
+
+<P>Kinouchi and Copelli argue that the key quantity in their model is how many
+cells are stimulated into firing, on average, by a single excited cell.  If
+this "branching ratio" is less than one, an external stimulus will tend to
+produce a small, short-lived burst of excitation, and there will be no
+spontaneous activity; the system is sub-critical.  If the branching ratio is
+greater than one, outside stimuli produce very large, saturating waves of
+excitation, and there's a lot of self-sustained activity, making it hard to use
+a super-critical network as a detector.  At the critical point, however, where
+each excited cell produces, on average, exactly one more excited cell, waves of
+excitation eventually die out, but they tend to be very long-lived, and in fact
+their distribution follows a power law.
+
+<P>(People who teach courses on random processes are very fond
+of <a href="http://en.wikipedia.org/wiki/Branching_process">branching
+processes</a>, because the basic model can be solved exactly with
+hundred-year-old math, but there are endless ramifications, and some of the
+applications are
+very <a href="http://bactra.org/reviews/los-alamos-primer/">technically
+sweet</a>.  Like most mathematical scientists, Kinouchi has certain tools he
+tends to return to, and critical branching processes
+are <a href="http://bactra.org/weblog/000112.html">one of them</a>.)
+
+<P>As Kinouchi and Copelli say in their abstract, the idea that the critical
+point, where things are just about to go unstable, is a useful place for
+processing or transmitting information is a persistent theme of complex
+systems.  (You could, arguably, even trace a version of the idea back to
+William James's <cite><a
+href="http://psychclassics.yorku.ca/James/Principles/prin5.htm">Principles of
+Psychology</a></cite>.)  It has also, before this, been one of the weakest of our
+ideas.  The original work from the 1980s on "evolving to the edge of chaos" has
+proved <a href="http://web.cecs.pdx.edu/~mm/dyn-comp-edge.pdf">impossible to
+replicate</a>, I would even say experimentally refuted.  (Why the phrase and
+idea continue to propagate is another question for another
+time.)  <a href="http://www.santafe.edu/sfi/People/kauffman/">Stu
+Kauffman</a>'s <a
+href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0195079515">studies
+of models of gene regulatory networks</a> certainly suggests that information
+moved through these most easily near their critical point, but I don't think
+anyone has done a careful information-theoretic analysis of that.  In any
+case, <em><a
+href="http://www.giantmicrobes.com/alimentaries/ecoli.html">E. coli</a></em>
+doesn't care about the bandwidth of its regulatory network: it cares
+about <a href="http://en.wikipedia.org/wiki/Lac_operon">reliably making lactase
+when it only has lactose to eat</a>, i.e., specific adaptive functions.  Prior
+to this, I can only think of one situation where the idea has been made precise
+and has strong evidence to back it up
+(namely, <a
+href="http://www.santafe.edu/projects/CompMech/papers/CompOnsetTitlePage.html">this
+paper</a>), but that's a purely mathematical exercise of no biological
+relevance.
+
+<P>What Kinouchi and Copelli have done is very different: they've actually
+identified something biologically important which is maximized at the critical
+branching ratio, namely the dynamic range.  The network as a whole responds to
+the stimulus, and its dynamic range can be many orders of magnitude wider than
+that of its component cells.  It is this enhancement which is maximized at the
+critical branching ratio, and falls off sharply for networks which are even a
+little sub- or super- critical.  As a bonus, the shape of the response function
+is of the correct power-law form, though, in their model, the exact exponent
+isn't right.  Modifying the network structure, or some model details, changes
+the exponent, but the dynamic range is still sharply peaked at the critical
+branching ratio.
+
+<P>There are a lot of other nice things about this paper, which I won't get in
+to least I repeat it all, but I will point out one thing: while their central
+qualitative results are pretty robust to small tweaks, there are some details
+of their model which make it a fair caricature of <em>some</em> excitable
+media, but not all.  These are quite deliberately matched to properties of the
+olfactory system and the retina, but wouldn't work in, say, the cortex, where
+the dynamics of excitation are different.  So this isn't an "over-universal"
+model, but one of particular phenomena produced by particular mechanisms.  In
+fact, looking at olfaction, they are able to make a prediction about the
+effects of knocking out specific genes which are involved in the fast,
+symmetrical electric couplings they assume.  Nobody seems to have done those
+experiments yet, but, at least to this non-biologist, it seems feasible, and,
+now, very interesting.
+
+<P><a name="publishing-note">*</a>: Here's an anecdote illustrating how broken
+academic publishing is.  Kinouchi and Copelli work at the University of
+Sa&otilde; Paulo, which doesn't, for reasons of economy, subscribe
+to <citE>Nature Physics</cite>.  To get an electronic copy of their own
+published paper, they were forced to write correspondents at other
+universities.  I couldn't help them, because <a href="http://www.cmu.edu/">my
+school</a> doesn't feel like it can afford to subscribe to <cite>Nature
+Physics</cite> either.
+
+<P><font size="-1">
+<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>
+<a href="http://bactra.org/weblog/cat_cognition.html">Minds, Brains, and Neurons</a>;
+</font>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 24, 2006 16:20 | <a href="http://bactra.org/weblog/430.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

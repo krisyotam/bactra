@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The True Price of Models Pulling Themselves Up by Their Bootstraps</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="http://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 04, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/642.html">&laquo; Rhetorical Autognosis</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/644.html">How the Social Scientists Got Their *s &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The True Price of Models Pulling Themselves Up by Their Bootstraps</h3>
+
+<P>
+
+
+<P>For a <a href="652.html">project I just finished</a>, I produced this
+figure:
+
+<center>
+<a href="http://bactra.org/sloth/spline-bootstrap.jpg"><img src="http://bactra.org/sloth/spline-bootstrap.jpg" width=300></a>
+</center>
+
+I don't want to give away too much about the project (<strong>update</strong>, 19 April: it's now <a href="652.html">public</a>), but
+the black curve is
+a <a href="http://www.stat.cmu.edu/~larry/=stat707/notes5.pdf">smoothing
+spline</a> which is trying to predict the random
+variable <i>R</i><sub><i>t</i>+1</sub> from <i>R</i><sub><i>t</i></sub>; the
+thin blue lines are 800 additional splines, fit to
+800 <a href="http://en.wikipedia.org/wiki/Bootstrapping_(statistics)">bootstrap</a>
+resamplings of the original data; and the thicker blue lines are the resulting
+95% confidence bands for the regression curve [1].  (The tick marks on the
+horizontal axis show the actual data values.)  Making this took about ten
+minutes on my laptop, using
+the <a href="http://cran.r-project.org/web/packages/boot/index.html">boot</a>
+and <a href="http://cran.r-project.org/web/packages/mgcv/index.html">mgcv</a>
+packages in <a href="http://www.r-project.org/">R</a>.
+
+<P>The project gave me an excuse to finally
+read <a href="http://www-stat.stanford.edu/~ckirby/brad/">Efron</a>'s
+original <a href="http://projecteuclid.org/euclid.aos/1176344552">paper on the
+bootstrap</a>, where my eye was caught by "Remark A" on p. 19 (my linkage):
+<blockquote>
+Method 2, the straightforward calculation of the bootstrap
+distribution by repeated Monte Carlo sampling, is remarkably easy to
+implement on the computer.  Given the original algorithm for computing
+<i>R</i>, only minor modifications are necessary to produce bootstrap
+replications <i>R</i><sup>*1</sup>, <i>R</i><sup>*2</sup>,
+..., <i>R</i><sup>*<i>N</i></sup>.  The amount of computer time required is
+just about <i>N</i> times that for the original computations.  For the
+discriminant analysis problem reported in Table 2, each trial of <i>N</i> = 100
+replications, [sample size] <i>m</i> = <i>n</i> = 20, took about 0.15 seconds
+and cost about 40 cents on Stanford's <a href="http://www-03.ibm.com/ibm/history/exhibits/mainframe/mainframe_2423PH3168.html">370/168</a> computer.  For a single real data
+set with <i>m</i> = <i>n</i> = 20, we might have taken <i>N</i>=1000, at a cost
+of \$4.00.
+</blockquote>
+
+<P>My bootstrapping used <i>N</i> = 800, <i>n</i> = 2527.
+Ignoring the differences between fitting Efron's linear classifier and my
+smoothing spline, creating my figure would have cost \$404.32 in 1977, or
+\$1436.90 in today's dollars (using
+the <a href="http://www.census.gov/compendia/statab/2010/tables/10s0708.pdf">consumer
+price index</a>).  But I just paid about \$2400 for my laptop, which will have a
+useful life of (conservatively) three years, a ten-minute pro rata share of
+which comes to 1.5 cents.
+
+<P>The <a href="http://www.econlib.org/library/Essays/hykKnw1.html">inexorable
+economic logic of the price mechanism</a> forces me to conclude that
+bootstrapping is about 100,000 times less valuable for me now than it was for
+Efron in 1977.
+
+<P><em>Update</em>: Thanks to D.R. for catching a typo.
+
+<P><span class="blognote">[1]: Yes, yes, unless the real regression function is
+a smooth piecewise cubic there's some approximation bias from using splines, so
+this is really a confidence band for the optimal spline approximation to the
+true regression curve.  I hope you are as scrupulous when people talk about
+confidence bands for "the" slope of their linear regression models.  (Added 7
+March to placate quibblers.)</span>
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 04, 2010 13:35 | <a href="http://bactra.org/weblog/643.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>
