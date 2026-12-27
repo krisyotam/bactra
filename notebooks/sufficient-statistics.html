@@ -48,7 +48,7 @@ window.MathJax = {
 };
 </script>
 
-
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
 
 
 
@@ -59,65 +59,124 @@ window.MathJax = {
 <div class="left">
 <h2>Sufficient Statistics</h2>
 
-<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
-<br><i><a href="faq.html#5.4">First version</a>: </i>
+<i><a href="faq.html#5.4">Last update</a>: 13 Apr 2026 12:57</i>
+<br><i><a href="faq.html#5.4">First version</a>: 17 November 2005; expanded with actual math 8 April 2026</i>
 
 <hr>
 
 <P>
 
 
+\[
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\newcommand{\Indicator}[1]{\mathbb{1}\left( #1 \right)}
+\]
+
 <P>In statistical theory, a "statistic" is a well-behaved (i.e., "measurable")
 function of the data, which is what's actually used in calculations or
 inferences, rather than the full data set.  E.g., the sample mean, the sample
-median, the sample variance, etc.  A statistic is <em>sufficient</em> if it is
-just as informative as the full data.  The concept was introduced by
-R. A. Fisher in the 1920s, and refined by Jerzy Neyman in the 1930s.
-Parametric sufficiency means that the statistic contains just as much
+median, the sample variance, etc.  A statistic is <strong>sufficient</strong> if
+it is just as informative as the full data.  The concept was introduced by
+R. A. Fisher in the 1920s, and refined by Jerzy Neyman in the 1930s.  Writing $
+X $ for the data, $ T = \tau(X) $ for the statistic, and $ \theta $ for the
+parameter, Neyman's factorization criterion is that $ T $ is sufficient when
+
+\[
+\Prob{X=x;\theta} = g( \tau(x); \theta) h(x)
+\]
+
+That is, the only way in which the data "couples" to the parameter is via
+the statistic.  If we fix $ x $ and let $ \theta $ vary, we get the likelihood function $ L(\theta) \equiv \Prob{X=x; \theta} $.  (Capital $ L $ because this is a random function, due to the notationally-suppressed dependence on $ X $.)  What the Neyman formulation
+of sufficiency says is that two data values $ x_1 $ and $ x_2$ where $ \tau(x_1) = \tau(x_2) $ will lead to likelihood function $ L_1 $ and $ L_2 $  which are proportional to each other, $ \frac{L_2(\theta)}{L_1(\theta)} = \frac{h(x_2)}{h(x_1)} $.
+
+<P>Parametric sufficiency means that the statistic contains just as much
 information about (some) parameter of the model as the full data.  More
 precisely: the actual data has a certain probability distribution conditional
-on the data, which in general will also involve the parameter.  The statistic
+on the statistic, which in general will also involve the parameter.  The statistic
 is sufficient if this conditional distribution is the <em>same</em> for all
-parameter values.  (That's actually clearer in algebra but I don't feel up to
-writing it in HTML now.)  Once we've controlled for the sufficient statistic,
-nothing else --- not even the original data --- can tell us anything more about
-the parameter.  Predictive sufficiency is similar: given the predictively
+parameter values:
+
+\[
+\Prob{X=x|T=t; \theta_1} = \Prob{X=x|T=t; \theta_2}
+\]
+
+To see this, go back to the factorization criterion, and the definition of
+conditional probability:
+
+\[
+\begin{eqnarray}
+\Prob{X=x|T=t; \theta} & = & \frac{\Prob{X=x, T=t; \theta}}{\Prob{T=t; \theta}}\\
+& = & \frac{\Prob{X=x; \theta}\Indicator{t = \tau(x)}}{\sum_{x^{\prime}}{\Prob{X=x^{\prime}; \theta}\Indicator{t = \tau(x^{\prime})}}}\\
+& = & \frac{g(t;\theta) h(x) \Indicator{t = \tau(x)}}{\sum_{x^{\prime}}{g(t;\theta) h(x^{\prime}) \Indicator{t = \tau(x^{\prime})}}}\\
+& = & \frac{h(x)}{\sum_{x^{\prime}: \tau(x^{\prime})=t}{h(x^{\prime})}}
+\end{eqnarray}
+\]
+
+
+<P>This means that, conditional on the sufficient statistic, the original data
+are <em>independent</em> of the parameter, and hence give us no information
+about it.  Predictive sufficiency is similar: given the predictively
 sufficient statistic, future observations can be predicted as well as if the
 whole past was available.  Predictive sufficiency can be expressed concisely in
 terms of <a href="information-theory.html">mutual information</a>.
 
-<P>A <em>necessary</em> statistic is one which can be computed from any
+<P>A <strong>necessary</strong> statistic is one which can be computed from any
 sufficient statistic, without reference to the original data.  (It's
 "necessary" in the sense that any optimal inference implicitly involves knowing
 the necessary statistic.)  Under pretty general conditions, maximum likelihood
 estimates are necessary statistics, though they are not always sufficient.  A
-<em>minimal sufficient</em> statistic is one which is both necessary and
-sufficient --- i.e., it's just as informative as the original data, but it can
-be computed from any other sufficient statistic; no further compression of the
-data is possible, without losing some information.
+<strong>minimal sufficient</strong> statistic is one which is both necessary
+and sufficient --- i.e., it's just as informative as the original data, but it
+can be computed from any other sufficient statistic; no further compression of
+the data is possible, without losing some information.
+
+<P>There is, in fact, a universal construction of the minimal sufficient
+statistic, which goes as follows for the parametric-sufficiency case.  Say that
+$ x_1 $ and $ x_2 $ are equivalent, $ x_1 \simeq x_2 $, if and only if they
+lead to proportional likelihood functions, $ \Prob{X=x_1; \theta} \propto
+\Prob{X=x_2; \theta} $.  Since this is an equivalence relation, it partitions
+the sample space into cells or equivalence classes, where every point in
+the cell has the same likelihood function (up to a constant), which is
+different from the likelihood function (or, rather, class of proportional
+likelihood functions) of every other cell.  Write $ [ x ] $ for the equivalence
+class of $ x $, in symbols $ [ x ] \equiv \left\{ y ~:~ y \simeq x \right\} $.
+Now consider the function which takes a data point to its equivalence class,
+that is, the mapping $ \epsilon: x \mapsto [ x ]$.  This clearly (i.e.,
+exercise!) is sufficient, because it satisfies the Neyman factorization
+criterion.  But it's also clear (i.e., another exercise) that any coarser
+partition of the sample space will <em>not</em> obey the factorization
+criterion.  Equally clearly, we could map $ x $ not to its equivalence class,
+but to anything else in $1-1$ correspondence with the equivalence class (e.g.,
+the likelihood function), and that would also be a minimal sufficient
+statistic.
+
+
 
 <P>A lot of my work has involved describing and finding predictively sufficient
 statistics for time series and spatio-temporal processes.  It turns out that
 the statistical sufficiency property gives rise to a Markov property for the
 statistics.  (Basically, <a href="computational-mechanics.html">computational
-mechanics</a> turns out to be about constructive predictively sufficient
-statistics.)  So I'm very interested in sufficiency in general, and especially
+mechanics</a> turns out to be about <a href="prediction-process.html">constructive predictively sufficient
+statistics</a>.)  So I'm very interested in sufficiency in general, and especially
 how it relates to Markovian representations of non-Markovian processes.
 
-<P>Topics of particular interest: Necessary and sufficient conditions for the
-existence of non-trivial sufficient statistics; dimensionality of sufficient
-statistics; geometric and probabilistic characterizations; decision-theoretic
-properties; necessary statistics; minimal sufficient statistics
-for <a href="transducers.html">transducers</a>; connections
-to <a href="causality.html">causal inference</a>; relationship
-between sufficiency and <a href="ergodic-theory.html">ergodic theory</a>;
+<P>Topics of particular interest:
+Necessary and sufficient conditions for the existence of non-trivial sufficient statistics;
+dimensionality of sufficient statistics;
+geometric and probabilistic characterizations;
+decision-theoretic properties;
+necessary statistics;
+minimal sufficient statistics for <a href="transducers.html">transducers</a>;
+connections to <a href="causality.html">causal inference</a>;
+relationship between sufficiency and <a href="ergodic-theory.html">ergodic theory</a>;
 <a href="mixtures-of-processes.html">characterization of different classes of stochastic processes in terms
-of their sufficient statistics</a>; <a href="exponential-families.html">exponential families</a>.
+of their sufficient statistics</a>;
+<a href="exponential-families.html">exponential families</a>.
 
 <ul>Recommended, big picture:
 	<li>Sufficiency is a very important topic in statistical inference, and
 any good book on theoretical statistics will cover it in depth.  I like 
-<a href="http://www.stat.cmu.edu/~mark/">Mark Schervish's</a> <citE><a href="http://www.stat.cmu.edu/~mark/advt/.index.html">Theory of Statistics</a></cite>, but really any one will do.
+<a href="http://www.stat.cmu.edu/~mark/">Mark Schervish's</a> <a href="http://www.stat.cmu.edu/~mark/advt/.index.html"><cite>Theory of Statistics</cite></a>, but really any one will do.
 	<li>Persi Diaconis, "Sufficency as Statistical Symmetry", <cite>Proceedings of the AMS Centennial Symposium</cite> 15--26 [1988; <a href="http://www.ams.org/samplings/math-history/hmbrowder-diaconis.pdf">PDF</a>]
 	<li>E. B. Dynkin, "Sufficient statistics and extreme
 points", <a href="http://projecteuclid.org/euclid.aop/1176995424"><cite>Annals of Probability</cite> <strong>6</strong> (1978): 705--730</a>
@@ -182,7 +241,7 @@ the Cambridge Philosophical Society</cite> <strong>22</strong> (1925): 700--725
 	<li>Solomon Kullback, <cite>Information Theory and Statistics</cite>
 	<li>Solomon Kullback and R. A. Leibler, "On Information and
 Sufficiency",
-<a href="http://dx.doi.org/10.1214/aoms/1177729694"><cite>Annals of Mathematical Statistics</cite> <strong>22</strong> (1951): 79--86</a>
+<a href="https://doi.org/10.1214/aoms/1177729694"><cite>Annals of Mathematical Statistics</cite> <strong>22</strong> (1951): 79--86</a>
 	<li>Rudolf Kulhavy, <cite>Recursive Nonlinear Estimation: A Geometric
 Approach</cite>
 	<li><a href="http://www.stats.ox.ac.uk/~steffen/">Steffen L. Lauritzen</a>
@@ -210,21 +269,37 @@ finite-dimensional sufficient statistics, which can only be achieved for
 exponential families of probability distributions.  Very clever, and IMHO a
 real contribution to the <a href="stat-mech-foundations.html">foundations of
 statistical mechanics and thermodynamics</a>.]
-	<li>Giorgio Picci, "Some Connections Between the Theory of Sufficient Statistics and the Identifiability Problem", <cite>SIAM Journal on Applied
+	<li>Giorgio Picci, "Some Connections Between the Theory of Sufficient
+Statistics and the Identifiability Problem", <cite>SIAM Journal on Applied
 Mathematics</cite> <strong>33</strong> (1977): 383--398 [Introduces the idea of
 a "maximal identifiable statistic" --- the coarsest partition of hypothesis
 space where each equivalence class/cell of the partition gives rise to
 a <em>distinct</em> distribution of observables.  (I would prefer "parameter",
 rather than "statistic", since it's a function of the distribution, not the
-observables, but that's a quibble.)  It might be interesting to try to
-define <a href="emergent-properties.html">emergence</a> in these terms ---
-perhaps as a restriction on the observable sigma-field such that the
-equivalence classes of the maximal identifiable parameter become
+observables, but that's a quibble.)  This is, of course, the dual construction
+to that of the minimal sufficient statistic which I gave above.  It might be
+interesting to try to define <a href="emergent-properties.html">emergence</a>
+in these terms --- perhaps as a restriction on the observable sigma-field such
+that the equivalence classes of the maximal identifiable parameter become
 infinite-dimensional, or something like
 that.  <a href="http://www.jstor.org/stable/2100699">JSTOR</a>.  Thanks to
 Rhiannon Weaver for the pointer.]
 	<li>David Pollard, "A note on insufficiency and the preservation of Fisher information", <a href="http://arxiv.org/abs/1107.3797">arxiv:1107.3797</a>
 	<li>Ge Xu, Biao Chen, "The Sufficiency Principle for Decentralized Data Reduction", <a href="http://arxiv.org/abs/1207.3265">arxiv:1207.3265</a>
+	</ul>
+
+<ul>Recommended, related:
+	<li>Naftali Tishby, Fernando C. Pereira and William Bialek, "The Information Bottleneck Method", pp. 368--377 in B. Hajek and R. S. Sreenivas (eds.), <cite>Proceedings of the 37th Annual Allerton Conference on Communication, Control and Computing</cite> (Urbana, Illinois: University of Illinois Press, 1999), <a href="http://arxiv.org/abs/physics/0004057">arxiv:physics/0004057</a>
+	</ul>
+
+<ul>Read and recommended, but I need to re-read and re-ponder:
+	<li>Terence Tao, "Szemer&eacute;di's regularity lemma revisited",
+<a href="http://arxiv.org/abs/math/0504472">arxiv:math/0504472</a> [This is, I think, basically establishing a form of <em>approximate</em> sufficiency,
+but I need to think seriously about this]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS and James P. Crutchfield, "Information Bottlenecks, Causal States, and Statistical Relevance Bases: How to Represent Relevant Information in Memoryless Transduction", <a href="https://doi.org/10.1142/S0219525902000481"><cite>Advances in Complex Systems</cite> <strong>5</strong> (2002): 91--95</a>, <a href="http://arxiv.org/abs/nlin.AO/0006025">arxiv:nlin.AO/0006025</a>
 	</ul>
 
 <ul>To read:
@@ -233,32 +308,32 @@ Rhiannon Weaver for the pointer.]
 with stochastic coefficients," <cite>IEEE Transactions on Automatic
 Control</cite> <strong>15</strong> (1970): 104--106 [On recursively-computable
 sufficient statistics]
-	<li>R. Dennis Cook, Liliana Forzani, and Adam J. Rothman, "Estimating sufficient reductions of the predictors in abundant high-dimensional regressions", <a href="http://dx.doi.org/10.1214/11-AOS962"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 353--384</a>
+	<li>R. Dennis Cook, Liliana Forzani, and Adam J. Rothman, "Estimating sufficient reductions of the predictors in abundant high-dimensional regressions", <a href="https://doi.org/10.1214/11-AOS962"><cite>Annals of Statistics</cite> <strong>40</strong> (2012): 353--384</a>
 	<li>E. B. Dynkin, "Necessary and sufficient statistics for a family of
 probability distributions," <cite>Uspekhi maetm. nauk</cite>
 <strong>6</strong> (1951): 68--90 [Apparently translated
 in <cite>Select. Trans. Math. Statist. Prob.</cite> <strong>1</strong> (1951):
 23--41.  Zacks, below, is supposed to follow closely]
-	<li>David Hinkley, "Predictive Likelihood", <a href="http://dx.doi.org/10.1214/aos/1176344723"><cite>Annals of Statistics</cite> <strong>7</strong> (1979): 718--728</a>
+	<li>David Hinkley, "Predictive Likelihood", <a href="https://doi.org/10.1214/aos/1176344723"><cite>Annals of Statistics</cite> <strong>7</strong> (1979): 718--728</a>
 	<li>V. S. Huzurbazar, <cite>Sufficient Statistics: Selected
 Contributions</cite>
 	<li>Anna Jencova and Denes Petz, "Suffificiency in quantum statistical
 inference", <a href="http://arxiv.org/abs/math-ph/0412093">math-ph/0412093</a>
 	<li>Kuang-Yao Lee, Bing Li, and Francesca Chiaromonte, "A general theory for nonlinear sufficient dimension reduction: Formulation and estimation",
-<a href="http://dx.doi.org/10.1214/12-AOS1071"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 221--249</a>, <a href="http://arxiv.org/abs/1304.0580">arxiv:1304.0580</a>
-	<li>Yanyuan Ma and Liping Zhu, "Efficient estimation in sufficient dimension reduction", <a href="http://dx.doi.org/10.1214/12-AOS1072"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 250--268</a>
+<a href="https://doi.org/10.1214/12-AOS1071"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 221--249</a>, <a href="http://arxiv.org/abs/1304.0580">arxiv:1304.0580</a>
+	<li>Yanyuan Ma and Liping Zhu, "Efficient estimation in sufficient dimension reduction", <a href="https://doi.org/10.1214/12-AOS1072"><cite>Annals of Statistics</cite> <strong>41</strong> (2013): 250--268</a>
 	<li>W. J. Runggaldier and F. Spizzichino, "Sufficient conditions for
 finite dimensionality of filters in discrete time: A Laplace transform-based
 approach," <cite>Bernoulli</cite> <strong>7</strong> (2001): 211--221
 	<li>Morris Skibinsky, "Adequate Subfields and Sufficiency",
-<a href="http://dx.doi.org/10.1214/aoms/1177699065"><cite>Annals of Mathematical Statistics</cite> <strong>38</strong> (1967): 155--161</a>
-	<li>Taiji Suzuki and Masashi Sugiyama, "Sufficient Dimension Reduction via Squared-Loss Mutual Information Estimation", <a href="http://dx.doi.org/10.1162/NECO_a_00407"><cite>Neural Computation</cite> <strong>25</strong> (2013): 725--758</a>
+<a href="https://doi.org/10.1214/aoms/1177699065"><cite>Annals of Mathematical Statistics</cite> <strong>38</strong> (1967): 155--161</a>
+	<li>Taiji Suzuki and Masashi Sugiyama, "Sufficient Dimension Reduction via Squared-Loss Mutual Information Estimation", <a href="https://doi.org/10.1162/NECO_a_00407"><cite>Neural Computation</cite> <strong>25</strong> (2013): 725--758</a>
 	<li>Andrew Tausz, "Properties of Conditional Expectation Operators and Sufficient Subfields", <a href="http://arxiv.org/abs/1011.5162">arxiv:1011.5162</a>
 	<li>Brendan van Rooyen, Robert C. Williamson, "Le Cam meets LeCun: Deficiency and Generic Feature Learning", <a href="http://arxiv.org/abs/1402.4884">arxiv:1402.4884</a>
 	<li>Tao Wang, Xu Guo, Peirong Xu, Lixing Zhu, "Transformed sufficient dimension reduction", <a href="http://arxiv.org/abs/1401.0267">arxiv:1401.0267</a>
 	<li>Makoto Yamada, Gang Niu, Jun Takagi, Masashi Sugiyama, "Sufficient Component Analysis for Supervised Dimension Reduction", <a href="http://arxiv.org/abs/1103.4998">arxiv:1103.4998</a>
-	<li>S. Zacks, <cite>The Theory of Statistical Inference</cite> [For
-material on necessary and sufficient statistics]
+	<li>S. Zacks, <cite>The Theory of Statistical Inference</cite> [Cited
+in a number of places for the equivalence-class construction I gave above]
 	</ul>
 
 

@@ -59,7 +59,7 @@ window.MathJax = {
 <div class="left">
 <h2>Instrumental Variables</h2>
 
-<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:33</i>
+<i><a href="faq.html#5.4">Last update</a>: 13 Apr 2026 07:58</i>
 <br><i><a href="faq.html#5.4">First version</a>: 28 May 2021</i>
 
 <hr>
@@ -71,6 +71,7 @@ window.MathJax = {
  \newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
 \newcommand{\Cov}[1]{\mathrm{Cov}\left[ #1 \right]}
 \newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\newcommand{\TheEstimand}{f}
 \]
 
 <P>(I'll just talk <a href="graphical-causal-models.html">graphical
@@ -135,39 +136,40 @@ instrumental-variable inference, which do <em>not</em> assume linearity.
 <P>There is a classic derivation here, which ends up expressing what we want
 as the solution to an integral equation.  (I believe this formulation is due to
 Darolles et al. but I am writing from memory so I might be off.)  Let's
-abbreviate \( \Expect{Y|do(X=x)} \) as \( f(x) \).  The trick is to show that
-a certain integral transformation of \( f \) can be expressed in terms of
-observably-identified quantities.
+abbreviate \( \Expect{Y|do(X=x)} \) as \( \TheEstimand(x) \).  The trick is to show that
+a certain integral transformation of \( \TheEstimand \) can be expressed in terms of
+observably-identified quantities, and then undo the transformation.
 
 <P>Say that $p(x,w)$ is the joint pdf of \( X \) and \( W \).  (Similarly for
 the related conditional and marginal pdfs, hopefully kept clear by their
 arguments.)  This is an observationally identified quantity.  We can thus
 define
 
-\[ t(x,z) \equiv \int{p_{XW}(x, w) p_{XW}(z, w) dw} = \int{p(x|w) p(z|w)
-p^2(w) dw}
+\[
+
+t(x,z) \equiv \int{p_{XW}(x, w) p_{XW}(z, w) dw} = \int{p(x|w) p(z|w) p^2(w) dw}
 \]
 
-as a sort of kernel (in the machine-learning sense), expressing something like
-"how similar are the events \( X=x \) and \( Z=z \), as potential consequences
-of \( W \)?"  We can in fact make this into the kernel of an integral operator
+as a sort of kernel (<a href="https://bactra.org/notebooks/kernel-methods.html">in the machine-learning sense</a>), expressing something like
+"how similar are the two events \( X=x \) and \( X=z \), as potential consequences
+of \( W \)?"  We can in fact make this into the <a href="https://bactra.org/weblog/two-kinds-of-kernel-methods.html">kernel of an integral operator</a>
 on functions of \( x \),
 
 \[
-(T\psi)(x) = \int{t(z,x) \psi(z) dz}
+(T\psi)(x) \equiv \int{t(z,x) \psi(z) dz}
 \]
 
 Now the claim is that
 
 \[
-\Expect{\Expect{Y|W} p_{XW}(x, W)} = (Tg)(x)
+\Expect{\Expect{Y|W} p_{XW}(x, W)} = (T\TheEstimand)(x)
 \]
 
 This helps us <em>if</em> the operator \( T \) has an inverse, \( T^{-1} \), because
 then
 
 \[
-f(x) = \Expect{\Expect{Y|W} (T^{-1} p_{XW})(x, W)}
+\TheEstimand(x) = \Expect{\Expect{Y|W} (T^{-1} p_{XW})(x, W)}
 \]
 
 (To see this, apply \( T \) to both sides of the last equation above, and
@@ -175,17 +177,17 @@ remember that \( T \) is by construction a linear operator.)
 
 <P>To verify the claim, start by noticing that we can write
 \[
-Y = f(X) + U + \epsilon
+Y = \TheEstimand(X) + U + \epsilon
 \]
 where without loss of generality \( \Expect{U} = 0 \), but \( \Expect{U|X} \neq 0 \).   On the other hand, \( \Expect{U|W} = 0 \), because (in the graphical model we're assuming) \( U \) and \( W \) are both exogeneous, hence independent.
 So
 
 \[
 \begin{eqnarray}
-\Expect{Y|W=w} & = & \Expect{g(X) + U+\epsilon|W=w}\\
-& = & \Expect{f(X)|W=w}\\
-& = & \int{p(x|w) f(x) dx}\\
-& = & \frac{\int{p(x, w) f(x) dx}}{p(w)}
+\Expect{Y|W=w} & = & \Expect{\TheEstimand(X) + U+\epsilon|W=w}\\
+& = & \Expect{\TheEstimand(X)|W=w}\\
+& = & \int{p(x|w) \TheEstimand(x) dx}\\
+& = & \frac{\int{p(x, w) \TheEstimand(x) dx}}{p(w)}
 \end{eqnarray} 
 \]
 
@@ -194,10 +196,10 @@ Thus
 \[
 \begin{eqnarray}
 \Expect{\Expect{Y|W} p(x,W)} & = & \int{p(w) \Expect{Y|W=w} p(x,w) dw}\\
-& = & \int{p(w) p(x,w) \frac{\int{p(z,w) f(z) dz}}{p(w)} dw}\\
-& = & \int{\int{f(z) p(z,w) p(x,w) dw dx}}\\
-& = & \int{dz g(z) \int{p(z,w) p(x,w) dw}}\\
-& = & \int{dz g(z) t(x,z)}
+& = & \int{p(w) p(x,w) \frac{\int{p(z,w) \TheEstimand(z) dz}}{p(w)} dw}\\
+& = & \int{\int{\TheEstimand(z) p(z,w) p(x,w) dw dx}}\\
+& = & \int{dz \TheEstimand(z) \int{p(z,w) p(x,w) dw}}\\
+& = & \int{dz \TheEstimand(z) t(x,z)}
 \end{eqnarray}
 \]
 
@@ -207,7 +209,7 @@ as desired.
 there is something missing from my <em>grasp</em> of it, because it would never
 occur to me on my own to go through <em>this</em> set of manipulations.  In
 fact I have to look at my notes to remember it right now.  (In fact,
-when I wrote the section of <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">ADAfaEPoV</a></cite> about instrumental variables and integral
+when I wrote the section of <a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/"><cite>ADAfaEPoV</cite></a> about instrumental variables and integral
 equations, I worked from memory / trying to derive everything from first
 principles, and came up with a much simpler approach --- which was quite wrong.)
 So one thing I would like to do is find some story which makes all this natural.  If nothing else,
@@ -249,48 +251,55 @@ Dr. Young</a>.]
 	</ul>
 
 <ul>Modesty forbids me to recommend:
-	<li>CRS, <cite><a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">Advanced Data Analysis from an Elementary Point of View</a></cite> [The discussion of instrumental variables is spread out over the chapters on identification and estimation of causal effects.  Right now (May 2021) there are some unfortunate errors there about the nonlinear case, which I need to fix.]
+	<li>CRS, <a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/"><cite>Advanced Data Analysis from an Elementary Point of View</cite></a> [The discussion of instrumental variables is spread out over the chapters on identification and estimation of causal effects.  Right now (May 2021) there are some unfortunate errors there about the nonlinear case, which I need to fix.]
 	</ul>
 
-<ul>To read:
-	<li>Isaiah Andrews, James H. Stock, and Liyang Sun, "Weak Instruments in Instrumental Variables Regression: Theory and Practice",
-<a href="https://doi.org/10.1146/annurev-economics-080218-025643"><cite>Annual Review of Economics</cite> <strong>11</strong> (2019): 727--753</a>
+<ul>To read, nonparametrics:
 	<li>Andrii Babii, "Honest Confidence Sets in Nonparametric IV Regression and Other Ill-Posed Models", <a href="https://doi.org/10.1017/S0266466619000380"></cite>Econometric Theory</cite> <strong>36</strong> 2020: 658--706</a>, <a href="http://arxiv.org/abs/1611.03015">arxiv:1611.03015</a>
-	<li>Alexandre Belloni, Victor Chernozhukov, Christian Hansen, "Inference for High-Dimensional Sparse Econometric Models", <a href="http://arxiv.org/abs/1201.0220">arxiv:1201.0220</a>
-	<li>Christine Blandhol, John Bonney, Magne Mogstad & Alexander Torgovitsky, "When is TSLS Actually LATE?", <a href="https://doi.org/10.3386/w29709">NBER Working Paper 29709 (2022)</a>
 	<li>Christoph Breunig, Jan Johannes, "Adaptive estimation of functionals in nonparametric instrumental regression", <a href="http://arxiv.org/abs/1109.0961">arxiv:1109.0961</a>
-	<li>Xiaohong Chen, Markus Reiss, "On rate optimality for ill-posed
-inverse problems in
-econometrics", <a href="http://arxiv.org/abs/0709.2003">arxiv:0709.2003</a>
+	<li>David Bruns-Smith, "Two-Stage Machine Learning for Nonparametric Instrumental Variable Regression", <a href="https://ssrn.com/abstract=5788782">ssrn/5788782</a> (2025) [I heard the talk, but I need to study this to really wrap my head around it]
 	<li>Ben Deaner, "Nonparametric Instrumental Variables Estimation Under Misspecification", <a href="http://arxiv.org/abs/1901.01241">arxiv:1901.01241</a>
-	<li>Oliver Dukes, David B. Richardson, Zachary Shahn, James M. Robins, Eric J. Tchetgen Tchetgen, "Using negative controls to identify causal effects with invalid instrumental variables", <a href="http://arxiv.org/abs/2204.04119">arxiv:2204.04119</a>
 	<li>Fabian Dunker, Jean-Pierre Florens, Thorsten Hohage, Jan Johannes, Enno Mammen, "Iterative Estimation of Solutions to Noisy Nonlinear Operator Equations in Nonparametric Instrumental Regression", 
 <a href="https://doi.org/10.1016/j.jeconom.2013.06.001"><cite>Journal of Econometrics</cite> <strong>178</strong> (2014): 444--455</a>, <a href="http://arxiv.org/abs/1307.6701">arxiv:1307.6701</a>
-	<li>Alex Dytso, Martina Cardone, "A General Derivative Identity for the Conditional Expectation with Focus on the Exponential Family", <a href="http://arxiv.org/abs/2105.05106">arxiv:2105.05106</a> [Actually, I'm not sure this
-applies to IV, but from the abstract it might]
 	<li>Markus Fr&ouml;lich, "A Note on Parametric and Nonparametric Regression in the Presence of Endogenous Control Variables",
 <a href="https://doi.org/10.2139/ssrn.905092">University of St. Gallen Economics Discussion Paper No. 2006-11</a>
+	<li>Joel L. Horowitz, "Applied Nonparametric Instrumental Variables Estimation", <a href="https://doi.org/10.3982/ECTA8662"><cite>Econometrica</cite> <strong>79</strong> (2011): 347--394</a>
+	<li>Dimitri Meunier, Zhu Li, Tim Christensen, Arthur Gretton, "Nonparametric Instrumental Regression via Kernel Methods is Minimax Optimal", <a href="http://arxiv.org/abs/2411.19653">arxiv:2411.19653</a>
+	<li>Whitney K. Newey, "Nonparametric Instrumental Variables Estimation",
+<a href="https://doi.org/10.1257/aer.103.3.550"><cite>American Economic Review</cite> <strong>103</strong> (2013): 550--556</a>
+	<li>Whitney K. Newey, James L. Powell, Francis Vella, "Nonparametric Estimation of Triangular Simultaneous Equations Models", <a href="https://www.jstor.org/stable/2999545"><cite>Econometrica</cite> <strong>67</strong> (1999): 565--603</a>
+	<li>Vasilis Syrgkanis, Victor Lei, Miruna Oprescu, Maggie Hei, Keith Battocchi, Greg Lewis, "Machine Learning Estimation of Heterogeneous Treatment Effects with Instruments", <a href="http://arxiv.org/abs/1905.10176">arxiv:1905.10176</a>
+	</ul>
+
+<ul>To read, weak, invalid, or otherwise sucky instruments:
+	<li>Isaiah Andrews, James H. Stock, and Liyang Sun, "Weak Instruments in Instrumental Variables Regression: Theory and Practice",
+<a href="https://doi.org/10.1146/annurev-economics-080218-025643"><cite>Annual Review of Economics</cite> <strong>11</strong> (2019): 727--753</a>
+	<li>Oliver Dukes, David B. Richardson, Zachary Shahn, James M. Robins, Eric J. Tchetgen Tchetgen, "Using negative controls to identify causal effects with invalid instrumental variables", <a href="http://arxiv.org/abs/2204.04119">arxiv:2204.04119</a>
+	<li>Aviv Nevo, Adam M. Rosen, "Identification with Imperfect Instruments", <a href="https://doi.org/10.1162/REST_a_00171"><cite>The Review of Economics and Statistics</cite> <strong>94</strong> (2012): 659--671</a>
+	</ul>
+
+<ul>To read, not otherwise or not yet classified:
+	<li>Alexandre Belloni, Victor Chernozhukov, Christian Hansen, "Inference for High-Dimensional Sparse Econometric Models", <a href="http://arxiv.org/abs/1201.0220">arxiv:1201.0220</a>
+	<li>Christine Blandhol, John Bonney, Magne Mogstad & Alexander Torgovitsky, "When is TSLS Actually LATE?", <a href="https://doi.org/10.3386/w29709">NBER Working Paper 29709 (2022)</a>
+	<li>Xiaohong Chen and Markus Reiss, "On rate optimality for ill-posed
+inverse problems in econometrics", <a href="http://arxiv.org/abs/0709.2003">arxiv:0709.2003</a>
+	<li>Alex Dytso, Martina Cardone, "A General Derivative Identity for the Conditional Expectation with Focus on the Exponential Family", <a href="http://arxiv.org/abs/2105.05106">arxiv:2105.05106</a> [Actually, I'm not sure this
+applies to IV, but from the abstract it might]
 	<li>David Gold, Johannes Lederer, Jing Tao, "Inference for high-dimensional instrumental variables regression", <a href="http://arxiv.org/abs/1708.05499">arxiv:1708.05499</a>
 	<li>Florian Gunsilius
 		<ul>
 		<li>"A path-sampling method to partially identify causal effects in instrumental variable models", <a href="http://arxiv.org/abs/1910.09502">arxiv:1910.09502</a>
 		<li>"Non-testability of instrument validity under continuous endogenous variables", <a href="http://arxiv.org/abs/1806.09517">arxiv:1806.09517</a>
 		</ul>
-	<li>Joel L. Horowitz, "Applied Nonparametric Instrumental Variables Estimation", <a href="https://doi.org/10.3982/ECTA8662"><cite>Econometrica</cite> <strong>79</strong> (2011): 347--394</a>
 	<li>Guido W. Imbens, "Instrumental Variables: An Econometrician's Perspective", <a href="https://doi.org/10.1214/14-STS480"><cite>Statistical Science</cite> <strong>29</strong> (2014): 323--358</a>, <a href="http://arxiv.org/abs/1410.0163">arxiv:1410.0163</a>
 	<li>Shoya Ishimaru, "Empirical Decomposition of the IV-OLS Gap with Heterogeneous and Nonlinear Effects", <a href="http://arxiv.org/abs/2101.04346">arxiv:2101.04346</a>
 	<li>Edward H. Kennedy, Jacqueline A. Mauro, Michael J. Daniels, Natalie Burns, Dylan S. Small, "Handling Missing Data in Instrumental Variable Methods for Causal Inference", <a href="https://doi.org/10.1146/annurev-statistics-031017-100353"><cite>Annual Review of Statistics and Its Application</cite> <strong>6</strong> (2019): 125--148</a>
 	<li>Chunxiao Li, Cynthia Rudin, and Tyler H. McCormick, "Rethinking Nonlinear Instrumental Variable Models through Prediction Validity", <a href="https://jmlr.org/papers/v23/21-0082.html"><cite>Journal of Machine Learning Research</cite> <strong>23</strong> (2022): 96</a>
 	<li>Magne Mogstad and Alexander Torgovitsky, "Identification and Extrapolation of Causal Effects with Instrumental Variables",
 <a href="https://doi.org/10.1146/annurev-economics-101617-041813"><cite>Annual Review of Economics</cite> <strong>10</strong> (2018): 577--613</a>
-	<li>Whitney K. Newey, "Nonparametric Instrumental Variables Estimation",
-<a href="https://doi.org/10.1257/aer.103.3.550"><cite>American Economic Review</cite> <strong>103</strong> (2013): 550--556</a>
-	<li>Whitney K. Newey, James L. Powell, Francis Vella, "Nonparametric Estimation of Triangular Simultaneous Equations Models", <a href="https://www.jstor.org/stable/2999545"><cite>Econometrica</cite> <strong>67</strong> (1999): 565--603</a>
-	<li>Aviv Nevo, Adam M. Rosen, "Identification with Imperfect Instruments", <a href="http://dx.doi.org/10.1162/REST_a_00171"><cite>The Review of Economics and Statistics</cite> <strong>94</strong> (2012): 659--671</a>
 	<li>James L. Powell, "Identification and Asymptotic Approximations: Three Examples of Progress in Econometric Theory", <a href="https://doi.org/10.1257/jep.31.2.107"><cite>Journal of Economic Perspectives</cite> <strong>31</strong> (2017): 107--124</a>
 	<li>Allison J. Sovey and Donald P. Green, "Instrumental Variables Estimation
-in Political Science: A Readers' Guide", <a href="http://dx.doi.org/10.1111/j.1540-5907.2010.00477.x"><cite>American Journal of Political Science</cite> <strong>55</strong> (2011): 188--200</a> [<a href="http://vote.research.yale.edu/Sovey%20&%20Green%20--%20Instrumental%20Variables%20in%20PS.pdf">PDF preprint</a>]
-	<li>Vasilis Syrgkanis, Victor Lei, Miruna Oprescu, Maggie Hei, Keith Battocchi, Greg Lewis, "Machine Learning Estimation of Heterogeneous Treatment Effects with Instruments", <a href="http://arxiv.org/abs/1905.10176">arxiv:1905.10176</a>
+in Political Science: A Readers' Guide", <a href="https://doi.org/10.1111/j.1540-5907.2010.00477.x"><cite>American Journal of Political Science</cite> <strong>55</strong> (2011): 188--200</a> [<a href="http://vote.research.yale.edu/Sovey%20&%20Green%20--%20Instrumental%20Variables%20in%20PS.pdf">PDF preprint</a>]
 	<li>Wing Hung Wong, "A calculus for causal inference with instrumental variables", <a href="http://arxiv.org/abs/2104.10633">arxiv:2104.10633</a>
 	</ul>
 

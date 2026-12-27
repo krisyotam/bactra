@@ -1,0 +1,325 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Likelihood, and Maximum Likelihood, in Statistics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Likelihood, and Maximum Likelihood, in Statistics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 15 Oct 2026 11:14</i>
+<br><i><a href="faq.html#5.4">First version</a>: 24 June 2026</i>
+
+<hr>
+
+<P>
+
+
+<P>We observe a random variable \( X \).  (It may be a big, hairy,
+high-dimensional beast, with lots of components, but we'll treat it as one
+object for now.)  We also have a probability model with an adjustable parameter
+\( \theta \).  (This may also be an enormous infinite-dimensional object; since I will need a symbol for the parameter space, make that \( \Theta \).)  For
+each \( \theta \) we get a distribution for \( X \), say \( p(x;\theta) \equiv
+\mathrm{Prob}_{\theta}(X=x) \).  That is, the probability model tells us, for
+each parameter value, the probability of any particular outcome.
+Ordinarily, we tend to look at how \( p(x;\theta) \) changes with \( x \) fixed, for some particular \( \theta \).
+
+<P>What <a href="statistics.html">statisticians</a> have come to call the <strong>likelihood function</strong> is
+
+\[
+L(\theta) \equiv p(X; \theta)
+\]
+
+This is the probability of the data <em>as a function of the parameter</em>.
+That is, it tells us the probability of observing what we did observe, as we
+consider varying the parameter.
+
+<P>A natural and compelling approach to parameter estimation is then
+the <strong>method of maximum likelihood</strong>: guess that the true
+parameter value is the one which makes the observed data as probable as
+possible.  This is, as I said, natural and compelling, and it works (is 
+<a href="consistency-pac.html">consistent/probably-approximately-correct</a>)
+under a broad range of circumstances, but unfortunately it doesn't
+<em>always</em> work.
+
+<P>To see a little bit about why it typically works, but doesn't always, notice
+that \( L(\theta) \) is a <em>random</em> function, i.e.,
+a <a href="stochastic-process.html">stochastic process</a>.  (It is a process
+"indexed", as we say in the trade, by the parameter space \( \Theta \), which may be weird,
+but still a stochastic process.)  The method of maximum likelihood looks for
+the maximum of this random function, and hopes that it converges on the true
+parameter value.
+But <a href="convergence-of-stochastic-processes.html">convergence of
+stochastic processes</a> is a somewhat delicate business.  In many situations,
+the likelihood function <em>does</em> converge to a sensible, deterministic
+limiting function which is uniquely maximized at the true parameter value.
+(When this happy state of affairs applies, the limiting function has
+nice <a href="information-theory.html">information-theoretic</a>
+interpretations.)  But there are, alas, times when the convergence just does
+not work.
+
+<P>The method of maximum likelihood delivers "point" estimates, a single
+guess at the value of \( \theta \).  The is one of the classic statistical
+tasks.  Another is "hypothesis testing": does \( X \) come from one distribution,
+or family of distributions, or from some other, specified, distribution(s)?  (These two alternatives are supposed, ideally, to correspond to two different
+scientific hypotheses.)  In the case of testing one fixed distribution \( p \)
+against another fixed distribution \( q \), it turns out that the optimal
+test statistic, in a very strong sense, is the likelihood ratio \( q(X)/p(X) \).  (You might ask "in what sense?" and "why the ratio and not \( q(X) - p(X) \), or \( q^2(X)-p^2(X) \) for that matter?", and I'd have an explanation for
+you but I <a href="https://bactra.org/weblog/636.html">wrote it out elsewhere long ago</a>.)  This <em>suggests</em> that if one wants to test whether \( \theta \) takes some pre-specified value, \( \theta=\theta_0 \) against some broader alternative, \( \theta \neq \theta_0 \), one might do well to also use a ratio:
+\[
+\frac{\max_{\theta \in \Theta}{L(\theta)}}{L(\theta_0)}
+\]
+This is most scientifically useful when there is, in fact, some interesting
+theory which predicts a specific value for the parameter.  (Whether that is when
+such a test is most often <em>used</em> is another story.)  This can be generalized: one tests whether \( \theta \in T \subset \Theta \) vs. \( \theta \in \Theta \setminus T \) by the ratio
+\[
+\frac{\max_{\theta \in \Theta}{L(\theta)}}{\max_{\theta \in T}{L(\theta)}}
+\]
+
+<P>Now, as I said, for the "simple vs. simple", \( p \) or \( q \) situation,
+likelihood ratio tests are optimal in very strong senses.  This is no longer
+generally true for these more complicated situations, but one can actually show
+that <em>no</em> test can be optimal in the same way.  Likelihood ratio tests
+are generally consistent (their error probabilities go to zero as the sample
+becomes more informative) and often efficient (they go to zero about as fast as
+possible).  Moreover, there are useful asymptotic tricks for calculating the
+distribution of the likelihood ratio under a wide range of circumstances.
+
+<P>Now, I should at this point admit that the way I've defined likelihood above
+only works when \( X \) is discrete.  If \( X \) is continuous, then one needs
+to work with probability densities rather than mass functions, which I think
+makes the rhetoric a bit less persuasive.  It also opens the way, to those
+who've learned measure-theoretic probability, to a more general definition.
+
+<P>(For each \( \theta \), say \( P_{\theta} \) is a probability measure on \( \mathcal{X} \), and these are all absolutely continuous with respect to some reference measure \( M \) (not necessarily a probability measure).  Then we define \( L(\theta) = \frac{dP_{\theta}}{d M}(X) \), using the Radon-Nikodym derivative.  This makes the exact likelihood function relative to the choice of reference measure \( M \), but notice that for any other reference measure \( N \), we'd have \( \frac{dP_{\theta}}{d N}(X) = \frac{d P_{\theta}}{dM}(X) \frac{dM}{dN}(X) \), so changing the reference measure doesn't change relative likelihoods, likelihood ratios, the location of the maximum likelihood estimate, etc.)
+
+<P>I should also admit that the idea that one can simply <em>calculate</em> the
+probability of a given outcome from a probability model is often rather
+optimistic.  This has opened up a range of pseudo-, quasi-, synthetic, and
+other likelihoods, which try to retain some of the formal structure, while
+ditching the full probability calculations.  One of my reasons for breaking out
+this notebook is the hope that it will encourage me to wrap my head around
+these not-quite-likelihoods.  (I <em>think</em> I could define the difference
+between a pseudo- and a quasi- likelihood if I had to, but it's embarrassing
+for someone in my position not to be sure.)
+
+<P>[TODO: discussion of the "likelihood principle", and what Birnbaum did or did not prove]
+
+<ul>See also:
+	<dt><a href="empirical-likelihood.html">Empirical Likelihood</a>
+	<dt><a href="information-theory-and-statistics.html">Large Deviations and Information Theory in the Foundations of Statistics</a>
+	</ul>
+
+<ul>Recommended, big picture:
+	<li>Stephen M. Stigler, "The Epic Story of Maximum Likelihood",
+<cite>Statistical Science</cite> <strong>22</strong> (2007): 598--620,
+<a href="http://arxiv.org/abs/0804.2996">arxiv:0804.2996</a>
+	</ul>
+
+<ul>Recommended, close-ups, asymptotics of maximum likelihood estimation and likelihood ratio tests under standard conditions:
+	<li>Absolutely any statistical theory book worth anything at all, but if you need more specific references:
+	<li>Harald Cram&eacute;r, <cite><a href="../reviews/cramer-on-math-stat/">Mathematical Methods of Statistics</a></cite>
+	<li>Erich L. Lehmann
+		<ul>
+		<li><a href="https://doi.org/10.1007/b98854"><cite>Theory of Point Estimation</cite></a> [Naturally, contains an extensive treatment of maximum likelihood estimation]
+		<li><a href="https://doi.org/10.1007/978-3-030-70578-7"><cite>Testing Statistical Hypotheses</cite></a> [Naturally, contains an extensive treatment of likelihood ratio tests]
+		</ul>
+	<li>Mark Schervish, <cite>Theory of Statistics</cite>
+	<li>Aad van der Vaart, <cite><a href="../weblog/algae-2015-03.html#van-der-vaart">Asymptotic Statistics</a></cite>
+	<li><a href="http://www.stat.cmu.edu/~larry/">Larry Wasserman</a>, <cite>All of Statistics</cite>
+	</ul>
+
+<ul>Recommended, close-ups, non-standard conditions (mis-specified models, boundary maxima, etc.):
+	<li>Bruce E. Hansen, "The Likelihood Ratio Test Under Nonstandard
+Conditions: Testing the Markov Switching Model of GNP", <cite>Journal of
+Applied Econometrics</cite>
+<strong>7</strong> (1992): S61--S82 [I very much like the approach of treating
+the likelihood ratio as an <a href="empirical-process-theory.html">empirical
+process</a>; why haven't I seen it before?  (Also, the state-of-the-art in
+simulating Gaussian processes must be much better now than what Hansen had in
+'92, which would make this even more
+practical.) <a href="http://www.ssc.wisc.edu/~bhansen/papers/jae_92.pdf">PDF
+reprint</a>.]
+	<li>Peter J. Huber, "The Behavior of Maximum Likelihood Estimates under Nonstandard Conditions", in <a href="http://projecteuclid.org/euclid.bsmsp/1200512988">Lucien M. Le Cam and Jerzy Neyman (eds.), <cite>Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</cite>, vol. 1, pp. 221--233</a>
+	<li>Steven G. Self and Kung-Yee Liang, "Asymptotic Properties of Maximum Likelihood Estimators and Likelihood Ratio Tests Under Nonstandard Conditions",
+<cite>Journal of the American Statistical Association</cite> <strong>82</strong> (1987): 605--610 [<a href="http://www.jstor.org/stable/2289471">JSTOR</a>]
+	<li>Quang H. Vuong, "Likelihood Ratio Tests for Model Selection and
+Non-Nested Hypotheses", <cite>Econometrica</cite> <strong>57</strong> (1989):
+307--333
+	</ul>
+
+<ul>Recommended, close-ups, situations where likelihood methods work badly or not at all:
+	<li>Lucien Le Cam, "Maximum Likelihood; An Introduction"
+[<a
+href="http://stat-www.berkeley.edu/users/rice/LeCam/papers/tech168.pdf">PDF</a>.
+<em>Not</em> an introduction, but rather a collection of examples of where it
+just <em>does not work</em>, or at least doesn't work well.  That this
+is presented as "an introduction" is entirely characteristic of the author's sensibility. (To be clear, Le Cam made much greater contributions to statistics than I can ever hope to do.)]
+	<li>Erich L. Lehmann, "On likelihood ratio tests", <a
+href="http://arxiv.org/abs/math.ST/0610835">math.ST/0610835</a>
+	</ul>
+
+<ul>Recommended, close-ups, asymptotic distribution of (log) likelihood ratios:
+	<li>George G. Roussas
+		<ul>
+		<li>"Asymptotic Distribution of the Log-Likelihood Function for Stochastic Processes",  <a href="https://doi.org/10.1007/BF00533249"><cite>Zeitschrift f&uuml;r Wahrsheinlichkeitstheorie und verwandte Gebiete</cite> <strong>47</strong> (1979): 31--46</a>
+		<li><a href="http://bactra.org/weblog/algae-2010-10.html#roussas"><cite>Contiguity of Probability Measures: Some Applications in Statistics</cite></a>
+		</ul>
+	</ul>
+
+<ul>Recommended, close-ups, the "likelihood principle":
+	<li>Michael Evans, "What does the proof of Birnbaum's theorem prove?",
+<a href="http://arxiv.org/abs/1302.5468">arxiv:1302.5468</a>
+	<li>Deborah G. Mayo, "On the Birnbaum Argument for the Strong Likelihood Principle", <a href="https://doi.org/10.1214/13-STS457"><cite>Statistical Science</cite> <strong>29</strong> (2014): 227--239</a> (with discussion, pp. 240--260, and rejoinder, pp. 261--266)
+	</ul>
+
+<ul>Recommended, close-ups, not otherwise or not yet classified:
+	<li>Ronald W. Butler, "Predictive Likelihood Inference with
+Applications", <a href="https://doi.org/10.1111/j.2517-6161.1986.tb01386.x"><cite>Journal of the Royal Statistical Society</cite>
+B <strong>48</strong> (1986): 1--38</a> ["in the predictive setting, all parameters
+are nuisance
+parameters".  <a href="http://www.jstor.org/stable/2345635">JSTOR</a>]
+	<li>A. P. Dempster, N. M. Laird and D. B. Rubin", "Maximum Likelihood from Incomplete Data via the EM Algorithm", <cite>Journal of the Royal Statistical Society B</cite> <strong>39</strong> (1977): 1--38 [<a href="http://www.jstor.org/pss/2984875">JSTOR</a>]
+	<li>Bradley Efron, "Maximum Likelihood and Decision Theory",
+<a href="https://doi.org/10.1214/aos/1176345778"><cite>The Annals of Statistics</cite> <strong>10</strong> (1982): 340--356</a>
+	<li>Stuart Geman and Chii-Ruey Hwang, "Nonparametric Maximum Likelihood Estimation by the Method of Sieves", <a href="https://doi.org/10.1214/aos/1176345782"><cite>Annals of Statistics</cite> <strong>10</strong> (1982): 401--414</a>
+	<li>Charles J. Geyer, "Le Cam Made Simple: Asymptotics of Maximum
+Likelihood without the LLN or CLT or Sample Size Going to
+Infinity", <a href="http://arxiv.org/abs/1206.4762">arxiv:1206.4762</a> [There
+are two separable points here.  One is that much of the usual asymptotic theory
+of maximum likelihood follows from the quadratic form of the
+likelihood <em>alone</em>; whenever and however that is reached, those
+consequences follow.  Approximately quadratic likelihoods imply approximations
+to the usual asymptotics.  This is unquestionably correct.  The other is some
+bashing of results like the law of large numbers and central limit theorem,
+which seems misguided to me.]
+	<li>Christopher C. Heyde, <cite><a href="http://bactra.org/weblog/algae-2020-08.html#heyde">Quasi-Likelihood and Its Applications: A General Approach to Optimal Parameter Estimation</a></cite>
+	<li>James M. Robins and Larry Wasserman, "Conditioning, Likelihood, and Coherence: A Review of Some Foundational Concepts", <a href="https://doi.org/10.1080/01621459.2000.10474344"><cite>Journal of the American Statistical Association</cite> <strong>95</strong> (2000): 1340--1346</a> [<a href="http://www.biostat.harvard.edu/~robins/condit-jr-lw.pdf">Reprint via Prof. Robins</a>]
+	</ul>
+
+<ul>Recommended, close-ups, of historical interest:
+	<li>R. A. Fisher, "On the Mathematical Foundations of Theoretical Statistics",
+<a href="https://doi.org/10.1098/rsta.1922.0009"><cite>Philosophical Transactions of the Royal Society</cite> A <strong>222</strong> (1922): 309--368</a> [<a href="http://hdl.handle.net/2440/15172">Reprint</a>]
+	<li>S. S. Wilks, "The Large Sample Distribution of the Likelihood Ratio for Testing Composite Hypotheses", <a href="https://doi.org/10.1214/aoms/1177732360"><cite>Annals of Mathematical Statistics</cite> <strong>9</strong> (1938): 60--62</a>
+	</ul>
+
+<ul>To read:
+	<li>Daniel Commenges, "Statistical models: Conventional, penalized and hierarchical likelihood", <a href="http://projecteuclid.org/euclid.ssu/1239113309"><cite>Statistics Surveys</cite> <strong>3</strong>
+(2009): 1--17</a>, <a href="http://arxiv.org/abs/0808.4042">arxiv:0808.4042</a>
+	<li>Daniel Commenges, Helene Jacqmin-Gadda, Cecile Proust, and Jeremie
+Guedj, "A Newton-Like Algorithm for Likelihood Maximization: The
+Robust-Variance Scoring
+Algorithm", <a href="http://arxiv.org/abs/math.ST/0610402">math.ST/0610402</a>
+	<li>John Copas and Shinto Eguchi, "Likelihood for statistically
+equivalent models", <cite>Journal of the Royal Statistical Society</cite> B <strong>72</strong> (2010): 193--217
+	<li>Joshua V Dillon, Guy Lebanon, "Stochastic Composite Likelihood", <a href="http://jmlr.csail.mit.edu/papers/v11/dillon10a.html"><cite>Journal
+of Machine Learning Research</cite> <strong>11</strong> (2010): 2597--2633</a>, apparently the final version of <a href="http://arxiv.org/abs/1003.0691">arxiv:1003.0691</a>
+	<li>Mathias Drton, "Likelihood ratio tests and singularities",
+<cite>Annals of Statistics</cite> <strong>37</strong> (2009): 979--1012,
+<a href="http://arxiv.org/abs/math.ST/0703360">arxiv:math.ST/0703360</a>
+	<li>A. W. F. Edwards, <cite>Likelihood</cite>
+	<li>Bradley Efron, "Bayes and likelihood calculations from confidence intervals", <a href="https://doi.org/10.1093/biomet/80.1.3"><cite>Biometrika</cite> <strong>80</strong> (1993): 3--26</a>
+	<li>David Hinkley, "Predictive Likelihood", <a href="https://doi.org/10.1214/aos/1176344723"><cite>Annals of Statistics</cite> <strong>7</strong> (1979): 718--728</a>
+	<li>Thomas Jaki and and R. Webster West, "Maximum Kernel Likelihood Estimation", <a href="https://doi.org/10.1198/106186008X387057"><cite>Journal of Computational and Graphical Statistics</cite> <strong>17</strong> (2008): 976--993</a>
+	<li>Jiantao Jiao, Kartik Venkat, Tsachy Weissman, "Maximum Likelihood Estimation of Functionals of Discrete Distributions", <a href="http://arxiv.org/abs/1406.6959">arxiv:1406.6959</a>
+	<li>Adam M. Johansen, Arnaud Doucet and Manuel Davy, "Particle methods for maximum likelihood estimation in latent variable models", <a href="https://doi.org/10.1007/s11222-007-9037-8"><cite>Statistics and Computing</cite> <strong>18</strong>
+(2008) : 47--57</a>
+	<li>Youngjo Lee and John A. Nelder, "Likelihood Inference for Models with Unobservables: Another View", <a href="http://projecteuclid.org/euclid.ss/1270041252"><cite>Statistical Science</cite>
+<strong>24</strong> (2009): 255--269</a>, <a href="http://arxiv.org/abs/1010.0303">arxiv:1010.0303</a> [with discussion and replies following]
+	<li>Yu. N. Lin'kov, <cite><a
+href="http://www.ams.org/bookstore?fn=20&arg1=probability&item=MMONO-196">Asymptotic Statistical Methods for Stochastic
+Processes</cite></a> [Largely about the behavior of likelihood functions and likelihood ratios in the large-sample limit]
+	<li>S. A. Murphy, and A. W. van der Vaart, "On profile likelihood",
+<a href="https://doi.org/10.2307/2669386"><cite>Journal of the American Statistical Association</cite> <strong>195</strong> (2000): 449--465</a>
+	<li>Richard Nickl, "Donsker-type theorems for nonparametric maximum
+likelihood estimators", <a
+href="https://doi.org/10.1007/s00440-006-0031-4"><cite>Probability Theory and
+Related Fields</cite> <strong>138</strong> (2007): 411--449</a>
+	<li>Yudi Pawitan, <cite>In All Likelihood: Statistical Modeling
+and Inference Using Likelihood</cite>
+	<li>Sylvain Rubenthaler, Tobias Ryden and Magnus Wiktorsson, "Fast
+simulated annealing in $\R^d$ and an application to maximum likelihood
+estimation", <a href="http://arxiv.org/abs/math.PR/0609353">math.PR/0609353</a>
+	<li>Xiaogang Wang and James V. Zidek, "Selecting likelihood weights by
+cross-validation", <a href="https://doi.org/10.1214/009053604000001309"><cite>Annals of Statistics</cite> <strong>33</strong> (2005): 463--500</a>, <a href="http://arxiv.org/abs/math.ST/0505599">math.ST/0505599</a>
+	</ul>
+
+
+ 
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/likelihood.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/likelihood.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

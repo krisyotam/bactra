@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Estimating Functionals of Distributions</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Estimating Functionals of Distributions</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 25 Jun 2026 22:04</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 June 2026</i>
+
+<hr>
+
+<P>
+
+
+<P>Yet Another Inadequate Placeholder
+
+<P>Many interesting and important quantities in probability, information
+theory, causal inference, etc., are real- or vector- valued functions of
+probability distributions, say \( \phi(P) \) when the probability measure is \(
+P \).  These are what we call "functionals".  (Originally, as I understand it,
+a "functional" was a real-valued function of a function, such as a probability
+density function, and the name got fixed in our literature.)  Often, though not
+always, these are integrals, \( \phi(P) = \int{f(x) dP(x)} \) for some \( f \).  If we know (make up) the probability distribution \( P \), then finding \( \phi(P) \) is a calculation, though perhaps an annoying, tricky, or computationally-intractable one.
+
+<P>Suppose that we are doing statistics and not probability theory (i.e., we're in the real world and not the realm of mythology).  Then we do not have the probability distribution \( P \), but at most a sample from it.  Perhaps it's a sample of \( n \) independent draws from \( P \), say \( X_1, X_2, \ldots X_n \).  How do we <em>estimate</em> a functional of the distribution from such data?  An obvious approach is to form the <strong>empirical distribution</strong>
+\[
+\hat{P}_n = \frac{1}{n}\sum_{i=1}^{n}{\delta_{X_i}}
+\]
+(Here, \( \delta_x \) is the distribution which puts probability 1 on the point \( x \).)  We know, from the <a href="empirical-process-theory.html">(uniform, infinite-dimensional) law of large numbers</a>, that \( \hat{P}_n \rightarrow P \) as \( n \rightarrow \infty \), so if \( \phi \) is suitably continuous on the space of probability measures, \( \phi(\hat{P}_n) \rightarrow \phi(P) \).  Alternatively, we could apply all sorts of <a href="density-estimation.html">density estimation</a> tricks to get other estimates of the true distribution, and calculate \( \phi \) for them.
+
+<P>This obvious approach is called the "plug-in" method (because one plugs the
+estimated distribution into the functional).  The drawback is that estimating
+distributions is hard, and errors made in estimating the distribution propagate
+into errors in approximating the functional.  Since, in this problem, we don't
+really <em>care</em> about getting the whole distribution right, but only about
+getting the <em>functional</em> right, it'd be nice if there were ways to avoid
+having to estimate the distribution.  (Then we can search over the
+low-dimensional space of possible functional values, rather than the
+infinite-dimensional space of possible probability distributions.)  If this
+notebook were not an inadequate placeholder, I would now explain some of those
+ways.
+
+
+<ul>See also:
+	<li><a href="density-estimation.html">Density Estimation</a>
+	<li><a href="entropy-estimation.html">Entropy Estimation</a>
+	<li><a href="influence-functions-and-targeted-learning.html">Influence Functions and Targeted Learning</a>
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+<ul>To read:
+	<li>Sivaraman Balakrishnan, Edward H. Kennedy, Larry Wasserman, "The Fundamental Limits of Structure-Agnostic Functional Estimation", <a href="http://arxiv.org/abs/2305.04116">arxiv:2305.04116</a>
+	<li>Luisa Turrin Fernholz, <cite>von Mises Calculus for Statistical Functionals</cite>
+	<li>Jiantao Jiao, Kartik Venkat, Tsachy Weissman
+		<ul>
+		<li>"Order-Optimal Estimation of Functionals of Discrete Distributions", <a href="http://arxiv.org/abs/1406.6956">arxiv:1406.6956</a>
+		<li>"Maximum Likelihood Estimation of Functionals of Discrete Distributions", <a href="http://arxiv.org/abs/1406.6959">arxiv:1406.6959</a>
+		</ul>
+	<li>James Robins, Lingling Li, Eric Tchetgen, Aad van der Vaart, "Higher order influence functions and minimax estimation of nonlinear functionals", <a href="http://arxiv.org/abs/0805.3040">arxiv:0805.3040</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/estimating-functionals.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/estimating-functionals.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

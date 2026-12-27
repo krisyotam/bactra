@@ -1,0 +1,217 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Predictive Distributions in Statistics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Predictive Distributions in Statistics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 31 Jul 2026 16:00</i>
+<br><i><a href="faq.html#5.4">First version</a>: 25 June 2026</i>
+
+<hr>
+
+<P>
+
+
+Yet Another Inadequate Placeholder
+
+<P>We see some <a href="probability.html">random variable</a> \( X \) and we
+want to predict another random variable \( Y \).  (Pretend in what follows that
+everything is continuous with well-behaved probability densities, just to
+simplify notation.)  There's some joint distribution \( p(X,Y) \), so a natural
+way to formulate our prediction is as a conditional distribution, \( p(Y=y|X=x)
+= p(x,y)/p(x) = \frac{p(x,y)}{\int{p(x,y) dy}} \).  This would be the <a href="prediction-processes.html">optimal
+prediction</a>, for <a href="proper-scoring-rule.html">many senses of
+"optimal"</a>. Alas, being mere mortal statisticians and not mathematical
+demi-gods, we do not know the joint distribution, but have to infer it from
+data.  How can we nonetheless give a predictive <em>distribution</em>?
+
+<P>This is one of the places where honesty compels me to admit that
+a Bayesian approach is indeed vastly more straightforward than a frequentist
+one.    The Bayesian agent will observe a (possibly high-dimensional) \( X \), and has a family of distributions for it, \( m(X|\theta) \), parametrized by a (possibly infinite-dimensional) \( \theta \), and an prior distribution \( \pi_0(\theta) \).  (, let's assume that \( m \) and \( \pi \) are probability densities; this is not <a href="http://arxiv.org/abs/0901.1342">one of the places</a> where it's worth doing the measure-theoretic version.)  This implies that the Bayesian agent predicts the following distribution for \( X \):
+\[
+m(X =x ) = \int{m(X =x|\theta) \pi_0(\theta) d\theta}
+\]
+After observing \( X = x_0\), it updates to a posterior distribution,
+\[
+\pi_1(\theta_0) = \frac{m(X=x_0|\theta=\theta_0) \pi_0(\theta_0)}{m(x_0)}
+\]
+If \( m \) actually extends to a joint distribution of \( X \) and some not-yet-observed \( Y \), the new predictive distribution of \( Y \) is
+\[
+m(Y=y|X=x_0) = \int{m(Y=y|X=x_0, \theta) \pi_1(\theta) d\theta}
+\]
+(This might simplify, if \( Y \) is independent of \( X \) given \( \theta \), but it doesn't have to.)  <strong>If</strong> one believes in origin-myth for \( \pi_0 \) that it represents the agent's initial uncertainty about \( \theta \), then this very neatly captures the change in that uncertainty from observation, and propagates that uncertainty, plus whatever the model distribution is doing, into a distribution for \( Y \).
+
+<P>Again, if there's some true conditional distribution \( p(Y|X) \), that's what
+we'd <em>like</em> to use for prediction.  If
+the true distribution \( p(Y|X) = m(Y|X, \theta^*) \) for some magic \(
+\theta^* \), and <a href="bayesian-consistency.html">Bayesian updating happens
+to be consistent</a>, then \( m(Y|X) \), the Bayesian predictive distribution
+obtained by integrating over the posterior, will converge on \( p(Y|X) \), the
+true predictive distribution.  (The Bayesian agent is always convinced that
+it's consistent, but it can be wrong.)
+
+<P>Unfortunately for me, I find that origin-myth incredible, so I am stuck being
+interested in much more complicated approaches.  A simple thing to do would be to come up with some sort of point-estimator \( \hat{\theta}(X) \), and then plug in, using
+\[
+m(Y=y|X=x_0, \hat{\theta}(x_0))
+\]
+as the predictive distribution.  This isn't even that unreasonable: if \( \hat{\theta}(X) \) approaches the true \( \theta^* \) (i.e., if the estimator is <a href="consistency-pac.html">consistent</a>), and the distributions \( m(Y|X,\theta) \) are continuous in \( \theta \), this will converge on the true predictive distribution \( p(Y|X) = m(Y|X, \theta^*) \).  But in the meanwhile, it neglects the fact that the \( X \) we
+observed is random, it didn't <em>have</em> to be that particular \( x_0 \), so
+it seems sub-optimal, there's some extra randomness the plug-in distribution does not account for.
+
+<P>I can think of (at least) three responses to this:
+
+<ol>
+<li> <em>Stop worrying and learn to live with plug-ins</em>: What one can (sometimes) show about the Bayesian predictive distribution is that it, too, converges on the true predictive distribution.  Whether the extra, pre-asymptotic spread of the former is getting anything <em>right</em> is not at all obvious.  It seems more realistic to think of the Bayesian predictive distribution as doing some sort of bias-variance trade-off, away from variance and toward bias.  But we might well prefer the opposite trade-off.
+<li> <em>Control the badness</em>: We know we're not getting the predictive distribution right, we might try to find some compromise over the set of
+distributions we consider reasonable, i.e., those of our probability
+model.  One particular way to formulate this is to ask, <em>retrospectively</em>, how much we might have preferred to use a different distribution in our
+model.  That is, we might want to control the "regret" of our predictions.
+Remarkably enough this can be a <a href="low-regret-learning.html">tractable optimization problem</a>.
+<li> <em>Project confidence</em>: A <a href="confidence-set.html">confidence set</a> for a parameter is a random set which contains the true parameter with a specified probability, say \( \alpha \).  More exactly, <em>either</em> the true parameter is in that set, <em>or</em> we were really unlucky (an event whose probability is \( \leq 1 -\alpha \), <em>no matter what the true parameter is</em>, has occurred).  Increasing the confidence level \( \alpha \) gives bigger sets; lowering \( \alpha \) gives smaller sets.  One can use this to construct a distribution, the "confidence distribution", for the parameter.  Now this same logic can sometimes also be applied to another random variable \( Y \): there are ways to build a prediction <em>set</em> which contains \( Y \) with probability \( \alpha \).  (<a href="conformal-prediction.html">Conformal prediction</a>, for example.)  Varying \( \alpha \) gives a nested family of such sets, which in turn gives a distribution.
+</ol>
+
+<P>What makes this an inadequate placeholder is that I have not really explained
+how to do either (2) or (3).
+
+<P>--- Yet another way to tackle this would be to toss away parametric
+probability models altogether.  Non-parametric
+conditional <a href="density-estimation.html">density estimation</a> is a thing,
+so one could apply any number of techniques to try to <em>directly</em>
+estimate the conditional probability distribution \( p(Y|X) \) from enough \( (X, Y ) \) pairs.  There are actually quite a few techniques which will
+converge on the true conditional distribution (if it's not <em>too</em>
+pathological) as the data grows, without needing to assume any particular
+mathematical form.  You could definitely just learn the conditional
+probabilities non-parametrically, and use it to make distributional
+predictions.  The issue, however, is that <em>which</em> conditional pdf
+you learn is still random, because it's a (complicated) function of the random
+data, and the plug-in approach still doesn't account for that.  I know of even
+less about non-parametric predictive distributions, but that might just be
+my ignorance.
+
+
+<ul>See also:
+	<li><a href="bootstrap.html">Bootstrap, and Other Resampling Methods</a>
+	<li><a href="conformal-prediction.html">Conformal Prediction</a>
+	<li><a href="densiy-estimation.html">Density Estimation</a>
+	<li><a href="low-regret-learning.html">Low Regret Learning</a>
+	<li><a href="prediction-processes.html">Prediction Processes</a>
+	<li><a href="statistics.html">Statistics</a>
+	<li><a href="universal-prediction.html">Universal Prediction Algorithms</a>
+	</ul>
+
+<ul>Recommended:
+	<li>Julian Besag, "A Candidate's Formula: A Curious Result in
+Bayesian Prediction", <cite>Biometrika</cite> <strong>76</strong> (1989): 183
+[A wonderful and bizarre expression for the Bayesian predictive density, in
+terms of how adding a new data point would change the posterior.  <a href="http://www.jstor.org/pss/2336383">JSTOR</a>]
+	<li>Ronald W. Butler, "Predictive Likelihood Inference with
+Applications", <a href="https://doi.org/10.1111/j.2517-6161.1986.tb01386.x"><cite>Journal of the Royal Statistical Society</cite>
+B <strong>48</strong> (1986): 1--38</a> ["in the predictive setting, all parameters
+are nuisance
+parameters".  <a href="http://www.jstor.org/stable/2345635">JSTOR</a>]
+	<li>Nicol&ograve; Cesa-Bianchi and G&aacute;bor Lugosi, <citE>Prediction, Learning,
+and Games</cite> [<a href="../weblog/algae-2008-07.html#prediction">Mini-review</a>]
+	<li>J. F. Lawless and Marc Fredette, "Frequentist prediction intervals
+and predictive distributions", <a
+href="https://doi.org/10.1093/biomet/92.3.529"><cite>Biometrika</cite>
+<strong>92</strong> (2005): 529--542</a> ["Frequentist predictive distributions
+are defined as confidence distributions .... A simple pivotal-based approach
+that produces prediction intervals and predictive distributions with
+well-calibrated frequentist probability interpretations is introduced, and
+efficient simulation methods for producing predictive distributions are
+considered. Properties related to an average Kullback-Leibler measure of
+goodness for predictive or estimated distributions are given."]
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, <a href="https://bactra.org/weblog/612.html">"On the Certainty of the Bayesian Fortune-Teller"</a>
+	</ul>
+
+<ul>To read:
+	<li>Seymour Geisser, <cite>Predictive Inference</cite>
+	<li>Tilmann Gneiting and Roopesh Ranjan, "Combining predictive distributions", <cite><a href="https://doi.org/10.1214/13-EJS823"><cite>Electronic Journal of Statistics</cite> <strong>7</strong> (2013): 1747--1782</a>
+	<li>David Hinkley, "Predictive Likelihood", <a href="https://doi.org/10.1214/aos/1176344723"><cite>Annals of Statistics</cite> <strong>7</strong> (1979): 718--728</a>
+	<li>Paul Kabaila and Kreshna Syuhada, "The Asymptotic Efficiency of
+Improved Prediction Intervals", <a href="http://arxiv.org/abs/0901.1911">arxiv:0901.1911</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/predictive-distributions.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/predictive-distributions.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

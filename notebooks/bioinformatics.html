@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Bioinformatics</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Bioinformatics</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 04 Oct 2002 14:31</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+<P>An ugly name.  The use of computation-intensive techniques to study
+biological data, especially data generated from sequencing long macromolecules
+(chromosomal DNA, proteins, etc.) or otherwise related to them.
+
+<P>Now, it so happens that I've written a whole dissertation about
+computation-intensive techniques for discovery patterns in sequences...
+This notebook will contain more, when I have more to put in it.
+
+<P><em>Things to look into</em>: State of the art of using hidden Markov models
+(seems poor, frankly).  Using <a href="gramamtical-inference.html">grammatical
+inference</a> to characterize sequence families, regulatory motifs, etc.
+Inferring metabolic or regulatory structure from large-scale expression data,
+especially gene chip data.  Massaging gene chip data.  Characterizing membrane
+proteins and their activity.
+
+<P>I've just heard that some people are using hidden Markov models to
+characterize gene-chip data at a <em>single</em> time, using some odd mapping
+of different genes into a serial order.  This seems absurd to me, but I have it
+from a reliable source.  If people are really doing that, there's a much better
+alternative easily available, namely using <a
+href="graphical-models.html">graphical models</a>.  Memo to self: investigate,
+and if there's a niche, publish!
+
+<P>See also:
+	<a href="ai.html">Artificial intelligence</a>;
+	<a href="biotechnology.html">Biotechnology</a>;
+	<a href="development-bio.html">Developmental Biology</a>;
+	<a href="evolution.html">Evolution of Organisms<a>;
+	<a href="gene-expression-data.html">Gene Expression Data Analysis</a>;
+	<a href="learning-inference-induction.html">Machine Learning,
+Statistical Inference and Induction</a>;
+	<a href="molecular-biology.html">Molecular Biology</a>;
+	<a href="signal-transduction.html">Signal Transduction, Control of
+Metabolism, and Gene Regulation</a>
+
+<ul>Recommended:
+	<li>Baldi and Brunak, <cite>Bioinformatics: The Machine Learning
+Approach</cite>
+	<li>Sandrine Dudoit, Yee Hwa Yang, Matthew J. Callow and Terence P.
+Speed, "Statistical Methods for Identifying Differentially Expressed Genes in
+Replicated cDNA Microarray Experiments," <a
+href="http://www.stat.berkeley.edu/tech-reports/">UCB Statistics Technical
+Report</a> 578 [<a
+href="http://www.stat.berkeley.edu/tech-reports/578.abstract">Abstract</a>]
+	<li>Neal S. Holter, Madhusmita Mitra, Amos Maritan, Marek Cieplak,
+Jayanth R. Banavar and Nina V. Fedoroff, "Fundamental Patterns Underlying Gene
+Expression Profiles: Simplicity from Complexity," <cite>PNAS</cite>
+<strong>97</strong>: 8409--8414
+	</ul>
+
+	<ul>To read:
+	<li>Sven Bergmann, Jan Ihmels and Naama Barkai, "Iterative signature algorithm for the analysis of large-scale gene expression data," <cite>Physical Review E</citE> <strong>67</strong> (2003): 031902
+	<li>Bower and Bolouri (eds.), <cite>Computational Modeling of Genetic
+and Biochemical Networks</cite>
+	<li>A. J. Butte and I. S. Kohane, "Mutual Information Relevance
+Networks: Functional Genomic Clustering Using Pairwise Entropy Measurements"
+[<a href="www.smi.stanford.edu/projects/helix/psb00/butte.pdf">online</a>]
+	<li>M. Caselle, F. Di Cunto, M. Pellegrino and P. Provero, "Finding
+regulatory sites from statistical analysis of nucleotide frequencies in the
+upstream region of eukaryotic genes," <a
+href="http://arxiv.org/abs/physics/0201033">physics/0201033</a>
+	<li>Josh M. Deutsch, "Algorithm for Finding Optimal Gene Sets in
+Microarray Prediction," <a
+href="http://arxiv.org/abs/physics/0108011">physics/0108011</a>
+	<li>Eytan Domany, "Cluster Analysis of Gene Expression Data," <a
+href="http://arxiv.org/abs/physics/0206056">physics/0206056</a>
+	<li>R. Durbin, S. Eddy, A. Krogh and G. Mitchison, <cite>Biological
+Sequence Analysis: Probabilistic Models of Proteins and Nucleic Acids</cite>
+	<li>Richard Durrett, <cite>Probability Models for DNA Sequence
+Evolution</cite>
+	<li>Warren Ewens and Gregory Grant, <cite>Statistical Methods in
+Bioinformatics: An Introduction</cite>
+	<li> Luca Ferraro, Andrea Giansanti, Giovanni Giuliano and Vittorio
+Rosato, "Co-expression of statistically over-represented peptides in proteomes:
+a key to phylogeny?", <a
+href="http://arxiv.org/abs/q-bio.MN/0410011">q-bio.MN/0410011</a>
+	<li>Gad Getz, Hilah Gal, Itai Kela, Eytan Domany and Dan A. Notterman,
+"Coupled Two-Way Clustering Analysis of Breast Cancer and Colon Cancer Gene
+Expression Data," <a
+href="http://arxiv.org/abs/physics/0206060">physics/0206060</a>
+	<li>Gad Getz, Michele Vendruscolo, David Sachs and Eytan Domany,
+"Automated assignment of SCOP and CATH protein structure classification from
+FSSP scores," <a
+href="http://arxiv.org/abs/cond-mat/0102280">cond-mat/0102280</a>
+	<li>Alexander N. Gorban's <a href="http://mystic.math.neu.edu/gorban/">Home Page at Northeastern University</a>
+	<li>Alexander N. Gorban, Andrey Yu. Zinovyev and Tatyana G. Popova,
+"Self-organizing Approach for Automated Gene Identification in Whole
+Genomes," <a href="http://arxiv.org/abs/physics/0108016">physics/0108016</a>
+[Fuller version online <a
+href="http://mystic.math.neu.edu/gorban/geneid.pdf">here or <a
+href="http://linkage.rockefeller.edu/wli/gene/gorban_pre.pdf">here</a>
+	<li>Dan Gusfield, <cite>Algorithms on Strings, Trees and Sequences: Computer Science and Computational Biology</cite>
+	<li>Alexander K. Hartmann, "Sampling rare events: statistics of local
+sequence alignments," <a
+href="http://arxiv.org/abs/cond-mat/0108201">cond-mat/0108201</a>
+	<li>Lenwood S. Heath, Naren Ramakrishnan, Ronald R. Sederoff, Ross
+W. Whetten, Boris I. Chevone, Craig A. Struble, Vincent Y. Jouenne, Dawei Chen,
+Leonel van Zyl and Ruth G. Alscher, "The Expresso Microarray Experiment
+Management System: The Functional Genomics of Stress Responses in Loblolly
+Pine," <a href="http://arxiv.org/abs/cs.OH/0110047">cs.OH/0110047</a>
+	<li>Trinh Xuan Hoang, Marek Cieplak, Jayanth R. Banavar and Amos
+Maritan, "Prediction of Protein Secondary Structures From Conformational
+Biases," <a href="http://arxiv.org/abs/cond-mat/0201311">cond-mat/0201311</a>
+	<li>Rui Hu and Bin Wang, "Statistically Significant Strings are
+Related to Regulatory Elements in the Promoter Regions of <em>Saccharomyces
+cervisiae</em>," <a
+href="http://arxiv.org/abs/physics/0009002">physics/0009002</a>
+	<li>Thomas B. Kepler, Lynn Crosby and Kevin T. Morgan, "Normalization
+and Analysis of DNA Microarray Data by Self-Consistency and Local Regression,"
+SFI Working Paper 00-09-055
+	<li>Cyril Laboulais, Mohammed Ouali, Marc Le Bret and Jacques
+Gabarro-Arpa, "Hamming distance geometry of a protein conformational
+space. Application to the clustering of a 4 ns molecular dynamics trajectory of
+the HIV-1 integrase catalytic core," <a
+href="http://arxiv.org/abs/physics/0110067">physics/0110067</a>
+	<li>Ming Li, Xin Li, Bin Ma, Paul Vitanyi, "Normalized Information
+Distance and Whole Mitochondrial Genome Phylogeny Analysis," <a
+href="http://arxiv.org/abs/cs.CC/0111054">cs.CC/0111054</a> [Pardon me if I
+don't exactly swoon over apporximations to intrinsically uncomputable distance
+measures]
+	<li>Wentian Li
+		<ul>
+		<li>"DNA Segmentation as A Model Selection Process," <a
+href="http://arxiv.org/abs/physics/0104027">physics/0104027</a>
+		<li>"New stopping criteria for segmenting DNA sequences," <a
+href="http://arxiv.org/abs/physics/0104026">physics/0104026</a>
+		<li>" Zipf's Law in Importance of Genes for Cancer
+Classification Using Microarray Data," <a
+href="http://arxiv.org/abs/physics/0104028">physics/0104028</a>
+		</ul>
+	<li>Wentian Li, Fengzhu Sun and Ivo Grosse, "Extreme Value Distribution
+Based Gene Selection Criteria for Discriminant Microarray Data Analysis Using
+Logistic Regression", <a
+href="http://arxiv.org/abs/q-bio.QM/0403038">q-bio.QM/0403038</a>
+	<li>Wentian Li and Yaning Yang, "How Many Genes Are Needed for a
+Discriminant Microarray Data Analysis?" <a
+href="http://arxiv.org/abs/physics/0104029">physics/0104029</a>
+	<li>Christopher Loose, Kyle Jensen, Isidore Rigoutsos and Gregory
+Stephanopoulos, "A linguistic model for the rational design of antimicrobial
+peptides", <a href="http://dx.doi.org/10.1038/nature05233"><cite>Nature</cite>
+<strong>443</strong> (2006): 867--869</a>
+	<li>Felix Naef, Daniel A. Lim, Nila Patil and Marcelo O. Magnasco,
+"From Features to Expression: High-Density Oligonucleotide Array Analysis
+Revisited," <a href="http://arxiv.org/abs/physics/0102010">physics/0102010</a>
+	<li>Felix Naef, Nicholas D. Socci, and Marcelo Magnasco, "Extracting
+more signal at high intensities in oligonucleotide arrays," <a
+href="http://arxiv.org/abs/physics/0205031">physics/0205031</a>
+	<li>Jerome K. Percus, <cite>Mathematics of Genome Analysis</cite>
+	<li>Pavel A. Pevzner, <cite>Computational Molecular Biology: An
+Algorithmic Approach</cite>
+	<li>Y. Sakakibara, "Grammatical Inference in Bioinformatics", <a
+href="http://dx.doi.org/10.1109/TPAMI.2005.140"><cite>IEEE Transactions on
+Pattern Analysis and Machine Intelligence</cite> <strong>27</strong> (2005):
+1051--1062</a>
+	<li>David Sankoff and Joseph Kruskal (eds.), <cite>Time Warps, String
+Edits, and Macromolecules: The Theory and Practice of Sequence
+Comparison</cite>
+	<li>Federico Mattia Stefanini, "Identification of Highly Informative
+Molecular Profile Components Using Genetic Algorithms," SFI Working Paper
+98-05-42
+	<li>James Tisdall, <citE>Beginning Perl for Bioinformatics</cite>
+	<li>Erik van Nimwegen, Mihaela Zavolan, Nikolaus Rajewsky and Eric
+D. Siggia, "Probabilistic Clustering of Sequences: Inferring new bacterial
+regulons by comparative genomics," <a
+href="http://arxiv.org/abs/physics/0206045">physics/0206045</a>
+	<li>Jean-Philippe Vert, "Kernel methods in genomics and computational
+biology", <a href="http://arxiv.org/abs/q-bio.QM/0510032">q-bio.QM/0510032</a>
+	<li>Jean-Philippe Vert and Minoru Kanehisa, "Graph-driven features
+extraction from microarray data," <a
+href="http://arxiv.org/abs/physics/0206055">physics/0206055</a>
+	<li>Jason L. T. Wang, Bruce A. Shaprio and Dennis Shasha (eds.),
+<cite>Pattern Discovery in Biomolecular Data: Tools, Techniques, and
+Applications</citE>
+	<li>Chris Wiggins and Ilya Nemenman, "Process Pathway Inference via
+Time Series Analysis," <a
+href="http://arxiv.org/abs/physics/0206031">physics/0206031</a>
+	<li>Andrey Zinovyev (any relation to <em>that</em> Zinoviev?), <a href="http://www.ihes.fr/~zinovyev/">Genome Visualization Tools</a>
+	</ul>
+
+<ul>To write:
+	<li>Kristina Lisa Shalizi, CRS, Walter Fontana, "Pattern Discovery in
+Artificially Evolved RNA Sequences"
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/bioinformatics.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/bioinformatics.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

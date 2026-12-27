@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Misspecification in Statistical Models</title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Misspecification in Statistical Models</h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 24 Apr 2026 14:34</i>
+<br><i><a href="faq.html#5.4">First version</a>: 24 April 2026</i>
+
+<hr>
+
+<P>
+
+
+<P>A statistical model is a family of probability distributions, indexed by
+either a finite vector ("parametric") or an infinite-dimensional object like a
+function ("nonparametric").  (Yes yes conditional distributions, conditional
+expectations, etc., if you can make those quibbles you can make the
+modifications.)  The model is well-specified if the true data-generating
+distribution is somewhere in the family.  If the true distribution is not
+in the family, then the model is mis-specified, at least for that problem.
+
+<P>Obviously there are very few situations where we should think our models
+are actually well-specified, but mis-specified models are much harder to
+wrap our heads around.
+
+<ul>Things I want to understand better:
+	<li>Parameter estimation in mis-specified models.  (The sandwich variance matrix is our friend, but I feel like things need to go beyond that.)
+	<li>Hypothesis testing and confidence sets for mis-specified models,
+which feels like it has to tie in to ---
+	<li>Parameter interpretation for mis-specified models.
+	<li>Mis-specification testing and model checking.
+	<li>Specification searches.
+	</ul>
+
+<ul>See also:
+	<li><a href="statistics.html">Statistics</a>
+	</ul>
+
+
+<ul>Recommended, big picture:
+	<li>Halbert White, <a href="../reviews/white-on-specification/"><cite>Estimation, Inference and Specification Analysis</cite></a>
+	</ul>
+
+<ul>Recommended, close-ups:
+	<li>Bruce Lindsay and Liawei Liu, "Model Assessment Tools for a Model
+False
+World", <a href="https://doi.org/10.1214/09-STS302"><cite>Statistical
+Science</cite> <strong>24</strong> (2009): 303--318</a>, <a href="http://arxiv.org/abs/1010.0304">arxiv:1010.0304</a>
+[Their model-adequacy index is, essentially, the number of samples needed to
+detect the falsity of the model with some reasonable, pre-set level of power,
+with fixed size/significance level.  This is a very natural quantity.  In fact,
+by results which go back to Kullback's book, the power grows exponentially,
+with a rate equal to the Kullback-Leibler divergence rate.  (More exactly, one
+minus the power goes to zero exponentially at that rate, but you know what I
+meant.)  <a href="large-deviations.html">Large deviations theory</a> includes
+generalizations of this result.  Many statisticians, I'd guess, would prefer
+the Lindsay-Liu index because will feel it more natural to them to gauge error
+in terms of a sample size rather than bits, but to each their own.]
+	</ul>
+
+<ul>Recommended, historical interest:
+	<li>Peter J. Huber
+		<ul>
+		<li><a href="http://doi.org/10.1214/09-LNMS5705">"On the Non-Optimality of Optimal Procedures"</a>, pp. 31--46 in Javier Rojo (ed.), <cite>Optimality: The Third Erich L. Lehmann Symposium</cite>
+		<li>"The behavior of maximum likelihood estimates under nonstandard conditions", <a href="http://projecteuclid.org/euclid.bsmsp/1200512988"><cite>Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 1 (Univ. of Calif. Press, 1967), pp. 221--233</a>
+		</ul>
+	</ul>
+
+<ul>Modesty forbids me to recommend:
+	<li>CRS, "Dynamics of Bayesian Updating with Dependent Data and Misspecified
+Models",
+<a href="https://doi.org/10.1214/09-EJS485"><cite>Electronic Journal of
+Statistics</cite> <strong>3</strong> (2009):
+1039--1074</a>, <a href="http://arxiv.org/abs/0901.1342">arxiv:0901.1342</a>
+	<li>Sabina J. Sloman, Daniel M. Oppenheimer, Stephen B. Broomell, and CRS, "Characterizing the robustness of Bayesian adaptive experimental designs to active learning bias", <a href="http://arxiv.org/abs/2205.13698">arxiv:2205.13698</a>
+	</ul>
+
+<ul>To read:
+	<li>Cuimin Ba, "Robust Misspecified Models", <a href="https://doi.org/10.1257/aer.20240246"><cite>American Economic Review</cite> <strong>116</strong> (2026): 1340--1379</a>
+	<li>Pierpaolo De Blasi and Stephen G. Walker, "Bayesian Estimation of the Discrepancy with Misspecified Parametric Models", <a href="https://doi.org/10.1214/13-BA024"><cite>Bayesian Analysis</cite> <strong>8</strong> (2013): 781--800</a>
+	<li>Oscar Kempthorne, "The classical problem of inference--goodness of fit", <a href="http://projecteuclid.org/euclid.bsmsp/1200512989">Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</cite>, Vol. 1, 235--249</a>
+	<li>Vladimir N. Minin, John D. O'Brien, Arseni Seregin, "Empirically
+corrected estimation of complete-data population summaries under model
+misspecification", <a href="http://arxiv.org/abs/0911.0930">arxiv:0911.0930</a>
+	<li>William Perkins, Mark Tygert, Rachel Ward, "Significance testing without truth", <a href="http://arxiv.org/abs/1301.1208">arxiv:1301.1208</a>
+	</ul>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/misspecification.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/misspecification.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

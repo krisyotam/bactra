@@ -48,7 +48,7 @@ window.MathJax = {
 };
 </script>
 
-
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script> 
 
 
 
@@ -59,15 +59,15 @@ window.MathJax = {
 <div class="left">
 <h2>Computational Statistics</h2>
 
-<i><a href="faq.html#5.4">Last update</a>: 21 Apr 2025 21:17</i>
-<br><i><a href="faq.html#5.4">First version</a>: </i>
+<i><a href="faq.html#5.4">Last update</a>: 22 Jul 2026 21:56</i>
+<br><i><a href="faq.html#5.4">First version</a>: 28 March 2009</i>
 
 <hr>
 
 <P>
 
 
-<P>&mdash; I am drawing a somewhat arbitrary terminological divide between
+<P>--- I am drawing a somewhat arbitrary terminological divide between
 "<a href="statistical-computing.html">statistical computing</a>", meaning computing environments for statistical data
 analysis, and "computational
 statistics", meaning computational methods of special relevance to
@@ -77,16 +77,34 @@ statistics", except that some of the most relevant algorithms aren't very
 numerical.)  When I teach statistical computing, only part of what I teach
 is actually computational statistics...
 
+<P>(<em>Non</em>-computational statistics embraces theory, methodology, and
+applications or calculations where the computations are too trivial to be an
+object of study in their own right.  The last of these is, I admit, a moving
+target.  Today, taking the mean of a million people's incomes is
+computationally trivial.  [Or, trivial once we have all the incomes recorded,
+and once we believe the records; measurement
+is <a href="measurement.html">another can of worms</a>.]  But it would not be
+trivial with only pencil and paper, and then one would need to think carefully
+about how to arrange the work of the human beings doing the addition.  [Recall
+that "computer" was originally a line of work, like "baker" or "sweeper".]
+How tricky, exactly, a problem needs to be before it graduates to "computational
+statistics", I decline to state.)
+
+<P>Right now, I am stashing a lot of stuff about estimating models with
+latent variables here, but it may end up deserving its own notebook.
+
 
 <ul>See also:
 	<li><a href="bootstrap.html">Bootstrap</a>
-	<li><a href="computation.html">Computation</a>
+	<li><a href="computation.html">Computation / Automata Theory / Formal Languages</a>
 	<li><a href="cross-validation.html">Cross-Validation</a>
 	<li><a href="data-mining.html">Data Mining</a>
+	<li><a href="experimental-design.html">Experimental Design</a>
 	<li><a href="indirect-inference.html">Indirect Inference</a>
 	<li><a href="monte-carlo.html">Monte Carlo</a>
 	<li><a href="optimization.html">Optimization</a>
 	<li><a href="programming.html">Programming</A>
+	<li><a href="simulation-based-inference.html">Simulation-Based Inference</a>
 	<li><a href="simulations.html">Simulations</a>
 	<li><a href="statistical-computing.html">Statistical Computing</a>
 	<li><a href="statistics.html">Statistics</a>
@@ -96,14 +114,22 @@ is actually computational statistics...
 
 <ul>Recommended, bigger picture:
 	<li>Michael I. Jordan, "On statistics, computation and scalability",
-<a href="http://dx.doi.org/10.3150/12-BEJSP17"><cite>Bernoulli</cite> <strong>19</strong> (2013): 1378--1390</a>
-	<li>John F. Monahan, <citE>Numerical Methods of Statistics</cite>
+<a href="https://doi.org/10.3150/12-BEJSP17"><cite>Bernoulli</cite> <strong>19</strong> (2013): 1378--1390</a>
+	<li>John F. Monahan, <a href="http://bactra.org/weblog/algae-2012-10.html#monahan"><cite>Numerical Methods of Statistics</cite></a>
 	</ul>
 
+\[
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\]
+
 <ul>Recommended, very miscellaneous close-ups:
-	<li>Venkat Chandrasekaran and Michael I. Jordan, "Computational and Statistical Tradeoffs via Convex Relaxation", <a href="http://dx.doi.org/10.1073/pnas.1302293110">Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): E1181--E1190</a>, <a href="http://arxiv.org/abs/1211.1073">arxiv:1211.1073</a>
-	<li>Guosheng Yin, Yanyuan Ma, Faming Liang, and Ying Yuan, "Stochastic Generalized Method of Moments", <a href="http://dx.doi.org/10.1198/jcgs.2011.09210"><cite>Journal of
-Computational and Graphical Statistics</cite> forthcoming (2011)</a>
+	<li>Venkat Chandrasekaran and Michael I. Jordan, "Computational and Statistical Tradeoffs via Convex Relaxation", <a href="https://doi.org/10.1073/pnas.1302293110">Proceedings of the National Academy of Sciences</cite> (USA) <strong>110</strong> (2013): E1181--E1190</a>, <a href="http://arxiv.org/abs/1211.1073">arxiv:1211.1073</a>
+	<li>Michael Kane, John W. Emerson, Stephen Weston,
+"Scalable Strategies for Computing with Massive Data",
+<a href="http://www.jstatsoft.org/v55/i14"><cite>Journal of Statistical
+Software</cite> <strong>55</strong> (2013): 14</a>
+	<li>Norman Matloff, "Software Alchemy: Turning Complex Statistical Computations into Embarrassingly-Parallel Ones", <a href="http://arxiv.org/abs/1409.5827">arxiv:1409.5827</a> [I think this "chunk-and-average" approach can be extended.  In the first place, I don't think the restriction to Gaussian asymptotics is essential.  Say that \( \Var{\hat{\theta}_n} \rightarrow \Sigma/n \), or really that \( n \Var{\hat{\theta}_n} \rightarrow \Sigma \).  If we divide the data up into \( r \) chunks, each of size \( k=n/r \), in Matloff's regime, where \( r \) stays fixed as \( n \) grows, the estimate from each chunk will have a variance matrix of approximately \( r\Sigma/n \).  Assuming IID chunks, when we average the chunk-wise estimates we will kill the factor of \( r \).  So we'll get the same asymptotic variance from the chunked-and-averaged estimator as from the full-data estimator, even if the limiting distribution is non-Gaussian.  Second, under suitable <a href="mixing-and-weak-dependence.html">mixing assumptions</a>, one should be able to extend this straightforwardly to dependent data, as in <a href="https://arxiv.org/abs/1902.07425">Lunde (2019)</a>'s discussion of sample splitting.  Each chunk is entering the large-\( k \) asymptotic regime, and the dependence between chunks is small (limited to the few data points on either side of a chunk boundary).  An interesting question would be whether the number of chunks can grow with \( n \).]
+	<li>Guosheng Yin, Yanyuan Ma, Faming Liang, and Ying Yuan, "Stochastic Generalized Method of Moments", <a href="https://doi.org/10.1198/jcgs.2011.09210"><cite>Journal of Computational and Graphical Statistics</cite> <strong>20</strong> (2011): 714--727</a>
 	</ul>
 
 
@@ -112,37 +138,29 @@ Computational and Graphical Statistics</cite> forthcoming (2011)</a>
 	<li>Johannes Bl&ouml;mer, Kathrin Bujna, Daniel Kuntze,
 "A Theoretical and Experimental Comparison of the EM and SEM Algorithm",
 <a href="http://arxiv.org/abs/1310.5034">arxiv:1310.5034</a>
-	<li>Luc Devroye, <cite><a href="http://cg.scs.carleton.ca/~luc/rnbookindex.html">Non-Uniform Random Variate Generation</a></cite>
-	<li>James E. Gentle, <cite>Elements of Computational
-Statistics</cite>
-	<li>J. E. Gentle, W. H&auml;rdle, Y. Mori (eds.), <cite>Handbook of Computational Statistics</cite>
+	<li>Luc Devroye, <a href="http://cg.scs.carleton.ca/~luc/rnbookindex.html"><cite>Non-Uniform Random Variate Generation</cite></a>
+	<li>James E. Gentle, <a href="https://doi.org/10.1007/978-0-387-98144-4"><cite>Elements of Computational Statistics</cite></a>
+	<li>James E. Gentle, Wolfgang H&auml;rdle, Yuichi Mori (eds.), <a href="https://doi.org//10.1007/978-3-642-21551-3"><cite>Handbook of Computational Statistics</cite></a>
+	<li>Mark Girolami, Anne-Marie Lyne, Heiko Strathmann, Daniel Simpson, Yves Atchade, "Playing Russian Roulette with Intractable Likelihoods", <a href="http://arxiv.org/abs/1306.4032">arxiv:1306.4032</a>
 	<li>Matt Hoffman, David M. Blei, Chong Wang and John Paisley, "Stochastic Variational Inference", <a href="http://arxiv.org/abs/1206.7051">arxiv:1206.7051</a>
-	<li>Michael Kane, John W. Emerson, Stephen Weston,
-"Scalable Strategies for Computing with Massive Data",
-<a href="http://www.jstatsoft.org/v55/i14"><cite>Journal of Statistical
-Software</cite> <strong>55</strong> (2013): 14</a>
-	<li>Robert Mariano, Til Schuermann and Melyvn J. Weeks
-(eds.), <cite>Simulation-Based Inference in Econometrics: Methods and
-Applications</cite>
-	<li>Norman Matloff, "Software Alchemy: Turning Complex Statistical Computations into Embarrassingly-Parallel Ones", <a href="http://arxiv.org/abs/1409.5827">arxiv:1409.5827</a>
 	<li>National Research Council
 		<ul>
-		<li><cite><a href="http://www.nap.edu/catalog/1910.html">The
-Future of Statistical Software</a></cite>
-		<li><cite><a href="http://books.nap.edu/html/massdata/">Massive
-Data Sets</a></cite>
+		<li><a href="http://www.nap.edu/catalog/1910.html"><cite>The
+Future of Statistical Software</cite></a>
+		<li><a href="http://books.nap.edu/html/massdata/"><cite>Massive
+Data Sets</cite></a>
 		</ul>
 	<li>Jeffrey S. Racine, "A Primer on Regression Splines" [<a href="https://cran.r-project.org/web/packages/crs/vignettes/spline_primer.pdf">PDF preprint</a>]
 	<li>Rajesh Ranganath, Sean Gerrish, David Blei, "Black Box Variational Inference", <a href="http://jmlr.org/proceedings/papers/v33/ranganath14.html">AI Stats 2014</a>
 	<li>Thomas J. Santner, Brian J. Williams and William
-J. Note, <cite>Design and Analysis of Computer Experiments</cite>
+J. Note,  <a href="https://doi.org/10.1007/978-1-4939-8847-1"><cite>Design and Analysis of Computer Experiments</cite></a>
 	<li>Sonnenberg et al., "The SHOGUN Machine Learning Toolbox",
 <a href="http://jmlr.csail.mit.edu/papers/v11/sonnenburg10a.html"><cite>Journal of Machine Learning Research</cite> <strong>11</strong> (2010): 1799--1802</a>
 	<li>James C. Spall, <cite>Introduction to Stochastic Search and
 Optimization</cite> [<a href="http://www.jhuapl.edu/ISSO">Book website</a>]
-	<li>Ronald A. Thisted, <cite>Elements of Statistical Computing</cite>
+	<li>Ronald A. Thisted, <a href="https://doi.org/10.1201/9780203758212"><cite>Elements of Statistical Computing</cite></a>
 	<li>Mitchell Watnik, "Early Computational Statistics",
-<a href="http://dx.doi.org/10.1198/jcgs.2011.204b"><cite>Journal of Computational and Graphical
+<a href="https://doi.org/10.1198/jcgs.2011.204b"><cite>Journal of Computational and Graphical
 Statistics</cite> <strong>20</strong> (2011): 811--817</a>
 	</ul>
 

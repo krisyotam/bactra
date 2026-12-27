@@ -1,0 +1,268 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link href="https://bactra.org/plain-style.css" rel="stylesheet" type="text/css">
+
+<title>Complexity, Entropy and the Physics of <tt>gzip</tt></title>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+<P>
+
+<P></P><!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+<!-- but only IF mathmode is activated via meta_mathmode !-->
+
+
+<script> 
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+
+
+
+
+
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>
+
+<div class="text">
+<div class="left">
+<h2>Complexity, Entropy and the Physics of <tt>gzip</tt></h2>
+
+<i><a href="faq.html#5.4">Last update</a>: 02 Dec 2003 13:38</i>
+<br><i><a href="faq.html#5.4">First version</a>: </i>
+
+<hr>
+
+<P>
+
+
+
+
+
+
+<P>Recently, a lot of papers have been published in the physics literature
+where people try to use standard file-compression algorithms, particularly the
+<tt>gzip</tt> implementation of the Lempel-Ziv algorithm, to estimate the
+<a href="algorithmic-information-theory.html">algorithmic information content
+(a.k.a. Kolmogorov complexity)</a> of data-sources, and/or their entropy rates.
+These are both very bad ideas. [I will add references to the offending papers
+later.]  My apologies, before we go any further, to the actual "complexity,
+entropy and physics of information" group, which knows better than this!
+
+<P>I wrote a dead-simple program which uses an additive pseudo-random number
+generator to produce a sequence of ASCII characters, either 0 or 1.  The size
+of the program, compiled on my desktop Linux box, was 15574 bytes.  This
+includes a particular <em>fixed</em> seed for the random number generator.  The
+program took one input, which was the number of characters N to output, which
+can be encoded in (approximately) log(N) bits.  So the algorithmic information
+content of the output is at most 15574 + (1/8)log(N) bytes.  (All logarithms
+are of course to base 2.)
+
+<P>Having generated pseudo-random strings from this program, I then ran
+<tt>gzip</tt> on them.  One would hope for a compression ratio of approximately
+1/8, at least for large strings, because ASCII uses eight bits per character,
+whereas there are really only two possibilities in the output.  (A better
+comparison would've been for me to write directly to a binary file, without
+using ASCII, but I'm lazy; I'll get to that later.)  The original data can then
+be regenerated from the combination of the compressed file and the
+<tt>gunzip</tt> program.  On my system, that program is 53716 bytes in size.
+So the "zipper" estimate of the algorithmic information content of the output
+of my pseudo-random number generator is as follows.  (I have rounded up all
+fractions to the next largest byte, to try and reduce the advantage of the
+actual generating program.)</p>
+
+<center> <table>
+<tr><td align=center>N</td><td align=center>gzip</td><td>generator</td></tr>
+<tr><td>10^1</td> <td align=right>53,760</td> <td align=right>15,575</td></tr>
+<tr><td>10^2</td> <td align=right>53,793</td> <td align=right>15,575</td></tr>
+<tr><td>10^3</td> <td align=right>53,959</td> <td align=right>15,576</td></tr>
+<tr><td>10^4</td> <td align=right>55,409</td> <td align=right>15,576</td></tr>
+<tr><td>10^5</td> <td align=right>69,686</td> <td align=right>15,577</td></tr>
+<tr><td>10^6</td> <td align=right>212,641</td> <td align=right>15,577</td></tr>
+<tr><td>10^7</td> <td align=right>1,643,233</td> <td align=right>15,577</td></tr>
+<tr><td>10^8</td> <td align=right>15,949,691</td> <td align=right>15,578</td></tr>
+</table>
+</center>
+
+<P>I didn't run it beyond that size, because my sysadmins would not be
+especially happy with my producing a a gigabyte of garbage to prove this point;
+some other time.
+
+<P>What this shows is that, even with a hundred million data points,
+<tt>gzip</tt> is not very good <em>at all</em> at finding a short compression
+of what is, after all, a linear dynamical system with some fairly simply
+nonlinearities added on top.  As an estimator of the Kolmogorov complexity, it
+sucks rocks.
+
+<P>Another purported use of <tt>gzip</tt> is to estimate the entropy rate of
+the source.  This is done either by dividing the length of the <tt>gzip</tt>ped
+output by N (call this the division methd), or as the incremental increase in
+the length of the compressed file when increasing N by 1 (call this the
+marginal method).  To be fair to the marginal method, one should really look at
+the increase for an additional m characters, divided by m, so I do this for m =
+10, m = 100 and m = 1000.  My pseudo-random number generator is periodic, so
+its entropy rate is exactly 0.  Here is how both of these methods ("division"
+and "marginal", respectively) did at estimating 0 bytes per character (to three
+decimal places, rounded):
+
+
+
+<center><table>
+<tr><td align=center>N</td> <td align=center>division</td> <td align=center>marginal (m=10)</td> <td align=center>(m=100)</td> <td align=center>(m=1000)</td></tr>
+<tr><td>10^1</td> <td align=left> 4.400</td> <td align=left> 1.000</td> <td align=left>0.400</td> <td align=left>0.206</td></tr>
+<tr><td>10^2</td> <td align=left> 0.770</td> <td align=left> 0.600</td> <td align=left>0.250</td> <td align=left>0.188</td></tr>
+<tr><td>10^3</td> <td align=left> 0.243</td> <td align=left> 0.500</td> <td align=left>0.210</td> <td align=left>0.175</td></tr>
+<tr><td>10^4</td> <td align=left> 0.169</td> <td align=left> 0.500</td> <td align=left>0.210</td> <td align=left>0.163</td></tr>
+<tr><td>10^5</td> <td align=left> 0.160</td> <td align=left> 0.400</td> <td align=left>0.200</td> <td align=left>0.166</td></tr>
+<tr><td>10^6</td> <td align=left> 0.159</td> <td align=left> 0.100</td> <td align=left>0.200</td> <td align=left>0.165</td></tr>
+<tr><td>10^7</td> <td align=left> 0.159</td> <td align=left> 0.600</td> <td align=left>0.180</td> <td align=left>0.163</td></tr>
+<tr><td>10^8</td> <td align=left> 0.159</td> <td align=left> 0.200</td> <td align=left>0.160</td> <td align=left>0.161</td></tr>
+</table></center>
+
+<P>Note that even if one pretended this was a genuine source of independent,
+identically-distributed coin flips, the entropy rate should be 0.125 bytes per
+character, not approximately 0.16 bytes.  It is exceedingly improbably that
+I've generated a sample which happens to look like it has an entropy rate that
+high.  (Back-of-the-envelope <a href="large-deviations.html">large
+deviations</a> calculation: the entropy of the empirical distribution relative
+to the true one would be on the order of 0.159-0.125 = 0.034 bytes per symbol,
+or 0.272 bits, so the probability would be approximately 2^(-0.272 N) =
+10^(-0.082 N) for large N.  This is a little dodgy because I should really
+search for the relative-entropy-minimizing distribution, but, again, this is a
+first cut.)  Now, Lempel-Ziv did prove that, asymptotically, the compressed
+length divided by the number of characters will be no larger than the entropy
+rate.  So the division method, at least, should asymptote to the entropy rate,
+and you can persuade yourself that this means the marginal method then should
+converge too.  But the key word here, again and again,
+is <em>asymptotically</em>: we have here a hundred million data points, but are
+evidently very, very far from the asymptote.  I for one do not find it
+plausible that vastly smaller empirical data sets reach the asymptotic
+regime.
+
+<P>There are, of course, other ways of measuring quantities like the entropy
+rate.  As it happens, I was involved in writing a program (<a
+href="http://bactra.org/CSSR/">CSSR</a>) for building hidden Markov models from
+sequential data, and part of the output of the program is a calculation of the
+entropy rate.  Here is what CSSR gives when it's configured to just fit a
+simple Markov chain to the data (Lmax = 1); results aren't notably different if
+I allow it to seek higher-order models.
+
+<center>
+<table>
+<tr><td align=center>N</td> <td align=center>CSSR</td></tr>
+<tr><td>10^1</td> <td align=left> 0.118682</td></tr>
+<tr><td>10^2</td> <td align=left> 0.123229</td></tr>
+<tr><td>10^3</td> <td align=left> 0.124990</td></tr>
+<tr><td>10^4</td> <td align=left> 0.124999</td></tr>
+<tr><td>10^5</td> <td align=left> 0.125000</td></tr>
+<tr><td>10^6</td> <td align=left> 0.125000</td></tr>
+<tr><td>10^7</td> <td align=left> 0.125000</td></tr>
+<tr><td>10^8</td> <td align=left> 0.125000</td></tr>
+</table>
+</center>
+
+<P>The point, of course, is not that Lempel-Ziv is a bad compression algorithm
+--- it's not! --- but that it was never designed to be used to estimate entropy
+rates (which can be done better using other tools) or algorithmic complexities
+(which in generally cannot be done).  The best screwdriver in the world makes
+a very bad butter-knife.
+
+<P>A possible objection is that a pseudorandom number generator is, of course,
+hard, and gives a much more convincing appearance of having no structure
+than one might expect from typical data-sets.  So, at some convenient
+later time, I'm going to try to supplement these (elementary) results with
+ones from some non-trivial dynamical system, and show that <tt>gzip</tt>
+doesn't do any better there, either.
+
+<P><strong>Update, 2 December 2003:</strong> There has been a surprisingly
+large (and positive) response to this.  Matthew Berryman points out that
+<tt>gzip</tt> includes some metadata in its compressed files, which presumably
+should be discounted; very true, but it won't affect the results substantially.
+More seriously, he reminds me that the Lempel-Ziv convergence result requires
+not just that the length of the data set grow without bound, but that the
+length of the phrases into which it is parsed must be unbounded, and that
+<tt>gzip</tt> is implemented with a fixed maximum phrase length, considerably
+smaller than 10^8.  I hadn't realized there was a limit on the phrase length,
+and suspect this is why the large-N entropy rate is so bad.  A different
+implementation of Lempel-Ziv, without that limit, would do better at that, but
+that doesn't help the published papers using <tt>gzip</tt>, and it's still a
+dumb thing to do.  Derek Abbott suggests that the whole issue could be avoided
+by replacing Shannon entropy with gz entropy, defined as the result of applying
+<tt>gzip.</tt> This elegant suggestion "has all the advantages of theft
+over honest toil", and accordingly I urge Derek to submit it to
+<cite>Physical Review Letters</cite> before somebody beats him to this prize.
+Kirk Stork wants to know what kind of results I'd get on the random bytes
+available from <a href="http://www.random.org/">random.org</a>, produced by
+sampling actual atmospheric noise; I'll post those here once I do that.
+Several people suggested using the logistic map at parameter settings where the
+true entropy rate is known (to some accuracy); this will be easy.  Finally, a
+number of people, whose names I elide out of courtesy, suggested replicating
+this analysis on the output of the <a
+href="http://www.elsewhere.org/cgi-bin/postmodern/">postmodernism
+generator</a>.
+
+<P><strong>Update, 16 April 2015</strong>: I should of course have given
+references to actual papers making these points.  The first which come to mind
+are Khmelev and Teahan's "On an Application of Relative Entropy"
+(<a href="http://arxiv.org/abs/cond-mat/0205521">arxiv:cond-mat/0205521</a>)
+and Goodman's "Extended Comment on 'Language Trees and Zipping'"
+(<a href="http://arxiv.org/abs/cond-mat/0202383">arxiv:cond-mat/0202383</a>).
+
+<P><em>See also</em>: <a href="entropy-estimation.html">Estimating Entropies
+and Informations</a>
+
+
+</p>
+
+</div>
+</div>
+
+<hr>
+
+<div class="footer"><P><a href="http://bactra.org/notebooks/cep-gzip.html">permanent link for this
+note</a> &nbsp; <a href="http://bactra.org/notebooks/cep-gzip.rss">RSS feed for this
+note</a></P></div>
+<div class="foot">
+
+<center>
+
+<cite><a href="http://bactra.org/notebooks">Notebooks</a></cite>: &nbsp;
+
+<a href="http://www.blosxom.com/">Powered by Blosxom</a>
+
+</center>
+
+</div>
+
+</body></html>

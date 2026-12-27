@@ -59,7 +59,7 @@ window.MathJax = {
 <div class="left">
 <h2>Half-Truths (at Best) about Calculus of Variations and Optimal Control</h2>
 
-<i><a href="faq.html#5.4">Last update</a>: 07 Jul 2025 13:38</i>
+<i><a href="faq.html#5.4">Last update</a>: 09 Apr 2026 10:51</i>
 <br><i><a href="faq.html#5.4">First version</a>: 8 May 2023</i>
 
 <hr>
@@ -173,7 +173,7 @@ most.  (Remember we're interested in the limit \( \epsilon \rightarrow 0 \).)
 <P>Notation notes at this point:
 <ul>
 <li>I'm using \( \nabla_q g(t, q, v) \) to mean the vector of \( d \) partial
-derivatives of \( f \) with respect to the \( d \) coordinates of \( q \)
+derivatives of \( g \) with respect to the \( d \) coordinates of \( q \)
 <li>Similarly for \( \nabla_v g(t, q, v) \).)
 <li>From here on when I write
 \( g^*(t) \) it'll be short-hand for \( g^*(t, x^*(t), \dot{x}^*(t)) \), and
@@ -314,8 +314,9 @@ them.  We can limit ourselves, as above, to situations where \( r(0) = r(T) = 0
 <P>Taylor-expanding to first order, and writing \( g^*(t) \) and \( f^*(t) \) as above,
 
 \begin{eqnarray}
-L[x^*+\delta, u^*+\epsilon r, p^*] - L[x^*, u^*, p^*] 
-& \approx & \int_{0}^{T}{\left( \delta(t) \cdot \nabla_q g^*(t) + \epsilon r (t) \cdot \nabla_v g^*(t) - p^*(t) \cdot \left(  \nabla_q f^*(t) \delta(t) + \epsilon  \nabla_v f^*(t) r(t)- \dot{\delta}(t) \right) \right) dt}
+L[x^*+\delta, u^*+\epsilon r, p^*] - L[x^*, u^*, p^*]  & \approx & \int_{0}^{T}{\left( \delta(t) \cdot \nabla_q g^*(t) 
+ + \epsilon r (t) \cdot \nabla_v g^*(t) \\
+ - p^*(t) \cdot \left(  \nabla_q f^*(t) \delta(t) + \epsilon  \nabla_v f^*(t) r(t)- \dot{\delta}(t) \right) \right) dt}
 \end{eqnarray}
 
 <P>(I am abusing notation <em>even more</em> by writing things like \( \nabla_q f \): since \( f \) is a \( \mathbb{R}^d \)-valued vector, this should be understood as a \( d \times d \) matrix.  Similarly, \( \nabla_v f \) is a \( d \times k \) matrix.)
