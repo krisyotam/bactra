@@ -1,0 +1,331 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, December 2015</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 31, 2015</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, December 2015</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> I have no taste.  Also, this month when I wasn't
+reading textbooks on regression, I was doped to the gills on a mixture of
+binged TV shows, serial audio fiction and flu medicine.
+
+<dl>
+<dt>Michael H. Kutner, Chris J. Nachtsheim and John
+Neter, <cite><a href="https://bookshop.org/a/124828/9780073014661"
+name="knw">Applied Linear Regression Models</a></cite>
+<dt>J. J. Faraway, <cite><a href="https://bookshop.org/a/124828/9781439887332" name="faraway">Linear Models with R</a></cite>
+<dt>Sanford Weisberg, <cite><a href="https://bookshop.org/a/124828/9780471663799" name="weisberg">Applied Linear Regression</a></cite>
+<dd>Having <a href="1115.html">taught undergraduate linear regression for the
+first time this year</a>, I had to pick a textbook, which meant reading a lot
+of them.  These were the three I made it through cover to cover.  Kutner et
+al. (henceforth KNW) is the one previously assigned for the class, and which we
+ended up keeping for reasons of continuity.  Farawy's and Weisberg's were
+optional.
+<dd>I have to say that over the course of the semester I came to really dislike
+KNW.  The mathematical level is very low &mdash; I don't think anyone could
+read it and come away with any notion of why the numerator and the denominator
+in an $F$ test statistic are independent, or even that an $F$ test is a
+specialization of a likelihood ratio test.  Which, OK, there's room for
+regression textbooks which aren't deeply into probability.  But it has a most
+unhelpful devotion to things which were never more than kludges adapted to the
+computing hardware of 1950 or even 1920, like ANOVA tables, and endless
+attention to transformations which try to make things look more Gaussian and/or
+additive, never mind what they do to the interpretations.  Against this, there
+are literally <em>four pages</em> on
+the <a href="http://bactra.org/weblog/652.html">bootstrap</a>, and while
+leave-one-out <a href="http://bactra.org/notebooks/cross-validation.html">cross-validation</a>
+is mentioned, multi-fold CV isn't.  It's almost as though the last forty years
+of statistics never happened.  This in turn makes the explanation of regression
+trees fitting (another four pages, including examples) totally obscure.  Now, I
+am sure that KNW <em>know</em> all this stuff perfectly well, but they
+don't <em>teach</em> it, at least not here, and I can't begin to fathom why.
+Even the data examples are small and antiquated and often just weak.  (Who
+tries to predict house prices without information on location?  Seriously,
+who?)
+<dd>Both Faraway and Weisberg are superior in several ways: neither goes far
+into probability, but they move much faster, they are more up to date about
+things like Gaussianity, ANOVA tables, non-linear models, etc. (*), their
+computing is better, and their examples are more serious.  Faraway has more
+material on shrinkage estimators (ridge regression, lasso) than Weisberg, and
+several chapters on experimental design, which Weisberg hardly touches on.  On
+the other hand, Weisberg does have a more gentle opening with material on
+scatterplots and on "simple" regression (i.e., with one predictor variable).
+At least with undergrads, starting soft like that is probably a good idea.
+<dd>None of the three books has an adequate discussion of causal inference,
+though again Faraway has the most; at least none of them say anything actively
+harmful on the matter.  All three put model diagnostics after parametric
+inference within the model, which I realize is the traditional order but makes
+little sense &mdash; why bother testing whether such-and-such a slope is
+exactly zero if the model is rubbish in the first place? (**)
+<dd>All three are outrageously priced, with KNW being by far the worst.  (When
+the Revolution comes, Big Textbook won't be the first up against the wall, but
+they'll get a low number***.)
+<dd>Clearly, I do not recommend KNW for self-study, though either Faraway or
+Weisberg should be fine.  I would need a truly compelling reason to assign KNW
+again in the future.  I would be happy to use either Faraway or Weisberg,
+leaning towards the former.
+
+<dd><span class="blognotes">*: E.g., Weisberg (sec. 9.3, p. 204): "The
+assumption of normal errors plays only a minor role in regression analysis.  It
+is needed primarily for inference with small samples, and even then the
+bootstrap ... can be used for inference.  Furthermore, nonnormality of the
+unosbervable errors is very difficult to diagnose in small samples by
+examination of residuals."  Or Faraway (sec. 3.2, p. 35): "It is not really
+necessary to specifically compute all the elements of the [ANOVA] table.  As
+the originator of the table, Fisher said in 1931, it is 'nothing but a
+convenient way of arranging the arithmetic.'  Since he had to do his
+calculations by hand, the table served a necessary purpose, but is not
+essential now."</span>
+<dd><span class="blognotes">**: Yes, there are circumstances where one might be
+interested in testing hypotheses about the best linear approximation, using a
+fixed set of variables, to the true regression.  But then you couldn't test
+procedures which assume there's no approximation error!
+(<a href="http://arxiv.org/abs/1404.1578">Cf.</a>)</span>
+<dd><span class="blognotes">***: Speaking of Big Textbook, my remarks are
+all about the 3rd edition of Weisberg, not the
+ <a href="https://bookshop.org/a/124828/9781118386088">4th
+edition</a>, which I haven't seen.  Some of the "new features" advertised by
+the publisher for the update, like covering the bootstrap, are actually in the
+3rd edition.</span>
+
+<dd><em>Disclaimer</em>: I am, supposedly,
+finishing <a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">my own
+textbook on statistics</a>.  But that book very deliberately presupposes a
+reader who has already gone through a course in linear regression, so it's not
+directly in competition with any of these.
+
+
+
+<dt><a href="https://en.wikipedia.org/wiki/Julius_Richard_Buchi">J. Richard B&uuml;chi</a>, <cite><a href="https://bookshop.org/a/124828/9780387969053" name="buchi">Finite
+Automata, Their Algebras and Grammars: Towards a Theory of Formal
+Expressions</a></cite> (ed. Dirk Siefkes)
+<dd>A presentation of automata theory, especially the theory of finite
+automata, as a branch of abstract algebra.  This was a manuscript left
+incomplete at the time of B&uuml;chi's death, edited, but not completed, by
+Siefkes (e.g., there are references to never-written sections).  While the
+writing is a bit self-indulgently opinionated (*), the interplay between
+algebraic and automata-theoretic ideas is very good.  Though it's probably not
+a useful introduction to either abstract algebra or abstract automata, this
+would have been really good for me to have read in graduate school, and might
+still be helpful for some on-going projects.
+<dd>*: File that under "takes one to know one".
+
+<dt>Max Gladstone, Margaret Dunlap, Mur Lafferty and Brian Francis
+Slattery, <cite><a href="https://www.serialbox.com/serials/555d1163ada6e26d95b9e785" name="bookburners">Bookburners</a></cite>
+<dd>Mind candy contemporary fantasy, in serial form, i.e., weekly installments
+of about 20--30 pages each.  It's enjoyable, and also an interesting experiment
+with replicating in prose the TV-show structure of mixing
+<a href="1117.html">forbidden-tome</a>-of-the-week episodes with ones that
+advance a larger-scale plot.  I liked the writing enough to track down other
+books by all four authors.
+
+<dt><cite><a href="http://theblacktapespodcast.com" name="black-tapes">The Black Tapes</a></cite>
+<dd>Imagine an NPR affiliate deciding to run a series about a skeptical
+paranormal investigator's unsolved cases.  Now make the stories much creepier
+than whatever you were imagining, and let the stories start to over-lap
+disquietingly as the season progresses....  (Also, make the voice of the
+reporter something I can actually stand to listen to, unlike the usual NPR
+voices, which I find only slightly more pleasant than the sound of nails on a
+chalkboard.)  The first season, all their currently is, ends on a cliff-hanger,
+but more is promised in January.
+
+<dt><cite><a href="http://www.welcometonightvale.com" name="nightvale">Welcome to Night Value</a></cite>
+<dd>Mentioning <cite>The Black Tapes</cite> reminds me that I have been meaning
+to plug this podcast for years.  (I believe I first found it
+through <a href="https://kate-nepveu.dreamwidth.org/864424.html">Kate
+Nepveu</a>.)  Each episode is, supposedly, about 25 minutes of community radio
+from the small high-desert American town of Night Vale.  Night Vale is a town
+full of high school football stars, vague yet menacing government agencies,
+hipster record stores, hooded figures, dog parks, sheriff's secret policemen,
+school boards dominated by sentient glowing clouds (ALL HAIL), librarians,
+smiling gods, teenage girls with an intense devotion to literature, opera
+houses, miniature civilizations found beneath bowling lanes, condos,
+unsupported old oak doors appearing out of nowhere, etc., etc., etc.  Some of
+the jokes build for months before coming to the pay-off.  It's
+<em>very</em> much my sort of thing (I am not sure if the friend for whom I
+bought the <a href="https://www.topatoco.com/merchant.mvc?Screen=PROD&Store_Code=TO&Product_Code=CPB-WTNV-SEESOMETHING-FLASK">"if you see something, say nothing and drink to forget"
+flask</a> has quite forgiven me), even though I find the musical interludes
+(a.k.a. "the weather") almost uniformly forgettable.
+
+<dt><a href="http://tuvalu.santafe.edu/~bowles/">Samuel Bowles</a>, <cite><a href="https://bookshop.org/a/124828/9781107601604" name="bowles">The New Economics of Inequality and Redistribution</a></cite> (in collaboration with Christina Fong, Herbert Gintis, Arjun Jayadev, and Ugo Pagano)
+<dd>A short little collection of lectures (180 pages including preface and
+math-y appendices), drawing on Bowles's papers from the 2000s.  (Hence the long
+list of collaborators.)  The Big Idea here is that egalitarianism has got a lot
+more room for maneuver than the current conventional wisdom and economics (to
+the extent those are different) holds.  "If I had to do a bumper sticker for
+the new economics of inequality it would be: INEQUALITY: IT DOESN'T WORK AND
+PEOPLE DON'T LIKE IT" (p. xiii).
+<dd>The "people don't like it" part is the work of Bowles and collaborators on
+strong reciprocity, which I've gone on about at excessive length for
+<a href="http://bactra.org/bulletin/homo-reciprocans.html">many years</a>.
+<dd>My remarks on the "it doesn't work part" have grown excessive, so I'll
+try to spin that off into a post on its own.
+<dd>ObDisclaimer: Sam is an acquaintance of long standing, both of us
+being affiliated with <a href="http://www.santafe.edu/">Santa Fe</a>.
+
+<dt><cite><a name="poi">Person of Interest</a></cite>
+<dd>Murder-of-the-week mind candy, with a flavoring of pre-crime.  That the
+makers of the Machine had, apparently, never encountered the
+concept <a href="630.html">"false positive"</a> is only too realistic, given
+what we know of how the national surveillance state thinks, but a few of them
+would have improved the show considerably.
+
+<dt><cite><a name="librarians">The Librarians</a></cite>
+<dd>Mind candy TV, adorable contemporary fantasy division.
+<dd>(Somebody must have written a good essay on the way American pop culture
+tries to assimilate any sort of voluntary community to a nuclear family: who?)
+
+<dt><a href="http://kathleengeorge.com/">Kathleen George</a>, <cite><a href="https://bookshop.org/a/124828/9780312569143" name="george">Simple</a></cite>
+<dd>Mind candy mystery, <a href="algae-2015-11.html#george">continuing</a> her
+series set in Pittsburgh; this time it's a politically motivated murder. (I
+refuse to call that a spoiler.)  The characterization remains very good, and
+the jail scenes are convincing.  The you-are-there details all concern
+neighborhoods I know very well, and are absolutely on target.
+
+<dt><a href="http://www.whimsydark.com/about/">Lila Bowen</a>, <cite><a href="https://bookshop.org/a/124828/9780316264310" name="bowen">Wake of Vultures</a></cite>
+<dd>Mind candy, young-adult western fantasy division.  Enjoyable enough that I
+will keep an eye out for the inevitable sequel.  (It's also a sign of the times
+that the protagonist of what is, in fact, a classically-formed western for
+young adults can be a part-Indian, part-black, bi-sexual girl raised in
+near-slavery who <a href="https://www.youtube.com/watch?v=NodqGzqc21M">wants to
+be a boy</a>.)
+<dd>ObLink: <a href="http://whatever.scalzi.com/2015/10/27/the-big-idea-lila-bown/">Author's self-presentation</a>.
+
+<dt><a href="https://en.wikipedia.org/wiki/Sir_Fitzroy_Maclean,_1st_Baronet">Fitzroy Maclean</a>, <cite><a href="https://bookshop.org/a/124828/9780141042848" name="maclean">Eastern Approaches</a></cite>
+<dd>This is, apparently, a minor classic, and I can quite see why.
+<dd>At the beginning, Maclean presents himself as a minor British diplomat in
+Paris in the 1930s, who got so bored with the diplomatic good life as
+to <em>ask</em> to be posted to Moscow.  There, he spent a lot of time creeped
+out by the purges, and plotting to travel to Central Asia, which he managed to
+do twice.  Those trips lead to some really nice passages, as well some which
+have been touched by the Racism Fairy.  ( Maclean presents his trips to Central
+Asia as entirely his own initiative, and for all I know he may not have been a
+spy, but British intelligence would've been idiots not to (at the very least)
+have debriefed him very thoroughly afterwards.)  On his return from Turkestan
+to Moscow he took in the trial of Bukharin, and was, for an upper class British
+conservative, surprisingly sympathetic to the Old Bolsheviks.
+<dd>In the second part, Maclean gets himself out of the diplomatic service into
+the regular army as a private, manages to get elected to Parliament (!), and
+posted to Egypt, where he joins the fledgling SAS, and has adventures in North
+Africa fighting the Italians, none of which could be considered a tactical
+success.  Abducting an Iranian general reputed to be in league with the
+Germans goes better, and provides the opportunity for an appreciation of
+<a href="https://en.wikipedia.org/wiki/Isfahan#Main_sights">Isfahan and its
+historic architecture</a>.
+<dd>The third, and best, part of the book is about his time with the Communist
+partisans in Yugoslavia.  His obvious respect and affection for the Yugoslavs
+in general, and for Tito and the other partisans in particular, comes through
+quite clearly, and there are remarkable passages of writing here, both about
+the country he was in and about the war.  He never goes out of his way to grind
+the reader's face in horrors, but he doesn't pretend it was at all a clean
+business, without ugliness, the way (mere) propaganda would.  He also never
+goes out of his way to present himself in a heroic light, though it's clear he
+did a lot more than just radio in requests for parachuted supplies.
+<dd>(Thanks to "ajay" at Unfogged for recommending this.)
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_detection.html">Pleasures of Detection, Portraits of Crime</a>;
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</a>;
+<a href="cat_the_progressive_forces.html">The Progressive Forces</a>;
+<a href="cat_afghanistan.html">Afghanistan and Central Asia</a>;
+<a href="cat_computation.html">Automata and Calculating Machines</a>;
+<a href="cat_mathematics.html">Mathematics</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 31, 2015 23:59 | <a href="http://bactra.org/weblog/algae-2015-12.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

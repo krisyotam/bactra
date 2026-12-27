@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>My First Applet</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 03, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/000221.html">&laquo; Testimony</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/000223.html">Friday Cat Blogging (Science Geek Department) &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">My First Applet</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: This post is about my learning Java
+so as to write a
+simple <a href="http://bactra.org/notebooks/cellular-automata.html">cellular
+automaton</a> as an applet.  If CAs interest you at all, your time will be much
+better spent at
+the <a href="http://psoup.math.wisc.edu/welcome.html">Primordial Soup
+Kitchen</a> than reading the rest of this post.
+
+<P>Judy Leemann, an old friend
+of <a href="http://www.stat.cmu.edu/~klinkner/">Kris's</a>, now finishing her
+MFA in Chicago, wanted images of a particular cellular automaton growth rule
+for an installation.  I volunteered to write her an applet to make some
+pictures of it, since I'd been wanting to learn Java for a while, and had even
+taken stabs in that direction last summer and the summer before.  After a week
+of coffee, head-scratching and gentle advice from Kris, here we
+are: <a href="http://bactra.org/research/cellularMoss/">red-fringed cellular
+moss</a>.  The rule, in case you're wondering, is a stochastic contract growth
+process, working as follows.  Cells are binary, with a four-cell (von Neumann)
+neighborhood.  If exactly one or exactly four of a cell's neighbors are
+occupied, it is eligible for growth.  At each point in time, exactly one
+eligible cell is selected, completely at random, and grown into.  Cells marked
+in red are eligible; cells marked in green were once eligible, but aren't any
+more.  While I like the colored pictures, the version I made for Judy's
+installation just shows the basic process, in the classic simplicity of black
+and white.
+
+<P>I did worry a bit, when I volunteered, that I'd run into problems because
+I'd never done any serious graphics programming, but that wasn't really an
+issue; this wasn't serious graphics programming either.  Much more trouble
+arose from the facts that (1) the good people at Sun decided, effectively, that
+before you write applets you should understand threads and (2) none of the
+teach-yourself-Java books I have explained this adequately.  Hard-to-find bugs
+were mostly my own damn fault, e.g., for not writing an <tt>equals</tt> method
+for a new class, and then comparing instances of that class.  There would've
+been many more of these if I'd had to deal with pointers.  Overall I'm pleased
+with the language, and with having learned it; if I'd done so <em>circa</em>
+1996 it might even have been a useful skill.
+
+<P>While I'm on the subject of teach-yourself-Java-books, I looked at quite a
+few, and found a lot of them less than helpful, and some even insultingly bad.
+Two were worthwhile.
+Budd's <cite><a
+href="https://bookshop.org/a/124828/0201612739">Understanding
+Object-Oriented Programming with Java</a></cite> is well-written, reasonably
+compact and seems quite sound; I liked the fact that it tries to explain the
+general ideology of object-orientation, and its roots in simulation.  Aside
+from more on applets, the main deficiency I could detect is that it doesn't
+cover Swing at all.  Niemeyer and
+Knudsen's <cite><a
+href=https://bookshop.org/a/124828/9780596008734">Learning
+Java</a></cite> is four times as long as Budd, but I think most of the extra
+bulk is from covering lots of the language features in detail, things which
+Budd leaves to the documentation as such.  Also, it has a really
+cute <a
+href="ftp://ftp.ora.com/pub/graphics/book_covers/hi-res/0596002858.jpg">cover</a>.
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_selfcentered.html">Self-Centered</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 03, 2004 21:21 | <a href="http://bactra.org/weblog/000222.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>"Proper scoring rules and linear estimating equations in exponential families" (Next Week at the Statistics Seminar)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 01, 2014</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/1098.html">&laquo; </a> | <a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">"Proper scoring rules and linear estimating equations in exponential families" (Next Week at the Statistics Seminar)</h3>
+
+<P>
+
+
+<blockquote><span class="blognotes"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>:
+Only of interest if you (1) care about estimating complicated statistical
+models, and (2) will be in Pittsburgh on Monday.</span></blockquote>
+
+<P>
+
+<dl>
+<dt><a href="http://www.stats.ox.ac.uk/~steffen/">Steffen Lauritzen</a>, "Proper scoring rules and linear estimating equations in exponential families"
+<dd><em>Abstract</em>: In models of high complexity, the computational burden involved in calculating the maximum likelihood estimator can be forbidding. Proper scoring rules (<a href="http://dx.doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2">Brier 1950</a>, <a href="http://www.jstor.org/stable/2984087">Good 1952</a>, <a href="http://dx.doi.org/10.1016/0041-5553(67)90040-7">Bregman 1967</a>, <a href="http://dx.doi.org/10.1090/S0002-9904-1977-14188-8">de Finetti 1975</a>) such as the logarithmic score, the Brier score, and others, induce natural unbiased estimating equations that generally lead to consistent estimation of unknown parameters. The logarithmic score corresponds to maximum likelihood estimation whereas a score function introduced by <a href="http://jmlr.org/papers/v6/hyvarinen05a.html">Hyv&auml;rinen (2005)</a> leads to linear estimation equations for exponential families.
+<dd>We shall briefly review the facts about proper scoring rules and their associated divergences, entropy measures, and estimating equations. We show how Hyv&auml;rinen's rule leads to particularly simple estimating equations for Gaussian graphical models, including Gaussian graphical models with symmetry.  
+<dd>The lecture is based on joint work with Philip Dawid, Matthew Parry, and Peter Forbes.  For a recent reference see: P. G. M. Forbes and S. Lauritzen (2013), "Linear Estimating Equations for Exponential Families with Application to Gaussian Linear Concentration Models", <a href="http://arxiv.org/abs/1311.0662">arXiv:1311.0662</a>.
+<dd><em>Time and place:</em> 4--5 pm on Monday, 7 April 2014, in 125 Scaife Hall.
+</dl>
+
+<P>Much of what I know
+about <a href="http://bactra.org/notebooks/graphical-models.html">graphical
+models</a> I learned from Prof. Lauritzen's <a href="https://bookshop.org/a/124828/9780198522195">book</a>.  His work
+on <a href="algae-2010-09.html#lauritzen">sufficienct statistics and extremal
+models</a>, and their connections
+to <a href="http://www.jstor.org/pss/4615945">symmetry</a>
+and <a href="http://www.jstor.org/pss/4615564">prediction</a>, has shaped how I
+think about big chunks of statistics,
+including <a href="http://www.stats.ox.ac.uk/~steffen/teaching/grad/partial.pdf">stochastic
+processes and networks</a>.  I am really looking forward to this.
+
+<P>(To add some commentary purely of my own: I sometimes encounter the idea
+that frequentist statistics is somehow completely committed to maximum
+likelihood, and has nothing to offer when that fails, as
+it <a href="http://stat-www.berkeley.edu/users/rice/LeCam/papers/tech168.pdf">sometimes
+does</a> <a href="#n1" name="b1">[1]</a>. While I can't of course speak for
+every frequentist statistician, this seems silly.  Frequentism is a family of
+ideas about when probability makes sense, and it leads to some ideas about how
+to evaluate statistical models and methods, namely, by
+their <a href="http://bactra.org/reviews/error/">error properties</a>.  What
+justifies maximum likelihood estimation, from this perspective, is not the
+intrinsic inalienable rightness of taking that function and making it big.
+Rather, it's that in many situations maximum likelihood converges to the right
+answer (consistency), and in a somewhat narrower range will converge as fast as
+anything else (efficiency).  When those fail, so much the worse for maximum
+likelihood; use something else that is consistent.  In situations where
+maximizing the likelihood has nice mathematical properties but is
+computationally intractable, so much the worse for maximum likelihood; use
+something else that's consistent and
+tractable.  <a href="1017.html">Estimation by minimizing a well-behaved
+objective function</a> has many nice features, so when we give up on likelihood
+it's reasonable to try minimizing some other
+<a href="http://www.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf">proper
+scoring function</a>, but again, there's nothing which says we must.)
+
+<P><span class="blognotes"><a name="n1">[1]</a>: It's not worth my time today
+to link to particular examples; I'll just say that from my own reading and
+conversation, this opinion is not totally confined to the kind of website which
+proves that <a href="https://xkcd.com/305/">rule 34</a> 
+<a href="http://plover.net/~bonds/cultofbayes.html">applies even to Bayes's
+theorem</a>. <a href="#b1">^</a></span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 01, 2014 10:45 | <a href="http://bactra.org/weblog/1099.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

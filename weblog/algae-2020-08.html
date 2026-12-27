@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, August 2020</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 31, 2020</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, August 2020</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> I have no taste, and no qualifications to
+opine on the economics of the Internet or its implications.
+
+<P>I omit a number of books I read this month and didn't care for, but where my
+attempts at critique seem mean-spirited even to myself, and, worse, unlikely to
+inform anyone else.
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\DeclareMathOperator*{\argmin}{argmin}
+\]
+
+
+
+<dl>
+<dt><a href="https://www.science.org.au/fellowship/fellows/biographical-memoirs/christopher-charles-heyde-1939%E2%80%932008">Christopher C. Heyde</a>, <cite><a href="https://bookshop.org/a/124828/9780387982250" name="heyde">Quasi-Likelihood and Its Application: A General Approach to Optimal Parameter Estimation</a></cite> [<a href="https://link.springer.com/book/10.1007/b98823">SpringerLink</a>]
+
+<dd>The most basic sort of quasi-likelihood estimator is for regression problems.  It requires us to know the model's prediction for the conditional mean of \( Y \) given \( X=x \), say \( m(x;\theta) \), and the conditional variance of \( Y \), say \( v(x;\theta) \).  It then enjoins us to minimize variance-weighted squared errors:
+\[
+\hat{\theta} = \argmin_{\theta}{\frac{1}{n}\sum_{i=1}^{n}{\frac{\left(y_i - m(x_i;\theta)\right)^2}{v(x_i;\theta)}}}
+\]
+Equivalently, we solve the estimating equation
+\[
+\frac{1}{n}\sum_{i=1}^{n}{\frac{\nabla_{\theta} m(x_i;\theta)}{v(x_i;\theta)} \left(y_i - m(x_i;\theta)\right)} = 0
+\]
+(I've left in the \( \frac{1}{n} \) on the left-hand side to make it more evident that this last expression <em>ought</em> to converge to zero at, but only at, the right value of \( \theta \).)
+
+<dd>This is what we'd do if we thought \( Y|X=x \) had a Gaussian distribution
+\( \mathcal{N}(m(x;\theta), v(x,\theta)) \); the objective function above would
+then be (proportional to) the log-likelihood.  But there are many situations
+where a quasi-likelihood estimate works well, even if the real distribution
+isn't Gaussian.  If we're dealing with linear regression functions, for
+instance, the Gauss-Markov theorem tells us that weighted least squares is the
+minimum-variance linear estimator, Gaussian distribution or no Gaussian
+distribution.
+
+<dd>Heyde's book is about a broad family of quasi-likelihood estimators for
+lots of different stochastic processes.  The basic idea is to find functionals
+of these processes which involve both the data and the parameters, which will
+have expected value zero at, but only at, the right parameters.  (As with \(
+Y_i - m(X_i;\theta) \) in the regression example.)  More exactly, Heyde enjoins
+us to look for functionals which will
+be <a href="http://www.math.leidenuniv.nl/~avdvaart/timeseries/martCLT.pdf">martingale
+difference sequences</a>.  We then form linear combinations of these
+functionals and solve for the parameter which sets the combination to zero.
+(That is, we solve the estimating equation.)  The best weights in this linear
+combination (generally) reflect the variation in the martingale increments.
+This is an extremely flexible set-up which nonetheless lets Heyde prove some
+pretty useful results about the properties of his estimators, for a wide range
+of parametric and non-parametric problems involving stochastic processes.
+<dd>Recommended for readers who have both a sound grasp on likelihood-based
+estimation theory for IID data, <em>and</em> some knowledge of stochastic
+differential equations and martingale theory.  But good for those of us with
+those peculiar deformations.  <a href="http://bactra.org/weblog/algae-2020-08.html#heyde">&sect;</a>
+
+<dd><span class="blognotes">(I have been reading this, off and on, since 2002, but I have a rule about
+not recommending books until I've read them completely...)</span>
+
+
+<dt>Mike Carey and Elena Casagrande, <cite><a name="suicide-risk">Suicide Risk</a></cite> (vols. <a href="https://bookshop.org/a/124828/9781608863327">1</a>, <a href="https://bookshop.org/a/124828/9781608863600">2</a>, <a href="https://bookshop.org/a/124828/9781608863990">3</a>, <a href="https://bookshop.org/a/124828/9781608864614">4</a>, <a href="https://bookshop.org/a/124828/9781608867219">5</a>, <a href="https://bookshop.org/a/124828/9781608868148">6</a>)
+<dd>High quality comic book mind candy.  It's somewhat reminiscent, in style
+and theme, of classic Roger Zelazny (especially <cite><a href="https://bookshop.org/a/124828/9780061936456">Creatures of Light and
+Darkness</a></cite> and <cite><a href="https://dannyreviews.com/h/Lord_Light.html">Lord of Light</a></cite>), to the point where I'd be
+surprised if there wasn't direct influence.  This is, to be clear, a good thing.  <a href="http://bactra.org/weblog/algae-2020-08.html#suicide-risk">&sect;</a>
+
+<dt><cite><a href="https://bookshop.org/a/124828/9781607066910">Nowhere Men</a></cite>
+<dt><cite><a href="https://bookshop.org/a/124828/9781506724546">Forgotten Home</a></cite>
+<dt><cite><a href="https://bookshop.org/a/124828/9781616557577">Lady Killer</a></cite>
+<dt><cite><a href="https://bookshop.org/a/124828/9781683961765">Hobo Mom</a></cite>
+<dd>Further comic book mind candy, assorted (no particular order).  I'd read sequels to the first two.
+
+<dt>John McWhorter, <cite><a name="mcwhorter">Language Families of the World</a></cite>
+<dd>McWhorter is always at his best as a spirited and engaging expositor of
+linguistics to non-linguists.
+
+<dt><a href="https://smpa.gwu.edu/matthew-hindman">Matthew Hindman</a>, <cite><a href="https://bookshop.org/a/124828/9780691210209" name="hindman">The Internet Trap: How the Digital Economy Builds Monopolies and Undermines Democracy</a></cite> [<a href="https://www.jstor.org/stable/j.ctv36zrf8">JSTOR</a>]
+<dd>This is rather convincing, especially when it comes to the extreme
+inequality of attention online (<a href="#npowerlaws" name="bpowerlaws">*</a>), how little of that goes to local news, and
+why that does, indeed, undermine democracy.  One aspect of his explanation for
+all this is that <em>using</em> the Internet is very cheap because massive sums
+go into <em>building</em> the Internet.  That is, providing a service like a
+search engine, that covers as much as users have come to expect, with 
+results of competitive quality, and which handles huge numbers of users at high
+speed, requires massive investments in computing hardware, interface design,
+back-end software design, data acquisition, data storage, etc.  This creates
+very substantial barriers to entry, which are not going to go away.  (Even
+Microsoft, throwing billions of dollars and incredible other resources at the
+problem, is barely competitive in search with Google.)  Having assembled all
+this infrastructure, of course, the marginal cost of running one extra search
+on it is trivial, but the cost of getting to the first query is formidable.
+And similarly for streaming video, or doing just about anything else at
+"Internet scale".
+<dd>I found this argument completely convincing, but then I learned
+my <a href="https://www.jstor.org/stable/10.3998/mpub.10029">Brian Arthur</a>
+at my father's knee.
+<dd>There are also some economic models of why he thinks this inequality is
+intrinsic to the Internet, which are adaptations of the New Economic Geography
+models of Krugman et al.  Now, I have to say I do not think very much of these.
+The models presume that consumers have a taste for quality and a taste for
+rapidity of updates from content providers, and that the quality and the number
+of updates simply multiply together to give consumer utility.  But this plainly
+implies that our ideal is to be alerted continually to content we can just
+barely stand, and
+this <a href="http://bactra.org/weblog/dont-at-me.html">only <em>sounds</em>
+like an accurate description of Twitter</a>.  The equilibria would change
+drastically if he allowed for a decreasing marginal utility of updating
+frequency.  I don't think these models add all that much to the more empirical
+parts of the book, or the basic points about increasing returns.  <a href="http://bactra.org/weblog/algae-2020-08.html#hindman">&sect;</a>
+<dd><span class="blognotes"><a name="npowerlaws">*</a>: Portions of it are devoted to arguing that online attention follows a
+strict power law.  I don't think this is really necessary to the argument ---
+Hindman uses pure resampling in his simulations, so evidently <em>he</em>
+doesn't think so either --- but I do wish he'd not cite <a href="http://bactra.org/weblog/491.html">our paper</a> and then
+go on to use methods we demonstrated are just bad.  But this is me taking one
+of my hobby-horses for a turn around the ring, rather than a serious complaint. <a href="#bpowerlaws">^</a></span>
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_social_science.html">Commit a Social Science</a>;
+<a href="cat_detection.html">Pleasures of Detection, Portraits of Crime</a>;
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</a>;
+<a href="cat_actually.html">Actually, "Dr. Internet" Is the Name of the Monsters' Creator</a>;
+<A href="cat_linkage.html">Linkage</a>;
+<a href="cat_power_laws.html">Power Laws</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 31, 2020 23:59 | <a href="http://bactra.org/weblog/algae-2020-08.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

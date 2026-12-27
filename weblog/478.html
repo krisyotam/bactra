@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>"Statistical Methods for Modeling Dynamic Systems" Workshop</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 10, 2007</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/477.html">&laquo; Friday Abominable Snowman Molecular Phylogenetics Blogging</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/479.html">Eigenfactor (Why Oh Why Can't We Have a Better Academic Publishing System? Dept.) &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">"Statistical Methods for Modeling Dynamic Systems" Workshop</h3>
+
+<P>
+
+
+<P>...will be held July 9--13, 2007, at
+the <a href="http://www.crm.umontreal.ca/en/index.shtml">Centre de Recherches
+Math&eacute;matiques</a>, Universit&eacute; de Montr&eacute;al, organized by
+David Campell, <a href="http://www.bscb.cornell.edu/~hooker/">Giles Hooker</a>
+and
+<a href="http://www.psych.mcgill.ca/faculty/ramsay/ramsay.html">Jim Ramsay</a>.
+They could hardly have come up with something I'd be more into if they'd been
+trying (which they weren't):
+
+<blockquote>The term "dynamic system" typically implies a mathematical model
+expressed by a system of nonlinear differential or difference equations. Models
+of this nature have had a very long history in the physical sciences. More
+recently, these models have been employed for new areas such as clinical
+medicine, ecology, neurophysiology and the social sciences. There is, in
+addition, more and more attention given to assessing how well these models fit
+measured data in addition to displaying characteristics of the system being
+modeled at a qualitative level.
+
+<P>Statisticians have played a relatively limited role in these developments,
+in part because methods for fitting data with models of this nature that could
+spin off approaches to testing hypotheses and supplying confidence intervals
+for estimated quantities have not been easy to develop. Consequently, we have
+proposed this workshop as a means of bringing those working with dynamic models
+together with statisticians so as to stimulate further development,
+collaboration and application of statistical methodology in this important
+area.</blockquote>
+
+<P>Official
+website <a href="http://www.crm.umontreal.ca/Methods07/index_e.shtml">here</a>
+(or, in
+French, <a href="http://www.crm.umontreal.ca/Methods07/index.shtml">here</a>).
+Financial support is available for graduate students.
+
+<P>This is also a good occasion to plug some of the work of the organizers,
+which I've been meaning to do since Hooker
+came <a href="http://www.stat.cmu.edu/">here</a> to give a talk about a year
+ago:
+<dl>
+<dt>James Ramsay, Giles Hooker, David Campbell and Jiguo Cao, "Parameter Estimation for Differential Equations: A Generalized Smoothing Approach",
+<cite>Journal of the Royal Statistical Society</cite> <strong>forthcoming</strong> (2007), with discussion [<a href="http://www.bscb.cornell.edu/~hooker/ODE_Estimation.pdf">PDF preprint</a>]</dt> 
+<dd><em>Abstract</em>: We propose a new method for estimating parameters in non-linear differential equations. These models represent change in a system by linking the behavior of a derivative of a process to the behavior of the process itself. Current methods for estimating parameters in differential equations from noisy data are computationally intensive and often poorly suited to statistical techniques such as inference and interval estimation. This paper describes a new method that uses noisy data to estimate the parameters defining a system of nonlinear differential equations. The approach is based on a modification of data smoothing methods along with a generalization of profiled estimation. We derive interval estimates and show that these have good coverage properties on data simulated from chemical engineering and neurobiology. The method is demonstrated using real-world data from chemistry and from the progress of the auto-immune disease lupus.</dd>
+</dl>
+
+<P>There has been a lot of work in the physical and nonlinear dynamics
+communities
+on <a
+href="https://bookshop.org/a/124828/0521529026">reconstructing
+the state space of smooth dynamical systems</a>
+(a.k.a. "<a href="http://dx.doi.org/10.1103/PhysRevLett.45.712">geometry from a
+time series</a>"), which more or less assumes that the time series you're
+interested in is the solution to a set of nonlinear differential equations.
+(Much of my <a href="http://bactra.org/research/">own work</a> has been based
+on these ideas,
+as <a
+href="http://www.santafe.edu/~cmg/compmech/pubs/ISCTitlePage.htm">extended</a>
+to certain kinds of discrete stochastic processes.)  What it concentrates on
+are the "qualitative" properties of the system, like
+the <a
+href="http://en.wikipedia.org/wiki/Attractor#Types_of_attractors">geometric
+type of the attractor</a>, or
+the <a href="http://en.wikipedia.org/wiki/Lyapunov_exponent">Lyapunov
+exponents</a>.  (More exactly, "qualitative" here means "left alone by a smooth change of coordinates", or in the jargon "invariant under a
+<a href="http://en.wikipedia.org/wiki/Diffeomorphism">diffeomorphism</a>".
+This is how the numerical values of the Lyapunov exponents, i.e., quantities,
+get to be "qualitative".)  The strength of these methods --- not needing to
+know the actual variables comprising the physical state, or the precise form of
+the dynamics --- is also their weakness; they can tell us that we're dealing
+with a <a href="http://en.wikipedia.org/wiki/Limit_cycle">limit cycle</a>, but
+not (say) how strongly the calcium and potassium concentrations are coupled.
+
+<P>To answer questions of the latter sort, we need information about the form
+of the equations of motion and their parameters.  Perhaps oddly, the nonlinear
+dynamics community has done less work on these questions.  (Less, but
+not <a
+href="http://cse.ucdavis.edu/~cmg/compmech/pubs/EoMfaDSTitlePage.htm">exactly</a> <a
+href="http://dx.doi.org/10.1016/S0375-9601(00)00548-X">none</a>.)  But this is
+precisely what Ramsay et al. are doing, by ingeniously using existing
+<a
+href="http://www.ec-securehost.com/SIAM/CB59.html">spline-smoothing</a>
+techniques to learn the parameters of the equations of motion in a
+statistically reliable manner.  This opens the door to testing hypotheses about
+those parameters (<em>are</em> calcium and potassium concentrations coupled?
+are they as strongly coupled as other experiments would suggest?, etc.),
+estimating errors, and all the other conveniences of statistical inference.
+Those of us who care about modeling dynamics should all be <em>very</em>
+interested in what these two approaches can be made to say to each other.
+
+<P><font size="-1">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_physics.html">Physics</a>
+</font>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 10, 2007 18:00 | <a href="http://bactra.org/weblog/478.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

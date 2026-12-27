@@ -1,0 +1,520 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>No, Really, Some of My Best Friends Are Data Scientists</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 25, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/924.html">&laquo; Acknowledgments</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/926.html">Undergraduate Capacity Control &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">No, Really, Some of My Best Friends Are Data Scientists</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 3500+ words on the scope of
+statistics, the teaching of statistics, and "data science".  Drafted in
+October, forgotten until now, when I stumbled across it again in the course of
+prepping for next
+week's <a href="http://www.amstat.org/meetings/jsm/2012/onlineprogram/AbstractDetails.cfm?abstractid=303890">talk
+at JSM</a>.</blockquote>
+
+
+
+<P>A <a href="805.html">follow-up</a>, because
+lurkers<sup><a href="#n1" name="b1">1</a></sup> demanded it in e-mail, and
+Cathy
+posted <a href="http://mathbabe.org/2011/10/04/data-science-tools-vs-craft/">a
+response of sorts</a> as well.
+
+<P>I'll start, as I perhaps should have done, with the case <em>against</em>
+statistics.  Suppose you were exposed to that subject as a sub-cabalistic
+ritual of manipulating sums of squares and magical tables according to rules
+justified (if at all) only by a transparently false origin myth &mdash; that is
+to say, you had to endure what is still an all-too-common sort of
+intro. stats. class &mdash; or, perhaps worse, a "research methods" class whose
+content had fossilized before you were born<sup><a href="#n2"
+name="b2">2</a></sup>.  Suppose you then looked at the genuinely impressive
+things done by the best of those who call themselves "data scientists".  Well
+then no wonder you think "This is something new and wonderful"; and I would not
+blame you in the least for not connecting it with statistics.  Perhaps you
+might find some faint resemblance, but it would be like comparing a child's toy
+wagon to a Ducati.
+
+<P>Modern statistics is not like that, and has not been for decades.
+Statistics has been, since its beginning, a branch of applied mathematics which
+designs and analyses methods for drawing reliable inferences from imperfect
+(incomplete, limited, distorted, noisy) data.  ("Applied mathematics" doesn't
+quite have the right connotations; "mathematical engineering" would be
+better<sup><a href="#n3" name="b3">3</a></sup>.  Other branches of mathematical
+engineering include
+optimization, <a href="http://nature-of-computation.org/">computer science</a>,
+and, recursively, numerical analysis.)  Just as mechanical or electrical
+engineers, in order to design good machines and circuits, need to be able to
+analyze all kinds of machines and circuits, for us to design good inferential
+procedures, we need to analyze all sorts of methods of inference, and all sorts
+of reliability.  We have found stochastic models to be very useful for this, so
+we use probability; we have developed some specialized mathematical concepts
+and techniques for the analyses, which we
+call <a href="http://www.stat.cmu.edu/~larry/=stat705/">"statistical
+theory"</a>.  These are, or should be, always in the service of crafting
+methods of inference, being honest and careful about how reliable they are, and
+getting as much out of the data as we can.
+
+<P>To <a href="http://www.americanscientist.org/issues/pub/2010/3/the-bootstrap/1">repeat
+myself</a>, for a long time our theory about statistical-inference-in-general
+ran way, way ahead of what we could actually <em>do</em> with data, given the
+computational resources available to us.  Over the last, say, thirty years,
+those computational constraints have, of course, drastically relaxed, and
+suddenly powerful and flexible methods which were
+once <a href="http://dx.doi.org/10.1017/S001309150000359X">merely</a> <a href="http://www.jstor.org/stable/2281561">theoretical</a>
+objects
+became
+<a href="http://stat.ethz.ch/R-manual/R-patched/library/stats/html/smooth.spline.html">executable</a>
+ <a href="http://lib.stat.cmu.edu/R/CRAN/web/packages/gam/index.html">software</a>.  This in turn opened up new theoretical avenues, which led to new
+methods of inference, and so on.  This doesn't help with the fossils, and no
+doubt there are many places where it has not made its way down into the
+undergraduate curriculum, especially not into what is taught to
+non-statisticians.
+
+<P>None of this changes the fact that the skills of a "data scientist" are
+those of a modern statistician.  Let me quote from
+<a href="http://mathbabe.org/2011/09/25/why-and-how-to-hire-a-data-scientist-for-your-business/">Cathy's
+first post</a> at some length:
+<blockquote>
+Here are some basic skills you should be looking for when you're hiring a data scientist. They are general enough that they should have some form of all of them (but again don't be too choosy about exactly how they can address the below needs, because if they're super smart they can learn more):
+<ul>
+<li> Data grappling skills: they should know how to move data around and manipulate data with some programming language or languages.
+<li> Data viz experience: they should know how to draw informative pictures of data. That should in fact be the very first thing they do when they encounter new data
+<li> Knowledge of stats, errorbars, confidence intervals: ask them to explain this stuff to you. They should be able to.
+<li> Experience with forecasting and prediction, both general and specific (ex): lots of variety here, and if you have more than one data scientist position open, I'd try to get people from different backgrounds (finance and machine learning for example) because you'll get great cross-pollination that way
+<li> Great communication skills: data scientists will be a big part of your business and will contribute to communications with big clients.
+</ul>
+</blockquote>
+I will not pretend to speak about what is taught to undergraduates
+in <em>every</em> statistics department, but I can be quite specific
+about <a href="http://www.stat.cmu.edu/programs/undergraduate">what we teach
+here</a>.  Students typically come to us taking a year-long basic statistics
+sequence; then a year of probability and mathematical statistics (some students
+enter here, and take more electives later);
+then <a href="http://www.stat.cmu.edu/~rnugent/teaching/401syllabus.pdf">modern
+regression</a> and <a href="http://www.stat.cmu.edu/~cshalizi/uADA">advanced
+data analysis</a>; and then, or simultaneously, electives.  (We require five
+upper-division statistics electives.)  The electives run
+over <a href="http://www.stat.cmu.edu/~rnugent/teaching/315syllabus.pdf">statistical
+graphics</a>, <a href="http://www.stat.cmu.edu/~cshalizi/statcomp">statistical
+computing</a>, <a href="http://www.stat.cmu.edu/~cshalizi/350">data mining</a>,
+stochastic processes, <a href="http://www.stat.cmu.edu/~brian/303/">surveys and
+sampling</a>, epidemiology, experimental design,
+<a href="http://www.stat.cmu.edu/~rnugent/teaching/462syllabus.pdf">unsupervised
+learning and
+clustering</a>, <a href="http://www.stat.cmu.edu/~vqv/teaching/464/">multivariate
+methods</a>, <a href="http://www.stat.cmu.edu/~cshalizi/462/">complex
+systems</a>, and potentially other subjects.  (Not all of my colleagues, it
+seems, are as good about putting class materials on the Web as I'd like.)
+Graphics and computing are not required, but are popular and typically strongly
+urged on them.  In the spring of their senior year (or sometimes even their
+junior year), as many of our majors as we can handle take
+the <a href="http://www.stat.cmu.edu/~rnugent/teaching/490syllabus.pdf">research</a>
+<a href="http://www.stat.cmu.edu/~cshalizi/490/">projects</a> class, where they
+spend a semester working in groups of 2--3 on data provided by investigators
+from outside the department, with a real-world analysis problem that needs to
+be solved to the investigator's satisfaction.  (For various reasons, we have to
+limit that class to only about 15 students a year.)  In terms of math, we
+<em>require</em> the usual multidimensional calculus and differential equations
+sequence, plus linear algebra; I usually try to steer my advisees to getting
+some exposure to Fourier analysis.
+
+<P>Now take Cathy's desiderata in turn:
+<ul>
+<li> "Data grappling skills" are things we teach along the way in modern
+regression and advanced data analysis, which between them guarantee at least a
+year of intensive R usage.  These are things we explicitly teach in statistical
+computing, with even more R.
+<li> "Data viz experience" begins with our intro. statistics classes, and then
+goes on in great depth in statistical graphics and visualization, with even
+more of the accompanying R.  The habit of starting to understand any
+new data by drawing pictures is certainly something we inculcate.
+<li> "Knowledge of stats, errorbars, confidence intervals" needs no
+elaboration.
+<li>"Experience with forecasting and prediction": Again, both regression and
+advanced data analysis are full of this, and data mining (which is not
+mandatory but is quite popular) is about little else.  The point of the data
+mining class, in fact, is that their statistical skills can almost immediately
+achieve a great range of real-world prediction tasks.
+<li> "Great communication skills": Graphics, regression, and advanced data
+analysis all require, and grade on, the ability to write comprehensible and
+useful data analysis reports.  The research projects class involves a lot of
+this, as well as regular oral presentations.  It would be good if we did more
+on this front, however.
+</ul>
+
+<P>We could demand more programming, but as Cathy says very well,
+<blockquote>don't confuse a data scientist with a software engineer! Just as
+software engineers focus on their craft and aren't expected to be experts at
+the craft of modeling, data scientists know how to program in the sense that
+they typically know how to use a scripting language like python to manipulate
+the data into a form where they can do analytics on it. They sometimes even
+know a bit of java or C, but they aren't software engineers, and asking them to
+be is missing the point of their value to your business.</blockquote>
+
+However, we are right to demand <em>some</em> programming.  It is all very well
+to be able to use someone else's software, but (again, to repeat myself)
+"someone who just knows how to run canned routines is not a data analyst but a
+drone attached to a machine they do not understand"<sup><a href="#n4"
+name="b4">4</a></sup>.  This is why I
+<a href="593.html">insist on programming in all my classes, and why I encourage
+my advisees to take real computer science classes</a>.
+
+<P>People with certain sorts of computer science backgrounds often have these
+skills: machine learning, obviously, but also information retrieval, or natural
+language processing, or even databases.  (The developments in database
+techniques which make this kind of work possible on an industrial scale do not
+get enough love.)  From the perspective of someone coming from computer
+science, a lot of what we teach The Kids now looks a lot more like machine
+learning than statistics as it was taught circa 1970, or even circa
+1980 <sup><a href="#n5" name="b5">5</a></sup>.  And then of course there is
+signal processing, some branches of applied math, experimental physics, and so
+on and so forth.
+
+<P>So of course you don't need a statistics degree to learn these things.  You
+don't even need to have taken a single statistics class (though it's
+taking <strike>food out of my non-existent children's mouths</strike> tuna out
+of my cat's bowl for me to say so).  <em>I've</em> never taken a statistics
+class<sup><a href="#n6" name="b6">6</a></sup>.  Everything I <em>know</em>
+about statistics I've learned without formal instruction, from reading books,
+reading papers, listening to talks, and arguing with people.
+
+<P>Like the rest of the applied mathematical sciences, learning the most useful
+parts of statistics is not, in my experience, intrinsically hard for anyone who
+already has a decent grounding in some other mathematical science.  Or rather,
+the hard parts are finding good references, finding the time to tackle them,
+and maintaining the motivation to keep doing so, especially as mastering them
+really does mean trying to do things and failing, and so feeling like an idiot.
+(The beginner's mind fits uncomfortably, once you've out-grown it.)  My job as
+a statistics professor, teaching classes, is to provide those references, force
+the time to be carved out, try to maintain the motivation, and provide
+feedback.  But so far from wanting to discourage people who aren't statistics
+students from learning these things and doing data analysis, I think that they
+should be encouraged to do so, which is part of why I spend a lot of time and
+effort in working up freely-accessible teaching materials.
+
+<P>Now, beyond the sheer knowledge of established methods and techniques, there
+is, as Cathy rightly says in
+her <a href="http://mathbabe.org/2011/10/04/data-science-tools-vs-craft/">follow-up
+post</a>, the capacity to figure out what the important problems to solve are,
+and the capacity to use established principles to devise solutions &mdash; in
+the limit, if necessary, to establish new principles.  It's easier to deal with
+these in reverse order.
+
+<P>I think we are doing our students, even at our undergrads, a profound
+dis-service if we do <em>not</em> teach them those general principles, and how
+canned procedures for particular cases come from them.  There are books with
+titles like <cite>A Gazillion Statistical Tests</cite>, and they serve a role,
+just like the tables of emission spectra in physics handbooks, but memorizing
+such things is not what learning the subject is about in either field.  If this
+is the kind of thing Cathy thinks I mean by "undergraduate statistics", then
+yes, she's right to say it's nowhere near enough.  (And there are schools where
+the curriculum doesn't really go beyond training students to be human
+interfaces to such tables, and/or commercial software.)  But I am frankly
+skeptical about the utility of much of what is in such references, having never
+had a real problem where even so much as
+an <a href="http://en.wikipedia.org/wiki/F-test"><em>F</em>-test</a> was
+useful.  As for the cookbook distributional assumptions of Gaussianity and the
+like, well, <a href="http://projecteuclid.org/euclid.imsc/1207580081">Fisher
+himself was quite shaken to realize that people were taking them as
+defaults</a>, and there is a reason I spend so much time on non-parametrics and
+resampling.
+
+<P>The real goal, however, is not even to teach about (say) specific
+cross-validation techniques, but, once again, to teach about the general
+principles and how to use them in specific cases.  I don't know of a better
+way, yet, of doing this than showing how I'd do it on a range of examples and
+helping students work through examples on their own, the more real the better.
+(How, after all, does one learn to set up a model in physics?)  Drilling on the
+most abstract theoretical ideas isn't a substitute for this, since it leads to
+the <a href="http://bactra.org/reviews/fragile-objects/problem.html">"But, sir,
+what Hamiltonian should I diagonalize?"</a> problem.  The capacity to devise
+solutions on the basis of known principles is a kind of craft knowledge, a
+collection of technical habits of the mind resting on pattern recognition and
+heuristics, and like any such knowledge it improves strongly with feedback and
+practice.
+(ObInvocationOf<a href="http://bactra.org/notebooks/simon.html">LocalCultureHero</a>: <cite><a href="https://bookshop.org/a/124828/9780262691918">The
+Sciences of the Artificial</a></cite> is very sound on this.)  Twenty-one year
+olds with fresh undergraduate degrees won't have ten years of practice in data
+analysis, but here we should have given them at least two.
+
+<P>The other issue Cathy raises is the capacity to formulate a good problem.
+Getting this right is logically prior to solving problems, and it's a key
+capacity of a researcher or even any skilled and autonomous professional.
+Sadly, it seems a lot harder to help people develop than mere problem-solving.
+(Good old fashioned cognitive psychology gives us pretty good accounts of
+problem solving; problem formulation, not so much.)  Indeed, to some extent
+schooling-as-usual seems actively harmful, since it rewards solving what are
+already well-defined problems &mdash; at most, guessing what ambiguous
+statements mean to the graders &mdash; and not reducing a confused situation
+into a clear problem (and revising the formulation as necessary).  Nonetheless,
+some people are better at problem-formulation than others, and people tend to
+improve with practice.  (Or perhaps those who are bad find other lines of work,
+and this impression is a survivorship bias?)  If anyone has a better idea of
+how to teach it than to give learners chances to formulate their own problems,
+and then critiquing their
+efforts, <a href="675.html">please let me know,
+because I'd find it very helpful</a>.
+
+
+<P>Let me just add that there is something in Cathy's posts, especially the
+follow-up, which seem well-intentioned but <em>potentially</em> hazardous.
+This is the idea that all that really matters is being "smart" (and "nerdy"),
+and that if you've got that, you can pick up whatever it is you need to know.
+Rather than <a href="523.html">rehash the question of
+a one-dimensional smartness <em>again</em></a>, I will just make two
+observations, one anecdotal and the other more scientifically grounded.
+
+<P>The less-personal one invokes the work
+of <a href="https://www.stanford.edu/dept/psychology/cgi-bin/drupalm/cdweck">Carol
+Dweck</a> and associates about
+learning.  <a href="http://www.gladwell.com/2002/2002_07_22_a_talent.htm">Over-simplifying</a>,
+what they find is that it is actually counter-productive for students to
+attribute their success or failure in learning about something to an innate
+talent, ability or knack, apparently because it makes it harder to use feedback
+successfully.  If, after seeing that they bombed question no. 3 on the exam, a
+student thinks, "Wow, I guess I really don't have a head for this", well, what
+can they do about that?  But the student who explains their failure by
+inadequate preparation, poor study skills, etc., has something they can work on
+productively.  In other words, explaining outcomes by innate talent inside
+themselves actually seems to make success harder to achieve, by leading to
+neglect of other causes which they <em>can</em> control.  There is however a
+role here for an unshakeable conviction on the learner's part that they are
+smart and nerdy enough to learn any nerdy thing, if that keeps them from
+falling for the "I don't have a head for this" line.
+
+<P>The ancedotal observation is to mount one of my hobby-horses again.  Why
+have physicists (and others in their wake) made so many
+so <a href="cat_power_laws.html">very many
+dubious-to-ridiculous claims about power laws</a>?  It's not that they aren't
+smart enough or nerdy enough &mdash; certainly someone like Gene Stanley is a
+lot smarter than I am, and doing things right
+is <a href="491.html">just not that hard</a>.  I am
+pretty sure the reason is that they think smarts and physics nerdiness removes
+the need to learn about other fields before trying to solve their problems,
+which, <a href="685.html">as usual</a>, is wrong.
+
+<P>Again, the last thing I want is to discourage people from learning and
+practicing data analysis. I think statistics is beautiful and useful and the
+world would be a better place if its were better known.  It would be absurd to
+insist that only Duly Credentialed Statisticians should do it.  (Some people
+have suggested introducing standardized certification for statisticians; I
+would oppose this if it seemed a serious threat.)  I agree whole-heartedly with
+Cathy about what goes into a good "data scientist", and I am not trying to
+claim that any freshly-minted statistics BA (even from here) is as good as
+anyone now in a "data scientist" job; that would be silly.  I <em>am</em>
+saying that the skills and habits of mind which go into such jobs are the ones
+we try to teach, I hope with some success.  If people want to call those who do
+such jobs "data scientists" rather than "statisticians" because it sounds more
+dignified<sup><a href="#n7" name="b7">7</a></sup>, or gets them more money, or
+makes them easier to hire<sup><a href="#n8" name="b8">8</a></sup>, then more
+power to them.  If they want to avoid the suggestion that you need a
+statistics <em>degree</em> to do this work, they have a point but it seems a
+clumsy way to make it.  If, however, the name "statistician" is avoided because
+that connotes not <em>a powerful discipline which
+transforms <a href="http://bactra.org/reviews/vapnik-nature/">profound
+ideas</a> about learning from experience into practical tools</em>, but
+rather, <em>a meaningless conglomeration of rituals better conducted
+with <a href="698.html">twenty-sided dice</a></em>,
+then we as a profession have failed ourselves and, more importantly, the
+public, and the blame lies with us.  Since what we have to offer is really
+quite wonderful, we should not let that happen.
+
+
+<P><span class="blognotes"><a name="n1">1</a>: No, am still not going to add comments. It's all I can
+do to write posts, never mind tending a comments section, and I
+know <a href="http://dashes.com/anil/2011/07/if-your-websites-full-of-assholes-its-your-fault.html">only
+too well what would happen</a> if I left one alone.  <a href="#b1">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n2">2</a>: If you doubt that such fossilization actually happens,
+observe that in <em>2011</em>, a respectable academic publisher, specializing
+in research methods for psychology,
+published <a href="http://www.researchmethodsarena.com/understanding-the-new-statistics-9780415879682">a
+book hailing confidence intervals</a>
+&mdash; <a href="http://www.jstor.org/stable/91337">confidence intervals!</a>
+&mdash; as "new statistics", with every appearance that they are in fact new to
+that audience. <a href="#b2">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n3">3</a>: I know I lifted the idea that statistics is a sort of
+mathematical engineering from a conversation
+with <a href="http://andrewgelman.com/">Andy Gelman</a>, but he's not to blame
+for the use I've made of the notion. <a href="#b3">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n4">4</a>: I am classist enough to look down on someone who <em>chooses</em>, when
+they have an alternative, to be a mere fleshly interface to a dumb tool, to be
+enslaved by one of our own creations.  Too often, of course, people have no
+choice in this. <a href="#b4">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n5">5</a>: On the other hand, machine learning itself was drastically transformed
+in the 1980s and 1990s by importing lots of ideas from statistics, ranging
+from <a href="http://bactra.org/notebooks/cross-validation.html">cross-validation</a>
+to <a href="algae-2009-01.html#vidyasagar">empirical
+process theory</a>.  Compare, say, Tou and Gonzalez's <cite>Pattern Recognition
+Principles</cite> from 1974 to
+Ripley's <cite><a href="http://www.stats.ox.ac.uk/~ripley/PRbook/">Pattern
+Recognition and Neural Networks</a></cite> from 1996, and you see not just 20
+years of technical development along the same lines, but really deep changes in
+aims and approaches, in what counts as good work on pattern recognition.
+(Perhaps this is why Amazon has Tou and Gonzalez categorized under "Books >
+History > Ancient > Early Civilization"?)  This was a scientific revolution
+which immediately affected industrial practice, and it would be great to have a
+good history of it. <a href="#b5">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n6">6</a>: My own degrees are in
+theoretical physics, as I may have mentioned once or twice, and along the whole
+curriculum
+from <a href="http://en.wikipedia.org/wiki/The_Monkey_and_the_Hunter">shooting
+the monkey</a>
+to <a href="http://arxiv.org/abs/cond-mat/9902200">entropy-driven forces
+between topological defects in low-temperature spin systems</a>, there were
+only three classes with any statistical content.  These were: (i) undergraduate
+physics lab, where we were taught about standard errors, propagation of error,
+and fitting a line through three points by least squares; (ii) a graduate
+"pattern recognition" class, reproducing what was taught under that heading to
+Russian mechanical engineers in the Brezhnev era (the names
+"<a href="http://lecun.org/gallery/libpro/20011121-allyourbayes/index.html">Vapnik</a>"
+and "<a href="http://clrc.rhul.ac.uk/people/chervonenkis/">Chervonenkis</a>"
+never passing the professor's lips); and (iii) some asides on estimation in my
+revered <a href="http://psoup.math.wisc.edu/welcome.html">probability
+guru</a>'s stochastic processes classes.
+<a href="#b6">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n7">7</a>: Similarly, if people who pick up
+garbage want to be called "sanitation engineers", because it makes it a bit
+easier to do an unpleasant and ill-paid but necessary job, why not?  (It's not
+as though we could imagine a world where they'd have pay and
+dignity.)  <a href="#b7">^</a>
+</span>
+
+<P><span class="blognotes"><a name="n8">8</a>: Anecdotally, I have been told that our insane
+immigration system gives you an easier time if your job description says
+"scientist" rather than "engineer" or "analyst".  I have also been told of HR
+departments which would object to hiring someone as "a statistician" if they
+don't have a statistics degree, but can't object to hiring someone as "a data
+scientist" to do the same job, because there are no data science degrees.
+(Yet.)  If so, this may be the first intellectual movement which is really just
+regulatory arbitrage. <a href="#b8">^</a>
+</span>
+
+<P><em>Update</em>, next day: I should have made clear that, as usual, I'm not
+speaking for the CMU statistics department.  Also, I'd like to thank reader
+R.W.  for bringing <a href="http://twitter.com/ML_Hipster/">@ML_hipster</a>'s
+<a href="http://twitter.com/ML_Hipster/status/226791048050003968">"Yeah, so I'm
+actually a data scientist. I just do this barista thing in between gigs."</a>
+to my attention.  It's funny because it's a bit too cruel to be true.
+
+<P>28 July: Minor typo fixes, thanks to a different R.W.
+
+<P>31 July: 
+A <a href="http://mathbabe.org/2012/07/31/statisticians-arent-the-problem-for-data-science-the-real-problem-is-too-many-posers/">characteristically
+generous reply from Cathy</a>.
+
+<P><em>Manual trackback</em>: <a href="http://flowingdata.com/2012/07/26/from-statistics-to-data-science-and-vice-versa/">Flowing Data</a>;
+<a href="https://plus.google.com/102078454522244583150/posts/PNyEGRaTzbL">Fernando Pereira</a> (whose friendly amendment I happily accept);
+<a href="http://junkcharts.typepad.com/numbersruleyourworld/2012/08/communicating-coding-and-intuition-for-data-scientists.html">Numbers Rule Your World</a> (deserves a response, probably won't get one anytime soon); <a href="http://paperpools.blogspot.com/2012/08/ich-wunschte-ich-wute.html">Paperpools</a>;
+<a href="http://syntheticdaisies.blogspot.com/2012/08/an-epistomology-fan-walks-into-bar-and.html">Synthetic Daisies</a>; <a href="http://ifwisdomwereteachable.wordpress.com/2012/08/13/rorschach-test/">Since it is not...</a>;
+<a href="http://www.syntheticanalytics.net/2013/02/15/statistics-is-boring-or-wonderful/">Synthetic Analytics</a>;
+<a href="http://equitablegrowth.org/2014/09/05/things-read-morning-september-5-2014/">Equitablog</a>
+
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 25, 2012 09:10 | <a href="http://bactra.org/weblog/925.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

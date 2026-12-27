@@ -1,0 +1,317 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Simulation V: Matching Simulation Models to Data (Introduction to Statistical Computing)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 25, 2013</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/1081.html">&laquo; Databases</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/1084.html">Efficiency, Complexity and Interfacing with Other Systems &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Simulation V: Matching Simulation Models to Data (Introduction to Statistical Computing)</h3>
+
+<P>
+
+
+
+
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\DeclareMathOperator*{\argmin}{argmin}
+\]
+
+<P>(My notes for this lecture are too incomplete to be worth typing up, so
+here's the sketch.)
+
+<h4>Methods, Models, Simulations</h4>
+
+Statistical methods try to draw inferences about unknown realities from data.
+They always involve some more or less tightly specified stochastic model, some
+story (myth) about how the data were generated, and so how the data are linked
+to the world.  We want to know how well our methods work, which is usually hard
+to assess by just running them on real data.  Sometimes, we can push through
+analytic probability calculations under our model assumptions, but often not.
+Then we can get some baseline idea of how well our methods should work
+by <em>simulating</em> the models, running the simulation through the methods,
+and comparing the results to what we know the truth was in the simulation
+world.  (That is, we see if we can recover the myth.)  We can also see how
+robust our methods are by simulating processes which break the modeling
+assumptions more or less grossly.
+
+<P>If your method, or your implementation of a common method, doesn't work
+under simulations, then you had better have a <em>very</em> good argument for
+why it should be trusted with real data.  <em>Always</em> go back and forth
+between simulations and method development
+
+\[
+\mathrm{simulation}:\mathrm{methods}::\mathrm{unit\ tests}:\mathrm{functions}
+\]
+
+<h4>Adjusting Simulation Models to Match Data</h4>
+
+<P>Many (most?) useful probability models are easily specified as step-by-step
+recipes for simulation, but have ugly, complicated distributions for the data.
+(Nonlinear dependencies and latent variables are both tend to lead to
+complicated distributions.)  Since the models have adjustable parameters, we
+would like to adjust them so that they match the data we have about the world.
+If the distributions were straightforward, we could just calculate the
+likelihood and maximize it (or use Bayesian updating, etc.), but that's not
+really possible when the distribution is ugly.  What to do?
+
+<h4>Method of Moments and Friends</h4>
+
+<P>Moments (\(\Expect{X}, \Expect{X^2}, \ldots ) \) are functional of the
+probability distribution.  If our model has a \( k \)-dimensional parameter
+vector \( \theta \), then we should <em>generally</em> be able to find \( k \)
+moments which characterize or identify the parameter, meaning that there are
+functions \( f_1, f_2, \ldots f_k \) such that (i) \( \Expect{X} = f_1(\theta),
+\Expect{X^2} = f_2(\theta), \ldots \Expect{X^k} = f_k(\theta) \), and (ii) if
+\( \theta_1 \neq \theta_2 \), then at least one of the \( k \) moments differs,
+\( f_j(\theta_1) \neq f_j(\theta_2) \) for some \( j \in 1:k \).
+
+<P>If we know the functions \( f_1, \ldots f_k \), and we knew the population
+moments, we could then solve for the matching \( \theta \).  (We could also
+test the model, as opposed to the parameter value, by seeing if that \( \theta
+\) let us match <em>other</em> population moments; and of course if there were
+no solution for \( \theta \).) Since we only see sample moments, in
+the <strong>method of moments</strong> we try to solve for the parameters which
+match them: \( \hat{\theta}_{MM} \) is the \( \theta \) where
+
+\[
+f_i(\theta) = \overline{x^i} ~, ~ i \in 1:k
+\]
+
+(We can then test this by looking at whether we can match <em>other</em>,
+mathematically-independent functionals.)
+
+Since it's annoying to have to keep the subscripts and superscripts \( i \)
+around, let's say that \( f(\theta) \) is the vector-valued function of
+theoretical moments, and \( m \) is the vector of sample moments.  Our earlier assumption (ii) means that \( f^{-1} \) exists, so
+
+\[
+\hat{\theta}_{MM} = f^{-1}(m) 
+\]
+
+By the law of large numbers, we expect \( m \) to approach the population
+moments as we see more data.  For \( n \) <a href="668.html">not-too-dependent
+observations</a>, the error should be \( O(1/\sqrt{n}) \), and then if \(
+f^{-1} \) is a reasonably smooth
+function, <a href="http://www.stat.cmu.edu/~cshalizi/uADA/13/reminders/propagation.pdf">propagation
+of error</a> tells us that \( \|\hat{\theta}_MM - \theta \| = O(1/\sqrt{n}) \)
+itself.
+
+<P>It might happen, due to sampling fluctuations, that the observed moments \(
+m \) are not ones which could ever be theoretical moments for the model ---
+that \( m \) is not in the range of \( f(\theta) \), no matter how we adjust \(
+\theta \).  The usual approach then is to minimize:
+
+\[
+\hat{\theta}_{MM} = \argmin_{\theta}{\| f(\theta) - m \|}
+\]
+
+(While I've written this for the ordinary Euclidean norm, it is often better to
+minimize a weighted norm, giving more emphasis to the moments which have
+smaller standard errors.  This refinement can come later.)
+
+<P>So far I've said nothing about simulation.  I've presumed that we can find
+the moments as <em>explicit</em> functions of the parameters --- that we know
+\( f \).  However, if we can simulate our model at our favorite \( \theta \),
+we can get arbitrarily accurate approximations to \( f \).  Specifically, if we
+can do \( b \) separate runs of the model at \( \theta \), and average the
+output, we get an approximation of \( f(\theta) \), say \( \tilde{f}(\theta)
+\), whose error is \( O(1/\sqrt{b} \).  We can thus look at
+
+\[
+\hat{\theta}_{MSM} = \argmin_{\theta}{\| \tilde{f}(\theta) - m \|}
+\]
+
+and try to minimize it, to get our <strong>method of simulated moments</strong>
+estimate.  There will now be <em>two</em> sources of error, simulation error
+(shrinking with \( b \), and under our control), and statistical error
+(shrinking with \( n \), and out of our control).  Again, it can be better to
+use a weighted norm, emphasizing the moments which can be estimated more
+precisely.
+
+
+<P>There is nothing magic about moments --- all we need is a set of functionals
+of the distribution which characterize the parameters.  The foregoing carries
+over without modification to the <strong>generalized method of
+moments</strong>, and the <strong>generalized method of simulated
+moments</strong>.  It is often particularly useful to make the "generalized
+moments" parameters in some other statistical model, which is mis-specified but
+very easy to estimate; then we have <a href="../notebooks/indirect-inference.html">indirect inference</a>.
+
+<h4>A Brute-Force Approach to Simulated Maximum Likelihood</h4>
+
+<P>Observe data \( x \).  Pick an initial \( \theta \).  Do \( b \) independent
+runs at that parameter value.  Use your <a href="1018.html">favorite
+non-parametric density estimator</a> to get \( \tilde{p}_{\theta} \).  (As \( b
+\rightarrow \infty \), the density estimate converges on the true density, \(
+\tilde{p}_{\theta} \rightarrow p_{\theta} \).)  Now evaluate that estimated
+density at \( x \), and treat \( \tilde{p}_{\theta}(x) \) as the likelihood.
+Adjust \( \theta \) to maximize \( \tilde{p}_{\theta}(x) \).
+
+<P>This is not very efficient --- as the dimension of \( x \) grows, \( b \)
+has to grow exponentially to maintain a constant accuracy.  Moreover, our
+representation of \( \tilde{p}_{\theta} \) is going to be horridly redundant,
+using a huge number of degrees of freedom when we only need \( k \).  There are
+ways one could begin to get around these issues, but that's beyond the scope of
+these notes.
+
+
+
+
+<h4>Checking the Simulation Model Against Data</h4>
+
+<P>Because we can simulate, we can look at what our model predicts for
+<em>arbitrary</em> aspects of the distribution of data.  Basically any
+statistic of the data can thus be a test statistic.  What makes a good test
+statistic?
+
+<P>Obviously, if we adjusted the parameters to match a certain statistic, that
+is not a good test.  (Or at least, I hope it's obvious that if we adjusted the
+parameters to match the sample variance, we learn nothing by seeing that
+simulations have about the sample variance.)  A little more subtly, nothing
+which depends mathematically on the statistics we matched is a good test.  If
+we matched the first \( k \) moments, no function of those moments is suitable.
+(If we matched \( \overline{x} \) and \( \overline{x^2} \), we learn nothing by
+seeing if we can also match the sample variance.)  We might turn to seeing if
+we can match higher moments, but those tend to be rather unstable, so that
+doesn't have much power.
+
+<P>The best recommendation I can make is to actually understand the process
+you're studying, and pick out interesting, relevant features which are
+logically independent of the moments you matched.  This however requires
+subject-matter knowledge, rather than statistical or computational skill.  In
+the absence of understanding, we can try to check the model using summary
+statistics other than the moments we used to estimate parameters --- e.g., if
+we matched the mean, how well do we do on the median?  Another useful fall-back
+is to try re-running exploratory data analyses on simulation output, and seeing
+how well that matches the EDA on the data.
+
+<P><em>Over-identifying</em>: If \( \theta \) is \( k \)-dimensional but we try
+to match more than \( k \) moments, it's not <em>guaranteed</em> that we can
+match all of them at once.  The over-all discrepancy \( \| \tilde{f}(\theta) -
+m \| \) should still shrink as we get more data <em>if</em> the model is right.
+Under some circumstances, one can work out analytically what the distribution
+of that discrepancy should be under the model (e.g., \( \chi^2 \) or related),
+but you can also just simulate.
+
+<P><em>Breaking models</em>: If you want to know how robust some model
+prediction is, you can try to deliberately search for parameters which will not
+make that prediction.  Again, out of space I won't go into details, but see
+Miller's paper.  This isn't, strictly speaking, about whether the model fits
+the data, though it could be adapted to that.
+
+<h4>Readings</h4>
+
+<P>(Woefully incomplete, merely alphabetical order)
+
+<ul>
+	<li>Andrew Gelman, "A Bayesian Formulation of Exploratory Data Analysis and Goodness-of-fit Testing", <a href="http://dx.doi.org/10.1111/j.1751-5823.2003.tb00203.x"><cite>International Statistical Review</cite>
+<strong>71</strong> (2003): 369--382</a> [<a href="http://www.stat.columbia.edu/~gelman/research/published/isr.pdf">PDF</a>]
+	<li>Andrew Gelman, Xiao-Li Meng and Hal S. Stern, "Posterior predictive assessment of model fitness via realized discrepancies" (with discussion),
+<a href="http://www3.stat.sinica.edu.tw/statistica/j6n4/j6n41/j6n41.htm"><cite>Statistica Sinica</cite> <strong>6</strong> (1996): 733--807</a>
+	<li>Andrew Gelman and CRS, "Philosophy and the Practice of Bayesian Statistics" (with discussion), <a href="http://dx.doi.org/10.1111/j.2044-8317.2011.02037.x"><cite>British Journal of Mathematical and Statistical Psychology</cite> <strong>66</strong> (2013): 8--38</a>, <a href="http://arxiv.org/abs/1006.3868">arxiv:1006.3868</a>
+	<li>Christian Gouri&eacute;roux and Alain Monfort, <a href="http://bactra.org/reviews/simulation-based-econometric-methods/"><cite>Simulation-Based Econometric Methods</cite></a> (Oxford University Press, 1996)
+	<li>Christian Gouri&eacute;roux, Alain Monfort and E. Renault, "Indirect Inference", <a href="http://www.jstor.org/pss/2285076"><cite>Journal of Applied Econometrics</cite> <strong>8</strong> (1993): S85--S118</a>
+	<li>David R. Hunter, Steven M. Goodreau and Mark S. Handcock, "Goodness of Fit of Social Network Models", <a href="http://dx.doi.org/10.1198/016214507000000446"><cite>Journal of the American Statistical Association</cite> <strong>103</strong> (2008): 248--258</a> [<a href="http://www.csss.washington.edu/Papers/wp47.pdf">PDF preprint</a>]
+	<li>Bruce E. Kendall, Stephen P. Ellner, Edward Mccauley, Simon N. Wood, Cheryl J. Briggs, William W. Murdoch and Peter Turchin "Population Cycles in the Pine Looper Moth: Dynamical Tests of Mechanistic Hypotheses", <Cite>Ecological Monographs</cite> <strong>75</strong> (2005): 259--276 [<a href="http://www.eeb.cornell.edu/Ellner/pubs/CPDBupalusEcolMonog05.pdf">PDF reprint</a>]
+	<li>John H. Miller, "Active Nonlinear Tests (ANTs) of Complex Simulation Models", <a href="http://zia.hss.cmu.edu/miller/papers/antabst.html"><cite>Management Science</cite> <strong>44</strong> (1998): 820--830</a>
+	<li>Simon N. Wood, "Statistical inference for noisy nonlinear ecological dynamic systems", <a href="http://dx.doi.org/10.1038/nature09319"><cite>Nature</cite> <strong>466</strong> (1102--1104)</a>
+	<li>CRS, lecture 19 (<a href="http://www.stat.cmu.edu/~cshalizi/462/lectures/19/19.pdf">slides</a>, <a href="http://www.stat.cmu.edu/~cshalizi/462/lectures/19/19.R">R</a>) in <a href="http://www.stat.cmu.edu/~cshalizi/462/syllabus.html">Chaos, Complexity and Inference</a>
+	</ul>
+
+
+
+
+
+<P><span class="blognotes">
+<a href="cat_statcomp.html">Introduction to Statistical Computing</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 25, 2013 10:30 | <a href="http://bactra.org/weblog/1082.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

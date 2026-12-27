@@ -1,0 +1,298 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>36-402, Spring 2012: Self-Assessment and Lessons Learned (Advanced Data Analysis from an Elementary Point of View)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 13, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/982.html">&laquo; Course announcement</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/984.html">"Your Favorite ERGM Sucks", in Philadelphia &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">36-402, Spring 2012: Self-Assessment and Lessons Learned (Advanced Data Analysis from an Elementary Point of View)</h3>
+
+<P>
+
+
+<blockquote><span class="blognotes"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>:
+Complacent navel-gazing about teaching statistics to undergraduates at a very
+un-representative university.  Written back in May, not posted due to
+laziness.</span></blockquote>
+
+<P>Overall, I think this went tolerably but not perfectly.  The content was
+improved and is near (but not at) a local optimum.  I've also got a better
+sense than last year of how much they're learning, and I think the homework is
+helping them learn.  But the course could definitely do more to move them
+towards doing data analysis, as opposed to answering homework questions.
+
+
+<P>It was a substantially bigger class than last time (88 students vs. 63), and
+this led to some real issues.  The lecture room was fine, but office hours were
+over-crowded, the stream of e-mail from student seemed unending, and, worst of
+all, there simply wasn't enough TA time available for grading.  (88 weekly
+assignments of serious data analysis is a lot to grade.)  Everything did get
+graded eventually, but not as fast as it should have been.  From the number of
+students registered for the fall course in regression which is ADA's
+pre-requisite, I can expect about as many again in 2013, or a few less.  This
+is about twice as many students as I'd like to see in it.
+
+<P>Speaking of grading, I had to completely re-do the assignments, since
+solutions from last year were circulating<sup>1</sup> --- and I did not put the
+new solutions on-line.  This was a big chunk of work I was not anticipating,
+but at least now I have two sets of problems for the future.
+
+<P>In terms of actual content, I cut nothing major, but, by eliminating exam
+review sessions, etc., squeezed in some extra stuff:
+a <a href="886.html">reminder lecture on multivariate distributions</a>,
+<a href="895.html">smooth tests and relative
+densities</a>, <a href="912.html">time series</a>, and <a href="910.html">more
+on estimating causal effects</a>.  I am relatively happy with the over-all
+content, though less so with the organization.  In particular I wonder about
+devoting the very first part of the course to regression with one input
+variable, as a really elementary way to introduce fundamental concepts
+(smoothing, kernels, splines, generalization, cross-validation, bootstrap,
+specification checking), and only then go to regression with multiple inputs.
+I worry, however, that this would be coddling them.
+
+<P>The "quality control samples" were eye-opening.  Some students found them
+nerve-wracking, which was counterproductive; but lots of them also gave every
+sign of being candid.  What I found most surprising was how many of them (a
+third? more?) were taking ADA because they had been funneled into it by
+major <em>other than</em> statistics, often one of CMU's several larval-quant
+programs.  (I'm not sure how those took my
+plugging <cite><a href="918.html">Red Plenty</a></cite> in class while
+explaining Lagrange multipliers.)  Their self-de-motivating question was not
+"Is this going to be on the exam?", but rather, "Is this going to come up in
+interviews?".  If I were a better teacher I'd work more at reaching these
+students.
+
+<P>Week-to-week, the quality control samples were very helpful for figuring out
+what students actually grasped, and, even more, how their thinking went astray
+(when it did).  In particular, there turned out to be much more variation than
+I'd anticipated in readiness to apply material they had already learned in a
+new context &mdash; the "but that's from chapter 7 and this is chapter 12"
+problem, or even the "but that's from introduction to statistical inference, or
+matrices and linear transformations, which I took a <em>year</em> ago" problem.
+I am not sure if I should provide more cues, or if, again, that would be
+coddling.
+
+<P>These facts about motivation and preparation don't please me, exactly, but
+at least for right now these seem like constraints I have to (and can) work
+within.
+
+<P>I will certainly use the quality-control samples again in 2013, but I may
+take fewer each week, and make it clearer to the students that they're not
+being graded.
+
+<P>Some specifics:
+<ul>
+
+<li> I need to do more to set expectations at the beginning, especially in
+light of why the students are taking the class.  Namely: ADA is a course
+in <em>statistical methodology</em>; it will cover models (e.g., kernel
+regression), methods (e.g., bootstrap), and knowing when to use which tools.
+It is not a research-projects course.
+(That's <a href="http://www.stat.cmu.edu/~cshalizi/490/">36-490</a>.)  It is
+not, as one (good) student said he'd expected, "linear models plus
+programming".  It is not a "get a job in a data startup" or "get a job as a
+quant" course.  (It may be a data science course, since
+I <a href="925.html">continue to think</a> that <a href="805.html">"data
+science" means "computational applied
+statistics"</a>, <a href="http://mathbabe.org/2012/07/31/statisticians-arent-the-problem-for-data-science-the-real-problem-is-too-many-posers/"><em>pace</em>
+Cathy</a>.)
+
+<li> There's a definite trade-off between having the students gain
+understanding by building their own tools, and letting them do more data
+analysis by using pre-built tools.  I think most of them now <em>get</em>
+bootstrapping intuitvely, because I didn't let them use <tt>boot</tt>, and kept
+drilling them on it.  I am less confident as to whether they grasp, say, factor
+analysis, or even additive models, at the same level.
+
+<li> Relatedly, and very importantly, all the assignments probably give the
+students too much "scaffolding", that is, guide them far too much as to exactly
+what analysis to do, with what steps in what order.  But deciding on these
+things is a key part of doing good data analysis.  As time allows, re-do the
+assignments so that they leave more and more to student initiative as the class
+goes on.
+
+<li> Making <cite>The R Cookbook</cite> required was a good idea.  Things would
+have been better still if everyone had taken <em>some</em> programming, if not
+necessarily <a href="cat_statcomp.html">statistical computing</a>.  (I suppress
+here my usual rant about how, if you are taking a class called "Advanced Data
+Analysis" in 2012, it is really not unreasonable to expect you to write some
+code.)  Look, down the road, into making this a pre-requisite.
+
+<li> <tt>pcalg</tt> proved <a href="914.html">too hard for many students to
+install</a>, or
+rather <tt><a href="http://www.bioconductor.org/packages/release/bioc/html/Rgraphviz.html">Rgraphviz</a></tt>
+did</a>.  If I had unlimited time I'd write my own R interface
+to <a href="http://www.graphviz.org"><tt>graphviz</tt></a>, which wouldn't
+choke if you installed the latter with a different version number.
+
+<br>(If I had <em>really</em> unlimited time, I'd
+re-write <a href="http://www.jstatsoft.org/v47/i11/"><tt>pcalg</tt></a> so
+that,
+as <a href="http://www.hss.cmu.edu/philosophy/faculty-spirtes.php">Peter</a>
+and <a href="http://www.hss.cmu.edu/philosophy/faculty-glymour.php">Clark</a>
+suggested originally, you could give it a partial ordering of the variables,
+and force the graph to be compatible with that.  [Currently you can say that
+some undirected edges must be present, and others must be absent, which is not
+at all the same.]  This might make a suitable project for one group of The Kids
+in <a href="cat_statcomp.html">statistical computing</a> in the fall, whereas
+hacking at <tt>Rgraphviz</tt> is probably too much.  [In the event, I did not
+give them that project.])
+
+<li> Having a required textbook is no longer useful.  Make it clear
+that <a href="http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/">the notes take the
+place of a textbook</a>, and that they're expected to study them &mdash; and
+not just the figure captions.  (But "police the reading" homework wastes time
+they could spend doing more important stuff.)  Consider
+keeping <a href="http://www.maths.bath.ac.uk/~jjf23/ELM/">Faraway</a> as a
+recommended but optional text, or perhaps replacing it with
+<a href="http://www.maths.bath.ac.uk/~sw283/igam/index.html">Wood's <cite>Generalized
+Additive Models</cite></a>.
+
+<li> Introduce some simple simulations very early on, before the main chapters
+on simulation and, especially, before the chapter on the bootstrap.  Move
+the main simulation chapter back before bootstrapping?
+
+<li> Do not call a test statistic <i>t</i> unless it is really a <i>t</i>-test.
+(This led to a lot of confusion when doing <a href="877.html">specification
+testing</a>.)
+
+<li> More practice in finding confidence intervals for differences directly.
+(<a href="http://www.stat.columbia.edu/~gelman/research/published/signif4.pdf">"The
+difference between 'significant' and 'not significant' is not statistically
+significant."</a>)
+
+<li> More practice in answering "what if?" questions from non-linear regression
+models, including error bars on the what-ifs, before getting to causal
+inference.
+
+<li> Say more about measurement models in the context of graphical models and
+especially causality.
+
+<li> Enough students have taken econometrics that more explicit de-programming
+about instrumental variables is called for.
+
+<li> I gave a smaller proportion of A's than last year, but also failed
+absolutely fewer students.  Some who had struggled during the semester managed
+to pull it together for the final, which was very gratifying.
+
+<li> Shorten the final and make it due earlier; the rush to get in grades in
+time for graduating seniors was Not Good.
+
+<li> Coursekit proved to be <em>vastly</em> less annoying to use than
+Blackboard.  That is, it was not actively painful to perform such obscure
+operations as "enter grades" or "send e-mail to all students" or "link to
+lecture notes".  It's a free service, so I am sure that it's all part of some
+nefarious plan
+(<a href="http://www.metafilter.com/95152/Userdriven-discontent#3256046">"if
+you're not paying for something, you're not the customer; you're the product
+being sold"</a>), but at this point I really don't care, and intend to keep
+using it.  [Update, November 2012: Coursekit,
+now <a href="http://blogs.swarthmore.edu/burke/2012/09/27/the-frenzy/">Lore</a>,
+got "upgraded" over the summer to a level of dysfunctionality that equals or
+even exceeds Blackboard's.  I will thus switch back to the user-hostile
+software which doesn't <em>obviously</em> have exploitative
+intellectual-property or social-marketing designs on my students.]
+
+</ul>
+
+<P>Finally, if students again complain that the class makes it harder for them
+to take seriously what they hear in economics or psychology or the like,
+remember not to laugh maniacally, or use expressions like "Victory is mine!"
+Rather, maintain a sober, thoughtful, benevolent, and above all sane
+expression, and talk solemnly about the great prospects for using good
+statistical methods to solve real-world problems.
+
+
+<P><span class="blognotes">[1]: One advantage to putting bad jokes in your
+solutions is that it becomes pretty obvious when someone is parroting them back
+to you.</span>
+
+<P><span class="blognotes"><a href="cat_36-402.html">Advanced Data Analysis from an Elementary Point of View</a></span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 13, 2012 18:42 | <a href="http://bactra.org/weblog/983.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

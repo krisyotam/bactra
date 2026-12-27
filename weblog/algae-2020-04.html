@@ -1,0 +1,530 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, April 2020</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 30, 2020</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, April 2020</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> I have no taste, and no qualifications to
+opine on American civil rights law, literary criticism, the psychology of
+reading, the literary ambitions of Karl Marx, Islamic history, or even,
+really, mathematical models of epidemic disease.
+
+<dl>
+<dt><a href="https://faculty.missouri.edu/~sattenspiell/">Lisa Sattenspiel</a> with <a href="http://alun.math.ncsu.edu/">Alun Lloyd</a>, <cite><a href="https://bookshop.org/a/124828/9780691121321" name="sattenspiel">The Geographic Spread of Infectious Diseases: Models and Applications</a></cite> [<a href="https://www.jstor.org/stable/j.ctt7rxzd">JSTOR</a>] <!-- 28 April !-->
+<dd>This is an fine shorter book (~300 pp.) on mathematical descriptions and
+models of how contagious diseases spread over space and time.  It alternates
+between chapters which lay out classes of models and mathematical tools, and
+more empirical chapters which cover specific diseases.  The models start with
+the basic, a-spatial SIR model and its variants (ch. 2), then model expansions
+which run an SIR model at each spatial location and couple them (ch. 4),
+network models (ch. 6), and approaches from geographers, emphasizing map-making
+and regression-style modeling (ch. 8), which is where I learned the most.  The
+introductory chapters do a good job of laying out the basic concepts and
+behavior of epidemic models, so in principle no previous background is required
+to read this, beyond upper-level-undergrad or beginning-grad mathematical
+competence.  (There are no proofs, and only really elementary derivations, but
+the reader is expected to be familiar with differential equations, basic
+probability, and the <em>idea</em> of an eigenvalue of a matrix.)
+<dd>The applications chapters cover, in order, influenza (especially seasonal
+influenza but also the 20th century pandemics), measles, foot-and-mouth
+disease, and SARS.  A nice feature of the latter two chapters is a careful,
+somewhat skeptical look at how much policy-makers relied on mathematical
+models, and the extent to which such reliance helped.
+<dd>This was on my stack to read as preparation for revising
+the <a href="cat_dst.html">"Data Over Space and Time" course</a>, but
+prioritized by recent events; recommended.  <a href="#sattenspiel">&sect;</a>
+
+<dt><a href="https://www.lancaster.ac.uk/staff/diggle/">Peter Diggle</a>, <a href="http://english.nhri.org.tw/NHRI_WEB/nhriw001Action.do?status=Show_Data&uid=20110617194554240000">Kung-Yee Liang</a> and <A href="https://www.jhsph.edu/faculty/directory/profile/784/scott-l-zeger">Scott L. Zeger</a>, <cite><a href="https://bookshop.org/a/124828/9780199676750" name="aold">Analysis of Longitudinal Data</a></cite> <!-- 24 April !-->
+<dd>A standard text on longitudinal data analysis for lo these many years now,
+and deservedly so.  The following notes are based on (finally) reading my copy
+of the first, 1994 edition all the way through; I have not had the chance to
+read the second edition (2002, paperback 2013).
+<dd>What statisticians (especially biostatisticians) call "longitudinal" data
+is basically what econometricians call "panel" data: there are a bunch of
+people (or animals or factories, generically "units"), and we collect the same
+information for each of them, but we do it repeatedly, over time.  (Different
+units may be measured at different times, and not every variable may be
+measured for every unit at every time.)  We typically assume no interaction
+between the units.  In symbols, then, for unit $i$ at time $t_{ij}$ we measure
+$Y_{ij}$ (which may be a vector, even a vector with some missing coordinates),
+there are covariates $X_{ij}$ (which may be constant over time within a unit or
+not), and we assume independence between $Y_{i}$ and $Y_{j}$.
+<dd>From the point of view of someone trained to approach everything as a
+regression of dependent variables on independent, "explanatory" variables, here
+a regression of $Y_{ij}$ on $X_{ij}$, longitudinal data is a tremendous
+headache, because all the observations within a unit are dependent, <em>even
+when</em> we condition on the independent variable.  In the simple linear-model
+situation, we'd write $Y_{ij} = \beta_0 + \beta \cdot X_{ij} + \epsilon_{ij}$,
+but with the caveat that $\epsilon_{ij}$ and $\epsilon_{ik}$ are <em>not</em>
+independent, but have some covariance.  (Generalized linear models are also
+treated extensively here, to handle binary and count data.)  This means that
+the usual formulas for standard errors, confidence intervals, etc., are all
+wrong.  This point of view, which the book calls that of "marginal modeling",
+is the implied starting point for the reader, and I think it's fair to say it
+gets most of the attention.  The key is to come up with estimates of the
+covariance of the $\epsilon$s, perhaps starting from a very rough "working"
+covariance model, or even from looking at the residuals of a model which
+ignores covariance in the first place, and then using weighted least squares
+and robust standard errors to improve the inferences.  There's a chapter on why
+ANOVA is not enough, which I suspect arose from students wanting to know why
+they <em>couldn't</em> just do ANOVA for everything.
+<dd>One source of within-unit covariance is "random effects".  The simplest
+form of this replaces the model I wrote above with $Y_{ij} = \beta_0 + Z_i +
+\beta \cdot X_{ij} + \epsilon_{ij}$, where now the $\epsilon_{ij}$ are
+uncorrelated over time (as in ordinary regression), and $Z_i$ is a
+unit-specific random variable.  This implies that a unit which is above the
+regression line at one time will tend to also be above the regression line at
+another, creating a constant-over-time covariance structure.  Equivalently,
+each unit has its own intercept, but those intercepts are clustered around some
+over-all $\beta_0$.  This simple idea can be elaborated into letting the
+regression coefficients in $\beta$ also fluctuate from unit to unit.  The book
+gives a pretty thorough treatment of estimation and inference for these
+random-effect models for longitudinal data, but doesn't look (much) at how to
+combine random effects with correlations in the $\epsilon$s, or at
+model-checking.
+<dd>The book also considers a third point of view, that of "transition
+modeling", which is the one I find most congenial, as someone brought up in the
+dynamical systems / stochastic process tradition.  This is to see longitudinal
+data as a pile of short, independent time series, so the natural thing to do is
+to pool the information to get a better estimate of the process, and/or to
+estimate the latent state of individual trajectories.  That is, we try to learn
+$P(Y_{i(j+1)}|Y_{ij}, X_{ij})$ (or condition on more history, as needed),
+and/or $P(S_{ij}|Y_{ij}, X_{ij})$ for some latent state $S$ that's reflected in
+the $Y$s.  I think this is <em>much</em> more straightforward and meaningful
+than <em>ad hoc</em> covariance functions for the noise, but I also realize
+that's my version of <a href="https://xkcd.com/793/">"So, why does &lt;your
+field&gt; need a whole journal, anyway?"</a>.
+<dd>(For linear models with Gaussian noise, there are ways of inter-relating
+marginal models, random effects models and transition modeling, but these
+correspondences break down in more general situations, and the book is careful
+to explain why.)
+<dd>The implied reader here has a pretty firm grounding in linear regression
+modeling, and general undergrad-level probability and statistical inference,
+but no previous experience with time series.  There are lots of real-data
+examples, mostly bio-statistical, where the modeling is always done in a way
+which tries to actually illuminate the scientific (or medical or agricultural)
+problem at hand.  (This extends to a whole chapter on missing data, and the
+particular ways it goes missing in longitudinal data collection.)  Doing so
+helps the reader implicitly learn better statistical craft than just just
+treating the data as piles of numbers to be fed into S.  As the fact that I
+wrote "S" and not "R" in the last sentence indicates, the computing is now a
+bit antiquated, but replicating the analyses in R will build character.  <a href="#aold">&sect;</a>
+
+
+<dt><a href="https://tasteofsherri.com/">Sherri Cook Woosley</a>, <cite><a href="https://bookshop.org/a/124828/9781945863332" name="woosley">Walking Through Fire</a></cite>
+<dd>Mind candy.  This is a well-written the-magic-returns-and-our-world-changes
+contemporary fantasy, clearly setting up what should ordinarily be an enjoyable
+series, but of course the pandemic happened in the middle of my reading it.
+Suddenly, my reaction a vision of the post-apocalyptic mid-Atlantic states
+being balkanized by squabbling Mesopotamian gods is less "I'm amused by what
+she's done to that all-too-familiar stretch of I-70" and more "Not now, Tiamat,
+not now".  (Picked up
+on <a href="http://www.walterjonwilliams.net/2018/12/gifts-for-readers-2-walking-through-fire/">Walter
+Jon Williams's recommendation</a>.)  <a href="#woosley">&sect;</a>
+
+
+
+
+<dt><a href="http://richardtford.law.stanford.edu/">Richard Thompson Ford</a>, <cite><a href="https://bookshop.org/a/124828/9781250013927" name="ford">Rights Gone Wrong: How Law Corrupts the Struggle for Equality</a></cite> <!-- 22 April !-->
+<dd>It is, of course, beyond my competence to comment on Ford's interpretation
+of the law.  But he has a lot of persuasive-to-me things to say about how
+approaching social injustice as a matter of violating individual rights is not
+always wise or effective, particularly when what's at stake is, say, a
+complicated, multi-causal pattern of differences in outcomes rather than
+outright bigotry: "Civil rights are remarkably effective against overt
+prejudice perpetrated by identifiable bigots. But they have proven impotent
+against today's most severe social injustices, which involve covert and
+repressed prejudice or the innocent perpetuation of past prejudice."
+<dd>Though Ford doesn't use this parable, many of my readers will understand if
+I put things in the following way.  Back when the ink was still wet on the
+Civil Rights acts, Thomas Schelling developed
+a <a href="https://www.stat.berkeley.edu/~aldous/157/Papers/Schelling_Seg_Models.pdf">deservedly-famous
+little model</a> of how a slight preference for similar neighbors --- really,
+not wanting to be in too small a minority locally --- would lead an integrated
+residential pattern to unravel into segregated regions<a href="#nschelling" name="bschelling">*</a>.  (IIRC, Ford mentions
+this model in other books, but not here.)  Now suppose we prepare the Schelling model in a
+state of <em>enforced</em> segregation, and then remove the constraint.  We'll
+find <em>some</em> desegregation, but the dynamics will lead to there still
+being a lot of segregation.  Ford sees that Schelling-world would have a real
+social problem, but doesn't see who could be <em>usefully</em> sued, or
+protested, to make it better.
+<dd>Naturally, Ford is a <em>lot</em> sketchier about what would be a better
+way to make progress towards equality.
+<dd>Ford's <a href="http://richardtford.law.stanford.edu/books/rights-gone-wrong/">page for the book</a> links to several excerpts.  <a href="#ford">&sect;</a>
+
+
+<dd><span class="blognotes"><a name="nschelling">*</a>: Schelling, not being an idiot or an apologist,
+did not think that this was the main explanation of US residential
+segregation <em>circa</em> 1970: "the subject of this paper might be put in
+third place" behind "organized action" on behalf of segregation, and economic
+inequality between the races
+[<a href="https://doi.org/10.1080/0022250X.1971.9989794">Schelling 1971</a>,
+pp. 144--145].  (In this he was wiser
+than <a href="http://bactra.org/reviews/networks-crowds-markets.html">some
+later, lesser economists</a>.)  But he was right to point to it as an obstacle
+to integration which would be there <em>if and when</em> "organized action" and
+economic inequality were eliminated.  ("Still, in a matter as important as
+racial segregation in the United States, even third place deserves
+attention.") <a href="#bschelling">^</a></span>
+
+<dt>D. J. Daley and J. Gani, <cite><a href="https://bookshop.org/a/124828/9780521014670" name="daley-gani">Epidemic Modelling: An Introduction</a></cite> <!-- 19 April !-->
+<dd>Briskly written and now-classic first textbook on epidemic models,
+especially compartment-type models.  I think it would still make a good
+introduction, and I plan to borrow from it freely the next time I teach these
+models.  (The measles data sets!)  But there's a lot more emphasis on getting
+exact or nearly-exact solutions, by heroic exercises in manipulating
+probability generating functions, Laplace transforms, etc., than I think is
+really warranted, or at least useful for my sort of audience.  (*) And of
+course, being from 1999, a lot of interesting stuff has been done since!
+<a href="#daley-gani">&sect;</a>
+
+<dd><span class="blognotes">*: It's also a little bit curious, because
+by <a href="http://bactra.org/weblog/algae-2012-08.html#bartlett">1960,
+Bartlett was very much an advocate of the power of simulations in this
+field</a>, and they're certainly very familiar with his work.  But perhaps my
+own feeling that if we can't get <em>clean</em> theoretical results then we
+might as well just simulate for all the insight approximate Laplace transforms
+give us reflects generational turn-over, or even just a personal lack of
+imagination on my part.</span>
+
+
+
+<dt><a href="https://acceleratethecontradictions.blogspot.com/">William Clare Roberts</a>, <cite><a href="https://bookshop.org/a/124828/9780691180816" name="marxinhell">Marx's Inferno: The Political Theory of</cite> Capital</a> [<a href="https://www.jstor.org/stable/j.ctt1wf4d9r">JSTOR</a>]
+<dd>I'm not sure what to make of this one.
+<dd>Roberts argues that Marx modeled the literary structure
+of <a href="http://bactra.org/weblog/reading-capital.html"><cite>Capital</cite></a>
+on Dante's Inferno, with the progression through the different kinds of sins in
+the Inferno mirroring the stages of Marx's exposition of how capitalism works
+and why it's so awful, from incontinence (because everyone is at the mercy of
+market forces, no one can really show steadiness of will) to force and fraud to
+betrayal.  This seems pretty weak and forced to me.  The best that Roberts can
+point to, by way of <em>specific</em> textual evidence, is Marx's general
+enthusiasm for Dante in his letters, and a handful of classical allusions
+in <cite>Capital</cite>, so this mostly rests on how convincing you find
+Roberts's parallels between the order in which Marx anatomizes capitalism, and
+the order in which Dante see sins being punished.  These aren't the worst
+literary parallels I've seen, but aren't compelling either.  The other unusual
+aspect of Roberts's Marx<a href="#nltv" name="bltv">*</a> is that he's a rather
+unorthodox republican, with a strong belief in freedom as non-domination.  I
+actually find this more persuasive than the Dante, but I also wonder how much
+"republicanism", in this sense, was an actual historical phenomenon, as opposed
+to a late 20th/early 21st century ideology that's been projected back on to the
+past...  A third aspect of Roberts's exposition of
+<cite>Capital</cite> is his emphasis on how Marx was arguing with followers of
+other early socialists (especially Proudhon and Owen), which leads Roberts to
+want to trace parts of <cite>Capital</cite> to Marx counting coup on his
+opponents by turning their rhetoric or ideas against them.  (Roberts also keeps
+sniping, from his footnotes,
+at <a href="https://bookshop.org/a/124828/9780521297059">Jon
+Elster</a>
+and <a href="https://bookshop.org/a/124828/9780691070681">G. A. Cohen</a>,
+but sniping footnotes are if anything a homage to Uncle Karl.)
+<dd>I can't say I found this <em>persuasive</em> (though, really, I don't know
+enough to judge), but Roberts's Marx is certainly an interesting construction,
+and I did learn a lot about 19th century socialists other than Marx.
+<dd>--- Reading this leads me to some doubtless-trite reflections on
+difficulties --- you might even say "contradictions" --- inherent in advancing
+a novel interpretation of a work which is already well-known and influential.
+Precisely because it's a novel interpretation, you have to be saying
+that <em>everybody else</em> has been mis-understanding the book all this time.
+This in turn implies that (A) the book as has been influential <em>because</em>
+of a mis-interpretation, <em>and</em> (B) that the author failed to
+communicate.  Both of which <em>could</em> be true.  But then it's really the
+mis-reading (or mis-readings) which have been influential, not the
+correctly-understood work.  And even great authors are certainly capable of
+failing to get their point across<a href="#nfetishism" name="bfetishism">**</a>,
+just like other writers.  But surely both (A) and (B) should be seen as
+implausible, precisely because the work in question is well-known and
+influential, and they should become more and more implausible over time.  So
+one would need either <em>extremely</em> persuasive evidence for the new
+interpretation in its own right, or to make special cases for (A) and/or (B)
+themselves. I guess there would be an exception for a claim to
+be <em>re</em>-discovering a correct interpretation, which used to be common
+but has been lost, but then I'd want to see evidence that the book did, in
+fact, use to be interpreted that way, and ideally an explanation for how that
+knowledge came to be lost.  (To be clear, Roberts is not saying that everyone
+used to realize <cite>Capital</cite> was modeled on the <cite>Inferno</cite>,
+etc.)  <a href="#marxinhell" name="marxinhell">&sect;</a>
+
+
+<dd><span class="blognotes"><a name="nltv">*</a>: Roberts also offers a
+new-to-me twist on the sense in which Marx held a labor theory of value.  This
+turns on the "socially necessary" part of the value of a commodity being the
+labor time socially necessary to produce it.  For Marx, according to Roberts,
+there literally was no way of determining how much labor was <em>socially</em>
+necessary to produce a commodity, other than to see what value it could realize
+in exchange.  Roberts's thought is that if (say) there is a glut of abaci, so
+that each abacus fetches fewer yards of linen, coats, bottles of whiskey,
+Bibles, etc., than before, <em>that</em> is what tells us that not all of the
+labor which went in to making abaci was in fact socially necessary.  Whatever
+its merits as a theory of value in its own right, I have a hard time squaring
+this with what Marx says about how supply and demand make prices fluctuate
+around values, and indeed the general tenor of the texts.  But I lack the time,
+and the will-power, to examine all the passages Roberts cites in support of
+this, compare them with all the others which might seem to point in other
+directions, and figure out what Marx had in mind.  I.e., I am not a scholar of
+Marx, and didn't I warn you that you were probably wasting your time reading this?  <a href="#bltv">^</a></span>
+<dd><span class="blognotes"><a name="nfetishism">**</a>: For instance, since
+Marx's discussion of "the fetishism of commodities" in <cite>Capital</cite> has
+perplexed readers, and divided interpreters, essentially ever since it was
+published, I think we can agree that whatever he had in mind, he failed to get
+it across clearly.  My hunch is that he hit upon a <em>kind</em> of murkiness
+here which is actually attractive, and <a href="godzilla.html">keeps people
+coming back to this bit, feeling that there must be a way to make sense of
+it</a>.  In my more cynical moments, I wonder if <em>Marx</em> really had any
+clear idea in mind here. <a href="#befetishism">^</a></span>
+
+<dt>David Koepp, <cite><a href="https://bookshop.org/a/124828/9780062916433" name="koepp">Cold Storage</a></cite> <!-- 15 April !-->
+<dd>Mind candy: parasite porn thriller.  Engaging, but there are bits where I
+found myself rooting for the parasite.  <a href="#koepp">&sect;</a>
+
+<dt><a href="http://www.annaleehuber.com/" name="huber">Anna Lee Huber</a>, <cite><a href="https://bookshop.org/a/124828/9780425253694">A Grave Matter</a></cite> and <cite><a href="https://bookshop.org/a/124828/9780425277720">As Death Draws Near</a></cite> <!-- 14 April !-->
+<dd>Mind-candy historical mysteries.  The fact that I tracked down volumes 3 and
+5 of a series I've been reading out of order should tell you that I enjoy
+them...  (<a href="http://bactra.org/weblog/algae-2019-01.html#huber">Previously</a>.)	<a href="#huber">&sect;</a>
+
+
+<dt><a href="https://johnbillheimer.com/" name="billheimer">John
+Billheimer</a>, <cite><a href="https://bookshop.org/a/124828/9780373264315">Dismal
+Mountain</a></cite> and <cite><a href="https://bookshop.org/a/124828/9780373265008">Drybone
+Hollow</a></cite> <!-- 6 April !-->
+<dd>Mind-candy mysteries, in which a consulting transport planner returns to
+his home in rural West Virginia to deal with family and rural decay.
+(<a href="http://bactra.org/weblog/algae-2012-02.html#contrary">Previously</a>.)
+<a href="#billheimer">&sect;</a>
+
+<dt><a href="http://www.barbarapaul.com/">Barbara Paul</a>, <cite><a href="https://bookshop.org/a/124828/9781504032407" name="paul">Your Eyelids Are Growing Heavy</a></cite>
+<dd>Mind candy: Pittsburgh mystery from 1981, which begins with the
+matter-of-factly unflappable heroine waking up on a local golf course with no
+memory of how she got there, and builds to a complicated and fast-moving story.
+I admit I got an extra kick from the fact that it takes place in, largely,
+neighborhoods I know very well --- I walk over that golf course to work, have
+shopped at the fancy grocery store around the corner from the heroine's
+apartment, etc. --- but I think it'd be enjoyable even if you didn't care
+about Pittsburgh.  <a href="#paul">&sect;</a>
+
+<dt><a href="https://aestallings.wixsite.com/aestallings">A. E. Stallings</a>, <cite><a href="https://bookshop.org/a/124828/9780374600723" name="stallings">Archaic Smile</a></cite> <!-- 6 April !-->
+<dd>An early (1999) collection by a favorite poet, saved up for an April.  It
+turns out to be highly preoccupied with death and the underworld:
+<blockquote>
+"Watching the Vulture at the Road Kill"
+
+<P>You know Death by his leisure --- take
+<br>The time we saw the vulure make
+<br>His slow, hot-air-balloon descent
+<br>To a possum smashed beside the pavement.
+<br>We stopped the car to watch. Too close.
+<br>He bounced his moon-walk bounce and rose
+<br>With a shrug up to the kudzu sleeve
+<br>Of a pine, to wait for us to leave.
+<br>What else can afford to linger?
+<br>The eagle has his trigger-finger,
+<br>Quails and doves their shell-shocked nerves---
+<br>There is no peace but scavengers.
+</blockquote>
+
+<a href="#stallings">&sect;</a>
+
+<dt><a href="http://www.columbia.edu/~rwb3/Bulliet/Richard_W._Bulliet.html" name="bulliet">Richard W. Bulliet</a>,
+<cite><a href="https://bookshop.org/a/124828/9780674732803">Conversion to Islam in the Medieval Period: An Essay in Quantitative History</a></cite> [<a href="https://hdl.handle.net/2027/heb.00867">ACLS Humanities E-Books</a>]
+and <!-- 5 April !-->
+<cite><a href="https://bookshop.org/a/124828/9780231082181">Islam: The View from the Edge</a></cite> <!-- 7 April !-->
+<dd>The first of these books is an ingenious undertaking in using historical
+sources to shed light on something they weren't meant for.  The second book
+takes the conclusions of the first as the starting point for an interesting
+revision of conventional views of Islamic history.
+<dd>First book first.  Biographical dictionaries were, interestingly enough, a
+widely-cultivated genre in many pre-modern Islamic countries.  Each of these
+would give a large number of biographies of people (usually men) who were
+eminent or remarkable in some respect, such as religious scholars in a
+particular city or district.  Part of those biographies would of course be the
+full name of the figure, which, in Arabic, included a chain of patronymics, of
+the form "A, the father of Z, the son of B, the son of C, ... the son of M".
+(Thus the pioneering social scientist generally known in English
+as <a href="http://bactra.org/notebooks/ibn-khaldun.html">"ibn Khaldun"</a> was
+more properly 'Abd-ar-Rahm&acirc;n Ab&ucirc; Zayd ibn Muhammad ibn Muhammad ibn
+Khald&ucirc;n, 'Abd-ar--Rahm&acirc;n, the father of Zayd, the son of Muhammad,
+the son of Muhammad, the son of Khald&ucirc;n.)  Bulliet's starting point is to
+suppose that the first appearance of an Arabic and especially of a Quranic name
+in this chain marks the family's conversion to Islam.  (As a Persianist, he
+knows very well that <em>later</em> Muslims had little compunction about naming
+their children, say, Rustam or Tahmina.)  Since the biographical dictionaries
+give dates, at least dates of death, with some reassonable-sounding guesses
+about the length of generations, typical age of conversion, and so on, this
+lets him work backwards to the approximate date of conversion of each
+patrilineage.  (Since the same biographical dictionary will often contain
+multiple entries for relatives, one would want to (i) cross-check conversion
+dates, and (ii) only count each conversion once; I believe Bulliet does so but
+I can't find the passage.)
+<dD>You can then chart the fraction of all known conversions which took place
+in a given time window.  This is what Bulliet gets when he does this for
+"Iran", i.e., all Persian-speaking areas:
+
+<br><a href="http://bactra.org/sloth/bulliet-1979-figs-2-and-3.pdf"><img src="http://bactra.org/sloth/bulliet-1979-fig2.jpg"></a>
+
+<br>This looks even more impressive when plotted cumulatively:
+
+<br><a href="http://bactra.org/sloth/bulliet-1979-figs-2-and-3.pdf"><img src="http://bactra.org/sloth/bulliet-1979-fig3.jpg"></a>
+
+<br>(Click on either image to embiggen.)
+
+<dd>As Bulliet says, this is a textbook-quality fit to a logistic curve, which
+is exactly what you'd expect from the simplest diffusion-of-innovations model.
+(In terms of epidemic models, an SI model.)  I am legitimately impressed, and
+will certainly use this the next time I teach that subject. [Update: <a href="http://www.stat.cmu.edu/~cshalizi/dst/20/lectures/21/lecture-21.html">So I did</a>.]  (Though I have also acquired enough of the statistician's carping, quibbling
+spirit that I'd want to see how much different choices about things like
+generation time would alter his results.)
+<dd>Bulliet goes on to construct similar curves for other parts of the Muslim
+world --- Spain, Egypt, Syria, Iraq --- but admits that the data aren't as
+great, partly because of the quality of the sources, and partly because it's
+harder to use linguistic clues to identify conversions in those regions.  (As
+he says, Spain is an exception here.)  These are broadly similar in their
+shape, though timing is a bit different from one place to another.
+<dd>The historical interpretation Bulliet builds on these findings is given
+briefly in <cite>Conversion</cite>, and considerably more elaborated
+in <cite>View from the Edge</cite>.  This is that the Muslim community in fact
+grew fairly slowly at first, even when large territories had been incorporated
+into the caliphate.  The new Muslims, he argues, tended to move to cities which
+were sites (initially) of Muslim garrisons (sometimes being founded as such),
+creating an unusually urban religious environment.  Figuring out what
+it <em>meant</em> to be a Muslim, in this environment, was largely regulated by
+the <em>hadith</em>, the traditions concerning the Prophet and his companions,
+which became central to Islamic education and religion.  <cite>View</cite>
+gives a very detailed account of how the <em>hadith</em> were transmitted and
+used, how both transmission and use changed over time, and how they came to be
+compiled in books rather than in oral tradition --- a change, he notes, that
+seems to have first taken root in Iran.  Lots of the customs and institutions
+that became broadly characteristic of Muslim societies were, on Bulliet's
+account, products of "the edge", these frontiers of conversion, and especially
+Iran.  These began to spread more broadly, he says, only after the process of
+conversion in Iran was largely complete, on the far side of the century or so
+when most of the conversions happened.  Thus for instance the earliest
+madrassas founded outside Iran, for instance, were heavily loaded towards
+having Iranian professors, or non-Iranians who were themselves the immediate
+students of Iranian scholars.
+<dd>Of all this, I will just say that it sounds very plausible, but it's far
+beyond my competence to evaluate.    <a href="#bulliet">&sect;</a>
+
+
+<dt>Andrew Elfenbein, <cite><a href="https://bookshop.org/a/124828/9781503603851" name="elfenbein">The Gist of Reading</a></cite>
+<dd>An attempt to synthesize what psychologists know about how people read
+today, and especially what they <em>remember</em> of what they read, with
+literary-critical concerns about how they should read, and literary-historical
+interests in how people <em>have</em> read.  As an outsider to all the
+disciplines involved, I found it fascinating, and a model of engaged, modest
+interdisciplinarity.  <a href="#elfenbein">&sect;</a>
+
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_detection.html">Pleasures of Detection, Portraits of Crime</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_dst.html">Data Over Space and Time</a>;
+<a href="cat_writing_for_antiquity.html">Writing for Antiquity</a>
+<a href="cat_islam.html">Islam</a>;
+<a href="cat_biology.html">Biology</a>;
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>;
+<a href="cat_the_commonwealth_of_letters.html">The Commonwealth of Letters</a>;
+<a href="cat_the_progressive_forces.html">The Progressive Forces</a>;
+<a href="cat_historical.html">Tales of Our Ancestors</a>;
+<a href="cat_the_beloved_republic.html">The Beloved Republic</a>;
+<a href="cat_pgh.html">Heard About Pittsburgh PA</a>;
+<a href="cat_cognition.html">Minds, Brains, and Neurons</a>;
+<a href="cat_philosophy.html">Philosophy</a>;
+<a href="cat_social_science.html">Commit a Social Science</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 30, 2020 23:59 | <a href="http://bactra.org/weblog/algae-2020-04.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>"Can't seem to face up to the facts"</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">January 17, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/856.html">&laquo; What's That Got to Do with the Price of Condos in California?</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/858.html">Gamifying Debt Bondage, or, Every Man His Own Gold Farmer &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">"Can't seem to face up to the facts"</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: An academic paper you've
+never heard of, about a distressing subject, had bad statistics and is
+generally foolish.</blockquote>
+
+<P>Because my so-called friends like to torment me, several of them made sure
+that I knew a remarkably idiotic paper
+about <a href="cat_power_laws.html">power laws</a> was making the rounds,
+promoted by
+the <a href="http://www.technologyreview.com/blog/arxiv/27497/">ignorant and
+credulous</a>, with assistance from the
+<a href="http://blogs.wsj.com/ideas-market/2012/01/17/the-mathematics-of-serial-killing/">credulous
+and ignorant</a>, supported
+by <a href="http://www.forbes.com/sites/alexknapp/2012/01/16/scientists-uncover-the-mathematics-of-serial-killers/">capitalist
+tools</a>:
+
+
+<dl>
+<dt>M. V. Simkin and V. P. Roychowdhury, "Stochastic modeling of a serial
+killer",
+<a href="http://arxiv.org/abs/1201.2458">arxiv:1201.2458</a></dt>
+<dd><em>Abstract</em>: We analyze the time pattern of the activity of a serial killer, who during twelve years had murdered 53 people. The plot of the cumulative number of murders as a function of time is of "Devil's staircase" type. The distribution of the intervals between murders (step length) follows a power law with the exponent of 1.4. We propose a model according to which the serial killer commits murders when neuronal excitation in his brain exceeds certain threshold. We model this neural activity as a branching process, which in turn is approximated by a random walk. As the distribution of the random walk return times is a power law with the exponent 1.5, the distribution of the inter-murder intervals is thus explained. We confirm analytical results by numerical simulation.</dd>
+</dt>
+
+<P>Let's see if we can't stop this before it gets too far, shall we?  The
+serial killer in question is
+one <a href="http://en.wikipedia.org/wiki/Andrei_Chikatilo">Andrei
+Chikatilo</a>, and that Wikipedia article gives the dates of death of his
+victims, which seems to have been Simkin and Roychowdhury's data source as
+well.  Several of these are known only imprecisely, so I made guesses within
+the known ranges; the results don't seem to be very sensitive to the guesses.
+Simkin and Roychowdhury plotted the distribution of days between killings in a
+binned histogram on a logarithmic scale;
+as <a href="http://arxiv.org/abs/0706.1062">we've explained elsewhere</a>, this
+is a bad idea, which destroys information to no good purpose, and a better
+display is shows the (upper or complementary) cumulative distribution
+function<sup>1</sup>, which looks like so:
+
+<center>
+<a href="../sloth/2012-01-17a.pdf"><img width=400 src="../sloth/2012-01-17a.png"></a>
+</center>
+
+<P>When I fit a power law to this by maximum likelihood, I get an exponent of 1.4, like Simkin and Roychowdhury; that looks like this:
+
+<center>
+<a href="../sloth/2012-01-17b.pdf"><img width=400 src="../sloth/2012-01-17b.png"></a>
+</center>
+
+<strong>Update</strong>: The 95% (bootstrap) confidence interval for the
+exponent is (1.35,1.48), which you will notice excludes 1.5.
+
+
+<P>On the other hand, when I fit a log-normal (because <a href="390.html">Gauss is not mocked</a>), we get this:
+
+<center>
+<a href="../sloth/2012-01-17c.pdf"><img width=400 src="../sloth/2012-01-17c.png"></a>
+</center>
+
+<P>After that figure, a formal statistical test is almost superfluous,
+but let's do it anyway, because why just trust our eyes when we can calculate?
+The data are better fit by the log-normal than by the power-law (the data are
+<i>e</i><sup>10.41</sup> or about 33 thousand times more likely under the
+former than the latter), but that could happen via mere chance fluctuations,
+even when the power law is
+right.  <a href="http://www.jstor.org/pss/1912557">Vuong's model comparison
+test</a> lets us quantify that probability, and tells us a power-law would
+produce data which seems to fit a log-normal this well no more than 0.4
+percent<sup>2</sup> of the time.  Not only does the log-normal distribution fit
+better than the power-law, the difference is so big that it would be absurd to
+try to explain it away as bad luck.  In absolute terms, we can find the
+probability of getting as big a deviation between the fitted power law and the
+observed distribution through sampling fluctuations, and it's about 0.03
+percent<sup>2b</sup> [<a href="../sloth/2012-01-17.R">R code for figures,
+estimates and test, including data</a>.]
+
+<P>Since Simkin and Roychowdhury's model produces a power law, and these data,
+whatever else one might say about them, are not power-law distributed, I will
+refrain from discussing all the ways in which it is a bad model.
+I <em>will</em> re-iterate that it is an idiotic paper &mdash; which is
+different from saying that Simkin and Roychowdhury are idiots; they are not and
+have done interesting work on,
+e.g., <a href="http://arxiv.org/abs/physics/0504094">estimating how often
+references are copied from bibliographies without being read by tracking
+citation errors</a><sup>4</sup>.  But the idiocy in this paper goes beyond
+statistical incompetence.  The model used here was originally proposed for the
+time intervals between epileptic fits.  The authors realize that
+<blockquote>
+[i]t may seem unreasonable to use the same model to describe an epileptic and a serial killer. However, Lombroso [5] long ago pointed out a link between epilepsy and criminality.
+</blockquote>
+That would be the 19th-century
+pseudo-scientist<sup>3</sup> <a href="http://en.wikipedia.org/wiki/Cesare_Lombroso">Cesare
+Lombroso</a>, who also thought he could identify criminals from the shape of
+their skulls; for "pointed out", read "made up".  Like I said: idiocy.
+
+<P>As for the general issues about power laws and their abuse,
+<a href="491.html">say something once, why say it again?</a>
+
+
+<center>
+<iframe width="320" height="180" src="http://www.youtube.com/embed/zoRfgeiRD_c?feature=player_embedded" frameborder="0" allowfullscreen></iframe>
+</center>
+
+<P><strong>Update</strong> 9 pm that day: Added the goodness-of-fit test (text
+before note 2b, plus that note), updated code, added PNG versions of figures,
+added attention conservation notice.
+<br>21 January: typo fixes (missing pronoun, mis-placed decimal point), added
+bootstrap confidence interval for exponent, updated code accordingly.
+
+<P><em>Manual trackback</em>: <a href="http://news.ycombinator.com/item?id=3489096">Hacker News</a> (do I really need to link to <a href="http://www.malevole.com/mv/misc/killerquiz/">this</a>?), <a href="http://www.nakedcapitalism.com/2012/01/links-11812-stop-sopa-day.html">Naked Capitalism</a> (?!);
+<a href="http://mathbabe.org/2012/01/22/bad-statistics-debunked/">Mathbabe</a>;
+<a href="http://tsm2.blogspot.com/2012/01/efficiency.html">Wolfgang Beirl</a>;
+<a href="http://www.arsmathematica.net/archives/2012/01/26/mathematics-of-a-serial-killer/">Ars Mathematica</a> (yes, I <em>am</em> that predictable);
+<a href="http://www.improbable.com/2012/03/16/a-genteel-squabble-about-serial-killer-statistics/">Improbable Research</a> (I am not worthy)
+
+<P><span class="blognotes">
+1: This is often called the "survival function", but that seems inappropriate here.</span>
+
+<P><span class="blognotes">
+2: On average, the log-likelihood of each observation was 0.20 higher under the log-normal than under the power law, and the standard deviation of the log likelihood ratio over the samples was only 0.54.  The test statistic thus comes out to -2.68, and the one-sided <i>p</i>-value to 0.36%.</span>
+
+<P><span class="blognotes"> 2b: Use a Kolmogorov-Smirnov test.  Since the power
+law has a parameter estimated from data (namely, the exponent), we can't just
+plug in to the usual tables for a K-S test, but we can find a <i>p</i>-value by
+simulating the power law (as in <a href="http://arxiv.org/abs/0706.1062">my
+paper with Aaron and Mark</a>), and when I do that, with a hundred thousand
+replications, the <i>p</i>-value is about 3*10<sup>-4</sup>.</span>
+
+
+<P><span class="blognotes">3: There are in fact subtle, not to say profound,
+issues in the sociology and philosophy of science here: was
+Lombroso <em>always</em> a pseudo-scientist, because his investigations never
+came up to any acceptable standard of reliable inquiry?  Or just because they
+didn't come up to the standards of inquiry prevalent at the time he wrote?  Or
+did Lombroso <em>become</em> a pseudo-scientist, when enough members of enough
+intellectual communities woke up from the pleasure of having their prejudices
+about the lower orders echoed to realize that he was full of it?  However that
+may be, this paper has the dubious privilege of being the first time I have
+ever seen Lombroso cited as an <em>authority</em> rather than
+a <em>specimen</em>.
+</span>
+
+<P><span class="blognotes">4: Actually, for several years my bibliography data
+base had the wrong page numbers for one of <em>my own</em> papers, due to a
+typo, so their method would flag some of my subsequent works as written by
+someone who had cited that paper without reading it, which I assure you was not
+the case.  But the idea seems reasonable in general.</span>
+
+<P><span class="blognotes">
+<a href="cat_power_laws.html">Power Laws</a>;
+<a href="cat_learned_folly.html">Learned Folly</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at January 17, 2012 20:23 | <a href="http://bactra.org/weblog/857.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>36-401, Modern Regression, Fall 2015: Reflections and Lessons Learned</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">January 09, 2016</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">36-401, Modern Regression, Fall 2015: Reflections and Lessons Learned</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> Navel-gazing by an academic.
+
+<P>This was my first time teaching our undergraduate course on linear models
+("401").  I've taught the course which follows it (402) four times, and
+re-designed it once, but I've never had to actually take the students through
+the pre-req.  They come in with courses on probability, on statistical
+inference, and on linear algebra, but usually no real experience with data
+analysis.  Linear regression is usually their first time trying to connect
+statistical models to actual data &mdash; as well as learning about how linear
+regression works.
+
+<P>I am OK with how I did, but  only about OK.  The three big issues I need
+to work on are (1) connecting theory to practice, (2) getting feedback to
+students faster, and (3) better assignments.
+
+<P>(1) I feel like I did not strike a good balance, in lecture, between theory,
+computational examples, and how theory guides practice.  The last thing I want
+to do is turn out people who just (think they) know which commands to run in R,
+without understanding what's actually going on.  (As a student put it to a
+colleague in a previous semester, "The difference between 401 and econometrics
+is that in econometrics we have to know how to do all this stuff, and in 401 we
+also have to know why."  This was not, I believe, intended as a compliment.)
+But based on the student evaluations, and still more the assignments, there're
+still students who are a bit fuzzy about what "holding all other predictor
+variables constant" actually means in a linear model.  But then again, based on
+student feedback I persistently have a problem connecting mathematical theory
+to data-analytic practice; more serious re-thinking of how I teach may be in
+order.
+
+<P>(2) Students need faster and more consistent feedback on their assignments.
+We were somewhat constrained on speed this semester by a labor shortage,
+but I could have done more to ensure consistency across graders.
+
+<P>(3) Too many of the assignments were based on small, old data sets from the
+textbook.  <em>Mea culpa</em>.
+
+<P>This was the first time we had two sections of 401, with two separate
+professors.  I think we did <em>OK</em> at coordinating them, and I take full
+responsibility for all the failures and glitches.  (I should add, because I
+know some of the students read this, that grades were curved and calculated
+completely independently across the two sections.)
+
+<P>I am very grateful for the work done on designing the curriculum for this
+course
+by <a href="http://www.stat.cmu.edu/~rnugent/PUBLIC/teaching/401syllabus.pdf">my
+colleagues</a>.  Still, I feel like a lot of the course was spent on (to be
+slightly unfair) special cases which people could work out in closed form in
+the 1920s, and pretending that they had relevance to actual data analysis.
+(<a href="http://projecteuclid.org/euclid.imsc/1207580081">Cf.</a>) The Kids do
+need at least a nodding acquaintance with that stuff, because people will
+expect it of them, but I would rather they be taught it as a nice bonus rather
+than a default.  This would mean a lot more re-design that I put into the
+course.
+
+<P>Relatedly, I came to have a thorough, almost personal, dislike of the
+textbook, but <a href="http://bactra.org/weblog/algae-2015-12.html#knw">that's
+another story</a>.
+
+
+<P>Some things which did go well:
+<ul>
+<ul>Using <a href="https://piazza.com/">Piazza</a> for question-answering.
+(Thanks to <a href="http://brenocon.com/blog/">Brendan O'Connor</a> for pushing
+it on me.)  Students were allowed to be anonymous to each other, but not to me
+or to the TAs, and this seemed to make sure there were no issues with trolling
+or general viciousness.  (My <a href="1112.html">plan</a> of assigning them
+names of fossil animals as persistent pseudonyms proved too cumbersome to try.)
+Since when one student had a question, others usually had the same question,
+and they were good about reading what was posted, this drastically cut down on
+the amount of time I spent answering e-mail.  (Concretely: I wrote under 600
+e-mails for this class, compared to over 1000 last semester.)
+<br>Of course, since Piazza isn't charging me or my students or CMU, I am sure
+they
+have <a href="http://www.metafilter.com/95152/Userdriven-discontent#3256046">some
+Cunning Plan from which we will not benefit</a>.  But I will keep using the
+service until they break it, or their nefarious schemes come to hideous
+fruition.
+<li> Encouraging the use of <a href="http://rmarkdown.rstudio.com">R
+Markdown</a>.  (I will make it mandatory for 402, and mandatory if I ever teach
+401 again.)
+<li> Insisting on exploratory data analysis.  (Teaching them to be selective
+about which parts of their EDA they <em>report</em> needs more practice on my
+part.)
+<li> I think it got through to everyone that the usual significance tests are
+only appropriate if the model is well-specified, so that parametric inference
+comes <em>after</em> model checking.  Indeed, the former is meaningless if the
+model fits badly.  (I also think <em>most</em> of them, but not quite all, got
+that <a href="1111.html">p-values tell you nothing about which variables are
+important</a>.)
+<li> Most of them got cross-validation reasonably well, especially
+leave-one-out.
+<li> The assignments based on genuine data sets seem to have gone pretty well.
+</ul>
+
+<P>I'll indulge myself by ending on on an "achievement unlocked" unlocked note.
+This was (so far as I know) the first class I've taught where a student's
+response
+to <a href="http://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/10/lecture-10.pdf">one
+of my lectures</a> was to
+<a href="https://www.reddit.com/r/statistics/comments/3ow1cd/my_stats_professor_just_went_on_a_rant_about_how/">ask
+Reddit "Is there any truth to this?"</a>.  There can be few better proofs that
+I reached at least one of my students and inspired them to think critically
+about the material.  I am being quite serious when I say that I wish something
+like this happened every week in every course.
+
+<P><span class="blognotes">
+<a href="cat_corrupting_the_young.html">Corrupting the Young</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at January 09, 2016 22:38 | <a href="http://bactra.org/weblog/1125.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

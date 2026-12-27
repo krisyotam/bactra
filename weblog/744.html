@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Distribution of Library Book Circulation Is Not a Power Law, or, Gauss and Man at Huddersfield</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 16, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/743.html">&laquo; ICCAI 2011 </a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/745.html">SocInfo 2011  &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Distribution of Library Book Circulation Is Not a Power Law, or, Gauss and Man at Huddersfield</h3>
+
+<P>
+
+
+<P>Via <a href="http://williamtozier.com/slurry/">Bill Tozier</a> comes news of
+this <a href="http://go-to-hellman.blogspot.com/2011/03/pareto-principle-and-true-cunning-of.html">blog
+post</a> by <a href="http://go-to-hellman.blogspot.com/">Eric Hellman</a>,
+which is part of a controversy over how libraries should pay publishers for
+electronic books.  I have not thought or studied <em>that</em> enough to have
+any sort of opinion, though since it seems to go very, very far
+from <a href="742.html">marginal cost pricing</a>, I am naturally suspicious.
+Be that as it may, Hellman suggests that the specific proposal of Harper
+Collins needs to be seen in the light of the "long tail" of the circulation
+distribution of library books.  That is, most books circulate very little,
+while a few circulate and awful lot, accounting for a truly disproportionate
+share of the circulation, and (says Hellman) the Harper Collins proposal would,
+compared to the status quo, shift library funds from the publishers of the
+large mass of low-circulation books to the publishers of the tail of
+high-circulation books, Harper Collins prominent among them.
+
+<P>To support this, Hellman uses some data from
+a <a href="http://library.hud.ac.uk/data/usagedata/_readme.html"><em>very</em>
+rich data set</a> released by the libraries of
+the <a href="http://www.hud.ac.uk/">University of Huddersfield</a> in England.
+(I have been meaning to look this up since <a href="http://magistraetmater.blog.co.uk/">Magistra et Mater</a>
+<a href="http://magistraetmater.blog.co.uk/2010/06/22/thing-8-of-23-the-tags-don-t-work-8843670/">mentioned</a>
+the <a href="http://www.daveyp.com/blog/archives/1317">cool stuff Huddersfield
+is doing with library data-mining</a>.)  Hellman's analysis went as follows.
+(See <a href="http://go-to-hellman.blogspot.com/2011/03/pareto-principle-and-true-cunning-of.html">his
+post</a> for details.)  He made a cumulative histogram of how often each book
+had circulated (binning counts over 100 by tens); plotted it on a log-log
+scale; fit a straight line by least squares; and declared the distribution a
+power law because the <i>R</i><sup>2</sup> was so high.
+
+<P>Constant readers can <a href="491.html">imagine my reaction</a>.
+
+<P>Having gotten hold of the data, I plotted the cumulative distribution
+function (<em>without</em> binning), and including both Hellman's power law
+(purple), and a discrete log-normal distribution (red):
+
+<center>
+<a href="../sloth/circulation-cdfs.png"><img src="../sloth/circulation-cdfs.png"></a>
+</center>
+
+<P>This is clearly heavy tailed and massively skewed to the right.  It is
+equally clear that it is <em>not</em> a power law: there are simply orders of
+magnitude too few books which circulated 500 or 1000 or 2000 times.  (Remember
+that the vertical axis here is on a log scale.)  The difference in
+log-likelihoods is 200 in favor of log-normal, i.e, the data
+were <i>e</i><sup>200</sup> times less likely under the power law.  Applying
+the non-nested model comparison test from
+my <a href="http://arxiv.org/abs/0706.1062">paper with Aaron and Mark</a>, the
+chance this big a difference in likelihoods arising through fluctuations when
+the power law is actually as good or better than the log-normal is about
+10<sup>-35</sup>.  I have not attempted to see whether the deviations from the
+log-normal curve are significant, but it does look quite good over almost the
+whole range of the data.  There could be some systematic departures at the far
+right, but over-all it looks like <a href="390.html">Gauss is not mocked</a> at
+Huddersfield.
+
+<P>I should say right away that Hellman was very gracious in our correspondence
+about this (I am after all a quibbling pedant quite unknown to him).  More
+importantly, his analysis of the Harper Collins proposal does not, that I can
+see, depend <em>at all</em> on circulation following a power law; it just has
+to be strongly skewed to the right.  That being the case, I hope this
+particular power law can be eradicated before it has a chance to become endemic
+in
+such <a href="https://bookshop.org/a/124828/9780300063455">permanent
+reservoirs of memetic infection</a> as the business literature
+and <cite>Physica A</cite>.
+
+<P><em>Update</em>, next day: In the interests of reproducibility,
+the <a href="../sloth/circulation-data-totals.csv.gz">circulation totals for
+the data</a> (gzipped), and the <a href="../sloth/huddersfield.R">R code for my figure</a>.
+The latter needs the <a href="http://www.santafe.edu/~aaronc/powerlaws/">code
+from our paper</a>, which I will turn into a proper R package Any Time Now.
+
+<P><span class="blognotes">Previously on "Those That Resemble Power Laws
+from a Distance": <a href="232.html">the link distribution of weblogs</a> (and <a href="665.html">again</a>);
+<a href="390.html">the distribution of time taken to reply to e-mail</a>;
+<a href="655.html">the link distribution of biochemical networks</a>;
+<a href="737.html">urban economies in the US</a>.</span>
+
+<P><span class="blognotes">
+<a href="cat_power_laws.html">Power Laws</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 16, 2011 18:45 | <a href="http://bactra.org/weblog/744.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

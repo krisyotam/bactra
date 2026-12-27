@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>A Thought I Have No Time to Pursue</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">October 04, 2005</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/383.html">&laquo; Schooled by Selection</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/385.html">A New Kind of Ringtone &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">A Thought I Have No Time to Pursue</h3>
+
+<P>
+
+
+<P>Start with your favorite
+large <a href="http://en.wikipedia.org/wiki/Random_graph">Erdos-Renyi random
+graph</a>.  Color all of the nodes, in such a manner that the number of nodes
+of a given color follows a strongly skewed distribution, perhaps a power law.
+(<a href="http://dx.doi.org/10.1103/PhysRevE.66.067103">Exponential growth
+easily gives power-law size distributions.</a>) Now form the aggregated graph,
+with one node for each color, and an edge between colors if any two
+disaggregated nodes of those colors are linked.  <em>Query</em>: What is the
+degree distribution of the aggregated graph?  (Inspired by thinking, while
+walking home, about attempts to model the structure of the Internet at
+the <a
+href="http://en.wikipedia.org/wiki/Autonomous_system_%28Internet%29">autonomous
+system</a> level.  Why I was doing that, I have no idea.)
+
+<P><strong>Update</strong>, later that
+night: <a href="http://cs.unm.edu/~aaron/blog/">Aaron Clauset</a> writes to
+point me to this paper:
+<dl>
+<dt>M. Fayed, P. Krapivsky, J.W. Byers, M. Crovella, D. Finkel and S. Redner,
+"On the emergence of highly variable distributions in the autonomous system
+topology", <a href="http://dx.doi.org/10.1145/956981.956986"><cite>ACM SIGCOMM
+Computer Communication Review</cite> <strong>33</strong> (2003): 41--49</a>
+[<a href="http://physics.bu.edu/~redner/pubs/pdf/autonomous.pdf">PDF
+reprint</a> via Prof. Redner]</dt>
+<dd><em>Abstract</em> (omitting references): Recent studies observe that vertex
+degree in the autonomous systems (AS) graph exhibits a highly variable
+distribution. The most prominent explanatory model for this phenomenon is the
+Barabasi-Albert (B-A) model. A central feature of the B-A model is preferential
+connectivity --- meaning that the likelihood a new node in a growing graph will
+connect to an existing node is proportional to the existing node's degree. In
+this paper we ask whether a more general explanation than the B-A model, and
+absent the assumption of preferential connectivity, is consistent with
+empirical data. We are motivated by two observations: first, AS degree and AS
+size are highly correlated; and second, highly variable AS size can arise
+simply through exponential growth. We construct a model incorporating
+exponential growth in the size of the Internet and in the number of ASes, and
+show that it yields a size distribution exhibiting a power-law tail. In such a
+model, if an AS's link formation is roughly proportional to its size, then AS
+out-degree will also show high variability. Moreover, our approach is more
+flexible than previous work, since the choice of which AS to connect to does
+not impact high variability, thus can be freely specified. We instantiate such
+a model with empirically derived estimates of historical growth rates and show
+that the resulting degree distribution is in good agreement with that of real
+AS graphs.</dd>
+</dl>
+
+<P>This isn't <em>exactly</em> the model I had in mind; it's more realistic,
+for the Internet, than aggregating a static random graph.  (I'm pleased to see
+that people who know what they're doing also thought to employ the idea that
+exponential growth leads to a power-law size distribution; presumably a
+re-invention, since they don't cite Reed and Hughes.)  I remain a bit curious
+about the effects of aggregating a random network, but now will
+definitely <em>not</em> pursue it.
+
+<P><strong>Update, 7 October</strong>: Aaron was too well-bred to point out his
+own papers on why many (in
+fact, <a href="http://arxiv.org/abs/cond-mat/0503087">almost all</a>)
+networks <em>seem</em> to have power-law link distributions, when you
+<a href="http://arxiv.org/abs/cond-mat/0410059">probe them the wrong way</a>.
+Fortunately, someone reminded me.
+
+<P><strong>Update, 21
+October</strong>: <a href="http://arxiv.org/abs/cond-mat/0510456">This</a>
+looks relevant, if anyone's interested.
+
+<P><a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of
+Chance</a>;
+<a href="http://bactra.org/weblog/cat_networks.html">Networks</a>;
+<a href="http://bactra.org/weblog/cat_power_laws.html">Power Laws</a>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at October 04, 2005 21:46 | <a href="http://bactra.org/weblog/384.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

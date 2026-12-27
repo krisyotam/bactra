@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Scope of Names (Introduction to Statistical Computing)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">September 26, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/954.html">&laquo; Standard Errors of the Cat Heart</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/956.html">Lab: Testing Our Way to Outliers &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Scope of Names (Introduction to Statistical Computing)</h3>
+
+<P>
+
+
+<P><a href="http://www.stat.cmu.edu/~cshalizi/statcomp/lectures/09/lecture-09.pdf">Lecture
+9</a>: R looks for the values of names in the current environment; if it cannot
+find a value, it looks for the name in the environment which spawned this one,
+and so on up the tree to the common, global environment.  Assignment is
+modifying the name/value association list which represents the environment.
+The scope of a name is limited by the current environment.  Implications:
+changes within the current scope do not propagate back to the larger
+environments; changes in the larger environment do propagate to all smaller
+ones which it encloses, unless over-ridden by local names.  Subtlety: the
+larger environment for a function is the one in which it was defined, not the
+one in which it is called.  Some implications for design.  Examination of the
+last homework from this stance.
+
+
+<P><span class="blognotes">
+<a href="cat_statcomp.html">Introduction to Statistical Computing</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at September 26, 2012 10:30 | <a href="http://bactra.org/weblog/955.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

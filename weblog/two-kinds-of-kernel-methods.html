@@ -1,0 +1,258 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>How Statistics and Machine Learning Came To Have Two Different Kinds of Kernel Methods</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">February 27, 2026</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">How Statistics and Machine Learning Came To Have Two Different Kinds of Kernel Methods</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> Re-purposed teaching materials, about a confusing
+point of terminology in two arcane disciplines.  This is amateur history of
+science, which will not help you learn or practice those disciplines, even if
+you wanted to (which you don't).  Also, it was written for an advanced
+undergraduate class in one of those disciplines, and presumes some familiarity
+with the jargon and concepts.
+
+<br>I have written several versions of this over the years, for various
+classes; this one is from 18 February 2026, for a class which emphasized
+(Nadaraya-Watson) kernel smoothing, splines, and kernel density estimation.
+Posted now <strike>for lack of other material</strike> to refer to in the
+future, rather than re-writing yet again.</blockquote>
+
+<P><strong>TL;DR</strong>: In statistics and machine learning, "kernel methods" refer to two <em>different</em> families of methods, one based on convolution, the other on hiding a basis expansion in the guise of a sum over data points.  These use two different (but overlapping) sets of kernels.  In both cases, the name "kernel" comes from some problems involving integrals in mathematical physics.  (TL;DR of the TL;DR: Blame the mathematicians.)
+
+<P>"Kernel" is one of those terms which is used in many distinct-but-related senses across different areas of mathematics (like "normal").  The common metaphor is "the seed (in some sense) from which some larger object or structure grows (in some sense)".  In particular, in physics, there are a lot of problems which involve <strong>integral operators</strong> \( \mathcal{I} \) that map one function, say \( f \), to a new function \( \mathcal{I} f \), by the relationship
+
+\[
+(\mathcal{I}f)(x) = \int{f(z) K(x, z) dz}
+\]
+
+The inner function \( K(x,z) \) is called the <strong>kernel</strong> of the operator.  (Or at least that's what it came to be called in English; a lot of this was first worked out in German, in the <strike>1800s, and I don't know the original German technical term</strike> very early 1900s, and the German word was <em>Kern</em>.  [<a href="#nkern">See update below</a>.])
+
+<P>A particularly important class of integral operators, both in physics and in a lot of other fields, take the form
+
+\[
+\int{f(z) G(x-z) dz}
+\]
+
+That is, the kernel isn't a two-argument function, of \( x \) and  \( z \), but another one-argument function, only involving the difference between \( x \) and \( z \), say \( u = x-z \).  This came to be called (in English) the <strong>convolution</strong> of the two functions \( f \) and \( G \).  (The German original was <em>Faltung</em>; as late as 1933, an American mathematician writing about this uses that term because "there is no good English word" (<a href="#niwener" name="bwiener">*</a>).  I am told one would ordinarily translate this as something like "folding".)  It was recognized a <em>long</em> time ago that if \( G(u) \) is a probability density function (pdf), then \( \int{f(z) G(x-z) dz} \) gives a weighted average of all the values of \( f \), with the weight given to \( f(z) \) depending on how close \( x \) is to \( z \).  This implies that \( \overline{f}(x) = \int{f(z) G(x-z) dz} \) is a new function, related to \( f(x) \), <em>but smoother</em>, because \( \overline{f} \) is averaging out the oscillations and extremes of \( f \).
+
+<P>In the 1950s, the leading statisticians were, overwhelmingly, trained as
+mathematicians, and <a href="https://doi.org/10.1002/9783527617210">a lot of
+that mathematics was stuff which had grown out of mathematical physics</a>, so
+a great deal of this mathematics was very familiar to them.  (They were
+creating the graduate programs which would train statisticians <em>as
+statisticians</em>.)  In particular, one cluster of statisticians who were
+doing (what we'd now call) signal processing were very interested in estimating
+the power spectra of radio (and other) signals --- how much energy was
+transmitted at each frequency.  (This turns out to be very important
+for <a href="https://doi.org/10.7551/mitpress/2946.001.0001">prediction</a>
+and <a href="https://doi.org/10.7551/mitpress/11810.001.0001">control</a>.)
+The raw power spectra were extremely noisy, and the statisticians realized that
+by convolving those raw spectra with Gaussian (or other) kernels, they could
+get something much smoother and more stable, in effect trading some bias for a
+very large variance reduction.  It was then
+<a href="https://doi.org/10.1214/aoms/1177728190">quickly</a>
+<a href="https://doi.org/10.1214/aoms/1177704472">realized</a>
+that the same idea could be used to <a href="density-estimation.html">estimate probability densities</a>, convolving the empirical distribution with smooth kernels.    And a few years after that, in 1964, <a href="https://doi.org/10.1137/1109020">Nadaraya</a> and <a href="http://www.jstor.org/stable/25049340">Watson</a> (independently) realized that you could use this to do regression.
+
+<P>So the "kernel" in "kernel density estimation" and "kernel smoothing" is kernel in the sense of function-you-convolve-the-data-with.
+
+<P>There is <em>another</em> set of methods, also called "kernel methods", which look rather different.  Go back to how I defined integral operators:
+
+\[
+(\mathcal{I}f)(x) = \int{f(z) K(x,z) dz}
+\]
+
+This is a linear transformation on functions: \( \mathcal{I}(af + bg) = a\mathcal{I}f + b \mathcal{I}g \), for any scalars \( a, b \) and functions \( f, g \).  Just as multiplying by a matrix is a linear transformation on vectors, integral operators are (one kind of) linear transformation of functions.  Just as matrices have eigenvectors, integral operators have eigenfunctions, where
+
+\[
+\mathcal{I}\phi = \lambda \phi
+\]
+
+for some scalar \( \lambda \), the eigenvalue.  (<em>Eigen-</em> is German again; roughly "self-" or "own-".)  For <em>some</em> integral operators, i.e., for some kernels \( K(x,z) \), the eigenfunctions \( \phi_1, \phi_2, \ldots \) actually form a basis, meaning that, for any (well-behaved) function \( f \)
+
+\[
+f(x) = \sum_{i=1}^{\infty}{c_i \phi_i(x)}
+\]
+
+(Alternately, we can always <em>define</em> a space of functions as "everything we can get by taking linear combinations of these eigenfunctions".)
+
+<P>Writing arbitrary functions as weighted sums of basis functions is a very old trick in math.  Doing regression in terms of some set of basis functions is almost as old as a trick in statistics.  So the eigenfunctions of (nice) integral operators can be the basis functions we use for regression.
+
+<P>That doesn't <a href="http://bactra.org/notebooks/basis-selection-in-function-decomposition.html">single
+them out from any other set of basis functions</a>, but, again in the 1950s,
+people realized that kernels which satisfy some properties (like symmetry and
+non-negativity) can themselves be expressed in terms of the eigenfunctions and
+eigenvalues:
+
+\[
+K(x,z) = \sum_{i=1}^{\infty}{\lambda_i \phi_i(x) \phi_i(z)}
+\]
+
+The usual (and correct!) explanation is to think of mapping \( x \) to the
+vector of function values ("features") \( (\phi_1(x), \phi_2(x) , \ldots ) \);
+doing the same thing to \( z \); and then taking the (weighted) inner product
+between those vectors.  As we say: "\( K(x,z) \) is an inner product in feature
+space".  Any linear method you can write in terms of inner products thus has a
+"kernelized" equivalent.  (<a href="https://bactra.org/notebooks/kernel-factor-models.html">For example</a>.)
+
+<P>This also implies that a weighted sum of <em>kernel functions</em> is equivalent to a weighted sum of <em>eigenfunctions</em>:
+
+\[
+\sum_{i=1}^{n}{a_i K(x, x_i)} = \sum_{j=1}^{\infty}{b_j \phi_j(x)}
+\]
+
+(EXERCISE: Find an expression for \( b_j \).)
+
+<P>So doing a weighted sum of kernel functions (in this sense) is equivalent to
+doing an infinite weighted sum of these eigenfunctions (which form a basis).
+In fact, a lot of the time we can show that optimal function of the form \(
+\sum_{j=1}^{\infty}{b_j \phi_j(x)} \) can in fact be written in the form \(
+\sum_{i=1}^{n}{a_i K(x, x_i)} \), so that we really only have a
+finite-dimensional optimization problem.  (Such a result is called a
+"representer theorem".)  This was important when people, like
+the <a href="https://pages.stat.wisc.edu/~wahba/">statistician Grace
+Wahba</a>, worked out the <a href="https://doi.org/10.1137/1.9781611970128">mathematical details of smoothing splines</a>.  (One can
+actually write out the kernel, in this sense, that's implicit in spline
+smoothing, but I do not find it very illuminating.)  (<a href="#nparzen" name="bparzen">**</a>)
+
+<P>What came to be called <a href="http://bactra.org/notebooks/kernel-methods.html">"kernel methods" or "kernel machines"</a>, in the 1990s,
+were predictive models of the form \( \sum_{i=1}^{n}{a_i K(x, x_i)} \), where,
+again, \( K \) is one of those two-argument kernels which lead to nice
+eigenfunctions and eigenvalues when plugged into an integral operator.  The
+goal wasn't really <em>smoothing</em> (as it was with the convolution methods),
+but to get the power of using a huge --- even an infinite! --- set of basis
+functions, without having to explicitly estimate a huge set of coefficients, or
+evaluate a huge set of functions when making predictions.  People talked about "the kernel trick" as this way of using two-argument kernels to <em>implicitly</em> use vast function spaces, without <em>explicitly</em> calculating the functions.
+
+<P>There are some kernels, in this sense, which also work as kernels, in the smoothing sense (e.g., Gaussians).  But the two sets of kernels are distinct, and the two sets of methods are really distinct.  If you do kernel <em>smoothing</em> with a Gaussian kernel, there is just no way to write that as a sum of Gaussian kernels with <em>fixed</em> weights.  In general, kernel smoothing regression give us predictions of the form
+\[
+S_G(x) = \sum_{i=1}^{n}{\frac{G(x-x_i)}{\sum_{j=1}^{n}{G(x-x_j)}} y_i}
+\]
+when we've seen data points \( (x_1, y_1), \ldots (x_n, y_n) \).  In contrast, kernel regression in the implicit-function-expansion sense gives us predictions of the form
+\[
+R_K(x) = \sum_{i=1}^{n}{\alpha_i K(x, x_i)}
+\]
+It is an easy EXERCISE to show that if \( K(x, x_i) = G(x-x_i) \), and \( G(u) \) is a (non-degenerate) pdf, then there is no set of weights \( \alpha_1, \ldots \alpha_n \) which will make \( S_G(x) = R_G(x) \) for all \( x \).  It is a harder EXERCISE to show that there is no combination of weights and two-argument kernel \( K \) which will make \( S_G(x) = R_K(x) \) for all \( x \).
+
+<hr>
+
+<P>If, back in the 1950s, the one line of work had talked about "convolutional smoothing" and the other "implicit basis function expansions" (or something like that), we would not have this confusion.
+
+<P><strong>Update</strong>, 6 March 2026: On the other hand, at least the
+convolutional smoothing people did not give their technique a <a href="https://bactra.org/notebooks/nn-attention-and-transformers.html#attention">misleadingly
+psychological name...</a>
+
+<p><a name="#nkern"><strong>Updates</strong></a>, 11 March 2025:
+
+<ul>
+<li> Consulting the <a href="http://resolver.sub.uni-goettingen.de/purl?PPN380672502">German original of Courant and Hilbert</a> shows that the German term was <em>Kern</em> --- or at least, that's what was by 1924.  (I should, of course, have thought to check this source before, but I didn't realize it was online!)  If I can trust some German-English dictionaries, the primary meaning is something like "the edible part inside a hard-shelled nut or the skin of a fruit", which is very similar to the most basic meaning of the English "kernel".  Turning to their citations, Courant and Hilbert refer to a <a href="https://doi.org/10.1007/BF02421317">fundamental 1903 publication</a> on integral equations (and so on integral transforms) by <a href="https://en.wikipedia.org/wiki/Erik_Ivar_Fredholm">Fredholm</a>.  This paper does not (so far as I can tell) ever introduce a name for what we'd call the kernel, it's &laquo;la fonction $ f(x,y) $&raquo; throughout.  (Certainly &laquo;noyau&raquo;, the modern French term, does not appear in Fredholm's paper.)  Courant and Hilbert also cite <a href="https://en.wikipedia.org/wiki/Maxime_B%C3%B4cher">Maxime B&ocirc;cher</a>'s 1909 <a href="https://archive.org/details/introductiontost00bcuoft"><cite>Introduction to the Theory of Integral Equations</cite></a> (written in English), which flatly states (p. 13) "$ K $ is called the <em>kernel</em> of these equations", and adds, in a footnote, that the term was "first employed by Hilbert" in 1904 (in German).  So "kernel" would seem to have been fixed as the English translation of the German <em>Kern</em> (in this context) some time between 1904 and 1909.
+<li> The oldest appearance of "kernel" in the <cite>Annals of Mathematical Statistics</cite> is indeed <a href="#nparzen">Parzen (1961)</a>.  By 1967, people <a href="https://doi.org/10.1214/aoms/1177698795">proposing <em>other</em> modes of density estimation</a> refer to the convolutional method as the "'kernel' method" or "'kernel' technique" (with the scare quotes), indicating that the term was in use but still novel.
+</ul>
+
+
+
+
+
+<P><span class="blognotes"><a name="nwiener">*</a>: <a href="http://bactra.org/notebooks/wiener.html">Norbert Wiener</a>, <a href="https://doi.org/10.1017/CBO9780511662492"><cite>The Fourier Integral and Certain of Its Applications</cite> (Cambridge, England: Cambridge University Press, 1933)</a>, p. 45. <a href="#bwiener">^</a></span>
+
+<P><span class="blognotes"><a name="nparzen">**</a>: The oldest example I have run across of using kernel methods (in this sense) in statistics is <a href="https://en.wikipedia.org/wiki/Emanuel_Parzen">Emanuel Parzen</a>'s work (<a href="https://doi.org/10.1525/9780520319875-007">1960/1963</a>, <a href="https://doi.org/10.1214/aoms/1177704840">1961</a>) on time series analysis, where it was motivated, in part, as a way <em>around</em> having to estimate power spectra; despite Parzen's eminence in statistics, this approach does not seem to have been much used, at least not then.  (I'm sure it's no coincidence that Parzen was Wahba's doctoral adviser!)  What makes this extra curious is that Parzen also wrote a <a href="https://doi.org/10.1214/aoms/1177704472">1962 paper</a> where he (more-or-less) introduced <em>convolutional</em> kernel density estimation (in which he cites prior work on estimating power spectra), and that <em>did</em> take off.  Someone with enough knowledge of mathematics and statistics, and access to his archives, could write a <a href="http://bactra.org/notebooks/history-of-science.html">history-of-science</a> paper on what led Parzen, in particular, to introduce both kinds of kernel methods into statistics.    This would fascinate, oh, easily a dozen people other than myself. <a href="#bparzen">^</a></span>
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_mathematics.html">Mathematics</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at February 27, 2026 11:46 | <a href="http://bactra.org/weblog/two-kinds-of-kernel-methods.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

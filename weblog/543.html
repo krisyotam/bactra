@@ -1,0 +1,243 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>This Climate Goes to Eleven</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 25, 2007</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/542.html">&laquo; Reading Skills</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/544.html">Physics Wrestling &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">This Climate Goes to Eleven</h3>
+
+<P>
+
+
+<dl>
+<dt>Gerard H. Roe and Marcia B. Baker, "Why Is Climate Sensitivity So
+Unpredictable?", <a
+href="http://dx.doi.org/10.1126/science.1144735"><cite>Science</cite> <strong>318</strong>
+(2007): 629--632</a> [no <a href="../sloth/roe-and-baker-2007.pdf">free
+copy</a>]
+<dd><em>Abstract:</em> Uncertainties in projections of future climate change
+have not lessened substantially in past decades.  Both models and observations
+yield broad probability distributions for long-term increases in global mean
+temperature expected from the doubling of atmospheric carbon dioxide, with
+small but finite probabilities of very large increases.  We show that the shape
+of these probability distributions is an inevitable and general consequence of
+the nature of the climate system, and we derive a simple analytic form for the
+shape that fits recent published distributions very well.  We show that the
+breadth of the distribution and, in particular, the probability of large
+temperature increases are relatively insensitive to decreases in uncertainties
+associated with the underlying climate processes.</dd>
+</dl>
+
+<P>Roe and Baker's argument is simple but ingenious and compelling.  The
+climate system contains a lot of feedback loops.  This means that the ultimate
+response to any perturbation or forcing (say, pumping 20 million years of
+accumulated fossil fuels into the air) depends not just on the initial
+reaction, but also how much of that gets fed back into the system, which leads
+to more change, and so on.  Suppose, just for the sake of things being
+tractable, that the feedback is linear, and the fraction fed back
+is <em>f</em>.  Then the total impact of a perturbation J is
+<center>
+J + J<em>f</em> + J<em>f</em><sup>2</sup> + J<em>f</em><sup>3</sup> + ...
+</center>
+The infinite series of tail-biting feedback terms is in fact
+a <a href="http://en.wikipedia.org/wiki/Geometric_series#Sum">geometric
+series</a>, and so can be summed up if <em>f</em> is less than 1:
+<center>
+J/(1-<em>f</em>)
+</center>
+(If <em>f</em> is greater than 1, then the feedback goes off to infinity; I'll
+come back to that.)
+
+<P>If we knew the value of the feedback <em>f</em>, we could predict the
+response to perturbations just by multiplying them by 1/(1-<em>f</em>) &mdash;
+call this <em>G</em> for "gain".  What happens, Roe and Baker ask, if we do not
+know the feedback exactly?  Suppose, for example, that our measurements are
+corrupted by noise --- or even, with something like the climate,
+that <em>f</em> is itself stochastically fluctuating.  The distribution of
+values for <em>f</em> might be symmetric and reasonably well-peaked around a
+typical value, but what about the distribution for <em>G</em>?  Well, it's
+nothing of the kind.  Increasing <em>f</em> just a little increases
+<em>G</em> by a lot, so starting with a symmetric, not-too-spread distribution
+of <em>f</em> gives us a skewed distribution for <em>G</em> with a heavy right
+tail.
+
+<P>To illustrate, here is a histogram made from drawing 10,000 random numbers
+from a Gaussian distribution with mean 0.6 and a standard deviation of 0.1;
+think of these as the values of <em>f</em>, the strength of the feedback.
+<center>
+<a href="../sloth/2007-11-25a.pdf"><img width="300" src="../sloth/2007-11-25a.jpg"></a>
+</center>
+It's pretty symmetric: the values in the bottom quarter run from about 0.25 to
+0.53, a spread of 0.28, and those in the top quarter run from 0.67 to 0.96, a
+spread of 0.29.
+
+<P>And here is the histogram of the corresponding values of <em>G</em>,
+the over-all gain.
+<center>
+<a href="../sloth/2007-11-25b.pdf"><img width="300" src="../sloth/2007-11-25b.jpg"></a>
+</center>
+It's not symmetric at all: the bottom quarter of values run from 1.3 to 2.1, a
+range of 0.8, but the top quarter runs from 3.0 to almost 26.  The probability that the gain is substantially <em>above</em> the median or even mean value is quite substantial, because of this skew to the right.
+
+<P>If we can reduce the uncertainty in <em>f</em>, then of course the
+distribution of <em>G</em> will also narrow, but much more slowly than you
+might think.  Here is what things look like when the standard deviation
+of <em>f</em> is cut by a half, to 0.05:
+<center>
+<a href="../sloth/2007-11-25c.pdf"><img width="300" src="../sloth/2007-11-25c.jpg"></a>
+</center>
+and the corresponding plot for <em>G</em>:
+<center>
+<a href="../sloth/2007-11-25d.pdf"><img width="300" src="../sloth/2007-11-25d.jpg"></a>
+</center>
+The top quartile now starts at 2.7, rather than 3.0, and runs only up to 5,
+rather than 26, but that just means that things might just be twice as bad as
+the base-line projection, rather than ten times as bad.  We would have to
+know <em>f</em> incredibly accurately for the uncertainty in <em>G</em> to be a
+matter of "plus or minus", rather than "to within a factor of".
+
+<P>A few points seem worth making here.
+
+<ol>
+<li>This is all assuming straightforward linear feedbacks, which are on the
+whole positive.  This means it applies to any feedback system.  Very trivially,
+it'll make a nice homework problem.
+<li>Linear feedback is at best an approximation.  It would be interesting to
+see what happens if one includes nonlinear feedback, including the possibility
+for temporarily runaway positive feedback.
+(<a href="http://en.wikipedia.org/wiki/Snowball_earth">Snowball earth</a> and
+all that.)
+<li>Roe and Baker claim that the uncertainty in <em>f</em> is dominated by the
+uncertainty in the least-certain feedback process, even if it doesn't make a
+dominant contribution to the total feedback.  This sounds like it assumes
+linearity; I'd like to know whether it's still true in a strongly nonlinear
+situation.
+<li>Even if we're in an approximately linear feedback regime, there is a lot of
+plausibility to the idea that the feedback factor is actually stochastically
+fluctuating --- or least, that it fluctuates in response to forces which change
+too fast to be systematically predicted from other parts of a climate model,
+which comes to much the same thing.
+<li>I can't see how adding <a href="../notebooks/chaos.html">fancy nonlinear
+dynamics</a> could make things any more predictable.
+<li>Finally, the whole analysis can be repeated using confidence intervals
+rather than random variables.  It'd be very interesting to think about how to
+construct <a
+href="http://dx.doi.org/10.1093/biomet/92.3.529">properly-calibrated
+frequentist prediction intervals</a> here.
+<li>I am not sure whether this qualifies as an instance of
+the <a href="http://arxiv.org/abs/nlin.AO/0307015">pattern</a> "positive
+feedback leading to highly skewed distributions".  Maybe there's a common
+mathematical core to this and e.g. Simon's work
+on <a
+href="http://links.jstor.org/sici?sici=0006-3444%28195512%2942%3A3%2F4%3C425%3AOACOSD%3E2.0.CO%3B2-M">skew
+distributions</a>, but if so it's not leaping out at me.
+</ol>
+
+<P>In short: the fact that we will probably never be able to precisely predict
+the response of the climate system to large forcings is so far from being a
+reason for complacency it's not even funny.
+
+<P><strong>Update</strong>, 27 November: I should have linked to the discussion
+of this paper over
+on <a
+href="http://www.realclimate.org/index.php/archives/2007/10/the-certainty-of-uncertainty/">RealClimate</a>
+initially.
+
+<P><em>Manual trackback:</em> <a
+href="http://earningmyturns.blogspot.com/2007/11/this-climate-goes-to-eleven.html">Earning
+My Turns</a>; <a href="http://www.washingtonmonthly.com/archives/individual/2007_11/012577.php">Political Animal</a>;
+<a href="http://www.coyoteblog.com/coyote_blog/2007/11/a-window-into-t.html">Coyote Blog</a>; <a href="http://achangeinthewind.typepad.com/achangeinthewind/">A Change in the Wind</a>;
+<a href="http://alltoosimple.wordpress.com/2007/12/01/once-again-cosma-shalizi-picks-out-something-elegant-and-scary/">That's Almost Right</a>
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 25, 2007 23:57 | <a href="http://bactra.org/weblog/543.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

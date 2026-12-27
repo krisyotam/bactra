@@ -1,0 +1,221 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Ockham Workshop, Day 1</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 22, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/920.html">&laquo; Problems Worth Solving</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/922.html">Ockham Workshop, Day 2 &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Ockham Workshop, Day 1</h3>
+
+<P>
+
+
+<P><em>Those incorporated by reference</em>: <a href="http://www.andrew.cmu.edu/org/cfe/ockam-foundations.html">Workshop on Foundations for Ockham's Razor</a>;
+"<a href="http://en.wikiquote.org/wiki/Jorge_Luis_Borges#The_Analytical_Language_of_John_Wilkins">The Analytical Language of John Wilkins</a>"
+
+
+<P><em>Those that belong to the emperor:</em> The morning's first speaker was
+Vladimir Vapnik, who made fundamental contributions to machine learning from
+the 1970s through the 1990s.  Reading his book
+<cite><a href="../reviews/vapnik-nature/">The Nature of Statistical Learning
+Theory</a></cite> is one of the reasons I became a statistician.  This was the
+first time I'd heard him speak.  No summary I could give here would do justice
+to the unique qualities of his presentation.
+
+<P><em>Those that are trained:</em> Peter Gr&uuml;nwald talked about the role
+of results which look very much like Bayesian posteriors, but make no sense
+within the Bayesian ideology, in deriving data-dependent bounds on the regret
+or risk of predictors.  This material drew on the discussion of "luckiness" in
+his book on <cite><a href="http://homepages.cwi.nl/~pdg/book/book.html">The
+Minimum Description Length Principle</a></cite>.  At the risk of distorting his
+meaning somewhat, I'd say that the idea here is to use a prior or penalty which
+deliberately introduces a bias towards some part of the model space.  The bias
+stabilizes the predictions, by reducing variance, but the bias
+isn't <em>so</em> big as to produce horrible results when reality (or the
+best-approximation-to-reality-within-the-model-space) doesn't line up with the
+bias.  This leads to an Occam-like result because it is very hard to design
+priors or penalties which obey
+the <a href="http://en.wikipedia.org/wiki/Kraft's_inequality">Kraft
+inequality</a> and <em>don't</em> bias the learner towards smaller models ---
+that don't give first-order Markov chains, for instance, more weight than
+second-order chains.  More exactly, you <em>can</em> design perverse priors
+like that, but then there are always non-perverse (healthy?) priors which have
+uniformly tighter performance bounds.
+
+<P><em>Those drawn with a very fine camel-hair brush:</em> Larry Wasserman
+talked about the need to pick control settings and how, despite what we keep
+telling students, we don't really have an entirely satisfactory way of doing
+this, a point which was graphically illustrated with some instances of
+cross-validation consistently picking models which were "too large" --- too
+many variables in Lasso regression, too many edges in graph inference, etc.
+Part of the problem is that CV error curves typically are asymmetric, with a
+very sharp drop-off as one gets rid of under-fitting by including more
+complexity, and then a <em>very</em> shallow rise as complexity increases.
+Larry hinted st some ideas for taming this, by <em>testing</em> whether an
+apparent improvement in CV from extra complexity is real, but had no strong
+solution to offer, and ended up calling for a theory of when and how we should
+over-smooth.
+
+<P><em>Those that resemble flies from a
+distance</em>: <a href="http://philosophy.wisc.edu/sober/">Elliott Sober</a>
+closed out the first day by trying to explicate two examples.  The first (one
+which he spent less time) was why, when two students turn in exactly the same
+essay, we regard it as more plausible that they both copied from a common
+source, as opposed to their just happening to produce the exact same string of
+words.  He
+mentioned <a href="https://bookshop.org/a/124828/9780691101705">Wesley
+Salmon</a>, and <a href="algae-2009-12.html#reichenbach">Reichenbach's Common
+Cause Principle</a>, but not,
+sadly, <a href="http://en.wikipedia.org/wiki/Pierre_Menard,_Author_of_the_Quixote">"Pierre
+Menard, Author of <citE>Don Quixote</cite>"</a>.  Sober devoted more attention,
+however, to issues of parsimony in phylogenetics, where one of the most widely
+used techniques to reconstruct the state of ancestral organisms is to posit the
+smallest number and size (in some sense) of changes from the ancestor to its
+descendants, taking into account that some of the descendants may have more
+recent common ancestors.  Thus humans and chimpanzees are more closely related
+to each other than to gorillas; since humans alone have opposable thumbs, the
+minimum-parsimony inference is that the common ancestor did not, and thumbs
+evolved once, rather than being lost on two separate occasions.  (Such
+reasoning is also used, as he said, to figure out what the best tree is, but he
+focused on the case where the tree is taken as given.)  What he mostly
+addressed is when parsimony, in this sense, ranks hypotheses in the same order
+as likelihood.  (He did not discuss when parsimony leads to <em>accurate</em>
+inferences.)  The conditions needed for parsimony and likelihood to agree are
+rather complicated and disjunctive, making parsimony seem like a mere short-cut
+or hack &mdash; if you think it should be matching likelihood.  He was,
+however, clear in saying that he didn't think hypotheses should always be
+evaluated in terms of likelihood alone.  He ended by suggesting that
+"parsimony" or "simplicity" is probably many different things in many different
+areas of science (safe enough), and that when there is a legitimate preference
+for parsimony, it can be explained "reductively", in terms of service to some
+more compelling goal than sheer simplicity.
+
+<P><em>Those that are included in this <strike>session</strike> classification:</em> optical character
+recognition; <a href="http://projecteuclid.org/euclid.ss/1009213726">Statistical
+Modeling: The Two Cultures</a>; falsification (in at least two different
+senses); at least three different distinctions between "induction" and
+"deduction"; cladistics;
+Kant's <cite><a href="http://en.wikisource.org/wiki/Critique_of_Judgment">Critique
+of Judgment</a></cite>; instrumentalism; gene expression data;
+cross-validation; why all machine learning assumes stationary data; machine
+learning results which do not rely on
+stationarity; <a href="http://www.datalab.uci.edu/papers/tr0404.pdf">Chow-Liu
+trees</a>.
+
+<P><em>Fabulous ones, or perhaps stray dogs</em>: classical statisticians (as
+described by several speakers).
+
+<P><em>Those that tremble <strike>as if they were mad</strike> with eagerness
+to help
+participants:</em> <a href="http://stat-www.berkeley.edu/users/rice/LeCam/papers/tech168.pdf">Maximum
+Likelihood, an
+Introduction</A>; <a href="http://www.biostat.harvard.edu/~robins/condit-jr-lw.pdf">Conditioning,
+Likelihood, and
+Coherence</a>; <cite><a href="algae-2008-07.html#prediction">Prediction,
+Learning, and
+Games</a></cite>; <a href="http://www.cs.washington.edu/homes/pedrod/papers/dmkd99.pdf">The
+Role of Ockham's Razor in Knowledge Discovery</a>;
+<a href="http://arxiv.org/abs/1111.5648">Falsification and future performance</a>
+
+
+<P>And now, if you'll excuse me, I need <strike>more drinks</strike> to revise
+my slides for tomorrow.  If you really must know more,
+see <a href="http://normaldeviate.wordpress.com/">Larry</a>,
+or <a href="http://errorstatistics.com/">Deborah Mayo</a>.
+
+<P><strong>Update</strong>, next morning: disentangled some snarled sentences.
+
+<P><strong>Manual trackback</strong>: <a href="http://organizationsandmarkets.com/2012/06/23/ockhams-razor/">Organizations and Markets</a>
+
+<P><span class="blognotes">
+<a href="cat_engimas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_philosophy.html">Philosophy</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 22, 2012 22:27 | <a href="http://bactra.org/weblog/921.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

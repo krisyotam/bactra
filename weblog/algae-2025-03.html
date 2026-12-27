@@ -1,0 +1,252 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, March 2025</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 31, 2025</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, March 2025</h3>
+
+<P>
+
+
+<em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> I have no taste, and no qualification to opine on
+pure mathematics, sociology, or adaptations of Old English epic poetry.  Also,
+most of my reading this month was done at odd hours and/or while chasing after
+a toddler, so I'm less reliable and more cranky than usual.
+
+<dl>
+<dt><a href="https://algo.inria.fr/flajolet/">Philippe Flajolet</a> and <a href="https://sedgewick.io/">Robert Sedgewick</a>, <cite><a href="https://bookshop.org/a/124828/9780521898065" name="analytic-combinatorics">Analytic Combinatorics</a></cite>
+[<a href="https://doi.org/10.1017/CBO9780511801655">doi:10.1017/CBO9780511801655</a>]
+
+<dd>I should begin by admitting that I have never learned much
+combinatorics, and never really <em>liked</em> what I did learn.  To say my
+knowledge topped out at <a href="http://bactra.org/notebooks/laplace-approximation.html#stirling">Stirling's approximation to $n!$</a> is only
+a mild exaggeration.  Nonetheless, after reading this book, I think I begin to
+get it.  I'll risk making a fool of myself by trying to explain.
+<dd>We start with some class $\mathcal{A}$ of discrete, combinatorial objects, like a type of
+tree or graph obeying some constraints and rules of construction.  There's a
+notion of "size" for these objects (say, the number of nodes in the graph, or
+the number of leaves in the tree).  We are interested in counting the number
+of objects of size $n$.  This gives us a sequence $ A_0, A_1, A_2, \ldots A_n, \ldots $.
+<dd>Now whenever we have a sequence of numbers $ A_n $, we can encode it in a "generating function"
+\[
+A(z) = \sum_{n=0}^{\infty}{A_n z^n}
+\]
+and recover the sequence by taking derivatives at the origin:
+\[
+A_n = \frac{1}{n!} \left. \frac{d^n A}{dz^n} \right|_{z=0}
+\]
+(I'll claim the non-mathematician's privilege of not worrying about whether the series converges, the derivatives exist, etc.)  When I first encountered this idea as a student, it seemed rather pointless to me --- we define the generating function in terms of the sequence, so why do we need to differentiate the GF to get the sequence?!?  The trick, of course, is to find <em>indirect</em>
+ways of getting the generating function.
+
+<dd>Part A of the book is about what the authors call the "symbolic method" for
+building up the generating functions of combinatorial classes, by expressing
+them in terms of certain basic operations on simpler classes.  The core
+operations, for structures with unlabeled parts, are disjoint union, Cartesian
+product, taking sequences, taking cycles, taking multisets, and taking power
+sets.  Each of these corresponds to a definite transformation of the generating
+function: if $\mathcal{A}$s are ordered pairs of $\mathcal{B}$s and $\mathcal{C}$s (so the operation is Cartesian product), then $A(z) = B(z)
+C(z)$, while if $\mathcal{A}$s are sequences of $\mathcal{B}$s, then $A(z) = 1/(1-B(z))$, etc.
+(Chapter I.)  For structures with labeled parts, slightly different, but
+parallel, rules apply.  (Chapter II.)  These rules can be related very
+elegantly to constructions with finite automata and regular languages, and to
+context-free languages.  If one is interested not just in the number of objects
+of some size $n$, but the number of size $n$ with some other "parameter" taking
+a fixed value (e.g., the number of graphs on $n$ nodes with $k$ nodes of degree
+1), multivariate generating functions allow us to count them, too (Chapter
+III).  (Letting $k$ vary for fixed $n$ of course gives a probability
+distribution.)  When the parameters of a complex combinatorial object are
+"inherited" from the parameters of the simpler objects out of which it is
+built, the rules for transforming generating functions also apply.
+
+<dd>In favorable cases, we get nice expressions (e.g., ratios of polynomials)
+for generating functions.  In less favorable cases, we might end up with
+functions which are only implicitly determined, say as the solution to some
+equation.  Either way, if we now want to decode the generating function $A(z)$
+to get actual <em>numbers</em> $ A_1, A_2, \ldots A_n, \ldots $, we have to
+somehow extract the coefficients of the power series.  This is the subject of
+Part B, and where the "analytical" part of the title comes in.  We turn to
+considering the function $A(z)$ as a function on the complex plane.
+Specifically, it's a function which is analytic in <em>some</em> part of the
+plane, with a limited number of singularities.  Those singularities turn out to
+be crucial: "the location of a function's singularities dictates the
+exponential growth of its coefficients; the nature of a function's singularities
+determine the subexponential factor" (p. 227, omitting symbols).  Accordingly,
+part II opens with a crash course in complex analysis for combinatorists, the
+upshot of which is to relate the coefficients in power series to certain
+integrals around the origin.  One can then begin to approximate those
+integrals, especially for large $n$.  Chapter V carries this out for rational
+and "meromorphic" functions, ch. VI for some less well-behaved ones, with
+applications in ch. VII.  Chapter VIII covers a somewhat different way of
+approximating the relevant integrals, namely the saddle-point method, a.k.a.
+<a href="http://bactra.org/notebooks/laplace-approximation.html">Laplace
+approximation</a> applied to contour integrals in the complex plane.
+
+<dd>Part C, consisting of Chapter IX, goes back to multivariate generating
+functions.  I said that counting the number of objects with size $n$ and
+parameter $k$ gives us, at each fixed $n$, a probability distribution over $k$.
+This chapter considers the convergence of these probability distributions as $ n
+\rightarrow \infty $, perhaps after suitable massaging / normalization.  (It
+accordingly includes another crash course, in convergence-in-distribution for
+combinatorists.)  A key technique here is to write the multivariate generating
+function as a small perturbation of a univariate generating function, so that
+the asymptotics from Part B apply.
+
+<dd>There are about 100 pages of appendices, to fill gaps in the reader's
+mathematical background.  As is usual with such things, it helps to have at
+least forgotten that material.
+
+<dd>This is obviously only for mathematically mature readers.  I have spent a
+year making my way through it, as time allowed, with pencil and paper at hand.
+But I found it worthwhile, even enjoyable, to carve out that time.  <a href="http://bactra.org/weblog/algae-2025-03.html#analytic-combinatorics">&sect;</a>
+
+<dd><strong>Addendum, 1 April 2026</strong> (serious despite the date): Having
+finally used this method in a genuine research problem, and checked my results
+by painful hand-enumeration of small cases, and almost-as-painful computational
+enumeration of slightly bigger ones, two reflections:
+<ol>
+<li> EXPLETIVE DELETED, it works!
+<li> It gave me no intuition about <em>why</em> that's the right formula.
+</ol>
+2 April: A friend who is a real mathematician, unlike me, supplied the
+intuition in three sentences after I described the problem and its solution.
+
+<dd><span class="blognotes">(The thing which led me to this, initially, was trying to come up with an
+answer to <a href="http://bactra.org/notebooks/cumulants.html">"what on Earth
+is the cumulant generating function doing?"</a>  If we're dealing with
+labeled structures, then the appropriate generating function is what the
+authors call the "exponential generating function", $A(z) =
+\sum_{n=0}^{\infty}{A_n z^n / n!}$.  If $A$'s are built as sets of $B$'s, then
+$A(z) = \exp(B(z))$.  Turned around, then, $B(z) = \log{A(z)}$ when $A$'s are
+composed as sets of $B$'s.  So <em>if</em> the moments of a random variable
+could be treated as counting objects of a certain size, so $A_n = \mathbb{E}\left[ X^n \right]$
+is somehow the number of objects of size $n$, and we can interpret these objects as
+sets, the cumulant generating function would be counting the number of
+set-constituents of various sizes.  I do not regard this as a very satisfying
+answer, so I am going to have to learn even more math.)</span>
+
+
+
+
+<dt><a href="https://sociology.northwestern.edu/people/faculty/in-memoriam/arthur-stinchcombe.html">Arthur L. Stinchcombe</a>, <cite><a href="https://bookshop.org/a/124828/9780520067813" name="stinchcombe">Information and Organizations</a></cite> [<a href="http://ark.cdlib.org/ark:/13030/ft338nb1zq/">Open access</a>]
+<dd>A series of essays on organizations --- mostly for-profit corporations, but
+also universities --- as information-processing systems.  The main thesis is
+that organizations "[grow] toward sources of news, news about the uncertainties
+that most affect their outcomes" (pp. 5--6), and then react to that news on an
+appropriate (generally, quick) time-scale.  This is a functionalist idea, but
+Stinchcombe is careful to try to make it work, supplying arguments about how an
+organization's need to perform these functions comes to be <em>felt</em> by
+actual people in the organization, people who are in positions to do something
+about it.  (Usually, his arguments on this score are persuasive.)  This is by
+far the best thing I've seen in sociology about social structures as
+information-processing systems; I'm a bit disappointed in myself that I didn't
+read it a long time ago.  <a href="http://bactra.org/weblog/algae-2025-03.html#stinchcombe">&sect;</a>
+
+<dt><a href="https://theweinerworks.com/">Zach Weinersmith</a> and <a href="https://www.bouletcorp.com/">Boulet</a>, <cite><a href="https://bookshop.org/a/124828/9781250776297" name="bea-wolf">Bea Wolf</a></cite>
+<dd>The first part of <cite>Beowulf</cite>, through the defeat of Grendel,
+adapted into a comic-book about joyously ill-behaved kids in an American
+suburb.  Rather incredibly, it works.  <a href="http://bactra.org/weblog/algae-2025-03.html#bea-wolf">&sect;</a>
+<dd>Thanks to Jan Johnson for the book!
+<dd>(<a href="http://bactra.org/weblog/algae-2025-04.html#headley">Subsequently, in weirdly too-modern renditions of <cite>Beowulf</cite>.)
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_mathematics.html">Mathematics</a>;
+<a href="cat_computation.html">Automata and Calculating Machines</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_social_science.html">Commit a Social Science</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</a>;
+<a href="cat_the_collective_use_and_evolution_of_concepts.html">The Collective Use and Evolution of Concepts</a>;
+<a href="cat_the_commonwealth_of_letters.html">The Commonwealth of Letters</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 31, 2025 23:59 | <a href="http://bactra.org/weblog/algae-2025-03.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

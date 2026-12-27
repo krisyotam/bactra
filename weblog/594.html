@@ -1,0 +1,194 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>36-350, Data-Mining: Self-Evaluation and Lessons Learned</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 28, 2008</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/593.html">&laquo; Minimal Advice to Undergraduates on Programming</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/algae-2008-12.html">Books to Read While the Algae Grow in Your Fur &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">36-350, Data-Mining: Self-Evaluation and Lessons Learned</h3>
+
+<P>
+
+
+<blockquote><span class="blognotes"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>:
+> 600 words on how I'd teach <a href="586.html">this semester's course</a>
+differently next time.</span></blockquote>
+
+<P>So; grades are done, and, a decent interval after submitting the grades, I
+got the (anonymized) student evaluations.  (Five of the eighteen students
+bothered to fill them out.)  This seems like a good time to take a look at how
+things went.
+
+<P>Overall, I'm pleased with the semester.  Their grades were quite good,
+and actual performance on the final exam was even better than I'd hoped &mdash;
+several students who'd done poorly on the homework pulled off really good
+exams, and nobody did much <em>worse</em> on the exam than on the homework.
+Most importantly, judging by what people wrote for the final, lots of them
+actually understood what I was trying to say.  (Of course, I didn't give them a
+version of the final exam at the start of the class, so maybe they all knew it
+already.)  I'm also reasonably satisfied with the choice of materials, and
+definitely think that replacing the weekly lab sessions with an extra lecture
+was the right thing to do.
+
+<P>Of course it wasn't all good.  While linear algebra is not a pre-req for the
+class, I was still surprised at how unfamiliar many of the students were with
+it.  The difficulty being that it is very, very hard to say anything about
+high-dimensional data without linear algebra.  Some of them of course had no
+problem; perhaps I need a pre-test at the start, with catch-up reading for
+those without the background.  (Making linear algebra an official pre-req
+doesn't seem like an option.)
+
+<P>The big issue, both from my point of view and according to three of the five
+students who bothered to write evaluations, were the programming assignments.
+These were <em>much</em> harder for them, especially for the bottom half of the
+class, than I had anticipated.  In fact they <em>kept</em> being harder than I
+anticipated, so I really need to dial down the initial programming
+expectations, <em>and</em> include more programming instruction.  (See
+<a href="593.html">previous post</a>.)  I am not sure what to cut to make room
+for this; the best approach might be to integrate demos and code walk-throughts
+with some lectures.  Teaching them data-mining <em>without</em> getting their
+hands dirty, however, seems like a travesty.
+
+<P>Student participation also needs work.  Out of eighteen students, there
+were, to first order, three who spoke up in lecture.  (To second order, maybe
+six.)  This was not a problem with them, but rather I should have done more to
+encourage the others to talk.  Likewise, only three students came to office
+hours.
+
+<P>Some more specific things to work on, in no particular order:
+<ul>
+<li> The <a href="581.html">"waste, fraud and abuse" theme</a> never really
+materialized.  I can't see how the class was any the worse for this, though.
+<li> A bunch of the hand-outs are still heavily based
+on <a href="http://research.microsoft.com/en-us/um/people/minka/">Tom
+Minka</a>'s old notes; re-write.  (There were actually complaints about the
+style clash!)
+<li> The information-theory lectures were very confusing to the students.
+Re-work? Shorten?  Drop?
+<li> Systematially use
+the <a href="http://www.jstatsoft.org/v27/i05"><tt>np</tt></a> package for
+nonparametric regression and density estimation (and, with discrete response
+variables, classification).  Abandon <tt>ksmooth</tt>, <tt>lowess</tt>, etc.,
+for anything except decorating plots.
+<li> Cut neural networks?
+<li> I definitely need to cover mixture models and density estimation.
+<li> Additive models should probably be a lecture (or two?) of their own, not
+just a (much-kvetched-about) homework assignment.
+<li> Consider specifically talking about successive-approximation
+algorithms and their convergence.
+<li> Actually give the causal-inference lectures!  (And see if someone from
+downstairs can't be persuaded to
+demo <a href="http://www.phil.cmu.edu/projects/tetrad/">Tetrad</a>.  [Better
+yet, bug them some more about making it an R package.])
+<li> Rigorously enforce the rule against just turning in printed-out R sessions
+in homework.
+<li> Prepare a handout on "Things I expect you to pretend to remember from intro
+stats"?  (What should be on it?)
+<li> More real-data examples?  On the one hand, they're convincing; on the
+other hand, <em>real</em> real data is big, messy, ambiguous, and
+not-infrequently expensive.  But on the third hand, perhaps <em>that</em> is a
+lesson which should be driven home.
+<li> Replace the newsgroups example with text which doesn't take so much
+back-story to explain.  (Also, a larger corpus.) <strong>Update</strong>, 14 Feb. 2009: K. suggests using Wikipedia, which is available for <a href="http://download.wikimedia.org/">download</a>.  Probably still needs some pre-processing.
+</ul>
+
+<P><strong>Update</strong>, 16 March 2009: A nice sequence might be: PCA
+(subtracting off successive principal components), to the
+coordinate-descent/back-fitting approach to linear regression, to the
+coordinate descent lasso, to additive models,
+to <a href="http://arxiv.org/abs/0711.4555">SpAM</a>.  But this will need a lot
+of linear algebra, and the middle steps are impractical.
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_corrupting_the_young.html">Corrupting the Young</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_selfcentered.html">Self-Centered</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 28, 2008 10:55 | <a href="http://bactra.org/weblog/594.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

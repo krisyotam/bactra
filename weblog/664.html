@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Praxis and Ideology in Bayesian Data Analysis</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 26, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/663.html">&laquo; The Old Country, Back in the Day</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/665.html">Reminder: The Link Distribution of Weblogs Is Not a Power Law &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Praxis and Ideology in Bayesian Data Analysis</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 750+ self-promoting words
+about a new preprint on Bayesian statistics and the philosophy of science.
+Even if you like watching me ride those hobby-horses, why not check back in a
+few months and see if peer review has exposed it as a mass of
+trivialities, errors, and trivial errors?</blockquote>
+
+<P>I seem to have a new pre-print:
+<dl>
+<dt><a href="http://www.stat.columbia.edu/~gelman/">Andrew Gelman</a> and CRS, "Philosophy and the Practice of Bayesian Statistics", <a href="http://arxiv.org/abs/1006.3868">arxiv:1006.3868</a>
+<dd><em>Abstract:</em> A substantial school in the philosophy of science identifies Bayesian inference with inductive inference and even rationality as such, and seems to be strengthened by the rise and practical success of Bayesian statistics. We argue that the most successful forms of Bayesian statistics do not actually support that particular philosophy but rather accord much better with sophisticated forms of hypothetico-deductivism. We examine the actual role played by prior distributions in Bayesian models, and the crucial aspects of model checking and model revision, which fall outside the scope of Bayesian confirmation theory. We draw on the literature on the consistency of Bayesian updating and also on our experience of applied work in social science.</dd>
+<dd>Clarity about these matters should benefit not just philosophy of science, but also statistical practice. At best, the inductivist view has encouraged researchers to fit and compare models without checking them; at worst, theorists have actively discouraged practitioners from performing model checking because it does not fit into their framework.</dd>
+</dl>
+
+<P>As the two or three people who still read this blog may recall, I have long
+had a Thing about Bayesianism, or more exactly the <em>presentation</em> of
+Bayesianism as the sum total of rationality, and the key to all methodologies.
+(<a href="cat_bayes.html">Cf.</a>) In particular, the pretense that all a
+scientist really wants, or should want, is to know the posterior probability of
+their theories &mdash; the pretense that Bayesianism is a solution to the
+problem of induction &mdash; bugs me intensely.  This is the more or less
+explicit ideology of a lot of presentations of Bayesian statistics (especially
+among philosophers, economists* and machine-learners).  Not only is this crazy
+as methodology &mdash; not only does it lead to the astoundingly bass-ackwards
+mistake of thinking that using a prior is a way of "overcoming bias", and
+to <a href="http://yolanda3.dynalias.org/tsm/ae_bayes.html">myths</a> about
+Bayesian super-intelligences &mdash; but it doesn't even agree with what good
+Bayesian data analysts actually <em>do</em>.
+
+<P>If you take a good Bayesian practitioner and ask them "why are you using a
+hierarchical linear model with Gaussian noise and conjugate priors?", or even
+"why are you using
+that <a href="http://www.gaussianprocess.org/gpml/chapters/">Gaussian
+process</a> as your prior distribution over regression curves?", if they have
+any honesty and self-awareness they will never reply "After offering myself a
+detailed series of hypothetical bets, the stakes carefully gauged to assure
+risk-neutrality, I elicited it as my prior, and got the same results regardless
+of how I framed the bets" &mdash; which is the official story about
+operationalizing prior knowledge and degrees of belief.  (And looking for
+"objective" priors is
+<a href="http://www.stat.cmu.edu/~kass/papers/rules.pdf">hopeless</a>.)
+Rather, data analysts will point to some mixture of tradition, mathematical
+convenience, computational tractability, and qualitative scientific knowledge
+and/or guesswork.  Our actual degree of <em>belief</em> in our models is zero,
+or nearly so.  Our hope is that they are <em>good enough approximations</em>
+for the inferences we need to make.  For such a purpose, Bayesian smoothing may
+well be harmless.  But you need to test the adequacy of your model, including
+the prior.
+
+<P>Admittedly, <em>checking</em> your model involves going outside the
+formalism of Bayesian updating, but so what?  Asking a Bayesian data analyst
+not just whether but <em>how</em> their model is mis-specified is
+not, <a href="http://delong.typepad.com/sdj/2009/03/cosma-shalizi-waterboards-the-rev-dr-thomas-bayes.html"><em>pace</em>
+Brad DeLong</a>, tantamount to violating the Geneva Convention.  Instead, it is
+recognizing them as a fellow member of the community of rational inquirers,
+rather than a dumb numerical integration subroutine.  In practice, good
+Bayesian data analysts do this anyway.  The ideology serves only to give them a
+guilty conscience about doing good statistics, or to waste time in apologetics
+and sophistry.  Our modest hope is to help bring an end to these ideological
+mystifications.
+
+<P>The division of labor on this paper was very simple: Andy supplied all the
+worthwhile parts, and I supplied everything mistaken and/or offensive.  (Also,
+Andy did not approve this post.)
+
+<P><span class="blognotes">*: Interestingly, even when economists insist that
+rationality is co-extensive with being a Bayesian agent, none of them actually
+treat their data that way.  Even when they do Bayesian econometrics, they
+are <a href="http://www.princeton.edu/~umueller/sandwich.pdf">willing to
+consider that the truth might be outside the support of the prior</a>, which to
+a Real Bayesian is just crazy talk.  (Real Bayesians enlarge their priors until
+they embrace everything which <em>might</em> be true.)  Edward Prescott forms a
+noteworthy exception: under the rubric of "calibration", he has elevated his
+conviction that his prior guesses are never wrong into a new principle of
+statistical estimation.</span>
+
+<P><em>Manual trackback</em>: <a href="http://www.stat.columbia.edu/~cook/movabletype/archives/2010/06/philosophy_and.html">Andrew Gelman</a>;
+<a href="http://charlespeirce.blogspot.com/2010/06/bayesian-statistics-and-philosophy-of.html">Build on the Void</a>; <a href="http://tsm2.blogspot.com/2010/06/clarity-about-these-matters.html">The Statistical Mechanic</a>;
+<a href="http://afinetheorem.wordpress.com/2010/06/27/philosophy-and-the-practice-of-bayesian-statistics-a-gelman-c-shalizi-2010/">A Fine Theorem</a>;
+<a href="http://evolvingthoughts.net/2010/06/29/ferris-links-day-off/">Evolving Thoughts</a>;
+<a href="http://makingsense.facilitatedsystems.com/2010/06/what-does-it-mean-to-practice-bayesian.html">Making Sense with Facilitated Systems</a>;
+<a href="http://www.vukutu.com/blog/2010/07/bayesian-statistics/">Vukutu</a>;
+<a href="http://blog.econtech.selfip.org/2010/07/links-for-2010-07-03/">EconTech</a>;
+<a href="http://sarcozona.org/2010/07/03/what-ive-noticed-politicians-dont-get-economics-edition/">Gravity's Rainbow</a>;
+<a href="http://nuit-blanche.blogspot.com/2010/07/unified-algorithmic-framework-for-multi.html">Nuit Blanche</a>;
+<a href="http://ac12.wordpress.com/2010/08/07/gelman-and-shalizi-on-bayes-and-induction/">Smooth</a>;
+<a href="http://www.stat.columbia.edu/~cook/movabletype/archives/2010/08/useful_models_m.html">Andrew Gelman</a> again (incorporating interesting comments from Richard Berk);
+<a href="http://antifolkexplicator.blogspot.com/2010/08/no-alternatives.html">J.J. Hayes's Amazing Antifolk Explicator and Philosophic Analyzer</a>;
+<a href="http://manuelmoeg.blogspot.com/2010/08/how-can-we-define-useful-when-it-comes.html">Manuel "Moe" G.</a>;
+<a href="http://dynamicecology.wordpress.com/2012/09/10/bayesian-statistics-done-properly-actually-is-frequentist/">Dynamic Ecology</a>
+
+
+<P><span class="blognotes">
+<a href="cat_bayes.html">Bayes, anti-Bayes</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_philosophy.html">Philosophy</A>;
+<a href="cat_selfcentered.html">Self-Centered</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 26, 2010 15:58 | <a href="http://bactra.org/weblog/664.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

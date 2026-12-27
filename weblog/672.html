@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>"Generalization Error Bounds for State Space Models: With an Application to Economic Forecasting"</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 26, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/671.html">&laquo; Social Carbon Banditry</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/algae-2010-07.html">Books to Read While the Algae Grow in Your Fur &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">"Generalization Error Bounds for State Space Models: With an Application to Economic Forecasting"</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 500 words on a student's
+thesis proposal, combining all the thrills of macroeconomic forecasting with
+the stylish vivacity of statistical learning theory.  Even if you care, why not
+check back in a few years when the work is further along?</blockquote>
+
+<P><a href="http://www.stat.cmu.edu/~danielmc/">Daniel McDonald</A> is writing
+his thesis, under the joint supervision
+of <a href="http://www.stat.cmu.edu/~mark">Mark Schervish</a> and myself.  I
+can use the present participle, because on Thursday he successfully
+defended <a href="http://www.stat.cmu.edu/~danielmc/wp-content/uploads/proposal.pdf">his
+proposal</a>:
+
+<dl>
+<dt>"Generalization Error Bounds for State Space Models: With an Application to Economic Forecasting" [<a href="http://www.stat.cmu.edu/~danielmc/wp-content/uploads/proposal.pdf">PDF</a>]</dT>
+<dd><em>Abstract:</em> In this thesis, I propose to derive entirely data dependent
+generalization error bounds for state space models. These results can
+characterize the out-of-sample accuracy of many types of forecasting
+methods. The bounds currently available for time series data rely both on a
+quantity describing the dependence properties of the data generating process
+known as the mixing rate and on a quantification of the complexity of the model
+space. I will derive methods for estimating the mixing behavior from data and
+characterize the complexity of state space models. The resulting risk bounds
+will be useful for empirical researchers at the forefront of economic
+forecasting as well as for economic policy makers. The bounds can also be
+applied in other situations where state space models are employed.</dd>
+</dl>
+
+<P>Some of you may prefer
+the <a href="http://www.stat.cmu.edu/~danielmc/wp-content/uploads/talk.pdf">slides</a>
+(note that Daniel is using
+<a href="http://delong.typepad.com/sdj/2010/06/the-future-of-macroeconomics.html">DeLong's
+reduction</a> of <a href="http://bactra.org/notebooks/dsges.html">DSGEs</a>
+to <a href="http://d-squareddigest.blogspot.com/2010/06/future-of-monetary-economics-i-think-we.html">D<sup>2</sup>
+normal form</a>), or an even more compact visual summary:
+<center>
+<a href="http://www.stat.cmu.edu/~danielmc/research/"><img src="http://www.stat.cmu.edu/~danielmc/wp-content/uploads/proposal%20wordle.png" width="400"></a>
+</center>
+
+<P>Most macroeconomic forecasting models are, or can be turned into,
+<a href="https://bookshop.org/a/124828/9780198523543">"state-space
+models"</a>.  There's an underlying state variable or variables, which evolves
+according to a nice Markov process, and then what we actually measure is a
+noisy function of the state; given the current state, future states and current
+observations are independent.  (Some people like to draw a distinction between
+"state-space models" and "hidden Markov models", but I've never seen why.)  The
+calculations can be <a href="http://arxiv.org/abs/1004.3476">hairy</a>,
+especially once you allow for nonlinearities,
+but <a href="https://bookshop.org/a/124828/9780387402642">one can
+show that</a>, asymptotically, maximum likelihood estimation, as well as
+various regularizations, have all the nice asymptotic properties one could
+want.
+
+<P>Asymptotic statistical theory is, of course, useless for macroeconomics.  Or
+rather: if our methods weren't consistent even with infinite data, we'd know we
+should just give up.  But if the methods only begin to give usably precise
+answers when the number of data points gets over 10<sup>24</sup>, we should
+give up too.  Knowing that things could work with infinite data doesn't help
+when we really have 252 data points, and serial dependence shrinks the
+effective sample size to about 12 or 15.  The wonderful thing about modern
+statistical learning theory is that it gives <em>non-asymptotic</em> results,
+especially risk bounds that hold at finite sample sizes.  This is, of course,
+the reason why ergodic theorems, and the correlation time of US GDP growth
+rates, have <a href="668.html">been on my mind recently</a>.  In particular,
+this is why we are thinking about ergodic theorems which give not just
+finite-sample bounds (like the toy theorem I posted about), but can be made to
+do so <a href="../notebooks/dependent-learning.html">uniformly over whole
+classes of functions</a>, e.g., the loss functions of different macro
+forecasting models and their parameterizations.
+
+<P>Anyone wanting to know how to deal with non-stationarity is reminded that
+Daniel is proposing a dissertation in statistics, and not a solution to the
+problem of induction.
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_the_dismal_science.html">The Dismal
+Science</a>;
+<a href="http://www.cscs.umich.edu/~crshalizi/weblog/cat_incestuous_amplification.html">Incestuous Amplification</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 26, 2010 15:30 | <a href="http://bactra.org/weblog/672.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

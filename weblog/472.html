@@ -4,7 +4,7 @@
 
 <head>
 
-<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
 
 <link
 	rel="alternate"
@@ -17,17 +17,31 @@
 
 <title>Lecture Notes on Stochastic Processes (Advanced Probability II), Spring 2007</title>
 
-<!-- Access to MathJax through their server !-->
-  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true}
-});
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
 </script>
-<!-- Actually turn MathJax on !-->
-<script type="text/javascript"
-   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
 
 </head>
 

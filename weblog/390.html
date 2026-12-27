@@ -1,0 +1,268 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Gauss Is Not Mocked</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">October 28, 2005</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/389.html">&laquo; Will There Be a Text in My Class?</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/391.html">A Last Night in the October Country &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Gauss Is Not Mocked</h3>
+
+<P>
+
+
+<P>By now, everyone and her brother has read, or at
+least <a
+href="http://pharyngula.org/index/weblog/comments/why_i_havent_answered_you_yet/">read
+about</a>, the papers by <a href="http://www.nd.edu/~alb/">Albert-L&aacute;szl&oacute;
+Barab&aacute;si</a> and co., purporting to show that response times in e-mail, and in
+Darwin and Einstein's correspondence, follow a power law distribution, and that
+this is due to queuing processes.
+
+<P>Unfortunately, this is not true; the apparent power law is merely an
+artifact of a bad analysis of the data, which is immensely better
+described by a log-normal distribution.
+(Via <a
+href="http://cs.unm.edu/~aaron/blog/archives/2005/10/links_links_lin.htm">Aaron
+Clauset</a>.)
+
+<dl>
+<dt>Daniel B. Stouffer, R. Dean Malmgren and Lu&iacute;s A. N. Amaral, "Comment
+on Barab&aacute;si, Nature 435, 207
+(2005)", <a href="http://arxiv.org/abs/physics/0510216">physics/0510216</a>
+<dd><em>Abstract:</em> In a recent letter, Barab&aacute;si claims that the
+dynamics of a number of human activities are scale-free [1]. He specifically
+reports that the probability distribution of time intervals tau between
+consecutive e-mails sent by a single user and time delays for e-mail replies
+follow a power-law with an exponent -1, and proposes a priority-queuing process
+as an explanation of the bursty nature of human activity. Here, we
+quantitatively demonstrate that the reported power-law distributions are solely
+an artifact of the analysis of the empirical data and that the proposed model
+is not representative of e-mail communication patterns.</dd>
+<dd><em>Authors' comment:</em> This manuscript re-analyzes data from
+Barab&aacute;si's paper in Nature, "The origins of bursts and heavy tails in
+human dynamics", but it should be clear that the same problems are to be found
+in <a href="http://arxiv.org/abs/physics/0510117">physics/0510117</a> and the
+upcoming Nature advertised in Barab&aacute;si's web site concerning the
+correspondence of Einstein and Darwin
+</dl>
+
+<P>As every school-child knows (at
+least, <a href="http://www.stat.cmu.edu/~cshalizi/36-220/">these
+school-children</a> do!), adding together many independent random variables,
+each of which makes a small contribution to the over-all result, generally
+gives you a Gaussian or normal distribution (unless the contributing variables
+are, themselves, kind of pathological).  This fact is
+the <a href="http://en.wikipedia.org/wiki/Central_limit_theorem">central limit
+theorem</a>.
+
+<P>What happens if the inputs are multiplied together, rather than added?
+Well, take the logarithm: log(XY) = log(X) + log(Y).  The logarithm of the
+product will be the sum of the logarithms of the inputs.  The latter will still
+be independent, so the logarithm of the output will be normally distributed.
+Undoing the log gives what's imaginative called the log-normal distribution.
+Log-normals are very common, for the same reasons that normals are.  Unlike
+normals, they are very easy to mistake for power law distributions, especially
+if your knowledge of statistics is as limited as most theoretical physicists'.
+(The distribution of links to weblogs, for instance, is much better fit by a
+log-normal than a power law,
+as <a href="http://bactra.org/weblog/232.html">we've seen</a>.)  In their
+comment, Stoffer et al. show that a log-normal actually gives a
+textbook-quality fit to Barab&aacute;si's data.  (The only change I'd make to
+their procedure is that I'd report the likelihood ratio directly, and let
+people work out their own Bayesian posteriors if so inclined.)  Looking at the
+data reported in the new <cite>Nature</cite> paper on Darwin's and Einstein's
+correspondence, if it's not log-normal too &mdash; well, I'd say I'd eat my
+hat, but I don't own one; I'll buy a Notre Dame hat and eat it.
+
+<P>Let me turn the microphone over to Francis Galton (as quoted in Ian
+Hacking's <cite><a
+href="https://bookshop.org/a/124828/0521388848">The
+Taming of Chance</a></cite>):
+<blockquote>I know of scarcely anything so apt to impress the imagination as
+the wonderful form of cosmic order expressed by `the law of error.'  A savage,
+if could understand it, would worship it as a god.  It reigns with severity in
+complete self-effacement amidst the wildest confusion.  The huger the mob and
+the greater the anarchy the more perfect its sway.  Let a large sample of
+chaotic elements be taken and marshalled in order of their magnitudes, and
+then, however wildly irregular they appeared, an unexpected and most beautiful
+form of regularity proves to have been present all along.</blockquote>  As
+Hacking notes, on further consideration Galton was even more impressed by the
+central limit theorem, and accordingly replaced the sentence about savages with
+"The law would have been personified by the Greeks and deified, if they had
+known of it."  Whether deified by Hellenes or savages, however, the CLT has a
+message for those doing data analysis, and the message is:
+<blockquote>Thou shalt have no other distribution before me, for I am a jealous
+limit theorem.</blockquote>
+
+<P>I restrain myself from making any observations on the editorial process at
+<cite>Nature</cite>, or on the competence of the referees of Barab&aacute;si's
+papers.  I do wish it to be noted, however, that this post is not an entry in
+the "Why Oh Why Can't Physicists Learn Better Probability and Statistics?" 
+series, as <a
+href="http://amaral.chem-eng.northwestern.edu/">Amaral</a> and Barab&aacute;si
+are both associated with <a href="http://polymer.bu.edu/hes/">Gene
+Stanley</a>'s school of statistical physics.
+
+<P><strong>Update, Halloween</strong>: <a
+href="http://www.research.att.com/~suresh/">Suresh Venkatasubramanian</a>, at
+<a href="http://geomblog.blogspot.com/">Geomblog</a>, turns <em>his</em>
+microphone over to <a href="http://www.eecs.harvard.edu/~michaelm/">Michael
+Mitzenmacher</a>, who <a
+href="http://geomblog.blogspot.com/2005/10/darwins-and-einsteins-email.html">has
+some very good comments</a>.  (This led me to read Mitzenmacher's <a
+href="http://www.internetmathematics.org/volumes/1/2/pp226_251.pdf">nice
+paper</a> on generating mechanisms for power-laws.)  I am more convinced by
+Mitzenmacher by the difference in the goodness of fits, simply because it is so
+overwhelmingly large.  It hardly seems to make sense, in this case, to say that
+the data are even approximately power-law distributed...
+
+<P><strong>Update, 23 November</strong>: Barab&aacute;si's group has posted a
+reply (<a href="http://arxiv.org/abs/physics/0511186">physics/0511186</a>).  To
+my eyes, the crucial observation by Stouffer et al. was that the fit of the
+data to a power law is in fact <em>really, really bad</em>, so it's pointless
+to talk about what mechanism might produce a power law in such situations.  The
+reply's take on this point is that this is "merely" a statistical issue!  In
+short, I don't find the reply at all convincing on the major points, but if you
+care, by all means read it.  (The reply claims that Stouffer et al.'s comment
+was rejected by "three referees" at <cite>Nature</cite>; one wonders if they
+were the referees who approved Barab&aacute;si's original paper.)
+
+<P><strong>Update, 25 November</strong>: To hammer the point home, let's look
+at Figure 1b from Stouffer et al.'s comment.  (Click for a larger version.)
+<center><a
+href="http://bactra.org/sloth/0510216-fig1b.jpg"><img
+src="http://bactra.org/sloth/0510216-fig1b.jpg" width="150"></a></center>
+
+The solid black line is the empirical distribution of the data.  The red dashed
+line is the lognormal distribution.  This is, as I said, a textbook-quality
+fit.  Correcting for
+<a href="http://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm">right
+censoring</a> &mdash; the measured response intervals are all less than 83
+days, because that's the length of time over which the data were collected
+&mdash would only improve the fit.  (Thanks to Prof. Amaral for permission to
+reproduce the figure.)
+
+<P><strong>Update, 29 November</strong>: Yet more commentary, from <a
+href="http://cs.unm.edu/~aaron/blog/archives/2005/11/irrational_exub.htm">Aaron
+Clauset</a>.
+
+<P><strong>Update, 29 September 2006</strong>: In the event you still care
+about this, see G. Grinstein and R. Linsker, "Biased Diffusion and Universality
+in Model Queues", <a
+href="http://dx.doi.org/10.1103/PhysRevLett.97.130201"><cite>Physical Review
+Letters</cite> <strong></strong> (2006): 130201</a>.  Grinstein and Linsker
+analytically solve for the asymptotic distribution of Barab&aacute;si's
+queueing model, finding either a power law or a power-law with an exponential
+cut-off; they also show that the result is very sensitive to introducing a cost
+for switching between different kinds of tasks.
+
+<P><font size="-1"><em>Manual
+trackback</em>: <a
+href="http://iso42.blogspot.com/2005/10/einstein-was-log-normal-after-all.html">In
+Search of 42</a>; <a
+href="http://pharyngula.org/index/weblog/comments/why_i_havent_answered_you_yet/">Pharyngula</a>; <a
+href="http://www.hakank.org/webblogg/archives/001081.html">hakank.blogg</a>; <a
+href="http://demairena.blogspot.com/2005/10/1026-el-paper-nature-de-la-semana.html">Juan
+de Mairena [v.2.718]</a>;
+<a
+href="http://3quarksdaily.blogs.com/3quarksdaily/2005/11/threetoed_sloth.html">Three
+Quarks Daily</a>; <a
+href="http://metamerist.blogspot.com/2005/11/what-every-school-child-knows.html">Metamerist</a>; <a
+href="http://home.earthlink.net/~zoltansylvester/2005/10/power-laws-are-gathering-quite-some.html">Zolt&aacute;n
+Sylvester</a>; <a href="http://itre.cis.upenn.edu/~myl/languagelog/archives/002682.html">Language Log</a>;
+<a href="http://www.stat.columbia.edu/~cook/movabletype/archives/2006/02/i_have_nothing_1.html">Statistical Modeling, Causal Inference, and Social Science</a></font>
+
+
+<P><font size="-1">
+<a href="http://bactra.org/weblog/cat_power_laws.html">Power Laws</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>
+</font>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at October 28, 2005 09:30 | <a href="http://bactra.org/weblog/390.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

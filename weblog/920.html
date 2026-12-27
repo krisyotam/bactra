@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Problems Worth Solving</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 21, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/algae-2012-05.html">&laquo; Books to Read While the Algae Grow in Your Fur</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/921.html">Ockham Workshop, Day 1 &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Problems Worth Solving</h3>
+
+<P>
+
+
+<P><a href="http://www.stat.cmu.edu/~larry/">Larry Wasserman</a>
+is <a href="http://normaldeviate.wordpress.com/">blogging</a> (again), and
+anyone who finds my writings interesting would do better to read his.
+
+<P>Larry's latest post is a call for
+the <a href="http://normaldeviate.wordpress.com/2012/06/21/90/">biggest
+unsolved problems in statistics and machine learning</a>.  As he says, the
+current Wikipedia page
+on <a href="http://en.wikipedia.org/wiki/List_of_unsolved_problems_in_statistics">unsolved
+problems in statistics</a> is <em>not</em> what he's looking for, as all the
+examples are either "boring", "interesting but vague", or silly (or, as he puts
+it, "you've got to be kidding").  As he says, a good big problem is one which
+can be stated succinctly, can be explained to a non-specialist, and "when you
+explain it to someone they think it is cool, even if they don't know what you
+are talking about".
+
+<P>I am not sure that any of these really qualify, because they're all
+less <em>sexy</em> than the "P=NP", or Navier-Stokes problems Larry has in mind
+from other disciplines.  But they're ones which bug <em>me</em>, and seem like
+they might have more leverage than (save me) checking admissibility of some
+point estimate or another.  I have some ideas about some of them, but hopefully
+my collaborators will not regard me as setting us up to be scooped by mentioning
+the problems.  And if you know of solutions to any of these, please do tell.
+<ul>
+<li> Devise an algorithm which tells us exactly how much of a statistical model
+can be linked to data, and how much must be taken on faith.  More specifically,
+given a parametric model, either return that it is <a href="775.html">fully
+identified</a>, or, if it's not, construct
+the <a href="../notebooks/partial-identification.html">maximal identifiable
+parameter</a>, and figure out all of the parameters which
+are <a href="../reviews/manski-on-identification/"><em>partially</em>
+identified</a>.
+<li> Apply said algorithm to the problem
+of <a href="algae-2011-12.html#buhlmann-van-de-geer">high-dimensional
+regression</a>, i.e., where we have more predictor variables than data-points.
+How much of the regression function is identified?
+<li> When and how does sub-sampling or re-sampling give valid generalization
+error bounds?
+<li> When we don't have that much data but do have a bunch of similar cases, we
+often want to do partial pooling.  The traditional way to do partial pooling is
+through <a href="http://www.stat.columbia.edu/~gelman/arm/">hierarchical
+Bayesian models</a>.  Do we lose anything by instead using shrinkage penalties,
+with the size of the penalties picked by cross-validation?  If so, what do we
+lose?
+<li> How do we put valid confidence intervals on coefficients of linear models
+which were estimated with penalties, like ridge regression or the lasso?
+<li> Find sufficient (and necessary?) conditions for the lasso to be
+model-selection-consistent which users can (a) understand and (b) check.
+<li> In applications, everyone does
+multi-fold <a href="../notebooks/cross-validation.html">cross-validation</a>.  When and
+why, <em>exactly</em>, does it work?  When will it definitely not work?  How
+different are the answers if "work" means "predict well out of sample" or "get
+the model structure right"?
+<li> <a href="http://jmlr.csail.mit.edu/papers/v3/bartlett02a.html">Rademacher
+complexity</a> puts powerful bounds on generalization error for bounded loss
+functions.  What is the equivalent for unbounded loss functions (like squared
+error)?
+<li> Three technologies which have become quite central to actually doing
+statistics since the 1980s are smoothing (for regression and density
+estimation), the <a href="../notebooks/bootstrap.html">bootstrap</a> (for
+assessing uncertainty),
+and <a href="../notebooks/cross-validation.html">cross-validation</a>
+for picking control settings.  We know how to do these for independent data,
+and for <a href="../reviews/fan-yao/">time series</a>, and more or less for
+spatial data.  How do we make any of them work for networks, or for relational
+data more generally?
+<li> For that matter, how do we draw big networks in a way which doesn't lead to what <a href="http://www-personal.umich.edu/~mejn">M. E. J. Newman</a> calls a "ridiculogram"?
+<li> Why does boosting</a> work?  (I incline
+to <a href="https://bookshop.org/a/124828/978-0-262-01718-3">Schapire
+and Freund's margin-based explanation</a>, but it's certainly not settled.)
+<li> Most current <a href="../notebooks/ensemble-ml.html">ensemble methods</a>
+are simply averaging/voting, perhaps with weights.  What advantages, if any,
+are there to more elaborate aggregation mechanisms?
+<li> If a mixture-of-experts algorithm achieves <a href="../notebooks/low-regret-learning.html">low regret</a>, and there is a
+uniform generalization error bound for the experts' risks, when can we bound
+the ensemble's risk?
+(Cf. <a href="http://dx.doi.org/10.1109/TIT.2004.833339">a</a>, <a href="http://arxiv.org/abs/1110.2529">b</a>.)  If we can give such a bound, is there any reason to <em>not</em> use low-regret algorithms?
+<li> What is the weakest dependence condition on a time series which lets us
+give distribution-free bounds like the IID ones?  The weakest dependence
+condition for a random field?  Can these dependence conditions be tested?
+<li> Develop mis-specification tests where failing the test indicates how the
+model should be changed.
+(Both <a href="http://www.stat.cmu.edu/~cshalizi/uADA/12/lectures/ch17.pdf">Neyman's
+smooth test</a> and
+the <a href="http://www.stat.cmu.edu/~cshalizi/uADA/12/lectures/ch25.pdf">PC
+algorithm</a> are examples of what I have in mind, so this might hit the
+"interesting but vague" flaw.)
+<li> What are the weakest conditions under
+which <a href="http://www.stat.cmu.edu/tr/tr725/tr725.html">causal discovery is
+uniformly consistent</a>?  The weakest ones which could be invoked in good
+conscience in applications?
+<li> Suppose that the real data-generating process is an
+absurdly-high-dimensional linear system, but all the variables we measure are
+random, comparatively-low-dimensional projections of the real variables (not
+necessarily onto linear surfaces).  What would typical regression relations
+among such projections look like?  How different are they from the regression
+functions we actually see?  Should we expect sparsity under such conditions, or
+rather anti-sparsity?
+<li> Give a rule for picking the number of clusters which (a) converges to the
+true number of clusters when there is one, and (b) predicts well even when
+there really isn't a finite number of clusters.  (Presumably any good
+answer here would also work for <a href="../notebooks/community-discovery.html">community discovery</a> in networks.)
+<li> Give a similar rule for picking the dimension of a latent variable,
+without (necessarily) assuming linear structure.
+<li> Many model families contain a discrete, "structural" parameter --- graphs
+in graphical models, trees in phylogenies or hierarchical clusterings, etc.
+How do we give a confidence set for such parameters?  We could just test each
+possibility, and report the set which we don't reject, but this is too
+expensive because of combinatorial explosions, and would often look ugly; could
+we do some sort of branch-and-bound?  If we try to pick the discrete structure
+through <a href="../notebooks/model-selection.html">model selection</a>, how do
+we handle not having a single chain of nested models, but rather a lattice?
+How do we detect significant differences in structure, or do partial pooling
+for structure?
+</ul>
+
+<P>Something which is definitely too vague would be "when, if ever, is
+parsimony a good guide to choosing between models?".
+So <A href="http://www.andrew.cmu.edu/org/cfe/ockam-foundations.html">that's
+what I'll be talking about for the next few days</a>.
+
+<P><strong>Update</strong>, next day: Fixed some typos, added some missing
+links, added one problem at the end.
+
+<P><strong>Update</strong>, 1
+July: <a href="http://simplystatistics.org/post/26274728202/sunday-data-statistics-link-roundup-7-1">Simply
+Statistics was nice enough to link to this</a>, observing that most (I'd say
+all) of these problems are "category 1"
+in <a href="http://simplystatistics.org/post/26068033590/motivating-statistical-projects">their
+three-part scheme</a>, motivated by internal considerations from statistics.  I
+don't think any are motivated by convenient data sets (their category 2), or
+pressing scientific questions (category 3).  For the record I think that's
+unfortunate; it's problems in the last category, where there's an actual issue
+about the world we need to resolve, which matter most.  (Their "category 2"
+seems like exercises &mdash; perhaps very difficult exercises.)  But for better
+or for worse, it's a lot easier for me to think of problems in the first
+category.  What gives those problems their interest, though, is the hope that
+they could be used to answer lots of third-category questions...
+
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_incestuous_amplification.html">Kith and Kin</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 21, 2012 23:09 | <a href="http://bactra.org/weblog/920.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

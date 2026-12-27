@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>"Bayes and Big Data" (Next Week at the Statistics Seminar)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">September 14, 2013</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/1045.html">&laquo; Writing and Calling Functions</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/1047.html">Writing Multiple Functions &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">"Bayes and Big Data" (Next Week at the Statistics Seminar)</h3>
+
+<P>
+
+
+<blockquote><span class="blognotes"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>:
+Only of interest if you  care a <em>lot</em> about computational statistics.
+</span></blockquote>
+
+<P>For our first seminar of the year, we are very pleased to have a talk
+which will combine two themes close to the heart of the statistics department:
+
+<dl>
+<dt><a href="http://stevethebayesian.com">Steve Scott</a>, "Bayes and Big Data"
+<dd><em>Abstract</em>: A useful definition of "big data" is data that is too
+big to fit on a single machine, either because of processor, memory, or disk
+bottlenecks.  Graphics processing units can alleviate the processor bottleneck,
+but memory or disk bottlenecks can only be alleviated by splitting "big data"
+across multiple machines.  Communication between large number of machines is
+expensive (regardless of the amount of data being communicated), so there is a
+need for algorithms that perform distributed approximate Bayesian analyses with
+minimal communication.  Consensus Monte Carlo operates by running a separate
+Monte Carlo algorithm on each machine, and then averaging the individual Monte
+Carlo draws.  Depending on the model, the resulting draws can be nearly
+indistinguishable from the draws that would have been obtained by running a
+single machine algorithm for a very long time.  Examples of consensus Monte
+Carlo will be shown for simple models where single-machine solutions are
+available, for large single-layer hierarchical models, and for <a href="http://projecteuclid.org/euclid.aoas/1273584455">Bayesian
+additive regression trees (BART)</a>.
+<dd><em>Time and place</em>: 4--5 pm on Monday, 16 September 2013, in 1212 Doherty Hall
+</dl>
+
+<P>As always, the talk is free and open to the public.
+
+<P>&mdash; A
+slightly <strike>cynical</strike> <a href="../notebooks/historical-materialism.html">historical-materialist</a>
+take on the rise of Bayesian statistics is that it reflects a phase in the
+development of the means of computation, namely the PC era.  The theoretical or
+ideological case for Bayesianism was pretty set by the early 1960s, say with
+<a href="http://www.jstor.org/stable/2281640">Birnbaum's argument for the
+likelihood principle</a><sup><a href="#n1" name="b1">1</a></sup>.  It
+nonetheless took a generation or more for Bayesian statistics to actually
+become common.  This is because, under the material conditions of the early 1960s, such ideas could be
+<a href="http://arxiv.org/abs/1006.5366">only be defended and not applied</a>.
+What changed this was not better theory, or better models, or a sudden
+awakening to the importance
+of <a href="http://normaldeviate.wordpress.com/2013/05/18/steins-paradox/">shrinkage</a>
+and partial pooling.  Rather, it became possible to actually <em>calculate</em>
+posterior distributions.  Specifically, Monte Carlo methods developed in
+statistical mechanics permitted stochastic approximations to non-trivial
+posteriors.  These Monte Carlo techniques quickly became (pardon the
+expression) hegemonic within Bayesian statistics, to the point where I have met
+younger statisticians who thought Monte Carlo was a Bayesian
+invention<sup><a href="#n2" name="b2">2</a></sup>.  One of the ironies of
+applied Bayesianism, in fact, is that nobody actually knows the posterior
+distribution which supposedly represents their beliefs, but rather
+(nearly<sup><a href="#n3" name="b3">3</a></sup>) everyone works out that
+distribution by purely <em>frequentist</em> inference from Monte Carlo samples.
+("How do I know what I think until I see what the dice say?", as it were.)
+
+<P>So: if you could do Monte Carlo, you could work out (approximately) a
+posterior distribution, and actually <em>do</em> Bayesian statistics, instead
+of <em>talking</em> about it.  To do Monte Carlo, you needed enough computing
+power to be able to calculate priors and likelihoods, and to do random
+sampling, in a reasonable amount of time.  You needed a certain minimum amount
+of memory, and you needed clock speed.  Moreover, to try out new models, to
+tweak specifications, etc., you needed to have this computing power under your
+control, rather than being something expensive and difficult to access.  You
+needed, in other words, a personal computer, or something very like it.
+
+<P>The problem now is that while our computers keep getting faster, and their
+internal memory keeps expanding, our capacity to generate, store, and access
+data is increasing even more rapidly.  This is a problem if your method
+requires you to touch every data point, and <em>especially</em> a problem if
+you not only have to touch every data point but do all possible pairwise
+comparisons, because, say, your model says all observations are dependent.
+This raises the possibility that Bayesian inference will become computationally
+infeasible <em>again</em> in the near future, not because our computers have
+regressed but because the size and complexity of interesting data sets will
+have rendered Monte Carlo infeasible.  Bayesian data analysis would then have
+been a transient historical episode, belonging to the period when a desktop
+machine could hold a typical data set in memory and thrash through it a million
+times in a weekend.
+
+<P>Of course, I don't <em>know</em> that Bayesian inference is doomed to become
+obsolete because it will grow computationally intractable.  One possibility is
+that "Bayesian inference" will be redefined in ways which depart further and
+further from
+the <a href="https://bookshop.org/a/124828/9780486623498">noble-Savage
+ideal</a>, but
+<em>are</em> computationally tractable
+&mdash; <a href="http://arxiv.org/abs/1307.6769">variational Bayes</a>,
+<a href="http://dx.doi.org/10.1146/annurev-ecolsys-102209-144621">approximate
+Bayesian computation</a>, and
+the <a href="http://arxiv.org/abs/1306.6430">generalized updating of Bissiri et
+al.</a> are three (very different) moves in that direction.  Another
+possibility is that algorithm designers are going to be clever enough to make
+distributed Monte Carlo approximations for posteriors as feasible as, say,
+a <a href="http://arxiv.org/abs/1112.5016">distributed bootstrap</a>.  This is,
+implicitly, the line Scott is pursuing.  I wish him and those like him every
+success; whatever the <a href="601.html">issues with Bayesian<em>ism</em></a>
+and <a href="historical">some</a> of
+its <a href="http://plover.net/~bonds/cultofbayes.html">devotees</a>, the
+statistical world would lose something valuable if Bayes as we know it were to
+diminish into a relic.
+
+<P><strong>Update</strong>, 16 September 2013: It apparently needs saying that
+the ill-supported speculations here about the past and future of Bayesian
+computing are mine, not Dr. Scott's.
+
+<P><strong>Update</strong>, 18 December 2013: "Asymptotically Exact,
+Embarrassingly Parallel MCMC" by Neiswanger et
+al. (<a href="http://arxiv.org/abs/1311.4780">arxiv:1311.4780</a>) describes
+and analyses a very similar scheme to that proposed by Dr. Scott.
+
+<P><em>Manual trackback:</em> <a href="http://thirdorderscientist.org/homoclinic-orbit/2013/11/20/the-end-of-bayes">Homoclinic Orbit</a>
+
+<P><span class="blognotes"><a name="n1">[1]</a>: What Birnbaum's result actually proves is another story for
+another time; in the meanwhile, see <a href="http://arxiv.org/1302.7021">Mayo</a>, <a href="http://arxiv.org/abs/1302.5468">Evans</a> and <a href="http://gandenberger.org/2012/08/31/defending-frequentist-methods-without-defeating/">Gandenberger</a>. <a href="#b1">^</a></span>
+
+<P><span class="blognotes"><a name="n2">[2]</a>: One such statistician persisted in this belief
+after reading <a href="http://www.jstor.org/stable/2345852">Geyer and
+Thompson</a>, and even after
+reading <a href="http://dx.doi.org/10.1063/1.1699114">Metropolis et al.</a>,
+though there were other issues at play in his case. <a href="#b2">^</a></span>
+
+
+<P><span class="blognotes"><a name="n3">[3]</a>: The most interesting exception
+to this I know of
+is <a href="http://learning.eng.cam.ac.ul/carl/">Rasmussen</a>
+and <a href="http://learning.eng.cam.ac.ul/zoubin/">Ghahramani</a>'s "Bayesian
+Monte Carlo" (<a href="http://books.nips.cc/papers/files/nips15/AA01.pdf">NIPS,
+2002</a>).  But despite its elegance and the reputations of its authors, it's
+fair to say this work has not had much impact. <a href="#b3">^</a></span>
+
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at September 14, 2013 23:22 | <a href="http://bactra.org/weblog/1046.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

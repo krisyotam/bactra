@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Strong Reciprocity Rules OK</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">October 14, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/274.html">&laquo; If We Made a Bigger Pie, I'd Get a Smaller Slice</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/276.html">Soma Sema &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Strong Reciprocity Rules OK</h3>
+
+<P>
+
+
+<P>Via <a href="http://laniels.org/">Stephen Laniel</a> (in e-mail) and <a
+href="http://www.discourse.net/archives/2004/10/tit_for_tat_dethroned_as_optimal_prisoners_dilemma_strategy.html">Discourse.net</a>,
+I see that <a href="http://slashdot.org/">slashdot</a> is all
+<a href="http://slashdot.org/articles/04/10/14/134202.shtml?tid=185">agog about
+a new result on Prisoners' Dilemma</a>, supposedly dethroning Tit For Tat:
+<blockquote>
+Tit for Tat, the reigning champion of the Iterated Prisoner's Dilemma
+Competition, has been defeated by a group of cooperating programs from the
+University of Southampton.  The Prisoner's Dilemma is a game with two players
+and two possible moves: cooperate or defect.  If the two players cooperate,
+they both have small wins.  If one player cooperates and the other defects, the
+cooperator has a big loss and the defector has a big win.  If both players
+defect, they both have small losses. Tit for Tat cooperates in the first round
+and imitates its opponent's previous move for the rest of the game.  Tit for
+Tat is similar to the Mutual Assured Destruction strategy used by the two
+nuclear superpowers during the Cold War.  Southampton's programs executed a
+known series of 5 to 10 moves which allowed them to recognize each other.
+After recognition, the two Southampton programs became 'master and slave': one
+program would keep defecting and the other would keep cooperating.  If a
+Southampton program determined that another program was non-Southampton, it
+would defect.
+</blockquote>
+
+<P>While this is a very clever trick (particularly the use of error-correcting
+codes), I'm a spiteful, critical, negative man, so I'm going to pour some cold
+water on it, or rather on what's being made of it.  I'm sure the group at
+Southampton fully appreciate everything I'm about to say.  (<a
+href="http://www.wired.com/news/culture/0,1284,65317,00.html">Here</a> is the
+original <cite>Wired</cite> article, by Wendy Grossman; there doesn't seem to
+be a paper yet.)
+
+<P>It's been known for a long time that Tit For Tat (hereafter TFT) is not an
+evolutionarily stable strategy.  This means that if you have a population of
+agents all playing TFT against each other, and then introduce a smaller number
+of agents playing another strategy, the new-comers will not, necessarily, do
+worse that the TFT players (and so be crowded out).  For instance, there's a
+strategy called "forgiving Tit For Tat" or "Tit For Two Tats", where you have
+to see your opponent defecting twice before you retaliate.  If play is slightly
+noisy, forgiving-TFT will actually invade a population which just consists of
+pure TFT, because it's less likely to get accidentally locked into a cycle of
+retaliation.  Even if play isn't noisy, forgiving-TFT does just fine in a
+population that's mostly TFT.  So the mere fact that there's some strategy
+which does better than TFT is unsurprising.  The virtue of TFT, and its
+importance for the <a
+href="https://bookshop.org/a/124828/0465021212">evolution
+of cooperation</a>, lies not in its invincibility but in its robustness: it
+does <em>pretty well</em> in a huge range of circumstances.  (<strong>Update,
+later that afternoon</strong>: <a href="http://www.santafe.edu/~moore/">Cris
+Moore</a> reminds me of <a
+href="http://www.santafe.edu/research/publications/wpabstract/199606043">this
+paper</a> by <a
+href="http://frt.fy.chalmers.se/cs/people/lindgren.html">Kristian Lindgren</a>,
+which, among many other neat things, shows how noise can favor the evolution of
+strategies which are nicer than TFT.)
+
+<P>One illustration of this robustness comes from spatial evolutionary games
+(briefly mentioned by Grossman's informants).  Spatial Prisoners' Dilemma can
+give you very nice pictures, where there are clusters of very forgiving,
+cooperative agents, all being nice to each other, surrounded by a periphery of
+unforgiving TFT players, with completely uncooperative, defection-prone hordes
+beyond.  This works because TFT does pretty well against both the nasties and
+the good citizens; the good citizens prosper because they have the TFT types to
+ward off those who would take advantage of them.  (As Karl Sigmund says
+someplace in his wonderful popular book about theoretical biology, <cite><a
+href="https://bookshop.org/a/124828/0140242090">Games
+of Life</a></cite>, this is the scenario of innumerable <a
+href="http://www.amazon.com/exec/obidos/ASIN/0792163710/thebactrarevi-20/ref=nosim">westerns</a>
+and
+<a
+href="http://www.amazon.com/exec/obidos/ASIN/0780020685/thebactrarevi-20/ref=nosim">samurai
+movies</a>.)
+
+<P>The clever thing the Southampton group did was to engineer a situation that
+TFT couldn't cope with, namely collusion among the competing players.  If,
+indeed, one agent is willing to be stomped on, forever, to the greater glory of
+another, without getting <em>anything</em> out of it, then its master will
+indeed get all the benefits that the dilemma is capable of providing.  (At this
+point, you can add your own allusions to Hegel, or "safe, sane and consensual"
+jokes, as you prefer.)  This does not seem to me at all an evolutionarily
+stable situation, however, since the slave agents have, by construction,
+exactly no incentive to participate in the arrangement.  In fact, a mutant
+which used the coding scheme to recognize supposed masters and always defected
+against them, but played TFT with everyone else, should do better than a slave,
+and without slaves the master-type agents are not going to do well.  (I will
+leave it to others [<a href="http://williamtozier.com/slurry">Bill</a>? <a
+href="http://crumbtrail.org/mt/">Gary</a>? <a
+href="http://www.swarthmore.edu/SocSci/tburke1/">Tim</a>?]  to draw the obvious
+morals.)  So I strongly doubt that in the wild, e.g., in actual social
+dilemmas, we will <em>ever</em> see Southampton-type strategies, which means
+that TFT should still be robust, and <a
+href="http://www.bostonreview.net/BR23.6/bowles.html">strong reciprocity</a> is
+saved for another day.
+
+<P>(<em>For the really hard core people.</em>  I can't begin to imagine
+Southampton strategies appearing in biological evolution.  <em>Case 1</em>:
+slaves are not related to masters.  Then slaves obviously go extinct, after
+which masters are not long for this world.  If memory serves, <a
+href="http://bactra.org/notebooks/darwin.html">Darwin</a>, in
+the <cite>Origin</cite>, gives basically this case as an example of an
+observation which would refute evolution by natural selection.  <em>Case
+2</em>: slaves are related to masters.  Then we've got the usual kin selection
+case of, e.g., sterile castes in eusocial insects.  Since the pay-off function
+has to be <em>inclusive</em> fitness, we don't really have the Prisoners'
+Dilemma at all!)
+
+<P><strong>Update, that evening</strong>: <a
+href="http://www.crumbtrail.org/mt/">Crumb Trail</a> <a
+href="http://www.crumbtrail.org/mt/archives/000669.html">draws some morals</a>.
+
+<P><strong>Update, 14 November</strong>: Someone else appears to have liked
+this post so much they've reproduced it <a
+href="http://curiouserstill.blogspot.com/2004/11/strong-reciprocity-rules.html">almost
+verbatim</a> as their own (<a
+href="http://curiouser-still.blogspot.com/2004/11/strong-reciprocity-rules.html">twice</a>,
+in fact).  The sincerest form of flattery, I suppose.
+
+<P><em>Manual Trackback</em>: <a href="http://www.garyjones.org/mt/archives/000701.html">Muck and Mystery</a>.
+
+<P>
+	<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>;
+	<a href="http://bactra.org/weblog/cat_the_dismal_science.html">The
+Dismal Science</a>;
+	<a href="http://bactra.org/weblog/cat_biology.html">Biology</a>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at October 14, 2004 13:39 | <a href="http://bactra.org/weblog/275.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

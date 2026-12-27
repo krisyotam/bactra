@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Under Erasure</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 19, 2005</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/366.html">&laquo; Frontiers of Xenobiology</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/368.html">Common Notions: Towards a Lattice-Theoretic Turn in Social Epistemology &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Under Erasure</h3>
+
+<P>
+
+
+<blockquote><font size="-1">This was mostly written in December, back before I
+went on hiatus, and polished up last week, when jet-lag had me getting up at
+four a.m. every day.</font></blockquote>
+
+<P>One of the commonly-accepted bits of lore in
+the <a href="http://bactra.org/notebooks/physics-computation-information.html">physics
+of computation and information</a>
+is <a href="http://en.wikipedia.org/wiki/Reversible_computing#More_on_Landauer.27s_Principle">Landauer's
+principle</a>, named after the late, great Rolf Landauer, who first articulated
+it in 1961.  This states that erasing one bit of information is always an
+entropy-producing operation, and that the entropy it creates is \( k \ln{2} \),
+where \( k \) is Boltzmann's constant.  At a constant (absolute) temperature \(
+T \), then, erasing \( n \) bits produces \( kTn \ln{2} \) joules of heat.
+Landauer's principle says that erasure is not thermodynamically reversible; a
+further, associated claim is that erasure is the <em>only</em> irreversible
+computational operation, and that, in particular, measurement can be done
+reversibly.  This would establish a connection between <em>thermodynamic</em>
+reversibility, and logical <em>invertibility</em> &mdash; the ability to
+recover the inputs to a computation from its outputs, if you want to do so.
+
+<P>As I said, Landauer's principle is a commonly accepted bit of physical lore.
+Unfortunately, I have recently read two papers by philosophers &mdash; Orly
+Shenker's <a href="http://philsci-archive.pitt.edu/archive/00000115/">"Logic
+and Entropy"</a>,
+and <a href="http://www.pitt.edu/~jdnorton/jdnorton.html">John
+Norton</a>'s <a href="http://philsci-archive.pitt.edu/archive/00001729/">"Eaters
+of the Lotus"</a> &mdash; which have managed to convince me that all of the
+usual arguments for Landauer's principle, starting with those of Landauer
+himself, are invalid.  Both Shenker and Norton sketch out physical mechanisms
+which can store and erase bits in thermodynamically-reversible ways, or at
+least ones which are thermodynamically reversible in suitable limits (you may
+have to erase <em>very slowly</em>).  There may be flaws in their proposals
+&mdash; detecting such slips is not my strong suit &mdash; but if so they're
+subtle ones, and I'm pretty sure they're right about the invalidity of the
+normal arguments.  At best what has been established is that certain physical
+realizations of bit-erasure are thermodynamically irreversible, and their
+entropy production is at least \( k \ln{2} \).  If Shenker and Norton are right
+(and I'm afraid they are), we have no <em>good</em> reason to believe
+Landauer's principle is a general truth.  Where this leaves us, I have no idea.
+
+<P>(One thing which strikes me about this is that, while Norton and Shenker
+document what seems to be a widespread error, their implicit explanations for
+it rest on <em>mistakes of reasoning</em>, particularly confusions about when
+different sorts of ensembles are appropriate.  They find no need to invoke the
+social or political interests of the physicists.  Indeed, it would be absurd to
+do so; what <em>extra-scientific</em> interest is served by thinking that the
+minimum dissipation compatible with erasure of a bit is \( k \ln{2} \) rather
+than zero?  While I have no doubt that one could talk coherently and
+interestingly about the social mechanisms which made Landauer's principle
+endemic among physicists &mdash; which carried the idea from his mind to, among
+others, mine &mdash; those mechanisms would seem to have little ability to
+explain the <em>content</em> of the principle.)
+
+<P><strong>Update, 20 July</strong>: Dave Bacon has a <a
+href="http://dabacon.org/pontiff/?p=977">good follow-up post</a>; unlike me, he
+actually explains the arguments involved.
+
+<P><strong>Update, 22 July</strong>: <a
+href="http://www.santafe.edu/~moore/">Cris Moore</a>, writing in the comments
+to Dave Bacon's post, presents what may be a problem for Shenker's reversible
+eraser.  I'd need to think about that very carefully.  I'm still persuaded,
+however, by Shenker and Norton's criticisms of the arguments <em>for</em> of
+Landauer's principle.
+
+<P><strong>Update, 23 July</strong>:
+A <a href="http://philsci-archive.pitt.edu/archive/00002374/">new preprint by
+Tony Short et al.</a> at
+the <a href="http://philsci-archive.pitt.edu/">Pittsburgh philosophy of science
+archive</a> (just down the street!) claims to rescue a "qualitative" form of
+Landauer's principle.  (Presumably they mean that any logically irreversible
+operation must be dissipative to some degree, if not necessarily the \( k
+\ln{2} \) formula.)  I haven't had a chance to read it yet, and probably won't
+for a while.
+
+<P><strong>Update, 15 March 2014</strong>: Put in proper LaTeX for mathematical
+expressions.  Also, a <a href="1098.html">sort-of follow-up</a>.
+
+<P>
+<a href="http://bactra.org/weblog/cat_physics.html">Physics</a>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 19, 2005 11:59 | <a href="http://bactra.org/weblog/367.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

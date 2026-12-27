@@ -1,0 +1,238 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, August 2023</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 31, 2023</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, August 2023</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> I have no taste.  (For a change, this month
+I <em>am</em> qualified, sort of, to comment on my non-fiction reading.)
+Also, most of my reading this month was done at odd hours and/or
+while bottle-feeding a baby, so I'm less reliable and more cranky than usual.
+
+<P>(Left almost-finished in 2023, because I got interrupted, and posted in
+2026, because I wanted
+to <a href="https://structuredprocrastination.com/">procrastinate</a> about
+half-a-dozen research projects.)
+
+
+<dl>
+<dt><a href="https://en.wikipedia.org/wiki/Tore_Schweder">Tore Schweder</a> and <a href="https://www.mn.uio.no/math/english/people/aca/nils/">Nils Lid Hjort</a>, <a href="https://bookshop.org/a/124828/9780521861601" name="schweder-and-hjort"><cite>Confidence, Likelihood, Probability: Statistical Inference with Confidence Distributions</cite></a>
+[<a href="https://doi.org/10.1017/CBO9781139046671">doi:10.1017/CBO9781139046671</a>]
+
+<dd>We observe a random variable \( X \), which came from a probability
+distribution \( p(x) \).  We hope that we have a well-specified probability
+model, a family of distributions \( m(x;\theta) \), parameterized by some
+variable \( \theta \) (possibly very high or even infinite-dimensional),
+and we hope that \( p(x) = m(x;\theta_0) \) for some \( \theta_0 \).  (That last is the "well-specified" part.)  A confidence set for \( \theta \) is a random,
+data-dependent set \( C_{\alpha}(X) \) which contains or "covers" the true parameter with the specified probability, the "confidence level" \( \alpha \):
+\[
+\Pr{(\theta_0 \in C_{\alpha}(X))} = \alpha
+\]
+Actually, I will (following convention) drop the explicit dependence on \( X \) at this point, but keep the capital \( C \) as a reminder that this is a random set (<em>because</em> it's a function of the data, which are random).
+<dd>It's natural to ask "wait, what distribution is used to calculate this?";
+the answer is that the expression above is a little bit of a <strike>lie</strike>
+simplification, the real requirement is
+\[
+\min_{\theta}{m(\theta_0 \in C_{\alpha})} = \alpha
+\]
+This means one of two things must be true: <em>either</em>
+<ol>
+<li> The true parameter \( \theta_0 \) is in the confidence set; <em>or</em>
+<li> We got unlucky with data, and something which is relatively unlikely under any distribution (probability at most \( 1-\alpha \) ) happened.
+</ol>
+If you have really not seen the idea before, I <a href="http://bactra.org/notebooks/confidence-sets.html">elaborate elsewhere</a>.
+<dd>Leaving aside
+some <a href="http://bactra.org/notebooks/gygax-tests.html">pathological
+cases</a>, any sensible way of building confidence sets will nest
+lower-confidence sets inside higher-confidence ones: if \( \beta \leq \alpha \),
+then \( C_{\beta} \subseteq C_{\alpha} \).  (The 90% confidence set is a
+subset of the 95% confidence set, which is a subset of the 99% confidence set,
+etc.)  This is, of course, exactly what would happen if one had a probability
+distribution on the parameter space.  The idea of a "confidence distribution"
+is to take this literally, and build a probability distribution for \( \theta
+\) from nested confidence sets.  Let's call this distribution \( D \), again with
+the capital letter \( D \) as a reminder that this is a random object.  If \( D(a) = \alpha \) for some set \( a \), then \( a \) is a level-\( \alpha \) confidence set.  This is a frequentist alternative to
+Bayesian posterior distributions for parameters.
+<dd>The idea of confidence distributions has a rich (i.e., complicated and
+disputed) history going back at least to Fisher, who introduced what he called
+"fiducial" inference, when one can identify a "pivot", i.e., a function of \( X
+\) and \( \theta \) whose distribution is the same for all \( \theta \); some
+algebraic trickery then lets one convert that into an \( X \)-dependent
+distribution for \( \theta \). (<a href="#npivot" name="bpivot">*</a>) The idea
+of frequentist coverage distributions has been revived since, roughly, 2000, as
+people have developed more practical ways to construct them.
+<dd>I must admit that I did not pay much attention to confidence distributions,
+even after hearing a couple of seminars on them, because those constructions
+still eluded me.  But after the kth such talk, when I finally decided I needed
+to understand more, I saw there was a book
+by <a href="algae-2012-01.html#claeskens-hjort">someone whose work, and
+writing, I admire</a>...
+<dd>The authors do their best to be clear, but this is very much a book where
+reading means grinding through the proofs and exercises.  Having done so, I now
+have a much better grasp of what's going on.  (For example: there are usually
+different ways of constructing confidence sets for the same parameter; if one
+confidence set is smaller than another, at the same confidence level, we
+generally prefer the smaller set, it's more "efficient".  This book finally
+explains, in a way I can understand, what corresponds to such efficiency for
+confidence distributions.  [This is part of why this book spends so much time
+on likelihood-based methods.])  I now <em>get</em> confidence distributions in
+a way I simply didn't before, to the point where I think I can see where to
+make a (minor) contribution to the subject of likelihood-free, simulation-based
+confidence distributions.  (We'll see if referees agree.)  At the very least,
+I see the point now!
+<dd>I strongly recommended this book to anyone with a solid grasp of
+theoretical statistics (at the level of
+<a href="algae-2015-03.html#van-der-vaart">van der Vaart</a>
+or <a href="https://doi.org/10.1007/978-1-4612-4250-5">Schervish</a>), and an
+interest in confidence sets and/or statistical
+foundations.  <a href="http://bactra.org/weblog/algae-2023-08.html#schweder-and-hjort">&sect;</a>
+
+
+<dd><span class="blognotes"><a name="npivot">*</a>: A standard example is to consider a single sample \( X \) from the family of Gaussian distributions with variance 1 but unknown mean, i.e., \( X \sim \mathcal{N}(\theta, 1) \).  Then \( X - \theta \sim \mathcal{N}(0,1) \), regardless of \( \theta \).  One can test any particular value of \( \theta \) by seeing whether \( X - \theta \) falls into a high-probability interval for a standard Gaussian; the set of all \( \theta \) which pass is a confidence interval.  Fisher's proposal was basically: let's make our confidence distribution for \( \theta \) be \( \mathcal{N}(X, 1) \).  This is all simple enough for the Gaussian-location family, but mathematical complications arise for other situations, even when one can find a pivot. <a href="#bpivot">^</a></span>
+
+
+<dt><a href="https://lindsayburoker.com/">Lindsay Buroker</a>, <a name="buroker"><cite>Star Kingdom</cite></a>, vols.
+<a href="https://bookshop.org/a/124828/9798223094654">1</a>,
+<a href="https://bookshop.org/a/124828/9798223462378">2</a>,
+<a href="https://bookshop.org/a/124828/9798223000181">3</a>,
+<a href="https://bookshop.org/a/124828/9798223150114">4</a>,
+<a href="https://bookshop.org/a/124828/9798223488675">5</a>,
+<a href="https://bookshop.org/a/124828/9798223109235">6</a>,
+<a href="https://bookshop.org/a/124828/9798223585312">7</a>,
+<a href="https://bookshop.org/a/124828/9798223178767">8</a>
+
+<dd>Buroker is a reliable author of very fluffy mind candy, either science
+fiction or fantasy.  A lot of her output is re-working material from
+identifiable prior art, without hewing so closely to the canon as to constitute
+fan fiction.  (Thus, at the risk of seeming to damn them with faint praise, the
+<a href="https://bookshop.org/a/124828/9780463559666"><cite>Fallen
+Empire</cite></a> books are much better <cite>Star Wars</cite> sequels than the
+sequel movies.)  The present books are notable to me because what's being
+reworked here is actually Lois McMaster Bujold's Vorkosigan books: a short,
+fast-talking, "frenetically scheming" protagonist prone to catastrophic success
+and seizures; a budding interstellar empire with backwards views on biological
+engineering; a military genius with clones; a catgirl supersoldier; and other
+props and properties that I neglected to note as I read...
+<dd>Bujold is a much more powerful writer than Buroker --- there are always
+moments in LMB's comedy where the reader sees the abysses of moral horror her
+characters are dancing above, and there's nothing like that here.  But
+sometimes one wants to stay on the surface, while enjoying some of the same
+pleasures... <a href="http://bactra.org/weblog/algae-2023-08.html#buroker">&sect;</a>
+
+<dt><a href="http://www.walterjonwilliams.net/">Walter Jon Williams</a>, <a href="https://bookshop.org/a/124828/9780062467058" name="wjw"><cite>Imperium Restored</cite></a>
+<dd>The conclusion of the space-opera trilogy that opened
+with <a href="http://bactra.org/weblog/algae-2019-10.html#wjw"><cite>The
+Accidental War</cite></a> and continued
+with <a href="http://bactra.org/weblog/algae-2021-04.html#wjw"><cite>Fleet
+Elements</cite></a>.  As such, it is incomprehensible without those first two
+books.  Rather than summarize the plot, I will just say that Williams continues
+to combine a sharp political intelligence, story-telling that actually needs
+the scale of space opera, and wrenching emotional drama told in good prose.
+It's not his <em>very</em> best, but that's a high bar to clear.  If you find
+my taste in science fiction congenial at all, I urge you to read the whole
+saga.  <a href="http://bactra.org/weblog/algae-2023-08.html#wjw">&sect;</a>
+
+<dt>Chelsea Cain et al., <a href="https://bookshop.org/a/124828/9781506721026" name="cain"><cite>Spy Island</cite></a>
+<dd>Comic book mind candy, affectionately parodying several genres at once: glamorous spies, mysterious islands, etc.  <a href="http://bactra.org/weblog/algae-2023-08.html#cain">&sect;</a>
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 31, 2023 23:59 | <a href="http://bactra.org/weblog/algae-2023-08.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

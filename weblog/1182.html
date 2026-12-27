@@ -1,0 +1,224 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Intermittent Finds in Complex Systems and Stuff, No. 2</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 25, 2022</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Intermittent Finds in Complex Systems and Stuff, No. 2</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> Links to forbiddingly-technical scientific papers
+and lecture notes, about obscure corners of academia you don't care about, and
+whose only connecting logic is having come to the attention of someone with all
+the discernment and taste of a magpie (who's been taught elementary probability
+theory).</blockquote>
+
+
+Or whatever the heck it is I study these days.
+(I <a href="http://bactra.org/weblog/000102.html"><em>did</em> promise</a> that
+this series would be intermittent.)  In no particular order.
+
+<dl>
+<dt>Modibo K. Camara, "Computationally Tractable Choice" [<a href="https://mkcamara.github.io/ctc.pdf" name="tractable">PDF</a>]
+<dd>I'll quote the abstract in full:
+<blockquote>I incorporate computational constraints into decision theory in order to capture how cognitive limitations affect behavior. I impose an axiom of computational tractability that only rules out behaviors that are thought to be fundamentally hard. I use this framework to better understand common behavioral heuristics: if choices are tractable and consistent with the expected utility axioms, then they are observationally equivalent to forms of choice bracketing. Then I show that a computationally-constrained decisionmaker can be objectively better off if she is willing to use heuristics that would not appear rational to an outside observer.</blockquote>
+<dd>If you like seeing SATISFIABILITY reduced to decision-theoretic optimization problems,
+this is the paper for you.  I enjoyed this partly out of technical interest,
+and partly to see <a href="http://bactra.org/notebooks/simon.html">Simon</a> and <a href="http://bactra.org/weblog/algae-2004-11.html#strategy-of-decision">Lindblom</a>'s heuristic arguments from the 1950s
+rigorously validated.
+<dd>One last remark: the slippage of "rationality" in the last sentence of the abstract is fascinating.  We <em>started</em> by wanting to define "rational behavior" as being about effectively adapting means to ends; we had an intuition, inherited from 18th century philosophy, that calculating the expectation values in terms of rat orgasm equivalents would be a good way to adapt means to ends; we re-defined "rational behavior" as "acting as though one were calculating and then maximizing an expected number of rat orgasm equivalents"; now it turns out that that is provably an inferior way of adapting means to ends, and we have to worry about what it says about rationality.  There's something very wrong with
+this picture!  <a href="#tractable">&sect;</a>
+<dd>(Thanks to Suresh Naidu for sharing this paper with me.)
+
+<dt>Carlos Fern&aacute;ndez-Lor&iacute;a and Foster Provost, "Causal Decision Making and Causal Effect Estimation Are Not the Same... and Why It Matters", <a href="http://arxiv.org/abs/2104.04103">arxiv:2104.04103</a>
+<dd>To make an (admirably simple) argument even simpler: Think of decision-making as a classification problem, rather than estimation.  If your classifier mis-estimates \( \mathbb{P}\left( Y|X=x \right) \), but you're nonetheless on the correct side of 1/2 (or whatever your optimal boundary might be), it doesn't matter for classification accuracy!  So if you over-estimate the benefits of treatment for those you decide to treat, well, you're still treating them...
+
+
+<dt>Ira Globus-Harris, Michael Kearns, Aaron Roth, "Beyond the Frontier: Fairness Without Privacy Loss", <a href="http://arxiv.org/abs/2201.10408">arxiv:2201.10408</a>
+<dd>My comments got long enough to go <a href="http://bactra.org/notebooks/ethics-politics-data-mining.html#beyond-the-frontier">elsewhere</a>.
+
+<dt>Hrayr Harutyunyan, Maxim Raginsky, Greg Ver Steeg, Aram Galstyan, "Information-theoretic generalization bounds for black-box learning algorithms", <a href="http://arxiv.org/abs/2110.01584">arxiv:2110.01584</a>
+<dd>I was very excited to read this --- look at the authors! --- and it did not disappoint.  It's a lovely paper which both makes a lot of sense at the conceptual level <em>and</em> gives decent, calculable bounds for realistic situations.  I'd love to teach this in my <a href="http://www.stat.cmu.edu/~cshalizi/sml/">learning-theory class</a>, even though I'd have to cut other stuff to make room for the information-theoretic background.
+
+<dt>Adityanarayanan Radhakrishnan, Karren Yang, Mikhail Belkin, Caroline Uhler, "Memorization in Overparameterized Autoencoders", <a href="http://arxiv.org/abs/1810.10333">arxiv:1810.10333</a>
+<dd>I was blown away when Uhler demonstrated some of the results in a talk here, and the paper did not disappoint.
+
+<dt>Mikhail Belkin, "Fit without fear: remarkable mathematical phenomena of deep learning through the prism of interpolation", <a href="http://arxiv.org/abs/2105.14368">arxiv:2105.14368</a>
+<dd>Further to the theme.
+
+<dt>Nicholas Carlini, Florian Tramer, Eric Wallace, Matthew Jagielski, Ariel Herbert-Voss, Katherine Lee, Adam Roberts, Tom Brown, Dawn Song, Ulfar Erlingsson, Alina Oprea, Colin Raffel, "Extracting Training Data from Large Language Models", <a href="http://arxiv.org/abs/2012.07805">arxiv:2012.07805</a>
+<dd>Demonstrates that from GPT-2 they can extract "(public) personally
+identifiable information (names, phone numbers, and email addresses), IRC
+conversations, code, and 128-bit UUIDs", even though "each of the above
+sequences are included in just one document in the training data".
+<dd>Some miscellaneous, largely mean, comments:
+<ul>
+<li>I don't understand why they compare zlib entropy to language-model perplexity, when entropy density is basically log(perplexity).  This  probably wouldn't make a big difference to any results but it bugged me.
+<li>This has to be connected to Radhakrishnan et al., right?
+<li>I'd really like to see someone throw this many parameters, and this much data, at something like <a href="https://arxiv.org/abs/cmp-lg/9607016">Pereira, Singer and Tishby 1996</a> and see how it does in comparison, both in terms of the usual performance metrics and memorizing random (and inappropriate) bits of the training data. (Pereira may be in a position to do the experiment!)
+<li><a href="https://twitter.com/esyudkowsky/status/1285333002252247040">Some people</a> will, of course,  interpret this as evidence that GPT-2 <em>knows who you are</em>, and so is that much closer to <strike><a href="http://bactra.org/notebooks/millenarian.html">judging the quick and the dead</a></strike> <strike><a href="https://slate.com/technology/2014/07/rokos-basilisk-the-most-terrifying-thought-experiment-of-all-time.html">basilisk-dom</a></strike> being amenable to bargaining under the canons of timeless decision theory.
+</ul>
+
+
+
+
+<dt>Gabriel Rossman and Jacob C. Fisher, "Network hubs cease to be influential in the presence of low levels of advertising", <a href="https://doi.org/10.1073/pnas.2013391118"><cite>Proceedings of the National Academy of Sciences</cite> <strong>118</strong> (2021): e2013391118</a>
+<dd>In a pure social-contagion/diffusion-of-innovations process, the
+contagion/innovation will spread farther, and spread faster, if it begins at
+one of the the most central nodes in the network, than if it begins at a
+randomly chosen node, let alone a deliberately-peripheral one.  This motivates
+a lot of effort in applications to search for influential figures and target
+them.  What Rossman and Fisher do is extend the model very modestly, to model
+"advertising", i.e., a probability for nodes to contract the contagion / adopt
+the innovation spontaneously, without direct contact with an infected / adopter
+node.  What they show is that even a very small amount of advertising massively
+reduces the advantage of beginning at a central node.  It's a very convincing,
+lovely, and potentially-applicable result.  I also strongly suspect there's a
+genuine phase transition here, with the transition point moving towards zero
+external field as the size of the network goes to infinity, but I haven't been
+able to show that (yet).  --- Many thanks to Prof. Rossman for presenting this
+paper to
+CMU's <a href="https://www.cmu.edu/dietrich/statistics-datascience/research/networkshop-group.html">Networkshop</a>.
+
+<dt>Yuan Zhang, Dong Xia, "Edgeworth expansions for network moments", <a href="http://arxiv.org/abs/2004.06615">arxiv:2004.06615</a>
+<dd>This is technical, but valuable for all of us interested in being able to
+quantify uncertainty in network data analysis, especially in those of us
+working <a href="http://bactra.org/notebooks/graph-limits.html">graph-limits/graphons/conditionally-independent-dyads</a>
+framework.  --- Thanks to Prof. Zhang for a very enjoyable conversation about
+this paper during a "visit" to Ohio State via Zoom.
+
+<dt>David Childers, <a href="https://donskerclass.github.io/Forecasting.html">"Forecasting for Economics and Business"</a> 
+<dd>Great materials for an undergraduate economics course (73-423) at CMU.  Thanks to David for the pointer.
+
+
+
+
+<dt>Vera Melinda Galfi, Valerio Lucarini, Francesco Ragone, Jeroen Wouters, "Applications of large deviation theory in geophysical fluid dynamics and climate science",
+<a href="https://doi.org/10.1007/s40766-021-00020-z"><cite>La Rivista del Nuovo Cimento</cite> <strong>44</strong> (2021): 291--363</a>,  <a href="http://arxiv.org/abs/2106.13546"  name="ldt">arxiv:2106.13546</a>
+<dd>The laws of large numbers say that, on large enough scales, random systems
+converge on their expected values.  ("Large scales" here might indeed be number
+of samples, or length of time series, or something similar.)  In symbols which you should not take too literally here, as \( n \rightarrow \infty \), \( \mathbb{P} \left( |A_n - a_{\infty}| > \epsilon \right) \rightarrow 0 \) for every \( \epsilon > 0 \),
+where \( a_{\infty} \) is the limiting behavior of the process.
+<a href="http://bactra.org/notebooks/large-deviations.html">Large deviations theory</a> is about fluctuations away from the expected behavior, and specifically about finding <strong>rate functions</strong> \( r \) such that \( \mathbb{P} \left( |A_n - a_{\infty}| \geq \epsilon \right) \sim \exp{\left( -n r(\epsilon)\right) } \).  This is a "large" deviation because the size \( \epsilon \) is staying the same as \( n \) grows.  We'd anticipate seeing this kind of behavior if \( A_n \) was the result of some number \( \propto n \) of independent random variables, all of which had to cooperate in order to produce that \( \epsilon \)-sized fluctuation.
+More specifically, a good point-wise rate function will let us say that
+\[
+\frac{1}{n}\log{\mathbb{P}\left( A_n \in B \right) } \rightarrow - \inf_{x \in B}{I(x)}
+\]
+so that, as the saying goes, an unlikely large deviation is overwhelmingly
+(exponentially) likely to happen in the least unlikely possible way.  Large deviations theory gives us lots of tools for calculating rate functions, and so saying how unlikely various large deviations are (at least to within asymptotic log factors), <em>and</em> for characterizing those least-unlikely paths to improbable events.  (I am glossing over all kinds of lovely mathematical details, but follow some links.)
+<dd>Now climate systems contain a <em>lot</em> random variables, which are
+mostly tightly dependent on each other but not completely so.  And a lot of
+what we should worry about with climate comes from large fluctuations away from
+typical behavior.  (E.g., transitions from one meta-stable state of the
+climate, where, say, there is a Gulf Stream in the North Atlantic keeping
+western Europe warmer than Labrador or Kamchatka, to another meta-stable state
+where there is not.)  So climate modeling is actually a very natural
+application for large deviations theory.  This is a well-written review paper
+surveying those applications, with a minimum of mathematical apparatus.  (The
+implied reader does, however, remember fluid mechanics and thermodynamics.)  It
+makes me want to learn more about rare-event simulation techniques.  <a href="#ldt">&sect;</a>
+
+
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_complexity.html">Complexity</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_networks.html">Networks</a>;
+<a href="cat_physics.html">Physics</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</A>;
+<a href="cat_causality.html"><strike>Constant Conjunction</strike> Necessary Connexion</a>;
+<a href="cat_computation.html">Automata and Calculating Machines</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 25, 2022 10:41 | <a href="http://bactra.org/weblog/1182.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

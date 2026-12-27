@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Shadow Price of Power</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 08, 2009</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/629.html">&laquo; Blosxom Fading in November</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/631.html">Next Week at the Statistics Seminar &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Shadow Price of Power</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> Quasi-teaching note giving
+an economic interpretation of the Neyman-Pearson lemma on statistical
+hypothesis testing.</blockquote>
+
+<P>Suppose we want to pick out some sort of signal from a background of noise.
+As every schoolchild knows, any procedure for doing this,
+or <strong>test</strong>, divides the data space into two parts, the one where
+it says "noise" and the one where it says "signal".* Tests will make two kinds
+of mistakes: they can can take noise to be signal, a <strong>false
+alarm</strong>, or can ignore a genuine signal as noise,
+a <strong>miss</strong>.  Both the signal and the noise are stochastic, or we
+can treat them as such anyway.  (Any determinism distinguishable from chance is
+just insufficiently complicated.)  We want tests where
+the <em>probabilities</em> of both types of errors are small.  The probability
+of a false alarm is called the <strong>size</strong> (or <strong>significance
+level</strong>) of the test; it is the measure of the "say 'signal'" region
+under the noise distribution.  The probability of a miss, as opposed to a false
+alarm, has no short name in the jargon, but one minus the probability of a miss
+&mdash; the probability of detecting a signal when it's present &mdash; is
+called <strong>power</strong>.
+
+<P>Suppose we know the probability density of the noise \( p \) and that of the
+signal is \( q \).  The Neyman-Pearson lemma, as many though not all
+schoolchildren know, says that then, among all tests off a given size \( s \) ,
+the one with the smallest miss probability, or highest power, has the form "say
+'signal' if \( q(x)/p(x) > t(s) \), otherwise say 'noise'," and that the
+threshold \( t \) varies inversely with \( s \) .  The quantity \( q(x)/p(x) \)
+is the <strong>likelihood ratio</strong>; the Neyman-Pearson lemma says that to
+maximize power, we should say "signal" if its sufficiently <em>more likely</em>
+than noise.
+
+<P>The likelihood ratio indicates how different the two distributions &mdash;
+the two <strong>hypotheses</strong> &mdash; are at \( x \), the data-point we
+observed.  It makes sense that the outcome of the hypothesis test should depend
+on this sort of discrepancy between the hypotheses.  But why
+the <em>ratio</em>, rather than, say, the difference \( q(x) - p(x) \), or a
+signed squared difference, etc.?  Can we make this intuitive?
+
+<P>Start with the fact that we have an optimization problem under a constraint.
+Call the region where we proclaim "signal" \( R \) .  We want to maximize its
+probability when we are seeing a signal, \( Q(R) \), while constraining the
+false-alarm probability, \( P(R) = s \)
+.  <a href="http://dbpubs.stanford.edu:8091/~klein/lagrange-multipliers.pdf">Lagrange</a>
+tells us that the way to do this is to maximize \( Q(R) - t[P(R) - s] \) over
+\( R \) and \( t \) jointly.  So far the usual story; the next turn is usually
+"as you remember from the calculus of variations..."
+
+<P>Rather than actually doing math, let's think like economists.  Picking the
+set \( R \) gives us a certain benefit, in the form of the power \( Q(R) \) ,
+and a cost, \(tP(R) \) .  (The \( ts \) term is the same for all \( R \) .)
+Economists, of course, tell us to equate <em>marginal</em> costs and benefits.
+What is the marginal benefit of expanding \( R \) to include a small
+neighborhood around the point \( x \) ?  Just, by the definition of
+"probability density", \( q(x) \) .  The marginal cost is likewise \( tp(x) \)
+.  We should include \( x \) in \( R \) if \( q(x) > tp(x) \), or \( q(x)/p(x)
+> t \) .  The boundary of \( R \) is where marginal benefit equals marginal
+cost, and that is why we need the likelihood <em>ratio</em> and not the
+likelihood <em>difference</em>, or anything else.  (Except for a monotone
+transformation of the ratio, e.g. the log ratio.)  The likelihood ratio
+threshold \( t \) is, in fact, the
+<a href="http://en.wikipedia.org/wiki/Shadow_price">shadow price</a> of
+statistical power.
+
+<P>I am pretty sure I have not seen or heard the Neyman-Pearson lemma explained
+marginally before, but in retrospect it seems too simple to be new, so pointers
+would be appreciated.
+
+<P><em>Manual trackback</em>: <a href="http://barrdear.com/john/2009/11/09/the-likelihood-ratio-threshold-is-the-shadow-price-of-statistical-power/">John Barrdear</a>;
+<a href="http://davegiles.blogspot.com/2012/02/neyman-pearson-lemma-economic.html">Econometrics Beat</a>;
+<a href="http://stevereads.com/weblog/category/books/reid-constance/neyman-from-life/">Steve Laniel</a>
+
+<P><em>Updates</em>: Thanks to David Kane for spotting a typo.
+
+<P>17 January 2012: <a href="636.html">more</a> and <a href="645.html">yet
+more</a> about the Neyman-Pearson lemma.
+
+<P>15 July 2012: fixed a typo which had "minimize" where I meant "maximize".
+
+<P><span class="blognotes">*: Yes, you could have a randomized test procedure,
+but the situations where those actually help pretty much define "boring,
+merely-technical complications."</span>
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 08, 2009 03:06 | <a href="http://bactra.org/weblog/630.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

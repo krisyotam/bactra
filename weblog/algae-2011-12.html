@@ -1,0 +1,272 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, December 2011</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 31, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/850.html">&laquo; Self-Evaluation and Lessons Learned</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/851.html">End of Year Inventory, 2011 &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, December 2011</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> I have no taste.
+
+<dl>
+<dt>Andrea Camilleri, <cite><a href="https://bookshop.org/a/124828/9780143116608" name="camilleri">The Wings of the Sphinx</a></cite>; <cite><a href="https://bookshop.org/a/124828/9780143117933">The Track of Sand</a></citE>;
+<cite><a href="https://bookshop.org/a/124828/9780143120131">The Potter's Field</a></cite></dt>
+<dd>Delightful as always, though tinged with melancholy, because Montalbano is
+growing old (and making some questionable personal decisions because of it).
+<cite>The Track of Sand</cite> is perhaps the least Dick Francis-like mystery
+involving horse-racing I have run across.  <a href="http://bactra.org/weblog/algae-2011-12.html#camilleri">&sect;</a>
+
+<dt><a href="http://stat.ethz.ch/~buhlmann/">Peter B&uuml;hlmann</a> and <a href="http://stat.ethz.ch/~geer/">Sara van de Geer</a>, <cite><a href="https://bookshop.org/a/124828/9783642201912" name="buhlmann-van-de-geer">Statistics for High-Dimensional Data: Methods, Theory and Applications</a></cite></dt>
+<dd>(My mini-review has grown to a few thousand words, complete with figures,
+equations, and R, so I'll throttle down, and <a href="http://bactra.org/reviews/stats-for-high-d-data/">link to the review when I'm
+finished</a>.  In the meanwhile, a book report.)</dd>
+<dd>This is a sound, thorough and reliable guide to what we currently know
+about linear (<a href="http://arxiv.org/abs/0804.0703">generalized
+linear</a>, <a href="http://arxiv.org/abs/0806.4115">additive</a>...) modeling
+in the high-dimensional regime where the number of adjustable parameters is
+much larger than the number of observations.  The bulk of the book (chapters
+2--9) is about the lasso (<i>L</i><sub>1</sub> penalization) and closely
+related methods.  Chapters 2--5 and 9 are largely methodological; the theory
+comes in chapters 6--8, which are concerned with predictive accuracy,
+parametric consistency, and variable selection.  These theoretical chapters
+make extensive use
+of <a href="../notebooks/empirical-process-theory.html">empirical process
+techniques</a>, which is not surprising considering that van de
+Geer <a href="https://bookshop.org/a/124828/9780521123259">wrote
+the book</a> on empirical process theory in estimation.  Chapter 14, really a
+kind of appendix, collects the necessary concepts and results from empirical
+process theory proper; it is formally self-contained, but probably some prior
+exposure would be helpful.</dd>
+<dd>Chapters 10 and 11 turn consider issues of <a href="http://arxiv.org/abs/0809.2932">stability</a> and <a href="http://arxiv.org/abs/0811.2177">statistical
+significance</a> in variable selection, closely following recent work by
+B&uuml;hlmann and collaborators.  Chapter 12 is a very nice treatment of
+<a href="http://projecteuclid.org/euclid.ss/1207580163">boosting</a>, where one
+uses an ensemble of highly-biased and low-capacity, but very stable, models to
+compensate for each other's faults.  Chapter 13, finally, turns
+to <a href="../notebooks/graphical-models.html">graphical models</a>,
+especially Gaussian graphical models, looking at ways of inferring the graph
+based on the lasso principle, on local regression, and, even more closely,
+the <a href="algae-2009-12.html#SGS">PC algorithm</a> of
+P. <a href="http://www.hss.cmu.edu/philosophy/faculty-spirtes.php">Spirtes</a>
+and
+C. <a href="http://www.hss.cmu.edu/philosophy/faculty-glymour.php">Glymour</a>.
+(This chapter draws on work by
+<a href="http://jmlr.csail.mit.edu/papers/v8/kalisch07a.html">work by Kalisch
+and B&uuml;hlmann</a> on how the PC algorithm works in the high-dimensional
+regime.)  Causal inference is an important application of graphical models, but
+it is, perhaps wisely, not discussed.</dd>
+<dd>The core chapters (6--8) are much rougher going than the more
+method-oriented ones, but that's just the nature of the material.
+(Incidentally, the stark contrast between the tools and concepts used in this
+book and what one finds in, say, Casella and Berger is a good illustration of
+how <a href="http://www.biostat.harvard.edu/~robins/condit-jr-lw.pdf">theoretical
+statistics has been shaped by intuitions about low-dimensional problems which
+serve us poorly in the high-dimensional regime</a>.)  I know of no better, more
+up-to-date summary of current theoretical knowledge about high-dimensional
+regression, and how it connects to practical methods.  It <em>could</em> be
+used as a textbook, but for very advanced students; it's really better suited
+to self-study.  For that, however, I can recommend it highly to anyone with a
+serious interest in the area.</dd>
+<dd><em>Disclaimer</em>: both authors are the kind of person who might get
+asked to review my application for tenure.  <a href="http://bactra.org/weblog/algae-2011-12.html#buhlmann-van-de-geer">&sect;</a>
+
+<dt><a href="http://www.polisci.ucla.edu/people/faculty-pages/timothy-groseclose" name="groseclose">Tim
+Groseclose</a>, <cite>Left Turn: How Liberal Media Bias Distorts the American
+Mind</cite></dt>
+<dd>I will, for my sins, have much more to say about this soon.</dd>
+<dd>Here I will just remark on one point which I had to leave out of the longer
+piece, for reasons of space.  The whole analysis based on models of
+decision-making by politicians and by media organizations, where they are
+supposed to get utility, in the strict sense, <em>directly</em> from citing
+advocacy organizations.  Politicians, that is to say, do not shape their
+speeches with an eye to persuading other legislators, signaling their
+supporters among voters, signaling their supporters among funders, signaling
+potential voters or funders, threatening or bargaining with opponents ---
+nothing except the warm glow of ideological agreement matters to them.  (There
+is such a thing as expressive action, and you can
+even <a href="https://bookshop.org/a/124828/9780691006611">model
+parts of it decision-theoretically</a>, but this is not the way.)  And yet this
+gets published in the <cite>Quarterly Journal of Economics</cite>, when run by
+those who think "people respond to incentives" is the law and the prophets.
+What this says about the intellectual and social organization of economics, and
+its colonies in other social sciences, I will leave to readers to decide.</dd>
+<dd>(No purchase link because I think it's a truly bad book, though I dutifully
+bought my copy for the exercise.)</dd>
+<dd><strong>Update, August 2012</strong>: And the <a href="930.html">comment is
+out</a>.  <a href="http://bactra.org/weblog/algae-2011-12.html#groseclose">&sect;</a>
+
+<dt><a href="http://www.cs.ucdavis.edu/people/faculty/matloff.html">Norman
+Matloff</a>, <cite><a href="https://bookshop.org/a/124828/978-1-59327-384-2" name="matloff">The Art of R Programming: A Tour
+of Statistical Software Design</a></cite></dt>
+<dd>This has been getting a lot of good press on various R blogs, and
+deservedly so.  It is a clear, sound, user-friendly, no-nonsense introduction
+to programming through R, pitched at someone who has never programmed before
+(though not too hand-holding for someone who has).  Statistical content is
+largely confined to the most basic sorts of statistical functions and the
+detailed examples, of which there are many.  Unusual and welcome features: the
+detailed treatment of factors and tables; the chapters on input/output and on
+string manipulation; the chapter on debugging.  (I am not sure how I feel about
+the chapter on parallelism: it's an important topic, but it feels too
+specialized for a first book.)</dd>
+<dd>Naturally, I had complaints.  Some of these are the inevitable ones about
+how I wish there'd been more: about simulation; about formulas and
+automatically manipulating model-fitting routines; about the
+split/apply/combine pattern; about working with databases and reshaping data.
+Others are matters of emphasis: I think Matloff is overly accepting of global
+variables and global assignment, which in my experience with students just
+makes things much harder to debug, especially once they start working together.
+My biggest beef is that Matloff is
+<em>so</em> focused on the nuts and bolts that he says very little about design
+principles &mdash; that is, about the <em>art</em> of programming. He
+certainly <em>understands</em> those principles, he even hints at them in the
+chapter on debugging, but a student would be really lucky to induce them from
+the book.</dd>
+<dd>Still, while this is not a <em>perfect</em> fit
+for <A href="cat_statcomp.html">my highly specific needs</a>, I wish it had
+been available in time to assign this fall.  I will certainly assign it the
+next time I teach that class &mdash; unless <strike>a rival publisher offers a
+truly striking bribe</strike> something better comes out in the meanwhile.</dd>
+<dd>(Another attraction of Matloff's book, as a textbook, is that it is so
+cheap.  There is even
+a <a href="http://heather.cs.ucdavis.edu/~matloff/132/NSPpart.pdf">free PDF
+draft from September 2009</a>; I haven't checked how much this differs from the
+published book.)  <a href="http://bactra.org/weblog/algae-2011-12.html#matloff">&sect;</a>
+
+<dt><a href="http://madeleinerobins.com/">Madeleine
+E. Robins</a>, <cite><a href="https://bookshop.org/a/124828/9780984436255" name="sleeping-partner">The
+Sleeping Partner</a></cite></dt>
+<dd>Mind candy: very slightly alternate-history Regency England private-eye
+detection.  It's a sequel
+to <cite><a href="algae-2009-09.html#point-of-honour">Point of
+Honour</a></cite> and <cite><a href="algae-2009-10.html#petty-treason">Petty
+Treason</a></cite>.  Please go out and buy all three, so that Robins will keep
+writing them. --- Update, 2026: at long last, <a href="algae-2026-05.html#robins">a sequel</a>.  <a href="http://bactra.org/weblog/algae-2011-12.html#sleeping-partner">&sect;</a>
+
+<dt>Kage Baker, <cite><a href="https://bookshop.org/a/124828/9780765322968" name="baker">The Bird of the River</a></cite></dt>
+<dd>Baker's first two fantasy novels set in this
+world, <cite><a href="algae-2005-05.html#anvil">The Anvil of the
+World</a></cite> and <cite><a href="algae-2008-09.html#baker">The House of the
+Stag</a></cite>, were funny, exciting, well-told.  They also had an astonishing
+quality of <em>contrivance</em>, of every little detail locking together in a
+single intricate mechanism.  Unless I have missed a lot (which is possible),
+this is <em>merely</em> a well-told fantasy novel which is also about various
+forms of growing up, and not Baker giving a bravura performance in the role of
+Providence.  There may be a message in this.  (Sadly, she died in 2010, far too
+soon, and there will not be any more of these.)  <a href="http://bactra.org/weblog/algae-2011-12.html#baker">&sect;</a>
+
+<dt>Matthew Restall and Amara Solari, <cite><a href="https://bookshop.org/a/124828/9781442206090" name="2012">2012 and the End of the World: The Western Roots of the Maya Apocalypse</a></cite></dt>
+<dd>A brief yet thorough and comprehensive debunking of the idea that ancient
+Maya thought the world would end of 21 December 2012.  Really, however, this is
+used as an excuse for introducing Maya civilization, the Western apocalyptic
+tradition, and how the latter was blended into the former after the Conquest.
+(They do not, sadly from my point of view, go very deeply into the history of
+modern 2012-ology.)  Fast-paced, very clear, and far more polite to the
+peddlers of this brand of nonsense than they deserve.  <a href="http://bactra.org/weblog/algae-2011-12.html#2012">&sect;</a>
+
+<dt>Patrick O'Brian, <cite><a href="https://bookshop.org/a/124828/0006499236" name="obrian">Treason's Harbour</a></cite>, <cite><a href="https://bookshop.org/a/124828/9780393324761">The Far Side of the World</a></cite>, <cite><a href="https://bookshop.org/a/124828/9780786172801">The Reverse of the Medal</a></cite></dt>
+<dd>I read these too fast.  <a href="http://bactra.org/weblog/algae-2011-12.html#obrian">&sect;</a>
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_detection.html">Pleasures of Detection, Portraits of Crime</a>;
+<a href="cat_the_commonwealth_of_letters.html">The Commonwealth of Letters</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>; 
+<a href="cat_scientifiction.html">Scientifiction and Fantastica</a>
+<a href="cat_psychoceramica.html">Psychoceramica</a>;
+<a href="cat_writing_for_antiquity.html">Writing for Antiquity</a>;
+<a href="cat_social_science.html">Commit a Social Science</a>;
+<a href="cat_the_runningdogs_of_reaction.html">The Running-Dogs of Reaction</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 31, 2011 23:59 | <a href="http://bactra.org/weblog/algae-2011-12.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

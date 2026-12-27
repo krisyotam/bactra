@@ -1,0 +1,213 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Quantum Causal Inference</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 02, 2007</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/547.html">&laquo; Fluctuations and Invariants II</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/549.html">Help a Blogger Out &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Quantum Causal Inference</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: A strained conceit which
+involves two different mathematical sciences, and has at least one big problem
+even if you grant the outlandish major premise.</blockquote>
+
+<P>A basic part of modern ideas about causality and causal inference is what's
+sometimes called the "Neyman-Rubin counterfactual conception of causality" ---
+which is a mouthful, even if it does commemorate one of
+my <a
+href=https://bookshop.org/a/124828/9780387983578">heroes</a>.
+The basic idea is simple: the causal effect of some difference in treatments on
+an outcome variable is the average difference between the value of the outcome
+between cases where one treatment was applied and those where the other one was
+applied <em>to the same member</em> of the population.  The causal effect of a
+<a href="http://en.wikipedia.org/wiki/Advance_fee_fraud">419</a> e-mail on
+someone's net worth, for example, is the difference between their net worth if
+they answer the letter and if they do not.  This is pretty obviously the kind
+of thing one wants to know about possible manipulations &mdash; though if you
+really want to get into the subtleties you should really
+read <a
+href="http://www.hss.cmu.edu/philosophy/glymour/glymour1986.pdf">Glymour</a> <a
+href="#glymour-note">*</a> and
+<a
+href=https://bookshop.org/a/124828/9780521773621">Pearl</a>
+&mdash; but there is a problem: how can you both apply and not apply the
+treatment?  How can you both answer and not answer the letter?  (I am somewhat
+disappointed that there isn't an industry-funded P. T. Barnum Institute in
+Lagos, putting out press releases claiming that people who answered 419 letters
+would have lost <em>even more money</em> had they not done so.)
+
+
+<P>Trying to square this circle has lead to a lot of very ingenious statistical
+work, like <a href="http://arxiv.org/abs/math.ST/0609201">propensity score</a>
+methods and the consistent discovery algorithms
+of <a
+href=https://bookshop.org/a/124828/9780262194402">Spirtes,
+Glymour and Scheines</a>.  But now, via
+<a href="http://yolanda3.dynalias.org/tsm/tsm.html">Wolfgang</a>, I learn of
+something which makes me think that there is after all a <em>physical</em>
+solution:
+
+<dl>
+<dt>Joseph Polchinski, "Weinberg's nonlinear quantum mechanics and the Einstein-Podolsky-Rosen paradox", <a href="http://dx.doi.org/10.1103/PhysRevLett.66.397"><cite>Physical
+Review Letters</cite>
+<strong>66</strong> (1991): 397--400</a>
+<dd><em>Abstract</em>: I show that Weinberg's nonlinear quantum mechanics leads either to communication via Einstein-Podolsky-Rosen correlations, or to communications between branches of the wave function.</dd>
+</dl>
+
+<P>Ruling out <a href="http://plato.stanford.edu/entries/qt-epr/">EPR</a>
+correlations as unacceptable, let's concentrate on the bit about getting
+branches of the wave function to communicate with each other.  Basically,
+Polchinski shows how to construct an apparatus where you make two measurements
+on the same particle in sequence, and the result of the second measurement
+depends on what you <em>would have done</em> had the first measurement been
+different.  He turns this into a situation where "in effect, the apparatus
+reads the observer's mind", but what's more interesting to me is that this is
+just the kind of thing one would want to do for causal inference.
+
+<P>Here's how it goes.  <em>Step 1:</em> Take a charged spin-1/2 particle like
+an electron.  If we measure its spin along our favorite axis, say with a
+Stern-Gerlach device, we can get only one of two results, either +1/2 or -1/2,
+depending on the path the particle takes through the device.  Do so, record the
+measurement, and rejoin the two paths.  <em>Step 2:</em> If the spin was +1/2,
+do nothing.  If the spin was -1/2, either (a) do nothing, or (b) rotate the
+spin with a magnetic field.  <em>Step 3</em>: subject the particle to a field
+coupled to a suitably-constructed nonlinear observable; this is where the
+nonlinearity comes in.  (I realize that sentence means nothing if you don't
+know some ordinary quantum mechanics; the point is, it's doing something that's
+not possible in ordinary QM.)  <em>Step 4</em>: If you measured +1/2 in step 1,
+measure the spin again.  Otherwise, do nothing.  <em>Upshot</em>: If you take a
+measurement in step 4, you get +1/2 if you took action (a) in step 2, and -1/2
+if you took action (b).  (That's not obvious but does follow from Polchinski's
+calculations.)  But to take either action, you'd have had to have measured a
+spin of -1/2 in step 1, which means you don't take a measurement at all in step
+4.  Thus, "the action and observation are in two different branches of the wave
+function".
+
+<P>Polchinski's set-up is a little too simple to estimate the causal effect of
+responding to a 419 scam, but that's just an implementation detail.  Quantum
+mechanics seems very strongly to be a linear theory, but if that's wrong and
+it's really nonlinear (if only very slightly), then, pretty generically, doing
+causal inference should just be a matter of constructing the right sequence of
+measurements to act as an
+"<a href="http://space.mit.edu/home/tegmark/everett/">Everett</a> phone"
+between branches of the wave-function.
+Good-bye, <a
+href=https://bookshop.org/a/124828/9780521674362">covariate
+matching</a>; hello, interferometry!
+
+<P><a name="glymour-note">*</a>: I can't resist quoting a paragraph.
+<blockquote>
+I am tempted to think [that the demand] that a cause always be relative to a
+specific alternative is an improvement on the bare counterfactual account of
+causal relations.  The reason is this: My Uncle Schlomo smoked two packs of
+cigarettes a day, and I am firmly convinced that smoking two packs of
+cigarettes a day caused him to get lung cancer.  But it may not be true that in
+the closest possible world in which Uncle Schlomo did not smoke two packs a
+day, he did not contract cancer.  Reflecting on Schlomo's addictive
+personality, and his general weakness of will, it may well be that the closest
+possible world in which Schlomo did not smoke two packs of cigarettes a day is
+a world in which he smoked three packs a day.  I can reconcile this reflection
+with the counterfactual analysis of causality by supposing ...  that "smoking
+two packs of cigarettes a day caused him to get lung cancer" is elliptical
+speech, and what is meant, but not said, is that smoking two packs of
+cigarettes a day, rather than not smoking at all, caused Schlomo to contract
+lung cancer.
+</blockquote>
+
+
+<P><span class="blognotes">
+<a href="cat_physics.html">Physics</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_modest_proposals.html">Modest Proposals</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 02, 2007 15:20 | <a href="http://bactra.org/weblog/548.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

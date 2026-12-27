@@ -4,7 +4,7 @@
 
 <head>
 
-<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
 
 <link
 	rel="alternate"
@@ -17,17 +17,31 @@
 
 <title>Will There Be a Text in My Class?</title>
 
-<!-- Access to MathJax through their server !-->
-  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true}
-});
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
 </script>
-<!-- Actually turn MathJax on !-->
-<script type="text/javascript"
-   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
 
 </head>
 
@@ -55,7 +69,7 @@ MathJax.Hub.Config({
 <P>
 
 
-<blockquote><em><a href="http://www.viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: An appeal to the reader's
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: An appeal to the reader's
 knowledge of textbooks on stochastic processes; also a plea not to be thrown
 into the briar-patch.</blockquote>
 
@@ -74,7 +88,7 @@ up through the laws of large numbers for independent variables, a little
 martingale theory, and the central limit theorem.  Most if not all of them will
 have already had a course on stochastic processes at the level of
 <a
-href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0198572220">Grimmett
+href="https://bookshop.org/a/124828/0198572220">Grimmett
 and Stirzaker</a>.  My plan is to take advantage of the "etc." in the
 description, and teach a course on <strike>my favorite topics</strike> some
 interesting and highly useful material which is perhaps otherwise
@@ -107,7 +121,7 @@ be stretched to cover a semester, the whole class is too much!)
 most of it; I'd be willing to change the material to match a good text.  The
 students currently in 752 are
 using <a
-href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0120652021">Ash
+href="https://bookshop.org/a/124828/0120652021">Ash
 and Doleans-Dade</a>, which is good, and the last two chapters (which they
 won't get to) introduce a little ergodic theory and a little stochastic
 calculus, respectively, but not in enough depth.  No one book I know seems to
@@ -140,7 +154,7 @@ and Information Theory</a></cite>.
 
 <P><strong>Update</strong>, Halloween: We will be using Olav Kallenberg's
 <cite><a
-href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0387953132">Foundations
+href="https://bookshop.org/a/124828/0387953132">Foundations
 of Modern Probability</a></cite> as a reference, with the primary text being my
 lecture notes.
 

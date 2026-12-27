@@ -1,0 +1,330 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Ockham Workshop, Day 2</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 23, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/921.html">&laquo; Ockham Workshop, Day 1</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/923.html">Ockham Workshop, Day 3 &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Ockham Workshop, Day 2</h3>
+
+<P>
+
+
+
+<P><em>Incorporated by
+reference:</em> <a href="http://www.andrew.cmu.edu/org/cfe/ockam-foundations.html">Workshop
+on Foundations for Ockham's Razor</a>; <a href="921.html">Ockham Workshop, Day
+1</a>; <a href="http://www.coldbacon.com/writing/borges-tlon.html">"Tl&ouml;n,
+Uqbar, Orbis Tertius"</a>
+
+<blockquote><em>How could one do other than submit to Tl&ouml;n, to the minute and vast evidence of an orderly plan?</em></blockquote>
+
+<P>The theme of the morning was that Ockham's razor is <em>not</em> a useful
+principle because the truth is inherently simple, or because the truth is apt
+to be simple, or because simplicity is more plausible, or even because simple
+models predict better.  Rather, the Razor helps us get to the
+truth <em>faster</em> than if we multiplied complexities without necessity,
+even when the truth is actually rather complex.
+
+<blockquote><em>There are no nouns in Tl&ouml;n's conjectural </em>Ursprache<em>,
+from which the "present" languages and the dialects are derived: there are
+impersonal verbs, modified by monosyllabic suffixes (or prefixes) with an
+adverbial value. For example: there is no word corresponding to the word
+"moon,", but there is a verb which in English would be "to moon" or "to
+moonate." "The moon rose above the river" is </em>hlor u fang axaxaxas mlo<em>,
+or literally: "upward behind the onstreaming it mooned."</em>
+</blockquote>
+
+
+<P><a href="http://www.cs.sfu.ca/~oschulte/">Oliver Schulte</a> talked about
+devising learning algorithms which minimize the number of "mind changes", times
+when the algorithm, working incrementally through data, changes the hypothesis
+it outputs.  (The algorithm is allowed to say "situation cloudy, try again
+later", but forced to converge eventually.)  To do this, say that hypothesis A
+is simpler than hypothesis B when there are observations which will falsify A
+but not B, and none which falsify B but not A.  For instance, "all swans are
+edible" is simpler than "some swans are poisonous to all mammals".  (Exercise:
+is "some swans are poisonous to all mammals" more or less simple than "some
+swans are poisonous to all hedgehogs"?)  Now an Ockham learner is one which
+outputs the simplest hypothesis compatible with the data so far, or "situation
+cloudy" if there are multiple viable simplest hypotheses.  It's now a theorem
+that an Ockham learner has fewer worst-case mind-changes than any other
+consistent strategy.  Schulte illustrated this with an example of trying to
+learn conserved quantities from positive examples of observed reactions among
+elementary particles,
+along <a href="http://www.cs.sfu.ca/~oschulte/files/talks/ds10.pdf">these
+lines</a>.
+
+<P>A lively discussion followed as to whether the hypothesis that "all emeralds
+are green" is simpler, in this sense, than "all emeralds
+are <a href="http://en.wikipedia.org/wiki/Grue_and_bleen">grue</a>" (consensus:
+yes, if the data are described in the green/blue language; but no, in the
+grue/bleen language), and whether minimum description length approaches would
+fair any better (consensus: yes, but no).
+
+<blockquote><em>The preceding applies to the languages of the southern hemisphere. In those of the northern hemisphere ... the prime unit is not the verb, but the monosyllabic adjective. The noun is formed by an accumulation of adjectives. They do not say "moon," but rather "round airy-light on dark" or "pale-orange-of-the-sky" or any other such combination. In the example selected the mass of adjectives refers to a real object, but this is purely fortuitous.</em></blockquote>
+
+<P><a href="http://www.hss.cmu.edu/philosophy/kelly/research.htm">Kevin
+Kelly</a> is (so far as I know) the originator of this
+<a href="http://philsci-archive.pitt.edu/2984/">efficient-convergence approach
+to the Razor</a>, including the notion of simplicity which Schulte employed.
+He talked about new work on refining and extending this simplicity measure, or
+rather setting out a system of axioms for the "simpler than" relation.  This
+then leads to proofs that Ockham strategies are worst-case optimal in a wide
+range of situations, under an array of new loss functions (beyond
+mind-changes).  I will be honest and say that I did not follow his new
+axiomatic description of simplicity well enough to be able to reproduce it on a
+blog.  It's claimed that in the new axiom system, the ordering
+of <a href="http://bactra.org/notebooks/graphical-models.html">graphical
+models</a> by simplicity exactly matches the ordering
+among <a href="http://dx.doi.org/10.1214/aos/1031833662">Markov equivalence
+classes</a> by inclusion of conditional independence relations, which is very
+interesting, but it remains unclear to me how to make the whole scheme work in
+a really statistical set-up (as opposed to, say, interval-valued data).
+
+<blockquote><em>...ideal objects, which are convoked and dissolved in a moment,
+according to poetic needs. At times they are determined by mere
+simultaneity. There are objects composed of two terms, one of visual and
+another of auditory character: the color of the rising sun and the faraway cry
+of a bird. There are objects of many terms: the sun and the water on a
+swimmer's chest, the vague tremulous rose color we see with our eyes closed,
+the sensation of being carried along by a river and also by sleep. These
+second-degree objects can be combined with others; through the use of certain
+abbreviations, the process is practically infinite.</em></blockquote>
+
+<P><a href="http://bactra.org/research/shalizi-2012-06-23.pdf">The first talk
+after lunch</a> was a confused mass of equivocations as to the status of latent
+states (inferred?  constructed?), only tenuously invoked Occam's Razor, and not
+especially well connected either to philosophy or to data analysis, but rather
+one of the <a href="../notebooks/complexity-measures.html">most conspicuously useless areas of science</a>.
+
+<blockquote><em>the universe is comparable to those cryptographs in which not
+all the symbols are valid and that only what happens every three hundred nights
+is true</em></blockquote>
+
+<P><a href="http://stain.univie.ac.at/index.php?id=62240">Hannes Leeb</a>
+talked about aspects of statistical inference for regression models
+where <em>which</em> model we use is picked by model selection, instead of
+being given to us; he stuck to linear regression with Gaussian noise for
+simplicity.  <a href="http://stain.univie.ac.at/fileadmin/user_upload/proj_stat_analyse_inference/Poetscher_Leeb_2009.pdf">The
+first part of the talk</a> considered the situation where the number of
+predictor variables is constant but the sample size \( n \) goes to infinity.
+Here the interesting situation is when the coefficients \( \beta \) are small,
+confined within a ball of radius \( O(1/\sqrt{n}) \) around the origin, since
+this is precisely when model selection might be most useful.  (If the
+coefficients are much bigger than that, very crude statistics tells you what
+they are.)  What he proved is that there are always some values of \( \beta \)
+inside this ball which will frustrate any attempt to even approximate the
+sampling distribution of post-selection estimates, for basically any
+model-selection procedure.  Thus even trying to get confidence sets for \(
+\widehat{\beta} \) is hopeless.
+
+<P>On the other hand, he was able
+to <a href="http://arxiv.org/abs/0908.3615">give strong guarantees on
+the <em>predictive performance</em></a> (not parameter estimates) of reasonable
+model-selection estimators in the case where the number of relevant predictors
+is actually infinite, but \( n \rightarrow \infty \).  The trick, as I understand
+it (there was again quite a bit of discussion) is that the bad behavior in the
+fixed-dimension case doesn't happen for every value of \( \beta \), but rather
+a set which depends on the design matrix, and becomes in some sense thinner and
+thinner as the dimension grows.  In the infinite-dimensional case, if we just
+want to make predictions and don't really care about parameter estimates, it
+turns out to be possible to say an awful lot about the distribution of
+prediction errors.
+
+<P>The high-dimensional results rested on assuming that all predictor
+variables, and the response, are drawn from a single multivariate Gaussian
+distribution.  Gaussianity was needed for two things: tight tail bounds, and
+getting to believe that conditional expectations are linear and conditional
+variances are constant.
+Trickier <a href="http://bactra.org/notebooks/empirical-process-theory.html">empirical
+process theory</a> can substitute for Gaussian distributions as far as tail
+bounds go, but what about linearity and homoskedasticity?
+
+<P>Think of a \( d \)-dimensional random vector \( Z \) with mean zero,
+identity covariance , bounded densities, independent entries, take \( d
+\rightarrow \infty \) .  Take projections \( \alpha \cdot Z \) and \( b \cdot Z
+\).  Look at the conditional mean and variance of \( Y \equiv \alpha \cdot Z \)
+given \( X \equiv \beta \cdot Z \).  Hold \( \alpha \) fixed and ask whether \(
+\beta \) is such that (i) \( \mathbb{E}[Y|X] \) is linear in \( X \), and (ii)
+\( \mathbb{V}[Y|X] \) is constant in \( X \), so that we can write \( Y = bX +
+U \), with \( U \) uncorrelated and homoskedastic noise, even though the true
+data-generating process is \( Y = \alpha \cdot Z \).  It turns out that for
+each \( \alpha \), if we pick \( \beta \) uniformly over the unit sphere, the
+probability that (i) and (ii) hold, at least to within \( \pm \epsilon \),
+tends to 1 as \( d \rightarrow \infty \), no matter how small we make \(
+\epsilon \).  This extends to multiple projections on the "right-hand side",
+i.e., \( X_1 = \beta_1 \cdot Z, X_2 = \beta_2 \cdot Z, \ldots \).  This
+suggests that the assumptions needed for the high-dimensional model-selection
+results to work well are actually fairly generic, and not really tied to
+Gaussianity.
+
+<blockquote>
+<em>I shall venture to request a few minutes to expound its concept of the
+universe...</em>
+</blockquote>
+
+<P><a href="http://philosophy.wisc.edu/forster/">Malcolm Forster</a> tried to
+explicate some historical uses of Occam's Razor (not called that then) from
+Copernican Revolution.  He began with the observation that essentially
+arbitrary curves can be approximated to arbitrary position by means of piling
+enough epicycles together
+(<a href="http://www.youtube.com/watch?v=QVuU2YCwHjw">see, e.g.</a>), which is
+just Fourier analysis (or perhaps, in light of
+priority, <A href="http://en.wikipedia.org/wiki/Tusi-couple">Tusi
+analysis</a>).  But Copernicus was just as much about piling epicycles on the
+basic circle as any Ptolemaic model, so why (if at all?) was Copernicus better?
+
+<P>One way was not just epicycle counting, but epicycle-coincide counting.
+Take your favorite Copernican, heliocentric model, with some finite number of
+epicycles.  For each planet, there is a Ptolemaic, geocentric sub-model which
+can match the predicted motion of that planet (to arbitrary accuracy).
+However, if the same Ptolemaic model is to match the behavior
+of <em>multiple</em> planets, the Ptolemaic model is going to demand more
+epicycles.  Worse, it is going to demand an otherwise-pointless coincidence
+among the epicycles of different planets.  If we take a Copernican model with
+the Earth, Mars and Jupiter all going in circles around the Sun, it can be
+matched by a Ptolemaic model in which the Sun circles the Earth, and Mars and
+Jupiter circle the Earth with one epicycle each.  But the period of the Sun's
+circle around the Earth must match those of the epicycles of Mars and Jupiter
+--- basically, every planet must get an epicycle which replicates the Earth's
+orbit.  (If I followed Forster right, this point was made by Kepler, not
+Copernicus.)  Forster imagined a "data-driven Ptolemaic astronomer, 'Ptolemy+'
+" &mdash; though surely that should be "Ptolemy++"? &mdash; who, on
+model-selection grounds (e.g., AIC), preferred using a geocentric model where
+those three circles <em>had to</em> have the same period.  Ptolemy++ would give
+the same predictions for the positions of the planets in the sky as Copernicus,
+but would have no <em>physical</em> explanation for the parameter coincidence,
+or any ability to <em>explain</em> why (as was known at the time of Copernicus)
+the outer planets seem to go into retrograde motion only when opposed to the
+Sun, or why the inner planets show phases (which wasn't known until the
+telescope).  Taking the Copernican model realistically, rather than the
+instrumentalist Ptolemy++, would have been (was?)  more <em>fruitful</em>.
+
+<P>I will not attempt to summarize what Forster said about the contrast between
+Copernican epicycles and Kepler's ellipses, or Newton's unification of Kepler
+and Galileo.  I was struck by the observation that when Newton talked about
+"causes" and "effects", he didn't mean <em>events</em> or
+even <Em>variables</em>, but something more like (what we would
+call) <em>mechanisms</em> (for causes) and <em>phenomena</em> (for effects).
+Also, there's evidently a passage in the <cite>Principia</cite> which is
+evidently a near-quotation of Occam's
+own <a href="http://en.wikiquote.org/wiki/William_of_Occam"><i>Frustra fit per
+plura quod potest fieri per pauciora</i></a>, "it is vain to do with more what
+could be done with less".
+
+<P>There followed another heated discussion, of whether machine learning
+algorithms could have discovered heliocentricity.
+
+<blockquote>
+<em>it has been established that all works are the creation of one author, who is
+atemporal and anonymous. The critics often invent authors: they select two
+dissimilar works &mdash; the <cite>Tao Te Ching</cite> and the <cite>1001
+Nights</cite>, say &mdash; attribute them to the same writer and then determine
+most scrupulously the psychology of this interesting </em>homme de
+lettres<em>...</em>
+</blockquote>
+
+
+<P>The theory of giving driving directions; whether an independent and
+identically-distributed sequence is simpler than a homogeneous Markov chain, or
+vice versa; whether a physical theory that makes many very detailed assertions
+is simple or complex; parsimony as an argument for panpsychism; the lasso's
+grue problem; Galileo's surprisingly-persuasive thought experiment for
+spherical
+inertia; <a href="http://www.phil.vt.edu/dmayo/conference_2010/Spanos-2007-PS%20curve%20fitting%20inductive%20infer%20and%20ES%20approach.pdf">why
+Kepler had noisier (but not smaller) residuals than Ptolemy</a>; whether
+Ptolemy++ should have used AIC or the lasso.
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_philosophy.html">Philosophy</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 23, 2012 23:59 | <a href="http://bactra.org/weblog/922.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

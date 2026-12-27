@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Miniature Pearl</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">September 25, 2009</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/620.html">&laquo; Next Week at the Statistics Seminar</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/algae-2009-09.html">Books to Read While the Algae Grow in Your Fur &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Miniature Pearl</h3>
+
+<P>
+
+
+<P>It would be wrong to say that <a href="http://bayes.cs.ucla.edu/jp_home.html">Judea Pearl</a> knows more
+about <a href="../notebooks/causality.html">causal inference</a> than anyone
+else &mdash; I can think of some
+rivals <a href="http://www.phil.cmu.edu/projects/tetrad/">very close</a> to
+where I'm writing this &mdash; but he certainly knows <em>a lot</em>, and has
+worked tirelessly to formulate and spread the modern way of thinking about the
+subject, centered around
+<a href="../notebooks/graphical-models.html">graphical models</a> and their associated structural equations.  I remember
+spending many happy hours with his book <cite>Causality</cite> when it came out
+in 2000, and look forward to spending more with the new edition, which is
+making its way to me through the mail now.  In the meanwhile, however, there
+is what he describes as "A new survey paper, gently summarizing everything I know about causation (in only 43 pages)":
+<dl>
+<dt>"Causal Inference in Statistics: An Overview", forthcoming
+in <cite>Statistics Surveys</cite> <strong>3</strong> (2009): 96--146
+[<a href="http://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf">Free PDF</a>]</dt>
+<dd><em>Abstract</em>: This review presents empirical researchers with recent
+advances in causal inference, and stresses the paradigmatic shifts that must be
+undertaken in moving from traditional statistical analysis to causal analysis
+of multivariate data. Special emphasis is placed on the assumptions that
+underly all causal inferences, the languages used in formulating those
+assumptions, the conditional nature of all causal and counterfactual claims,
+and the methods that have been developed for the assessment of such
+claims. These advances are illustrated using a general theory of causation
+based on the Structural Causal Model (SCM) described in Pearl (2000a), which
+subsumes and unifies other approaches to causation, and provides a coherent
+mathematical foundation for the analysis of causes and counterfactuals. In
+particular, the paper surveys the development of mathematical tools for
+inferring (from a combination of data and assumptions) answers to three types
+of causal queries: (1) queries about the effects of potential interventions,
+(also called "causal effects" or "policy evaluation") (2) queries about
+probabilities of counterfactuals, (including assessment of "regret,"
+"attribution" or "causes of effects") and (3) queries about direct and indirect
+effects (also known as "mediation"). Finally, the paper defines the formal and
+conceptual relationships between the structural and potential-outcome
+frameworks and presents tools for a symbiotic analysis that uses the strong
+features of both.</dd>
+</dl>
+
+<P>The paper assumes a reader who's reasonably well-grounded in statistics,
+though not necessarily in the causal-inference literature.  (Of such readers, I
+imagine applied economists might have more unlearning to do than most, because
+they will keep asking "but when do I start estimating beta?")  It's not ideally
+calibrated for an reader coming from, say, machine learning.
+
+<P>One theme running through the paper is the futility of trying to define
+causality in purely probabilistic terms, and the fact that cases where it looks
+like one can do so are really cases where causal assumptions have been smuggled
+in.  Another is that once you realize counterfactual or mechanistic assumptions
+are needed, the graphical-models/structural equation framework makes it
+immensely easier to reason about them than does the rival "potential outcomes"
+framework.  In fact, the objects which the potential outcomes framework takes
+as its primitives can be <em>constructed</em> within the structural framework,
+so the correct part of the former is a subset of the latter.  And by reasoning
+on graphical models it is easy to see that confounding can be introducing by
+"controlling for" the wrong variables, something explicitly denied by leading
+members of the potential-outcomes school.  (Pearl quotes them making this
+mistake, and manages to pull off a more-in-sorrow-than-in-glee tone while doing
+so.)  Mostly, however, the paper is about showing off what can be done within
+the new framework, which is really pretty impressive, and ought to be part of
+the standard tool-kit of data analysis.  If you are not already familiar with
+it, this is an excellent place to begin, and if you are you will enjoy the
+elegant and comprehensive presentation.
+
+<hr>
+
+<P>Looking back over what I write in this blog, I feel like, on the one hand,
+there's too little of it lately, and on the other hand, it's too tilted towards
+negative, critical stuff.  While not regretting at all being negative and
+critical about stupid ideas that need to be criticized (or, really,
+pulverized), I will try to expand and balance my output by posting at least
+once a week on some <em>good</em> science.  We'll see how this goes.
+
+<hr>
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at September 25, 2009 10:12 | <a href="http://bactra.org/weblog/621.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

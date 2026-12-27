@@ -4,7 +4,7 @@
 
 <head>
 
-<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
 
 <link
 	rel="alternate"
@@ -17,17 +17,31 @@
 
 <title>Causation, Prediction and Search +20</title>
 
-<!-- Access to MathJax through their server !-->
-  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true}
-});
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
 </script>
-<!-- Actually turn MathJax on !-->
-<script type="text/javascript"
-   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
 
 </head>
 
@@ -55,12 +69,12 @@ MathJax.Hub.Config({
 <P>
 
 
-<blockquote><em><a href="http://www.viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Log-rolling promotion a
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Log-rolling promotion a
 conference at the intersection of the margins of several academic fields.
 </blockquote>
 
 <P>I've <a href="algae-2009-12.html#SGS">written before</a> about how one
-of <cite><a href="http://www.powells.com/partner/35751/biblio/9780262194402">Causation, Prediction and Search</a></cite> was one of the books which
+of <cite><a href="https://bookshop.org/a/124828/9780262194402">Causation, Prediction and Search</a></cite> was one of the books which
 awakened my interest in machine learning and modern statistics.  The point of
 the book was to explore when and how one can actually <em>discover</em> causal
 relations from observations.  The CMU philosophy department being what it is,

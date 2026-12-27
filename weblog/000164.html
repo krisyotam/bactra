@@ -1,0 +1,267 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Secret Life of Plants</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">January 21, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/000165.html">&laquo; Persecution and the Art of Neoconservative Writing</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/000168.html">PhDMeatMarket.com, or, Favoritism and Intrigue Mechanized &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Secret Life of Plants</h3>
+
+<P>
+
+
+<P>An extremely interesting paper has now made its public appearance:</P>
+<dl>
+<dt>David Peak, Jevin D. West, Susanna M. Messinger, and Keith A. Mott,
+"Evidence for complex, collective dynamics and emergent, distributed
+computation in plants", <cite>Proceedings of the National Academy of
+Sciences</cite> <strong>101</strong> (2004): 918--922 [<a
+href="http://www.pnas.org/cgi/content/abstract/0307811100v1">link</a>]</dt>
+<dd><em>Abstract:</em> It has been suggested that some biological processes are
+equivalent to computation, but quantitative evidence for that view is
+weak. Plants must solve the problem of adjusting stomatal apertures to allow
+sufficient CO2 uptake for photosynthesis while preventing excessive water
+loss. Under some conditions, stomatal apertures become synchronized into
+patches that exhibit richly complicated dynamics, similar to behaviors found in
+cellular automata that perform computational tasks. Using sequences of
+chlorophyll fluorescence images from leaves of <em>Xanthium strumarium</em>
+L. (cocklebur), we quantified spatial and temporal correlations in stomatal
+dynamics. Our values are statistically indistinguishable from those of the same
+correlations found in the dynamics of automata that compute. These results are
+consistent with the proposition that a plant solves its optimal gas exchange
+problem through an emergent, distributed computation performed by its
+leaves.</dd>
+</dl>
+<P>The "cellular automata that compute" used as a baseline here are the ones
+grown as part of the <a href="http://www.santafe.edu/projects/evca/">Evolving
+Cellular Automata project</a>.  I happen to have worked on that project for a
+few years (making only the smallest of contributions), so I'm now going to talk
+your ear off about how cool my collaborators' work was, and how cool this new
+work is.  I've explained cellular automata <a
+href="http://bactra.org/notebooks/cellular-automata.html">elsewhere</a>, so I
+won't repeat myself here.</P>
+<P>The motivation for the EvCA work was that there are some computations which
+are very easy if you have a centralized processor or memory, but very hard for
+decentralized systems.  Suppose, for instance, I give you a string of random
+bits, and ask whether most of the bits are 0 or most of them are 1 ("density
+classification").  This is easy, if you can count and store your results in a
+central place; it's very hard if you can only do local operations, looking at,
+say, a bit and its immediate neighbors in the string.  EvCA used <a
+href="http://bactra.org/notebooks/evol-comp.html">genetic algorithms</a> to
+evolve local rules --- cellular automata --- for these problems, measuring
+their fitness by (in essence) how likely they were to solve random instances of
+the task.  The tasks themselves were completely trivial and uninteresting (a
+fact which eluded some people); what was interesting was seeing the tricks
+which evolution found to solve the problems in a decentralized fashion.  (I
+won't draw any B.S. morals about politics or society from all this, but I will
+say I've long been tempted to send a pile of reprints to the Discovery
+Institute and the Templeton Foundation.  Unfortunately that'd just make the
+honest ones' heads explode, and leave us to deal with the conscious
+charlatans --- a clear case of adverse selection.)</P>
+<P>One of the more robust positive results was that, for many, many different
+tasks, the cellular automata <a
+href="http://www.santafe.edu/projects/evca/Papers/EvEmComp.html">evolve a
+system of computation based on "domains" and "particles"</a>.  Domains are
+extended regions in space and time where the CA is repeating the same pattern
+over and over, possibly with a little unimportant noise incorporated into the
+pattern.  (More exactly, domains are patterns which are left unchanged by the
+CA rule.  For a yet more exact definition, see <a
+href="http://www.santafe.edu/projects/CompMech/papers/ABPoaCATitlePage.html">here</a>
+or <a href="http://arxiv.org/abs/nlin.CG/0008038">here</a>.)  Domains contain
+very little information, and do no computation.  Particles are propagating
+boundaries between domains, which repeat a given cycle of states over and over
+and move through space at some constant velocity.  They're like solitons (if
+you're a physicist) or <a
+href="http://www.ics.uci.edu/~eppstein/ca/">gliders</a> (if you're an <a
+href="http://www.math.ucdavis.edu/~dean/life.html">afficinado</a> of
+Conway's <a href="http://www.math.com/students/wonders/life/life.html">Game of
+Life</a>). When particles meet, they interact, producing new particles or
+annihilating (looking rather like a Feynman diagram).  Particles have a very
+high density of information, and <a
+href="http://arxiv.org/abs/nlin.CG/0008038">particle interactions are what end
+up doing the computation</a>.  This is <em>emergent</em> computation: you can
+describe what's going on in terms of the domains and particles, and doing so
+is <a href="http://www.santafe.edu/projects/evca/Papers/epcieca.html">vastly
+simpler and nearly as accurate</a> as evaluating the low-level CA dynamics, but
+the rules of the CA don't explicitly encode domains or particles at all;
+they're generated entirely by local interactions.</P>
+<P>The idea of using particles to do computation goes back at least to the Game
+of Life in the 1970s, and it's a pretty standard trick in studying CAs.  (Here
+is a <a href="http://www.santafe.edu/~moore/pubs/griff.html">non-EvCA paper</a>
+which does it, for instance.)  Probably the most mathematically elaborate use
+of particle computation is Matthew Cook's proof that one of the most basic
+cellular automata rules (called "rule 110") is as powerful as a universal
+Turing machine.  Universal Turing machines are equivalent to a kind of
+string-manipulation system called a Post tag system (named after the logician
+Emil Post, who <a
+href="http://www.americanscientist.org/template/AssetDetail/assetid/21436/page/4?&print=yes">invented
+them in the 1920s</a>).  Cook devised a variation on Post tag systems he called
+cyclic tag systems, and showed that they, too, are computationally universal.
+Finally, he showed how, if you engineer the proper arrangement of particles and
+domains <em>just so</em> in rule 110, the particles implement a cyclic tag
+system; and there you are.  (You can read a sketch of Cook's proof in Stephen
+Wolfram's book <cite>A New Kind of Science,</cite> and doing so is the
+only <em>good</em> reason to read that monstrosity.)  What was new in EvCA, and
+in my humble opinion neat, was (a) showing that particle computation is
+something which reliably gets evolved to solve this kind of problem, and (b)
+showing that you could define particles endogenously, as it were, in terms of
+domains.  It's worth noting, too, that the particles in the EvCA rules don't
+require this careful engineering; they form spontaneously, from completely
+random initial conditions.  You'd have to engineer things to <em>keep</em> them
+from forming.</P>
+<P>(An earlier <em>negative</em> finding of the evolving CA project was that
+the idea systems must "evolve to the edge of chaos" to perform powerful,
+adaptive computations is bollocks --- see <a
+href="http://www.santafe.edu/projects/evca/Papers/rev-edge.html">here</a> or <a
+href="http://www.santafe.edu/projects/evca/Papers/DynCompEdge.html">here</a>.
+But once a notion so conformable to the <a
+href="http://bactra.org/reviews/commodify-your-dissent/">zeitgeist</a> becomes
+endemic among the lumpenprofessoriat, it's hard for any amount of actual
+science to uproot it.)</P>
+<P>Now what does this have to with plants?  Well, as the abstract of Peak et
+al. explains, plants face an essentially computational problem as well, in
+deciding how to balance carbon dioxide uptake against water loss.  This is
+really something they need to do globally, but the sensors and the
+decision-making are all local; so it's a distributed problem.  What Peak et
+al. have shown is that the statistical properties of the plant stomata look
+very like those of CA evolved to solve global coordination problems, and that
+there seem to be persistent, localized, moving patches of activity ---
+particles --- involved in establishing the coordination.  (In a two-dimensional
+system, like a leaf, one might also get extended lines or boundaries as
+emergent structures, as well as point-like particles, but they don't report
+such things.)  This is very suggestive of some kind of distributed computation.
+One would like very much to be able to identify the computation more directly;
+I think <a href="http://arxiv.org/abs/math.PR/0305160">I know a way to do
+that</a>...</P>
+<P>For another take, see <a
+href="http://www.nature.com/nsu/040119/040119-5.html">this news piece</a>
+in <cite>Nature</cite> (may require subscription), in which the
+usually-reliable Philip Ball (or his copy editor?) manages (1) to confuse the
+emergent particles with the basic cells of a CA, and (2) to say that Wolfram
+was the first to show cellular automata can "mimic computers", something
+established by <a href="http://bactra.org/notebooks/von-neumann.html">John von
+Neumann</a> and <a href="http://ark.cdlib.org/ark:/13030/ft9g50091s/">Stanislaw
+Ulam</a> before Wolfram was born.  (Via <a
+href="http://www.cse.ogi.edu/~mm/">Melanie Mitchell</a>, in e-mail.)</P>
+
+<P><strong>Update while waiting for code to run, 3 February 2004</strong>.  I
+think this is my most popular post ever.  These are the links I know of which
+haven't been picked up by trackback (below): <a
+href="http://www.j-bradford-delong.net/movable_type/2004_archives/000102.html">Brad
+DeLong</a>; <a href="http://www.metafilter.com/mefi/30880">Metafilter</a>; <a
+href="http://www.g3rm.blogspot.com/archives/2004_01_01_g3rm_archive.html#107475521733498692">GR3M</a>; <a
+href="http://abstractfactory.blogspot.com/2004_01_18_abstractfactory_archive.html#107498708483607579">The
+Abstract Factory</a>; <a
+href="http://almostadiary.baldingwithgrace.de/archives/2004_01.php#001032">Tobi
+Schwarz</a>; <a
+href="http://itre.cis.upenn.edu/~myl/languagelog/archives/000416.html">Language
+Log</a>.  --- <a href="http://www.raygirvan.co.uk/apoth/thought.htm">Ray
+Girvan</a> writes to point out that Philip Ball seems to have an unaccountable
+fondness for Wolfram's tome, <a
+href="http://www.nature.com/nsu/020527/020527-16.html">here</a> attributing to
+it ideas originating long before with <a href="http://digitalphysics.org/">Ed
+Fredkin and collaborators</a>.  I'm surprised, because most of Ball's pieces
+for <cite>Nature</cite> are actually well-informed, and his book on pattern
+formation, <cite>The Self-Made Tapestry</cite>, is <a
+href="http://bactra.org/reviews/self-made-tapestry/">truly excellent</a>.  So
+I'm <a
+href="http://itre.cis.upenn.edu/~myl/languagelog/archives/000416.html">puzzled
+about what's gone wrong here</a>.</P>
+
+<P><em>Trackback</em>:
+<a href="http://www.crumbtrail.org/mt/archives/000199.html">Crumb Trail</a>;
+<a href="http://laniels.org/weblog/science_and_philosophy/shalizi_on_cellular_automata.html">Stephen Laniel's Unspecified Bunker</a>;
+<a href="http://signalplusnoise.com/archives/000358.html">Signal + Noise</a>;
+<a href="http://pedantry.fistfulofeuros.net/archives/000278.html">Pedantry</a>
+
+<P>
+<a href="http://bactra.org/weblog/cat_biology.html">Biology</a>;
+<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at January 21, 2004 22:10 | <a href="http://bactra.org/weblog/000164.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

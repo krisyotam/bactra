@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Statistical Arbitrage in the Sky</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 06, 2006</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/423.html">&laquo; Topping from Below</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/425.html">Friday Cat Blogging &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Statistical Arbitrage in the Sky</h3>
+
+<P>
+
+
+<P>Reading <a
+href="http://www.nytimes.com/2006/07/01/business/01money.html?ex=1309406400&en=61cf759b4d101b3e&ei=5090&partner=rssuserland&emc=rss">this
+piece</a> in the New York <cite>Times</cite> about <a
+href="http://www.farecast.com/">Farecast</a>, <a
+href="http://www.cs.washington.edu/homes/etzioni/">Oren Etzioni</a> &amp; co.'s
+attempt to forecast airline ticket price movements (<em>through the power of
+machine learning!</em>) leaves me with three reactions.
+
+<P>First, it's a relief to read something about data-mining and airlines which
+isn't Yet Another Unconstitutional Step Towards a <a
+href="http://balkin.blogspot.com/2006/03/new-constitutional-order-and-national.html">National</a>
+<a
+href="http://balkin.blogspot.com/2006/05/twin-dangers-of-national-surveillance.html">Surveillance</a> <a
+href="http://balkin.blogspot.com/2006/06/public-private-handshake-and-national.html">State</a>.
+In fact, this would be cool if it works.
+
+<P>Second, I'm professionally curious about how well Farecast's predictions,
+with over 100 independent variables, would compare to simple alternatives, like
+low-memory hidden Markov models, or throwing out all the variables except the
+time remaining until departure.  (Since I'm teaching data mining in the fall,
+I'm also <em>professorially</em> curious.)  I suspect that, even if there is
+some real improvement, it is small.  Come to that, the trivial predictor
+which <em>always</em> forecasts a price increase is going to set a pretty high
+baseline accuracy...
+
+<P>Third, I'll be surprised if does work, not on technical grounds, but because
+I don't see how it makes sense for airlines to cooperate.  The ideal airline
+pricing scheme is one which gouges you <em>just enough</em> that you're
+indifferent between taking the flight and not going at all (or taking some
+alternate mode of transport, etc.).  This is why flights at ungodly hours are
+cheaper than those on the same route at decent times: by showing up at five in
+the morning to have your luggage prodded, etc., you signal to the airline that
+they really can't get any more money out of you.  <a name="notemark1"
+href="#notetext1">[1]</a> Now suppose that you want to take a certain flight,
+and there's a maximum amount you'd pay for it.  As things currently work, you
+look up the price and see what the airline is currently charging.  If that
+price is less than its value to you, you buy the ticket, and the difference is
+your "consumer surplus".  Now Farecast comes along and says, in effect "sure,
+you could do that, but the price is going to drop --- hold on and you'll do
+even better."  So you buy when the price hits its trough, and are better
+thereby.  (Yes, some people act like this now, I'd guess not many, and not very
+successfully.)  From the airlines' point of view, however, every dollar by
+which your consumer surplus grows is a dollar they could have had.  ("And I
+would have gotten away with it, too, if it hadn't been for you
+meddling <a href="http://www.acm.org/sigs/sigkdd/">KDDs</a>!")  Consumers and
+airlines are engaged in a zero-sum competition over the potential surplus, and
+this doesn't help the airlines.
+
+<P>Which, again, makes me very puzzled about why they would cooperate with it.
+The smart move on their side, I think, would be to systematically undermine the
+reliability of Farecast.  This could be done very simply, without even
+attempting to reverse-engineer the predictor: monitor its forecasts of your own
+flights, and, all else being equal, do the opposite.  It's true that a reliable
+forecast of a price increase isn't so bad, for the airlines, as a forecast of a
+price decrease, but <em>systematically</em> jamming and confusing Farecast
+should be easier than <em>selectively</em> doing so.  But I defer to real
+economists about the importance of this wrinkle.
+
+<P>The larger moral ought to be a familiar one: in strategic interactions, you
+have to assume that the other side will adapt to <em>you</em>.  This doesn't
+mean that statistical methods have no place in studying strategic interaction
+(see, e.g., the second
+paper <a href="http://bactra.org/weblog/000102.html">here</a>), but it does
+mean we should be very dubious about the ability of simple data mining to give
+us an advantage over an opponent as smart and determined as a commercial
+airline.
+
+<P>(Thanks to K. for sending me the article, and discussing it.)
+
+<P><font size="-1"><a href="#notemark1" name="notetext1">1:</a> If you want to
+understand the logic of airline pricing, among much else, a great read is Carl
+Shapiro and <a href="http://www.sims.berkeley.edu/~hal/">Hal
+Varian</a>'s <cite><a
+href="https://bookshop.org/a/124828/087584863x">Information
+Rules: A Strategic Guide to the Network Economy</a></cite>.  [I have been
+sitting on a draft review for seven years now, and am not about to stop.]
+Despite the very late-1990s title, this is really about the general economic
+principles involved in any industry where high first-unit costs and low
+marginal costs give you positive economies of scale, or where there are strong
+positive network externalities.  Airlines are in the first category, because
+the cost of getting a jet from New York to LA with 100 passengers is almost the
+same as getting it there with 101 passengers, and is mostly the cost of getting
+it there empty.  Alas, appreciating the rational essence of the process does
+not help make the lived experience any more endurable.</font>
+
+<P><font size="-1">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_the_dismal_science.html">The Dismal Science</a>
+</font>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 06, 2006 22:00 | <a href="http://bactra.org/weblog/424.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

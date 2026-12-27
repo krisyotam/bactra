@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Installing <tt>pcalg</tt></title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">May 02, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/913.html">&laquo; Final Exam</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/915.html">Ten Years of Monster Raving Egomania and Utter Batshit Insanity &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Installing <tt>pcalg</tt></h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Boring details about
+getting finicky statistical software to work; or, please read the friendly
+manual.</blockquote>
+
+<P>Some of my students are finding it difficult to install
+the <a href="ftp://ftp.math.ethz.ch/sfs/Manuscripts/buhlmann/pcalg-software.pdf">R
+package <tt>pcalg</tt></a>; I share these instructions in case others are also
+in difficulty.
+
+<ol>
+<li> For representing graphs, <tt>pcalg</tt> relies on two packages
+called <tt><a href="http://bioconductor.org/packages/release/bioc/html/RBGL.html">RBGL</a></tt>
+and <tt><a href="http://bioconductor.org/packages/release/bioc/html/graph.html">graph</a></tt>.
+These are not available on <a href="http://cran.r-project.org/">CRAN</a>, but
+rather are on the <em>other</em> R software
+repository, <a href="http://bioconductor.org/">BioConductor</a>.  To install
+them, follow the instructions at those links; to summarize, run this:
+
+<blockquote>
+<tt>source("http://bioconductor.org/biocLite.R")
+<br>biocLite("RBGL")</tt>
+</blockquote>
+
+(Since <tt>RBGL</tt> depends on <tt>graph</tt>, this should automatically also
+install <tt>graph</tt>; if not, run <tt>biocLite("graph")</tt>,
+then <tt>biocLite("RBGL")</tt>.)
+
+<li>Now
+install <a href="http://cran.r-project.org/web/packages/pcalg/index.html"><tt>pcalg</tt>
+from CRAN</a>, along with the packages it depends on.  You will get a warning
+about not having the <tt>Rgraphviz</tt> package.  However, you will be able to
+load <tt>pcalg</tt> and run it.  You should be able to step through the example
+labeled "Using Gaussian Data" at the end of <tt>help(pc)</tt>, though it will <em>not</em> produce any plots.
+
+<P>You can still extract the graph by hand from the fitted models returned by
+functions like <tt>pc</tt> --- if one of those objects is <tt>fit</tt>,
+then <tt>fit@graph@edgeL</tt> is a list of lists, where each node has its
+own list, naming the other nodes it has arrows to (not from).  If you are doing
+this for the final in ADA, you don't actually <em>need</em> anything beyond
+this to do the assignment.
+
+<li><tt><a href="http://www.bioconductor.org/packages/release/bioc/html/Rgraphviz.html">Rgraphviz</a></tt>
+is what <tt>pcalg</tt> relies on for drawing pictures of causal graphs.  Its
+installation is somewhat tricky, so there is
+a <a href="http://www.bioconductor.org/packages/release/bioc/readmes/Rgraphviz/README">README
+file</a>, which you should read.
+<br>The key point is that <tt>Rgraphviz</tt> itself relies on a <em>non-R</em>
+suite of programs called <tt>graphviz</tt>.  You will want to install these.
+Go to <a href="http://www.graphviz.org/"><tt>graphviz.org</tt></a>, and
+download and install the software.  (If you use a Mac, the <a href="http://www.graphviz.org/Download_macos.php">standard download</a> also includes
+<tt>Graphviz.app</tt>, which is a nice visual interface to the actual
+graph-drawing functions, and what I use for drawing the DAGs in the lecture
+notes.)
+
+<li> You have to make sure that your operating system will let other software
+(like R) call on <tt>graphviz</tt>.  The way to do this is to add the directory
+(or folder) where you installed <tt>graphviz</tt> to the list of places your
+computer recognizes as containing executable programs --- the system's "command
+path".  The README for installing <tt>Rgraphviz</tt> explains what you have to
+add to the path.  (If you are a Windows user and do not know how to alter the
+command path, <a href="http://www.computerhope.com/issues/ch000549.htm">read
+this</a>.)
+
+<li> If you have R open, close it.  (If you do not, it will probably not know
+about the new software you've just gotten the system to recognize.)  Re-open R,
+and install <tt>Rgraphviz</tt>.  The basic installation command is just
+<blockquote>
+
+<tt>source("http://bioconductor.org/biocLite.R")
+<br>biocLite("Rgraphviz")</tt>
+</blockquote>
+
+The README for <tt>Rgraphviz</tt> gives some checks which you should be able to
+run if everything is working; try them.
+
+<li> You should now be able to generate pictures of DAGs with <tt>pc</tt> and
+the other functions in <tt>pcalg</tt>; try stepping through all the examples at
+the end of <tt>help(pc)</tt>.
+</ol>
+
+<P>When I installed <tt>pcalg</tt> on my laptop two weeks ago, it was painless,
+because (1) I already had <tt>graphviz</tt>, and (2) I knew about BioConductor.
+(In fact, the R graphical interface on the Mac will switch between installing
+packages from CRAN and from BioConductor.)  To check these instructions, I just
+now deleted all the packages from my computer and re-installed them, and
+everything worked; elapsed time, ten minutes, mostly downloading.
+
+<P><strong>Update</strong>, 30 April 2013: Some readers report problems with
+getting <tt>Rgraphviz</tt> to run (especially from the binary package) if the
+version of <tt>graphviz</tt> you have installed has a different version number
+than what <tt>Rgraphviz</tt> expects.  It may be necessary to install an older
+version of <tt>graphviz</tt> than the latest release.
+
+<P><span class="blognotes">
+<a href="cat_36-402.html">Advanced Data Analysis from an Elementary Point of View</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at May 02, 2012 21:30 | <a href="http://bactra.org/weblog/914.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Search and Increasing Returns, or, No One Makes You Push to Github</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 06, 2026</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Search and Increasing Returns, or, No One Makes You Push to Github</h3>
+
+<P>
+
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> An economistic argument that computer networks are nigh-doomed to effective centralization, by someone who is neither an economist nor a computer scientist.  Arcane, speculative, and not actionable even if correct.  You would be better off spending your time <a href="http://bactra.org/weblog/algae-2007-07.html#slee">reading a book</a>.
+<br>Drafted in 2018, and deliberately not much updated.  Posted now because I found myself re-using the joke of the subtitle in an e-mail.
+</blockquote>
+
+<P>Twitter is awful
+for <a href="https://bactra.org/weblog/dont-at-me.html">many reasons</a>, but
+not the least of them is the way it makes its users feel forced to keep using
+it.
+(<a href="https://endofsafety.substack.com/p/on-those-who-hate-twitter-but-cannot">One
+such complaint among many</a>.)  Early visions of how it could contribute to a
+beneficient or at least harmless ecosystem,
+such <a href="https://time.com/archive/6688624/how-twitter-will-change-the-way-we-live/">Steven
+Berlin Johnson's</a> (*), presumed that it would be much less <em>sticky</em>, a
+more old-fashioned website people could leave.    Now, more recently Johnson has written a
+<a href="https://www.nytimes.com/2018/01/16/magazine/beyond-the-bitcoin-bubble.html">spectacularly
+wrong-headed piece</a> hailing blockchain as a blow for re-decentralizing the
+Web.
+
+
+<P>Of course, the primary <em>working</em> example of a block chain is Bitcoin,
+which is <a href="https://arxiv.org/abs/1801.03998">heavily</a> <a
+href="https://arxiv.org/abs/2206.05081">centralized</a> in holdings, in
+processing power, and in exchanges.  And there are <a
+href="https://blog.dshr.org/2024/10/it-was-ten-years-ago-today.html#more">economies-of-scale
+reasons</a> to expect this would be true of anything using either proof of work
+or proof of stake. But suppose the problem with Bitcoin is just that it's not
+got a very compelling use:
+	
+<blockquote>imagine if keeping your car idling 24/7 produced solved Sudokus you could trade for heroin --- <a href="https://twitter.com/Theophite/status/1030225104234373121">@Theophite, 16 August 2018</a>
+</blockquote>
+
+
+and that <a href="https://hackernoon.com/ten-years-in-nobody-has-come-up-with-a-use-case-for-blockchain-ee98c180100">nobody has a use for blockchains</a>, not really.
+
+<P>Git repositories, on the other hand, are the part of the blockchain idea that's actually good for something: a way of tracking changes, with many authors, where it is very, very hard to go back and alter history without being caught.  And git repositories are things that are in-principle easy to copy and move around, and could be hosted on any machine running HTTP (or, heck, FTP).  So why
+does Github <em>exist</em>, let alone hold the position it does?
+
+<P>The answer, I think, comes in two parts.  The first is that <a
+href="https://en.wikipedia.org/wiki/Focal_point_(game_theory)">focal points</a>
+are subject to increasing returns via network effects.  The second is that
+search engines <a href="https://web.archive.org/web/20080311024108/http://whimsley.typepad.com/whimsley/2008/03/mr-googles-guid.html">create and/or amplify focal points</a>.  Put these two together, and you get a very strong tendency for
+any particular line of activity --- be it trading solved sudokus for heroin or
+open-source software development --- to concentrate in just one, or at most
+a few, online locations.
+
+<P>Incidentally: This doesn't <em>necessarily</em> lock in first-mover
+advantage, because other forces can overcome this (revulsion, technical
+superiority), but it <em>does</em> mean that it will be very hard to avoid
+having at most a few dominant locations at any one time.  It also means that
+the <a href="https://doi.org/10.1038/315400a0">transitions between dominant
+locations will be brief</a>.
+
+<P>If we <em>really</em> wanted to re-decentralize, we'd have to (1) get rid of
+focal points, or (2) get rid of search engines as we've known them, or (3)
+somehow make search conduct users to a distributed, decentralized focal "non-point" (focal
+blob? focal rhizome?).  I therefore <em>strongly</em> suspect we are not going
+to re-decentralize.  But then I didn't expect the Web would centralize as much
+as it has, despite having literally learned my <a
+href="http://bactra.org/notebooks/qwerty.html">Brian Arthur and Paul David</a>
+at my father's knee, so what do I know?
+
+<P><span class="blognotes">*: To be clear, I have been a fan of Johnson's books since <cite>Interface Culture</cite> and <cite>Emergence</cite>.  I am picking on two of his essays, but that's because I think he is too ready to find encouraging signs for a certain vision of how the Internet could transform the world
+for the better.  To be clear, I share the vision, but now <a href="https://bactra.org/weblog/algae-2023-04.html#shirky">hold out little
+hope for it</a>.</span>
+
+<P>(Tweakage, 2 June 2026: Small changes in the last paragraph, avoid re-using the word "point" so much.)
+
+
+<P><span class="blognotes">
+<a href="cat_the_dismal_science.html">The Dismal Science</a>;
+<a href="cat_networks.html">Networks</a>;
+<a href="cat_linkage.html">Linkage</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 06, 2026 22:50 | <a href="http://bactra.org/weblog/no-one-makes-you-push-to-github.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

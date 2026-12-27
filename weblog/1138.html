@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Denying the Service of a Differentially Private Database</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">February 25, 2016</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Denying the Service of a Differentially Private Database</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> A half-clever dig at one of the more
+serious and constructive attempts to do something about an important
+problem that
+<a href="http://idlewords.com/talks/haunted_by_data.htm">won't go away on its
+own</a>.  It doesn't even explain the idea it tries to undermine.
+</blockquote>
+
+
+<P><a href="http://civilstat.com">Jerzy</a>'s <a href="http://civilstat.com/2015/12/a-cursory-overview-of-differential-privacy/">"cursory
+overview of differential privacy"</a> post brings back to mind an idea which I
+doubt is original, but whose source I can't remember.  (It's not Baumbauer et
+al.'s "Fool's Gold: an Illustrated Critique of Differential Privacy"
+[<a href="http://ssrn.com/abstract=2326746">ssrn/2326746</a>], though they do
+make a related point about multiple queries.)
+
+<P>The point
+of <a href="http://www.cs.cmu.edu/~yuxiangw/docs/Differential%20Privacy.pdf">differential
+privacy</a> is to guarantee that adding or removing any one person from the
+data base can't change the likelihood function by more than a certain factor;
+that the log-likelihood remains within $\pm \epsilon$.  This is achieved by
+adding noise with a Laplace (double-exponential) distribution to the output of
+any query from the data base, with the magnitude of the noise being inversely
+related to the required bound $\epsilon$.  (Tighter privacy bounds require more
+noise.)
+
+<P>The tricky bit is that these $\epsilon$s are <em>additive</em> across
+queries.  If the $i^{\mathrm{th}}$ query can change the log-likelihood by up to
+$\pm \epsilon_i$, a series of queries can change the log-likelihood by up to
+$\sum_{i}{\epsilon_i}$.  If the data-base owner allows a constant $\epsilon$
+per query, we can then break the privacy by making lots of queries.
+Conversely, if the $\epsilon$ per query is not to be too tight, we can only
+allow a small number of constant-$\epsilon$ queries.  A final option is to
+gradually ramp down the $\epsilon_i$ so that their sum remains finite, e.g.,
+$\epsilon_i \propto i^{-2}$.  This would mean that early queries were subject
+to little distortion, but latter ones were more and more noisy.
+
+<P>One side effect of any of these schemes, which is what I want to bring out,
+is that they offer a way to make the database unusable, or nearly unusable, for
+everyone else.  I make the queries I want (if any), and then flood the server
+with random, pointless queries about the number of cars driven by left-handed
+dentists in Albuquerque (or whatever).  Either the server has a fixed
+$\epsilon$ per query, and so a fixed upper limit on the number of queries, or
+$\epsilon$ grows after each query.  In the first case, the server has to stop
+answering others' queries; in the second, eventually they get only noise.  Or
+--- more plausibly --- whoever runs the server has to abandon their
+differential privacy guarantee.
+
+<P>This same attack would also work, by the way, against the "re-usable
+holdout".  <a href="http://dx.doi.org/10.1126/science.aaa9375">That paper</a>
+(not surprisingly, given the authors) is basically about creating a testing
+set, and then answering predictive models' queries about it while guaranteeing
+differential privacy.  To keep the distortion from blowing up, only a limited
+number of queries can be asked of the testing-set server.  That is, the server
+is explicitly allowed to return <tt>NA</tt>, rather than a proper answer, and
+it will always do so after enough questions.  In the situation they imagine,
+though, of the server being a "leaderboard" in a competition among models, the
+simple way to win is to put in a model early (even a decent model, for form's
+sake), and then <em>keep</em> putting trivial variants of it in, as often as
+possible, as quickly as possible.  This is because each time I submit a model,
+I deprive all my possible opponents of one use of the testing set, and if I'm
+fast enough I can keep them from ever having their models tested at all.
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at February 25, 2016 11:09 | <a href="http://bactra.org/weblog/1138.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

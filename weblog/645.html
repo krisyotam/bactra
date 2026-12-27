@@ -1,0 +1,341 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Learning Your Way to Maximum Power</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 21, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/644.html">&laquo; How the Social Scientists Got Their *s</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/646.html">Recognition from Alma Mater &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Learning Your Way to Maximum Power</h3>
+
+<P>
+
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> 2300 words about a paper
+other people wrote on learning theory and hypothesis testing.  Mostly written
+last year as part of a never-used handout
+for <a href="http://www.stat.cmu.edu/~cshalizi/350/">350</a>, and rescued from
+the drafts folder <strike>as an exercise
+in <a href="http://www.structuredprocrastination.com/">structured
+procrastination</a></strike> so as to avoid a complete hiatus while I work on
+my own manuscripts.
+
+<P>P.S. <em><a href="http://www.afghancooking.net/afghan-cooking-unveiled/2010/03/afghan-new-year-dried-fruit-medley-haft-mewa.html">Nauroz mubarak</a></em>.</blockquote>
+
+<P>In a <a href="630.html">previous installment</a>, we recalled the
+Neyman-Pearson lemma of statistical hypothesis testing: If we are trying to
+discriminate between signal and noise, and know the distribution of our data
+(<i>x</i>) both for when a signal is present (<i>q</i>) and when there is just
+noise (<i>p</i>), then the optimal test says "signal" when the likelihood
+ratio <i>q</i>(<i>x</i>)/<i>p</i>(<i>x</i>) exceeds a certain threshold, and
+"noise" otherwise.  This is optimal in that, for any given probability of
+thinking noise is signal ("size"), it maximizes the <strong>power</strong>, the
+probability of detecting a signal when there is one.
+
+<P>The problem with just applying the Neyman-Pearson lemma directly to problems
+of interest is the bit about knowing the <em>exact</em> distributions of signal
+and noise.  We should, forgive the expression, be so lucky.  The traditional
+approach in theoretical statistics, going back to Neyman and Pearson
+themselves, has been to look for circumstances where we can get a single test
+of good power against a whole <em>range</em> of alternatives, no matter what
+they are.  The assumptions needed for this are often rather special, and
+teaching this material means leading students through some of the more arid
+sections of
+books <a href="https://bookshop.org/a/124828/9780387945460">like</a> <a href="https://bookshop.org/a/124828/9780387988641">these</a>;
+the survivors are generally close to insensible by the time they reach the
+oases of confidence regions.
+
+<P>At the other extreme, a large part of modern statistics, machine learning
+and data mining is about classification problems, where we take
+feature-vectors <i>x</i> and assign them to one of a finite number of classes.
+Generally, we want to do this in a way which matches a given set of examples,
+which are presumed to be classified <em>correctly</em>.  (This is obviously a
+massive assumption, but let it pass.)  When there are only two classes,
+however, this is <em>exactly</em> the situation Neyman and Pearson
+contemplated; a binary classification rule is just a hypothesis test by another
+name.  Indeed, this really the situation Neyman discussed in his later work
+(like his <cite>First Course in Probability and Statistics</cite> [1950]),
+where he advocated dropping the notion of "inductive inference" in favor of
+that of "inductive behavior", asking, in effect, what rule of conduct a
+learning agent should adopt so as to act well in the future.
+
+<P>The traditional approach in data-mining is to say that one should either (i)
+minimize the total probability of mis-classification, or (ii) assign some costs
+to false positives (noise taken for signal) and false negatives (signal taken
+for noise) and minimize the expected cost.  Certainly I've made this
+recommendations plenty of times in
+my <a href="http://www.stat.cmu.edu/~cshalizi/350/">teaching</a>.  But this
+is <em>not</em> what Neyman and Perason would suggest.  After all, the
+mis-classification rate, or any weighted combination of the error rates, will
+depend on what proportions of the data we look at actually <em>are</em> signal
+and noise.  Which decision rule minimizes the chance of error depends on the
+actual proportion of instance of "signal" to those of "noise".  If that ratio
+changes, a formerly optimal decision rule can become arbitrarily bad.  (To give
+a simple but extreme example, suppose that 99% of all cases used to be noise.
+Then a decision rule which <em>always</em> said "noise" would be right 99% of
+the time.  The minimum-error rule would be <em>very</em> close to "always say
+'noise'".  If the proportion of signal to noise should increase, the
+formerly-optimal decision rule could become arbitrarily bad.  &mdash; The same
+is true, <em>mutatis mutandis</em>, of a decision rule which minimizes some
+weighted cost of mis-classifications.)  But a Neyman-Pearson rule, which
+maximizes power subject to a constraint on the probability of false positives,
+is immune to changes in the <em>proportions</em> of the two classes, since it
+only cares about the distribution of the observables <em>given</em> the
+classes.  But (and this is where we came in) the Neyman-Pearson rule depends on
+knowing the <em>exact</em> distribution of observables for the two classes...
+
+<P>This brings us to tonight's reading.  
+<dl>
+<dt><a href="http://www.eecs.umich.edu/~cscott/">Clayton Scott</a> and <a href="http://www.ece.wisc.edu/~nowak/">Robert Nowak</a>, "A Neyman-Pearson Approach to Statistical Learning",
+<a href="http://dx.doi.org/10.1109/TIT.2005.856955"><cite>IEEE Transactions on Information Theory</cite> <strong>51</strong> (2005): 3806--3819</a> [<a href="http://www.eecs.umich.edu/~cscott/pubs/npIT.pdf">PDF reprint</a> via Prof. Scott, <a href="http://www.ece.wisc.edu/~nowak/np.pdf">PDF preprint</a> via Prof. Nowak]
+<dd><em>Abstract:</em> The Neyman-Pearson (NP) approach to hypothesis testing is
+useful in situations where different types of error have different consequences
+or a priori probabilities are unknown. For any &alpha;>0, the NP lemma specifies
+the most powerful test of size &alpha;, but assumes the distributions for each
+hypothesis are known or (in some cases) the likelihood ratio is monotonic in an
+unknown parameter. This paper investigates an extension of NP theory to
+situations in which one has no knowledge of the underlying distributions except
+for a collection of independent and identically distributed (i.i.d.) training
+examples from each hypothesis. Building on a "fundamental lemma" of Cannon et
+al., we demonstrate that several concepts from statistical learning theory have
+counterparts in the NP context. Specifically, we consider constrained versions
+of empirical risk minimization (NP-ERM) and structural risk minimization
+(NP-SRM), and prove performance guarantees for both. General conditions are
+given under which NP-SRM leads to strong universal consistency. We also apply
+NP-SRM to (dyadic) decision trees to derive rates of convergence. Finally, we
+present explicit algorithms to implement NP-SRM for histograms and dyadic
+decision trees.</dd>
+</dl>
+
+<P>Statistical learning methods take in data and give back predictors --- here,
+classifiers.  Showing that a learning method works generally means first
+showing that one can estimate the performance of any individual candidate
+predictor (with enough data), and then extending that to showing that the
+method will pick a good candidate.
+
+<P>The first step is an appeal to some sort of stochastic limit theorem, like
+the law of large numbers or the ergodic theorem: the data-generating process is
+sufficiently nice that if we fix any <em>one</em> prediction rule, its
+performance on a sufficiently large sample shows how it will perform in the
+future.  (More exactly: by taking the sample arbitrarily large, we can have
+arbitrarily high confidence that in-sample behavior is arbitrarily close to the
+expected future behavior.)  Here we can represent every classifier by the
+region <i>R</i> of <i>x</i> values where it says "signal".  <i>P</i>(<i>R</i>)
+is the true false positive rate, or size, of the classifier,
+and <i>Q</i>(<i>R</i>) is the power.  If we fix <i>R</i> in advance of looking
+at the data, then we can apply the law of large numbers separately to the
+"signal" and "noise" training samples, and conclude that, with
+high <i>P</i>-probability, the fraction of "noise" data points falling
+into <i>R</i> is close to <i>P</i>(<i>R</i>), and likewise with
+high <i>Q</i>-probability the fraction of "signal" points in
+<i>R</i> is about <i>Q</i>(<i>R</i>).  In fact, we can use results like
+<a href="http://en.wikipedia.org/wiki/Hoeffding%27s_inequality">Hoeffding's
+inequality</a> to say that, after <i>n</i> samples (from the appropriate
+source), the probability that either of these empirical relative frequencies
+differs from their true probabilities by as much as &plusmn;<i>h</i> is at
+most <i>2 e</i><sup>-<i>2 nh</i><sup>2</sup></sup>.  The important point is
+that the probability of an error of fixed size goes down exponentially in the
+number of samples.
+
+<P>(Except for the finite-sample bound, this is all classical probability
+theory of the sort familiar to Neyman and Pearson, or for that matter Laplace.
+Neyman might well have
+known <a href="http://en.wikipedia.org/wiki/Bernstein_inequalities_(probability_theory)">Bernstein's
+inequality</a>, which gives similar though weaker bounds here than Hoeffding's;
+and even Laplace wouldn't've been
+<a href="http://en.wikipedia.org/wiki/Theorem_of_de_Moivre-Laplace">surprised at the form of the result</a>.)
+
+<P>Now suppose that we have a finite collection of classifier rules, or
+equivalently of "say 'signal'"
+regions <i>R</i><sub>1</sub>, <i>R</i><sub>2</sub>, ... <i>R</i><sub><i>m</i></sub>.
+The training samples labeled "noise" give us an estimate of
+the <i>P</i>(<i>R</i><sub><i>i</i></sub>), the false positive rates, and we
+just saw above that the probability of any of these estimates being very far
+from the truth is exponentially small; call this error probability
+<i>c</i>.  The probability that <em>even one</em> of the estimates is badly off
+is at most <i>cm</i>.  So we take our sample data and throw out all the
+classifiers whose false positive rate exceeds &alpha; (plus a small, shrinking
+fudge factor), and with at least probability 1-<i>cm</i> all the rules we're
+left with really do obey the size constraint.  Having cut down the hypothesis
+space, we then estimate the true positive rates or
+powers <i>Q</i>(<i>R</i><sub><i>i</i></sub>) from the training samples labeled
+"signal".  Once again, the probability that any one of these estimates is far
+from the truth is low, say <i>d</i>, and by
+the <a href="http://en.wikipedia.org/wiki/Union_bound">union bound</a> again
+the probability that any of them are badly wrong is at most <i>dm</i>.  This
+means that the sample maximum has to be close to the true maximum, and picking
+the <i>R</i><sub><i>i</i></sub> with the highest true positive rate then is
+(probabilistically) guaranteed to give us a classifier with close to the
+maximum attainable power.  This is the basic strategy they call "NP empirical
+risk minimization".  Its success is surprising: I would have guessed that in
+adapting the NP approach we'd need to actually estimate the distributions, or
+at least the likelihood ratio as a function of <i>x</i>, but Scott and Nowak
+show that's not true, that all we need to learn is the region <i>R</i>.  So
+long as <i>M</i> is finite and fixed, the probability of making a mistake (of
+any given magnitude &plusmn;<i>h</i>) shrinks to zero exponentially
+(because <i>c</i> and <i>d</i> do), so by
+the <a href="http://en.wikipedia.org/wiki/Borel-Cantelli">Borel-Cantelli
+lemma</a> we will only ever make finitely many mistakes.  In fact, we could
+even let the number of classifiers or regions we consider grow with the number
+of samples, so long as it grows sub-exponentially, and still come to the same
+conclusion.
+
+<P>Notice that we've gone from a result which holds <em>universally</em> over
+the objects in some collection to one which holds <em>uniformly</em> over the
+collection.  Think of it as a game between me and the Adversary, in which the
+Adversary gets to name regions <em>R</em> and I try to bound their performance;
+convergence means I can always find a bound.  But it matters who goes first.
+Universal convergence means the Adversary picks the region first, and then I
+can tailor my convergence claim to the region.  Uniform convergence means I
+need to state my convergence claim first, and then the Adversary is free to
+pick the region to try to break my bound.  What the last paragraph showed is
+that for finite collections which don't grow too fast, I can always turn a
+strategy for winning at universal convergence into one for winning at uniform
+convergence. [1]
+
+<P>Nobody, however, wants to use just a finite collection of classifier rules.
+The real action is in somehow getting uniform convergence over infinite
+collections, for which the simple union bound won't do.  There are lots of ways
+of turning this trick, but they all involve restricting the class of rules
+we're using, so that their outputs are constrained to be more or less similar,
+and we can get uniform convergence by approximating the whole collection with a
+finite number of representatives.  Basically, we need to count not how many
+rules there are (infinity), but how many rules we can distinguish based on
+their output (at most 2<sup><i>n</i></sup>).  As we get more data, we can
+distinguish more rules.  Either this number keeps growing exponentially, in
+which case we're in trouble, or it ends up growing only polynomially, with the
+exponent being called the "Vapnik-Chervonenkis dimension".  As
+any <a href="../reviews/kearns-vazirani/">good book on the subject</a> will
+explain, this is <em>not</em> the same as the number of adjustable parameters.
+
+<P>So, to recap, here's the NP-ERM strategy.  We have a collection of
+classifier rules, which are equivalent to regions <i>R</i>, and this class is
+of known, finite VC dimension.  One of these regions or classifiers is the best
+available approximation to the Neyman-Pearson classifier, because it maximizes
+power at fixed size.  We get some data which we know is noise, and use it to
+weed out all the regions whose empirical size (false positive rate) is too big.
+We then use data which we know is signal to pick the region/classifier whose
+empirical power (true positive rate) is maximal.  Even though we are optimizing
+over infinite spaces, we can guarantee that, with high probability, the size
+and power of the resulting classifier will come arbitrarily close to those of
+the best rule, and even put quantitative bounds on the approximation error
+given the amount of data and our confidence level.  The strictness of the
+approximation declines as the VC dimension grows.  Scott and Nowak also show
+that you can also pull the <a href="../vapnik-nature/">structural risk
+minimization</a> trick here: maximize the the in-sample true positive
+rate, less a VC-theory bound on the over-fitting, and you still get predictive
+consistency, even if you let the capacity of the set of classifiers you'll use
+grow with the amount of data you have.
+
+<P>What's cool here is that this is a strategy for learning classifiers which
+gives us some protection against changes in the distribution, specifically
+against changes in the proportion of classes, and we can do
+this <em>without</em> having to learn the two probability density
+functions <i>p</i> and <i>q</i>, one just learns <i>R</i>.  Such density
+estimation is <a href="algae-2009-11.html#combinatorial-methods">certainly possible</a>, but densities are much more complicated
+and delicate objects than mere sets, and the demands for data are
+correspondingly more extreme.  (An interesting question, to which I don't know
+the answer, is how much we can work out about the ratio
+<i>q</i>(<i>x</i>)/<i>p</i>(<i>x</i>) by looking at the estimated maximum power
+as we vary the size &alpha;.)  While Scott and Nowak work out detailed
+algorithms for some very particular families of classifier rules, their idea
+isn't tied to them, and you could certainly use it with, say, support vector
+machines.
+
+<P><span class="blognotes">[1] I learned this trick of thinking about
+quantifiers as games with the Adversary from
+<a href="http://en.wikipedia.org/wiki/Jaakko_Hintikka">Hintikka</a>'s <cite><a href="https://bookshop.org/a/124828/9780521624985">Principles
+of Mathematics Revisited</a></cite>, but don't remember whether it was original
+to him or he'd borrowed it in turn. &mdash; <a href="http://www.optimizelife.com/">Gustavo</a> tells me that <a href="http://en.wikipedia.org/wiki/Game_semantics">game semantics</a> for logic began with Paul Lorenzen.</span>
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 21, 2010 15:00 | <a href="http://bactra.org/weblog/645.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

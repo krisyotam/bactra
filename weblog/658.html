@@ -4,7 +4,7 @@
 
 <head>
 
-<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
 
 <link
 	rel="alternate"
@@ -17,17 +17,31 @@
 
 <title><cite>The Atlantic</cite>'s Observance of Confederate History Month</title>
 
-<!-- Access to MathJax through their server !-->
-  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true}
-});
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
 </script>
-<!-- Actually turn MathJax on !-->
-<script type="text/javascript"
-   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
 
 </head>
 
@@ -110,7 +124,7 @@ Coates <a href="http://www.theatlantic.com/national/archive/2010/05/talk-to-me-l
 his readers to explain financial derivatives</a> to him, and this week
 he's <a href="http://www.theatlantic.com/personal/archive/2010/05/talk-to-me-like-im-stupid-the-bomb-baby/56526/">move
 on to nuclear weapons</a>.  I speculate that if enough people
-buy <a href="http://www.powells.com/partner/27627/biblio/9780385520362">his
+buy <a href="https://bookshop.org/a/124828/9780385520362">his
 book</a>, he is certain to not try out the business plan "1. Take a big
 position in
 the <a href="http://www.lrb.co.uk/v30/n09/donald-mackenzie/end-of-the-world-trade">end-of-the-world

@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Ockham Workshop, Day 3</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">June 26, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/922.html">&laquo; Ockham Workshop, Day 3</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/algae-2012-06.html">Books to Read While the Algae Grow in Your Fur &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Ockham Workshop, Day 3</h3>
+
+<P>
+
+
+<P><em>Incorporated by reference</em>: <a href="http://www.andrew.cmu.edu/org/cfe/ockam-foundations.html">Workshop
+on Foundations for Ockham's Razor</a>; <a href="921.html">Ockham Workshop, Day
+1</a>; <a href="922.html">Ockham Workshop, Day 2</a>.  I am too tired to think of a Borges reference.
+
+<P><a href="http://errorstatistics.com/">Deborah Mayo</a> gave a precis of her
+error-statistical view of inquiry; I'm not likely to improve
+on <a href="../reviews/error/">my first attempt to summarize it</a>.  (Let me
+also plug her later paper with
+D. R. Cox, <a href="http://arxiv.org/abs/math.ST/0610846">"Frequentist
+Statistics as a Theory of Inductive Inference"</a>.)  As for simplicity, Mayo
+expressed great skepticism as to whether it has any virtues as such.  The key
+thing, to her mind, is to probe theories in ways which expose potential faults
+and rule out alternatives.  (She had a nice slogan summarizing this, but my
+hand-writing is too illegible for me to reconstruct it.)  "Simplicity", in its
+various senses, may or may not be conducive to this; it's nice if it is, but if
+not, not.  &mdash; It occurs to me that many of the capacity-control measures
+used in learning theory
+(<a href="http://jmlr.csail.mit.edu/papers/v3/bartlett02a.html">Rademacher
+complexity</a>, <a href="http://www.kyb.mpg.de/fileadmin/user_upload/files/publications/pdfs/pdf2819.pdf">VC
+entropy</a>, etc.) have a severity-ish flavor of "how easily could this model
+seem to work really well, even if it's rubbish?", and it would be interesting
+to try to make that more precise, perhaps along the lines
+of <a href="http://arxiv.org/abs/1111.5648">Balduzzi's paper on falsification
+and generalization error</a>.
+
+
+<P>For the final roundtable, the speakers were supposed to take turns answering
+various questions posed by Kevin Kelly, beginning with "What is Ockham's
+Razor"?  Dr. Vapnik went first, and felt compelled to stage an intervention,
+going to the chalk-board to remind the audience that counting parameters has
+almost nothing to do with over-fitting
+(offering <a href="http://www.support-vector.net/">support vector machines</a>
+and <a href="../reviews/boosting.html">boosting</a> as examples), re-iterating
+the importance of regularizing ill-posed inverse problems and of finite-sample
+risk bounds, bemoaning the tendency of the statistical profession to
+follow <a href="http://arxiv.org/abs/0804.2996">Fisher's lead on parametric
+maximum likelihood</a> rather
+than <a href="../notebooks/empirical-process-theory.html">Glivenko and
+Cantelli's lead on non-parametric uniform convergence</a>, and decrying the
+neglect
+of <a href="http://www.ssc.wisc.edu/~bhansen/workshop/QiLi.pdf">conditional</a> <a href="http://www.ssc.wisc.edu/~bhansen/papers/ncde.pdf">density</a> <a href="http://arxiv.org/abs/0803.2984">estimation</a>.
+Finally, I <em>believe</em> he said that Ockham's Razor is at best a primitive
+approximation to <a href="algae-2010-01.html#massart">structural risk
+minimization</a>, but I am not at all sure I understood him correctly.
+
+
+<P>I spoke next, and all I can say is that Dr. Vapnik is a tough act to follow.
+If any consensus emerged on the nature of Ockham's Razor, it eluded me.
+
+<P><em>Miscellaneous topics</em>: the biology of prions; how close Popper may
+or may not have come to defining VC dimension; how much ibuprofen can safely be
+taken every day;
+<a href="http://legumebistro.com/">where to find a good sazerac near campus</a>;
+Descartes's theological argument for the Markov property.
+
+<h4>Stair-case wit</h4>
+
+<P><a href="../notebooks/biofilms.html">Once upon a time</a>, I was involved in
+a project on modeling the growth
+of <a href="http://en.wikipedia.org/wiki/Biofilm">bacterial biofilms</a> on
+hard surfaces, such as teeth and sewage tanks.  (None of my work ended up
+making it
+into <a href="http://dx.doi.org/10.1061/(ASCE)0733-9372(2001)127:9(782)">the
+paper</a>, nor did it deserve to, so it wouldn't be right for me to say "we",
+but I know whereof I speak.)  The team used what feels like a very simple
+model, where "food" (don't ask) diffused through the ambient medium, unless it
+got absorbed by bits of the bacterial film living on a hard surface; bits of
+film which were well-enough fed could expand onto nearby territory, or buckle
+up into the medium, but they died off without food.  What made this simple, it
+seems to me, we having so few distinct processes or mechanisms in the mode.
+Each process also had, in the notation available, a very simple representation,
+but that's not really the point.  But if the probability of film growth as a
+function of food intake had followed an arbitrary curve drawn free-hand, it
+probably would've taken a lot of parameters to write down as a spline, but it
+would still have been a simple <em>model</em>.  (At most it would have led to
+statistical issues with a quantitative fit.)  To make the model more complex,
+it would have had to incorporate other processes.  For instance, the model
+treats all bits of biofilm as equivalent, regardless of how old it is, but it's
+entirely conceivable that as a bit of the film ages, there are processes of
+maturation (or ecological succession) which make it more or less efficient at
+converting food to biomass.  A model which included an age-dependent "yield
+curve" needn't have any more adjustable parameters (the curve could be taken
+from a separate experiment and fixed), but it would definitely be more complex.
+
+<P>Now, the model didn't seem to <em>need</em> such a mechanism, so it doesn't
+have one.  (In fact, I'm not sure this issue was even considered it at the
+time.)  It's this, the leave-out-processes-you-don't-need, which seems to me
+the core of the Razor for scientific model-building.  This is definitely not
+the same as parameter-counting, and I think it's also different from capacity
+control and even
+from <a href="../notebooks/mdl.html">description-length-measuring</a>
+(<a href="../notebooks/occam-bounds-for-long-programs.html">cf.</a>), though I
+am open to <a href="http://homepages.cwi.nl/~pdg/">Peter</a> persuading me
+otherwise.  I am not, however, altogether sure how to formalize it, or what
+would justify it, beyond an aesthetic preference for tidy models.  (And who
+died and left the tidy-minded in charge?)  The best hope for such
+justification, I think, is something like Kevin's idea that the Razor helps us
+get to the truth <em>faster</em>, or at least with fewer needless detours.
+Positing processes and mechanisms which aren't strictly called for to account
+for the phenomena is asking for trouble needlessly &mdash; unless those posits
+happen to be right.  There is also the very subtle issue of what phenomena need
+to be accounted for.  (The model was silent about the color of the biofilms;
+why disdain that?)
+
+<P>To sum up, I emerge from the workshop (1) not sure that
+my <a href="http://arxiv.org/abs/cond-mat/9907176">favorite complexity
+measure</a> captures the kind of complexity which is involved in the use of
+Occam's Razor in scientific modeling (though it might), (2) not sure that said
+use is an aid to finding truth as opposed to a world-building preference of
+those William James called "tough minded" (though it might), and (3) unsure how
+to connect the most promising-sounding account of how the Razor might help to
+actual scientific practice.  In other words, I spent three days talking with
+philosophers, and am now more confused than ever.
+
+<P>There's one more post I want to write about the Razor and related topics,
+but there's other stuff to do before then.  Once again, I'll point you
+to <a href="http://errorstatistics.com/2012/06/26/deviates-sloths-and-exiles-philosophical-remarks-on-the-ockhams-razor-workshop/">Deborah
+Mayo</a> and <a href="http://normaldeviate.wordpress.com/2012/06/25/98/">Larry
+Wasserman</a> in the meanwhile.  In particular, don't
+miss <a href="http://normaldeviate.wordpress.com/2012/06/26/self-repairing-bayesian-inference/">Larry's
+post</a> about the excellent talk Gr&uuml;nwald gave after the conference at
+the statistics department, about some aspects
+of <a href="../notebooks/bayesian-consistency.html">in-consistent Bayesian
+inference</a> and their remedies.  It <em>might</em> lead to a universal form
+of posterior predictive checking (maybe), which would
+be <a href="664.html">very welcome indeed</a>.
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_philosophy.html">Philosophy</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at June 26, 2012 22:40 | <a href="http://bactra.org/weblog/923.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Regression, Thermostats, Causal Inference: Some Finger Exercises</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 26, 2021</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Regression, Thermostats, Causal Inference: Some Finger Exercises</h3>
+
+<P>
+
+
+\[
+\newcommand{\Expect}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Prob}[1]{\mathbb{P}\left( #1 \right)}
+\newcommand{\Cov}[1]{\mathrm{Cov}\left[ #1 \right]}
+\newcommand{\Var}[1]{\mathrm{Var}\left[ #1 \right]}
+\]
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> An 800-word, literally academic exercise about an issue in causal inference.  Its point is familiar to those in the field, and deservedly obscure to everyone else.  Also, too cutesy and pleased with itself by at least half.</blockquote>
+
+
+<blockquote>I wrote the first version of this for
+the <a href="http://bactra.org/weblog/cat_36-402.html">class where we do causal
+inference</a> long enough ago that I actually don't remember when --- 2011?
+2013?  (In retrospect I had probably
+read <a href="https://worthwhile.typepad.com/worthwhile_canadian_initi/2010/12/milton-friedmans-thermostat.html">Milton
+Friedman's thermostat analogy</a> but didn't consciously remember it at the
+time.)  Posted now because I've gone over the point with two different people
+in the last month.</blockquote>
+
+
+
+<P>The temperature outside \( (X) \) is a direct cause of the temperature inside
+my house \( (Y) \).  But every morning I measure the temperature, and adjust my
+heating/cooling system \( (C) \) to try to maintain a constant temperature \(
+y_0 \).  For simplicity, we'll say that all the relations are linear, so
+\[
+\begin{eqnarray}
+X & \sim & \mathrm{whatever}\\
+C|X & \leftarrow & a+bX + \epsilon_1\\
+Y|X,C & \leftarrow & X-C + \epsilon_2
+\end{eqnarray}
+\]
+where \( \epsilon_1 \) and \( \epsilon_2 \) are exogenous, independent,
+mean-zero noise terms.  We can think of \( \epsilon_1 \) as a combination of my
+sloppiness in measuring the temperature and in tuning the heating/cooling
+system; \( \epsilon_2 \) is sheer fluctuations.
+
+<P><strong>Exercise</strong>: Draw the DAG.
+
+<P>To ensure that the expectation of \( Y \) remains at \( y_0 \), no matter the
+external temperature, we need
+\[
+\begin{eqnarray}
+y_0 & = & \Expect{Y|X=x}\\
+ & = &  \Expect{X - a + bX + \epsilon_1 + \epsilon_2|X=x}\\
+ & = & (1-b)x -a
+\end{eqnarray}
+\]
+Since this must hold for all \( x \), we need \( b=1, a=-y_0 \).
+
+<P>What follows from this?
+<ul>
+<li> Internal temperature \( Y \) is uncorrelated with external temperature \(
+X \):
+\[
+\begin{eqnarray}
+\Cov{X,Y} & = & \Expect{XY} - \Expect{X}\Expect{Y}\\
+& = & \Expect{X\Expect{Y|X}} - \Expect{X}\Expect{Y}\\
+& = & \Expect{X}y_0 - \Expect{X}y_0 = 0
+\end{eqnarray}
+\]
+The internal temperature will fluctuate around the set-point \( y_0 \), but
+those fluctuations will not correlate with the external temperature.
+
+<li> Internal temperature \( Y \) is correlated with the control signal \( C \) only through my sloppiness:
+\[
+\begin{eqnarray}
+\Cov{C,Y} & = & \Expect{CY} - \Expect{C}\Expect{Y}\\
+& = & \Expect{(-y_0 + X + \epsilon_1)(X+y_0-X-\epsilon_1+\epsilon_2)} - (\Expect{X}-y_0)y_0\\
+& = & -y_0^2 - \Expect{\epsilon^2} + \Expect{X}y_0 -\Expect{X \epsilon_1} + \Expect{X\epsilon_2} + \Expect{\epsilon_1 \epsilon_2} - \Expect{X}y_0 + y_0^2\\
+& = & -\Var{\epsilon_1}
+\end{eqnarray}
+\]
+since all the cross-expectations are zero, and \( \Expect{\epsilon_1}=0 \).
+
+<li> The control signal \( C \) is correlated with the external
+temperature:
+\[
+\begin{eqnarray}
+\Cov{C,X} & = & \Expect{CX} - \Expect{C}\Expect{X}\\
+& = & \Expect{(-y_0 + X+\epsilon_1)X} + (-y_0 +\Expect{X})\Expect{X}\\
+& = & \Expect{X^2} - \left(\Expect{X}\right)^2\\
+&  = & \Var{X}
+\end{eqnarray}
+\]
+
+<li> A linear regression of \( Y \) on \( X \) and \( C \) will consistently
+recover the correct coefficients, namely \( +1 \) and \( -1 \).  To see this,
+recall (e.g., from <a href="http://www.stat.cmu.edu/~cshalizi/TALR/">here</a>) that the OLS estimates will tend towards the
+coefficients of the optimal linear predictor.  Those coefficients, in
+turn, are the solution to
+\[
+\beta = {\left[ \begin{array}{cc} \Var{X} & \Cov{C,X}\\ \Cov{X,C} & \Var{C} \end{array}\right]}^{-1} \left[ \begin{array}{c} \Cov{Y,X}\\ \Cov{Y,C} \end{array}\right]
+\]
+Plugging in our previous results,
+\[
+\beta = {\left[ \begin{array}{cc} \Var{X} & \Var{X}\\ \Var{X} & \Var{X}+\Var{\epsilon_1} \end{array}\right]}^{-1} \left[ \begin{array}{c} 0\\ -\Var{\epsilon} \end{array}\right]
+\]
+After some character-building algebra, you can confirm that the covariance matrix is invertible as long as \( \Var{\epsilon_1} > 0 \), and then, as promised \( \beta = (1,-1) \).
+</ul>
+
+<P><strong>Exercise</strong>: Build your character by doing the algebra.
+
+<P>So, as long as control isn't <em>perfect</em>, the naive statistician (or
+experienced econometrician...) who just does a kitchen-sink regression will
+actually get the relationship between \( Y \), \( X \) and \( C \) right,
+concluding that external temperature and the climate control have equal and
+opposite effects on internal temperature.  Sure, there will be sampling noise,
+but with enough data they'll approach the truth.
+
+<P><strong>Exercise</strong>: What do you get if you regress \( C \) on \( X \)
+and \( Y \)?
+
+<P>I have implicitly assumed that I <em>know</em> the exact linear relationship
+between \( X \) and \( Y \), since I used that in deriving how the control
+signal should respond to \( X \).  If I mis-calibrate the control signal, say
+if \( C = -y_0 +0.999X + \epsilon_1 \), then there is not an exact cancellation
+and everything works as usual.
+
+
+<P><strong>Exercise</strong>: Suppose that instead of measuring the external
+temperature \( X \) directly, I can only measure yesterday's temperature \( U
+\), again with noise.  Supposing there is a linear relationship between \( U \)
+and \( X \), replicate this analysis.  Does it matter if \( U \) is the parent
+of \( X \) or vice versa?
+
+<P><strong>Exercise</strong>: "Feedback is a mechanism for persistently violating faithfulness"; discuss.
+
+<P><strong>Exercise</strong>: "The greatest skill seems like clumsiness" (Laozi); discuss.
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Engimas of Chance</a>; <a href="cat_causality.html"><strike>Constant Conjunction</strike> Necessary Connexion</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 26, 2021 09:08 | <a href="http://bactra.org/weblog/1178.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

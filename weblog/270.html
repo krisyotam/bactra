@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Paradox!  Stone-Cold Paradox!  Get It Before It's Warm!</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">October 07, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/269.html">&laquo; We Have Ways of Making You Talk</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/271.html">Friday Cat Blogging &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Paradox!  Stone-Cold Paradox!  Get It Before It's Warm!</h3>
+
+<P>
+
+
+<P>One of the ideas in physics which makes no sense to me (no matter how often
+people <a href="http://uqbar.rockefeller.edu/~erik/">much smarter than I am</a>
+tried convince me) is that statistical mechanics is basically an application of
+Bayesian ideas about statistical inference.  On this view, the probabilities I
+calculate when I solve a stat. mech. problem --- say, the probability that all
+the molecules of air in this room will, in the next minute, be found at least
+three feet above ground level --- are not statements about how often such
+events occur.  Rather, they are statements about the strength of my belief that
+such things will occur.  Thermodynamic entropy, in particular, is supposed to
+be just the information-theoretic, Shannon entropy in my distribution over
+molecular states; how much uncertainty I have about the molecular state of
+whatever it is I'm dealing with.
+
+<P>Here's an (unfair) way of putting it: water boils because I become
+sufficiently ignorant of its molecular state.  This is a problem, because water
+boiled a thousand years ago, when people didn't know it was made of molecules,
+and <em>a fortiori</em> weren't uncertain about the state of those molecules.
+Presumably it boils even when nobody's there to look...  The usual dodge is to
+say that it's not really <em>my</em> uncertainty about the molecular state that
+matters, but that of some kind of idealized observer who knows all the relevant
+facts about molecules and their behavior, knows what I do about the gross,
+macroscopic observables (e.g., thermometer and pressure-gauge readings), and
+synthesizes all these data optimally.  Generally the last bit means some
+combination of Bayes's rule and selecting the distribution with the maximum
+possible entropy, subject to constraints from the observations.  I don't find
+this a persuasive story, for <a href="http://bactra.org/notebooks/max-ent.html">pretty conventional reasons I won't go over here</a>.
+(See, e.g., David Albert's <cite><a
+href="https://bookshop.org/a/124828/0674011325">Time
+and Chance</a></cite>.)  I have, however, just found what seems like a new
+objection: the ideal observer should think that entropy
+doesn't <em>increase</em>, so its arrow of time should run <em>backwards</em>.
+This was sparked by a remark my friend Eric Smith made in a completely
+different context, and has somehow grown into a four-page preprint.  (Eric
+should not be blamed for this in any way.)
+
+<blockquote>
+"The Backwards Arrow of Time of the Coherently Bayesian Statistical
+Mechanic", <a href="http://arxiv.org/abs/cond-mat/0410063">cond-mat/0410063</a>
+</blockquote>
+
+<P>The story goes like this.  Observe your system at time 0, and invoke your
+favorite way of going from an observation to a distribution over the system's
+states --- say the maximum entropy principle.  This distribution will have some
+Shannon entropy, which by hypothesis is also the system's thermodynamic
+entropy.  Assume the system's dynamics are invertible, so that the state at
+time <em>t</em> determines the states at times <em>t</em>+1 and <em>t</em>-1.
+This will be the case if the system obeys the usual laws of classical
+mechanics, for example.  Now let your system evolve forward in time for one
+time-step.  It's a basic fact about invertible dynamics that they leave Shannon
+entropy invariant, so it's still got whatever entropy it had when you started.
+Now make a new observation.  If you update your probability distribution using
+Bayes's rule, a basic result in information theory shows that the Shannon
+entropy of the posterior distribution is, on average, no more than that of the
+prior distribution.  There's no way an observation can make you <em>more</em>
+uncertain about the state <em>on average</em>, though particular observations
+may be very ambiguous.  (Noise-free measurements would let us drop the "on
+average" qualifer.)  Repeating this, we see that entropy decreases over time
+(on average).  And so heat flows from cold bodies to warm ones, ice cubes
+spontaneously form in glasses of water, sugar cubes crystallize out of cups of
+tea, milk unstirs itself from coffee, and <a
+href="http://bactra.org/reviews/avram-davidsons-afterlife/">corpses sit up and
+write learned volumes in a well-ordered script</a>.  Q.E.D.
+
+<P>Some people like having probability distributions for things which aren't
+random variables, but don't want to update them with Bayes's rule.  I feel that
+if you are going to have such <a href="http://bactra.org/reviews/error/">awful
+things</a>, Bayes's rule is the right way to handle them, but I do consider one
+alternative.  This is to pick the distribution which maximizes the Shannon
+entropy, subject not just to one constraint (from our original measurement) but
+two (from both measurements).  A trick (the Koopman operator) lets us go from
+from having one constraint at each time to a pair of constraints at a common
+time, which is easier to handle.  This, too, leads to the entropy falling with
+each observation (and not just on average either).
+
+<P>I can see only three ways out.  The obvious one is to give up the
+identification of thermodynamic entropy with anyone's uncertainty, including
+the ideal observer's.  I think that's the right way to go.  (It even doesn't
+prohibit you from saying <em>probability</em> is degree-of-belief.)  And, of
+course, states of equilibrium are and remain states of maximum entropy; it's
+just that that's a fact about the physical world, and not about inductive logic
+(or what-not).  The others are to abandon the usual laws of motion, or to cook
+up some <em>really</em> weird form of subjectivist statistical inference.  I
+don't hold out much hope for either of these, but if I had to chose, the former
+sounds more promising.  That's because we know that the isolated system obeying
+the laws of classical mechanics is just an approximation to an open
+quantum-mechanical system, so maybe quantum effects, e.g., environmental
+decoherence, will turn out to make the Shannon entropy increase.  But I don't
+understand quantum statistics well enough to check that.  (<a
+href="http://arxiv.org/abs/math.ST/0405572">This</a> looks like a good place to
+start.)
+
+<P>I should also mention an interesting tangent.  Several people have noticed
+that the calculations the Bayesian statistical mechanic has to make are going
+to be quite complicated, at least if the dynamics are interestingly irregular.
+One might be able to show that an agent which needs predictions sooner rather
+than later might be better off ignoring historical data, and making its
+predictions as though the latest measurement were the <em>only</em> one.  The
+error due to this approximation would be less costly than the time needed to
+make a more accurate calculation.  (I suspect mixing will prove to be a
+necessary condition for this to hold.)  This would not explain why the
+thermodynamic entropy should be the one connected to <em>this</em> tractable
+approximation, of course, so it doesn't resolve the paradox.  Alternately,
+physical observers would need to store data about earlier observations somehow,
+and perhaps one can show (as in the Szilard-<a
+href="http://arxiv.org/abs/quant-ph/9807007">Zurek</a> approach to <a
+href="https://bookshop.org/a/124828/0750307595">Maxwell's
+Demon</a>) that the entropic cost of storing the data more than cancels the
+reduction in the system's entropy.  But this doesn't keep the <em>system's</em>
+entropy from falling.  Anyway, this returns us to the
+water-boils-when-I-grow-ignorant situation.
+
+<P>I'm really not quite sure what to make of this, or where to send it.  It's
+too short for a philosophy-of-science journal, it has little <em>physical</em>
+content, and the mathematics is quite basic (which does not mean, of course,
+that it's been properly used, especially not in my hands).  The only place I
+can think of is the "brief reports" section of <cite>Physical Review
+E</cite> --- other suggestions would be welcomed.
+
+<P><em>Manual trackback</em>: <a href="http://tsm2.blogspot.com/2013/03/ten-years-after.html">the blog formerly known as The Statistical Mechanic</a>;
+<a href="https://stochastictalk.blogspot.com/2018/07/shalizi-on-jaynes-arrow-of-time.html">Hyporion</a>
+
+
+<P><span class="blognotes">
+<A href="http://bactra.org/weblog/cat_bayes.html">Bayes, anti-Bayes</a>;
+<a href="http://bactra.org/weblog/cat_physics.html">Physics</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at October 07, 2004 17:45 | <a href="http://bactra.org/weblog/270.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

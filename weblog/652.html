@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Bootstrap</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 19, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/651.html">&laquo; Dept. of "I Told You So"</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/653.html">"Inference for Unlabelled Graphs" &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Bootstrap</h3>
+
+<P>
+
+
+<P>My "Computing Science" column
+for <cite><a href="http://www.americanscientist.org/">American
+Scientist</a></cite>, "The Bootstrap",
+is <a href="http://dx.doi.org/10.1511/2010.84.186">now
+available for your reading pleasure</a>.  Hopefully, this will assuage your
+curiosity about how to use the same data set not just to fit a statistical
+model but also to say how much uncertainty there is in the fit.  (Hence
+my <a href="643.html">recent musings about the cost of
+bootstrapping</a>.)  And then the rest of
+the <a href="http://www.americanscientist.org/issues/id.84/past.aspx">May-June
+issue</a> looks pretty good, too.
+
+<P>I have been reading <cite>American Scientist</cite> since I started graduate
+school, lo these many years ago, and throughout that time one of the highlights
+for me has been the "Computing Science" column
+by <a href="http://bit-player.org/">Brian Hayes</a>; it was quite thrilling to
+be asked about being one of the substitutes while he's on sabbatical, and I
+hope I've come close to his standard.
+
+<P>After-notes to the column itself:
+<ul>
+<li>Efron's original paper is now <a href="http://projecteuclid.org/euclid.aos/1176344552">open access</a>.
+<li>Of course, the time series is serially dependent, so I should really use a
+bootstrap which handles that, as
+in <a href="http://projecteuclid.org/euclid.aos/1176347265">K&uuml;nsch</a>.
+Using either a moving block bootstrap or stationary bootstrap actually gave
+almost the same confidence bands as the one in the article, obtained by
+resampling consecutive pairs (perhaps because the optimal block length,
+selected per
+<a href="https://bookshop.org/a/124828/9780387009285">Lahiri</a>,
+was just 4). The original version of the column
+went into that, but it had to be cut to fit the space.
+<li>A bigger issue is that the data set is really not stationary.  Like
+everyone else, I pretend.
+<li>Originally, I wanted to
+use <a href="../notebooks/turbulence.html">turbulent flow</a> time series for
+the example, since it turns out that they are
+actually <a href="http://www.jstor.org/pss/76800">pretty well predicted by
+linear models</a>, once you allow for <em>very</em> non-Gaussian driving
+noises.  But I couldn't find any suitable data sets which wouldn't involve some
+tricky work to get permissions; perhaps I just didn't look in the right places.
+So I fell back on something which is publicly available, even though it's from
+a domain which if anything has gotten too much attention from statisticians and
+probabilists, and required some disclaimers.
+</ul>
+
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_selfcentered.html">Self-Centered</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 19, 2010 08:45 | <a href="http://bactra.org/weblog/652.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,703 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Model Complexity and Prediction Error in Macroeconomic Forecasting (or, Statistical Learning Theory to the Rescue!)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 02, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/algae-2010-11.html">&laquo; Books to Read While the Algae Grow in Your Fur</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/701.html">This Week at the Complex Systems Colloquium &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Model Complexity and Prediction Error in Macroeconomic Forecasting (or, Statistical Learning Theory to the Rescue!)</h3>
+
+<P>
+
+
+
+<blockquote><span class="blognotes"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>:
+5000+ words, and many equations, about a proposal to improve, not macroeconomic
+models, but how such models are tested against data.  Given
+the <a href="http://delong.typepad.com/sdj/2010/11/battered-but-not-beaten.html">actual</a>
+<a href="http://krugman.blogs.nytimes.com/2010/11/26/the-instability-of-moderation/">level</a>
+of <a href="http://delong.typepad.com/sdj/2010/11/a-platonic-dialogue-on-the-failure-of-economics-education.html">debate</a>
+about <a href="http://delong.typepad.com/sdj/2010/11/foreign-policy-the-four-horsemen-of-the-teapocalypse.html">macroeconomic</a>
+policy, isn't it
+<a href="http://www.maxineudall.com/2010/11/the-stability-of-extremes.html">Utopian</a>
+to worry about whether the most advanced models are not being checked against
+data in the best conceivable way?  What follows is at once self-promotional,
+technical, and meta-methodological; what would be lost if you checked back in a
+few years, to see if it has borne any fruit?</span></blockquote>
+
+<P>Some months ago, we
+&mdash; <a href="http://www.stat.cmu.edu/~danielmc/">Daniel
+McDonald</a>, <a href="http://www.stat.cmu.edu/~mark/">Mark Schervish</a>, and
+I &mdash; applied for one of the initial grants from
+the <a href="http://ineteconomics.org/">Institute for New Economic
+Thinking</a>, and, to our pleasant surprise, actually got it.  INET has now put
+out
+a <a href="http://ineteconomics.org/blog/grant-awarded-cosma-shalizi-mark-schervish-and-daniel-mcdonald">press
+release</a> about this (and
+the <a href="http://ineteconomics.org/initiatives/grants/overview">other
+awards</a> too, of course), and I've actually started to get some questions
+about it in e-mail; I am a bit sad that none of these berate me for becoming a
+tentacle of
+the <a href="http://ineteconomics.org/people/participants/george-soros">Soros</a>
+conspiracy.
+
+<P>To reinforce this signal, and on the general principle that there's no
+publicity like self-publicity, I thought I'd post something about the grant.
+In fact what follows is a lightly-edited version of our initial, stage I
+proposal, which was intended for maximal comprehensibility, plus some more
+detailed bits from the stage II document.  (Those of you who sense a certain
+relationship between the grant and Daniel's <a href="672.html">thesis
+proposal</a> are, of course, entirely correct.)  I am omitting the more
+technical parts about our actual plans and work in progress, because (i) you
+don't care; (ii) some of it is actually under review already, at venues which
+insist on double-blinding; and (iii) I'll post about them when the papers come
+out.  In the meanwhile, please feel free to write with suggestions, comments or
+questions.
+
+<P><strong>Update</strong>, next day: And already I see that I need to be
+clearer.  <em>We are not trying to come up with a new macro forecasting
+model.</em>  We are trying to put the <em>evaluation</em> of macro models on
+the same rational basis as the evaluation of models for movie recommendations,
+hand-writing recognition, and search engines.
+
+
+<h1>Proposal: Model Complexity and Prediction Error in Macroeconomic Forecasting</h1> 
+
+<h4>Cosma Shalizi (principal investigator), Mark Schervish (co-PI), Daniel McDonald (junior investigator)</h4> 
+
+
+<P>Macroeconomic forecasting is, or ought to be, in a state of confusion.  The
+dominant modeling traditions among academic economists, namely dynamic
+stochastic general equilibrium (DSGE) and vector autoregression (VAR) models,
+both spectacularly failed to forecast the financial collapse and recession
+which began in 2007, or even to make sense of its course after the
+fact. Economists
+like <a href="http://www.minneapolisfed.org/publications_papers/pub_display.cfm?id=4428">Narayana
+Kocherlakota</a>, <a href="http://artsci.wustl.edu/~morley/emperor.pdf">James
+Morley</a>,
+and <a href="http://delong.typepad.com/sdj/2009/09/the-state-of-modern-cutting-edge-macro-narayana-kocherlakota-leaves-me-puzzled.html">Brad
+DeLong</a> have written about what this failure means for the state of
+macroeconomic research, and Congress
+has <a href="http://science.house.gov/publications/hearings_markups_details.aspx?newsid=2876">held
+hearings in an attempt to reveal the perpetrators</a>.  (See especially the
+<a href="http://democrats.science.house.gov/Media/file/Commdocs/hearings/2010/Oversight/20july/Solow_Testimony.pdf">testimony 
+by Robert Solow</a>.)  Whether existing approaches can be rectified, or whether 
+basically new sorts of models are needed, is a very important question for 
+macroeconomics, and, because of the privileged role of economists in policy 
+making, for the public at large. 
+
+<P>Largely unnoticed by economists, over the last three decades statisticians
+and computer scientists have developed sophisticated methods of model selection
+and forecast evaluation, under the rubric
+of <em><a href="../notebooks/learning-theory.html">statistical learning
+theory</a></em>. These methods have revolutionized pattern recognition and
+artificial intelligence, and the modern industry
+of <a href="http://www.stat.cmu.edu/~cshalizi/350/">data mining</a> would not
+exist without it.  Economists' neglect of this theory is especially
+unfortunate, since it could be of great help in resolving macroeconomic
+disputes, and determining the reliability of whatever models emerge for
+macroeconomic time series.  In particular, these methods guarantee with high
+probability that the forecasts produced by models estimated with finite amounts
+of data will be accurate. This allows for immediate model comparisons without
+appealing to asymptotic results or making strong assumptions about the data
+generating process, in stark contrast to AIC and similar model selection
+criteria. These results are also provably reliable unlike the pseudo-cross
+validation approach often used in economic forecasting whereby the model is fit
+using the initial portion of a data set and evaluated on the remainder.  (For
+illustrations of the last, see,
+e.g., <a href="http://www.buseco.monash.edu.au/ebs/pubs/wpapers/2006/wp4-06.pdf">Athanasopoulos
+and Vahid, 2008</a>;
+<a href="http://www.philadelphiafed.org/research-and-data/events/2007/real-time-conference/papers/Paper-Wright.pdf">Faust 
+and Wright, 
+2009</a>; <a href="http://www.ecb.int/pub/pdf/scpwps/ecbwp944.pdf">Christoffel, 
+Coenen, and Warne, 
+2008</a>; <a href="http://www.ecb.eu/pub/pdf/scpwps/ecbwp491.pdf">Del Negro, 
+Schorfheide, Smets, and Wouters, 2004</a>; 
+and <a href="http://ideas.repec.org/p/ecb/ecbwps/20070722.html">Smets and 
+Wouters, 2007</a>. This procedure can be heavily biased: the held out data is 
+used to choose the model class under consideration, the distributions of the 
+test set and the training set may be different, and large deviations from the 
+normal course of events [e.g., the recessions in 1980--82] may be ignored.) 
+
+<P>In addition to their utility for model selection, these methods give 
+immediate upper bounds for the worst case prediction error. The results are 
+easy to understand and can be reported to policy makers interested in the 
+quality of the forecasts. We propose to extend proven techniques in statistical 
+learning theory so that they cover the kind of models and data of most interest 
+to macroeconomic forecasting, in particular exploiting the fact that major 
+alternatives can all be put in the form of <em>state-space models</em>. 
+
+<P>To properly frame our proposal, we review first the recent history and 
+practice of macroeconomic forecasting, followed by the essentials of 
+statistical learning theory (in more detail, because we believe it will be less 
+familiar).  We then describe the proposed work and its macroeconomic 
+applications. 
+
+<h2>Economic Forecasting</h2> 
+
+<P>Through the 1970s, macroeconomic forecasting tended to rely on
+"reduced-form" models, predicting the future of aggregated variables based on
+their observed statistical relationships with other aggregated variables,
+perhaps with some lags, and with the enforcement of suitable accounting
+identities.  Versions of these models are still in use today, and have only
+grown more elaborate with the passage of time; those used by the Federal
+Reserve Board of Governors contain over 300 equations.  Contemporary vector
+autoregression models (VARs) are in much the same spirit.
+
+<P>The practice of academic macroeconomists, however, switched very rapidly in
+the late 1970s and early 1980s, in large part driven by the famous "critique"
+of such models by Lucas (published in 1976).  He argued that even if these
+models managed to get the observable associations right, those associations
+were the aggregated consequences of individual decision making, which
+reflected, among other things, expectations about variables policy-makers would
+change in response to conditions.  This, Lucas said, precluded using such
+models to predict what would happen under <em>different</em> policies.
+
+
+<P><a href="http://www.jstor.org/stable/1913386">Kydland and Prescott 
+(1982)</a> began the use of dynamic stochastic general equilibrium 
+(<a href="../notebooks/dsges.html">DSGE</a>) models to evade this critique. The 
+new aim was to model the macroeconomy as the outcome of individuals making 
+forward-looking decisions based on their preferences, their available 
+technology, and their expectations about the future.  Consumers and producers 
+make decisions based on "deep" behavioral parameters like risk tolerance, the 
+labor-leisure trade-off, and the depreciation rate which are supposedly 
+insensitive to things like government spending or monetary policy.  The result 
+is a class of models for macroeconomic time series that relies heavily on 
+theories about supposedly invariant behavioral and institutional mechanisms, 
+rather than observed statistical associations. 
+
+<P>DSGE models have themselves been heavily critiqued in the literature for 
+ignoring many fundamental economic and social phenomena --- we find the 
+<a href="http://www.jstor.org/pss/2138411">objections to the representative 
+agent assumption</a> particularly compelling --- but we want to focus our 
+efforts on a more fundamental aspect of these arguments.  The original DSGE 
+model of Kydland and Prescott had a highly stylized economy in which the only 
+source of uncertainty was the behavior of productivity or technology, whose log 
+followed an AR(1) process with known-to-the-agent coefficients.  Much of the 
+subsequent work in the DSGE tradition has been about expanding these models to 
+include more sources of uncertainty and more plausible behavioral and economic 
+mechanisms.  In other words, economists have tried to improve their models by 
+making them more complex. 
+
+<P>Remarkably, there is little evidence that the increasing complexity of these 
+models actually improves their ability to predict the economy.  (Their 
+performance over the last few years would seem to argue to the contrary.)  For 
+that matter, much the same sort of questions arise about VAR models, the 
+leading alternatives to DSGEs.  Despite the elaborate back-story about 
+optimization, the form in which a DSGE is confronted with the data is a 
+"state-space model," in which a latent (multivariate) Markov process evolves 
+homogeneously in time, and observations are noisy functions of the state 
+variables.  VARs also have this form, as do dynamic factor models, and all the 
+other leading macroeconomic time series models we know of.  In every case, the 
+response to perceived inadequacies of the models is to make them more complex. 
+
+<P>The cases for and against different macroeconomic forecasting models are 
+partly about economic theory, but also involve their ability to fit the data. 
+Abstractly, these arguments have the form "It would be very unlikely that my 
+model could fit the data well if it got the structure of the economy wrong; but 
+my model does fit well; therefore I have good evidence that it is pretty much 
+right."  Assessing such arguments depends crucially on knowing how well <em>bad</em> models can fit limited amounts of data, which is where we feel we can make 
+a contribution to this research. 
+
+<h2>Statistical Learning Theory</h2> 
+
+<P>Statistical learning theory grows out of advances in non-parametric
+statistical estimation and in machine learning.  Its goal is to control the
+risk or generalization error of predictive models, i.e., their expected
+inaccuracy on new data from the same source as that used to fit the model.
+That is, if the model <i>f</i> predicts outcomes <i>Y</i> from inputs <i>X</i>
+and the loss function is \( \ell \) (e.g., mean-squared error or negative
+log-likelihood), the risk of the model is
+
+\[ 
+R(f) = \mathbb{E}[\ell(Y,f(X))] ~ . 
+ \]
+
+The in-sample or training error, \( \widehat{R}(f) \), is the average loss over
+the actual training points.  Because the true risk is an expectation value, we
+can say that
+
+\[ 
+ \widehat{R}(f) = R(f) + \gamma_n(f) ~ , 
+\]
+
+where \( \gamma_n(f) \) is a mean-zero noise variable that reflects how far the
+training sample departs from being perfectly representative of the
+data-generating distribution.  By the laws of large numbers, for each
+fixed <i>f</i>, \( \gamma_n(f) \rightarrow 0 \) as \( n\rightarrow\infty \),
+so, with enough data, we have a good idea of how well any given model will
+generalize to new data.
+
+<P>However, economists, like other scientists, never have a single model with
+no adjustable parameters fixed for them in advance by theory.  (Not even the
+most enthusiastic calibrators claim as much.)  Rather, there is a class of
+plausible models \( \mathcal{F} \), one of which in particular is picked out by
+minimizing the in-sample loss --- by least squares, or maximum likelihood, or
+maximum a posteriori probability, etc.  This means
+
+\[ 
+\DeclareMathOperator*{\argmin}{argmin}
+\widehat{f} = \argmin_{f \in \mathcal{F}}{\widehat{R}(f)} = \argmin_{f 
+  \in \mathcal{F}}{\left(R(f) + \gamma_n(f)\right)} ~ . 
+\]
+
+Tuning model parameters so they fit the training data well thus conflates
+fitting future data well (low <i>R</i>(<i>f</i>), the true risk) with
+exploiting the accidents and noise of the training data (large negative \(
+\gamma_n(f) \), finite-sample noise).  The true risk of \( \widehat{f} \) will
+generally be bigger than its in-sample risk, \( \widehat{R}(\widehat{f}) \),
+precisely because we picked it to match the data well.  In doing so, \(
+\widehat{f} \) ends up reproducing some of the noise in the data and therefore
+will not generalize well.  The difference between the true and apparent risk
+depends on the magnitude of the sampling fluctuations:
+
+\[ 
+R(\widehat{f}) - \widehat{R}(\widehat{f}) \leq 
+\max_{f\in\mathcal{F}}|\gamma_n(f)| = \Gamma_n(\mathcal{F}) ~ . 
+\]
+
+ 
+The main goal of statistical learning theory is to mathematically control 
+ \(  \Gamma_n(\mathcal{F}) \) by finding tight bounds on it while making 
+minimal assumptions about the unknown data-generating process; to provide 
+bounds on over-fitting. 
+
+<P>Using more flexible models (allowing more general functional forms or
+distributions, adding parameters, etc.) has two contrasting effects.  On the
+one hand, it improves the best possible accuracy, lowering the minimum of the
+true risk <i>R</i>(<i>f</i>).  On the other hand, it also increases the ability
+to, as it were, memorize noise, raising \( \Gamma_n(\mathcal{F}) \) for any
+fixed sample size
+<i>n</i>.  This qualitative observation --- a generalization of the
+bias-variance trade-off from basic estimation theory --- can be made usefully
+precise by quantifying the complexity of model classes.  A typical result is a
+confidence bound on \( \Gamma_n \) (and hence on the over-fitting), say that
+with probability at least \( 1-\eta \),
+
+\[ 
+\Gamma_n(\mathcal{F}) \leq \delta(C(\mathcal{F}), n, \eta) ~ , 
+\]
+
+where the function <i>C</i>() measures how complex the model class \(
+\mathcal{F} \) is.
+
+<P>Several inter-related model complexity measures are now available.  The
+oldest, called <a href="../reviews/kearns-vazirani/">"Vapnik-Chervonenkis
+dimension,"</a> effectively counts how many different data sets \( \mathcal{F}
+\) can fit well by tuning the parameters in the model.  Another, "Rademacher
+complexity," directly measures the ability of \( \mathcal{F} \) to correlate
+with finite amounts of white noise
+(<a href="http://jmlr.csail.mit.edu/papers/v3/bartlett02a.html">Bartlett and
+Mendelson,
+2002</a>; <a href="http://books.nips.cc/papers/files/nips21/NIPS2008_0419.pdf">Mohri
+and Rostamizadeh, 2009</a>).  This leads to particularly nice bounds of the
+form
+
+\[ 
+\Gamma_n \leq C_n(\mathcal{F}) + \sqrt{k_1\frac{\log{k_2/\eta}}{n}} ~ , 
+\]
+
+where \( k_1 \) and \( k_2 \) are calculable constants.  Yet another measure of
+model complexity is the stability of parameter estimates with respect to
+perturbations of the data, i.e., how much \( \widehat{f} \) changes when small
+changes are made to the training data
+(<a href="http://jmlr.csail.mit.edu/papers/v2/bousquet02a.html">Bousquet and
+Elisseeff,
+2002</a>; <a href="http://www.jmlr.org/papers/v11/mohri10a.html">Mohri and
+Rostamizdaeh, 2010</a>).  (Stable parameter estimates do not require models
+which are themselves dynamically stable, and the idea could be used on systems
+which have sensitive dependence on initial conditions.)  The different notions
+of complexity lead to bounds of different forms, and lend themselves more or
+less easily to calculation for different sorts of models; VC dimension tends to
+be the most generally applicable, but also the hardest to calculate, and to
+give the most conservative bounds.  Importantly, model complexity, in this
+sense, is <em>not</em> just the number of adjustable parameters; there are
+models with a small number of parameters which are basically inestimable
+because they are so unstable, and conversely, one of the great success stories
+of statistical learning theory has been devising models
+(<a href="http://www.support-vector.net/">"support vector machines"</a>) with
+huge numbers of parameters but low and known capacity to over-fit.
+
+<P>However we measure model complexity, once we have done so and have
+established risk bounds, we can use those bounds for two purposes.  One is to
+give a sound assessment of how well our model will work in the future; this has
+clear importance if the model's forecasts will be used to guide individual
+actions or public policy.  The other aim, perhaps even more important here, is
+to select among competing models in a provably reliable way.  Comparing
+in-sample performance tends to pick complex models which over-fit.  Adding
+heuristic penalties based on the number of parameters, like the Akaike
+information criterion (AIC), also does not solve the problem, basically because
+AIC
+<a href="algae-2010-01.html#massart">corrects for the average size of
+over-fitting but ignores the variance (and higher moments)</a>.  But if we
+could instead use \( \Gamma_n(\mathcal{F}) \) as our penalty, we would select
+the model which actually will generalize better.  If we only have a confidence
+limit on \( \Gamma \) and use that as our penalty, we select the better model
+with high confidence and can in many cases calculate the extra risk that comes
+from model selection (<a href="algae-2010-01.html#massart">Massart, 2007</a>).
+
+
+<h2>Our Proposal</h2> 
+
+<P>Statistical learning theory has proven itself in many practical
+applications, but most of its techniques have been developed in ways which keep
+us from applying it immediately to macroeconomic forecasting; we propose to
+rectify this deficiency.  We anticipate that each of the three stages will
+require approximately a year.  (More technical details follow below.)
+
+<P>First, we need to know the complexity of the model classes to which we wish
+to apply the theory.  We have already obtained complexity bounds for
+AR(<i>p</i>) models, and are working to extend these results to VAR(<i>p</i>)
+models.  Beyond this, we need to be able to calculate the complexity of general
+state-space models, where we plan to use the fact that distinct histories of
+the time series lead to different predictions only to the extent that they lead
+to different values of the latent state.  We will then refine those results to
+find the complexity of various common DSGE specifications.
+
+<P>Second, most results in statistical learning theory presume that successive
+data points are independent of one another.  This is mathematically convenient,
+but clearly unsuitable for time series.  Recent work has adapted key results to
+situations where widely-separated data points are asymptotically independent
+("weakly dependent" or "mixing" time series)
+[<a href="http://www.ee.technion.ac.il/~rmeir/Publications/MeirTimeSeries00.pdf">Meir,
+2000</a>; Mohri and
+Rostamizadeh, <a href="http://books.nips.cc/papers/files/nips21/NIPS2008_0419.pdf">2009</a>, <a href="http://www.jmlr.org/papers/v11/mohri10a.html">2010</a>; <a href="algae-2009-04.html#weak">Dedecker
+et al., 2007</a>].  Basically, knowing the rate at which dependence decays lets
+one calculate how many effectively-independent observations the time series has
+and apply bounds with this reduced, effective sample size.  We aim to devise
+model-free estimates of these mixing rates, using ideas from copulas and from
+information theory.  Combining these mixing-rate estimates with our complexity
+calculations will immediately give risk bounds for DSGEs, but not <em>just</em>
+for them.
+
+<P>Third, a conceptually simple and computationally attractive alternative to 
+using learning theory to bound over-fitting is to use an appropriate bootstrap 
+for dependent data to estimate generalization error.  However, this technique 
+currently has no theoretical basis, merely intuitive plausibility.  We will 
+investigate the conditions under which bootstrapping can yield non-asymptotic 
+guarantees about generalization error. 
+
+<P>Taken together, these results can provide probabilistic guarantees on a 
+proposed forecasting model's performance. Such guarantees can give policy 
+makers reliable empirical measures which intuitively explain the accuracy of a 
+forecast. They can also be used to pick among competing forecasting methods. 
+
+<h2>Why This Grant?</h2> 
+
+<P>As we said, there has been very little use of modern learning theory in 
+economics (<a href="http://dx.doi.org/10.3982/ECTA7501">Al-Najjar, 2009</a> is 
+an interesting, but entirely theoretical, exception), and none that we can find 
+in macroeconomic forecasting.  This is an undertaking which requires both 
+knowledge of economics and of economic data, and skill in learning theory, 
+stochastic processes, and prediction theory for state-space models.  We aim to 
+produce results of practical relevance to forecasting, and present them in such 
+a way that econometricians, at least, can grasp their relevance. 
+
+<P>If all we wanted to do was produce yet another DSGE, or even to improve the 
+approximation methods used in DSGE estimation, there would be plenty of funding 
+sources we could turn to, rather than INET.  We are not interested in making 
+those sorts of incremental advances (if indeed proposing a new DSGE is an 
+"advance").  We are not even particularly interested in DSGEs.  Rather, we want 
+to re-orient how economic forecasters think about basic issues like evaluating 
+their accuracy and comparing their models --- topics which <em>should</em> be 
+central to empirical macroeconomics, even if DSGEs vanished entirely tomorrow. 
+Thus INET seems like a much more natural sponsor than institutions with more of 
+a commitment to existing practices and attitudes in economics. 
+
+<P>[Detailed justification of our draft budget omitted]
+
+
+
+<h2>Detailed exposition</h2> 
+
+<P>In what follows, we provide a more detailed exposition of the technical
+content of our proposed work, including preliminary results.  This is,
+unavoidably, rather more mathematical than our description above.
+
+
+<P>The initial work described here builds mainly on the work of 
+<a href="http://books.nips.cc/papers/files/nips21/NIPS2008_0419.pdf">Mohri and
+Rostamizadeh, 2009</a>, which offers a handy blueprint for establishing
+data-dependent risk bounds which will be useful for macroeconomic
+forecasters. (Whether this bound is really optimal is another question we are
+investigating.) The bound that they propose has the general form
+
+\[ 
+R(\widehat{f}) - \widehat{R}(\widehat{f}) \leq C_n(\mathcal{F}) + 
+\sqrt{k_1\frac{\log k_2(\eta)}{m(n)}} ~ . 
+\]
+
+ 
+The two terms on the right hand side are a model complexity term, \(
+C_n(\mathcal{F}) \), in this case what is called the "Rademacher complexity",
+and a term which depends on the desired confidence level (through \( \eta \)),
+and the amount of data <i>n</i> used to choose \( \widehat{f} \). For many
+problems, the calculation of the complexity term is well known in the
+literature. However, this is not the case for state-space models. The final
+term depends on the mixing behavior of the time series (assumed to be
+known). In the next sections we highlight some progress we have made toward
+calculating the model complexity for state-space models and estimating the
+mixing rate from data. We then apply the bound to a simple example attempting
+to predict interest rate movements using an AR model. Finally, we discuss the
+logic behind using the bootstrap to estimate a bound for the risk. All of these
+results are new and require further research to make them truly useful to
+economic forecasters.
+
+<h4>Model complexity</h4> 
+
+
+<P>As mentioned earlier, statistical learning theory provides several ways of 
+measuring the complexity of a class of predictive models.  The results we are 
+using here rely on what is known as the <a href="http://jmlr.csail.mit.edu/papers/v3/bartlett02a.html">Rademacher complexity</a>, which can be thought of as 
+measuring how well the model can (seem to) fit white noise.  More specifically, 
+when we have a class  \(  \mathcal{F} \) of prediction functions <i>f</i>, 
+the Rademacher complexity of the class is 
+
+\[ 
+C_n(\mathcal{F}) \equiv 2 \mathbf{E}_{X}\left[\mathbf{E}_{Z}\left[ \sup_{f\in 
+      \mathcal{F}}{\left|\frac{1}{n} \sum_{i=1}^{n}{Z_i f(X_i) } \right|} 
+  \right]\right] ~ , 
+\]
+
+where <i>X</i> is the actual data, and \( Z_i \) are a sequence of random
+variables, independent of each other and everything else, and equal to +1 or -1
+with equal probability.  (These are known in the field as "Rademacher random
+variables".  Very similar results exist for other sorts of noise, e.g.,
+Gaussian white noise.)  The term inside the supremum, \( \left|\frac{1}{n}
+\sum_{i=1}^{n}{Z_i f(X_i) } \right| \), is the sample covariance between the
+noise <i>Z</i> and the predictions of a particular model <i>f</i>.  The
+Rademacher complexity takes the largest value of this sample correlation over
+all models in the class, then averages over realizations of the noise.
+Omitting the final average over the data <i>X</i> gives the "empirical
+Rademacher complexity", which can be shown to converge very quickly to its
+expected value as <i>n</i> grows. The final factor of 2 is conventional, to
+simplify some formulas we will not repeat here.
+
+<P>The idea, stripped of the technicalities required for actual implementation, 
+is to see how well our models could <em>seem</em> to fit outcomes which were 
+actually just noise.  This provides a kind of baseline against which to assess 
+the risk of over-fitting, or failing to generalize.  As the sample 
+size <i>n</i> grows, the sample correlation 
+coefficients  \(  \left|\frac{1}{n} \sum_{i=1}^{n}{Z_i f(X_i) } \right| \)
+will approach 0 for each particular <i>f</i>, by the law of large numbers; 
+the over-all Rademacher complexity should also shrink, though more slowly, 
+unless the model class is so flexible that it can fit absolutely anything, in 
+which case one can conclude nothing about how well it will predict in the 
+future from the fact that it performed well in the past. 
+
+<P>One of our goals is to calculate the Rademacher complexity of stationary 
+state-space models.  [Details omitted.] 
+
+
+
+<h4>Mixing rates</h4> 
+
+<P>Because time-series data are not independent, the number of data
+points <i>n</i> in a sample <i>S</i> is no longer a good characterization of
+the amount of information available in that sample. Knowing the past allows
+forecasters to predict future data points to some degree, so actually observing
+those future data points gives <em>less</em> information about the underlying
+data generating process than in the case of iid data. For this reason, the
+sample size term must be adjusted by the amount of dependence in the data to
+determine the <em>effective</em> sample size \( m(n) \) which can be much less
+than the true sample size <i>n</i>. These sorts of arguments can
+be <a href="668.html">used to show</a> that a typical data series used for
+macroeconomic forecasting, detrended growth rates of US GDP from 1947 until
+2010, has around <i>n</i>=252 actual data points, but an effective sample size
+of \( m(n)\approx 12 \). To determine the effective sample size to use, we must
+be able to estimate the dependence of a given time series. The necessary notion
+of dependence is called the mixing rate.
+
+
+<P>Estimating the mixing rates of time-series data is a problem that has not 
+been well studied in the 
+literature. <a href="http://www.ee.technion.ac.il/~rmeir/Publications/MeirTimeSeries00.pdf">According 
+to Ron Meir</a>, "as far as we are aware, there is no efficient practical 
+approach known at this stage for estimation of mixing parameters". In this 
+case, we need to be able to estimate a quantity known as 
+the  \(  \beta \)-mixing rate. 
+
+<blockquote> 
+<strong>Definition</strong>.  Let \( X_t \) be a stationary sequence of random
+  variables or stochastic process with joint probability law \( \mathbb{P} \).
+  For \( -\infty\leq J \leq L\leq\infty \), let \( \mathcal{F}_J^L
+  =\sigma(X_t,\ J\leq k \leq L) \), the \( \sigma \)-field generated by the
+  observations between those times.  Let \( \mathbb{P}_t \) be the restriction
+  of \( \mathbb{P} \) to \( \mathcal{F}_{-\infty}^t \) with density \( f_t \),
+  \( \mathbb{P}_{t+m} \) be the restriction of \( \mathbb{P} \) to \(
+  \mathcal{F}_{t+m}^{\infty} \) with density \( f_{t+m} \), and \(
+  \mathbb{P}_{t \otimes t+m} \) the restriction of \( \mathbb{P} \) to \(
+  \sigma(X_{-\infty}^t,X_{t+m}^\infty) \) with density \( f_{t\otimes t+m}
+  \). Then the \( \beta \)-mixing coefficient at lag \( m \) is
+
+\[ 
+  \beta(m) \equiv {\left\|\mathbb{P}_t \otimes \mathbb{P}_{t+m} - 
+\mathbb{P}_{t \otimes t+m}\right\|}_{TV} = \frac{1}{2}\int{\left|f_t f_{t+m} - 
+f_{t\otimes t+m}\right|} 
+\]
+
+ 
+</blockquote> 
+
+(Here \( \|\cdot\|_{TV} \) is the total variation distance, i.e., the largest
+difference between the probabilities that \( \mathbb{P}_{t \otimes t+m} \) and
+\( \mathbb{P}_t \otimes \mathbb{P}_{t+m} \) assign to a single event.  Also, to
+simplify notation, we stated the definition assuming stationarity, but this is
+not strictly necessary.)
+
+<P>The stochastic process <i>X</i> is called " \(  \beta \)-mixing" 
+if  \(  \beta(m) \rightarrow 0 \) as  \(  m \rightarrow \infty \), 
+meaning that the joint probability of events which are widely separated in time 
+increasingly approaches the product of the individual probabilities --- 
+that <i>X</i> is asymptotically independent. 
+
+
+<P>The form of the definition of the \( \beta \)-mixing coefficient suggests a
+straightforward though perhaps naive procedure: use nonparametric density
+estimation for the two marginal distributions as well as the joint
+distribution, and then calculate the total variation distance by numerical
+integration. This would be simple in principle, and could give good results;
+however, one would need to show not just that the procedure was consistent, but
+also learn enough about it that the generalization error bound could be
+properly adjusted to account for the additional uncertainty introduced by using
+an estimate rather than the true quantity.  Initial numerical experiments on
+the naive are not promising, but we are pursuing a number of more refined
+ideas.
+
+
+<h4>Bootstrap</h4> 
+
+An alternative to calculating bounds on forecasting error in the style of 
+statistical learning theory is to use a carefully constructed bootstrap to 
+learn about the generalization error.  A fully nonparametric bootstrap for time 
+series data uses the circular bootstrap reviewed 
+in <a href="algae-2010-05.html#lahiri">Lahiri, 2003</a>. The idea is to wrap 
+the data of length 
+<i>n</i> around a circle and randomly sample blocks of length <i>q</i>. There are <i>n</i> 
+possible blocks, each starting with one of the data points 1 to 
+<i>n</i>. <a href="http://weber.ucsd.edu/~hwhite/pub_files/hwcv-093.pdf">Politis and White (2004)</a>  give a method for choosing <i>q</i>. The following 
+algorithm proposes a bootstrap for bounding the generalization error of a 
+forecasting method. 
+<ol> 
+<li> Take the time series, call it <i>X</i>.  Fit a model 
+   \(  \widehat{g}(X) \), and calculate the in-sample risk,  \(  \widehat{R}(\widehat{g}(X)) \). 
+<li>  Repeat for <i>B</i> times: 
+  <ul> 
+  <li> 
+    Bootstrap a new series <i>Y</i> from <i>X</i>, which is several times longer 
+    than <i>X</i>. Call the initial segment, which is as long as <i>X</i>,  \(  Y_1 \). 
+  <li> Fit a model to this,  \(  \widehat{g}_b(Y_1) \), and calculate its in-sample risk, 
+     \(  \widehat{R}(\widehat{g}_b(Y_1)) \). 
+  <li> Calculate the risk of  \(  \widehat{g}_b(Y_1) \) on the rest of <i>Y</i>.  Because 
+    the process is stationary and <i>Y</i> is much longer than <i>X</i>, this should 
+    be a reasonable estimate of the generalization error of  \(  \widehat{g}_b(Y_1) \). 
+  <li> Store the difference between the in-sample and generalization 
+    risks. 
+  </ul> 
+<li> Find the  \(  1-\eta \) percentile of the distribution of over-fits. Add 
+  this to  \(  \widehat{R}(\widehat{g}(X)) \). 
+</ol> 
+
+<P>While intuitively plausible, there is no theory, yet, which says that the 
+results of this bootstrap will actually control the generalization error. 
+Deriving theoretical results for this type of bootstrap is the third component 
+of our grant application. 
+
+<hr>
+
+<P><em>Manual trackback</em>: <a href="http://www.econjobrumors.com/topic/statistical-learning-theory">Economics Job Market Rumors</a> [!]
+
+<P><span class="blognotes">
+<a href="cat_selfcentered.html">Self-Centered</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 02, 2010 12:55 | <a href="http://bactra.org/weblog/700.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

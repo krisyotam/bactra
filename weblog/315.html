@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Popular Delusions of Distributed Multi-Agent Systems</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 22, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/314.html">&laquo; Debugging Early on a Saturday Warfare of Science and Theology in Christendom Blogging</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/316.html">Happy Hogswatchnight! &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Popular Delusions of Distributed Multi-Agent Systems</h3>
+
+<P>
+
+
+<P>I have been meaning for a while to point to <a
+href="http://abstractfactory.blogspot.com/2004/12/another-name-for-wisdom-of-crowds.html">this</a>
+discussion by Cog at <a href="http://abstractfactory.blogspot.com/">The
+Abstract Factory</a> of "the wisdom of crowds" as a distributed computing
+problem, since (among other things) it says some stuff I've been meaning to
+say.
+<blockquote>
+"The wisdom of crowds" is just another name for "the behavior of distributed
+algorithms".
+
+<P>When you think about it, "Let's exploit the wisdom of crowds!" really means:
+"Let's set up a whole bunch of independently acting, loosely federated
+entities, each with an incomplete view of the system, and let's make them do
+some cognitive task." In other words, if a crowd ends up having any wisdom, it
+will have arrived at it through a distributed algorithm.
+
+<P>Why does this matter? Two reasons.
+
+<P>First, it de-mystifies the concept. "The wisdom of crowds" is a phrase
+precisely calibrated to mystify the thing it denotes....
+
+<P>By contrast, the phrase "the behavior of distributed algorithms" is a more
+forbidding thing, one that highlights a crucial fact: all systems for
+extracting knowledge from "crowds" are, in fact,
+intricate <em>constructions</em> that achieve their results through
+precise <em>engineering</em> of the rules governing the crowd.
+
+<P>This leads into my second point.  Any computer scientist who has tangled
+with distributed systems knows that designing a distributed algorithm that
+actually does what you want it to do is extraordinarily tricky.  On the other
+hand, it is really easy to design distributed algorithms that, for deviously
+subtle reasons, end up prone to behaviors like wildly unpredictable, bizarrely
+pathological oscillations, race conditions, deadlock, livelock, network floods,
+etc., etc., etc....
+
+<P>Na&iuml;vely lauding the alleged "wisdom of crowds" obscures the critical
+issue, which is the design of the distributed algorithm --- i.e., the social
+organization of the crowd.  What are its mechanisms for passing information?
+For reaching consensus?  Where are the possibilities for feedback loops?  What
+happens in the obscure corner cases that result from the interactions of all
+its features? Etc., etc.
+</blockquote></p>
+
+<P>And, in fact, the social organization of "crowds" <em>is</em> perfectly
+capable of producing "wildly unpredictable, bizarrely pathological
+oscillations", among other things, a topic wonderfully surveyed in <a
+href="http://econ.bu.edu/chamley/chamley.html">Christophe
+Chamley</a>'s <cite><a
+href="https://bookshop.org/a/124828/052153092x">Rational
+Herds: Economic Models of Social Learning</a></cite>.  (Disclaimer: Christophe
+is a friend of the family.)  Quite small tweaks in the social organization can
+spell the difference between the kind of social learning which gives everyone a
+warm, fuzzy glow (and near-optimal convergence rates), and stuff reminiscent
+of <a href="http://www.econlib.org/library/Mackay/macExContents.html">Charles
+Mackay</a>, <em>even when</em> all the agents are rational utility maximizers
+making full use of available information.  Somebody could probably get a thesis
+out of working out the connections between <cite>Rational Herds</cite> and,
+say, Nancy Lynch's <cite><a
+href="http://dannyreviews.com/h/Distributed_Algorithms.html">Distributed
+Algorithms</a>.</cite></p>
+
+<P>(To Surowiecki's credit, he <em>does</em> acknowledge various possible ways
+in which crowds can go wrong, including herding.  To his discredit, he doesn't
+seem to adequately appreciate the importance of designing institutions to keep
+this from happening, and the difficulty of doing so, and the publicity material
+for his book certainly doesn't, as Cog quite rightly complains.)</p>
+
+<P>Computer, social and <a
+href="http://bactra.org/reviews/cognition-in-the-wild/">cognitive</a>
+scientists are not the only people who consider multi-agent systems; lately
+physicists have gotten in to the act.  After all, we have some ideas of our own
+about how the <a href="http://bactra.org/notebooks/stat-mech.html">interactions
+of large numbers of individuals generate large-scale patterns</a>, so (as a
+number of people have explained to me), economics <em>must</em> be just another
+many-body problem.  While I do think statistical mechanics <em>could</em>
+contribute to the study of <a
+href="http://bactra.org/notebooks/collective-cognition.html">collective
+cognition</a>, and related areas of inquiry (see, e.g., <a
+href="http://www.santafe.edu/~dynlearn/colcog/description.htm">here</a>), I
+have to say that most econophysics is distinctly unimpressive.  My <em>a
+priori</em> speculation, backed by nothing other than casual empiricism, was
+that this is because econophysics is driven by the same mechanisms as <a
+href="http://arxiv.org/abs/adap-org/9910002">physicists' attempts to explain
+evolution</a> as just another many body problem.  (This should be strictly
+distinguished from using statistical mechanics to better understand
+<em>actual</em> <a
+href="http://www.santafe.edu/~evca/Papers/med.html">biology</a> or <a
+href="http://arxiv.org/abs/cond-mat/0209450">sociology</a>.)  Now <a
+href="http://yolanda3.dynalias.org/wb/whoiswb.html">Wolfgang Beirl</a>
+threatens to complicate that picture with some actual facts.  Blogging as <a
+href="http://yolanda3.dynalias.org/tsm/tsm.html">The Statistical Mechanic</a>,
+he <a href="http://yolanda3.dynalias.org/tsm/tsm02.html#20041222">sketches</a>
+an intriguing paper that straddles the <a
+href="http://bactra.org/notebooks/sociology-of-science.html">sociology
+of science</a> and econometrics: "<a
+href="http://en.wikipedia.org/wiki/Cointegration">Cointegration</a>
+of multi-agent research networks with financial markets and in particular the
+Nasdaq stock market bubble".
+<blockquote>
+It will be based on a simple search of the word "market" in abstracts of papers
+stored at <a href="http://arxiv.org/">xxx.lanl.gov</a> for the years 1998--2004
+with the following results:<br>
+&nbsp; 1998 &nbsp; 25<br>
+&nbsp; 1999 &nbsp; 49<br>
+&nbsp; 2000 &nbsp; 70<br>
+&nbsp; 2001 &nbsp; 108<br>
+&nbsp; 2002 &nbsp; 94<br>
+&nbsp; 2003 &nbsp; 94<br>
+&nbsp; 2004 &nbsp; 79<br>
+</blockquote></p>
+
+<P>If Wolfgang is ever bored enough to actually perform this study, I believe
+it will be the definitive analysis of the social basis of econophysics, and an
+important contribution to our knowledge of the <a
+href="https://bookshop.org/a/124828/0300063458">social
+misconstruction of reality</a>.
+
+<P><font size="-1">
+<a href="http://bactra.org/weblog/cat_the_collective_use_and_evolution_of_concepts.html">The Collective Use and Evolution of Concepts</a>;
+<a href="http://bactra.org/weblog/cat_the_dismal_science.html">The Dismal Science</a>;
+<a href="http://bactra.org/weblog/cat_complexity.html">Complexity</a>;
+<a href="http://bactra.org/weblog/cat_learned_folly.html">Learned Folly</a>
+</font>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 22, 2004 23:28 | <a href="http://bactra.org/weblog/315.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

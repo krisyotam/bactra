@@ -1,0 +1,273 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>"Q: Is Control controlled by its need to control? A: Yes."</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 13, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/776.html">&laquo; Advanced Data Analysis from an Elementary Point of View: Self-Evaluation and Lessons Learned</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/778.html">Harmony of Means and Ends &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">"Q: Is Control controlled by its need to control? A: Yes."</h3>
+
+<P>
+
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 1800+ words on yet more
+academic controversy over networks.  (Why should those of us in <a href="773.html">causal
+inference</a> have all the fun?)  Contains equations, a plug for the work of
+a <a href="http://octavia.zoology.washington.edu/people/bergstrom.html">friend</a>,
+and an unsatisfying, "it's more complicated than that" conclusion.  Wouldn't
+you really rather listen to
+<a href="http://www.youtube.com/watch?v=P-cGJDvOY4k">William Burroughs reading
+"Ah Pook Is Here"?</a></blockquote>
+
+<P>The following paper appeared a few months ago:
+<dt>Yang-Yu Liu, Jean-Jacques Slotine and Albert-L&aacute;szl&oacute; Barab&aacute;si, "Controllability of complex networks", <a href="http://dx.doi.org/10.1038/nature10011"><cite>Nature</cite> <strong>473</strong> (2011): 167--173</a>
+[<a href="http://www.barabasilab.com/pubs/CCNR-ALB_Publications/201105-12_Nature-TamingComplexity/201105-12_Nature-TamingComplexity.pdf">PDF reprint</a> courtesy of Prof. Barab&aacute;si; the supplemental files, which contain all the actual
+math, are available from his <a href="http://www.barabasilab.com/pubs.php">publications page</a>]</dt>
+<dd><em>Abstract</em>: The ultimate proof of our understanding of natural or technological systems is reflected in our ability to control them. Although control theory offers mathematical tools for steering engineered and natural systems towards a desired state, a framework to control complex self-organized systems is lacking. Here we develop analytical tools to study the controllability of an arbitrary complex directed network, identifying the set of driver nodes with time-dependent control that can guide the system's entire dynamics. We apply these tools to several real networks, finding that the number of driver nodes is determined mainly by the network's degree distribution. We show that sparse inhomogeneous networks, which emerge in many real complex systems, are the most difficult to control, but that dense and homogeneous networks can be controlled using a few driver nodes. Counterintuitively, we find that in both model and real systems the driver nodes tend to avoid the high-degree nodes.
+</dd>
+
+<P>(I will hold my tongue over the philosophy of science in the first sentence
+of the abstract.)
+
+<P>Liu et al. looked specifically at systems of linear differential equations,
+with one (scalar) variable per node, and some number of outside control
+signals.  Numbering the nodes/variables from 1 to \( N \), the equation for
+the \( i^{\mathrm{th}} \) node is
+
+\[
+\frac{dx_i(t)}{dt} = \sum_{k=1}^{N}{a_{ik}x_k(t)} + \sum_{j=1}^{P}{b_{ij}u_j(t)}
+\]
+
+Here the <i>x</i> variables are the internal variables of the system, and the
+<i>u</i> variables are the control signals.  The coefficients \( a_{ik} \)
+encode the connections between nodes of the assemblage; non-zero coefficients
+indicate links in the network.  The \( b_{ij} \) coefficients represent
+coupling of the network nodes to the input signals.  If you can't, or won't,
+read the equation, an adequate English translation is "the change in the state
+of each node depends on the state of its neighbors in the network, and the
+outside inputs the node receives".
+
+<P>Following the engineers, we say that the system
+is <strong>controllable</strong> if it can be moved from any state vector \( x
+\) to any other state vector \( x^{\prime} \), in a finite time, by applying
+the proper input signal \( u(t) \).  (This abstracts from questions about
+deciding what state to put it in, or for that matter about how we know what
+state it starts in ["observability"].)  Liu et al. asked how the graph --- the
+pattern of non-zero links between nodes --- affects controllability.  It's easy
+to see that it has to matter <em>some</em>: to give a trivial example, imagine
+that the nodes form a simple feed-forward chain, \( x_1 \rightarrow x_2
+\rightarrow \ldots \rightarrow x_{N-1} \rightarrow x_N \), only the last of
+which gets input.  This system cannot then be controlled, because there is no
+way for an input at the last node to alter the state at any earlier one.  Liu
+et al. went through a very ingenious graph-theoretic argument to try to
+calculate how many distinct inputs such linear networks need, in order to be
+controlled.
+
+<P>Their conclusions are telegraphed in their abstract, which however does not
+play up one of their claims very much: namely, the minimum number of inputs
+needed is usually, they say, <em>very large,</em>, a substantial fraction of
+the number of nodes in the network.  This is, needless to say, bad news for
+anyone who actually has a dynamical system on a complex network which they want
+to control.
+
+<P>Before we start making too much of this (I can already imagine the mangled
+<a href="http://krugman.blogs.nytimes.com/2011/07/12/do-you-believe-in-magic/">David
+Brooks</a> rendition, if it hasn't appeared already), it's worth pointing out a
+slight problem: the Liu et al. result is irrelevant to any real-world network.
+<dl>
+<dt>Noah J. Cowan, Erick J. Chastain, Daril A. Vilhena, James S. Freudenberg, Carl T. Bergstrom, "Controllability of Real Networks", <a href="http://arxiv.org/abs/1106.2573">arxiv:1106.2573</a>
+<dd><em>Abstract</em>
+Liu et al. have forged new links between control theory and network dynamics by focusing on the structural controllability of networks (Lui et al., Nature:473(7346), 167-173, 2011). Two main results in the paper are that (1) the number of driver nodes, <i>N<sub>D</sub></i>, necessary to control a network is determined by the network's degree distribution and (2) <i>N<sub>D</sub></i> tends to represent a substantial fraction of the nodes in inhomogeneous networks such as the real-world examples considered therein. These conclusions hinge on a critical modeling assumption: the dynamical system at each node in the network is degenerate in the sense that it has an infinite time constant, implying that its value neither grows nor decays absent influence from inbound connections. However, the real networks considered in the paper---including food webs, power grids, electronic circuits, metabolic networks, and neuronal networks---manifest dynamics at each node that have finite time constants. Here we apply Liu et al.'s theoretical framework in the context of nondegenerate nodal dynamics and show that a single time-dependent input is all that is ever needed for structural controllability, irrespective of network topology. Thus for many if not all naturally occurring network systems, structural controllability does not depend on degree distribution and can always be conferred with a single independent control input.
+</dd>
+</dl>
+(<em>Disclaimer</em>: Carl is a friend, and I've often plugged his work over
+the years
+[<a href="000161.html">1</a>, <a href="370.html">2</a>, <a href="383.html">3</a>, <a href="479.html">4</a>].
+However, the opinions in this post are mine, not his.)
+
+<P>Look at the equation for the Liu et al. model: \( x_i \), the state of the
+node in question, does not appear on the right-hand side.  This means that, in
+their model, nodes have <em>no internal dynamics</em> --- they change only due
+to outside forces, otherwise they stay put wherever they happen to be.  A more
+typical linear model, which does allow for internal dynamics, would be
+
+\[
+\frac{dx_i(t)}{dt} = -p_i x_i(t) + \sum_{k=1}^{N}{a_{ik}x_k(t)} + \sum_{j=1}^{P}{b_{ij}u_j(t)}
+\]
+
+ In words, "the change in the state of each node depends on its
+present state, the state of its neighbors in the network, and the outside
+inputs the node receives".  This is of course a far more typical situation than
+the current state of a node being <em>irrelevant</em> to how it will change.
+
+<P>This seems like a very small change, but it has profound consequences for
+these matters.  As Cowan et al. say, one can actually bring this case within
+the mathematical framework of Liu et al. by treating the internal dynamics of
+each node as a loop from the node to itself.  Doing so has the immediate
+consequence (Proposition 1 in Cowan et al.) that <em>any</em> directed network
+could be controlled with only <em>one</em> input signal.  To give a very rough
+analogy, in the Liu et al. model, a node move only as long as it is being
+actively pushed on; as soon as the outside force is released, it stops.  In the
+more general situation, nodes can and will move even without outside forcing
+--- since it's a linear model, the natural motions are combinations of
+sinusoidal oscillations and exponential return to equilibrium --- and this
+actually makes it easier to drive the system to a desired state.  It is a
+little surprising that this always reduces the number of input signals needed
+to 1, but that does indeed follow very directly from Liu et al.'s theorems.
+
+<P>Now, constant readers may have been wondering about why I've not said
+anything about the linearity assumption.  Despite appearances, I actually have
+nothing against linear models --- some of my best friends use nothing but
+linear models --- and it seemed perfectly reasonable to me that Liu et al.
+would work with a linear set-up, at least as a local approximation to the real
+nonlinear dynamics.  Unfortunately, that turns out to be a really bad way to
+approximate this sort of qualitative property:
+<dl>
+<dt>Wen-Xu Wang, Ying-Cheng Lai, Jie Ren, Baowen Li, Celso Grebogi,
+"Controllability of Complex Networks with Nonlinear Dynamics",<a href="http://arxiv.org/abs/1107.2177">arxiv:1107.2177</a>
+<dd><em>Abstract</em>: The controllability of large linear network systems has been addressed recently [Liu et al. Nature (London), 473, 167 (2011)]. We investigate the controllability of complex-network systems with nonlinear dynamics by introducing and exploiting the concept of "local effective network" (LEN). We find that the minimum number of driver nodes to achieve full control of the system is determined by the structural properties of the LENs. Strikingly, nonlinear dynamics can significantly enhance the network controllability as compared with linear dynamics. Interestingly, for one-dimensional nonlinear nodal dynamics, any bidirectional network system can be fully controlled by a single driver node, regardless of the network topology. Our results imply that real-world networks may be more controllable than predicted for linear network systems, due to the ubiquity of nonlinear dynamics in nature.</dd>
+</dl>
+The local effective network works just like you'd imagine: basically, take the
+nonlinear dynamics, linearize them by a Taylor series around your favorite
+operating point, and treat the non-zero-to-first-order couplings as edges.
+After that point, everything goes very much as in the Cowan et al. paper,
+which, oddly, is not cited.  (Wang et al.'s language, drawn from nonlinear
+dynamics, is much more homely and familiar to me than is Cowan et al.'s, which
+comes from control systems, but under the words the stories are the same.)
+
+<P>As Cowan et al. go on to observe, being controllable is an entirely
+qualitative property --- it says "there exists a control signal", not "there
+exists a control signal you could ever hope to apply".  There are several ways
+of quantifying how hard it is to control a technically-controllable system, and
+this seems unavoidably to depend on much more information than just that
+provided by the network's degree distribution, or even the full graph of the
+network.  This would be particularly true of nonlinear systems, which <em>of
+course</em> are most of the interesting ones.
+
+<P>So, to sum up, there were two very striking and interesting claims in the
+Liu et al. paper: (i) that the degree distribution <em>alone</em> of a network
+gives us deep insight into its a specific aspect of its dynamics, and (ii) this
+shows that most complex networks are very hard to control.  What both the
+follow-up papers show is that (ii) is wrong, that with this sense of "control",
+you can, generically, control an arbitrarily complex network by manipulating
+just a single input signal.  But this, together with the recognition that we
+need to get beyond this very qualitative notion of control, also undermines
+(i).  That to me is rather disappointing.  It would have been <em>great</em> if
+we could have inferred so much from just the degree distribution.  (It would
+have given us a good reason to care about the degree distribution!)  Instead
+we're back to the messy situation where ignoring the network leads us into
+error, but <em>merely</em> knowing the network doesn't tell us enough to be
+useful, and non-network details matter.  Back, I suppose, to the science.
+
+<P><em>Aside I may regret later</em>: Barab&aacute;si <a href="390.html">really
+does not have a great track record when it comes to <cite>Nature</cite>
+cover-stories, does he</a>?  But, if past trends hold good, neither the Cowan
+et al. nor the Wang et al. paper have any chance of appearing in that journal.
+
+<P><em>Manual trackback</em>: <a href="http://rs.resalliance.org/2011/07/20/links-reviews/">Resilience Science</a>
+
+<P><strong>Update</strong>, 29 July 2011: I should have been clearer above that
+the paper by Wang et al. is not written as a comment on the
+original <citE>Nature</cite> paper, unlike that by Cowan et al.
+
+<P><strong>Update</strong>, 30 August 2011: I haven't had a chance to read it,
+but I thought it only right to note the appearance of "Comment on
+'Controllability of Complex Networks with Nonlinear Dynamics'," by Jie Sun,
+Sean P. Cornelius, William L. Kath, and Adilson E. Motter
+(<a href="http://arxiv.org/abs/1108.5739">arxiv:1108.5739</a>).
+
+
+<P><span class="blognotes">
+<a href="cat_networks.html">Networks</a>;
+<a href="cat_complexity.html">Complexity</a>;
+<a href="cat_mathematics.html">Mathematics</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 13, 2011 19:35 | <a href="http://bactra.org/weblog/777.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Minimal Advice to Undergrads on Programming</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">December 19, 2008</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/algae-2008-11.html">&laquo; Books to Read While the Algae Grow in Your Fur</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/594.html">36-350, Data-Mining: Self-Evaluation and Lessons Learned &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Minimal Advice to Undergrads on Programming</h3>
+
+<P>
+
+
+<P>I seem to be mostly teaching classes with a big computational component.
+After being hit over the head a few times by the very, very wide range of
+programming skill among the students, I decided to write out some advice on how
+to program, with a bit of special reference
+to <a href="http://www.r-project.org/">R</a>.  This is <em>not</em> advice on
+how to become a brilliant programmer, because I can't give such advice; I am at
+best adequate for a scientist.  But that's all I ask.
+
+<P>Corrections and suggestions are appreciated.
+
+<P><strong>Update, 28 December</strong>: What follows is an updated version,
+incorporating the useful suggestions
+of <a href="http://geetduggal.wordpress.com/">Geet
+Duggal</a>, <a href="http://shape-of-code.coding-guidelines.com/">Derek
+M. Jones</a>, Thomas Lumley and Chris Wiggins.  The original, if anyone cares,
+is <a
+href="http://www.stat.cmu.edu/~cshalizi/programming-advice/minimal-v1.html">archived
+here</a>.
+
+<hr>
+
+<P>In roughly decreasing order of importance:
+
+<dl>
+<dt>Take a real programming class</dt>
+<dd>Learning enough syntax for some language to make things run without
+crashing is not the same as actually learning how to think computationally.
+One of the most valuable classes I ever took was CS 60A at Berkeley, which was
+an introduction <em>to programming</em>, and so to a whole way of thinking.
+(The textbook was <cite><a href="http://mitpress.mit.edu/sicp/">The Structure
+and Interpretation of Computer Programs</a></cite>.)  If at all possible, take
+a real programming class; if not possible, try to read a real programming
+book.</dd>
+<dd>Of course by the time you are taking my class it is generally too late to
+follow this advice; hence the rest of the list.</dd>
+<dd>(Actual software engineering is another discipline, over and above basic
+computational thinking; that's why we have
+a <a href="http://www.sei.cmu.edu/">software engineering institute</a>.  There
+is a big difference between the kind of programming I am expecting you to do,
+and the kind of programming that software engineers can do.)</dd>
+<dt>Comment your code</dt>
+<dd>Comments lengthen your file, but they make it immensely easier for other
+people to understand.  ("Other people" includes your future self; there are few
+experiences more frustrating than coming back to a program after a break only
+to wonder what you were thinking.)  Comments should say <em>what</em> each part
+of the code does, and <em>how</em> it does it.  The "what" is more important;
+you can change the "how" more often and more easily.</dd>
+<dd>Every function (or subroutine, etc.) should have comments at the beginning
+saying:
+<ol>
+<li> what it does;
+<li> what all its inputs are (in order);
+<li> what it requires of the inputs and the state of the system ("presumes")'
+<li> what side-effects it may have (e.g., "plots histogram of residuals");
+<li> what all its outputs are (in order)
+</ol>
+Listing what other functions or routines the function calls ("dependencies") is
+optional; this can be useful, but it's easy to let it get out of date.
+</dd>
+<dd>You should treat "Thou shalt comment thy code" as a commandment which Moses
+brought down from Mt. Sinai, written on stone by a fiery Hand.  <em>I</em> will
+treat it so when I grade you.</dd>
+<dt><a href="http://en.wikipedia.org/wiki/RTFM">RTFM</a></dt>
+<dd>If a function isn't doing what you think it should be doing, read the
+manual.  R in particular is pretty thoroughly documented.  (I say this as
+someone whose job used to involve programming a piece of special-purpose
+hardware in a largely <em>un</em>documented non-standard dialect of Forth.)
+Look at (and try) the examples.  Follow the cross-references.  There are lots
+of utility functions built into R; familiarize yourself with them.</dd>
+<dd>The utility functions I keep using: <tt>apply</tt> and its variants;
+<tt>sort</tt>, <tt>order</tt>; <tt>aggregate</tt>; <tt>table</tt>;
+<tt>rbind</tt> and <tt>cbind</tt>; <tt>paste</tt>.</dd>
+<dt>Start from the beginning and break it down</dt>
+<dd>Start by thinking about <em>what</em> you want your program to do.  Then
+figure out a set of slightly smaller steps which, put together, would
+accomplish that.  Then take each of <em>those</em> steps and break them down
+into yet smaller ones.  Keep going until the pieces you're left with are so
+small that you can see how to do each of them with only a few lines of code.
+Then write the code for the smallest bits, check it, once it works write the
+code for the next larger bits, and so on.</dd>
+<dd>In slogan form:
+<ol>
+<li>Think before you write.
+<li>What first, then how.
+<li>Design from the top down, code from the bottom up.
+</ol></dd>
+<dd>(Not everyone likes to design code this way, and it's not in the
+written-in-stone-atop-Sinai category, but there are many much worse ways to
+start.)</dd>
+<dt>Break your code into many short, meaningful functions</dt>
+<dd>Since you have broken your programming problem into many small pieces, try
+to make each piece a short function.  (In other languages you might make them
+subroutines or methods, but in R they should be functions.)</dd>
+<dd>Each function should achieve a single coherent task &mdash; its function,
+if you will.  The division of code into functions should respect this division
+of the problem into sub-problems.  More exactly, the way you break your
+code into functions <em>is</em> how you have divided your problem.</dd>
+<dd>Each function should be short, generally less than a page of print-out.
+The function should do one single meaningful thing.  (Do not just break the
+calculation into arbitrary thirty-line chunks and call each one a function.)
+These functions should generally be separate, <em>not</em> nested one inside
+the other.</dd>
+<dd>Using functions has many advantages:
+<ul>
+<li> you can re-use the same code many times, either at different places in this program or in other programs
+<li> the rest of your code only has to care about the inputs and outputs to the
+function (its <strong>interfaces</strong>), not about the internal machinery
+that turns inputs into outputs.  This makes it easier to design the rest of the
+program, and it means you can change that machinery without having to re-design
+the rest of the program.
+<li> it makes your code easier to test (see below), to debug, and to understand.
+</ul></dd>
+<dd>Of course, every function should be commented, as described above.</dd>
+<dt>Never do the same thing twice</dt>
+<dd>Many programs involve doing the same thing multiple times, either as
+iteration, or to slightly different pieces of data, or with some parameters
+adjusted, etc.  <em>Never</em> write two pieces of code to do the same job.
+Never <em>copy</em> the same piece of code into two places in your program.
+Instead, write <em>one</em> piece of code (generally a function; see above)
+and <em>call it twice</em>.</dd>
+<dd>Doing this means that there is only one place to make a mistake, rather
+than many.  It also means that when you fix your mistake, you only have one
+piece of code to correct, rather than many.  (Even if you don't make a mistake,
+you can always make improvements, and then there's only one piece of code you
+have to work on.)  It also leads to shorter, more comprehensible and more
+adaptable code.</dd>
+<dt>Use meaningful names</dt>
+<dd>Unlike some older languages, R lets you give variables and functions names
+of essentially arbitrary length and form.  So give them meaningful names.
+Writing <tt>loglikelihood</tt>, or even <tt>loglike</tt>, instead of <tt>L</tt>
+makes your code a little longer, but generally a lot clearer, and it runs just
+the same.</dd>
+<dd>This rule is lower down in the list because there are exceptions and
+qualifications.  If your code is tightly associated to a mathematical paper, or
+to a field where certain symbols are conventionally bound to certain variables,
+you may as well use those names (e.g., call the probability of success in a
+binomial <tt>p</tt>).  You should, however, explain what those symbols are in
+your comments.  In fact, since what you regard as a meaningful name may be
+obscure to others (e.g., me, when I am grading your work), you should use
+comments to explain variables in any case.  Finally, it's OK to use
+single-letter variable names for counters in loops (but see the advice on
+iteration below).</dd>
+<dt>Check whether your program works</dt>
+<dd>It's not a enough --- in fact it's very little --- to have a program
+which runs and gives you some output.  It needs to be the <em>right</em>
+output.  You should therefore construct <strong>tests</strong>, which are
+things that the correct program should be able to do, but an incorrect
+program should not.  This means that:
+<ul>
+<li> you need to be able to <em>check</em> whether the output is right;
+<li> you should <em>program</em> the test, so <em>it</em> checks whether the output is right (and you can easily repeat the test as many times as you need);
+<li> your tests should be reasonably severe, so that it's hard for an incorrect program to pass them;
+<li> your tests should help you figure out what isn't working.
+</ul></dd>
+<dd>Try to write tests for the component functions, as well as the program as a
+whole.  That way you can see where failures are.  Also, it's easier to figure
+out what the right answers should be for small parts of the problem than the
+whole.</dd>
+<dd>Try to write tests as very small function which call the component you're
+testing with controlled input values.  For instance, a test for a function
+which supposedly calculates derivatives might check whether it gets the
+derivative of <em>x</em><sup>2</sup> or 7<em>e</em><sup>-5<em>x</em></sup>
+right at ten randomly-chosen points.  The testing function should warn you if
+the computed derivatives differ by more than a tolerance you specify from the
+actual derivatives.  (That's why you're using such simple functions.)</dd>
+<dd>With statistical procedures, tests can look at average or distributional
+results.  For example, I once wrote a program to estimate some parameters by
+maximum likelihood; I could then use the fact that a likelihood ratio test
+should have a chi-squared distribution to check that the estimation
+part was working properly.</dd>
+<dd>Of course, unless you are <em>very</em> clever, or the problem
+is <em>very</em> simple, a program could pass all your tests and still be
+wrong, but a program which fails your tests is definitely not right.</dd>
+<dd>(Some people would actually advise writing your tests <em>before</em>
+writing any actual functions.  They have their reasons but I think that's
+overkill for my courses.)</dd>
+<dt>Don't give up; complain!</dt>
+<dd>Sometimes you may be convinced that I have given you an impossible
+programming assignment, or may not be able to get some of the class code to
+work properly, etc.  In these cases, do not just turn in nothing saying "I
+couldn't get the data file to load".  <em>Let me know</em>.  Most likely,
+either there is a trick which I forgot to mention, or I made a mistake in
+writing out the assignment.  Either way, you are much better off telling me and
+getting help than you are turning in nothing.</dd>
+<dd>When complaining, tell me what you tried, what you expected it to do, and
+what actually happened.  The more specific you can make this, the better.  If
+possible, attach the relevant R session log and workspace to your e-mail.</dd>
+<dd>Of course, this presumes that you start the homework <em>earlier</em> than
+the night before it's due.</dd>
+<dt>Avoid iteration</dt>
+<dd>This one is <em>very much</em> specific to R.  Explicit iteration in R is
+slow.  (We could talk about the reasons for that sometime if you're
+interested.)  In many languages, this would be a reasonable way of summing two
+vectors:
+<blockquote>
+<pre>for (i in 1:length(a)) {
+  c[i] = a[i] + b[i]
+}
+</pre></blockquote> In R, this is stupid.  R is designed to do all this in
+a <em>single</em> "vectorized" operation:
+<blockquote><pre>
+c = a + b
+</pre></blockquote> Since we need to add vectors all the time, this is an
+instance of using a single function repeatedly, rather than writing the same
+loop many times.  (R just happens to call the function "<tt>+</tt>".)  It is
+also orders of magnitude faster than the explicit loop, if the vectors are at
+all long.</dd>
+<dd>Try to think about vectors as vectors, and, when you need to do something
+to them, manipulate all their elements at once, in parallel.  R is designed to
+let you do this (especially through the <tt>apply</tt> function and its
+relatives), and the advantage of getting to write <tt>a+b</tt>, instead of the
+loop, is that it is shorter, harder to get wrong, and emphasizes the logic
+(adding vectors) over the implementation.  (Sometimes this won't speed things
+up much, but even then it has advantages in clarity.)</dd>
+<dd>I emphasize again, however, that the speed issue is highly specific to R,
+and the way it handles iteration.  A good programming class (see above) will
+explain the virtues of iteration, and how to translate iteration into recursion
+and vice-versa.</dd>
+</dl>
+
+<P><em>Manual trackback</em>: <a href="http://www.stephenkinsella.net/2008/12/21/minimal-advice-to-students-on-programming-with-mathematica/">Stephen Kinsella</a>;
+<a
+href="http://bayes.wordpress.com/2008/12/27/iterate-programming/">Quantum
+of Wantum</a>;
+<a href="http://news.ycombinator.com/item?id=411131">Hacker News</a>;
+<a href="http://scienceblogs.com/principles/2008/12/links_for_20081221.php">Uncertain Principles</a>;
+<a href="http://shape-of-code.coding-guidelines.com/2008/12/recommendations-for-teachers-of-programming/">The Shape of Code</a>
+
+<P><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_corrupting_the_young.html">Corrupting the Young</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at December 19, 2008 20:45 | <a href="http://bactra.org/weblog/593.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

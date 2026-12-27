@@ -1,0 +1,511 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>On Feral Library Card Catalogs, or, Aware of All Internet Traditions</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 16, 2025</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">On Feral Library Card Catalogs, or, Aware of All Internet Traditions</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> Almost 3900 words of self-promotion for an academic paper about large language models (of all ephemeral things).  Contains self-indulgent bits trimmed from the published article, and half-baked thoughts too recent to make it in there.</blockquote>
+
+<P>For <a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#gopnik">some
+years now</a>, I have been saying to <a href="shoggothim.html">anyone who'll listen</a> that the best way to
+think
+about <a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#gopnik">large
+language models and their kin</a> is due to the great Alison Gopnik, and it's
+to regard them as <em>cultural technologies</em>.  All technologies, of course,
+are cultural in the sense that they are passed on from person to person,
+generation to generation.  In the process of leaping from mind to mind,
+cultural content always passes through some external, non-mental form: spoken
+words, written diagrams, hand-crafted models, demonstrations, interpretive
+dances, or just examples of some practice carried out by the exemplifier's body <a href="#nsperber" name="bsperber">[1]</a>.
+A specifically <em>cultural</em> technology is one that modifies that very
+process of transmission, as with writing or printing or sound recording.  That
+is what LLMs do; they are not so much minds as a new form of information
+retrieval.
+
+<P>I am very proud to have helped play a part in giving
+Gopnikism <a href="#ngopnikism" name="bgopnikism">[2]</a> proper academic
+expression:
+
+<dl>
+<dt><a href="https://henryfarrell.net/">Henry Farrell</a>, <a href="http://alisongopnik.com/">Alison Gopnik</a>, CRS and <a href="https://sociology.uchicago.edu/directory/James-A-Evans">James Evans</a>, "Large AI models are cultural and social technologies", <a href="https://doi.org/10.1126/science.adt9819"><cite>Science</cite> <strong>387</strong> (2025): 1153--1156</a> [<a href="https://www.science.org/stoken/author-tokens/ST-2495/full">should-be-public link</a>]
+<dd><em>Abstract</em>: Debates about artificial intelligence (AI) tend to revolve around whether large models are intelligent, autonomous agents.  Some AI researchers and commentators speculate that we are on the cusp of creating agents with artificial general intelligence (AGI), a prospect anticipated with both elation and anxiety.  There have also been extensive conversations about cultural and social consequences of large models, orbiting around two foci: immediate effects of these systems as they are currently used, and hypothetical futures when these systems turn into AGI agents --- perhaps even superintelligent AGI agents.  But this discourse about large models as intelligent agents is fundamentally misconceived.  Combining ideas from social and behavioral sciences with computer science can help us to understand AI systems more accurately.  Large models should not be viewed primarily as intelligent agents but as a new kind of cultural and social technology, allowing humans to take advantage of information other humans have accumulated.
+</dl>
+
+
+
+<P>What follows is my attempt to gloss and amplify some parts of our paper.  My
+co-authors are not to be blamed for what I say here: unlike me,
+they're <em>constructive</em> scholars.
+
+<h4>Myth and Information Retrieval</h4>
+
+<P>To put things more bluntly than we did in the paper: the usual popular and
+even academic debate over these models is, frankly, conducted on the level of
+myths (and not even
+of <a href="http://bactra.org/notebooks/myths.html">mythology</a>).  We have
+centuries of myth-making about creating intelligences and their
+consequences <a href="#nthereisnow"
+name="bthereisnow">[3]</a>, <a href="http://bactra.org/weblog/1117.html">Tampering
+with Forces Man Was Not Meant to Know</a>, etc.  Those myths
+have <a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#cultists">hybridized</a>
+with millennia of myth-making
+about <a href="http://bactra.org/notebooks/millenarian.html">millenarian hopes
+and apocalyptic fears</a>.  <a href="#nsingularity" name="bsingularity">[4]</a>
+This is all an active impediment to understanding.
+
+<P>LLMs are parametric probability models of symbol sequences, fit to large
+corpora of text by maximum likelihood.  <em>By design</em>, their fitting
+process strives to reproduce the distribution of text in the training corpus <a href="#ntilting" name="btilting">[5]</a>.
+(<a href="https://www.argmin.net/p/appraising-tea-leaves/">The log likelihood
+is a proper scoring function</a>.)  Multi-modal large models are LLMs yoked to
+models of (say) image distributions; they try to reproduce the joint
+distribution of texts and images.  Prompting is conditioning: the output after
+a prompt is a sample from the conditional distribution of text coming after the
+prompt (or the conditional distribution of images that accompany those words,
+etc.).  All these distributions are estimated with a lot of smoothing: parts of
+the model like "attention"
+(<a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#attention">a.k.a. kernel
+smoothing</a>) tell the probability model when to treat different-looking
+contexts as similar (and <em>how closely</em> similar), with similar
+conditional distributions.  This smoothing, what <a href="https://statmodeling.stat.columbia.edu/">Andy Gelman</a> would call
+"partial pooling", is what lets the models respond with sensible-looking
+output, rather than <tt>NA</tt>, to prompts they've never seen in the training
+corpus.  It also, implicitly, tells the model what to ignore, what distinctions
+make no difference.  This is part (though only part) of why these models are
+lossy.
+
+<P>(The previous paragraph, like our paper, makes no mention of neural
+networks, of vector embeddings as representations of discrete symbols, of LLMs
+being high-order Markov chains, etc.  Those are important facts about current
+models.
+[That <a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#just-markov">Markov
+models, of all things, can do <em>all this</em> still blows my mind</a>.]  But
+I am not convinced that these are permanent features of the technology, as
+opposed to the first things tried that worked.  I <em>really</em> think we
+should know more about is how well <em>other</em> techniques for
+learning distributions of symbols sequences would work if given equivalent
+resources.  I really do want to see someone
+try <a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#gllz">Large
+Lempel-Ziv</a>.  I also have a variety of ideas for
+combining <a href="https://arxiv.org/abs/2401.17377">Infini-gram</a> with old
+distribution-learning procedures which I think would at the very least make
+good student projects.  [I'm being a bit cagey because I'd rather not be
+scooped; get in touch if you're interested in collaborating.]  I am quite
+prepared for all of these Mad Schemes to work less well than conventional LLMs,
+but then I think the nature and extent of the failures would be
+instructive.  <em>In any case</em>, the argument we're making about these
+artifacts does not depend on these details of their innards.)
+
+<P>What follows from all this?
+
+<ol>
+<li> These are ways of interpolating, extrapolating, smoothing, and sampling
+from the distribution of public, digitized representations we <a href="#ntorrent" name="btorrent">[6]</a> have
+filled the Internet with.  Now, most people do not have much experience with
+samplers --- certainly not with devices that sample from complex distributions
+with lots of dependencies.  (Games of chance are built to have simple, uniform
+distributions.)  (In fact, maybe the most common experience of such
+sampling is in <a href="https://arxiv.org/abs/2305.16367">role-playing games</a>.)
+But while this makes them a <em>novel</em> form of cultural
+technology, they <em>are</em> a cultural technology.
+<li> They are also a novel form of <em>social</em> technology.  They create a
+technically-mediated relationship between the user, and the authors of the
+documents in the training corpora.  To repeat an example from the paper, when
+someone uses a bot to write a job-application letter, the system is mediating a
+relationship between the applicant and the authors of hundreds or thousands of
+previous such letters.  More weakly, the system is also mediating a
+relationship between the applicant and the authors of other types of letters,
+authors of job-hunting handbooks, the reinforcement-learning-from-human-feedback <a href="https://pinboard.in/u:cshalizi/b:5077d9479d14">workers</a> <a href="#nbotsonbots" name="bbotsonbots">[7]</a>, etc., etc. (If you ask it how to write a
+regular expression for a particular data-cleaning job, it is mediating between
+you and <a href="https://blog.pragmaticengineer.com/stack-overflow-is-almost-dead/">the people who used to post on Stack Overflow</a>.)  Through the magic of
+<a href="https://arxiv.org/abs/1810.03260">influence functions</a>, those with the right accesses can <a href="http://arxiv.org/abs/2308.03296">actually trace and
+quantify this relationship</a>.
+<li> These aren't agents with beliefs, desires and intentions.  (Prompting them
+to "be an agent" is just conditioning the stochastic process to produce the sort of text
+that would follow a description of an agent, which is not the same thing.)
+They don't even have goals in the way in which
+a <a href="https://doi.org/10.37911/9781947864528.06">thermostat</a>,
+or <a href="https://en.wikipedia.org/wiki/Lac_operon#Regulation"><em>lac</em>
+operon repressor circuit</a>, have goals.  <a href="#nmarkovgoal" name="bmarkovgoal">[8]</a> They also aren't reasoning
+systems, or planning systems, or anything of that sort.  Appearances to the
+contrary are all <a href="http://arxiv.org/abs/2309.13638">embers of autoregression</a>.  (Some of those embers are blown upon by <a href="http://bactra.org/notebooks/ai.html#wishful-mnemonics">wishful mnemonics</a>.)
+</ol>
+
+
+
+<P>I was (I suspect) among the last cohorts of students who were routinely
+taught how to use paper library card catalogs.  Those, too, were technologies
+for bringing inquirers into contact with the works of other minds.  You can
+worry, if you like, that LLMs and their kin are going to grow into
+uncontrollable artificial general intelligences, but it makes about as much
+sense as if I'd had nightmares about card catalogs going feral.
+
+<P align="center"><a href="http://bactra.org/sloth/feral-library-card-catalogues.jpg"><img src="http://bactra.org/sloth/feral-library-card-catalogues.jpg" width="400" alt="ChatGPT's interpretation of the phrase ``feral library card catalogs''.  (I suspect the image traces back to photos of Doe Library at Berkeley, but that may just be nostalgia on my part.)  Click to embiggen." align="center"></a>
+<br><em>ChatGPT's output for the phrase "feral library card catalogs".  (I suspect the image traces back to photos of Doe Library at Berkeley, but that may just be nostalgia on my part.)  Click to embiggen.</em></P>
+
+<h4>Complex Information Processing, and the Primal Scene of AI</h4>
+
+<P><a href="http://doi.library.cmu.edu/10.1184/pmc/simon/box00006/fld00396/bdl0001/doc0001">Back when all this was beginning</a>, in the spring of
+1956, <a href="https://en.wikipedia.org/wiki/Allen_Newell">Allen Newell</a>
+and <a href="http://bactra.org/notebooks/simon.html">Herbert Simon</a> thought
+that "complex information processing" was a much better name than "artificial
+intelligence" <a href="#nnotai" name="bnotai">[9]</a>:
+
+<blockquote>The term "complex information processing" has been chosen to refer to those sorts of behaviors --- learning, problem solving, and pattern recognition --- which seem to be incapable of precise description in any simple terms, or perhaps, in any terms at all.  [p. 1]
+<br>Even though our language must still remain vague, we can at least be a little more systematic about what constitutes a complex information process.
+<ol>
+<li> A complex process consists of very large numbers of subprocesses, which are extremely diverse in their nature and operation.  No one of them is central or, usually, even necessary.
+<li> The elementary component processes need not be complex; they may be simple and easily understood.  The complexity arises wholly from the pattern in which these processes operate.
+<li> The component processes are applied in a highly conditional fashion.  In fact, large numbers of the processes have the function of determining the conditions under which other processes will operate.
+</ol>
+[p. 6]
+</blockquote>
+
+<P>If "complex information processing" had become the fixed and common name,
+rather than "artificial intelligence", there would, I think, be many fewer
+myths to contend with.  To use
+a <a href="https://bsky.app/profile/lastpositivist.bsky.social/post/3lamsd652pc2t">technical
+but vital piece of meta-theoretical jargon</a>, the former is "basically
+pleasant bureaucrat", the latter is "sexy murder poet" (at least in
+comparison).
+
+<P>Newell and Simon do not mention it, explicitly, in their 1956 paper, but the
+component processes in a complex information-processing system can be
+hard-wired machines, or flexible programmed machines, or human beings, or any
+combination of these.  Remember that Simon was, after all, a trained political
+scientist whose first book was <cite>Administrative Behavior</cite> and who
+had, in fact, worked as a government bureaucrat, helping to implement the
+Marshall Plan.  Even more, the first time Newell and Simon ran
+their <a href="https://en.wikipedia.org/wiki/Logic_Theorist">Logic Theorist</a>
+program (described in that paper), <em>they ran it on people</em>, because the
+electronic computer was back-ordered.  I will <a href="http://bactra.org/notebooks/primal-scene-of-ai.html">let Simon tell the story</a>:
+
+<blockquote>Al [Newell]</a> and I wrote out the rules for the components of the program (subroutines) in English on index cards, and also made up cards for the contents of the memories (the axioms of logic). At the GSIA [= Graduate School of Industrial Administration] <a href="https://digitalcollections.library.cmu.edu/node/91428">building</a> on a dark winter evening in January 1956, we assembled my wife and three children together with some graduate students. To each member of the group, we gave one of the cards, so that each person became, in effect, a component of the LT computer program --- a subroutine that performed some special function, or a component of its memory.  It was the task of each participant to execute his or her subroutine, or to provide the contents of his or her memory, whenever called by the routine at the next level above that was then in control.
+<P>So we were able to simulate the behavior of LT with a computer constructed of human components. Here was nature imitating art imitating nature. The actors were no more responsible for what they were doing than the slave boy in Plato's <cite>Meno</cite>, but they were successful in proving the theorems given them. Our children were then nine, eleven, and thirteen. The occasion remains vivid in their memories.
+<br>[<cite>Models of My Life</cite>, ch. 13,  pp. 206--207 of the <a href="https://mitpress.mit.edu/9780262691857/">1996 MIT Press edition</a>.]
+</blockquote>
+
+<P>The primal scene of AI, if we must call it that, is thus one of looking back
+and forth between a social organization and an information-processing system
+until one can no longer tell which is which.
+
+
+
+<h4>All-Access Pass to the House of Intellect</h4>
+
+
+<P>Lots of social technologies can be seen as means of <em>effectively</em>
+making people smarter.  Participants in a functioning social institution will
+act better and more rationally
+<a href="https://era.ed.ac.uk/bitstream/handle/1842/1310/Economic.pfd">because
+of those institutions</a>.  The information those participants get, the options
+they must choose among, the incentives they face, all of these are structured
+--- limited, sharpened and clarified --- by the institutions, which helps
+people think.  Continued participation in the institution means facing similar
+situations over and over, which helps people learn.  Markets are like this;
+bureaucracies are like this; democracy is like this; scientific disciplines are
+like this.  <a href="#ncollective" name="bcollective">[10]</a> And cultural tradition are like this.
+
+<P>Let me quote from an old book that had a lot of influence on me:
+
+<blockquote>Intellect is the capitalized and communal form of live
+intelligence; it is intelligence stored up and made into habits of discipline,
+signs and symbols of meaning, chains of reasoning and spurs to emotion --- a
+shorthand and a wireless by which the mind can skip connectives, recognize
+ability, and communicate truth.  Intellect is at once a body of common
+knowledge and the channels through which the right particle of it can be
+brought to bear quickly, without the effort of redemonstration, on the matter
+in hand.
+	<br>Intellect is community property and can be handed down.  We all
+know what we mean by an intellectual tradition, localized here or there; but we
+do not speak of a "tradition of intelligence," for intelligence sprouts where
+it will....  And though Intellect neither implies nor precludes intelligence,
+two of its uses are --- to make up for the lack of intelligence and to amplify
+the force of it by giving it quick recognition and apt embodiment.
+	<br>For intelligence wherever found is an individual and private
+possession; it dies with the owner unless he embodies it in more or less
+lasting form.  Intellect is on the contrary a product of social effort and an
+acquirement....  Intellect is an institution; it stands up as it were by
+itself, apart from the possessors of intelligence, even though they alone could
+rebuild it if it should be destroyed....
+	<br>The distinction becomes unmistakable if one thinks of the alphabet
+--- a product of successive acts of intelligence which, when completed, turned
+into one of the indispensable furnishings of the House of Intellect.  To learn
+the alphabet calls for no great intelligence: millions learn it who could never
+have invented it; just as millions of intelligent people have lived and died
+without learning it --- for example, Charlemagne.
+        <br>The alphabet is a fundamental form to bear in mind while discussing ... the Intellect, because intellectual work here defined presupposes the concentration and continuity, the self-awareness and articulate precision, which can only be achieved through some firm record of fluent thought; that is, Intellect presupposes Literacy.
+        <br>But it soon needs more.  Being by definition self-aware, Intellect creates linguistic and other conventions, it multiplies places and means of communication....
+        <br>The need for rules is a point of difficulty for those who, wrongly equating Intellect with intelligence, balk at the mere mention of forms and
+constraints --- fetters, as they think, on the "free mind" for whose sake they are quick to feel indignant, while they associate everything dull and retrograde with the word "convention".  Here again the alphabet is suggestive: it is a device of limitless and therefore "free" application.  You can combine its elements in millions of ways to refer to an infinity of things in hundreds of tongues, including the mathematical.  But its order and its shapes are rigid.  You cannot look up the simplest word in any dictionary, you cannot work with books or in a laboratory, you cannot find your friend's telephone number, unless you know the letters in their arbitrary forms and conventional order.
+	<P>---<a href="http://bactra.org/notebooks/barzun.html">Jacques Barzun</a>, <a href="https://books.google.com/books?id=DGFW5C9GMFgC"><cite>The House of Intellect</cite> (New York: Harper, 1959)</a>, pp. 3--6</blockquote>
+
+<P>A <em>huge</em> amount of cultural and especially intellectual tradition
+consists of formulas, templates, conventions, and indeed <a href="http://bactra.org/reviews/propp-morphology.html">tropes</a> and
+stereotypes.  To some extent this is to reduce the cognitive burden on
+creators: this has been extensively studied for oral culture,
+such as <a href="https://chs.harvard.edu/book/lord-albert-bates-the-singer-of-tales/">oral epics</a>.  But formulas also reduce the cognitive burden on
+people <em>receiving</em> communications.  Scientific papers, for instance,
+within any one field have an incredibly stereotyped organization, as well as
+using <a href="http://bactra.org/weblog/algae-2007-09.html#harris">very formulaic language</a>.  One could imagine a world where every paper was
+supposed to be a daring exploration of style as well as content, but in reality
+readers want to be able to check what the reagents were, or figure out which
+optimization algorithm was used, and the formulaic structure makes that much
+easier.  This is <a href="https://www.programmablemutter.com/p/a-new-piece-in-the-economist-theres">boiler-plate and ritual</a>, yes, but it's
+not <em>just</em> boiler-plate and ritual, or at least not <em>pointless</em>
+ritual <a href="#nstinchcombe" name="bstinchcombe">[11]</a>.
+
+<P>Or, rather, the formulas make things easier to create and to
+comprehend <em>once you have learned the formulas</em>.  The ordinary way of
+doing so is to immerse yourself in artifacts of the tradition until the
+formulas begin to seep in, and to try your hand at making such artifacts
+yourself, ideally under the supervision of someone who already has grasped the
+tradition.  (The point of those efforts was not really to have the artifacts,
+but to internalize the forms.)  Many of the formulas are <em>not</em>
+articulated consciously, even by those who are deeply immersed in the
+tradition.
+
+<P>Large models have learned nearly all of the formulas, templates, tropes
+and stereotypes.  (They're probability models of text sequences, after all.)
+To use Barzun's distinction, they will not put creative <em>intelligence</em>
+on tap, but rather stored and accumulated <em>intellect</em>.  <em>If</em> they
+succeed in making people smarter, it will be by giving them access to the
+external forms of a myriad traditions.
+
+<P>None of this is to say that large models are an unambiguous good thing:
+<ul>
+<li>Maybe giving people access to the exoteric forms of tradition, without
+internalizing the habits that went along with them, is <a href="https://thewalrus.ca/i-used-to-teach-students-now-i-catch-chatgpt-cheats">going to be a
+disaster</a>.
+<li> These technologies are already giving
+us <a href="https://www.programmablemutter.com/p/the-political-economy-of-ai">entirely
+new political-economic struggles, especially about rewarding (or not) the
+creation of original content</a>.
+<li> As statistical summaries of large corpora, the models
+are <em>intrinsically</em> going to have a hard time dealing with rare
+situations.  (More exactly: If there's an option, in model training, to do a
+little bit better in a very common situation at the cost of doing a lot worse
+in a very rare situation, the training process is going to take it, because it
+improves average performance.)  In other words: sucks to try to use them to
+communicate unusual ideas, especially ideas that are rare because they are
+genuinely new.
+<li> <a href="http://bactra.org/weblog/315.html">Every social technology has its ways of going horribly wrong</a>.  Often those
+arise from the kinds of information they ignore, which are also what make them
+useful.  We know something about how markets fail, and bureaucracies, and (oh
+boy) democracies.  We have no idea, yet, about the social-technology
+failure-modes of large models.
+</ul>
+
+<P>These are just a few of the very real issues which surround 
+these technologies.
+(<a href="http://bactra.org/notebooks/ethics-politics-data-mining.html">There
+are plenty more.</a>)  Spinning myths about <a href="https://idlewords.com/talks/superintelligence.htm">superintelligence</a> will not help us deal with them;
+seeing them for what they are will.
+
+
+
+
+
+
+
+
+
+
+
+<P><span class="blognotes"><a name="nsperber">[1]</a>: I first learned to appreciate the importance, in cultural transmission, of the alternation between public, external representations and inner, mental content by reading Dan Sperber's <a href="http://bactra.org/reviews/explaining-culture/"><cite>Explaining Culture</cite></a>.  <a href="#bsperber">^</a></span>
+
+
+<P><span class="blognotes"><a name="ngopnikism">[2]</a>: I <em>think</em> I coined the term "Gopnikism" in late 2022 or early 2023, but it's possible I got it from someone else.  (The most plausible source
+however is Henry, and he's pretty sure he picked it up from me.) <a href="#bgopnikism">^</a></span>
+
+<P><span class="blognotes"><a name="nthereisnow">[3]</a>: People have been telling the joke about
+asking a supercomputer "Is there a god?" and it answering "There
+is <em>now</em>" since the 1950s.  Considering what computers were like back
+then, I contend it's pretty obvious that some part of (some of)
+us <em>wants</em> to spin myths around these
+machines. <a href="#bthereisnow">^</a></span>
+
+<P><span class="blognotes"><a name="nsingularity">[4]</a>: These myths have also hybridized with a
+bizarre conviction that "this function increases monotonically" implies "this
+function goes to infinity", or even "this function goes to infinity <em>in
+finite time</em>".  When this kind of reasoning grips people who, in other
+contexts, display a perfectly sound grasp of pre-calculus math, something is
+up.  Again: mythic thinking.  <a href="#bsingularity">^</a></span>
+
+<P><span class="blognotes"><a name="ntilting">[5]</a>: Something we didn't elaborate on in the
+paper, and I am not going to do justice to here, is that one could 
+deliberately <em>not</em> match the distribution of the training corpus
+-- one can learn some <em>different</em> distribution.  Of course to some
+extent this is what reinforcement learning from human feedback (and the like)
+aims at, but I think the possibilities here are huge.  Nearly the only
+<em>artistically</em> interesting AI image generation I've seen is a hobbyist
+project with a custom model generating pictures of a fantasy world, facilitated
+by creating a large artificial vocabulary for both style and content, and (by
+this point) almost exclusively training on the output of previous iterations of
+the model.  In many ways, the model itself, rather than its images, is the
+artwork.  (I am being a bit vague because I am not sure how much attention the
+projector wants.)  Without suggesting that everything needs to be, as it were,
+postcards
+from <a href="http://bactra.org/weblog/algae-2007-07.html#tlon">Tl&ouml;n</a>,
+the question of when and how to "tilt" the distribution of large training
+corpora to achieve specific effects seems at once technically interesting and
+potentially very useful.  <a href="#btilting">^</a></span>
+
+<P><span class="blognotes"><a name="ntorrent">[6]</a>: For values of "we" which include "the sort of
+people who pirate huge numbers of novels" and
+<a href="https://www.theatlantic.com/technology/archive/2025/03/libgen-meta-openai/682093/">"the
+sort of people who torrent those pirated novel collections on to corporate
+machines"</a>. <a href="#btorrent">^</a></span>
+
+<P><span class="blognotes"><a name="nbotsonbots">[7]</a>: If the RLHF workers are,
+like <a href="http://arxiv.org/abs/2306.07899">increasing numbers of online
+crowd-sourced workers</a>, themselves using bots, we get a chain of technical
+mediations, but just a chain and not a loop.  <a href="#bbotsonbots">^</a></span>
+
+
+<P><span class="blognotes"><a name="nmarkovgoal">[8]</a>: I imprinted strongly enough
+on <a href="http://bactra.org/notebooks/cybernetics.html">cybernetics</a> that
+part of me wants to argue that an LLM, as an ergodic Markov
+chain, <em>does</em> have a goal after all.  This is
+to <a href="http://bactra.org/notebooks/nn-attention-and-transformers.html#invariantdist">forget
+the prompt entirely and sample forever from its invariant distribution</a>.  On
+average, every token it produces returns it, bit by bit, towards that
+equilibrium.  This is not what people have in
+mind.  <a href="#bmarkovgoal">^</a></span>
+
+<P><span class="blognotes"><a name="nnotai">[9]</a>: Strictly speaking, they never mention the phrase
+"artificial intelligence", but they do discuss the work of John McCarthy et
+al., so I take the <em>absence</em> of that phrase to be meaningful.
+Cf. Simon's <cite>The Sciences of the Artificial</cite>, "The phrase
+'artificial intelligence' ... was coined, I think, right on the Charles River,
+at MIT. Our own research group at Rand and Carnegie Mellon University have
+preferred phrases like 'complex information processing' and 'simulation of
+cognitive processes.' ... At any rate, 'artificial intelligence' seems to be
+here to stay, and it may prove easier to cleanse the phrase than to dispense
+with it. In time it will become sufficiently idiomatic that it will no longer
+be the target of cheap rhetoric."  (I quote from p. 4 of the third edition [MIT
+Press, 1996], but the passage dates back to the first edition of 1969.)
+Simon's hope has, needless to say, not exactly been
+achieved. <a href="#bnotai">^</a></span>
+
+<P><span class="blognotes"><a name="ncollective">[10]</a>: <a href="http://bactra.org/weblog/918.html">Markets</a>, bureaucracies, <a href="http://bactra.org/weblog/917.html">democracies</a> and
+disciplines are also all ways of <a href="http://bactra.org/notebooks/collective-cognition.html">accomplishing feats beyond the reach of
+individual human minds</a>.  I am not sure that cultural traditions are, too;
+and if large models are, I have no idea what those feats might be.  (Maybe we'll find out.)  <a href="#bcollective">^</a></span>
+
+
+<P><span class="blognotes"><a name="nstinchcombe">[11]</a>: Incorporated by reference: Arthur Stinchcombe's <a href="https://press.uchicago.edu/ucp/books/book/chicago/W/bo3622920.html"><cite>When Formality Works</cite></a>, which I will write about at length one of these decades. <a href="#bstinchcombe">^</a></span>
+
+
+<P><strong>Update</strong>, later the same day: Fixed a few annoying typos.
+Also, it is indeed coincidence that Brad DeLong posted <a href="https://braddelong.substack.com/p/chatgpt-claude-gemini-and-co-they">ChatGPT, Claude, Gemini, &amp; Co.: They Are Not Brains, They Are Kernel-Smoother Functions</a> the same day.
+
+<P><strong>Update</strong>, 28 April 2025: Since there were some questions
+about this, the use of the words "intelligence" and "intellect" in my quotation
+from Barzun is not due to any translator.  While he was a native speaker of
+French, by the time he wrote <cite>The House of Intellect</cite> he had been
+living and teaching in America, and writing in English, for some decades.
+
+<P><strong>Update</strong>, 20 March 2026: Further to the argument, by <a href="https://www.programmablemutter.com/p/large-language-models-as-the-tales">Henry</a> and <a href="https://bactra.org/weblog/aware-of-all-internet-traditions.html">me</a>.
+
+
+<P><span class="blognotes">
+<a href="cat_selfcentered.html">Self-Centered</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_the_collective_use_and_evolution_of_concepts.html">The Collective Use and Evolution of Concepts</a>;
+<a href="cat_cognition.html">Minds, Brains, and Neurons</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 16, 2025 12:25 | <a href="http://bactra.org/weblog/feral-library-card-catalogs.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

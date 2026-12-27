@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Friday Cat Blogging (<em>Son et Lumi&egrave;re</em> Issue of Science Geek Edition)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 22, 2005</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/368.html">&laquo; Common Notions</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/370.html">"Every word she says is a lie, including 'and' and 'the'" &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Friday Cat Blogging (<em>Son et Lumi&egrave;re</em> Issue of Science Geek Edition)</h3>
+
+<P>
+
+
+<P>A lot of work on neural computation just looks at understanding how animals
+process information coming from a single sense, but of course our ears don't
+shut off when we look at something, and it's well-established on a behavioral
+level that you can get more of a response with a noise and a flash than with
+either alone.  Here is a careful paper looking at the neural basis of such
+multisensory integration in cats.
+
+<dl>
+<dt>Terrence R. Stanford, Stephan Quessy, and Barry E. Stein, "Evaluating the
+Operations Underlying Multisensory Integration in the Cat Superior
+Colliculus", <a
+href="http://dx.doi.org/10.1523/JNEUROSCI.5095-04.2005"><cite>The Journal of
+Neuroscience</cite> <strong>25</strong> (2005): 6499--6508</a></dt>
+<dd><em>Abstract</em>: It is well established that superior colliculus (SC)
+multisensory neurons integrate cues from different senses; however, the
+mechanisms responsible for producing multisensory responses are poorly
+understood.  Previous studies have shown that spatially congruent cues from
+different modalities (e.g., auditory and visual) yield enhanced responses and
+that the greatest relative enhancements occur for combinations of the least
+effective modality-specific stimuli.  Although these phenomena are well
+documented, little is known about the mechanisms that underlie them, because no
+study has systematically examined the operation that multisensory neurons
+perform on their modality-specific inputs.  The goal of this study was to
+evaluate the computations that multisensory neurons perform in combining the
+influences of stimuli from two modalities.  The extracellular activities of
+single neurons in the SC of the cat were recorded in response to visual,
+auditory, and bimodal visual-auditory stimulation.  Each neuron was tested
+across a range of stimulus intensities and multisensory responses evaluated
+against the null hypothesis of simple summation of unisensory influences.  We
+found that the multisensory response could be superadditive, additive, or
+subadditive but that the computation was strongly dictated by the efficacies of
+the modality-specific stimulus components.  Superadditivity was most common
+within a restricted range of near-threshold stimulus efficacies, whereas for
+the majority of stimuli, response magnitudes were consistent with the linear
+summation of modality-specific influences. In addition to providing a
+constraint for developing models of multisensory integration, the relationship
+between response mode and stimulus efficacy emphasizes the importance of
+considering stimulus parameters when inducing or interpreting multisensory
+phenomena.</dd>
+</dl>
+
+<P>They start with individual spike-trains, and use those to build
+post-stimulus time histograms for the spiking rate, but mostly they on the
+number of spikes evoked in the first 50 ms after the stimulus, which assumes a
+kind of rate coding.  (No attempt at working out a temporal code is made here.)
+They do, however, do a pretty thorough job of analyzing the rates, including a
+nice null model of additivity (using the rastergrams), and corrections for
+spontaneous activity.  The abstract does a pretty good job of summarizing the
+results of this analysis.  They use them to suggest a simple and attract model,
+but dash those hopes a few paragraphs later.
+
+<blockquote>That most multisensory interactions were consistent with simple
+summation of modality-specific influences suggests that a very basic linear
+model of the SC might account for many of the current observations. For
+example, the fact that superadditive interactions were common only in response
+to combinations of very weak modality-specific stimuli suggests that such
+superadditivity reflects temporal summation of the [post-synaptic potentials]
+consequent to near-threshold activity on the auditory and visual input
+channels. Subadditive interactions were relatively uncommon; however, their
+correspondence with combinations of the most effective stimuli could likewise
+be the simple consequence of approaching an intrinsic firing frequency limit of
+the SC neuron. In principle, a qualitatively similar relationship between
+computational mode and stimulus efficacy could be produced by an
+integrate-and-fire model that includes threshold and saturating
+nonlinearities. [p. 6506]</blockquote>
+
+<P>Alas, as they say, such a nice near-linear model has two fatal flaws.
+First, it doesn't account for the variability among neurons, and the fact that
+"few displayed the transition in its entirety from superadditivity to
+subadditivity".  Second, the SC gets input from the cortex as well as from the
+sense organs, and while blocking cortical input leaves modality-specific
+responses alone, it eliminates multi-modal enhancement, which is not compatible
+with the near-linear model.
+
+<P>As you may have guessed, there is no feline cuteness to the paper at all,
+though I am happy to report that "[a]t the end of an experiment, injection of
+anesthetics and paralytics was terminated, and animal [<em>sic</em>] was
+allowed to recover normal respiration and locomotion before being returned to
+its home cage" (p. 6500).
+
+<P><a href="http://bactra.org/weblog/cat_friday_cat_blogging.html">Friday Cat Blogging</a>;
+<a href="http://bactra.org/weblog/cat_cognition.html">Minds, Brains, and Neurons</a>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 22, 2005 13:32 | <a href="http://bactra.org/weblog/369.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

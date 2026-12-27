@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Some Bayesian Finger-Puzzle Exercises, or: Often Wrong, Never In Doubt</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">March 26, 2009</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/605.html">&laquo; Where Did the Steelworkers Go?</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/607.html">Another Idle Question &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Some Bayesian Finger-Puzzle Exercises, or: Often Wrong, Never In Doubt</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Clearing out my drafts
+folder.  600+ words on some examples that I cut from
+a <a href="http://bactra.org/weblog/601.html">recent manuscript</a>.  Only of
+interest to (bored) statisticians.</blockquote>
+
+<P>The theme here is to construct some simple yet pointed examples where
+Bayesian inference goes wrong, though the data-generating processes are
+well-behaved, and the priors look harmless enough.  In reality,
+however, <a href="http://www.stat.cmu.edu/~kass/papers/rules.pdf">there is no
+such thing as an prior without bias</a>, and in these examples the bias is so
+strong that Bayesian learning reaches absurd conclusions.
+
+<h4>Example 1</h4>
+
+<P>The data <em>X<sub>i</sub></em>, <em>i</em>=1,2,3,..., come from a 50/50
+mixture of two Gaussians, with means at -1 and +1, both with standard deviation
+1.  (They are independent and identically distributed.)  The prior, by
+coincidence, is a 50/50 mix of two Gaussians, located at -1 and +1, both with
+standard deviation 1.  So initially the posterior predictive distribution
+coincides <em>exactly</em> with the actual data-generating distribution.
+After <em>n</em> observations <em>x</em><sub>1</sub>,
+... <em>x</em><sub><em>n</em></sub>, whose sum is <em>z</em>, the
+log-likelihood ratio <em>L</em>(+1)/<em>L</em>(-1)
+is <em>e</em><sup>2<em>z</em></sup>.  Hence the posterior probability that the
+expectation is +1 is 1/(1+<em>e</em><sup>-2<em>z</em></sup>), and the posterior
+probability that the expectation is -1 is
+1/(1+<em>e</em><sup>2<em>z</em></sup>).  The sufficient statistic <em>z</em>
+itself follows an unbiased random walk, meaning that as <em>n</em> grows it
+tends to get further and further away from the origin, with a typical size
+growing roughly like <em>n</em><sup>1/2</sup>.  It does keep returning to the
+origin, at intervals dictated by the arc sine law, but it spends more and more
+of its time very far away from it.  The posterior estimate of the mean thus
+wanders from being close to +1 to being close to -1 and back erratically,
+hardly ever spending time near zero, even though (from the law of large
+numbers) the sample mean converges to zero.
+
+<P>This figure shows typical sample paths for <em>z</em>, for the posterior
+probability of the +1 mode, and for the relative entropy of the predictive
+distribution from the data-generating distribution.  (The latter is calculated
+by Monte Carlo since I've forgotten how to integrate, so some of the fuzziness
+is MC
+noise.)  <a
+href="http://bactra.org/sloth/bayesian-finger-exercise-1.R">Here</a> is the R
+code.
+
+<center>
+<a href="http://bactra.org/sloth/bayesian-finger-exercise-1.pdf"><img src="http://bactra.org/sloth/bayesian-finger-exercise-1.jpg" width=300 alt="click for full-size PDF" title="click for full-size PDF"></a>
+</center>
+
+<P><em>Exercise 1:</em> Confirm those calculations for the likelihood ratio and
+so for the posterior.
+
+<P><em>Exercise 2:</em> Find the expected log-likelihood of an arbitrary-mean
+unit-variance Gaussian under this data-generating distribution.
+
+<h4>Example 2</h4>
+
+<P>Keep the same data-generating distribution, but now let the prior be
+the <a href="http://en.wikipedia.org/wiki/Conjugate_prior">conjugate prior</a>
+for a Gaussian, namely another Gaussian, centered at zero.  The posterior is
+then another Gaussian, which is a function of the sample mean, since the latter
+is a sufficient statistic for the problem.
+
+<P><em>Exercise 3:</em> Find the mean and variance of the posterior
+distribution as functions of the sample mean.  (You could look them up, but
+that would be cheating.)
+
+<P>As we get more and more data, the sample mean of converges almost surely to
+zero (by the law of large numbers), which here drives the mean and variance of
+the posterior to zero almost surely as well.  In other words, the Bayesian
+becomes dogmatically certain that the data are distributed according to a
+standard Gaussian with mean 0 and variance 1.  This is so even though the
+sample variance almost surely converges to the true variance, which is 2.  This
+Bayesian, then, is certain that the data are really not that variable,
+and <em>any time now</em> will start settling down.
+
+<P><em>Exercise 4:</em> Suppose that we take the prior from the previous
+example, set it to 0 on the interval [-1,+1], and increase the prior everywhere
+else by a constant factor to keep it normalized.  Show that the posterior
+density at every point except -1 and +1 will go to zero.  (Hint: use exercise 2
+and see <a href="http://arxiv.org/abs/0901.1342">here</a>.)
+
+<P><strong>Update</strong> in response to e-mails, 27 March: No, I'm not saying
+that actual Bayesian statisticians are this dumb.  A sensible practitioner
+would, as <a href="http://www.stat.columbia.edu/~gelman/blog">Andy Gelman
+always recommends</a>, run a posterior predictive check, and discover that his
+estimated model looks nothing at all like the data.  But that sort of thing is
+completely outside the formal apparatus of Bayesian inference.  What amuses me
+in these examples is that the formal machinery becomes so certain while being
+so wrong, while starting from the right answer (and this while Theorem 5 from
+my paper still applies!).  See the second post by Brad DeLong, linked to below.
+
+
+<p><em>Manual trackback</em>: <a href="http://delong.typepad.com/sdj/2009/03/cosma-shalizi-waterboards-the-rev-dr-thomas-bayes.html">Brad DeLong</a>; <a href="http://delong.typepad.com/sdj/2009/03/cosma-shalizi-takes-me-to-probability-school-or-is-it-philosophy-school.html">and again Brad DeLong</a> (with a simpler version of example 1!); <a href="http://tsm2.blogspot.com/2009/03/theology-and-probability.html">The Statistical Mechanic</a>
+
+<P><span class="blognotes">
+<A href="http://bactra.org/weblog/cat_bayes.html">Bayes, anti-Bayes</a>;
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at March 26, 2009 10:45 | <a href="http://bactra.org/weblog/606.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

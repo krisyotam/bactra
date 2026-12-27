@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, September 2024</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">September 30, 2024</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, September 2024</h3>
+
+<P>
+
+
+<em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention
+conservation notice</a>:</em> I have no taste, and no qualifications to opine
+on <a href="http://bactra.org/notebooks/world-history.html">world history</a>,
+or even
+on <a href="http://bactra.org/notebooks/random-matrix-theory.html">random
+matrix theory</a>.  Also, most of my reading this month was done
+at odd hours and/or while chasing after a toddler, so I'm less reliable and more
+cranky than usual.
+
+<dl>
+<dt><a href="https://www.cfm.com/our-board/">Marc Potters</a> and <a href="https://www.cfm.com/our-board/">Jean-Philippe Bouchaud</a>, <cite><a href="https://bookshop.org/a/124828/9781108488082" name="potters-bouchaud">A First Course in Random Matrix Theory: for Physicists, Engineers and Data Scientists</a></cite>, <a href="https://doi.org/10.1017/9781108768900">doi:10.1017/9781108768900</a>
+<dd>I learned <em>of</em> random matrix theory in graduate school; because of
+my weird path, it was from
+May's <cite><a href="https://doi.org/10.2307/j.ctvs32rq4">Stability and
+Complexity in Model Ecosystems</a></cite>, which I read in 1995--1996.  (I
+never studied nuclear physics and so didn't encounter Wigner's ideas about
+random Hamiltonians.)  In the ensuing nearly-thirty-years, I've been more or
+less aware that it exists as a subject, providing opaquely-named results about
+the distributions of eigenvectors of matrices randomly sampled from various
+distributions.  It has, however, become clear to me that it's relevant to
+multiple projects I want to pursue, and since I don't have one student working
+on all of them, I decided to buckle down and learn some math.  Fortunately,
+nowadays this means downloading a pile of textbooks; this is the first of my
+pile which I've finished.
+<dd>The thing I feel most confident in saying about the book, given my
+confessed newbie-ness, is that Potters and Bouchaud are not kidding about their
+subtitle.  This is very, very much physicists' math, which is to say the kind
+of thing mathematicians call "heuristic" when they're feeling
+magnanimous <a href="#n1" name="b1">*</a>.  I am still OK with this, despite
+years of using and teaching probability theory at a rather different level of
+rigor/finickiness, but I can imagine <a href="algae-2022-09.html#talagrand">heads exploding</a> if those with the wrong
+background tried to learn from this book.  (To be clear, I think more larval
+statisticians should learn to do physicists' math, because it <em>is</em>
+really good heuristically.)
+<dd>To say just a little about the content, the main tool in here is the "Stieljtes transform", which for an $N\times N$ matrix $\mathbf{A}$ with eigenvalues $\lambda_1, \ldots \lambda_N$ is a complex-valued function of a complex argument $z$,
+\[
+g^{\mathbf{A}}_N(z) = \frac{1}{N}\sum_{i=1}^{N}{\frac{1}{z-\lambda_i}}
+\]
+This can actually be seen as a <a href="http://bactra.org/notebooks/cumulants.html">moment-generating function</a>, where the $k^{\mathrm{th}}$ "moment" is the normalized trace of $\mathbf{A^k}$, i.e., $N^{-1} \mathrm{tr}{\mathbf{A}^k}$.  (Somewhat unusually for a moment generating function, the dummy variable is $1/z$, not $z$, and one takes the limit of $|z| \rightarrow \infty$ instead of $\rightarrow 0$.)
+<dd>The hopes are that (i) $g_N$ will converge to a limiting function as
+$N\rightarrow\infty$, \[ g(z) = \int{\frac{\rho(d\lambda)}{z-\lambda}} \] and
+(ii) the limiting distribution $\rho$ of eigenvalues can be extracted from
+$g(z)$.  The second hope is actually less problematic
+mathematically <a href="#n2" name="b2">**</a>.  Hope (i), the existence of a
+limiting function, is just <em>assumed</em> here.  At a very high level,
+Potters and Bouchaud's mode of approach is to derive an expression for $g_N(z)$
+in terms of $g_{N-1}(z)$, and then invoke the assumption (i), to get a single
+self-consistent equation for the limiting $g(z)$.  There are typically multiple
+solutions to these equations, but also usually only one that makes sense, so
+the others are ignored <a href="#n3" name="b3">***</a>.
+<dd>At this very high level, Potters and Bouchaud derive limiting distributions
+of eigenvalues, and in some cases eigenvectors, for a lot of distributions of
+matrices with random entries: symmetric matrices with IID Gaussian entries,
+Hermitian matrices with complex Gaussian entries, sample covariance matrices,
+etc.  They also develop results for deterministic matrices perturbed by random
+noise, and a whole alternate set of derivations based on the <a href="">replica
+trick</a> from spin glass theory, which I do not feel up to explaining.  These
+are then carefully applied to topics in estimating sample covariance matrices,
+especially in the high-dimensional limit where the number of variables grows
+with the number of observations.  This in turn feeds in to a final chapter on designing <a href="http://bactra.org/reviews/fox-rational-market/">optimal portfolios</a> when covariances have to be estimated by mortals, rather than being revealed by the Oracle.
+<dd>My main dis-satisfaction with the book is that I left it without any real
+feeling for <em>why</em> the eigenvalue density of symmetric Gaussian matrices
+with standard deviation $\sigma$ approaches $\rho(x) = \frac{\sqrt{4\sigma^2 -
+x^2}}{2\pi \sigma^2}$, but other ensembles have different limiting
+distributions.  (E.g., <em>why</em> is the limiting distribution only supported
+on $[-2\sigma, 2\sigma]$, rather than having, say, unbounded support with
+sub-exponential tails?)  That is, for all the physicists' tricks used to get
+solution, I feel a certain lack of "physical insight" into the forms of the
+solutions.  Whether any further study will make me happier on this score, I couldn't say.  In the meanwhile, I'm glad I read this, and I feel more prepared to tackle the more mathematically rigorous books in my stack, and even to make some headway on my projects.  <a href="http://bactra.org/weblog/algae-2024-09.html#potters-bouchaud" name="potters-bouchaud">&sect;</a>
+
+<dd><span class="blognotes"><a name="n1">*</a>: As an early example, a key step
+in deriving a key result (pp. 21--23) is to get the asymptotic expected value
+of such-and-such a random variable.  Using
+a <a href="https://en.wikipedia.org/wiki/Schur_complement">clever trick for
+computing the elements of an inverse matrix in terms of sub-matrices</a>, they
+get a formula for the expected value of the reciprocal of that variable.  They
+then say (eq. 2.33 on p. 22) that this is clearly the reciprocal of the desired
+limiting expected value, because after all fluctuations must be
+vanishing. <a href="#b1">^</a></span>
+<dd><span class="blognotes"><a name="n2">**</a>: We consider $z$ approaching the real axis from below, say $z=x-i\eta$ for small $\eta$.  Some algebraic manipulation then makes the imaginary part of $g(x-i\eta)$ look like the convolution of the eigenvalue density $\rho$ with a <a href="https://en.wikipedia.org/wiki/Cauchy_distribution">Cauchy kernel</a> of bandwidth $\eta$.  A deconvolution argument then gives $\lim_{\eta \downarrow 0}{\mathrm{Im}(gx-i\eta)} = \pi \rho(x)$.  This can be approximated with a finite value of $N$ and $\eta$ (p. 26 discusses the numerical error). <a href="#b2">^</a></span>
+<dd><span class="blognotes"><a name="n3">***</a>: There is an interesting question about physicists' math here, actually.  Sometimes we pick and choose among options that, as sheer mathematics, seem equally good, we "discard unphysical solutions".  But sometimes we insist that counter-intuitive or even bizarre possibilities which are licensed by the math have to be taken seriously, physically (not <em>quite</em> "shut up and calculate" in its original intention, but close).  I suspect that knowing when to do one rather than the other is part of the art of being a good theoretical physicist... <a href="#b3">^</a></span>
+
+<dt><a href="https://en.wikipedia.org/wiki/Fernand_Braudel">Fernand Braudel</a>, <cite><a href="https://bookshop.org/a/124828/9780520081161" name="braudel">The Perspective of the World</a></cite>, volume 3 of <cite>Civilization and Capitalism, 15th--18th Century</cite>
+<dd>This is the concluding volume of Braudel's trilogy, where he tries (as the
+English title indicates) to give a picture of how the world-as-a-whole worked
+during this period.  It's definitely the volume I find least satisfying.
+Braudel organizes everything around a notion of "world economies" borrowed from
+Immanuel Wallerstein
+(an <a href="https://www.jstor.org/stable/2779368">unfortunate choice of
+guide</a>), postulating that these are always centered on a single dominating
+city, and spends a lot of his time tracking the shifts of what he says is the
+dominating city of the European world economy.  But by his own definition of
+world economy, I don't see how there was more than one during his period,
+because all his other "world economies (East Asia, India, sub-Saharan Africa,
+the Americas, etc., etc.) were all tied in to the same economic system as
+western-and-central Europe.  In fact, Braudel goes on at great length about
+these ties!  (At most, Australia and Oceania might have been outside the world
+economy during this period.)  This is also the volume where the, let us say,
+eccentricity of Braudel's economic thought began to press on me
+<a href="#nbraudelecon" name="bbraudelecon">*</a>. It was his discussions of
+cycles, "the conjuncture" and time-series decomposition which however truly
+irritated me.  Or, rather, it made me want to sit him down and give him a
+lecture on the <a href="666.html">Yule-Slutsky effect</a>, because I am quite
+certain he was smart enough to grasp it <a href="#nslutsky"
+name="bslutsky">**</a>.  --- All these remarks are, of course, the height of
+presumption on my part.  <a href="http://bactra.org/weblog/algae-2024-09.html#braudel" name="braudel">&sect;</a>
+<dd><a href="algae-2024-08.html#braudel">Previously</a>.
+
+<dd><span class="blognotes"><a name="nbraudelecon">*</a>: After quoting a detailed passage from Ricardo about how both Portugal and England are better off if the former grows wine and the latter grows wheat and they exchange, Braudel spends many pages going over how Portuguese wine-growers came to rely on credit from English merchants.  Stipulating that this is all true, and even stipulating that in some sense those English merchants dominated the Portuguese vintners, it does not refute Ricardo!  (The cooperative socialist commonwealth will care <em>very much</em> about comparative advantage.) Or, again, Braudel repeatedly talks about how certain cities or countries were dis-advantaged by their high wages, without ever considering that some employers there must have felt those wages were worth paying.  Indeed <em>many</em> employers there must have, or those would not have been the prevailing wages. --- In general, I sympathize with wanting to rescue older perspectives, here those of the mercantilists, from the condescension of posterity, but I think Braudel takes that too far, to the detriment of his understanding of his material. <a href="#bbraudelecon">^</a></span>
+<dd><span class="blognotes"><a name="nslutsky">**</a>: To be fair, there are some hints in those passages that Braudel might have been happy to accept <a href="https://www.minneapolisfed.org/article/2009/the-meaning-of-slutsky">Slutsky's perspective</a> on the effect.  Namely: the appearance of low-frequency cycles is the natural consequence of high-frequency noise (what Braudel would call "events") whose effects just take time to work their way through the economic system.  (This reminds me that I need to actually read <a href="https://www.routledge.com/EE-Slutsky-as-Economist-and-Mathematician-Crossing-the-Limits-of-Knowledge/Barnett/p/book/9781138807808?srsltid=AfmBOoqvCuILX5qAWpK0MzgIAIw0SvO4aUdblEKZ0u1ZHZ_2twrug8z4">Barnett's biography of Slutsky</a> one of these years.)  <a href="#bslutsky">^</a></span>
+
+<dt><a href="http://mirtamimansary.com">Tamim Ansary</a>, <cite><a href="https://bookshop.org/a/124828/9781610397964" name="ansary">The Invention of Yesterday: A 50,000-Year History of Human Culture, Conflict, and Connection</a></cite>
+<dd>It's not quite true to say that this is an attempt to write <a href="algae-2010-02.html#hodgson">Marshall Hodgson's never-completed world history</a> as a volume of pop history.  This is not quite true because it is also, and equally,
+inspired by McNeill and McNeill's <cite><a href="https://bookshop.org/a/124828/9780393051797">The Human Web</a></cite>.  The result is extremely engaging, and while I didn't particularly <em>learn</em> from it, I daresay most of the prospective audience will not, in fact, have read as widely
+in Ansary's sources as I happen to have done.    <a href="http://bactra.org/weblog/algae-2024-09.html#ansary" name="ansary">&sect;</a>
+<dd><em>Errata</em>: When describing Mesopotamian civilizations, Ansary repeatedly refers to Sumerian as a Semitic language, which is <a href="https://en.wikipedia.org/wiki/Sumerian_language#Classification">wrong</a>.  This is not particularly consequential, and I didn't notice any other errors of fact.
+<dd><em>Disclaimer</em>: My grandfather and Ansary's father were friends, so
+he's a family connection.
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_writing_for_antiquity.html">Writing for Antiquity</a>;
+<a href="cat_the_great_transformation.html">The Great Transformation</a>;
+<a href="cat_mathematics.html">Mathematics</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at September 30, 2024 23:59 | <a href="http://bactra.org/weblog/algae-2024-09.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

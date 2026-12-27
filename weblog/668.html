@@ -1,0 +1,344 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The World's Simplest Ergodic Theorem</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 02, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/667.html">&laquo; </a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/669.html"> &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The World's Simplest Ergodic Theorem</h3>
+
+<P>
+
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Equation-filled attempt at
+a teaching note on some theorems in mathematical probability and their
+statistical application.  (Plus an oblique swipe at
+macroeconomists.)</blockquote>
+
+<P>The "law of large numbers" says that averages of measurements calculated
+over increasingly large random samples converge on the averages calculated over
+the whole probability distribution; since that's a vague statement, there are
+actually several laws of large numbers, from the various ways of making this
+precise.  As traditionally stated, they assume that the measurements are all
+independent of each other.  Successive observations from a dynamical system or
+stochastic process are generally dependent on each other, so the laws of large
+numbers don't, strictly, apply, but they have analogs, called "ergodic
+theorems".
+(Blame <a href="http://plato.stanford.edu/entries/statphys-Boltzmann/">Boltzmann</a>.)
+Laws of large numbers and ergodic theorems are the foundations of statistics;
+they say that sufficiently large samples are representative of the underlying
+process, and so let us generalize from training data to future or
+currently-unobserved occurrences.
+
+<P>Here is the simplest route I know to such a theorem; I can't remember if I
+learned it from
+Prof. <a href="http://uw.physics.wisc.edu/~chubukov/">A. V. Chubukov</a>'s
+statistical mechanics class, or from Uriel Frisch's
+marvellous <cite><a href="https://bookshop.org/a/124828/9780521457132">Turbulence</a></cite>.
+Start with a sequence of random variables \( X_1, X_2, \ldots X_n \).  Assume
+that they all have the same (finite) mean <i>m</i> and the same (finite)
+variance <i>v</i>; also assume that the
+covariance, \( \mathbf{E}[X_t X_{t+h}] - \mathbf{E}[X_t]\mathbf{E}[X_{t+h}] \),
+depends only on the difference in times <i>h</i> and not on the starting
+time <i>t</i>.  (These assumptions together comprise "second-order" or "weak"
+or "wide-sense" stationarity.  Stationarity is <em>not</em> actually needed for
+ergodic theorems, one can get away with what's called "asymptotic mean
+stationarity", but stationarity simplifies the presentation here.)  Call this
+covariance \( c_h \).  We contemplate the arithmetic mean of
+the first <i>n</i> values in <i>X</i>, called the "time average":
+
+\[
+A_n = \frac{1}{n}\sum_{t=1}^{n}{X_t}
+\]
+
+<P>What is the expectation value of the time average?  Taking expectations
+is a linear operator, so
+
+\[
+\mathbf{E}[A_n] = \frac{1}{n}\sum_{t=1}^{n}{\mathbf{E}[X_t]} = \frac{n}{n}m = m
+\]
+
+which is re-assuring: the expectation of the time average is the common
+expectation.  What we need for an ergodic theorem is to show that as <i>n</i>
+grows, \( A_n \) tends, in some sense, to get closer and
+closer to its expectation value.
+
+<P>The most obvious sense we could try is for the variance
+of \( A_n \) to shrink as <i>n</i> grows.  Let's work
+out that variance, remembering that for any random
+variable <i>Y</i>, \( \mathrm{Var}[Y] = \mathbf{E}[Y^2] - {\left(\mathbf{E}[Y]\right)}^2 \).
+
+\[
+\begin{eqnarray*}
+\mathrm{Var}[A_n] & = & \mathbf{E}[A_n^2] - m^2\\
+& = & \frac{1}{n^2}\mathbf{E}\left[{\left(\sum_{t=1}^{n}{X_t}\right)}^2\right] - m^2\\
+& = & \frac{1}{n^2}\mathbf{E}\left[\sum_{t=1}^{n}{\sum_{s=1}^{n}{X_t X_s}}\right] - m^2\\
+& = & \frac{1}{n^2}\sum_{t=1}^{n}{\sum_{s=1}^{n}{\mathbf{E}\left[X_t X_s\right]}} - m^2\\
+& = & \frac{1}{n^2}\sum_{t=1}^{n}{\sum_{s=1}^{n}{ c_{s-t} + m^2}} - m^2\\
+& = & \frac{1}{n^2}\sum_{t=1}^{n}{\sum_{s=1}^{n}{ c_{s-t}}}\\
+& = & \frac{1}{n^2}\sum_{t=1}^{n}{\sum_{h=1-t}^{n-t}{ c_h}}
+\end{eqnarray*}
+\]
+
+<P>This used the linearity of expectations, and the definition of the
+covariances <i>c</i><sub><i>h</i></sub>.  Imagine that we write out all the
+covariances in an <i>n</i>*<i>n</i> matrix, and average them together; that's
+the variance of \( A_n \).  The entries on the diagonal of
+the matrix are all <i>c</i><sub>0</sub> = <i>v</i>, and the off-diagonal
+entries are symmetric, because (check this!) <i>c</i><sub>-<i>h</i></sub>
+= <i>c</i><sub><i>h</i></sub>.  So the sum over the whole matrix is the sum on
+the diagonal, plus twice the sum of what's above the diagonal.
+
+\[
+\mathrm{Var}[A_n] = \frac{v}{n} + \frac{2}{n^2}\sum_{t=1}^{n-1}{\sum_{h=1}^{n-t}{c_{h}}}
+\]
+
+<P>If the <i>X</i><sub><i>t</i></sub> were uncorrelated, we'd
+have <i>c</i><sub><i>h</i></sub> = 0 for all <i>h</i> > 0, so the variance of
+the time average would be <i>O</i>(<i>n</i><sup>-1</sup>).  Since independent
+random variables are necessarily uncorrelated (but not vice versa), we have
+just recovered a form of the law of large numbers for independent data.  How
+can we make the remaining part, the sum over the upper triangle of the
+covariance matrix, go to zero as well?
+
+<P>We need to recognize that it won't <em>automatically</em> do so.  The
+assumptions we've made so far are compatible with a process
+where <i>X</i><sub>1</sub> is chosen randomly, and then all subsequent
+observations are copies of it, so that then the variance of the time average
+is <i>v</i>, no matter how long the time series; this is the famous problem of
+checking a newspaper story by reading another copy of the same paper.  (More
+formally, in this situation <i>c</i><sub><i>h</i></sub> = <i>v</i> for
+all <i>h</i>, and you can check that plugging this in to the equations above
+gives <i>v</i> for variance of \( A_n \) for all <i>n</i>.)
+So if we want an ergodic theorem, we will have to impose some assumption on the
+covariances, one weaker than "they are all zero" but strong enough to exclude
+the sequence of identical copies.
+
+<P>Using two inequalities to put upper bounds on the variance of the time
+average suggests a natural and useful assumption which will give us our ergodic
+theorem.
+
+\[
+\begin{eqnarray*}
+\sum_{t=1}^{n-1}{\sum_{h=1}^{n-t}{c_{h}}} & \leq & \sum_{t=1}^{n-1}{\sum_{h=1}^{n-t}{|c_h|}}\\
+& \leq & \sum_{t=1}^{n-1}{\sum_{h=1}^{\infty}{|c_h|}}
+\end{eqnarray*}
+\]
+
+Covariances can be negative, so we upper-bound the sum of the actual
+covariances by the sum of their magnitudes.  (There is no approximation here if
+all covariances are positive.)  Then we extend the inner sum so it
+covers <em>all</em> lags.  This might of course be infinite, and would be for
+the sequence-of-identical-copies.  Our assumption then is
+
+\[
+\sum_{h=1}^{\infty}{|c_h|} < \infty
+\]
+
+This is a sum of covariances over time, so let's write it in a way which
+reflects those units: \( \sum_{h=1}^{\infty}{|c_h|} = v T \),
+where <i>T</i> is called the "(auto)covariance time", "integrated
+(auto)covariance time" or "(auto)correlation time".  We are assuming a finite
+correlation time.  (Exercise: Suppose that \( c_h = v e^{-h \tau} \), as
+would be the case for a first-order linear autoregressive model, and
+find <i>T</i>.  This confirms, by the way, that the assumption of finite
+correlation time <em>can</em> be satisfied by processes with non-zero
+correlations.)
+
+<P>Returning to the variance of the time average,
+
+\[
+\begin{eqnarray*}
+\mathrm{Var}[A_n] & = & \frac{v}{n} + \frac{2}{n^2}\sum_{t=1}^{n-1}{\sum_{h=1}^{n-t}{c_{h}}}\\
+& \leq & \frac{v}{n} + \frac{2}{n^2}\sum_{t=1}^{n-1}{v T}\\
+& = & \frac{v}{n} + \frac{2(n-1) vT}{n^2}\\
+& \leq & \frac{v}{n} + \frac{2 vT}{n}\\
+& = & \frac{v}{n}(1+ 2T)
+\end{eqnarray*}
+\]
+
+So, if we can assume the correlation time is finite, the variance of the time
+averages is \( O \left( n^{-1} \right) \), just as if the data were
+independent.  However, the convergence is slower than for independent data by
+an over-all factor which depends only on <i>T</i>.  As <i>T</i> shrinks to
+zero, we recover the result for uncorrelated data, an indication that our
+approximations were not <em>too</em> crude.
+
+<P>From knowing the variance, we can get rather tight bounds on the probability
+of \( A_n \)'s deviations from <i>m</i> if we assume that the
+fluctuations are Gaussian.  Unfortunately, none of our assumptions so far
+entitle us to assume that.  For independent data, we get Gaussian fluctuations
+of averages via the central limit theorem, and these results, too, can
+be <a href="http://www.pnas.org/cgi/reprint/42/1/43">extended to dependent
+data</a>.  But the assumptions needed for dependent central limit theorems are
+much stronger than merely a finite correlation time.  What needs to happen,
+roughly speaking, is that if I take (nearly) arbitrary functions
+<i>f</i> and <i>g</i>, the correlation between \( f(X_t) \) and \( g(X_{t+h})
+\) must go to zero as <i>h</i> grows.  (This idea is quantified as
+"<a href="http://arxiv.org/abs/math/0511078">mixing</a>" or
+"<a href="algae-2009-04.html#weak">weak dependence</a>".)
+
+<P>However, even without the Gaussian assumption, we can put <em>some</em>
+bounds on deviation probabilities by bounding the variance (as we have) and
+using Chebyshev's inequality:
+
+\[
+\mathrm{Pr}\left(|A_n - m| > \epsilon\right) \leq \frac{\mathrm{Var}[A_n]}{\epsilon^2} \leq \frac{v}{\epsilon^2} \frac{2T+1}{n}
+\]
+
+
+which goes to zero as <i>n</i> grows.  So we have just proved convergence "in
+mean square" and "in probability" of time averages on their stationary
+expectation values, i.e., the mean square and weak ergodic theorems, under the
+assumptions that the data are weakly stationary and the correlation time is
+finite.  There were a couple of steps in our argument where we used not very
+tight inequalities, and it turns out we can weaken the assumption of finite
+correlation time.  The necessary and sufficient condition for the
+mean-square ergodic theorem turns out to be that, as one might hope,
+
+\[
+\lim_{n\rightarrow 0}{\frac{1}{n}\sum_{h=1}^{n}{c_h}} = 0
+\]
+
+though I don't know of any way of proving it rigorously without using Fourier
+analysis (which is linked to the autocovariance via the <a href="http://en.wikipedia.org/wiki/Wiener-Khinchin_theorem">Wiener-Khinchin
+theorem</a>; see chapters 19 and 21 of <cite><a href="http://www.stat.cmu.edu/~cshalizi/almost-none/">Almost None of the Theory of
+Stochastic Processes</a></cite>).
+
+<P>Reverting to the case of finite correlation time <i>T</i>, observe that we
+have the same variance from <i>n</i> dependent samples as we would
+from <i>n</i>/(1+2<i>T</i>) independent ones.  One way to think of this is that
+the dependence shrinks the <em>effective</em> sample size by a factor of
+2<i>T</i>+1.  Another, which is related to the name  "correlation time", is
+to imagine dividing the time series up into blocks of that length, i.e., a
+central point and its <i>T</i> neighbors in either direction, and use only the
+central points in our averages.  Those are, in a sense, effectively
+uncorrelated.  Non-trivial correlations extend about <i>T</i> time-steps in
+either direction.  Knowing <i>T</i> can be very important in figuring out how
+much actual information is contained in your data set.
+
+<P>To give an illustration not entirely at random, quantitative macroeconomic
+modeling is usually based on official statistics, like GDP, which come out
+quarterly.  For the US, which is the main but not exclusive focus of these
+efforts, the data effectively start in 1947, as what national income accounts
+exist before then are generally thought too noisy to use.  Taking the GDP
+growth rate series from 1947 to the beginning of 2010, 252 quarters in all,
+de-trending, I calculate a correlation time of just over ten quarters.  (This
+granting the economists their usual, but absurd, assumption that economic
+fluctuations are stationary.)  So macroeconomic modelers effectively have 11 or
+12 independent data points to argue over.
+
+<P>Constructively, this idea leads to the mathematical trick of "blocking".  To
+extend a result about independent random sequences to dependent ones, divide
+the dependent sequence up into contiguous blocks, but with gaps between them,
+long enough that the blocks are nearly independent of each other.  One then has
+the IID result for the blocks, plus a correction which depends on how much
+residual dependence remains despite the filler.  Picking an appropriate
+combination of block length and spacing between blocks keeps the correction
+small, or at least controllable.  This idea is used extensively in <a href="http://bactra.org/notebooks/ergodic-theory.html">ergodic
+theory</a> (including the <a href="http://arxiv.org/abs/math.DS/0608251">simplest possible proof</a> of the strong ergodic theorem) and <a href="http://bactra.org/notebooks/information-theory.html">information theory</a> (see <cite>Almost None</cite> again), in proving convergence results for
+<a href="algae-2009-04.html#weak">weakly dependent processes</a>, in
+<a href="algae-2010-05.html#lahiri">bootstrapping time series</a>,
+and in <a href="http://bactra.org/notebooks/dependent-learning.html">statistical learning theory under dependence</a>.
+
+<P><em>Manual trackback</em>: <a href="http://ergodicity.net/2010/07/03/cosmas-simplest-ergodic-theorem/">An Ergodic Walk</a> (fittingly enough);
+<a href="http://robertvienneau.blogspot.com/2010/07/elsewhere.html">Thoughts on Economics</a>
+
+<P><strong>Update</strong>, 7 August: Fixed typos in equations.
+
+<P><strong>Update</strong>, 20 January 2013: Finally thought to <a href="907.html">link to the follow-up</a>.
+
+<P><strong>Update</strong>, 19 March 2022: I've now referred to the argument often enough in teaching and even in papers that it felt worthwhile to turn it into a brief pedagogical paper (<a href="http://arxiv.org/abs/2203.09085">arxiv:2203.09085</a>), which also handles the easy non-stationary extension, and some of the conditions under which time averages do <em>not</em> converge.
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 02, 2010 13:40 | <a href="http://bactra.org/weblog/668.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

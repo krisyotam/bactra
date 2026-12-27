@@ -1,0 +1,307 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>That Word Does Not Exist In Any Language</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">April 28, 2009</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/610.html">&laquo; Next Week at the Statistics Seminar: Bayes, Bayes, Baked Beans, Sausage and Bayes</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/612.html">On the Certainty of the Bayesian Fortune-Teller &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">That Word Does Not Exist In Any Language</h3>
+
+<P>
+
+
+<blockquote>
+<em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 1500 words on a dispute at the
+intersection of paleography and computational linguistics, two areas in which I
+have no qualifications; also a sermon on a text
+from <a href="../reviews/lichtenberg/">Lichtenberg</a>: "We must not seek to
+abstract from the busts of the great Greeks and Romans rules for the visible
+form of genius as long as we cannot contrast them with Greek blockheads."
+</blockquote>
+
+
+<P>Over the weekend, I
+read <a href="http://languagelog.ldc.upenn.edu/nll/?p=1374">Mark Liberman's
+post</a> at <a href="http://languagelog.net/">Language Log</a> about the
+new <a href="http://dx.doi.org/10.1126/science.1170391">Rao et al.</a> paper
+in <cite>Science</cite>, claiming to show information-theoretically that the
+<a href="http://en.wikipedia.org/wiki/Indus_script">symbols</a> recovered on artifacts from the <a href="http://en.wikipedia.org/wiki/Harappan_Civilisation">Harappan civilization</a> in
+the Indus Valley are in fact a form of writing, as had long been supposed but
+was <a href="http://safarmer.com/fsw2.pdf">denied a few years ago</a>
+by <a
+href="http://www.safarmer.com/">Farmer</a>, <a
+href="http://www.cslu.ogi.edu/~sproatr/">Sproat</a>
+and <a href="http://www.people.fas.harvard.edu/~witzel/mwpage.htm">Witzel</a>.
+
+<P>What Rao et al. claimed to show is that the sequences of Indus symbols
+possess information-theoretic properties which are distinctive of written
+language, as opposed to other symbols sequences, say ones which are completely
+random (IID, their "type 1 nonlinguistic") or completely deterministic (their
+"type 2 nonlinguistic").  Specifically, they examined
+the <a href="http://en.wikipedia.org/wiki/Conditional_entropy">conditional
+entropy</a> of sequence pairs (i.e., the entropy of the next symbol given the
+previous one).  The claim is that the Indus symbols have the same pattern for
+their conditional entropy as writing systems, which is clearly distinguishable
+from non-linguistic symbol sequences by these means.
+
+<P>As someone who is very, very into information theory
+(<a href="http://arxiv.org/abs/cond-mat/9907176">especially conditional
+entropy</a>), I was intrigued, but also very puzzled by Mark's account, from
+which it seemed that Rao et al. had a huge gap where the core of their paper
+should be.  Actually reading the paper convinced me that Mark's account was
+correct, and there was a huge logical fallacy.  I'll reproduce Figure 1A from
+the paper and explain what I mean.
+
+<center>
+<img src="http://languagelog.ldc.upenn.edu/myl/RaoFig1.png">
+</center>
+
+<P>Rao et al. worked with a corpus of Indus Valley inscriptions, which
+recognizes 417 distinct symbol types.  This is their "Indus" line.  The other
+language lines come from different corpora in the indicated language.  In each
+corpus, they filtered out the less common symbols, and then fit a first-order
+Markov chain.  (Transition probabilities were estimated with a smoothing
+estimator rather than straight maximum likelihood.)  Then they calculated the
+conditional entropy of the chain, using the estimated transition probabilities
+and the observed symbol frequencies (rather than say the invariant distribution
+of the chain); that's the vertical axis.  The horizontal axis shows how many
+symbol types were retained --- i.e., "100 tokens" means that only the 100 most
+common symbols in the corpus were kept, and the chain was fit to those
+sequences.  (This is <em>not</em> explained in the paper but was made clear in
+later correspondence between Sproat and the authors.)  There are two lines for
+English, depending on whether "token" was taken to mean "character"
+(differentiating upper and lower case) or to mean "word".
+
+<P>The bottom curve shows the estimated conditional entropy from a purely
+deterministic sequence; the actual conditional entropy is in fact zero, so I
+presume that the upward trend is an artifact of the smoothed transition
+probabilities.  The top curve, on the other hand, is from a uniform IID
+sequence --- here the real conditional entropy is the same as the marginal
+entropy, but both grow as N increases because the size of the symbol set grows.
+(I.e., this is an artifact of keeping only the most common symbols.)
+
+<P>Here is the flaw: there is no demonstration that <em>only</em> linguistic
+sequences have this pattern in their conditional entropies.  Rao et al. have
+shown that two <em>really extreme</em> non-linguistic processes don't, but
+that's not a proof or even a plausibility argument.  I would settle for an
+argument that non-linguistic processes have to be <em>really weird</em> to show
+this pattern, but even that is lacking.  In <a href="../reviews/error/">Mayo's
+terms</a>, they have not shown that this test has any severity.
+
+<P>Of course the fact that <em>they</em> haven't shown their test is severe
+doesn't mean that it isn't, in fact, severe.  So, by way of procrastinating, I
+spent some time yesterday constructing a counter-example.  My starting point
+was what Mark had done, generating a sequence of IID draws from a geometric
+distribution (rather than a uniform one) and subjecting it to the same analysis
+as Rao et al.  As it happens, I had already written a function in R
+to <a
+href="http://www.stat.cmu.edu/~cshalizi/462/homework/03/solutions-03.R">fit
+Markov chains and calculate their log-likelihood</a>, and here the conditional
+entropy is the negative log likelihood over the sequence length.  (Admittedly
+this is only true using the maximum likelihood estimates for transition
+probabilities, rather than smoothed estimates as Rao et al. do, but my
+simulations had so much data this shouldn't matter.)  Setting the rate of the
+geometric distribution to 0.075, here were my first results.
+
+<center>
+<img src="../sloth/indus-first.jpg" width=350>
+</center>
+
+<P>Mark Liberman and Richard Sproat did almost the same thing pretty much
+simultaneously, as you can see from the updates to Mark's post.
+
+<P>This was not entirely satisfactory, since (as Rao et al. point out in the
+online supplementary materials), there is a big gap between the marginal and
+conditional entropies for writing and for the Indus symbols.  This was also,
+however, not too hard to finesse.  In addition to the geometric sequence, I
+generated a Markov chain which alternated between the values +1 and -1, but
+where each positive or negative sign was 99% likely to be followed by the same
+sign.  (That is, the signs were highly persistent.)  I then multiplied the IID
+geometric variables (plus 1) by the Markov signs.  This gave a larger set of
+symbols, but where knowing the sign of the current symbol (which "register" or
+"sub-vocabulary" it came from) was quite informative about the sign of the next
+symbol.  (I added 1 to the geometric variables to exclude 0=-0, keeping the
+sub-vocabularies distinct.)
+
+<center>
+<img src="../sloth/indus-markov.jpg" width=350>
+<br>Pluses: marginal entropy; circles: conditional entropy
+</center>
+
+<P>A third experiment takes after the fact that the Indus symbol sequences are
+all extremely short, at most a dozen characters or so.  In stead of having a
+Markov chain for the sign, I used another, independent set of random draws,
+uniform on the integers from 2 to 6, to divide the sequence into blocks, and
+gave all the symbols in each block the same (coin-toss) sign.
+
+<center>
+<img src="../sloth/indus-block-exchangeable.jpg" width=350>
+<br>Pluses: marginal entropy; circles: conditional entropy
+</center>
+
+<P>(Because I'm doing everything with a single long sequence, I artificially
+introduce transitions from positive to negative signs, which lowers the gap
+between the conditional and unconditional entropies.  If I wanted to do this
+properly, I'd re-write my Markov estimator so it used many short sequences; but
+that would be too much like real work.)
+
+<P>The mechanism producing the gap between conditional and unconditional
+entropies is that the marginal distribution of symbols is a <em>mixture</em> of
+several pure distributions, and which mixture component we draw from now
+influences which component we'll draw from next (so the sequence can be
+<a
+href="http://en.wikipedia.org/wiki/Markov_property">Markov</a>, <a
+href="http://en.wikipedia.org/wiki/Exchangeable_random_variables">exchangeable</a>,
+etc.).  Given the mixture components, the symbols are independent and the
+conditional and unconditional entropies are equal. Without that knowledge, the
+first symbol in effect is a cue for figuring out the mixture component,
+reducing the entropy of the second.  There is nothing
+specifically <em>linguistic</em> about this;
+any <a href="../reviews/fraser-on-HMMs/">hidden Markov model</a> does as much.
+It would, for instance, work if the "symbols"
+were <a href="http://arxiv.org/abs/cond-mat/0202174">characters in
+randomly-selected comic books</a>,
+who <a href="http://arxiv.org/abs/0708.2410">cluster</a> (though
+slightly <a
+href="http://www.toplessrobot.com/ArchiePunisher.jpg">imperfectly</a>); if
+that's too low-brow, think about Renaissance paintings, and the odds of seeing
+<a href="http://en.wikipedia.org/wiki/File:Leonardo_da_Vinci_025.jpg">St. John
+the Baptist</a> as opposed to a swan in one which
+contains <a
+href="http://commons.wikimedia.org/wiki/File:Leda_and_the_Swan_1510-1515.jpg">Leda</a>.
+
+<P>I have made no attempt to match the quantitative details Rao et al. report
+for the Indus symbols, just the qualitative patterns.  Were I to set out
+seriously to do so, I'd get rid of the geometric distribution, and instead use
+a hidden Markov model with more than two states, each state having a distinct
+output alphabet, the distribution of which would be a Zipf (as used by Liberman
+or Sproat) or a Yule-Simon.  (I might also try block-exchangeable sequences, as
+in my third example.)  But this would approach real work, rather than a few
+hours of procrastination, and I think the point is made.  <em>Perhaps</em> the
+specific results Rao et al. report can only be replicated by making
+distributional assumptions which are very implausible for anything except
+language, but I'd say that the burden of proof is on them.  If, for instance,
+they analyzed lots of real-world non-linguistic symbol systems (like my comic
+books) and showed that all of them had very different conditional entropy
+curves than did actual writing, that would be a start.
+
+<P>I should in the interest of full disclosure say that a number of years ago
+Farmer and I corresponded about his work on
+the <a href="http://safarmer.com/neuro-correlative.pdf">development of
+pre-modern cosmologies</a>, which I find interesting and plausible (though very
+conjectural).  But if anything I hope Farmer et al. are wrong and the Indus
+Valley civilization <em>was</em> literate, and I'd be extra pleased if the
+language were related to Tamil.  Unfortunately, if that's the case it will need
+to be shown some other way, because these conditional entropy calculations
+have, so far as I can see, no relevance to the question at all.
+
+<P>My code (in R) is <a href="../sloth/indus.R">here</a> if you want to play
+with this, or check if I'm doing something stupid.  In the unlikely event you
+want more, I suggest
+reading <a href="http://www.safarmer.com/Refutation3.pdf">the reply of Farmer
+et
+al.</a>, <a
+href="http://horadecubitus.blogspot.com/2009/04/indus-what-did-rao-et-al-really-do.html">Rahul
+Siddharthan</a> (especially the comments), or
+<a
+href="http://earningmyturns.blogspot.com/2009/04/falling-for-magic-formula.html">Fernando
+Pereira</a>; the last is probably the wisest.
+
+<P><em>Manual
+trackback</em>: <a
+href="http://metadatta.wordpress.com/2009/05/02/determining-linguistic-structures-using-entropy/">Metadatta</a>; <a
+href="http://www.languagehat.com/archives/003488.php">Language Hat</a>
+
+<p><span class="blognotes">
+<a href="http://bactra.org/weblog/cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="http://bactra.org/weblog/cat_writing_for_antiquity.html">Writing
+for Antiquity</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at April 28, 2009 22:30 | <a href="http://bactra.org/weblog/611.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

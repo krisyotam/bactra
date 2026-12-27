@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>The Neutral Model of Inquiry (or, What Is the Scientific Literature, Chopped Liver?)</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 16, 2010</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/697.html">&laquo; Last Week at the Statistics Seminar</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/699.html">The Singularity in Our Past Light-Cone &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">The Neutral Model of Inquiry (or, What Is the Scientific Literature, Chopped Liver?)</h3>
+
+<P>
+
+
+<blockquote><span class="blognotes"><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 900
+words of wondering what the scientific literature would look like if it were
+entirely a product of publication bias.  Veils the hard-won discoveries of
+actual empirical scientists in vague, abstract, hyper-theoretical doubts,
+without alleging any concrete errors.  A pile of skeptical nihilism, best
+refuted by going back to the lab.</span></blockquote>
+
+<P>I have been musing about the following scenario for several years now,
+without ever getting around to doing anything with it.  Since it came up in
+conversation last month between talks in New York, now seems like as good a
+time as any to get it out of my system.
+
+<P>Imagine an <a href="368.html">epistemic community</a> that seeks to discover which of a large
+set of postulated phenomena actually happen.  (The example I originally had in
+mind was specific foods causing or preventing specific diseases, but it really
+has nothing to do with causality, or observational versus experimental
+studies.)  Let's build a stochastic model of this.  At each time step, an
+investigator will draw a random candidate phenomenon from the pool, and conduct
+an appropriately-designed study.  The investigator will test the hypothesis
+that the phenomenon exists, and calculate a <em>p</em>-value.  Let's suppose
+that this is all done properly (no <a href="http://prefrontal.org/blog/2009/09/the-story-behind-the-atlantic-salmon/">dead fish</a> here), so that
+the <em>p</em>-value is uniformly distributed between 0 and 1 when the
+hypothesis is false and the phenomenon does not exist.  The investigator writes
+up the report and submits it for publication.
+
+<P>What happens next depends on whether the phenomenon has entered the
+published literature already or not.  If it has, the new <em>p</em>-value is
+allowed to be published.  If it has not, the report is published if, and only
+if, the <em>p</em>-value is less than 0.05.  This is the "file-drawer problem":
+finding a lack of evidence for a phenomenon is publication-worthy only if
+people thought it existed.
+
+<P>The community combines the published <em>p</em>-values in some fashion
+&mdash; <a href="http://papers.ssrn.com/sol3/papers.cfm?abstract_id=272888">reasonably exact solutions to this problem were devised by
+R. A. Fisher and Karl Pearson in the 1930s, leading to Neyman's smooth test of
+goodness of fit</a>, but I have been told by a psychologist that "of course" one
+should just use the median of the published <em>p</em>-values.  Different rules
+of combination will lead to slightly different forms of this model.
+
+<P>The last assumption of the model is that, sadly, <em>none</em> of the
+phenomena the community is interested in exist.  <em>All</em> of their null
+hypotheses are, strictly speaking, true.  Just as neutral models of evolution
+are ones which have all sorts of evolutionary mechanisms except selection, this
+is a model of the scientific process without discovery.  Since, by assumption,
+everyone does their calculations correctly and honestly, if we could look at
+all the published and unpublished <em>p</em>-values they'd be uniformly
+distributed between 0 and 1.  But the first <em>published</em> <em>p</em>-value
+for any phenomenon is uniformly distributed between 0 and 0.05.  A full 2% of
+initial announcements will have an impressive-seeming (nominal) significance
+level of 10<sup>-3</sup>.
+
+<P>Of course, when people try to replicate those initial findings,
+<em>their</em> <em>p</em>-values will be distributed between 0 and 1.  The
+joint distribution of <em>p</em>-values from the initial study and <em>m</em>
+attempts at replication will be a product of independent uniforms, one on [0,
+0.05] and <em>m</em> of them on [0,1].  What follows from this will depend on
+the exact rule used to aggregate individual studies, and on doing some
+calculations I have never pushed through, so I will structure it as a series of
+"exercises for the reader".
+<ol>
+<li> Pick your favorite meta-analytic rule for aggregating <em>p</em>-values.
+(If you do not have a favorite rule, one will be issued to you.)  What is the
+distribution of the aggregate <em>p</em>-value after <em>m</em> replications?
+<li> Say that a phenomenon is dropped from the literature when its
+aggregate <em>p</em>-value climbs above 0.05.  Find the probability of being
+dropped as a function of <em>m</em>.
+<li> Say that the lifespan of a phenomenon is the number of replications it
+receives before being dropped from the literature.  (Under any sensible
+aggregation rule, the probability of being dropped will tend towards 1
+as <em>m</em> increases, so lifespans will be finite.)  Find the distribution
+of lifespans.
+<li> Let us take any field of inquiry; say, to be diplomatic,
+<a href="http://en.wikipedia.org/wiki/Haruspex">haruspicy</a>.  Surveying all
+the published claims of phenomena in its literature, how many replications have
+they survived?  Does this look at all different from the distribution of
+lifespans under the neutral model?  How much nudging of marginal results below
+the 5% threshold would be needed to account for the discrepancy?  (After all,
+<a href="http://www.stat.columbia.edu/~gelman/research/published/signif4.pdf">"the
+difference between 'significant' and 'not significant' is not itself
+statistically significant"</a>.)  Does the literature, in other words, provide
+any evidence that the discipline knows anything at all?
+</ol>
+
+
+<a href="http://en.wikipedia.org/wiki/Liver_of_Piacenza"><img src="https://bactra.org/sloth/Liver_of_Piacenza.jpg" valign="top" align="right" alt="p < 1e-3 (two-lobed test)" title="p < 1e-3 (two-lobed test)" width=200></a>
+
+<P>Let me draw the moral. Even if the community of inquiry is both too clueless
+to make any contact with reality and too honest to nudge borderline findings
+into significance, so long as they can keep coming up with new phenomena to
+look for, the mechanism of the file-drawer problem <em>alone</em> will
+guarantee a steady stream of new results.  There is, so far as I know,
+no <cite>Journal of Evidence-Based Haruspicy</cite> filled, issue after issue,
+with methodologically-faultless papers reporting the ability of sheeps' livers
+to predict the winners of sumo championships, the outcome of speed dates, or
+real estate trends in selected suburbs of Chicago.  But the difficulty can only
+be that the evidence-based haruspices aren't trying hard enough, and some
+friendly rivalry with
+the <a href="http://en.wikipedia.org/wiki/Plastromancy">plastromancers</a> is
+called for.  It's true that none of these findings will last forever, but this
+constant overturning of old ideas by new discoveries is just part of what makes
+this such a dynamic time in the field of haruspicy.  Many scholars will even
+tell you that their favorite part of being a haruspex is the frequency with
+which a new sacrifice over-turns everything they thought they knew about
+reading the future from a sheep's liver!  We are very excited about the renewed
+interest on the part of policy-makers in the recommendations of the mantic
+arts...
+
+
+
+<P><strong>Update</strong>, later that same day: I <em>meant</em> to mention
+this <a href="https://doi.org/10.1214/ss/1177013012">classic paper on
+the file-drawer problem</a>, but forgot because I was writing at one in the
+morning.
+
+<P><strong>Update</strong>, yet later: sense-negating typo fixed, thanks
+to <a href="http://www.optimizelife.com">Gustavo Lacerda</a>.
+
+<P><em>Manual
+trackback</em>: <a href="http://wbmh.blogspot.com/2010/11/file-drawers.html">Wolfgang
+Beirl</a>; <a href="http://mmcirvin.livejournal.com/451800.html">Matt McIrvin's
+Steam-Operated World of Yesteryear</a>;
+<a href="http://idiolect.org.uk/notes/?p=1225">Idiolect</a>;
+<a href="http://www.cognitionandculture.net/Olivier-s-blog/how-much-trust-should-we-put-in-experimental-results.html">Cognition and Culture</a>;
+<a href="http://delong.typepad.com/sdj/2013/03/noted-for-march-10-2013.html">Brad DeLong</a>;
+<a href="http://dynamicecology.wordpress.com/2013/03/15/friday-links-10/">Dynamic Ecology</a>
+
+<P><strong>Update</strong>, July 2014: <a href="1102.html">A statement from the editorial board of <cite>JEBH</cite>.</a>
+
+<P><span class="blognotes">
+<a href="cat_modest_proposals.html">Modest Proposals</a>;
+<a href="cat_learned_folly.html">Learned Folly</a>;
+<a href="cat_the_collective_use_and_evolution_of_concepts.html">The Collective Use and Evolution of Concepts</a>;
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 16, 2010 01:30 | <a href="http://bactra.org/weblog/698.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Cozy Catastrophes</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">February 15, 2012</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/874.html">&laquo; Of Variance Explained; or, Chronicles of Deaths Smoothed</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/876.html">Writing R Code &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Cozy Catastrophes</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: Academics with blogs
+quibbling about obscure corners of applied statistics.</blockquote>
+
+<P>Lurkers in e-mail point me to
+<a href="http://www.overcomingbias.com/2012/02/rah-power-laws.html">this
+pushback</a> against the <a href="873.html">general pushback against power
+laws</a>, and ask me to comment.  It might be a mistake to do so, but I'm
+feeling under the weather and so splenetic, so I will.
+
+
+<P>In <a href="http://arxiv.org/abs/0706.1062">our paper</a>, we looked at 24
+quantities which people claimed showed power law distributions.  Of these,
+there were seven cases where we could flat-out reject a power law, without even
+having to consider an alternative, because the departures of the actual
+distribution from even the best-fitting power law was much too large to be
+explained away as fluctuations.  (One of the wonderful thing about a stochastic
+model is that it tells you how big its own errors should be.)  In contrast,
+there was only <em>one</em> data set where we could rule out the log-normal
+distribution.
+
+<P>In some of those cases, you can patch things up, sort of, by replacing a
+pure power law with a power-law with an exponential cut-off.  That is, rather
+than the probability density being proportional
+to <i>x</i><sup>-<i>a</i></sup>, it's proportional
+to <i>x</i><sup>-<i>a</i></sup><i>e</i><sup>-<i>x</i>/<i>L</i></sup>.  (Either
+way, I am only talking about the probability density in the "right tail", i.e.,
+for <i>x</i> above some <i>x</i><sub>min</sub>.)  This gives the infamous
+straight-ish patch on a log-log plot, for values of <i>x</i> much smaller
+than <i>L</i>, but otherwise it has substantially different properties.  In ten
+of the twelve cases we looked at, the only way to save the idea of a power-law
+at all is to include this exponential cut-off.  But that
+exponentially-shrinking factor is precisely what squelches the WTF, X IS
+ELEVENTY TIMES LARGER THAN EVER!  THE BIG ONE IS IN OUR BASE KILLING OUR
+DOODZ!!!!1!!  mega-events.  There were ten more cases where we judged the
+support for power laws as "moderate", meaning "the power law is a good fit but
+that there are other plausible alternatives as well" (pardon the
+self-quotation.)  Again, those alternatives, like log-normals and stretched
+exponentials, give very different tail-behavior, with not so much OMG DOOM.
+
+<P>We found exactly <em>one</em> case where the statistical evidence for the
+power-law was "good", meaning that "the power law is a good fit and that none
+of the alternatives considered is plausible", which
+was <a href="http://brenocon.com/blog/2012/02/save-zipfs-law/">Zipf's law of
+word frequency distributions</a>.  We were of course aware that when people
+claim there are power laws, they usually only mean that the <em>tail</em>
+follows a power law.  This is why all these comparisons were about how well the
+different distributions <em>fit the tail</em>, excluding the body of the data.
+We even selected where "the tail" begins to maximize the fit to a power law for
+each case.  <em>Even so</em>, there was just this one case where the data
+compelling support a power law tail.
+
+<P>(All of this &mdash; the meaning of "with cut-off", the meaning of our
+categorizations, the fact that we only compare the tails, etc. &mdash; is clear
+enough from our paper, if you actually read the text.  Or even just the
+tables <em>and</em> their captions.)
+
+<P>I bring up the OMG DOOM because some people, Hanson very much
+included, <a href="algae-2011-10.html#bostrom-cirkovic">like to extrapolate
+from supposed power laws for various Bad Things to scenarios where THE BIG ONE
+kills off most of humanity</a>.  But, at least with the data we found, the
+magnitudes of forest fires, solar flares, earthquakes and wars
+were <em>all</em> better fit by log-normals, by stretched exponentials and by
+cut-off power laws than by power laws.  For fires, flares and quakes, the
+differences are large enough that they clearly fall into the "with cut-off
+only" category.  The differences in fits for the war-death data are smaller, as
+(mercifully) is the sample size, so we put it in the "moderate" support
+category.  If you had some compelling <em>other</em> reason to insist on a
+power law rather than (e.g.) a log-normal there, the data wouldn't slap you
+down, but they wouldn't back you up either.
+
+<P>Now, I relish the schadenfreude-laden flavors of a mega-disaster scenario as
+much as the next misanthropic, science-fiction-loving geek, especially when
+it's paired with some "The fools! Can't they follow simple math?" on the
+side.  <a href="https://bookshop.org/a/124828/9780812967128">Truly</a>, <a href="https://bookshop.org/a/124828/9780449208137">I</a> <a href="https://bookshop.org/a/124828/9780061057946">do</a>.
+But squeezing that savory, juicy DOOM out of (for instance) the distribution of
+solar flares relies on the shape of the tail, i.e., whether it's a pure power
+law or not.  The weak support, in the data, for such powers law means you don't
+really have empirical evidence for your scenarios, and in some cases what
+evidence there is tells against them.  It's a free country, so you can go on
+telling those stories, but don't pretend that they owe more to confronting hard
+truths than to literary traditions.
+
+<P><span class="blognotes">
+<a href="cat_power_laws.html">Power Laws</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at February 15, 2012 14:00 | <a href="http://bactra.org/weblog/875.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

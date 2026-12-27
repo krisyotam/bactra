@@ -4,7 +4,7 @@
 
 <head>
 
-<link rel="stylesheet" href="http://bactra.org/styles-site.css" type="text/css" />
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
 
 <link
 	rel="alternate"
@@ -17,17 +17,31 @@
 
 <title>Abuse of Power Comes as No Surprise (Episodes from the Babylonian Captivity of the Republic)</title>
 
-<!-- Access to MathJax through their server !-->
-  <!-- Allow dollar signs as well as slashed parens as math delimiters !-->
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true}
-});
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
 </script>
-<!-- Actually turn MathJax on !-->
-<script type="text/javascript"
-   src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
 
 </head>
 
@@ -89,9 +103,9 @@ abuse, not for not having them.
 <br><strong>L</strong>: But those institutions are going to be staffed
 by the very people they're supposed to constrain!
 <br><strong>C</strong> (quoting <citE><a
-href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=0691019681">The
+href="https://bookshop.org/a/124828/0691019681">The
 Open Society</a> and <a
-href="http://www.powells.com/cgi-bin/partner?partner_id=27627&cgi=product&isbn=069101972x">Its
+href="https://bookshop.org/a/124828/069101972x">Its
 Enemies</a></cite> from memory): Institutions are like fortresses, they only
 stand if they're well-designed <em>and</em> well-manned.  But they <em>can</em>
 stand.

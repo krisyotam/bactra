@@ -1,0 +1,297 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Speaking Truth to Power About Weblogs, or, How Not to Draw a Straight Line</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 08, 2004</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/231.html">&laquo; Return of Friday Cat-Blogging (Science Geek Edition)</a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/233.html">On the History of Inner Asia, as Reflected in Its Intestinal Flora &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Speaking Truth to Power About Weblogs, or, How Not to Draw a Straight Line</h3>
+
+<P>
+
+
+<P>Now that <a href="http://www.henryfarrell.net/">Henry Farrell</a> and <a
+href="http://www.danieldrezner.com">Dan Drezner</a>'s <a
+href="http://www.utsc.utoronto.ca/~farrell/blogpaperfinal.pdf">paper</a> on
+political weblogs is <a
+href="http://www.crookedtimber.org/archives/002223.html">launched on the
+world</a>, it may amuse some of you to read about some of the behind-the-scenes
+details.  I have tried to explain what power laws are, and why physicists care
+about them so much, over in my <a
+href="http://bactra.org/notebooks/power-laws.html">notebooks</a>, and I won't
+repeat myself here.
+
+<P>My involvement began in April, when Henry asked me some questions about how
+to estimate the exponent of a power law.  This evoked from me a long rant about
+how <em>not</em> to do it, which I ended by offering to do the analysis myself,
+partly out of guilt at subjecting the poor man to my ravings, and partly as a
+way of practicing my <a href="http://www.r-project.org/">R</a> skills.  Henry,
+who has a grossly (if flatteringly) exaggerated opinion of my expertise, took
+me up on the offer.
+
+<P>The first thing I did was to discard part of the data.  Power-law
+distributions, like many other distributions with heavy tails, are only defined
+over positive values, and there were a lot of blogs which had no incoming
+links.  I don't feel bad about that, because in a sense they're not really part
+of the network.  Then I calculated, for each in-degree <em>d</em>, the fraction
+of blogs whose in-degree was greater than or equal to <em>d</em>.</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/data.jpg">
+</center>
+
+<P>Notice that this curve is definitely curved, and in fact concave --- if you
+pick any two points on it, and draw their cord, or straight line connecting
+them, the curve lives above the cord.  If, nonetheless, I do the usual
+least-squares straight-line fit, I get the line in the next picture, with a
+slope of -1.15.  The R^2 was 0.898, which is to say, the fitted line accounts
+for 89.8 percent of the variance in the figure.  (I'm only reporting numbers to
+three significant figures.)  This is, I dare say, good enough for <cite><a
+href="http://www.sciencedirect.com/science/journal/03784371">Physica
+A</a></cite>.</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/least-squares-fit.jpg">
+</center>
+
+<P>This procedure --- find your power-law distribution by linear regression,
+and verify that it <em>is</em> a power law by finding a high R^2 --- is a very
+common one in the statistical physics/complex systems literature.  It suffers
+from two problems.  (1) It does not produce a power-law distribution.  (2) It
+does not reliably distinguish between power laws and other distributions.</P>
+
+<P>As to (1), the problem is that nothing in the usual procedure ensures that
+the line you fit meets the y-axis at 1.  That means that the total probability
+doesn't add up to 1, and the curve isn't really a probability distribution at
+all; end of story.  However, <em>if</em> your data comes from a Pareto
+distribution, <em>then</em> the log-log slope constitutes a consistent estimate
+of the exponent.  Even then, however, you are better off estimating the
+parameters of the distribution using maximum likelihood (as I do below).</P>
+
+<P>As to (2), the simple fact is that any smooth curve looks like a straight
+line, if you look at a small enough piece of it.  (More exactly, any
+differentiable function can be approximated arbitrarily well by a linear
+function over a sufficiently small range; that's what it <em>means</em> to be
+differentiable.  If you're looking at a probability distribution, having a
+derivative means that the probability density exists.)  And this range can
+extend over multiple orders of magnitude.</P>
+
+<P>Here's an example to back that up.  I took a log-normal probability
+distribution, with a mean log of 0 and a standard deviation in the log of 3,
+and drew ten thousand random numbers from it.  This sample gave me the
+following empirical probability distribution.</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/simulation.jpg">
+</center>
+
+<P>Then I just took the sub-sample where the random numbers were greater than
+or equal to 1, and did a least-squares fit to them.</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/simulation-tail.jpg">
+</center>
+
+<P>That line is the result of fitting to 5112 points, extending over four
+orders of magnitude.  It has an R^2 of 0.962.  Clearly, R^2 has next to no
+power to detect departures from a power-law.  Even if I cheated, and gave the
+regression the <em>exact</em> log-normal probability of <em>every</em> integer
+point over the range of that plot, things wouldn't be any better; in fact I'd
+then get an R^2 of 0.994!</P>
+
+<P>(As an aside, if you find a paper which reports error bars on the slope
+based on a least-squares fit --- that would be &plusmn; 0.022 for the data ---
+you can throw it away.  The usual procedure for calculating margins of error in
+linear regression assumes that the fluctuations of observed values around their
+means have a Gaussian distribution.  Here, this would mean that the log of the
+relative frequency equals the log of probability, plus Gaussian noise.  But, if
+you assume that these are independent samples, and you have enough of them to
+do sensible statistics, then the central limit theorem says that the relative
+frequency equals the probability plus Gaussian noise, and this is incompatible
+with the same relationship holding between their logarithms.)</P>
+
+<P>Having discarded linear regression, I do a maximum likelihood fit to the
+discrete Pareto distribution.  Curiously enough, this distribution does not
+have a standard implementation in R.  Formally, the probability mass function
+is
+$ P(D=d) = d^{-\alpha}/\zeta(\alpha) $,
+where
+$ \zeta(\alpha) $
+is the normalizing factor or partition function required to make the
+probabilities sum to 1.  I've written it
+$ \zeta(\alpha) $
+for two reasons: first, physicists traditionally write $Z$ or $z$ for the
+partition function, and second, it happens to be the Riemann zeta function
+famous from <a
+href="http://www.math.ubc.ca/~pugh/RiemannZeta/RiemannZetaLong.html">number
+theory</a>, <cite><a
+href="https://bookshop.org/a/124828/0060512806">Cryptonomicon</a></cite>,
+etc.,
+$ \zeta(\alpha) = \sum_{k=1}^{\infty}{k^{-\alpha}} $.  The log-likelihood function is
+$ L(\alpha) = -\alpha \sum_{i=1}^{n}{d_i} -
+\log{\zeta(\alpha)} $, where
+$ d_i $ is the degree of weblog number $i$.  We want to find the
+$ \alpha $ which maximizes
+$ L(\alpha) $.  Fortunately, R has a rather good nonlinear maximization routine built in, so
+I just turned it over to that, once I'd taught it how to calculate the zeta
+function.  The result was an exponent of $-1.30 \pm 0.006$.  (The
+calculation of the standard error is based on asymptotic formulas, so I'm a bit
+skeptical of it, but not sufficiently motivated to do better.)  It plots out as
+follows.</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/pareto-fit.jpg">
+</center>
+
+<P>Now I turn to my main alternative, the most boring possible rival to the
+power-law within the field of heavy-tailed distributions, namely, the
+log-normal.  Just as the Gaussian distribution is the limit of what you get by
+summing up many independent quantities, the log-normal is the limit of
+multiplying independent quantities.  I won't repeat the log-likelihood
+calculation, and just say that it gives me the following curve (mean of log
+$2.60 \pm 0.02$, standard deviation of log $1.48 \pm 0.02$).</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/lognormal-fit.jpg">
+</center>
+
+<P>Next, I take a closer look at the tail --- say, somewhat arbitrarily, blogs
+with an in-degree of 500 or more.  (Changing the threshold makes little
+difference.)  In the next figure, the log-normal fit to the <em>complete</em>
+data is the straight line, and the linear regression on the points in the tail
+is the dashed line.  Notice that the log-normal fit is still quite good, and
+that the log-normal line looks quite straight --- you can just see a bit of
+curvature if you squint.</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/close-up-tail-lognormal-fit.jpg">
+</center>
+
+<P>At this point, to be really rigorous, I should do some kind of formal test
+to compare the two hypotheses.  What I should really calculate, following the
+general logic of <a href="http://bactra.org/reviews/error/">error
+statistics</a>, is the probability of getting that good of a fit to a
+log-normal if the data really came from a power law, and vice versa.  But just
+look at the curves!</P>
+
+<center>
+<img src="http://bactra.org/sloth/blogging-curve/combined-fit.jpg">
+</center>
+
+<P>A bit more quantitatively, the log-likelihoods were -18481.51 for the
+power-law and -17218.22 for the log-normal.  This means that the observed data
+were about 13 <em>million</em> times more likely under a log-normal than under
+the <em>best-fitting</em> power law.  In a case like this, under any non-insane
+test, the power law loses.</P>
+
+<!-- <P>If you <em>do</em> want to know more about how to do proper tests for
+situations like this, a good place to start is <a
+href="http://arxiv.org/abs/cond-mat/0402322">cond-mat/0402322</a>, which also
+describes how to do maximum likelihood fitting of Pareto distributions.  It's
+frankly a somewhat pedestrian paper, but it's at least accurate, which is more
+than can be said for much of the literature.</P> !-->
+
+<P><strong>Update</strong>, 28 November 2007: Modesty forbids me to recommend
+that you read <a href="491.html">our paper about power law inference</a> in
+place of others, but I am not a modest man.  (The analysis of this data
+didn't make that paper, simply for reasons of length.)
+
+<P><strong>Update</strong>, 28 June 2010: <a href="665.html">Some ideas are
+zombies</a>.
+
+<P><em>Manual trackback</em>: <a href="http://scienceblogs.com/sunclipse/2010/06/required_reading_for_network_e.php">Science after Sunclipse</a>
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>;
+<a href="cat_networks.html">Networks</a>;
+<a href="cat_linkage.html">Linkage</a>;
+<a href="cat_power_laws.html">Power Laws</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 08, 2004 09:40 | <a href="http://bactra.org/weblog/232.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

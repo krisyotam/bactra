@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Books to Read While the Algae Grow in Your Fur, November 2022</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">November 30, 2022</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Books to Read While the Algae Grow in Your Fur, November 2022</h3>
+
+<P>
+
+
+<P><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a>:</em> I have no taste, and no <a href="http://bactra.org/notebooks/half-truths-calc-var-opt-ctrl.html">qualifications to expound on optimal control theory</a>.
+
+<P>(Left almost-finished in 2022, because I got interrupted, and posted in
+2026, because I wanted
+to <a href="https://structuredprocrastination.com/">procrastinate</a> about
+half-a-dozen research projects.)
+
+
+<dl>
+<dt><a href="https://www.nytimes.com/2019/09/04/business/energy-environment/martin-weitzman-dead.html">Martin L. Weitzman</a>, <a href="https://bookshop.org/a/124828/9780674025769"><cite>Income, Wealth, and the Maximum Principle</cite></a> [<a href="https://doi.org/10.2307/j.ctv1pncrxj">doi:10.2307/j.ctv1pncrxj</a>]
+<dt>Enid R. Pinch, <a href="https://bookshop.org/a/124828/9780198514893"><cite>Optimal Control and the Calculus of Variations</cite></a> [<a href="https://doi.org/10.1093/oso/9780198532170.001.0001">doi:10.1093/oso/9780198532170.001.0001</a>]
+<dt><a href="https://liberzon.csl.illinois.edu/">Daniel Liberzon</a>, <a href="https://bookshop.org/a/124828/9780691151878"><cite>Calculus of Variations and Optimal Control Theory: A Concise Introduction</cite></a> [<a href="https://doi.org/10.2307/j.ctvcm4g0s">doi:10.2307/j.ctvcm4g0s</a>]
+
+<dd>I read three books on optimal control in a month for two reasons:
+<ol>
+<li> For the last <a href="https://www.stat.cmu.edu/~cshalizi/sml/21/">two</a> <a href="https://www.stat.cmu.edu/~cshalizi/dm/22/">years</a>, I've included big segments of explicit optimization theory in my spring undergraduate courses, rather than trusting the math pre-reqs to handle it, and I wanted to see what I could assign that would fit my audience;
+<li> A key calculation in an on-going research project is  an
+optimal control problem, and I'm frankly rusty because I haven't <em>used</em>
+it in two decades.
+</ol>
+(I retain enough of the mental habits of a physicist that I initially dealt
+with (2) by assuming that the functions involved were simultaneously
+piecewise-constant <em>and</em> continuously differentiable, and that it's
+always fine to Taylor-expand the argument to an exponential and truncate the
+series at first order.  But now that I know the answer, conscience and the
+threat of referees alike prompt me to justify it.)
+<dd>Suppose we are faced with a control problem, where we want to maximize (or
+minimize) some function of the whole trajectory \( x: [0,T] \mapsto
+\mathbb{R}^d \), which can be expressed as an integral over time, e.g., we want
+to pick a control process \( u: [0,T] \mapsto \mathbb{R}^{q} \) so as to
+maximize \( J[x,u] = \int_{0}^{T}{f(t, x(t), u(t)) dt} \) where \( \dot{x}(t) =
+g(x(t), u(t)) \) and  \( x(0) = x_0 \). This is however subject to some constraints on the
+control signals.  We are thus trying to maximize a functional of the whole
+trajectory of the state process.  To oversimplify, the "maximum principle" of
+<a href="https://en.wikipedia.org/wiki/Pontryagin%27s_maximum_principle">Pontryagin</a> says that the optimal trajectory is one where the control \(
+u(t) \) is picked so as to maximize a certain <em>instantaneous</em> of the
+state \( x(t) \) and its derivatives, and gives a prescription for constructing
+this function out of the integrand \( f \), the response function \( g \), and
+the constraints.  Maximizing this function, say \( H \), becomes (in principle)
+just a calculus exercise, and we can write down differential equations for the
+evolution of both the state and the control in terms of derivatives of \( H \).
+(If you know enough to have some analysis quibbles at this point, please accept
+that I am aware of all the ways in which that is a "lie told to children".)
+<dd>In his little book, aimed at economics students, Weitzman introduces the
+reader to a slightly-simplified form of the maximum principle which is suitable
+for solving problems about maximizing the discounted net-present-value of a
+stream of future benefits (and costs).  In this setting, the control variables
+become prices which not only enforce the constraints, but also ensure an
+optimal trade-off over time.  The instantaneous function to be maximized \( H
+\) becomes something like "net income right now, <em>plus</em> the present
+value of future income made possible by net investments".  Providing a more
+exact economic characterization of the maximand and saying how it relates to
+concerns about <a href="https://doi.org/https://doi.org/10.1016/0301-4207(93)90001-4">sustainability</a>, is the burden of the last few chapters, and I
+don't feel like trying to summarize more than I have.
+<dd>Weitzman assumes a primary audience which is familiar with solving static
+optimization problems in microeconomics, including using <a href="http://dbpubs.stanford.edu:8091/~klein/lagrange-multipliers.pdf">Lagrange multipliers</a>
+to enforce constraints and recognizing the values of the multipliers as shadow
+prices.  He also assumes a general familiarity with microeconomic jargon.
+(Something like <a href="https://bookshop.org/a/124828/9780393957358">Varian's textbook</a> would be more than enough.)  There are however
+many asides which are intended for the primary audience's teachers, and/or for
+those who understand Hamiltonian mechanics.  (Weitzman does not say that a
+momentum variable is the shadow price of investment in the conjugate spatial
+coordinate, but I think he should have.)  One notable part of these remarks, to
+me, is how readily Weitzman passes back and forth between asking himself "What
+would I do if I were an omniscient social planner?"  and "What would be the
+equilibrium of a perfectly competitive market?", regarding these two
+perspectives as perfectly in harmony.  This is in line with a <a href="https://bactra.org/weblog/algae-2014-10.html#bockman">long-standing
+tradition within economic theory</a>, and indeed some of <a href="https://scholar.harvard.edu/files/weitzman/files/iterativemultilevelplanning.pdf">Weitzman's own work in
+the 1970s</a>.
+<dd>Since, for pedagogical purposes, I am looking for something to introduce
+control theory and optimization-over-time to larval <em>statisticians</em>,
+this isn't quite what I need, but I enjoyed reading it, and hope to mine
+it for examples.
+<dd>Pinch's and Liberzon's books are more straightforwardly good math
+textbooks.  Pinch, in particular, is a model of clear exposition and
+well-employed geometry.  (I say this as someone who is often frustrated, even
+confused, by mathematicians' attempts to provide geometric intuition.)
+Liberzon is, however, broader in the range of problems considered, and a bit
+more rigorous.
+</dl>
+
+<P><span class="blognotes">
+<a href="cat_algae.html">Books to Read While the Algae Grow in Your Fur</a>;
+<a href="cat_mathematics.html">Mathematics</a>;
+<a href="cat_the_dismal_science.html">The Dismal Science</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at November 30, 2022 23:59 | <a href="http://bactra.org/weblog/algae-2022-11.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

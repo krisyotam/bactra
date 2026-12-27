@@ -1,0 +1,320 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Of the Identification of Parameters</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">July 11, 2011</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog/774.html">&laquo; </a> | <a href="http://bactra.org/weblog">Main</a> | <a href="http://bactra.org/weblog/776.html"> &raquo;</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Of the Identification of Parameters</h3>
+
+<P>
+
+
+<blockquote><em><a href="https://web.archive.org/web/20021202130520/http://viridiandesign.org/notes/1-25/Note%2000002.txt">Attention conservation notice</a></em>: 1700-word Q-and-A on
+technical points of statistical theory, prompted by a tenuous connection to
+recent academic controversies.</blockquote>
+
+<P><strong>Q</strong>: What is a statistical parameter?
+
+<P><strong>A</strong>: The fundamental objects in statistical modeling are
+probability distributions, or random processes.  A <bf>parameter</bf> is a
+(measurable) function of a probability distribution; if you want to be
+old-fashioned, a "functional" of the distribution.  For instance, the
+magnitudes of various
+<a href="../notebooks/causality.html">causal influences</a> ("effects") are
+parameters  of causal models.
+
+<P>Think of these distributions as being like geometrical figures, and the
+parameters as various aspects of the figures: their volume, or area in some
+cross-section, or a certain linear dimension.
+
+<P><strong>Q</strong>: So I'm guessing that whether a parameter is
+"identifiable" has something to do with whether it actually makes a difference
+to the distribution?
+
+<P><strong>A</strong>: Yes, specifically whether it makes a difference
+to the <em>observable</em> part of the distribution.
+
+<P><strong>Q</strong>: How can a probability distribution have
+observable and unobservable parts?
+
+<P><strong>A</strong>: We specify models involving the variables we think are
+physically (biologically, psychologically, socially...) important.  We don't
+get to measure all of these.  Fixing what we can observe, each underlying
+distribution induces a distribution on the variables we do measure, the
+observables.  In the analogy, we might only get to see the shadows cast by the
+geometric figures, or see what volume they displace when submerged in water.
+
+<P><strong>Q</strong>: And how does this relate to identifiability?
+
+<P><strong>A</strong>: Every (measurable) functional of the observable
+distribution is <bf>identifiable</bf>, because, in principle, what we can
+observe gives us enough information to work it out, or <em>identify</em> it.
+Every parameter of the underlying distribution which is not also a parameter of
+the observable distribution is <bf>unidentifiable</bf>,
+or <bf>unidentified</bf>.
+
+<P>In the analogy, if we know all the figures are boxes (i.e., rectangular
+prisms), but we only get to see their displacement, then volume is
+identifiable, but breadth, height and width are not.  It is not a matter of not
+having enough data (not measuring the displacement precisely enough); even
+knowing box's volume exactly would not, by itself, tell us the height of the
+box.
+
+<P><strong>Q</strong>: Are all identifiable parameters equally easy to
+estimate?
+
+<P><strong>A</strong>: Not at all.  For real-value parameters, the natural
+quantification of identifiability is
+the <a href="http://en.wikipedia.org/wiki/Fisher_information">Fisher
+information</a>, i.e., the expectation value of the second derivative of the
+log-likelihood with respect to the parameter.  (In general the first derivative
+is zero.)  But this seems like, precisely, a second-order issue after
+identifiability as such.  Of course, if a parameters is unidentifiable, the
+derivative of the log-likelihood with respect to it is zero.  But at this point
+we are leaving the clear path of identifiability for the thickets
+of <a href="../reviews/pitman-basic-theory/">estimation</a> <a href="../reviews/cramer-on-math-stat/">theory</a>,
+and had better get back on track.
+
+<P><strong>Q</strong>: So is identifiability solely a function of what's
+observable?
+
+<P><strong>A</strong>: No, it depends on the combination of what we can measure
+and what models we're willing to entertain.  If we observe more, then we can
+identify more.  Thus if we can measure the volume of a box and its area in
+horizontal cross-section, then we can identify its height (but not its breadth
+or width).  But likewise, if we can rule out some possibilities <em>a
+priori</em>, then we can identify more.  If we can only measure volume, but
+know the box is a cube, then we can find height (and all its other dimensions).
+Of course we could also identify height from volume and the assumption that the
+proportions are 1:4:9, like the monolith in <citE>2001</cite>.
+
+<P><strong>Q</strong>: I get why expanding the observables lets you identify
+more parameters, but restricting the set of models to get identification seems
+to have "all the benefits of theft over honest toil".  Do people really report
+such results with a straight face?
+
+<P><strong>A</strong>: Identifying parameters by restricting the models we
+entertain is just as secure as those restrictions. If we have good actual
+reasons for the restrictions, then it would be silly not to take advantage of
+that.  On the other hand, restricting models <em>simply</em> to get
+identifiability seems quite contrary to goals of science, since it is as
+important to admit what we do not <em>yet</em> know as to mark out what we do.
+At the very least, these are the sorts of hypotheses which need to be checked
+&mdash; and which must be checked with other or different data, since, by
+non-identifiability, the data in question are silent about them.  (If you are
+going to assume all boxes are cubes, you should check that; but looking at
+their volumes won't tell you whether or not they are cubes.  That data is
+indifferent between your sensible cubical hypothesis and the idle fancies of
+the monolith-maniac.)
+
+<P><strong>Q</strong>: Couldn't we get around non-identifiability by Bayesian methods?
+
+<P><strong>A</strong>: Expressing "soft" restrictions by a prior distribution
+about the unidentified parameters doesn't actually make those parameters
+identified.  Suppose, for instance, that you have a prior distribution over the
+dimensions of boxes, <i>p</i>(<i>B</i>,<i>H</i>,<i>W</i>).  The three
+parameters <i>B</i>,<i>H</i>,<i>W</i> completely characterize boxes, and in
+this are equivalent to the three parameters of volume <i>V</i> = <i>BHW</i> and
+the two proportions or ratios <i>h</i> = <i>H</i>/<i>B</i> and <i>w</i>
+= <i>W</i>/<i>B</i>.  Thus the prior <i>p</i>(<i>B</i>,<i>H</i>,<i>W</i>) is
+equivalent to an unconditional prior on volume multiplied by a conditional
+prior on the
+proportions, <i>p</i>(<i>V</i>) <i>p</i>(<i>h</i>, <i>w</i>|<i>V</i>).  Since
+the likelihood is a function of <i>V</i> alone, Bayesian updating will change
+the posterior distribution over volumes, but leave the (volume-conditional)
+distribution over proportions alone.  This reasoning applies more generally:
+the prior can be divided into one part which refers to the identifiable
+parameters, and another which refers to the purely-identifiable parameters, and
+learning only updates the former.  (If a Bayesian agent's prior prejudices
+happen to link the identified parameters to the unidentified ones, its
+convictions about the latter will change, but strictly through those prior
+prejudices.)  The prior over the identifiable parameters can and should
+be <a href="664.html">tested</a>; that over the unidentified ones cannot.  (Not
+with that data, anyway.)
+
+<P><strong>Q</strong>: If a parameter is unidentified, why bother with it at
+all?  Why not just use Occam's Razor to shave them away?
+
+<P><strong>A</strong>: That seems like an excess
+of <a href="../notebooks/positivism.html">positivism</a>.  (And I say this as
+someone who is sympathetic to positivism.)  After all, which parameters are
+identifiable depends on what we can observe.  It seems excessive to regard
+boxes as one-dimensional when we can only measure displaced volume, but then
+three-dimensional when we figure out how to use a ruler.
+
+<P><strong>Q</strong>: Still, shouldn't there be a presumption against the
+existence or importance of unidentifiable parameters?
+
+<P><strong>A</strong>: Not at all.  It is very common in politics to
+simultaneously assert that the electorate leans towards certain parties in
+certain years; that people <em>born</em> in certain years have certain
+inclinations; and that people's political inclinations go through a certain
+sequence as they age.  If we admit all three kinds of processes, we have to try
+to separate the effects on political opinions of people's age, the year they
+were born (their <bf>cohort</bf) and the year itself (the <bf>period</bf>).
+The problem is that (e.g..) everyone who will be 45 years old in 2012 was born
+in 1967, so there is no way to separate the effects of being 45 years old in
+2012 (age+period) from being born in 1967 (cohort).  Any <em>two</em> of the
+effects of age, period and cohort are identifiable if we rule out the
+third <em>a priori</em>; if we allow that all three might matter, we are not
+able to identify their effects.
+
+<P><strong>Q</strong>: I fail to see how this isn't actually an example in
+favor of my position &mdash; people think these are three different effects, but
+they're just wrong.
+
+<P><strong>A</strong>: We can break this sort of impasse by specifying more
+detailed mechanisms (and hoping we get more data).  For instance, suppose that
+people tend to become more politically conservative as they age, but that this
+is because they accumulate more property as they grow older.  Then, with data
+on property holdings, we could separate the effects of cohort (were you born in
+1967?) and age (are you 45?) from period (are you voting in 2012?), because
+aging influences political opinions not through a mysterious black box but
+through an observable mechanism.  Or again, there are
+presumably <em>mechanisms</em> which lead to period effects, as
+in <a href="http://www.douglas-hibbs.com/">Hibbs's</a> <a href="http://lanekenworthy.net/2008/02/03/bread-peace-and-the-2008-election/">"Bread
+and Peace" election model</a>.  (Even if that model is wrong, it illustrates
+the <em>kind</em> of way a more elaborate theory can bring evidence to bear on
+otherwise-unidentifiable questions.)  Of course these more elaborated,
+mechanistic theories need to be checked themselves, but that's science.
+
+<P><strong>Q</strong>: So, what does all this have to do with the
+social-contagion debate?
+
+<P><strong>A</strong>: <a href="656.html">What Andrew Thomas and I showed</a>
+is that the distinction between the effects of homophily and those of social
+influence or contagion is unidentifiable in observational (as opposed to
+experimental) data.  This, <a href="773.html">to my way of thinking</a>, is a
+much more consequential problem for claims that such-and-such a trait is
+socially contagious than doubts about whether this-or-the-other significance
+test was really appropriate; it says that <em>the observational data was all
+irrelevant</em> to begin with.  Instead, trying to attribute shares of the
+similarity between social-network neighbors to influence vs. pre-existing
+similarity is just like trying to say how much of the volume of a box is due to
+its height as opposed to its width &mdash; it's not really a question
+data <em>could</em> answer.  It <em>could</em> be that we could use other
+evidence to show that most boxes are cubes, but that's a separate question.  No
+amount of empirical evidence about the degree of similarity between network
+neighbors can tell us anything about whether the similarity comes from
+homophily or influence, just as no amount of measuring the volume of boxes can
+tell us about their proportions.
+
+
+<P><strong>Q</strong>: Mightn't there be assumptions about how social influence works, or how social networks form, which let us estimate the relative strengths of social contagion and homophily?
+
+<P><strong>A</strong>: There might be indeed; we hope to find them; and to find
+external checks on such assumptions.  Discovering such cross-checks would be
+like finding ways of measuring the volume of a geometrical body <em>and</em>
+and its horizontal cross-section.  Andrew and I talk about some possibilities
+towards the end of our paper, and we're working on them.  So I'm sure are
+others.
+
+<P><strong>Q</strong>: I find your ideas intriguing; how may I subscribe
+to your newsletter?
+
+<P><strong>A</strong>: For more,
+see <a href="../notebooks/partial-identification.html">Partial Identification
+of Parametric Statistical Models</a>;
+my <a href="../reviews/manski-on-identification/">review</a> of Manski on
+identification for prediction and decision</a>; and Manski's book itself.
+
+<P><strong>Update</strong>, 23 December: It might seem odd that I talk about
+elaborating mechanisms to identify age, period and cohort effects, without
+mentioning Winship and Harding's "A Mechanism-Based Approach to the
+Identification of Age-Period-Cohort Models" (<a href="http://dx.doi.org/10.1177/0049124107310635"><cite>Sociological Methods and Research</cite> <strong>36</strong> (2008): 362--401</a>, <a href="http://www.wjh.harvard.edu/soc/faculty/winship/apc_08.pdf">free PDF reprint</a>).  It <em>is</em> odd; but I didn't know
+about that paper until today.
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Engimas of Chance</a>;
+<a href="cat_networks.html">Networks</a>;
+<a href="cat_dialogues.html">Dialogues</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at July 11, 2011 13:27 | <a href="http://bactra.org/weblog/775.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>

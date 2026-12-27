@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+
+<link rel="stylesheet" href="https://bactra.org/styles-site.css" type="text/css" />
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Three-Toed Sloth"
+	href="http://bactra.org/weblog/index.rss">
+
+<meta name="DC.Date.Valid.End" content="20050224">
+
+
+<title>Oh, Wikipedia</title>
+
+<!-- Access to MathJax through the version I'm hosting on bactra.org !-->
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    processEscapes: true,
+    autoload: {
+      color: [],
+      colorv2: ['color']
+    },
+    packages: {'[+]': ['noerrors']}
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/noerrors']
+  }
+};
+</script>
+<script src="https://bactra.org/mathjax/tex-svg.js" id="MathJax-script"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="banner">
+<h1><a href="http://bactra.org/weblog">Three-Toed Sloth</a></h1>
+<span class="description">Slow Takes from the Canopy (My Very Own Internet Tradition)</span>
+</div>
+
+
+<div class="blog">
+<h2 class="date">August 28, 2016</h2>
+</div>
+<div id="menu"><a href="http://bactra.org/weblog">Main</a></div>
+
+
+<div class="blog">
+
+
+
+<div class="blogbody">
+<h3 class="title">Oh, Wikipedia</h3>
+
+<P>
+
+
+<P>Wikipedia is a tremendous accomplishment and an invaluable resource.  It is
+also <em>highly</em> unreliable.  Since I have just spent a bit of time on
+the second fork, let me record it here for posterity.
+
+<P>A reader of
+my <a href="http://bactra.org/notebooks/information-theory.html">notebook on
+information theory</a> wanted to know whether I made a mistake there when I
+said that "self-information" is, in information theory, just an alternative
+name for the entropy of a random variable.  After all, he said,
+the <a href="https://en.wikipedia.org/wiki/Self-information">Wikipedia article
+on self-information</a> (version
+of <a href="https://en.wikipedia.org/w/index.php?title=Self-information&oldid=731082652">22
+July 2016</a>) says that the self-information of an <em>event</em> (not a
+random variable) is the negative log probability of that event<sup><a href="note" name="n1">*</a></sup>.  What follows
+is modified from my reply to my correspondent.
+
+<P>(1) my usage is the one I learned from my teachers and textbooks; (2) the
+Wikipedia page is the first time I have ever seen this other usage; and (3) the
+references given by the Wikipedia page do not actually support the usage it
+advocates; only one of them even uses the term "self-information", and that
+supports my usage, rather than the page's.
+
+<P>To elaborate on (3), the Wikipedia page cites as references (a)
+a <a href="Http://dx.doi.org/10.1016/j.jmva.2006.11.013">paper by Meila on
+comparing clusterings</a>, (b) Cover and Thomas's standard textbook, and (c)
+Shannon's original paper.  (a) is a good paper, but in fact never uses the
+phrase "self-information" (or "self information", etc.).  For (b), the
+Wikipedia page cites p. 20 of the first edition from 1991, which I no longer
+have; but in the 2nd edition, "self-information" appears just once, on p. 21,
+as a synonym for entropy ("This is the reason that entropy is sometimes
+referred to as <em>self-information</em>"; their italics).  As for (c),
+"self-information" does not appear anywhere in Shannon's paper (nor, more
+remarkably, does "mutual information"), and in fact Shannon gives no name to
+the quantity \( -\log{p(x)} \).
+
+<P>There are also three external links on the page: the first
+(<a href="http://www.umsl.edu/~fraundor/egsurpri.html">"Examples of surprisal
+measures"</a>) only uses the word "surprisal".  The
+second, <a href="http://www.lecb.ncifcrf.gov/~toms/glossary.html#surprisal">"
+'Surprisal' entry in a glossary of molecular information theory"</a>, again
+only uses the word "surprisial" (and that glossary has no entry for
+"self-information").  The
+third, <a href="http://ilab.usc.edu/surprise/">"Bayesian Theory of
+Surprise"</a>, does not use either word, and in fact defines "surprise" as the
+KL divergence between a prior and a posterior distribution, not using
+$-\log{p(x)}$ at all.  The Wikipedia page <em>is</em> right that $-\log{p(x)}$
+is sometimes called "surprisal", though "negative log likelihood" is much more
+common in statistics, and some more mathematical authors (e.g., R. M. Gray,
+<cite><a href="http://ee.stanford.edu/~gray/it.html">Entropy and Information
+Theory</a></cite> [2nd ed., Springer, 2011], p. 176) prefer "entropy density".
+But, as I said, I have never seen anyone else call it "self-information".  I am
+not sure where this strange usage began, but I suspect it's something some
+Wikipedian just made up.  The error seems to go back to the first version of
+the page on self-information,
+from <a href="https://en.wikipedia.org/w/index.php?title=Self-information&oldid=2861366">2004</a>
+(which cites no references or sources at all).  It has survived all 136
+subsequent revisions.  None of those revisions, it appears, ever involved
+checking whether the original claim was right, or indeed even whether the
+external links and references actually supported it.
+
+<P>I could, of course, try to fix this myself, but it would involve replacing
+the page with something about one sentence long, saying "In information theory,
+'self-information' is a synonym for the entropy of a random variable; it is the
+expected value of the 'surprisal' of a random event, but is not the same as the
+surprisal."  Leaving aside the debate about whether a topic which can be summed
+up in a sentence deserves a page of its own; I am pretty certain that if I
+didn't waste a lot of time defending the edit, it would swiftly be reverted.  I
+have better things to do with my time<a href="#note2" name="n2">**</a>
+
+<P>How many other Wikipedia pages are based on similar mis-understandings and
+inventions, I couldn't begin to say.  Nor could I pretend to guess whether
+Wikipedia has more such errors than traditional encyclopedias.
+
+<P><span class="blognotes"><a name="note">*</a>: The (Shannon) entropy of a
+random variable \( X \), with probability mass function \( p(x) \), is of
+course just \( H[X] \equiv -\sum_{x}{p(x) \log{p(x)}} \).  The conditional
+entropy of one random variable \( Y \) given a <em>particular</em> value of
+another is just the entropy of the conditional distribution, \( H[Y|X=x] \equiv
+-\sum_{y}{p(y|x) \log{p(y|x)}} \).  The conditional entropy is the average of
+this, \( H[Y|X] \equiv -\sum_{x}{p(x) H[Y|X=x] } \).  The information \( X \)
+contains about \( Y \) is the (average) amount by which conditioning on \( X \)
+reduces the entropy of \( Y \), \( I[X;Y] \equiv H[Y] - H[Y|X] \).  It turns
+out that this is always equal to \( H[X] - H[X|Y] = I[Y;X] \), hence "mutual
+information".  The term "self-information" is sometimes used by contrast for \(
+H[X] \), which you can convince yourself is also equal to \( I[X;X] \).
+Wikipedia, by contrast, is claiming that "self-information" refers to the
+quantity \( -\log{p(x)} \), so it's a property of a particular outcome or event
+\( x \), rather than of a probability distribution or random
+variable. <a href="#n1">^</a></span>
+
+<p><span class="blognotes"><a name="note2">**</a>: I realize that I <em>may</em> still
+have enough of an online reputation that by posting this, others will fix the
+article and keep it fixed. <a href="#n2">^</a></span>
+
+<P><span class="blognotes">
+<a href="cat_enigmas_of_chance.html">Enigmas of Chance</a>
+</span>
+
+
+</p>
+
+</div>
+
+
+<span class="posted"><P>Posted at August 28, 2016 12:16 | <a href="http://bactra.org/weblog/1146.html">permanent link</a>
+<br>
+</span>
+
+</div>
+
+
+</div>
+
+<div class=foot>
+
+<center>
+
+<cite><a href="http://bactra.org/weblog">Three-Toed Sloth</a></cite>
+
+<!--<a href="http://www.blosxom.com/"><img src="http://www.raelity.org/images/pb_blosxom.gif" border="0" /></a> &nbsp;-->
+
+</center>
+
+</div>
+
+</body></html>
