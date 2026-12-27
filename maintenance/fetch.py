@@ -9,7 +9,7 @@ import time
 from urllib.robotparser import RobotFileParser
 
 HOST = "bactra.org"
-AGENT = "BactraArchive/1.0 (+https://github.com/krisyotam/bactra)"
+AGENT = "BactraArchive/1.0 (+https://github.com/krisyotam/bactra.org)"
 MIN_DELAY = 10.0
 LIMIT = 32 * 1024 * 1024
 

@@ -18,7 +18,7 @@ from fetch import digest, write
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_COMMIT = "926ecfbc56f46f7bef99610944921117b0e838ca"
-SLUG = "krisyotam/bactra"
+SLUG = "krisyotam/bactra.org"
 REPO_ID = 1454847695
 
 

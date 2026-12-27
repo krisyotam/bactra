@@ -29,8 +29,8 @@ git log --follow -- notebooks/index.html
 git show 926ecfb:weblog/index.html
 ```
 
-The [original Wayback capture](https://github.com/krisyotam/bactra/tree/6ac48dced2284109d24af0045e9bb6b27c3a7e3c/site)
-and the [April 2026 mirror](https://github.com/krisyotam/bactra/tree/926ecfbc56f46f7bef99610944921117b0e838ca)
+The [original Wayback capture](https://github.com/krisyotam/bactra.org/tree/6ac48dced2284109d24af0045e9bb6b27c3a7e3c/site)
+and the [April 2026 mirror](https://github.com/krisyotam/bactra.org/tree/926ecfbc56f46f7bef99610944921117b0e838ca)
 remain in Git. The first recovery restored 447 posts and 112 notebook pages
 from the older capture by matching their own permalink or feed URL.
 The 2004 annual weblog URL returned 404 during collection. Individual posts
@@ -38,7 +38,7 @@ from that year remain accessible through links between entries.
 
 ## Refresh and recovery
 
-Use a clean checkout of `krisyotam/bactra` with Python 3.10+, Git and the
+Use a clean checkout of `krisyotam/bactra.org` with Python 3.10+, Git and the
 GitHub CLI. The [updater](maintenance/refresh.py) verifies the destination
 and requires GitHub Actions to be disabled. It takes a lock and respects
 [Bactra’s robots rules](https://bactra.org/robots.txt), including a minimum
