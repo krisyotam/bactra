@@ -19,6 +19,9 @@ POST = re.compile(r'/weblog/[\w.+-]+\.html$')
 YEAR = re.compile(r'/weblog/([0-9]{4})/$')
 PERMALINK = re.compile(
     rb'<a\s[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>\s*permanent link\s*</a>', re.I)
+NOTE_PERMALINK = re.compile(
+    rb'<a\s[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>\s*permanent link\s+for\s+this\s+note\s*</a>',
+    re.I)
 NOTE = re.compile(rb'<dt>\s*<a\s+href=["\']([^"\']+\.html)["\']', re.I)
 
 
@@ -129,9 +132,15 @@ def valid(url, mime, data):
         if url == "/notebooks/":
             return len(notebooks(data)) >= 500
         if url.startswith("/weblog/"):
-            return b"three-toed sloth" in lower and bool(permalinks(url, data))
+            if b"three-toed sloth" not in lower or b"</html>" not in lower:
+                return False
+            posts = permalinks(url, data)
+            # A server can return a real page at the wrong address with HTTP 200.
+            return posts == {url} if POST.fullmatch(url) else bool(posts)
         if url.startswith("/notebooks/"):
-            return b"notebooks" in lower and b"</html>" in lower
+            return (b"notebooks" in lower and b"</html>" in lower
+                    and any(canonical(url, raw.decode("latin-1")) == url
+                            for raw in NOTE_PERMALINK.findall(data)))
         return True
     if ext == ".rss":
         return b"<rss" in data[:4096] and b"</rss>" in data and b"<item" in data

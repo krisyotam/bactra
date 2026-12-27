@@ -18,8 +18,10 @@ BLOG = b"""<title>Three-Toed Sloth</title><h3 class="title">First</h3>
 <p>Text</p><span class="posted"><a href="http://bactra.org/weblog/000123.html">permanent link</a></span>
 <a href="http://bactra.org/weblog/316.html">Previous</a>
 <a href="http://bactra.org/weblog/2004/01/03/">Calendar</a>
-<a href="https://example.com/offsite.html">External</a>"""
-NOTE = b"<title>Notebooks: an old page</title><p>Original text.</p></html>"
+<a href="https://example.com/offsite.html">External</a></html>"""
+NOTE = b"""<title>Notebooks: an old page</title><p>Original text.</p>
+<a href="http://bactra.org/notebooks/one.html">permanent link for this
+note</a></html>"""
 REVIEW = b"<title>The Bactra Review</title><h1>Review</h1><p>Old HTML without a closing tag."
 
 
@@ -55,7 +57,7 @@ class DiscoveryTest(unittest.TestCase):
     def test_old_formats(self):
         self.assertTrue(discovery.valid("/weblog/2003/", "text/html", BLOG))
         self.assertTrue(discovery.valid("/reviews/something/", "text/html", REVIEW))
-        self.assertTrue(discovery.valid("/notebooks/thing.html", "text/html; charset=utf-8", NOTE))
+        self.assertTrue(discovery.valid("/notebooks/one.html", "text/html; charset=utf-8", NOTE))
         self.assertTrue(discovery.valid("/research/cv.pdf", "application/pdf", b"%PDF-1.4"))
         self.assertFalse(discovery.valid("/research/cv.pdf", "text/html", BLOG))
         self.assertFalse(discovery.valid("/weblog/2003/", "text/html", b"<title>No posts</title>"))
@@ -66,6 +68,14 @@ class DiscoveryTest(unittest.TestCase):
         children = list(collect.children(None, None, "/weblog/2004/", {"status": 404}))
         self.assertEqual(len(children), 12)
         self.assertIn("/weblog/2004/12/", children)
+
+    def test_posts_and_notes_must_identify_themselves(self):
+        for url, other, body in (("/weblog/000123.html", "/weblog/316.html", BLOG),
+                                 ("/notebooks/one.html", "/notebooks/two.html", NOTE)):
+            with self.subTest(url=url):
+                self.assertTrue(discovery.valid(url, "text/html", body))
+                self.assertFalse(discovery.valid(other, "text/html", body))
+                self.assertFalse(discovery.valid(url, "text/html", body.split(b"</html>")[0]))
 
 
 class TransferTest(unittest.TestCase):
