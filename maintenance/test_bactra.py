@@ -69,6 +69,14 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(len(children), 12)
         self.assertIn("/weblog/2004/12/", children)
 
+    def test_early_bulletin_articles_without_title_tag(self):
+        article = b"<h1>Title</h1>\r<h2>Subtitle</h2>\r<h4>By Cosma Shalizi</h4>\r<P>Text"
+        url = "/bulletin/article.html"
+        self.assertTrue(discovery.valid(url, "text/html", article))
+        self.assertFalse(discovery.valid(url, "text/html", article.replace(b"Shalizi", b"")))
+        self.assertFalse(discovery.valid(url, "text/html", b"<h1>404 Not Found</h1>"))
+        self.assertFalse(discovery.valid("/notebooks/one.html", "text/html", article))
+
     def test_posts_and_notes_must_identify_themselves(self):
         for url, other, body in (("/weblog/000123.html", "/weblog/316.html", BLOG),
                                  ("/notebooks/one.html", "/notebooks/two.html", NOTE)):

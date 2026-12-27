@@ -122,6 +122,11 @@ def valid(url, mime, data):
             return False
         lower = data.lower()
         title = re.search(br"<title[^>]*>(.*?)</title>", lower, re.S)
+        # Early Bulletin articles start with a heading, subtitle and byline.
+        if not title and url.startswith("/bulletin/"):
+            return bool(re.match(
+                rb"\s*<h1>.+?</h1>\s*<h2>.+?</h2>\s*<h4>by .+?shalizi(?:</a>)?</h4>\s*<p>\S",
+                lower, re.S))
         if not title or not title[1].strip() or re.search(
                 br"404 not found|object not found|page not found|site not found|"
                 br"just a moment|forbidden|bad gateway|wayback machine|access denied",
