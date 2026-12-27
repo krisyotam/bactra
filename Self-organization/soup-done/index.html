@@ -1,0 +1,642 @@
+<title>Is the Primordial Soup Done Yet?</title>
+<h1>Is the <a href="http://www.math.wisc.edu/~griffeat/">Primordial Soup</a>
+Done Yet?</h1>
+<h2>Quantifying Self-Organization, Especially in Cellular Automata</h2>
+<br>
+<h2><a href="../../">Cosma Rohilla Shalizi</a><br> Dept. of Physics,
+UW-Madison</h2>
+<h4>Based on a talk given 30 April 1996 to the <a
+href="http://www.physics.wisc.edu/Chaos-Complexity/">Madison Chaos and Complex
+Systems Seminar</a></h4>
+
+<strong>Update, September 2004</strong>: This talk is now quite old, and in
+some ways outmoded, particularly the discussion of computational mechanics and
+complexity measures towards the end.  I think that they give us a good way of
+quantifying self-organization, but more refined techniques are needed.  Please
+see Cosma Rohilla Shalizi, Kristina Lisa Shalizi and Robert Haslinger,
+"Quantifying Self-Organization with Optimal Predictors", <cite>Physical Review
+Letters</cite> <strong>93</strong> (2004): 118701, freely available as <a
+href="http://arxiv.org/abs/nlin.AO/0409024">nlin.AO/0409024</a>.  What follows
+is, aside from minor corrections, just what I wrote in 1996.
+
+<hr>
+
+<blockquote>
+<em>Abstract:</em> Most decisions about whether something is self-organizing or
+not are made at an intuitive, "I know it when I see it" level.  The talk will
+explain why this is unsatisfactory, describe some possible quantitative
+measures of self-organization from statistical mechanics and from complexity
+theory, and test them on several different cellular automata whose
+self-organization, or lack thereof, is not in dispute
+</blockquote>
+
+
+<h1>Why Quantify?</h1>
+
+It's all but impossible to open up a book or a collection of articles on
+complexity, or systems, or "neat non-linear nonsense" in general, without
+finding some mention of self-organization, and indeed there are whole schools
+of thought (e.g. <a name="note1" href="#prigogine-Stengers-1984">Prigogine and
+Stengers, 1984</a>) for whom the notion has postively mystical import.  It is
+also all but impossible to find anyone who will say what "self-organization"
+means, or how we know that some things are self-organizing and others are not.
+At best we rely on intuition: "I know it when I see it."
+
+<P>Such a standard may be good enough for artists, pornographers, and the
+Supreme Court, but it is intrinsically unsatisfying in exact sciences, as we
+fondly imagine ours to be.  Moreover it is infertile and unsound.
+
+<P>By "infertile" I mean that we can't build anything on it.  It would be very
+nice, for instance, to have some kind of <em>theory</em> about what kinds of
+things are self-organizing, or what the common mechanisms of self-organization
+are, and the like; but we can't do this if we rely on our eyes, or guts, or the
+pricking of our thumbs.
+
+<P>What's worse is that our intuitions are likely to be bad ones.  This is, in
+part, because the idea is quite new; the oldest use of the word
+"self-organizing" I have been able to find was in <a name="note2"
+href="#ashby-1947">1947</a>, though kindred notions are a bit older.  We've had
+art and smut since the Old Stone Age, and it's still not at all clear that we
+recognize them when we see them.  We've had faces for even longer, and probably
+our most reliable intuitive judgements of the emotions of other people, which
+are bad enough for actors, con-artists and poker-players to prosper.  And this
+is despite the fact that there must have been enormous selective pressure,
+throughout our evolutionary history, for the ability to read emotions; but
+probably none at all for even rudimentary talent at recognizing
+self-organization.
+
+<P>What talent at this we do have depends mostly on our ability to visualize
+things, though we could probably accomplish something accoustically.  (<a
+href="audization.html">I don't know of any work on data "audization."</a>) This
+restricts us to three dimensional problems; four if we animate things.  But
+we'd like to be able to attack ten- or fifty- dimensional problems, which are
+likely to be very common in fields like ecology or morphogenesis.  Even if we
+can look at things, we often miss patterns because of the coding, or because we
+haven't learned to see them, or simple dumb luck.  I, for instance, no matter
+what I do to myself, can see nothing beyond vaguely psychedelic lines in those
+"Magic Eye" pictures, but I take it on trust that the rest of you can.
+Conversely, we are also good at seeing patterns where there aren't any: castles
+in clouds, a face in two dots and a curved line; the "chartists" who practice
+witch-craft on graphs of securities prices purport to see ducks and geese and
+all manner of beasts therein.  Las Vegas and state lotteries make millions if
+not billions because of our inability to recognize absences of pattern.
+
+<P>Given all this, one would expect disputes about whether or not some things
+are self-organizing, and indeed there have been fairly heated ones about
+turbulence (<a name="note3" href="#klimontovich-1991">Klimontovich, 1991</a>)
+and ecological succession (<a name="note4" href="#arthur-1990">Arthur,
+1990</a>).  With intuition, such disputes are resolved only by journal editors
+getting so tired of them they reject all papers on the subject.  If, on the
+other hand, we can formalize self-organization, then disputants "could sit down
+together (with a friend to witness, if they like) and say `Let us calculate,' "
+or at any rate know what they would need to learn before being able to
+calculate.
+
+<P>We need, then, to formalize the idea of self-organization, and really
+quantifying it would be ideal, since then we could order processes from most to
+least self-organizing, and make graphs, and generally hold our heads high in
+the presence of mathematical scientists.  Whatever we come up with must,
+however, have <em>some</em> contact with our current intuitions, or else we're
+not really addressing the problem at all, but changing the subject.  <a
+href="formalization.html">So my strategy will be to look at some things which
+everyone agrees are self-organizing, and some others which everyone agrees are
+not, and try to find something which accepts all the former, and rejects all
+the latter; then we can use it to resolve debates about things in between</a>.
+
+<h1>How to Quantify? --- Statistical Mechanics</h1>
+
+<P>Self-organization is about <a
+href="../../notebooks/emergent-properties.html">emergent properties</a> (among
+other things) and statistical mechanics is the first and most successful study
+of emergents, so it's a logical place to start looking.  (A single molecule
+doesn't have a pressure or a specific heat.)  In fact, the received opinion
+among physicists --- going back to Ludwig Boltzmann, and to J. Willard Gibbs
+--- is that entropy measures disorder (Gibbs said "mixedupness"), and in fact
+ever since the rise of biophysics and molecular biology it's been identified
+with the opposite of biological organization --- in <cite>What Is Life?</cite>
+Schr&ouml;dinger has a detailed description of how living things "feed" on
+negentropy.
+
+<P>Furthermore, I've been able to find only two instances of someone doing
+calculations to figure out whether something is self-organizing, and both of
+them use entropy as their criterion.  Stephen Wolfram's famous paper on <a
+name="note5" href="#wolfram-1983">"Statistical Mechanics of Cellular Automata"
+(1983)</a> does it for some of his "elementary" CA, and Yu. L. Klimontovich
+(in <cite><a name="note6" href="#klimontovich-1991">Turbulent Motion and the
+Structure of Chaos</a></cite>) attempts to show that turbulence is
+self-organized, as compared to laminar flow, by calculating entropy production
+in the two regimes; the book, alas, suffers from the worst translation and
+editing I have ever seen from a pukka academic publisher, making it
+unnecessarily hard to see just what Klimontovich has accomplished.  (David
+suggests that one reason Wolfram did his entropy calculations was because of
+the great interest in the dynamical entropies of chaotic maps at the time.)
+
+<P>So, what <em>is</em> entropy?  In the discrete case, we imagine that we have
+a set of N states (not necessarily the fundamental dynamical states of our
+system), and that the probability of being in state <em>i</em> is <em>p_i.</em>
+Then the entropy of the <em>distribution</em> over the N states is
+<img src="shannon-formula.gif" alt="S = - \Sum {p_i \log{p_i}}"> [<a
+href="shannon-formula.eps">Post-script, 8k</a>] and this is a maximum when all
+the probabilities are equal, hence 1/N, in which case the entropy is log N.
+The units will vary depend on which base for our logarithms we choose, and
+whether or not we stick a multiplicative constant <em>k</em> out front.  In
+what follows, I always set <em>k</em>=1, and took logs to the base two, so
+entropy is always in bits.  (In the continuous case, we replace the sum with an
+integral, and the probabilities with a probability density; but all the states
+I'll be considering are discrete.)
+
+<P>This is the traditional entropy formula, which goes back to Boltzmann, but
+credit is sometimes shared with Willard Gibbs and Claude Shannon.  There's an
+infinite family of generalizations of it, called the Renyi entropies, but I
+won't deal with them here.
+
+<P>One thing I must deal with, and this is an appropriate place to do so, is
+the Second Law of Thermodynamics.  It's a common mistake to think that it's a
+law of nature which says <em>no</em> entropy may <em>ever</em> decrease, and
+this has led to some really bad books about evolution, economics, the novels of
+Thomas Pynchon, etc.  <a href="references-upon-request.html">(References
+available upon request.)</a>  But this is totally wrong.
+
+<P>In the first, place, the second law is a law of <em>thermodynamics,</em> and
+it's only about the <em>thermodynamic</em> entropy, the thing connected to heat
+and temperature (<em>TdS</em> = <em>dQ</em>), which comes from the distribution
+of kinetic variables (like molecular spins and momenta).  If you're looking at
+any other sort of entropy, the law is mute.  Second, there is in general no
+analog of the second law for any other sort of entropy; it's not an independent
+law of nature but a consequence of the laws of kinetics, and not a trivial and
+easy one; there are proofs of it for only a few cases, like very dilute gases.
+Whether or not a system has anything like the second law depends on the
+idiosyncrasies of its dynamics.  Third, even if you are talking about
+thermodynamic entropies, you get guaranteed increases only in <a
+href="closed-system.html"><em>closed</em> systems, ones which don't interact
+with the rest of the world.</a> Since the Earth and <a
+href="not-dead-yet.html">living things</a> are <em>not</em> closed systems, it
+really doesn't apply to anything of interest <em>to us.</em>
+
+<P>Qualitatively, what is the entropy saying?  Imagine the probability as a
+sort of relief map over the state space, made out of modelling clay.  <a
+href="topography.html">High entropy is very flat and even and boring: Nebraska.
+Low entropy is uneven, with hills and valleys to make life interesting, like
+San Francisco.</a>  You've only got so much clay, and you can't throw out any
+of it, so any rise in one place has to be made up with a hollow someplace else,
+and vice versa.  As the entropy decreases, the distribution gets more and more
+lumpy (the clay migrates of its own) and so the process selects against more
+and more of the phase space, and selects <em>for</em> some small region of it.
+(Probably there's a link to "fitness landscapes" in evolutionary biology, but I
+haven't worked that out yet.)  This idea, of self-organization as selection,
+goes back to <a href="../../notebooks/ashby.html">W. Ross Ashby</a> in the
+early days of cybernetics (but he didn't talk about oozing modelling clay: <a
+name="note7" href="#ashby-1961">Ashby 1961</a>).
+
+<h1>Why Cellular Automata?  and What Cellular Automata?</h1>
+
+<em>[N.B.: This was the third in a series of three talks on cellular automata,
+so I assumed that everybody pretty much knew what CA were.  You can get all the
+background you need from the <a
+href="http://alife.santafe.edu/alife/topics/cas/ca-faq/ca-faq.html">CA FAQ</a>
+or my own <a href="../../notebooks/cellular-automata.html">cellular automata
+notebook</a>.]</em>
+
+<h4>Why Cellular Automata?</h4>
+
+I have two major reasons for trying to quantify self-organization in CA first:
+<ol>
+<li> <a href="http://www.math.wisc.edu/~griffeat/">My adviser studies CA.</a>
+<li> If we can quantify self-organization in anything, we can do it in CA.
+</ol>
+The first point speaks for itself; the second deserves a bit more elaboration.
+
+<P>In cellular automata, we <em>know</em> what the low-level dynamics are,
+because we specify them.  They are tractable.  They are reproducible.  You can
+get great big runs of statistics on them.  You can prove theorems about them.
+They require nothing more than a computer and patience to observe.  There are
+no tricky problems of measurement.  They are, in short, about the best-behaved
+and best-understood self-organizers known.  If we can't specify what it means
+for <em>them</em> to self-organize, it seems very unlikely that we'll do much
+better with the Belusov-Zhabotinskii reaction (a.k.a. "sodium geometrate"),
+or <a href="http://www.math.wisc.edu/~griffeat/recipe62.html">slime molds,</a>
+or learning systems, or <a
+href="../../reviews/self-organizing-economy/">economies.</a>
+
+<h4>Which Cellular Automata?</h4>
+
+First, we want something which does <em>not</em> look self-organizing, to serve
+as our control.  Any test it passes is a bad indicator of self-organization.
+Furthermore, it's more interesting to use something which actually has some
+structure, and is not <em>pure</em> noise.  The <a
+href="http://www.math.wisc.edu/~griffeat/recipe7.html">non-linear voter
+model</a> (technically, with <em>p(1)=p(2)=0.5</em>), or <tt>nlvm,</tt>
+qualifies.  There are 2 colors, for the two political parties; each cell takes
+a careful poll of its immediate (N,S,E,W) neighbors' opinions, then looks at
+who pays for elections and realizes it might as well <a
+href="coin-flipping.html">flip a coin,</a> so it does --- unless <em>all</em>
+its neighbors are of its current opinion, in which case it feels confident
+enough to retain it.  (This is probably not such a bad model for politics in
+the '90s.)  <a href="nlvm/">It looks rather like noise;</a> certainly it
+doesn't look self-organizing.
+
+<P>Next, we want some different self-organizing CA, to help find measures of
+self-organization <em>per se,</em> and not just a particular sort of
+self-organization.  The two seized upon are the majority-voter model
+(<tt>majority</tt>) and a version of the Greenberg-Hastings rule
+called <tt>macaroni.</tt>
+
+<P><a href="http://www.math.wisc.edu/~griffeat/recipe8.html">Majority
+voting</a> is just what it sounds like.  As in <tt>nlvm,</tt> there are two
+colors, for the two parties.  You look at your neighbors and, being a timid
+conformist, switch to whatever most of them are.  (This is a model for politics
+in the '50s.) <tt>Majority</tt> undergoes "simply massive self-organization at
+the start" (in the words of D. Griffeath) as large clusters form, and then it
+moves more slowly, doing "motion by mean curvature" to reduce surface tension
+as the clusters expand and their boundaries flatten out.  <a
+href="majority/">(<em>Vide</em> these snapshots of a typical run
+of <tt>majority.</tt>)</a>
+
+<P><tt><a
+href="http://www.math.wisc.edu/~griffeat/recipe14.html">Macaroni,</a></tt> as I
+said, is an incarnation of the Greenberg-Hastings rules.  Here we have five
+colors, numbered from 0 to 4.  0 is a resting state, 1 is an excited state, and
+states two through four are excitation decaying back to quiescence.  Cells in
+states 1--4 automatically increase their number by one with every tick of the
+clock (and 4+1=0, of course).  Zeroes need to see a certain threshold number of
+ones in their vicinity before they too can become excited.  In this case, the
+neighborhood is a range 2 box (i.e. the 5x5 box centered about the cell in
+question), and the threshold is four.  <a href="macaroni/">With these settings,
+we get long cyclic bands of colors rolling across the lattice.</a>  (If the
+threshold were not so high, they would bend inwards into spiral waves.)  The CA
+is called <tt>macaroni</tt> because, with the appropriate choice of colors, the
+strings of orange muck remind David of a sort of near-food called "macaroni and
+cheese."  (I'm prepared to take his word for it; these days starving students
+eat ramen.)
+
+<P>All of these were run on a 256x200 grid, with wrap-around boundaries (i.e.,
+on a torus).
+
+<P>Now ideally we'd compute distributions of configurations of this whole grid,
+i.e. each distinct configuration of the grid would be a state in our
+calculation of entropy, and we'd simply count how many examples of each
+configuration we had in our sample at a given time.  Practically speaking, this
+is impossible.  There are 2^51,200 (~10^15,413) such for <tt>nlvm</tt>
+and <tt>majority</tt>, and 5^51,200 (~10^35,787) for <tt>macaroni</tt>.  These
+numbers go beyond the astronomical (the number of permanent particles in the
+Universe is only about 10^80), and become what the philosopher <a
+href="../../notebooks/dennett.html">Daniel Dennett</a> calls Vast.  We
+are <em>not</em> able to find good distributions on sets that size, at least
+not empirically.
+
+<P>Instead what I did was to divide the over-all grid into smaller sub-grids,
+into <em>m</em>x<em>m</em> windows:
+<img src="windows.gif" alt="[Picture of breaking up the lattice in 3x3
+windows]"> [<a href="windows.eps">Post-script, 10k</a>].  The number of
+possible configurations within a window is much smaller than the number of
+configurations on the whole grid, and each instance of the CA contains (at
+least if <em>m</em>) is small) a great many windows, so we <em>can</em> get
+good statistics on this, just by determining which configuration each window
+happens to be in.  (Once we have the distribution, calculating its entropy is
+not a problem.)  So for a particular CA, the entropy <em>S</em> is function of
+two parameters, the window-size <em>m</em> and the time <em>t.</em>  What do
+the plots of <em>S</em>(<em>m,</em> <em>t</em>) vs. <em>t</em> look like?
+
+<P>In our control case, <tt><a href="nlvm/entropy.html">nlvm,</a></tt> we above
+all do not want the entropy to decrease; and in fact we'd like it to be high,
+as high as possible.  On examination, it is essentially constant, and always
+within one part in a thousand of the maximum.  So entropy passes its first
+test, of saying that <tt>nlvm</tt> isn't self-organizing.  It also behaves in a
+most gratifying way in the case of <tt><a
+href="majority/entropy.html">majority,</a></tt> where the entropy drops
+drastically in the first few clicks ("massive self-organization at the start,"
+yes?), and then declines more sedately.
+
+<P>When we come to <tt><a href="macaroni/entropy.html">macaroni,</a></tt> on
+the other hand, things are more complicated.  There is a <em>very</em> sharp
+decrease in the entropy initially, followed by a slow increase, which levels
+off at a fraction of the initial entropy.  This is because most cells die off
+very quickly (the zeroes are not excited, and all the other cells cycle down to
+zero), except for a few centers of excitation, which then gradually extend
+their waves; as this happens there's some differentiation, and less dead space,
+which increases the entropy.  In a sense the entropy works here too ---
+it <em>does</em> show an over-all decline, after all --- but the situation is
+disturbing for a number of reasons, which I'll get to anon.
+
+<P>(As a technical aside, I suspect there's some trickery with the
+renormalization group which could be used to relate the entropies for different
+window-sizes, but I haven't really looked into the matter.)
+
+<h1>What's Wrong with Entropy?</h1>
+
+As things stand, the answer is, "Lots."  These can be roughly divided into two
+sorts, practical problems, which can be mitigated through care and cleverness,
+and conceptual problems, which cannot.
+
+<h4>Practical Problems</h4>
+
+The first practical problem, and probably the easiest one to deal with, is that
+of the initial set, since this sets our baseline for comparative judgements of
+order.  If the initial set is biased, we could get <em>really</em> weird
+results.  --- If we'd walked in on <tt>macaroni</tt> about <em>t</em>=10, the
+entropy would suggest that it's self-<em>dis</em>organizing.  This may actually
+be <em>less</em> of a problem for physical experiments than for computer
+models, since Nature is better at creating a mess than programmers are at
+writing pseudo-random number generators.
+
+<P>Next we must deal with the number and quality of our data.  Accurate
+calculations need lots of it, it can't be very noisy, and the parameters can't
+be shifting around under our feet (at least, not in some uncontrolled way).
+This isn't really a problem for CA --- I have 10^6 data-points for the window
+distributions, though even then I'd like more for <tt>macaroni,</tt> --- but
+what about chemistry, or, heaven help us, economics?
+
+<P>At this point it's worth saying a word about error margins.  We can
+calculate the sampling error in our value of the entropy if we know the
+underlying distribution.  (There are even analytic expressions if the
+distribution is uniform.)  It has the annoying property of increasing as the
+true entropy decreases.
+
+<P>The most serious problem is that of memory size.  Observe that <em>m</em>,
+the window size, is picayune, never more than 3 or 4.  If I wanted to go beyond
+that, I'd go to 2^25 or 5^16 configurations, and (a) I don't have enough
+data-points and (b) I don't have enough memory (120 and 610,00 Mb,
+respectively) to figure out what the distribution is.  (If we could only do
+that, calculating its entropy would present no special difficulties.)  ---
+Clever data structures can bring down the memory requirements <em>if</em> the
+entropy is a lot lower than the theoretical maximum, but even if only 1
+configuration in 10^4 occurs that's still 60Mb, and the next increment pushes
+us up to 690 Mb and 100 million Mb, respectively.  It is, in short, a loosing
+proposition if there ever was one.
+
+<h4>Conceptual Problems with Entropy</h4>
+
+First: It's a statistical measure, which really only applies to ensembles of
+systems, and tells us about their behavior in aggregate.  But, personally, if I
+mixed some sterile chemicals up and forty days later something crawled out, I'd
+say that particular bunch of chemicals had self-organized.  Maybe I'm wrong.
+
+<P>Second, there is what I call the "Problem of the Ugly Ducklings."  Suppose I
+have a rule where everything gravitates to configurations which look like this:
+<img src="macaroni/0.jpg" alt="[A picture of a random macaroni initial state]">
+and these are very thin in the set of configurations, making the entropy very
+small.  This could mean that entropy doesn't work as a measure of
+self-organization.  Or we could take it as a sign that we've over-looked the
+distinctive merits of these beasts, and doubtless a determined search would
+turn up <em>some</em> structure...
+
+<P>The third problem --- which is, perhaps, just the second in another guise
+--- is that some of the more thoughtful <em>biologists</em> have had real
+reservations about entropy being the measure of biological organization.
+"Biological order is not <em>just</em> unmixedupness."  (Medawar).  --- <a
+href="../../notebooks/biological-order.html">In fact the biologists have a
+rather extensive literature on what they mean by "organization," which I need
+to explore.</a>  This is, I think, an important objection, not least because
+our secret ambition is to be able one day to throw up our hands and say "It's
+alive!"  A putative measure of self-organization which doesn't work on the most
+interesting instance of self-organization, namely those in living things,
+probably isn't worth very much, though it <em>could</em> show that the
+similarities between organic and inorganic self-organization are only
+superficial.
+
+<h1>Correlation Lengths</h1>
+
+The correlation length arises from the standard statistic called Pearson's
+correlation coefficient, or just the correlation, between two variables, which
+measures how much influence one has upon the other.  The idea of a
+correlation <em>length</em> comes from making the two variables the values of
+the same variable separated by some distance <em>r</em>.  You can then work out
+the correlation function <em>C(r)</em>, and it often happens that it has a form
+like <em>C(r)</em> = <em>f(r)</em> exp(</em>-r/l</em>), where <em>f(r)</em> is
+less-than-exponential.  Then the distance <em>l</em> is "characteristic" of the
+correlation, and is called the correlation length.  (<em>Mutatis mutandis,</em>
+this is how one figures out correlation times, as well.)  One criterion for
+self-organization, at least over space, would be an increase in the correlation
+length, and strong self-organization would happen when it goes to infinity, and
+the exponential term in the correlation function drops out, as is supposed to
+happen in self-organized criticality.
+
+<P>At this point I'd like to show you some graphs of the correlation length
+climbing steadily upwards, but I can't, because I made a silly mistake in my
+code.
+
+<P>Anyway, there are some substantial problems with the correlation length.
+The first is that Pearson's correlation really only catches simple linear
+dependence, so that, say, periodic processes don't have a well-defined
+correlation length.  This can perhaps be evaded, as there are other sorts of
+characteristic length we can take out of our toolkit and compute.  More
+seriously, many of the things we consider self-organizing don't really look
+spatial, or at least not importantly so. I find it hard to believe that the
+difference between my chess and Kasparov's (or Deep Thought's) is captured by
+a <em>length</em>; though there may be some very strange and abstract space
+where this is so.
+
+<h1>How to Quantify --- Complexity</h1>
+
+We <em>suspect</em> entropy, or entropy alone, isn't what we need.  So a way of
+characterizing the final states (or the processes which lead to them) and lets
+us avoid ugly ducklings and the like would be very nice.  A sensible place to
+start looking for this is in the various measures of complexity.
+
+<h4>Kolmogorov, or algorithmic, complexity</h4>
+
+The basic idea is that you have a bit string and ask, what's the shortest
+program which could make that string?  (Normalize for the string length).  Very
+repetitive strings, or easily calculated ones, have low Kolmogorov complexity,
+but random numbers (whatever they are) have maximal Kolmogorov complexity.
+
+<P>Kolmogorov complexity's usual role in discussions like this is to be
+solemnly exhibited and equally solemnly put away unused, since it's pretty much
+impossible to calculate it for anything <em>real.</em>  And since it's just
+gauging randomness it has all the conceptual disadvantages of entropy as well
+as being even <em>worse</em> to calculate, and assuming on top of things that
+whatever you're studying is essentially a digital computer.
+
+<P>What we want (or so at least David says, and on alternate days I agree with
+him) is something which is small for both very ordered (low Kolmogorov
+complexity) patterns and very random (high Kolmogorov complexity) ones, since
+in a sense pure randomness is disgustingly simple --- just flip coins.
+
+<P>There are at least two such measures: <a name="note8"
+href="#lloyd-pagels-1988">Lloyd and Pagel's</a> <em>depth,</em> and <a
+name="note9" href="#crutchfield-young-1989">Crutchfield's</a> <em>statistical
+complexity.</em>
+
+<h4>Statistical complexity --- <a
+href="http://www.santafe.edu/projects/CompMech/">Computational
+Mechanics</a></h4>
+
+As with the Kolmogorov complexity, we need to construct a machine, a computer
+to match our bit stream; but we want to match its <em>grammar</em> and
+statistical properties.  What we find is some sort of <em>automaton</em> with
+internal states, and a probability distribution over those states.  The
+complexity <em>C</em> of the machine is said to be the entropy of that
+distribution.  The complexity of the data is that of the least complex machine
+reconstructed from it.
+
+<P>We have the problem of turning 2+1 dimensional data into a 1 dimensional
+stream of bits.  This can be done in infinitely many ways, and maybe ones which
+look strange to us would lead to much smaller complexities.
+
+<P>One way around this --- <em>vide</em> <a name="note10"
+href="#crutchfield-1992">Crutchfield (1992)</a>, <a name="note11"
+href="#crutchfield-hanson-1993">Crutchfield and Hanson (1993)</a> --- is to try
+to find persistent <em>domains</em> where the spatial pattern is easy to
+describe (and it's easy to find the complexity of the corresponding automaton).
+Then you can filter out those domains and try to find patterns for what's left.
+This is part of a more general approach of Crutchfield <em>et al.</em> which
+they call "computational mechanics"; I'll say more about this towards the end.
+(Another advantage of this approach is that it makes it easier to calculate the
+entropy!)
+
+<P>Long runs of consistent data are <em>still</em> needed, because the approach
+looks at "the statistical mechanics of orbit ensembles."  Coin-tossing should
+has <em>C=0</em>; to convince myself I understood the technique I sat down and
+flipped a penny thirty-two times and came up with a seven state machine
+with <em>C</em> ~ 2.8 bits.
+
+<P>When I can get my code to work, I'll turn it loose on NLVM and
+the <em>Cyclic Cellular Automaton,</em> CCA, where we already have formal
+characterizations of the structures found <a name="note12"
+href="#fisch-gravner-griffeath-1991">(Fisch, Gravner and Griffeath, 1991)</a>;
+it will be good to see if these techniques come up with the same ones.
+
+<h4>Depth</h4>
+
+Depth is a complexity measure introduced by <a name="note13"
+href="#lloyd-pagels-1988">Lloyd and Pagels (1988)</a>, which applies to
+processes, not numbers or states, which I find philosophically appealing; it
+subsumes a couple of other, computational measures of complexity; and it does
+not assume that the process is basically one of computing (which I also like).
+
+<P>Suppose the process went through a sequence of states <em>a, b, .... c,
+d</em> in that order.  (These are not necessarily the fundamental, microscopic
+states involved in the dynamics, but more like what are called "events" in
+probability theory.)  The conditional
+probability <em>p</em>(<em>ab...c</em>|<em>d</em>) is then the probability of
+having taken the trajectory <em>ab...c</em> to arrive at state <em>d</em>.  The
+average depth of state <em>d</em> is then the entropy of this conditional
+probability distribution.  (Lloyd &amp; Pagels point out that Occam's razor
+suggests we use the depth of the shallowest path to <em>d</em> as the depth
+of <em>d,</em> but this is a subtlety.)  --- In general the depth of a state
+changes over time.
+
+<P>In principle, this just needs empirical experimental data about the
+probability of various trajectories; essentially all we have to assume is that
+it <em>has</em> states, in some meaningful sense.
+
+<P>Unfortunately, we've seen some of the difficulties of getting good
+distributions, and for measuring depth we need not just distributions at a
+given time, but distributions of states at many times, and their connections,
+which in the worst case will <em>also</em> increase exponentially.
+
+<h1>Summary</h1>
+
+I hope I've persuaded you that we ought to make self-organization more
+rigorous, and bring it closer to quantification, and that it's not completely
+hopeless.  Currently the plausible measures which we <em>can</em> calculate
+aren't that plausible; the ones which are more plausible either demand absurd
+computational resources, or are tricky.  Everything needs really good
+statistics.
+
+<P>At this point I think we have three possibilities:
+<ol>
+<li><em>We need to be clever.</em>  Neat hacks can work wonders.  Newton's law
+of gravity would be worthless if you couldn't pretend extended objects are
+concentrated at their centers of mass.  Entropy would be useless in
+thermodynamics if it weren't for the connection to heat and temperature, and
+maybe similar relations hold in other cases.
+<li><em>We need to vulgarize.</em>  Something which <em>usually</em> tracks the
+entropy, but is easier to calculate, would be very useful.
+<li><em>We need to give up.</em>  The machine-reconstruction/computational
+mechanics approach is one fall-back position, since it does give us a way of
+characterizing what self-organization produces, even when we can't extract
+numbers out of it.  There are well-defined hierarchies of different sorts of
+automata, going back to Chomsky, and one could, say, identify the complexity of
+a CA with that of the highest automaton in its model.  (Probably all of the
+"bugs" Kellie Evans talked about last week are in the same model class, and
+this is probably not that of blinkers and blinker-like objects, since one group
+is bounded in space, and the other is not.)  Doubtless there are other tools we
+could force into service, from deeper into abstract algebra and mathematical
+logic, as well, like Russell and Whitehead's notion of "structure" or "relation
+number" (see <a name="note14" href="#russell-1921">Russell 1921</a>).
+</ol>
+
+<h2>References</h2>
+<ul>
+<li><a name="arthur-1990">Wallace Arthur (1990)</a>, <cite>The Green Machine:
+Ecology and the Balance of Nature.</cite> Cambridge, Mass., and Oxford: Basil
+Blackwell.
+<li><a name="ashby-1947">W. Ross Ashby (1947)</a>, "Principles of the
+self-organizing dynamic
+system," <cite>J. Gen. Psychol.</cite> <strong>37,</strong> 125--8 [I have not
+read this, but it is cited by <a name="note15" href="#ashby-1961">Ashby
+(1961)</a>.  Most authors, following Marshall C. Yovits in his preface
+to <cite>Self-Organizing Systems, 1962</cite> (Washington, D.C.: Spartan
+Books), claim that "The term ... was first used by Farley and Clark in 1954 in
+their paper in the <cite>Transactions</cite> of the Institute of Radio
+Engineers, Professional Group on Information theory," but this would seem to be
+in error.]
+<li><a name="ashby-1961">W. Ross Ashby</a>, "Principles of the self-organizing
+system", pp. 255--278 of Heinz Von Foerester and George W. Zopf, Jr.,
+eds., <cite>Principles of Self-Organization: Transactions of the University of
+Illinois Symposium on Self-Organization, Robert Allerton Park, 8 and 9 June,
+1961; Sponsored by Information Systems Branch, U.S. Office of Naval
+Research.</cite>  NY: Pergamon Press, 1962.
+<li><a name="chomsky-1957">Noam Chomsky (1957)</a>, <cite>Syntactic
+Structures.</cite>  Janua Linguarum, Series Minor, Nr. 4.  The Hague: Mouton.
+<li><a name="crutchfield-1992">James P. Crutchfield (1992)</a>, "Discovering
+Coherent Structure in Nonlinear Spatial Systems,"</a> in <cite>Nonlinear
+Dynamics of Ocean Waves,</cite> A. Brandt, S. Ramberg, and M. Shlesinger,
+editors, World Scientific, Singapore (1992) 190--216 [<a
+href="http://www.santafe.edu/projects/CompMech/papers/CoherentStructuresTitlePage.html">On-line</a>]
+<li><a name="crutchfield-hanson-1993">James P. Crutchfield and James E. Hanson
+(1993)</a>, "Turbulent Pattern Bases for Cellular Automata,"</a> <cite>Physica
+D</cite> <strong>69,</strong> 279--301 [<a
+href="http://www.santafe.edu/projects/CompMech/papers/TurBasesTitlePage.html">On-line</a>;
+a very detailed application to a one-dimensional CA]
+<li><a name="crutchfield-young-1989">James P. Crutchfield and Karl Young
+(1989)</a>, "Inferring Statistical Complexity," <cite>Physical Review
+Letters</cite> <strong>63,</strong> 105--108 [But see <a name="note16"
+href="#crutchfield-1992">Crutchfield (1992)</a> for a more tutorial
+introduction]
+<li><a name="fisch-gravner-griffeath-1991">Robert Fisch, Janko Gravner and
+David Griffeath (1991)</a>, "Cyclic Cellular Automata in Two Dimensions" in
+Kenneth Alexander and Joseph Watkins (eds.), <cite>Spatial Stochastic
+Processes: A Festschrift in Honor of Ted Harris on his Seventieth
+Birthday</cite> (Boston: Birkh&auml;ser), pp. 171--188.
+<li><a name="klimontovich-1991">Yuri Lvovich Klimontovich
+(1991)</a>, <cite>Turbulent Motion and the Structure of Chaos: A New Approach
+to the Statistical Theory of Open Systems.</cite>  Translated from the Russian
+by Alexander Dobroslavsky.  Dordrecht and Boston: Kluwer Academic Publishers,
+1991.  [An interesting book, suffering from the worst translation and
+production I have ever seen.]
+<li><a name="lloyd-pagels-1988">Seth Lloyd and Heinz Pagels (1988)</a>,
+"Complexity as Thermodynamic Depth," <cite>Annals of
+Physics</cite> <strong>188,</strong> 186-213
+<li><a name="medawar-1982">Peter Medawar (1982)</a>, "Herbert Spencer and
+General Evolution" in <cite>Pluto's Republic.</cite>  Oxford and New York:
+Oxford University Press.
+<li><a name="needham-1937">Joseph Needham (1937)</a>, <cite>Order and
+Life.</cite>  Cambridge, Mass.: MIT Press Paperbacks, 1968.
+<li><a name="needham-moulds">Joseph Needham (1976)</a>, "Integrative Levels"
+in <cite>Moulds of Understanding: A Pattern of Natural Philosophy.</cite>
+Edited and introduced by Gary Werskey.  London: Allen &amp; Unwin.
+<li><a name="packard-wolfram-1985">Norman Packard and Stephen Wolfram
+(1985)</a>, "Two-Dimensional Cellular Automata," <cite>Journal of Statistical
+Physics</cite> <strong>38,</strong> 901--946; reprinted in reprinted in <a
+name="note17" href="#wolfram-1994">Wolfram (1994),</a> 211--249
+<li><a name="prigogine-Stengers-1984">Ilya Prigogine and Isabelle Stengers
+(1984)</a>, <cite>Order Out of Chaos: Man's New Dialogue with Nature.</cite>
+Foreword by Alvin Toffler [!].  New York: Bantam Books.
+<li><a name="quine-1960">Willard Van Orman Quine (1960)</a>, <cite>Word and
+Object.</cite>  Cambridge, Mass.: MIT Press.
+<li><a name="russell-1921">Bertrand Russell (1921)</a>, <cite>Introduction to
+Mathematical Philosophy.</cite>  New York: Dover Publications.  (First
+published London: G. Allen &amp; Unwin.)
+<li><a name="wolfram-1983">Stephen Wolfram (1983)</a>, "Statistical Mechanics
+of Cellular Automata," <cite>Reviews of Modern
+Physics</cite> <strong>55,</strong> 601--644; reprinted in <a name="note18"
+href="#wolfram-1994">Wolfram (1994),</a> 3--69
+<li><a name="wolfram-1994">Stephen Wolfram (1994)</a>, <cite>Cellular Automata
+and Complexity: Collected Papers.</cite> Reading, Mass.: Addison-Wesley.
+</ul>
+<hr>
+
+Put on-line 19 May 1996; last revised 16 August 1997 (thanks to Isa Bernardini
+and Mitchell Porter for pointing out typos)
